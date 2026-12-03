@@ -49,7 +49,8 @@ func test_the_copy_on_github_says_the_same_word_for_word() -> void:
 
 func test_the_acknowledgements_credit_everything_the_game_is_made_with() -> void:
 	var thanks := AboutTexts.thanks_page(0)
-	for credit: String in ["Godot Engine", "Juan Linietsky", "Kokoro", "hexgrad", "kokoro-onnx", "Fredoka", "Nunito",
+	for credit: String in ["Godot Engine", "Juan Linietsky", "Chatterbox", "Resemble AI", "Kokoro", "hexgrad", "kokoro-onnx",
+			"ElevenLabs", "elevenlabs.io", "Fredoka", "Nunito",
 			"SIL Open Font License", "night shift", "not medical advice", "Permission is hereby granted"]:
 		expect(thanks.contains(credit), "the thanks page mentions %s" % credit)
 	var parts := AboutTexts.godot_parts()

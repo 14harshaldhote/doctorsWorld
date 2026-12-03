@@ -174,7 +174,7 @@ story/                  The words: cast, opening, Day 1 conversations, banter, t
                         days and the ending (hod.json)
 assets/fonts/           Fredoka and Nunito (SIL Open Font License)
 assets/music/           The music, made by tools/make_music.py
-assets/voices/          Recorded voices, made by tools/make_voices.py (Kokoro, Apache 2.0)
+assets/voices/          Recorded voices, made by tools/make_voices.py (Chatterbox Turbo, MIT)
 tests/                  The test runner and unit tests
 tools/                  Screenshot tool used by CI, the music and voice makers
 ```
@@ -621,14 +621,65 @@ text-to-speech. Both are free, offline, and nothing leaves the device.
 
 ### Recorded voices
 
-`tools/make_voices.py` makes them with Kokoro, a free, open voice model
-(Apache 2.0) that runs on an ordinary computer. Each character has their own
-voice, a blend of Kokoro's voices with an Indian voice at its heart (see
-`VOICES` in the script), so nobody else's game sounds like this one. A line's
-mood sets its pace, Arjun and Pooja come through a phone, the children are
-pitched up, everyone else gets a faint room, and all of them are levelled to
-the same loudness. The player's doctor (`you`) gets no clips: they are
-never voiced.
+`tools/make_voices.py` makes them with Chatterbox Turbo by Resemble AI (MIT
+licence), a free, open voice model that acts and runs offline on an ordinary
+computer (`tools/act_voice.py`). It copies each character's voice from a
+short recording of them, `tools/voice_refs/<who>.ogg`. Those recordings were
+made once with Kokoro (Apache 2.0): each character is a blend of Kokoro's
+voices with an Indian voice at its heart (see `VOICES` in the script), so
+nobody else's game sounds like this one. Changing a recording remakes that
+character's clips. Arjun and Pooja come through a phone, everyone else gets
+a faint room, and all of them are levelled to the same loudness. The
+player's doctor (`you`) gets no clips: they are never voiced.
+
+Every line is directed (`tools/voice_direction.json`, `{text: {"style",
+"say"}}`). The style is how it's played: `plain` (instructions, facts,
+calm), `lively` (happy, worried, scared, urgent, angry), `dry` (deadpan:
+sarcasm said flat, dry jokes, stern), `mock` (sarcasm said big), `soft`
+(gentle, sad, weak) or `tired`. The model takes its manner from the
+recording it copies, so each style is the character's own recording
+reshaped with Praat (`STYLES`: how far the tune moves and how much slower),
+made once into `~/.cache/doctorsworld/refs`. `say` is the line as
+performed, with `[sigh]`, `[chuckle]`, `[laugh]`, `[gasp]`, `[groan]`,
+`[sniff]`, `[clear throat]`, `[cough]` or `[shush]` where a person would
+make that sound; its words must be the line's words exactly. A line with no
+direction is played by its mood (`MOOD_STYLE`). The voice is given numbers
+as words, the way people say them (`spoken_numbers`: a pulse of 144 is "one
+forty-four", 2004 "two thousand and four"), since it reads bare figures one
+digit at a time, and the few words it says wrongly as written are respelt
+for it (`RESPELL`: Rai, Dhillon, tetanus, and Indian names, places and
+food such as Patil, Pune, paratha and laddoos; each respelling was checked
+by listening to the sounds the voice made with and without it). Dead air inside a line longer
+than 1.6 s is cut to 0.8 s (`close_gaps`; a line with "..." keeps its
+pauses).
+
+Every clip is then checked by machine (`tools/check_voices.py`): the words
+heard (Whisper small.en; nine in ten words at least, every name, everyday
+words heard as spelt, names may sound a little different; "Hm" may come out
+as a hum), the voice (a voice encoder compares it with the character's
+recording), glitches (long silence before, after or inside, too fast or too
+slow) and the tune (a line that barely moves fails; a lively or mocking one
+has to move a lot). The transcriber hears each clip unprompted first; only
+if the words fail does it hear it again told the line's names (it writes
+Hegde as "Hector" otherwise). Where each word really ends, as heard, goes
+into the manifest for the subtitles and lips. A clip that fails gets
+another take (a different performance of the same direction,
+`tools/voice_takes.json`), up to five. The very few lines whose every take
+the transcriber mishears the same way though a second listener (SenseVoice)
+and the sense say it's right ("trimmed to size" heard as "trim to size")
+are listed with what it hears in `tools/voice_heard_ok.json`.
+
+Some characters' whole story lines are recorded with ElevenLabs instead:
+Mr. Nair, Leela and Aarav Thomas, and the doctor's family (Mum, Dad, Anu),
+the first voices a player hears at length. A recording sits in
+`tools/voice_eleven/<who>/<first 12 of the sha1 of the line as written>.ogg`
+and `make_voices.py` plays it in place of the acting voice's take (same
+trim, room and level); pieces (numbers, the words around a name) stay with
+the acting voice. They were recorded several lines at a time and cut at
+the pauses between lines, every cut heard again on its own. The checker
+holds them to everything but the likeness (they are a different voice from
+the Kokoro sample), and never retakes one: a failure is listed for a person
+to listen to. The About screen credits ElevenLabs.
 
 - What is said comes from `story/*.json` (every line and reply),
   `story/cases.json` (every answer and finding), `tools/task_lines.json` and
@@ -658,8 +709,8 @@ never voiced.
   go through it. A name can only be dropped in at a pause, so every spoken
   line puts {called} at the start of a sentence or after a comma, and ends
   it there (test_spoken_names checks the story). New names go in the list
-  with a respelling after a bar where the voice gets them wrong, checked
-  against `Tokenizer().phonemize(text, "en-gb")`; the recordings are kept in
+  as written (a respelling after a bar is only for the old Kokoro voice,
+  which needed them); the recordings are kept in
   `~/.cache/doctorsworld/names` between runs. Nobody else says the
   player's name ({name}, {first}): a recording can't. A line from code with numbers in it is recorded whole as it was
   heard; for numbers it never said, the words between the numbers plus clips
@@ -671,22 +722,30 @@ never voiced.
   deletes clips no line uses. `assets/voices/manifest.json` lists them by who
   says them and the line's words (lower case, no punctuation, `{called}` and
   `#` for numbers); exports include it through the preset's include filter.
-- Names the model says wrongly are spelt as they are said in `RESPELL`.
+- Words the model says wrongly are spelt as they are said in `RESPELL` (in
+  `tools/act_voice.py`), found by the checker. Names are given as written:
+  this model says Indian names better that way than respelled.
 - Casualty's made-up patients speak in ten voices of their own (`pm_*` and
   `pf_*` in `VOICES`): every line in `tools/patient_lines.json` (written by
   `tools/patient_lines.gd` from `PatientVoices.catalogue()`) is acted in
   each voice that could say it, and the game joins an answer from them.
 
 ```sh
-pip install kokoro-onnx scipy          # and ffmpeg
-# kokoro-v1.0.onnx and voices-v1.0.bin from
-# https://github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
+pip install chatterbox-tts praat-parselmouth faster-whisper cmudict   # and ffmpeg
+# (the voice model, about 2 GB, downloads itself the first time)
 godot --headless --path . -s res://tools/task_lines.gd    # after changing a skills lab station's lines
 godot --headless --path . -s res://tools/voice_lines.gd -- tools/voice_lines.json   # after new code lines
 godot --headless --path . -s res://tools/patient_lines.gd   # after changing conditions.json or patients.json
-python3 tools/make_voices.py --model DIR                # everything, one worker a core
-python3 tools/make_voices.py --model DIR --only iyer   # one character again
-python3 tools/make_voices.py --model DIR --sample iyer "A line to try."
+python3 tools/make_voices.py                  # everything that changed (two workers; a stopped run carries on)
+python3 tools/check_voices.py                 # check every new clip
+python3 tools/check_voices.py --retake        # the failures get another take...
+python3 tools/check_voices.py --names --retake   # ...and the recorded names...
+python3 tools/make_voices.py                  # ...made here; check again until nothing fails
+python3 tools/check_voices.py --rejudge       # after changing the rules: judge the words again from what was heard
+python3 tools/check_voices.py --again         # and listen again to whatever fails now
+python3 tools/make_voices.py --only iyer      # one character again
+python3 tools/make_voices.py --sample iyer "A line to try." --mood happy
+python3 tools/make_voices.py --engine kokoro --model DIR --refs   # remake the cast's recordings
 godot --headless --path . --import
 ```
 
@@ -700,16 +759,11 @@ so the text and the lips keep pace with it, as with the device's voices.
 `tools/task_lines.json` matches the code, and that the first two days, played
 through every screen, ask for nothing unrecorded.
 
-Story lines are acted rather than read (`performed()`): Kokoro reads every
-sentence alike, so each sentence (a word or two goes with its neighbour) is
-made on its own with a slightly different pace and pitch, then they're
-joined with short pauses that depend on how each ends (`PAUSES`). The mood
-nudges pace, pitch, loudness and pauses (`MOODS`), kept gentle on purpose:
-soft, ordinary speech, never shouting. Pitch moves with ffmpeg's rubberband
-filter, keeping the voice's character. `--sample WHO TEXT --mood tired`
-tries a line. Changing `MOODS`, `PAUSES` or `DIRECTION_VERSION` remakes the
-story clips; lines from code and cases keep their plain reading. Kokoro
-can't really act, so real feeling still needs recorded people.
+The old way, kept for the cast's recordings (`--engine kokoro`): Kokoro
+reads every sentence with the same tune whatever the mood, so `performed()`
+made each sentence on its own with a slightly different pace and pitch and
+joined them with pauses (`PAUSES`, `MOODS`). It still sounded read, not
+acted, which is why the game's lines are now made with Chatterbox Turbo.
 
 ### The device's voices
 

@@ -26,8 +26,9 @@ patients for as long as you keep turning up.
 What it isn't yet is in the App Store. That needs Apple's paid developer
 account, which costs money, which junior doctors famously don't have. Until
 then you can play it on a Mac, or put it on your own iPhone or iPad from a
-Mac (see [Play it](#play-it)). Next on the list: voices with more feeling,
-because some of them still deliver bad news like a railway announcement.
+Mac (see [Play it](#play-it)). The voices act now, too. Nobody delivers bad
+news like a railway announcement any more, and the sarcasm arrives sounding
+like sarcasm, which is more than can be said for most consultants.
 
 ## What you'll be doing
 
@@ -588,6 +589,21 @@ much of your life to give it.
   are yours to read, in whatever voice is in your head. The music ducks out
   of the way while anyone speaks. Too slow? Too fast? There's a setting. Too
   honest? No setting for that.
+- They act. Every one of the five thousand-odd lines was directed before it
+  was recorded: flat and slow when Sister Grace is being dry, big and mocking
+  when Zoya is being sarcastic at you, gentle when someone's mother is scared,
+  with a sigh, a chuckle or a gasp where a person would make one. Then every
+  recording was checked by machine for the right words, the right voice, no
+  glitches and a tune that fits the line, and made again if it wasn't. Some
+  were made five times. They're actors now. They have notes.
+- The people you meet first (Mr. Nair in the queue, Leela and little Aarav,
+  and your own family on the phone) were recorded with ElevenLabs, so the
+  first voices you hear sound like people and not like a lift. Your mother
+  now sounds exactly as disappointed about your eating as she is.
+- They say Patil, Pune, paratha, pani puri and laddoos the way an Indian
+  would, not the way a satnav would. Each fix was checked by a machine that
+  listened to the word said both ways, which is more patience than most
+  people have.
 - They say your name. Type one of about seven hundred common names (Sharma,
   Iyer, Fernandes, Kaur, Khan, Das, Wang, most of a college register) and
   Sister Grace says "Dr. Sharma" out loud, mid-sentence, in her own voice,
@@ -663,8 +679,8 @@ much of your life to give it.
   doctor's haircut. It's in Settings, and in [docs/PRIVACY.md](docs/PRIVACY.md)
   for anyone who likes reading these.
 - Acknowledgements, also in Settings: the free software it's built with
-  (Godot, the Kokoro voices, the fonts), every licence they came with, and a
-  thank-you to the night shift.
+  (Godot, the Chatterbox and Kokoro voices, the fonts), every licence they
+  came with, the ElevenLabs credit, and a thank-you to the night shift.
 
 Screenshots of every screen are rebuilt automatically after each change, on
 the [`screenshots` branch](../../tree/screenshots).

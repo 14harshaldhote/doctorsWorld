@@ -61,6 +61,19 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "voices")
 RATE = 24000
+# Which voice makes the clips: "turbo" (tools/act_voice.py, which acts) or
+# "kokoro" (the voice the cast's recordings in tools/voice_refs come from).
+ENGINE = "turbo"
+# What the checker (tools/check_voices.py) needs to know about each clip, and
+# where each word really ends in it, kept between runs. Not part of the game.
+JOBS_FILE = os.path.join(os.path.expanduser("~"), ".cache", "doctorsworld", "voice_jobs.json")
+TIMINGS_FILE = os.path.join(os.path.expanduser("~"), ".cache", "doctorsworld", "voice_timings.json")
+# Every clip a run makes, noted the moment it's made, so a run that stops
+# halfway carries on from where it stopped instead of starting again.
+# Lines recorded with ElevenLabs (tools/voice_eleven/<who>/<first 12 of the
+# sha1 of the line as written>.ogg): played instead of the acting voice's.
+ELEVEN = os.path.join(ROOT, "tools", "voice_eleven")
+MADE_FILE = os.path.join(os.path.expanduser("~"), ".cache", "doctorsworld", "voice_made.jsonl")
 
 # --- The cast's voices -------------------------------------------------------
 # Kokoro voice blends: Indian voices (hf_*, hm_*) give the accent, the others
@@ -302,7 +315,10 @@ def name_bank():
                 continue
             names, _, said = line.partition("|")
             spellings = [name.strip() for name in names.split("/") if name.strip()]
-            found.append(([normalize(name) for name in spellings], said.strip() or spellings[0]))
+            # The acting voice says names better as they're written; the
+            # respellings are for Kokoro.
+            said = spellings[0] if ENGINE == "turbo" else (said.strip() or spellings[0])
+            found.append(([normalize(name) for name in spellings], said))
     return found
 
 
@@ -603,6 +619,37 @@ def trim(samples, keep=0.04):
     return samples[first:last]
 
 
+def close_gaps(samples, longest=1.6, keep=0.8):
+    """Dead air inside a line cut down: any stretch quieter than the voice by
+    40 dB and longer than longest seconds keeps only keep seconds of it (the
+    acting voice now and then stops for two seconds between sentences, which
+    nobody does mid-conversation). Shorter pauses are acting and stay."""
+    frame = int(RATE * 0.02)
+    count = len(samples) // frame
+    if count < 3:
+        return samples
+    rms = np.sqrt(np.mean(samples[:count * frame].reshape(count, frame) ** 2, axis=1))
+    quiet = rms < max(1e-4, rms.max() * 0.01)
+    pieces, at, index = [], 0, 0
+    while index < count:
+        if not quiet[index]:
+            index += 1
+            continue
+        end = index
+        while end < count and quiet[end]:
+            end += 1
+        if index > 0 and end < count and (end - index) * frame > longest * RATE:
+            cut_from = index * frame + int(keep * RATE / 2)
+            cut_to = end * frame - int(keep * RATE / 2)
+            pieces.append(samples[at:cut_from])
+            at = cut_to
+        index = end
+    if not pieces:
+        return samples
+    pieces.append(samples[at:])
+    return np.concatenate(pieces).astype(np.float32)
+
+
 def room(samples):
     """A small hard room: a short faint tail, so voices aren't bone dry."""
     from scipy.signal import fftconvolve
@@ -783,7 +830,81 @@ def encode(samples, path):
     os.replace(path + ".tmp.ogg", path)
 
 
+_eleven_digests = {}
+
+
+def eleven_take(who, text, mood, lead=0.0, tail=0.0):
+    """The ElevenLabs recording of a whole story line, or None. Pieces of a
+    line (numbers, the words around a name) stay with the acting voice."""
+    if mood is None or lead or tail:
+        return None
+    path = os.path.join(ELEVEN, who, hashlib.sha1(text.encode()).hexdigest()[:12] + ".ogg")
+    return path if os.path.exists(path) else None
+
+
+def eleven_digest(path):
+    if path not in _eleven_digests:
+        with open(path, "rb") as file:
+            _eleven_digests[path] = hashlib.sha1(file.read()).hexdigest()
+    return _eleven_digests[path]
+
+
+def decode_take(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(RATE), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype="<f4").copy()
+
+
+def turbo_plan(who, text, mood):
+    """How the acting voice plays a clip: (style, performance, take). Lines
+    are directed (tools/voice_direction.json) or played by their mood; a
+    piece said on its own (a number, the words around one) is said plainly."""
+    import act_voice
+    if mood is None:
+        return "plain", text, int(act_voice.takes().get("%s\t%s" % (who, text), 0))
+    return act_voice.plan_line(who, text, mood)
+
+
+def turbo_clip(who, text, mood, ending):
+    """One clip from the acting voice: float samples and when each word ends
+    (spread by letters; tools/check_voices.py puts in where they really end)."""
+    import act_voice
+    recorded = eleven_take(who, text, mood)
+    if recorded:
+        samples = trim(decode_take(recorded), keep=0.04)
+        if "..." not in text:
+            samples = close_gaps(samples)
+        samples = phone(samples) if VOICES[who].get("phone") else room(samples)
+        samples = level(samples)
+        return samples, word_times(act_voice.words_of(text), round(len(samples) / RATE, 3))
+    style, say, take = turbo_plan(who, text, mood)
+    perform = say.strip()
+    if perform and perform[-1] not in ".?!,;:]":
+        perform += ending
+    samples = trim(act_voice.act(who, perform, style, take), keep=0.04)
+    if "..." not in say:
+        samples = close_gaps(samples)
+    samples = phone(samples) if VOICES[who].get("phone") else room(samples)
+    samples = level(samples)
+    shown = act_voice.words_of(say).replace("{called}", "Doctor")
+    return samples, word_times(shown, round(len(samples) / RATE, 3))
+
+
 def clip_name(who, text, speed, ending, mood=None, lead=0.0, tail=0.0):
+    if ENGINE == "turbo":
+        import act_voice
+        recorded = eleven_take(who, text, mood, lead, tail)
+        if recorded:
+            said = ["eleven", who, eleven_digest(recorded), VOICES[who].get("phone", False), ending]
+            digest = hashlib.sha1(json.dumps(said).encode()).hexdigest()
+            return "%s/%s.ogg" % (who.replace(".", "_"), digest[:12])
+        style, say, take = turbo_plan(who, text, mood)
+        said = ["turbo", act_voice.VERSION, who, act_voice.ref_digest(who), VOICES[who].get("phone", False),
+                style, act_voice.said_text(say), take, ending]
+        if lead or tail:
+            said += ["around a name", round(lead, 3), round(tail, 3)]
+        digest = hashlib.sha1(json.dumps(said).encode()).hexdigest()
+        return "%s/%s.ogg" % (who.replace(".", "_"), digest[:12])
     said = [VOICES[who], spoken(text), round(speed, 3), ending]
     if mood is not None:
         # An acted story line: remade whenever its direction changes.
@@ -802,7 +923,9 @@ def make_clip(job):
     mood = job[5] if len(job) > 5 else None
     lead, tail = (job[6], job[7]) if len(job) > 7 else (0.0, 0.0)
     name = clip_name(*job[1:])
-    if mood is None:
+    if ENGINE == "turbo":
+        samples, words = turbo_clip(who, text, mood, ending)
+    elif mood is None:
         samples = render(model_dir, who, text, speed, ending)
         words = word_times(spoken(text), round(len(samples) / RATE, 3))
     else:
@@ -819,14 +942,23 @@ def make_clip(job):
 def made_before():
     """The clips the last run made that are still on disk, by name."""
     path = os.path.join(OUT, "manifest.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path) as file:
-        old = json.load(file)
+    old = {}
+    if os.path.exists(path):
+        with open(path) as file:
+            old = json.load(file)
     parts = [part for line in old.get("lines", []) for part in line["parts"] + line.get("named", [])
              if "clip" in part]
     parts += [said for numbers_of in old.get("numbers", {}).values() for said in numbers_of.values()]
-    return {part["clip"]: part for part in parts if os.path.exists(os.path.join(OUT, part["clip"]))}
+    found = {part["clip"]: part for part in parts}
+    if os.path.exists(MADE_FILE):
+        with open(MADE_FILE) as file:
+            for row in file:
+                try:
+                    part = json.loads(row)
+                except ValueError:
+                    continue  # the last line of a run that stopped mid-write
+                found[part["clip"]] = part
+    return {name: part for name, part in found.items() if os.path.exists(os.path.join(OUT, name))}
 
 
 def name_said(said, ending):
@@ -842,7 +974,10 @@ def make_name(job):
     """Records one name in one voice, into the cache. Returns its path."""
     model_dir, who, said, ending = job
     path = name_cache_path(who, said, ending)
-    samples, words = performed(model_dir, who, name_said(said, ending), "")
+    if ENGINE == "turbo":
+        samples, words = turbo_clip(who, name_said(said, ending), "", ending)
+    else:
+        samples, words = performed(model_dir, who, name_said(said, ending), "")
     os.makedirs(NAME_CACHE, exist_ok=True)
     np.savez(path + ".tmp.npz", samples=samples, words=np.asarray(words, dtype=np.float32))
     os.replace(path + ".tmp.npz", path)
@@ -972,14 +1107,101 @@ def plan(model_dir, only):
     return lines, numbers, voices, skipped
 
 
+def write_jobs(jobs, keep_others=False):
+    """What the checker needs for each clip of the acting voice: who says
+    it, what is shown, what was performed and how. A run of only some
+    characters keeps everyone else's."""
+    import act_voice
+    found = {}
+    if keep_others and os.path.exists(JOBS_FILE):
+        with open(JOBS_FILE) as file:
+            found = json.load(file)
+    for name, job in jobs.items():
+        who, text, _speed, ending = job[1:5]
+        mood = job[5] if len(job) > 5 else None
+        if eleven_take(who, text, mood, *(job[6:8] if len(job) > 7 else ())):
+            style, say, take = "eleven", text, 0
+        else:
+            style, say, take = turbo_plan(who, text, mood)
+        found[name] = {"who": who, "text": text, "say": say, "style": style, "take": take,
+                       "mood": mood, "piece": mood is None or len(job) > 7}
+    os.makedirs(os.path.dirname(JOBS_FILE), exist_ok=True)
+    with open(JOBS_FILE + ".tmp", "w") as file:
+        json.dump(found, file)
+    os.replace(JOBS_FILE + ".tmp", JOBS_FILE)
+
+
+def build_refs(model_dir, only):
+    """Each character's voice sample for the acting voice to copy
+    (tools/voice_refs/<who>.ogg): about twelve seconds of their own calm
+    lines in their Kokoro voice, plain, with no room, phone or acting."""
+    lines, _numbers, _voices, _skipped = plan(model_dir, only)
+    by_who = {}
+    for who, _key, specs, _named in lines:
+        spec = specs[0]
+        if isinstance(spec, tuple) and len(spec) == 6:
+            by_who.setdefault(who, []).append((spec[2], spec[5] or ""))
+    folder = os.path.join(ROOT, "tools", "voice_refs")
+    os.makedirs(folder, exist_ok=True)
+    for who in sorted(VOICES):
+        if who == PLAYER or (only and who not in only) or who not in by_who:
+            continue
+        said_lines = [(text, mood) for text, mood in by_who[who] if "{" not in text and not re.search(r"\d", text)]
+        said_lines = said_lines or [(text, mood) for text, mood in by_who[who] if "{" not in text]
+        def rank(item):
+            text, mood = item
+            calm = {"": 0, "calm": 0, "focused": 1, "happy": 2}.get(mood, 3)
+            return (calm, 0 if 30 <= len(text) <= 160 else 1, -len(text), text)
+        said_lines.sort(key=rank)
+        pieces, total = [], 0.0
+        while total < 11.0 and said_lines:
+            for text, _mood in said_lines:
+                said = spoken(text)
+                if said and said[-1] not in ".?!":
+                    said += "."
+                samples = trim(say(model_dir, who, said, VOICES[who]["speed"]), keep=0.03)
+                if VOICES[who].get("child"):
+                    samples = child(samples)
+                pieces += [samples, np.zeros(int(RATE * 0.3), dtype=np.float32)]
+                total += len(samples) / RATE + 0.3
+                if total >= 11.0:
+                    break
+        samples = level(np.concatenate(pieces))
+        pcm = (np.clip(samples, -1, 1) * 32767).astype("<i2").tobytes()
+        path = os.path.join(folder, "%s.ogg" % who)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-",
+                        "-c:a", "libvorbis", "-q:a", "6", path + ".tmp.ogg"], input=pcm, check=True)
+        os.replace(path + ".tmp.ogg", path)
+        print("voice sample: %s, %.1f s" % (who, total), flush=True)
+
+
 def main():
+    global ENGINE
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--model", required=True, help="folder with kokoro-v1.0.onnx and voices-v1.0.bin")
-    parser.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
+    parser.add_argument("--engine", choices=("turbo", "kokoro"), default="turbo",
+                        help="turbo: the acting voice (tools/act_voice.py); kokoro: the old voice")
+    parser.add_argument("--model", default="", help="kokoro only: folder with kokoro-v1.0.onnx and voices-v1.0.bin")
+    parser.add_argument("--jobs", type=int, default=0, help="workers side by side (turbo: 2, kokoro: every core)")
     parser.add_argument("--only", default="", help="comma list of cast ids to remake")
     parser.add_argument("--sample", nargs=2, metavar=("WHO", "TEXT"), help="write one line to sample.ogg")
     parser.add_argument("--mood", default=None, help="with --sample: act the line in this mood")
+    parser.add_argument("--refs", action="store_true",
+                        help="kokoro only: record each character's voice sample into tools/voice_refs")
     args = parser.parse_args()
+    ENGINE = args.engine
+    if ENGINE == "kokoro" and not args.model:
+        parser.error("--engine kokoro needs --model")
+    if args.refs and ENGINE != "kokoro":
+        parser.error("--refs records the Kokoro voices: add --engine kokoro --model DIR")
+    args.jobs = args.jobs or (2 if ENGINE == "turbo" else os.cpu_count() or 2)
+    if args.refs:
+        build_refs(args.model, set(filter(None, args.only.split(","))))
+        return
+    if args.sample and ENGINE == "turbo":
+        who, text = args.sample
+        encode(turbo_clip(who, text, args.mood or "", ".")[0], os.path.join(os.getcwd(), "sample.ogg"))
+        print("wrote sample.ogg")
+        return
     if args.sample:
         who, text = args.sample
         if args.mood is None:
@@ -1002,20 +1224,36 @@ def main():
     print("%d lines, %d clips (%d numbers), %d lines left to the phone's voice" % (
         len(lines), len(jobs), sum(len(v) for v in numbers.values()), len(skipped)))
     made = {name: part for name, part in made_before().items() if name in jobs}
-    todo = [job for name, job in jobs.items() if name not in made]
+    # One character after another, so the voice keeps what it copies.
+    todo = sorted((job for name, job in jobs.items() if name not in made), key=lambda job: job[1])
+    if ENGINE == "turbo":
+        write_jobs(jobs, keep_others=bool(only))
     print("%d clips already made, %d to make" % (len(made), len(todo)), flush=True)
     bank = [] if only else name_bank()
     names_todo = [(args.model, who, said, ending) for _keys, said in bank for who, ending in voices
                   if not os.path.exists(name_cache_path(who, said, ending))]
     print("%d names in %d voices, %d recordings to make" % (len(bank), len(voices), len(names_todo)), flush=True)
-    with multiprocessing.Pool(args.jobs) as pool:
+    os.makedirs(os.path.dirname(MADE_FILE), exist_ok=True)
+    # Each worker is replaced after a while: the voice model's memory creeps
+    # up as it goes, and two of them share an ordinary computer's memory.
+    with multiprocessing.Pool(args.jobs, maxtasksperchild=50 if ENGINE == "turbo" else None) as pool, \
+            open(MADE_FILE, "a") as journal:
         for count, (name, info) in enumerate(pool.imap_unordered(make_clip, todo, chunksize=4), 1):
             made[name] = info
+            journal.write(json.dumps(info) + "\n")
+            journal.flush()
             if count % 100 == 0:
                 print("  %d / %d" % (count, len(todo)), flush=True)
         for count, _path in enumerate(pool.imap_unordered(make_name, names_todo, chunksize=8), 1):
             if count % 500 == 0:
                 print("  names %d / %d" % (count, len(names_todo)), flush=True)
+    if ENGINE == "turbo" and os.path.exists(TIMINGS_FILE):
+        # Where each word really ends, as the checker heard it.
+        with open(TIMINGS_FILE) as file:
+            timings = json.load(file)
+        for name, info in made.items():
+            if name in timings and len(timings[name]) == len(info["words"]):
+                info["words"] = timings[name]
     manifest = {"format": 1, "lines": [], "numbers": {}, "names": {}}
     for who, key, specs, named in lines:
         parts = [spec if isinstance(spec, dict) else made[clip_name(*spec[1:])] for spec in specs]
