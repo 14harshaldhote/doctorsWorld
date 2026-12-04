@@ -55,8 +55,9 @@ const THANKS := [
 			+ "licences, are on the next two pages.",
 		"The voices were performed for this game with Chatterbox Turbo, an open voice model by Resemble AI (MIT " \
 			+ "licence). Each character's voice began as a sample made with Kokoro, an open voice model by hexgrad " \
-			+ "(Apache License 2.0), run with kokoro-onnx by thewh1teagle (MIT licence). Mr. Nair, Leela, Aarav " \
-			+ "and the doctor's family were voiced with ElevenLabs (elevenlabs.io).",
+			+ "(Apache License 2.0), run with kokoro-onnx by thewh1teagle (MIT licence). Mr. Nair, Leela, Aarav, " \
+			+ "the doctor's family, Nurse Neha, Dr. Bose, Maria and Peter Fernandes, Rubina Ali, the three " \
+			+ "relatives with a complaint and a boy in casualty were voiced with ElevenLabs (elevenlabs.io).",
 		"The fonts are Fredoka, copyright 2016 The Fredoka Project Authors, and Nunito, copyright 2014 The Nunito " \
 			+ "Project Authors, both under the SIL Open Font License 1.1 (on the licence page).",
 		"The music, sound effects, characters, rooms and story were made for Doctors World."]],

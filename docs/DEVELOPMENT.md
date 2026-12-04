@@ -667,16 +667,44 @@ another take (a different performance of the same direction,
 `tools/voice_takes.json`), up to five. The very few lines whose every take
 the transcriber mishears the same way though a second listener (SenseVoice)
 and the sense say it's right ("trimmed to size" heard as "trim to size")
-are listed with what it hears in `tools/voice_heard_ok.json`.
+are listed with what it hears in `tools/voice_heard_ok.json` (for the
+ElevenLabs ones, its phonemes were read back with a second model).
+
+A character whose lines all land on the same tune still sounds like a
+machine when each line passes on its own. `tools/pick_takes.py` measures
+the tune of each whole line (four words or more) and how alike it is to the
+rest of that character's lines; for the most alike it tries a few more
+takes and keeps the one least like the rest that is no flatter and passes
+the checker, as take 11 or more in `tools/voice_takes.json`. Fifteen
+characters went through it (Tom, Sethi, Rao, Zoya, Farida, Deepa, the Dean,
+Gomes, Mehra, Raju, Sinha and the patient voices `pf_mid_sharp`,
+`pm_old_gruff`, `pm_mid_warm`, `pm_mid_sharp`), and about 430 lines took a
+livelier take.
+
+The full Chatterbox model (also MIT, same author) has an emotion dial that
+Turbo lacks. The characters in `FULL` (in `tools/act_voice.py`) are acted by
+it, with `DIAL` setting how far each style turns the dial; only their whole
+story lines of six words or more, since it mumbles very short ones
+("Breathing." came out as two made-up words). It is about six times slower
+and makes no sighs or chuckles, so it is only for characters it clearly
+suits. Its clips are named apart from Turbo's, so moving a character
+remakes their lines.
 
 Some characters' whole story lines are recorded with ElevenLabs instead:
 Mr. Nair, Leela and Aarav Thomas, and the doctor's family (Mum, Dad, Anu),
-the first voices a player hears at length. A recording sits in
+the first voices a player hears at length; and the voices that stayed
+samey after the acting pass: Neha (all 131 lines, so a theatre scene never
+switches voice halfway), Dr. Bose, Maria and Peter Fernandes, Rubina Ali,
+the three complaint relatives (relative_a, relative_b, relative_c) and the
+casualty boy. A recording sits in
 `tools/voice_eleven/<who>/<first 12 of the sha1 of the line as written>.ogg`
 and `make_voices.py` plays it in place of the acting voice's take (same
 trim, room and level); pieces (numbers, the words around a name) stay with
 the acting voice. They were recorded several lines at a time and cut at
-the pauses between lines, every cut heard again on its own. The checker
+the pauses between lines (where ElevenLabs gives its own word times, the
+cut goes in the longest quiet stretch just before the next line's first
+word; otherwise Whisper's word times place it), every cut heard again on
+its own. The checker
 holds them to everything but the likeness (they are a different voice from
 the Kokoro sample), and never retakes one: a failure is listed for a person
 to listen to. The About screen credits ElevenLabs.
@@ -744,6 +772,7 @@ python3 tools/make_voices.py                  # ...made here; check again until 
 python3 tools/check_voices.py --rejudge       # after changing the rules: judge the words again from what was heard
 python3 tools/check_voices.py --again         # and listen again to whatever fails now
 python3 tools/make_voices.py --only iyer      # one character again
+python3 tools/pick_takes.py tom,sethi         # livelier takes for samey characters; then make and check again
 python3 tools/make_voices.py --sample iyer "A line to try." --mood happy
 python3 tools/make_voices.py --engine kokoro --model DIR --refs   # remake the cast's recordings
 godot --headless --path . --import

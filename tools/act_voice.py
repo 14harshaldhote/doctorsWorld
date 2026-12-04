@@ -294,6 +294,67 @@ def conds(who, style):
     return _conds[key]
 
 
+# Characters acted by the full Chatterbox model (also MIT) instead of Turbo.
+# The full model has an emotion dial, which Turbo lacks: in a side-by-side
+# test it gave Priya a tune that changes from line to line the way a
+# person's does, and said words Turbo got wrong ("blood thinners", "lend").
+# It is about six times slower and makes no sighs or chuckles, so it acts
+# only the characters it clearly suits, and only their whole story lines of
+# a few words or more: the pieces said around a name or a number stay with
+# Turbo.
+FULL = set()
+FULL_VERSION = 1
+# It mumbles very short lines ("Breathing." came out as two made-up words),
+# so lines shorter than this many words stay with Turbo.
+FULL_MIN_WORDS = 6
+# How far each style turns the dial: (exaggeration, cfg_weight). More
+# exaggeration is a bigger performance; a lower cfg_weight lets it run freer.
+DIAL = {"plain": (0.55, 0.5), "dry": (0.6, 0.45), "lively": (0.85, 0.35), "mock": (0.95, 0.3),
+        "soft": (0.45, 0.5), "tired": (0.4, 0.5)}
+_full = None
+_full_conds = {}
+
+
+def full_model():
+    global _full
+    if _full is None:
+        import torch
+        torch.set_num_threads(int(os.environ.get("VOICE_THREADS", "2")))
+        from chatterbox.tts import ChatterboxTTS
+        _full = ChatterboxTTS.from_pretrained(device="cpu")
+    return _full
+
+
+def full_conds(who, style):
+    """What the full model copies for a character in a style, dial set."""
+    key = (who, style)
+    if key not in _full_conds:
+        if len(_full_conds) >= 12:
+            del _full_conds[next(iter(_full_conds))]
+        import torch
+        voice = full_model()
+        with torch.inference_mode():
+            voice.prepare_conditionals(ref_for(who, style), exaggeration=DIAL[style][0])
+        _full_conds[key] = voice.conds
+    return _full_conds[key]
+
+
+def act_full(who, say, style, take=0):
+    """One performance by the full model: float samples at 24 kHz. It reads
+    the words only, so the sounds in brackets are left out."""
+    import torch
+    voice = full_model()
+    voice.conds = full_conds(who, style)
+    torch.manual_seed(seed(who, say, style, take))
+    text = said_text(words_of(say))
+    if text and text[-1] not in ".?!,;:":
+        text += "."
+    exaggeration, cfg_weight = DIAL[style]
+    with torch.inference_mode():
+        wav = voice.generate(text, exaggeration=exaggeration, cfg_weight=cfg_weight)
+    return wav.squeeze(0).float().numpy().astype(np.float32)
+
+
 def seed(*key):
     return int.from_bytes(hashlib.sha1(json.dumps(key).encode()).digest()[:4], "big")
 

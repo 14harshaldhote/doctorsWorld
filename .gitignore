@@ -10,3 +10,6 @@ shots/
 # macOS
 .DS_Store
 __pycache__/
+
+# Locks the voice tools take while two of them run
+tools/*.lock

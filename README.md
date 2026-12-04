@@ -600,6 +600,12 @@ much of your life to give it.
   and your own family on the phone) were recorded with ElevenLabs, so the
   first voices you hear sound like people and not like a lift. Your mother
   now sounds exactly as disappointed about your eating as she is.
+- So were the ones who still sounded like a bus announcement: Nurse Neha
+  (every count, every "Are you sure, Doctor?", every eye-roll you can hear),
+  Dr. Bose, the Fernandes siblings fighting over their father, Rubina Ali,
+  the three relatives who have spoken to a lawyer, and a small boy who wants
+  to know if you're scared of blood too. Neha now sounds like she has
+  counted your swabs and found you wanting.
 - They say Patil, Pune, paratha, pani puri and laddoos the way an Indian
   would, not the way a satnav would. Each fix was checked by a machine that
   listened to the word said both ways, which is more patience than most

@@ -865,9 +865,19 @@ def turbo_plan(who, text, mood):
     return act_voice.plan_line(who, text, mood)
 
 
-def turbo_clip(who, text, mood, ending):
+def by_full_model(who, say, mood, lead=0.0, tail=0.0, whole=True):
+    """Whether the full Chatterbox model (act_voice.FULL) acts a clip: only
+    its characters' whole story lines of a few words or more, never a piece
+    or a name. say: the line as performed."""
+    import act_voice
+    return (whole and who in act_voice.FULL and mood is not None and not lead and not tail
+            and len(act_voice.words_of(say).split()) >= act_voice.FULL_MIN_WORDS)
+
+
+def turbo_clip(who, text, mood, ending, whole=True):
     """One clip from the acting voice: float samples and when each word ends
-    (spread by letters; tools/check_voices.py puts in where they really end)."""
+    (spread by letters; tools/check_voices.py puts in where they really end).
+    whole: a line said on its own, not a piece of one or a name."""
     import act_voice
     recorded = eleven_take(who, text, mood)
     if recorded:
@@ -881,7 +891,8 @@ def turbo_clip(who, text, mood, ending):
     perform = say.strip()
     if perform and perform[-1] not in ".?!,;:]":
         perform += ending
-    samples = trim(act_voice.act(who, perform, style, take), keep=0.04)
+    acting = act_voice.act_full if by_full_model(who, say, mood, whole=whole) else act_voice.act
+    samples = trim(acting(who, perform, style, take), keep=0.04)
     if "..." not in say:
         samples = close_gaps(samples)
     samples = phone(samples) if VOICES[who].get("phone") else room(samples)
@@ -890,7 +901,7 @@ def turbo_clip(who, text, mood, ending):
     return samples, word_times(shown, round(len(samples) / RATE, 3))
 
 
-def clip_name(who, text, speed, ending, mood=None, lead=0.0, tail=0.0):
+def clip_name(who, text, speed, ending, mood=None, lead=0.0, tail=0.0, whole=True):
     if ENGINE == "turbo":
         import act_voice
         recorded = eleven_take(who, text, mood, lead, tail)
@@ -901,6 +912,8 @@ def clip_name(who, text, speed, ending, mood=None, lead=0.0, tail=0.0):
         style, say, take = turbo_plan(who, text, mood)
         said = ["turbo", act_voice.VERSION, who, act_voice.ref_digest(who), VOICES[who].get("phone", False),
                 style, act_voice.said_text(say), take, ending]
+        if by_full_model(who, say, mood, lead, tail, whole):
+            said = ["full", act_voice.FULL_VERSION, act_voice.DIAL[style]] + said[2:]
         if lead or tail:
             said += ["around a name", round(lead, 3), round(tail, 3)]
         digest = hashlib.sha1(json.dumps(said).encode()).hexdigest()
@@ -924,7 +937,7 @@ def make_clip(job):
     lead, tail = (job[6], job[7]) if len(job) > 7 else (0.0, 0.0)
     name = clip_name(*job[1:])
     if ENGINE == "turbo":
-        samples, words = turbo_clip(who, text, mood, ending)
+        samples, words = turbo_clip(who, text, mood, ending, whole=not (lead or tail))
     elif mood is None:
         samples = render(model_dir, who, text, speed, ending)
         words = word_times(spoken(text), round(len(samples) / RATE, 3))
@@ -967,7 +980,8 @@ def name_said(said, ending):
 
 
 def name_cache_path(who, said, ending):
-    return os.path.join(NAME_CACHE, clip_name(who, name_said(said, ending), 1.0, ending, "").replace("/", "_") + ".npz")
+    return os.path.join(NAME_CACHE, clip_name(who, name_said(said, ending), 1.0, ending, "", whole=False).replace("/", "_")
+                        + ".npz")
 
 
 def make_name(job):
@@ -975,7 +989,7 @@ def make_name(job):
     model_dir, who, said, ending = job
     path = name_cache_path(who, said, ending)
     if ENGINE == "turbo":
-        samples, words = turbo_clip(who, name_said(said, ending), "", ending)
+        samples, words = turbo_clip(who, name_said(said, ending), "", ending, whole=False)
     else:
         samples, words = performed(model_dir, who, name_said(said, ending), "")
     os.makedirs(NAME_CACHE, exist_ok=True)
@@ -1125,6 +1139,8 @@ def write_jobs(jobs, keep_others=False):
             style, say, take = turbo_plan(who, text, mood)
         found[name] = {"who": who, "text": text, "say": say, "style": style, "take": take,
                        "mood": mood, "piece": mood is None or len(job) > 7}
+        if style != "eleven" and by_full_model(who, say, mood, *(job[6:8] if len(job) > 7 else ())):
+            found[name]["model"] = "full"
     os.makedirs(os.path.dirname(JOBS_FILE), exist_ok=True)
     with open(JOBS_FILE + ".tmp", "w") as file:
         json.dump(found, file)
