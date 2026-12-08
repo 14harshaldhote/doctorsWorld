@@ -85,6 +85,30 @@ func test_names_are_cleaned_and_addressed_properly() -> void:
 	expect_equal(profile.called(), "Doctor")
 
 
+func test_a_name_with_part_of_the_sample_name_is_looked_over_once() -> void:
+	var profile := PlayerProfile.new()
+	expect(profile.name_checked, "a new career types its own name")
+	profile.created = true
+	profile.name_checked = false
+	for name: String in ["Neha Verma", "Asha Verma", "asha", "Rohini VERMA"]:
+		profile.name = name
+		expect(profile.needs_name_check(), "%s still has part of the sample name" % name)
+	for name: String in ["Neha", "Neha Sharma", "Vermani Rao", "Natasha"]:
+		profile.name = name
+		expect(not profile.needs_name_check(), "%s is the player's own" % name)
+	profile.name = "Neha Verma"
+	var loaded := PlayerProfile.from_dict(profile.to_dict())
+	expect(loaded.needs_name_check(), "an old save without the mark is asked")
+	profile.name_checked = true
+	loaded = PlayerProfile.from_dict(profile.to_dict())
+	expect(loaded.name_checked and not loaded.needs_name_check(), "the mark is saved")
+	var old_save := profile.to_dict()
+	old_save.erase("name_checked")
+	expect(PlayerProfile.from_dict(old_save).needs_name_check(), "a save from before the mark is asked once")
+	var unstarted := PlayerProfile.from_dict({"name": "Asha Verma"})
+	expect(not unstarted.needs_name_check(), "a career not started yet is never asked")
+
+
 func test_level_comes_from_xp_but_rank_from_promotion() -> void:
 	var profile := PlayerProfile.new()
 	expect_equal(profile.level(), 1)

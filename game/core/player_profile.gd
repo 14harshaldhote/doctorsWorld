@@ -11,6 +11,11 @@ var name := DEFAULT_NAME:
 		name = clean_name(value)
 ## "first" for Dr. Asha, "last" for Dr. Verma.
 var address_form := "last"
+## False only for a career from a save made before 1.22.0 whose name the
+## player has not looked over since. Before 1.18.1 the name box started with
+## the sample name filled in, so such a career can still carry part of it
+## ("Neha Verma"); see needs_name_check. A new career types its own name.
+var name_checked := true
 var avatar := AvatarConfig.new()
 var total_xp := 0
 var day := 1
@@ -53,6 +58,8 @@ var patients: Array = []
 var wall: Array = []
 
 const DAY_START := 7 * 60
+## The words of the sample name, which old versions put in the name box.
+const SAMPLE_WORDS := ["asha", "verma"]
 ## What a day keeps in the morning snapshot.
 const MORNING_KEYS := ["total_xp", "minutes", "relationships", "flags", "skills", "rank", "counters", "patients",
 	"wall"]
@@ -74,6 +81,19 @@ func first_name() -> String:
 func last_name() -> String:
 	var parts := name.split(" ", false)
 	return parts[parts.size() - 1] if parts.size() > 0 else "Doctor"
+
+
+## True for a career whose name still has a word of the sample name in it
+## and that the player has not looked over since: the name box of an old
+## version started as "Asha Verma", and typing over half of it left the
+## other half in ("Dr. Neha Verma" on the badge, "Dr. Verma" in the wards).
+func needs_name_check() -> bool:
+	if name_checked or not created:
+		return false
+	for word in name.to_lower().split(" ", false):
+		if word in SAMPLE_WORDS:
+			return true
+	return false
 
 
 ## "Dr. Asha Verma", or "Dr. Doctor" never: an empty name reads "Doctor".
@@ -175,6 +195,7 @@ func to_dict() -> Dictionary:
 	return {
 		"name": name,
 		"address_form": address_form,
+		"name_checked": name_checked,
 		"avatar": avatar.to_dict(),
 		"total_xp": total_xp,
 		"day": day,
@@ -203,6 +224,8 @@ static func from_dict(data: Variant) -> PlayerProfile:
 		profile.name = data["name"]
 	if data.get("address_form") in ["first", "last"]:
 		profile.address_form = data["address_form"]
+	# Saves from before 1.22.0 have no mark: their name is looked over once.
+	profile.name_checked = typeof(data.get("name_checked")) == TYPE_BOOL and data["name_checked"]
 	profile.avatar = AvatarConfig.from_dict(data.get("avatar"))
 	var xp: Variant = data.get("total_xp")
 	if typeof(xp) in [TYPE_INT, TYPE_FLOAT] and float(xp) >= 0.0:

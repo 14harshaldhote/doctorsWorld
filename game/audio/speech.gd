@@ -70,6 +70,9 @@ static var enabled := true
 ## asked for here, read aloud or not: "who\ttext" keys.
 static var listening := false
 static var heard := {}
+## True while a check notes every line said (into heard) as players hear
+## them: the name where the voice can say it, else "Doctor" (tools/name_audit.gd).
+static var noting := false
 static var _pools := {}
 static var _picked := {}
 static var _next_id := 0
@@ -133,7 +136,7 @@ static func say(text: String, who: String, on_start: Callable = Callable(), on_w
 		on_done: Callable = Callable()) -> int:
 	if who == PLAYER:
 		return 0
-	if listening:
+	if listening or noting:
 		heard[who + "\t" + text] = true
 	if not allowed():
 		return 0

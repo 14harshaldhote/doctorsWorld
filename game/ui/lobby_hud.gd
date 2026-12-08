@@ -346,8 +346,8 @@ func _build_menu() -> void:
 	var column := UiKit.vbox(10)
 	_menu.add_child(column)
 	column.add_child(UiKit.heading("Paused", 20))
-	for entry: Array in [["Back to work", "resume", true], ["Change my look", "look", false],
-			["Settings", "settings", false], ["Title screen", "title", false]]:
+	for entry: Array in [["Back to work", "resume", true], ["Change my name", "name", false],
+			["Change my look", "look", false], ["Settings", "settings", false], ["Title screen", "title", false]]:
 		var button := UiKit.primary_button(entry[0], 46, 16) if entry[2] else UiKit.ghost_button(entry[0], 46, 16)
 		button.name = str(entry[1]).capitalize()
 		button.pressed.connect(_on_menu_choice.bind(entry[1]))

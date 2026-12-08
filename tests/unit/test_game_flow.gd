@@ -88,6 +88,8 @@ func test_a_new_career_starts_with_an_empty_name_box() -> void:
 	naming._on_name_changed(naming.name_field.text)
 	naming._on_next()
 	expect_equal(main.profile.called(), "Dr. Meera")
+	expect(main.profile.name_checked and not main.profile.needs_name_check(),
+		"a name typed by the player is never questioned, even one with Verma in it")
 	(main.screen as AvatarCreator).back_pressed.emit()
 	naming = main.screen as NameScreen
 	expect_equal(naming.name_field.text, "Meera Verma", "back from the look keeps what was typed")
@@ -122,8 +124,93 @@ func test_continue_and_the_pause_menu() -> void:
 	expect(main.screen is AvatarCreator, "change my look opens the creator")
 	(main.screen as AvatarCreator).back_pressed.emit()
 	expect(main.screen is Lobby, "back from editing returns to the hospital")
+	(main.screen as Lobby).menu_choice.emit("name")
+	var naming := main.screen as NameScreen
+	expect(naming != null and naming.editing, "change my name opens the name box")
+	expect_equal(naming.name_field.text, "Kiran Rao", "with the name as it is")
+	expect_equal(naming.next_button.text, "Save my name")
+	expect(naming.find_child("SampleNote", true, false) == null, "no note about the sample name for a name of one's own")
+	naming.name_field.text = "Kiran Mehta"
+	naming._on_name_changed(naming.name_field.text)
+	naming._on_form_picked("last")
+	naming._on_next()
+	expect(main.screen is Lobby, "saving the name returns to the hospital")
+	expect_equal(main.profile.called(), "Dr. Mehta")
+	expect_equal((SaveStore.new(SAVE).load_or_start()["profile"] as PlayerProfile).name, "Kiran Mehta", "and it is saved")
+	expect(_texts(main).has("Dr. Kiran Mehta"), "the corner of the screen shows the new name")
+	(main.screen as Lobby).menu_choice.emit("name")
+	(main.screen as NameScreen).back_pressed.emit()
+	expect(main.screen is Lobby and main.profile.name == "Kiran Mehta", "back changes nothing")
 	(main.screen as Lobby).menu_choice.emit("title")
 	expect(main.screen is TitleScreen, "title screen from the menu")
+	_clear()
+
+
+func _texts(node: Node) -> PackedStringArray:
+	var found := PackedStringArray()
+	for label in node.find_children("*", "Label", true, false):
+		found.append((label as Label).text)
+	return found
+
+
+func _old_career(main: Main, name: String) -> void:
+	main.profile.name = name
+	main.profile.address_form = "first"
+	main.profile.created = true
+	main.profile.opening_seen = true
+	main.profile.set_flag("met_iyer")
+	# As a save from before 1.22.0 loads: not looked over yet.
+	main.profile.name_checked = false
+	main._save()
+	main.show_title()
+
+
+func test_an_old_career_with_half_the_sample_name_is_asked_once() -> void:
+	# Before 1.18.1 the box started as "Asha Verma": typing over "Asha" left
+	# "Neha Verma", so the badge said Verma though the player typed Neha.
+	var main := _main()
+	_old_career(main, "Neha Verma")
+	(main.screen as TitleScreen).continue_pressed.emit()
+	var naming := main.screen as NameScreen
+	expect(naming != null and naming.editing, "continue first shows the name to look over")
+	expect_equal(naming.name_field.text, "Neha Verma")
+	expect(naming.find_child("SampleNote", true, false) != null, "with a word on why")
+	naming.name_field.text = "Neha"
+	naming._on_name_changed(naming.name_field.text)
+	naming._on_next()
+	expect(main.screen is Lobby, "then the hospital")
+	expect_equal(main.profile.full_title(), "Dr. Neha")
+	expect_equal(main.profile.called(), "Dr. Neha")
+	expect(not _texts(main).has("Dr. Neha Verma"), "no Verma left on screen")
+	main.show_title()
+	(main.screen as TitleScreen).continue_pressed.emit()
+	expect(main.screen is Lobby, "asked only once")
+	var saved: PlayerProfile = SaveStore.new(SAVE).load_or_start()["profile"]
+	expect(saved.name == "Neha" and saved.name_checked, "the new name and the mark are saved")
+	_clear()
+
+
+func test_keeping_a_name_with_verma_in_it_is_not_asked_again() -> void:
+	var main := _main()
+	_old_career(main, "Rohini Verma")
+	(main.screen as TitleScreen).continue_pressed.emit()
+	var naming := main.screen as NameScreen
+	expect(naming != null, "asked")
+	expect_equal((naming.find_child("Back", true, false) as Button).text, "Keep it as it is")
+	naming.back_pressed.emit()
+	expect(main.screen is Lobby, "keeping it goes to the hospital")
+	expect_equal(main.profile.name, "Rohini Verma", "the name stays")
+	main.show_title()
+	(main.screen as TitleScreen).continue_pressed.emit()
+	expect(main.screen is Lobby, "and it is not asked again")
+	_clear()
+
+
+func test_an_old_career_with_its_own_name_is_never_asked() -> void:
+	var main := _main()
+	_old_career(main, "Neha Sharma")
+	(main.screen as TitleScreen).continue_pressed.emit()
+	expect(main.screen is Lobby, "straight to the hospital")
 	_clear()
 
 

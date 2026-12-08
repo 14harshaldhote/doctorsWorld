@@ -51,6 +51,12 @@ func _run() -> void:
 	var doctor := sample_profile()
 	await _shot("01-title", TitleScreen.new(doctor))
 	await _shot("02-name", NameScreen.new(doctor))
+	# A career from before 1.18.1 whose name kept half the sample one.
+	var old_save := sample_profile()
+	old_save.name = "Neha Verma"
+	old_save.created = true
+	old_save.name_checked = false
+	await _shot("02b-name-check", NameScreen.new(old_save, true))
 	for tab_name in AvatarCreator.TABS:
 		var creator := AvatarCreator.new(doctor)
 		await _shot("03-creator-%s" % tab_name.to_lower(), creator, func() -> void:
@@ -198,6 +204,10 @@ func _ward_shots() -> void:
 	# Stage 6: the settings, the largest text and the colour-blind-safe monitor.
 	var settings_title := TitleScreen.new(sample_profile())
 	await _shot("52-settings", settings_title, func() -> void: settings_title.open_settings())
+	var menu := Lobby.new(sample_profile_at_work())
+	await _shot("53b-pause-menu", menu, func() -> void:
+		menu.stage_for_screenshot("walk")
+		menu.hud._on_corner_button("Menu"))
 	var paused := Lobby.new(sample_profile_at_work())
 	await _shot("53-settings-paused", paused, func() -> void:
 		paused.stage_for_screenshot("walk")

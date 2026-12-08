@@ -54,7 +54,8 @@ const THANKS := [
 			+ "Juan Linietsky and Ariel Manzur. MIT licence, below. The parts Godot is built from, and their " \
 			+ "licences, are on the next two pages.",
 		"The voices were performed for this game with Chatterbox Turbo, an open voice model by Resemble AI (MIT " \
-			+ "licence). Each character's voice began as a sample made with Kokoro, an open voice model by hexgrad " \
+			+ "licence); Sister Priya with the full Chatterbox model, by the same makers under the same licence. " \
+			+ "Each character's voice began as a sample made with Kokoro, an open voice model by hexgrad " \
 			+ "(Apache License 2.0), run with kokoro-onnx by thewh1teagle (MIT licence). Mr. Nair, Leela, Aarav, " \
 			+ "the doctor's family, Nurse Neha, Dr. Bose, Maria and Peter Fernandes, Rubina Ali, the three " \
 			+ "relatives with a complaint and a boy in casualty were voiced with ElevenLabs (elevenlabs.io).",

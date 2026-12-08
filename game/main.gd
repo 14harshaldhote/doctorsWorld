@@ -133,11 +133,24 @@ func _on_new_career() -> void:
 	show_name()
 
 
-func show_name() -> void:
-	var naming := NameScreen.new(profile)
-	naming.back_pressed.connect(show_title)
-	naming.next_pressed.connect(show_creator.bind(false))
+## editing is true when changing the name of a career under way (the pause
+## menu, or a name an old version half filled in): both buttons go back to
+## the hospital, and the name counts as looked over either way.
+func show_name(editing: bool = false) -> void:
+	var naming := NameScreen.new(profile, editing)
+	if editing:
+		naming.back_pressed.connect(_on_name_done)
+		naming.next_pressed.connect(_on_name_done)
+	else:
+		naming.back_pressed.connect(show_title)
+		naming.next_pressed.connect(show_creator.bind(false))
 	_swap(naming)
+
+
+func _on_name_done() -> void:
+	profile.name_checked = true
+	_save()
+	show_hospital()
 
 
 ## editing is true when changing the look from the pause menu.
@@ -174,6 +187,10 @@ func _on_opening_finished(_skipped: bool) -> void:
 ## and the review that makes them a Junior Resident, then (Day 9, eight
 ## months later) the Junior Resident's operations, up to Senior Resident.
 func show_hospital() -> void:
+	if profile.needs_name_check():
+		# A career from before 1.18.1 whose name kept part of the sample one.
+		show_name(true)
+		return
 	if not profile.opening_seen:
 		show_opening()
 		return
@@ -342,6 +359,8 @@ func _on_menu_choice(choice: String) -> void:
 	match choice:
 		"look":
 			show_creator(true)
+		"name":
+			show_name(true)
 		"title":
 			show_title()
 		"save":

@@ -1,12 +1,16 @@
 class_name NameScreen
 extends Control
 ## Step 1 of a new career: the doctor's name and how people address them,
-## with a live preview of the coat badge.
+## with a live preview of the coat badge. Also opened later (editing) to
+## change the name from the pause menu, or to look over a name that an old
+## version half filled in with the sample name (PlayerProfile.needs_name_check).
 
 signal back_pressed
 signal next_pressed
 
 var profile: PlayerProfile
+## True when changing the name of a career already under way.
+var editing := false
 
 var name_field: LineEdit
 var next_button: Button
@@ -17,8 +21,11 @@ var _badge_name: Label
 var _form_tapped := false
 
 
-func _init(for_profile: PlayerProfile = null) -> void:
+func _init(for_profile: PlayerProfile = null, for_editing: bool = false) -> void:
 	profile = for_profile if for_profile != null else PlayerProfile.new()
+	editing = for_editing
+	# A name already there shows which way people use it.
+	_form_tapped = editing
 
 
 func _ready() -> void:
@@ -46,11 +53,19 @@ func _ready() -> void:
 	var form := UiKit.vbox(7)
 	form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(form)
-	form.add_child(UiKit.kicker("Step 1 of 2"))
+	form.add_child(UiKit.kicker("Your name" if editing else "Step 1 of 2"))
 	var question := UiKit.heading("What should everyone call you, Doctor?", 23)
 	question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	question.custom_minimum_size = Vector2(UiKit.px(300), 0)
 	form.add_child(question)
+	if editing and profile.needs_name_check():
+		# Saves from before 1.18.1: the box started as "Asha Verma".
+		var note := UiKit.label("An old version of the game filled this box in with a sample name, and part of it "
+			+ "may still be in yours. Fix it here. If it really is your name, keep it.", 13, UiKit.TEXT_SOFT)
+		note.name = "SampleNote"
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.custom_minimum_size = Vector2(UiKit.px(300), 0)
+		form.add_child(note)
 	form.add_child(UiKit.label("Your name", 14, UiKit.TEXT_LABEL))
 	name_field = LineEdit.new()
 	name_field.name = "NameField"
@@ -107,11 +122,11 @@ func _ready() -> void:
 	var gap := Control.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	badge_column.add_child(gap)
-	next_button = UiKit.primary_button("Next: your look")
+	next_button = UiKit.primary_button("Save my name" if editing else "Next: your look")
 	next_button.name = "Next"
 	next_button.pressed.connect(_on_next)
 	badge_column.add_child(next_button)
-	var back := UiKit.ghost_button("Back")
+	var back := UiKit.ghost_button("Keep it as it is" if editing and profile.needs_name_check() else "Back")
 	back.name = "Back"
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	badge_column.add_child(back)
@@ -132,6 +147,7 @@ func _on_next() -> void:
 	if PlayerProfile.clean_name(name_field.text).is_empty():
 		return
 	profile.name = name_field.text
+	profile.name_checked = true
 	next_pressed.emit()
 
 

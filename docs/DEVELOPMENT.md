@@ -688,7 +688,12 @@ story lines of six words or more, since it mumbles very short ones
 ("Breathing." came out as two made-up words). It is about six times slower
 and makes no sighs or chuckles, so it is only for characters it clearly
 suits. Its clips are named apart from Turbo's, so moving a character
-remakes their lines.
+remakes their lines. Sister Priya is in `FULL` (1.22.0): all 1,433 of her
+whole lines of six words or more; her shorter lines and the pieces around
+the player's name stay with Turbo. Making a whole character takes a day of
+CPU, so it is done ahead of time into a holding folder and brought in with
+one full `make_voices.py` run (never `--only`, which deletes clips other
+characters' takes still use), then `check_voices.py --retake` until all pass.
 
 Some characters' whole story lines are recorded with ElevenLabs instead:
 Mr. Nair, Leela and Aarav Thomas, and the doctor's family (Mum, Dad, Anu),
@@ -1236,6 +1241,25 @@ notes objects, nodes, nodes left out of the tree and memory, and fails if
 they climb past the baseline (`DRIFT`, `MEMORY_DRIFT_MB`):
 
     godot --headless --path . -s res://tools/soak.gd -- 30
+
+`tools/name_audit.gd` is the soak with eyes on the player's name: it plays a
+career as a doctor called just "Neha" (one name, as players type it) and
+reads every label, button and line said, and fails on the sample doctor's
+name ("Asha", "Verma"), a placeholder left unfilled ("{called}") or a
+doubled title ("Dr. Doctor"). Lines are noted as heard with voices on (a
+voice that can't say the name says "Doctor"); `AUDIT_VOICES=off` checks the
+words as written. `AUDIT_NAME="Neha Sharma" AUDIT_FORM=first` tries a full
+name used by its first half, where "Dr. Sharma" is wrong too. Running it as
+`AUDIT_NAME="Asha Verma"` must FAIL, which proves it is looking.
+
+    godot --headless --path . -s res://tools/name_audit.gd -- 30
+
+A career begun before 1.18.1 had "Asha Verma" filled into the name box, so
+some saves still say "Neha Verma". `PlayerProfile.needs_name_check` spots a
+word of the sample name in a save without the `name_checked` mark (saves
+from before 1.22.0), and Continue shows the name screen once (`Main.show_name`
+with editing) to fix it or keep it. The pause menu's "Change my name" opens
+the same screen.
 
 ## Training tasks
 

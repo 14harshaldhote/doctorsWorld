@@ -606,6 +606,10 @@ much of your life to give it.
   the three relatives who have spoken to a lawyer, and a small boy who wants
   to know if you're scared of blood too. Neha now sounds like she has
   counted your swabs and found you wanting.
+- Sister Priya, who reads back every drug you order (and every wrong one),
+  is acted by the bigger free voice model with an emotion dial, every line
+  of hers longer than a gasp. She went from sounding like a ticket machine to sounding like
+  a nurse on her eleventh hour who has seen your handwriting.
 - They say Patil, Pune, paratha, pani puri and laddoos the way an Indian
   would, not the way a satnav would. Each fix was checked by a machine that
   listened to the word said both ways, which is more patience than most
@@ -616,6 +620,12 @@ much of your life to give it.
   with exactly the warmth she has for you, which is some. A name the game
   hasn't learned yet gets "Doctor", on screen as well as out loud, so what you
   read always matches what you hear.
+- Your name is yours. Careers begun before 1.18.1 started with a sample
+  doctor's name already in the box, and typing over half of it left you as
+  "Dr. Neha Verma" on your own coat. The game now spots a name like that
+  once, shows it to you and lets you fix it or keep it, and "Change my name"
+  sits in the pause menu for anyone who has had second thoughts, or a
+  wedding.
 - Words said right. "Hm" is a sound, not two letters. An IV is a drip, not
   the number four. 1998 is "nineteen ninety-eight", 270 kilos is kilos, and
   beta, paratha and dhol are said the way your mother says them. Every

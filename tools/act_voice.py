@@ -302,7 +302,7 @@ def conds(who, style):
 # only the characters it clearly suits, and only their whole story lines of
 # a few words or more: the pieces said around a name or a number stay with
 # Turbo.
-FULL = set()
+FULL = {"priya"}
 FULL_VERSION = 1
 # It mumbles very short lines ("Breathing." came out as two made-up words),
 # so lines shorter than this many words stay with Turbo.
