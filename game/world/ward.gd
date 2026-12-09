@@ -48,6 +48,8 @@ const THEATRE_AT := Vector3(0, -40, 0)
 const SEMINAR_AT := Vector3(0, -80, 0)
 ## Straight below the ward: only the height differs (see CasualtyRoom).
 const CASUALTY_AT := Vector3(0, -120, 0)
+## The corridor to the lifts, for trolley runs (stage 30).
+const CORRIDOR_AT := Vector3(0, -160, 0)
 ## Hospital minutes that pass each real second while the doctor is free.
 const CLOCK_RATE := 0.5
 ## A story beat may wait this many hospital minutes after its page.
@@ -279,6 +281,12 @@ var _code_survived := false
 ## Things a tired doctor knocks over (stage 29): the chai and the files at
 ## the nurses' station, the tray and the files at casualty's triage desk.
 var spills := Spills.new()
+## Stage 30 (physics): the corridor for trolley runs, the patient the doctor
+## is to push (once the card closes) and where to, and the one being pushed.
+var corridor: TrolleyCorridor
+var _run_due: ShiftPatient
+var _run_going := ""
+var run_patient: ShiftPatient
 
 var _layer: CanvasLayer
 var _environment: Environment
@@ -512,6 +520,12 @@ func _build_stations() -> void:
 	cpr_spot.visible = false
 	add_child(cpr_spot)
 	stations["cpr"] = cpr_spot
+	corridor = TrolleyCorridor.new()
+	corridor.position = CORRIDOR_AT
+	corridor.visible = false
+	corridor.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(corridor)
+	stations["run"] = corridor.station
 	# Night: warm lamps at the desk and along the beds.
 	for at: Vector3 in [DESK + Vector3(0, 1.9, 0), Vector3(-4.0, 2.3, -2.0), Vector3(3.0, 2.3, -2.0),
 			Vector3(-5.6, 2.2, 1.6)]:
@@ -1676,6 +1690,9 @@ func _on_task_finished(task: TrainingTask) -> void:
 	if task is CprTask:
 		_on_code_finished(task as CprTask)
 		return
+	if task is TrolleyTask:
+		_on_run_finished(task as TrolleyTask)
+		return
 	var case_id := ""
 	var right := false
 	var seen: Array[String] = []
@@ -1781,6 +1798,9 @@ func _on_done() -> void:
 	_close_task()
 	if was == "cpr":
 		_end_code()
+		return
+	if was == "run":
+		_end_run()
 		return
 	_camera_mode = "talk"
 	if was in Procedures.ids():
@@ -2137,6 +2157,9 @@ func settle_camera() -> void:
 
 
 func _place_camera(weight: float) -> void:
+	if active == "run" and _camera_mode == "close":
+		# Riding with the trolley: no easing, or the corridor swims.
+		weight = 1.0
 	var goal: Vector3
 	var target: Vector3
 	var offset := 0.0
@@ -2455,6 +2478,8 @@ func _on_shift_event(event: Dictionary) -> void:
 				_queue_toast(text, 4, true)
 		"revived":
 			_queue_toast(text, 3, false)
+		"run":
+			_queue_toast(text, 2, false)
 		"died":
 			# Heard about anywhere: the name goes on the wall now. The family
 			# of someone the doctor saw is waiting when the doctor is free
@@ -2624,6 +2649,81 @@ func _end_code() -> void:
 		casualty.sync(shift, 0.0, [player])
 	Music.cue(_place_music())
 	_back_to_walking()
+	save_requested.emit()
+
+
+## No porter free: the doctor pushes the patient up to the lift themselves
+## (stage 30). The corridor shows, the patient lies on the run's trolley,
+## and the camera rides behind it.
+func _start_run(patient: ShiftPatient, going: String) -> void:
+	run_patient = patient
+	_routes.erase("you")
+	heading = ""
+	mode = "task"
+	active = "run"
+	casualty.visible = false
+	corridor.visible = true
+	corridor.process_mode = Node.PROCESS_MODE_INHERIT
+	var hard := 0 if profile.day < 13 else (1 if profile.day < 28 else 2)
+	var task := TrolleyTask.new(_case_seed("run") + patient.id, going, patient.sex() == "f", hard)
+	corridor.start(task, CasualtyRoom.body_for(patient))
+	view = TrolleyView.new(task, self)
+	view.name = "Training"
+	view.can_retry = false
+	view.done_text = "Back to casualty"
+	view.kicker_override = "No porter · %s to %s" % [patient.called(), str(TrolleyTask.ENDS[task.going]).trim_prefix("the ")]
+	_layer.add_child(view)
+	_layer.move_child(view, talk_ui.get_index())
+	view.done_pressed.connect(_on_done)
+	view.task_finished.connect(_on_task_finished)
+	corridor.station.reset_task(task)
+	player.visible = false
+	hud.hide_toast()
+	hud.set_talking(true)
+	Music.cue("emergency")
+	_camera_mode = "close"
+	settle_camera()
+
+
+func _on_run_finished(run: TrolleyTask) -> void:
+	var how := run.outcome()
+	var xp := TASK_XP / 2 + run.score() / 4 + (TASK_XP / 2 if how == "quick" else 0)
+	profile.total_xp += xp
+	casualty_xp += xp
+	profile.add_count("runs_pushed", 1)
+	if how == "quick":
+		profile.add_count("runs_quick", 1)
+	var best := profile.record_score(run.id, run.score())
+	view.show_result("+%d XP%s" % [xp, " · new best" if best else ""])
+	hud.refresh_profile()
+	_refresh_hud()
+
+
+## Done on the card: back down to casualty through its door. The patient is
+## upstairs; the run took its minutes.
+func _end_run() -> void:
+	var patient := run_patient
+	var how := ""
+	var station_task := corridor.task
+	if station_task != null:
+		how = station_task.outcome()
+	run_patient = null
+	corridor.clear()
+	corridor.visible = false
+	corridor.process_mode = Node.PROCESS_MODE_DISABLED
+	casualty.visible = place == "casualty"
+	player.position = Vector3(CasualtyRoom.DOOR.x, CASUALTY_AT.y, CasualtyRoom.DOOR.z)
+	_face(player, casualty.middle_point())
+	if shift != null and patient != null:
+		for event in shift.resolve_run(patient, how):
+			_on_shift_event(event)
+	_spend(ShiftSim.RUN_MINUTES)
+	if shift != null:
+		casualty.fresh_view()
+		casualty.sync(shift, 0.0, [player])
+	Music.cue(_place_music())
+	_back_to_walking()
+	settle_camera()
 	save_requested.emit()
 
 
@@ -2889,9 +2989,17 @@ func _on_panel(kind: String, value: String) -> void:
 			Sfx.play(self, "chime" if bool(result["right"]) else "buzz", -6.0)
 			panel.show_result(result, xp)
 			_spend(ShiftSim.DECIDE_MINUTES)
+			if result.has("run"):
+				_run_due = seeing
+				_run_going = str(result["run"])
 		"close", "done":
+			var due := _run_due
+			_run_due = null
 			_close_panel()
-			_back_to_walking()
+			if due != null and shift != null and due.state != "gone":
+				_start_run(due, _run_going)
+			else:
+				_back_to_walking()
 
 
 ## A patient's answer, read aloud in their own recorded voice (the voice of

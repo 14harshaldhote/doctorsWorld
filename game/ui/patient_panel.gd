@@ -338,7 +338,14 @@ func _fill_result() -> void:
 	why.name = "Why"
 	_body.add_child(why)
 	var going := str(Conditions.DESTINATIONS.get(str(patient.condition.get("go", "")), ""))
-	if right and not going.is_empty():
+	var run := _result.has("run")
+	if run:
+		# Stage 30: no porter, so the doctor pushes.
+		var porter := _wrapped("%s has to go %s now, and Bablu the porter is on his chai break. You're pushing." %
+			[patient.called(), going], 14, UiKit.AMBER, UiKit.heavy_font())
+		porter.name = "Porter"
+		_body.add_child(porter)
+	elif right and not going.is_empty():
 		_body.add_child(_wrapped("%s goes %s." % [patient.called(), going], 14, UiKit.TEXT))
 	elif str(_result.get("effect", "")) == "back":
 		_body.add_child(_wrapped("They'll be back. They always come back.", 14, UiKit.TEXT))
@@ -348,6 +355,7 @@ func _fill_result() -> void:
 	_body.add_child(score)
 	confirm_button.visible = false
 	close_button.visible = false
+	done_button.text = "Push the trolley" if run else "Done"
 	done_button.visible = not _readback_waiting()
 
 

@@ -27,6 +27,7 @@ const TITLES := {
 	"rota": "Strike-day cover",
 	"crisis": "A crisis",
 	"cpr": "Code blue",
+	"run": "Trolley run",
 }
 ## Who runs each station.
 const TRAINERS := {
@@ -43,6 +44,7 @@ const TRAINERS := {
 	"rota": "grace",
 	"crisis": "grace",
 	"cpr": "priya",
+	"run": "priya",
 }
 
 var id := ""

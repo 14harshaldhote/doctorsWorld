@@ -73,6 +73,14 @@ const ARREST_WAIT := 3
 const MOST_CODES := 2
 const COLLAPSE_FROM_DAY := 6
 const COLLAPSE_CHANCE := 0.45
+## Trolley runs (stage 30): a red patient going to theatre, the cath lab or
+## intensive care with no porter free, so the doctor pushes (TrolleyTask).
+## At most MOST_RUNS a day; the run takes RUN_MINUTES there and back.
+const RUN_FROM_DAY := 5
+const RUN_GOES := ["theatre", "cath", "icu"]
+const RUN_CHANCE := 0.5
+const MOST_RUNS := 1
+const RUN_MINUTES := 8
 
 ## Who walks in, when, and what they have.
 var arrivals: SeededRandom
@@ -120,6 +128,11 @@ var codes := 0
 ## the doctor to be in casualty.
 var collapse_at := -1
 var _codes_rng: SeededRandom
+## Trolley runs the doctor has pushed today.
+var runs := 0
+## The chance of no porter for a patient who'd qualify (tools set it to 1).
+var run_chance := RUN_CHANCE
+var _runs_rng: SeededRandom
 
 
 func _init(seed_value: int = 1, start_minute: int = 8 * 60, shift_load: float = 1.0) -> void:
@@ -127,6 +140,7 @@ func _init(seed_value: int = 1, start_minute: int = 8 * 60, shift_load: float = 
 	rng = SeededRandom.new(absi(hash("shift|%d" % seed_value)) % 1000003 + 1)
 	fate = SeededRandom.new(absi(hash("fate|%d" % seed_value)) % 1000003 + 1)
 	_codes_rng = SeededRandom.new(absi(hash("codes|%d" % seed_value)) % 1000003 + 1)
+	_runs_rng = SeededRandom.new(absi(hash("runs|%d" % seed_value)) % 1000003 + 1)
 	minute = start_minute
 	_start_minute = start_minute
 	load = shift_load
@@ -579,7 +593,43 @@ func decide(patient: ShiftPatient, position: int) -> Dictionary:
 			"%s, who you sent %s, has died. %s" % [patient.called(), go, Fates.doomed_why(patient.condition_id)])
 	elif right and was_in >= 0:
 		_maybe_readback(patient, was_in, result)
+		_maybe_run(patient, result)
 	return result
+
+
+## No porter free for a patient who can't wait: result["run"] says where the
+## doctor pushes them ("theatre", "cath", "icu"). Not while a read-back
+## waits for an answer. They leave casualty with the doctor.
+func _maybe_run(patient: ShiftPatient, result: Dictionary) -> void:
+	var going := str(patient.condition.get("go", ""))
+	if result.has("readback") or day < RUN_FROM_DAY or runs >= MOST_RUNS or not going in RUN_GOES \
+			or patient.triage() != "red":
+		return
+	if not _runs_rng.chance(run_chance):
+		return
+	runs += 1
+	result["run"] = going
+
+
+## The trolley run is over: the patient is upstairs, quickly ("quick"),
+## well enough ("ok") or late ("slow", and they do worse for it).
+func resolve_run(patient: ShiftPatient, how: String) -> Array[Dictionary]:
+	var events: Array[Dictionary] = []
+	patient.leave_at = mini(patient.leave_at, minute)
+	var going := str(Conditions.DESTINATIONS.get(str(patient.condition.get("go", "")), "upstairs"))
+	match how:
+		"quick":
+			events.append({"kind": "run", "patient": patient, "how": how,
+				"text": "%s went %s in record time. Bablu has asked who taught you." % [patient.called(), going]})
+		"slow":
+			if patient.outcome == "better":
+				patient.outcome = "worse"
+			events.append({"kind": "run", "patient": patient, "how": how,
+				"text": "%s got %s late. The registrar's face said the rest." % [patient.called(), going]})
+		_:
+			events.append({"kind": "run", "patient": patient, "how": how,
+				"text": "%s went %s. Slightly dented, but there." % [patient.called(), going]})
+	return events
 
 
 ## The nurse reads a right plan back, sometimes for the wrong cubicle (only

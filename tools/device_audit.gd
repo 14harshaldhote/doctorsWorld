@@ -11,7 +11,8 @@ extends SceneTree
 ## DEVICE is one of DEVICES below (or "all", one after another). PARTS is a
 ## comma-separated list of ops (all eight operations at every difficulty),
 ## lab (the skills lab's stations), codes (a code blue in casualty, from
-## the bench and from a trolley) and days (a career played from the title
+## the bench and from a trolley), runs (pushing a trolley to the lift with
+## no porter, an easy corridor and a busy one) and days (a career played from the title
 ## to day DAYS, 30 if left out, evenings and parties included). Ends with
 ## PASS, or FAIL and every problem with where it happened.
 
@@ -71,7 +72,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -95,6 +96,9 @@ func _run() -> void:
 			await _lab()
 		if "codes" in parts:
 			await _codes()
+		if "runs" in parts:
+			for day: int in [12, 30]:
+				await _runs(day)
 		if "days" in parts:
 			await _days(days)
 		for error: String in _errors.take():
@@ -356,6 +360,103 @@ func _codes() -> void:
 			ward.family_card().done_button.pressed.emit()
 		for frame in 30:
 			ward.update(step)
+	ward.free()
+	await process_frame
+
+
+# --- A trolley run with no porter (stage 30) -----------------------------------------
+
+func _runs(day: int) -> void:
+	var doctor := PlayerProfile.new()
+	doctor.name = "Kiran Rao"
+	doctor.day = day
+	doctor.created = true
+	doctor.opening_seen = true
+	doctor.total_xp = 800 if day < 28 else 9000
+	doctor.set_count("hospital_seed", 4242 + day)
+	for flag: String in ["op_rohit_done", "op_rohit_won"]:
+		doctor.set_flag(flag)
+	var ward := Ward.new(doctor)
+	root.add_child(ward)
+	await process_frame
+	var step := 1.0 / 30.0
+	var tones: Array = TONES.get(doctor.rank(), TONES[Rank.HEAD_OF_DEPARTMENT])
+	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(tones))
+	ward._walk_to_door()
+	for frame in 900:
+		if ward.place == "casualty":
+			break
+		ward.update(step)
+	_where = "trolley run, day %d" % day
+	if ward.place != "casualty":
+		_note(_where, "never got to casualty (%s)" % ward.place)
+		ward.free()
+		await process_frame
+		return
+	ward.shift.collapse_at = -1
+	ward.shift.run_chance = 1.0
+	var patient := ward.shift.make_patient("heart_attack")
+	patient.age = 56
+	patient.worsens = 0.0
+	ward.shift.patients.append(patient)
+	ward.see_patient(patient)
+	for frame in 600:
+		if ward.panel != null:
+			break
+		ward.update(step)
+	if ward.panel == null:
+		_note(_where, "the card never opened")
+		ward.free()
+		await process_frame
+		return
+	for position in patient.plan_order.size():
+		if bool(patient.shown_plan(position).get("right", false)):
+			ward.panel.button("Plan%d" % (position + 1)).pressed.emit()
+	ward.panel.button("Confirm").pressed.emit()
+	await _settle()
+	_audit()
+	if ward.panel.done_button.text != "Push the trolley":
+		_note(_where, "no porter run offered (%s)" % ward.panel.done_button.text)
+	ward.panel.done_button.pressed.emit()
+	if not ward.view is TrolleyView:
+		_note(_where, "the run never started (mode %s)" % ward.mode)
+		ward.free()
+		await process_frame
+		return
+	await _settle()
+	_audit()
+	var finished := false
+	for frame in int(120.0 / step):
+		if ward.view == null:
+			break
+		if ward.view.result_open():
+			finished = true
+			await _settle()
+			_audit()
+			break
+		_bot.step(ward.view, step)
+		ward.update(step)
+		# A finger stays down the whole way here, so check the screen every
+		# couple of seconds anyway.
+		if frame % 15 == 14:
+			await process_frame
+			if frame % 60 == 59:
+				_audit()
+	if not finished:
+		_note(_where, "the run never finished")
+	var run := (ward.view.task as TrolleyTask) if ward.view != null else null
+	if run != null and not run.arrived:
+		_note(_where, "never got to the lift")
+	if run != null:
+		print("  %s: %.1f s, score %d, %s" % [_where, run.elapsed, run.score(), run.outcome()])
+	if ward.view != null:
+		ward.view.done_pressed.emit()
+	for frame in 30:
+		ward.update(step)
+	await _settle()
+	_audit()
+	if ward.place != "casualty" or ward.mode != "walk":
+		_note(_where, "not back walking in casualty (%s, %s)" % [ward.place, ward.mode])
 	ward.free()
 	await process_frame
 

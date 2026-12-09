@@ -20,6 +20,9 @@ const SIT_AT := Vector3(0.36, 0.2, 0.15)
 
 var label := ""
 var trolley := false
+## A trolley's drip pole at the head end (off for the trolley run, where it
+## would stand in front of the doctor's eyes).
+var with_pole := true
 var patient: AvatarRig
 var _blanket_flat: Node3D
 var _blanket_up: Node3D
@@ -65,8 +68,9 @@ func _build() -> void:
 		# Side rails and a drip pole.
 		for side: float in [-1.0, 1.0]:
 			LowPoly.put(self, LowPoly.box(Vector3(0.02, 0.12, 1.4), STEEL), Vector3(side * 0.36, 0.78, 0.1))
-		LowPoly.put(self, LowPoly.cylinder(0.012, 0.012, 1.3, 6, STEEL), Vector3(-0.32, 1.25, -0.9))
-		LowPoly.put(self, LowPoly.box(Vector3(0.1, 0.18, 0.04), Color("#E8F4F8")), Vector3(-0.27, 1.8, -0.9))
+		if with_pole:
+			LowPoly.put(self, LowPoly.cylinder(0.012, 0.012, 1.3, 6, STEEL), Vector3(-0.32, 1.25, -0.9))
+			LowPoly.put(self, LowPoly.box(Vector3(0.1, 0.18, 0.04), Color("#E8F4F8")), Vector3(-0.27, 1.8, -0.9))
 		return
 	# A curtain rail with the curtain pulled back, a locker and a chair.
 	LowPoly.put(self, LowPoly.box(Vector3(0.04, 2.5, 0.5), Color("#BFE3E8")), Vector3(-1.15, 1.35, -0.85))

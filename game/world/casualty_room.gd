@@ -314,13 +314,19 @@ func fresh_view() -> void:
 			_seat(entry)
 
 
-func _add_body(patient: ShiftPatient) -> void:
+## A body for a patient: their look, clothes and how they feel.
+static func body_for(patient: ShiftPatient) -> AvatarRig:
 	var look := PatientLook.make(patient.person, patient.age, patient.look_seed, patient.triage())
 	var rig := AvatarRig.new(look["config"])
 	rig.name = "Patient%d" % patient.id
 	rig.outfit = str(look["outfit"])
 	rig.mood = int(look["mood"])
 	rig.voice_pitch = 1.0
+	return rig
+
+
+func _add_body(patient: ShiftPatient) -> void:
+	var rig := body_for(patient)
 	add_child(rig)
 	_rigs_built += 1
 	var entry := {"rig": rig, "patient": patient, "seat": -1, "route": {}, "state": ""}

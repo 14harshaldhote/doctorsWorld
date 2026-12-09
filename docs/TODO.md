@@ -106,7 +106,7 @@ voice is recorded and checked before it ships.
       later)
     - [x] **Your body.** Exhausted, you knock over a tray, spill chai, drop
       files
-    - [ ] **Casualty trolley runs.** Push a stretcher through a crowded
+    - [x] **Casualty trolley runs.** Push a stretcher through a crowded
       corridor to theatre, with weight and momentum; bump people, drip
       stands and doors
     - [ ] **Cricket in the car park**, next to carrom (which already has its

@@ -1323,6 +1323,38 @@ Checks: `tests/unit/test_code_blue.gd`, `tests/unit/test_spills.gd`,
 wrong) and the `codes` part of `tools/device_audit.gd` (a whole code blue
 played with real touches on every screen shape).
 
+### Trolley run (stage 30)
+
+From Day 5, when you get a red casualty patient's plan right and they have
+to go up (theatre, the cath lab or intensive care), `ShiftSim._maybe_run`
+may find Bablu the porter on his chai break (`RUN_CHANCE`, at most
+`MOST_RUNS` a day, never with a lab readback pending). The card says so and
+its button reads "Push the trolley". `Ward._start_run` moves you to
+`TrolleyCorridor`, a corridor built in code far below the ward
+(`CORRIDOR_AT`), and plays `TrolleyTask` through `TrolleyView`.
+
+`TrolleyTask` (task and station id `"run"`, because `"trolley"` is already
+casualty's admissions bed) is plain seeded code in fixed 1/120 s steps: a
+heavy trolley that is slow to start and slow to stop, steering that only
+bites once it rolls, a wonky wheel, and drift on wet floor. The corridor is
+44 m with two swing doors; `_lay_out` places 4 to 6 things (people who step
+out, dawdlers, chatting pairs, drip stands, a wheelchair, a wet patch with
+its sign), kept `SPACING` apart and clear of the doors so there is always a
+trolley's width somewhere. People step aside for a trolley that slows
+near them; a hard hit knocks someone down (a `Ragdoll` in the corridor).
+Jolt only moves what you knock (`LooseProp` drip stand and sign).
+
+Touch: hold to push, slide sideways to steer, pull back to brake; keys are
+the `push`, `steer_left` and `steer_right` actions. Priya calls out what is
+coming (`TrolleyTask.LINES`). The score is half time against Bablu's 16 s
+and half care (bumps, walls, ramming the lift). A slow run makes the
+patient worse (`ShiftSim.resolve_run`); a quick one earns a toast.
+
+Checks: `tests/unit/test_trolley.gd`, `tools/trolley_look.gd OUT`
+(pictures of a whole run from the card back to casualty) and the `runs`
+part of `tools/device_audit.gd` (an easy corridor on Day 12 and a busy one
+on Day 30, with real touches on every screen shape).
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

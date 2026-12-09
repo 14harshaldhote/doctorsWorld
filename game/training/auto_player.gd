@@ -37,6 +37,10 @@ var _trace_t := -1.0
 ## One frame of play. Call before the view's tick().
 func step(view: TrainingView, delta: float) -> void:
 	if view.task == null or view.task.finished or view.result_open():
+		if _run_down:
+			# The run's over: the finger comes off the corridor.
+			_run_down = false
+			_up(view, _last_down)
 		return
 	_wait -= delta
 	match view.task.id:
@@ -66,9 +70,76 @@ func step(view: TrainingView, delta: float) -> void:
 			_crisis(view as CrisisView)
 		"cpr":
 			_cpr(view as CprView, delta)
+		"run":
+			_trolley(view as TrolleyView)
 		_:
 			if view is OperationView:
 				_operation(view as OperationView, delta)
+
+
+# --- Trolley run (stage 30) ------------------------------------------------------
+
+## A finger on the corridor, and where it went down.
+var _run_down := false
+var _run_from := Vector2.ZERO
+
+
+## Drives a trolley run through the screen: a finger held on the corridor,
+## slid sideways to steer and pulled back to slow down, lifted at the end.
+## Badly: pushes flat out, straight, into whatever's there.
+func _trolley(view: TrolleyView) -> void:
+	var run := view.task as TrolleyTask
+	var drive := trolley_drive(run) if quality != "bad" else [true, 0.0]
+	var area := view.get_viewport().get_visible_rect().size
+	var point := Vector2(area.x * 0.36, area.y * 0.52)
+	if not _run_down:
+		if not bool(drive[0]) and run.velocity.length() < 0.05 and run.front().y > TrolleyTask.LENGTH - TrolleyTask.STOP_ZONE:
+			return
+		_down(view, point, "the corridor")
+		_run_down = true
+		_run_from = point
+	var x := _run_from.x + float(drive[1]) * area.x * TrolleyView.STEER_SLIDE * 0.98
+	var y := _run_from.y + (0.0 if bool(drive[0]) else area.y * TrolleyView.PULL_BACK * 1.5)
+	_drag_to(view, Vector2(x, y))
+
+
+## What a careful driver does now: [push (bool), steer (-1 to 1)]. Looks
+## seven metres ahead for the lane with the most room (crossers where
+## they'll be by then, the door gaps), steers for it, eases off when
+## everything's blocked (people step aside for a slow trolley) and stops in
+## the box at the end.
+static func trolley_drive(run: TrolleyTask) -> Array:
+	var front := run.front()
+	var speed := run.velocity.length()
+	var best_x := 0.0
+	var best := -INF
+	for lane: float in [-0.85, -0.6, -0.3, 0.0, 0.3, 0.6, 0.85]:
+		var room := 9.0
+		for thing in run.obstacles:
+			if not TrolleyTask.solid(thing):
+				continue
+			var where: Vector2 = thing["at"]
+			var ahead := where.y - front.y
+			if ahead < -2.2 or ahead > 7.0:
+				continue
+			var x := where.x
+			if thing["state"] == "walk" and thing["kind"] == "crosser":
+				x += (thing["v"] as Vector2).x * maxf(0.0, ahead) / maxf(1.0, speed)
+			room = minf(room, absf(lane - x) - float(thing["r"]) - TrolleyTask.BODY_R)
+		room = minf(room, TrolleyTask.HALF - absf(lane) - TrolleyTask.BODY_R + 0.1)
+		for door_y: float in TrolleyTask.DOORS:
+			if door_y - front.y > -2.2 and door_y - front.y < 4.0:
+				room = minf(room, TrolleyTask.DOOR_HALF - absf(lane) - TrolleyTask.BODY_R + 0.1)
+		var score := room - absf(lane - run.at.x) * 0.12
+		if score > best:
+			best = score
+			best_x = lane
+	var steer := clampf((atan2(best_x - run.at.x, 3.0) - run.heading) * 2.6, -1.0, 1.0)
+	var target := TrolleyTask.TOP if best >= 0.05 else 1.4
+	var braking := speed * speed / (2.0 * TrolleyTask.HEELS) + 0.3
+	if front.y + braking >= TrolleyTask.LENGTH - TrolleyTask.STOP_ZONE * 0.5:
+		target = 0.0
+	return [speed < target, steer]
 
 
 # --- Code blue (stage 29) --------------------------------------------------------

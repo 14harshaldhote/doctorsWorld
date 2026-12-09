@@ -45,6 +45,9 @@ static func collect() -> Array:
 	# she runs down from the ward with the trolley.
 	for text: String in CprTask.all_lines():
 		found["priya\t" + text] = true
+	# The trolley run's call-outs (TrolleyTask): Priya, running alongside.
+	for text: String in TrolleyTask.all_lines():
+		found["priya\t" + text] = true
 	var keys := found.keys()
 	keys.sort()
 	var lines := []
