@@ -162,6 +162,11 @@ var _j_elbow_r: Node3D
 # Seconds of easing owed by frames skipped while off screen.
 var _owed := 0.0
 var _blinking := false
+## A limp body holding this character (Ragdoll, stage 29): while it does,
+## the rig doesn't pose itself; the ragdoll places every joint.
+var ragdoll: Node = null
+## Out cold: eyes shut, mouth slack.
+var unconscious := false
 
 # Characters made so far, to start each one's clock somewhere new.
 static var _made := 0
@@ -923,9 +928,13 @@ func _process(delta: float) -> void:
 		return
 	delta += _owed
 	_owed = 0.0
+	if unconscious:
+		_show_unconscious()
+	if ragdoll != null:
+		return
 	set_pose(_walk_phase, _shown_moving, sin(_clock * 1.9) * (1.0 - _shown_moving))
 	_update_upper(delta)
-	var blink := blink_every > 0.0 and fmod(_clock, blink_every) < 0.12
+	var blink := unconscious or (blink_every > 0.0 and fmod(_clock, blink_every) < 0.12)
 	if blink != _blinking:
 		_blinking = blink
 		for eye in _eyes:
@@ -937,6 +946,16 @@ func _process(delta: float) -> void:
 			# Talking without a voice (a quiet aside): a steady murmur.
 			open = absf(sin(_clock * 14.0))
 		_mouth.scale.y = 1.0 + open * 1.5
+
+
+## Eyes shut and the mouth a little open, for someone out cold.
+func _show_unconscious() -> void:
+	_blinking = true
+	for eye in _eyes:
+		if is_instance_valid(eye):
+			eye.scale.y = 0.15
+	if _mouth != null and is_instance_valid(_mouth):
+		_mouth.scale.y = 1.4
 
 
 ## Whether anyone could see this character now. A busy ward holds sixty of

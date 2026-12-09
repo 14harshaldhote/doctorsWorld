@@ -5,11 +5,13 @@ extends RefCounted
 ## mistake, the monitor's beep, gas hissing into a keyhole port and a
 ## level-up flourish, the phone ringing and pinging, a goat that wandered
 ## into casualty, a wedding band of a ringtone, and for Antakshari a
-## clock's tick and a dholak's flourish. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
+## clock's tick and a dholak's flourish. For the physics (stage 29): a
+## steel tray clattering, a thud, chai splashing, a rib cracking, and the
+## defibrillator's charging whine and shock. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
-	"bleat", "ringtone", "tick", "dholak"]
+	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -199,6 +201,53 @@ static func _samples(sound: String) -> PackedFloat32Array:
 					if index < int(rate * 0.006):
 						value += rng.randf_range(-0.5, 0.5)
 					out[at + index] += value * level * 0.6
+		"clatter":
+			# A steel tray and its instruments hitting the floor: metal rings
+			# over a scrape, bouncing a few times.
+			out.resize(int(rate * 1.0))
+			for hit in 5:
+				var at := int(rate * float([0.0, 0.09, 0.2, 0.31, 0.45][hit]))
+				var level: float = [1.0, 0.7, 0.55, 0.35, 0.2][hit]
+				for ring in 3:
+					_tone(out, at, rng.randf_range(1900.0, 4200.0), 0.5, 0.18 * level, rng.randf_range(9.0, 16.0), 2)
+				for index in mini(int(rate * 0.05), out.size() - at):
+					out[at + index] += rng.randf_range(-0.6, 0.6) * level * exp(-index / (rate * 0.01))
+		"thud":
+			out.resize(int(rate * 0.35))
+			for index in out.size():
+				var time := index / rate
+				out[index] = sin(TAU * (70.0 + 50.0 * exp(-time * 25.0)) * time) * exp(-time * 14.0) * 0.9
+				if index < int(rate * 0.01):
+					out[index] += rng.randf_range(-0.4, 0.4)
+		"splash":
+			# Chai on the floor: a wet slap and a short patter.
+			out.resize(int(rate * 0.6))
+			var low := 0.0
+			for index in out.size():
+				var time := index / rate
+				var noise := rng.randf_range(-1.0, 1.0)
+				low = low * 0.85 + noise * 0.15
+				out[index] = low * 1.6 * exp(-time * 9.0) + noise * 0.12 * exp(-time * 20.0)
+		"crack":
+			out.resize(int(rate * 0.12))
+			for index in out.size():
+				var time := index / rate
+				out[index] = rng.randf_range(-1.0, 1.0) * exp(-time * 60.0) * 0.7 \
+					+ sin(TAU * 310.0 * time) * exp(-time * 45.0) * 0.4
+		"charge":
+			# The defibrillator charging: a whine that climbs for three seconds.
+			out.resize(int(rate * 3.0))
+			var phase := 0.0
+			for index in out.size():
+				var time := index / rate
+				phase += TAU * (900.0 + 1600.0 * time / 3.0) / rate
+				out[index] = sin(phase) * 0.22 * minf(1.0, time * 8.0) * minf(1.0, (3.0 - time) * 30.0)
+		"shock":
+			out.resize(int(rate * 0.5))
+			for index in out.size():
+				var time := index / rate
+				out[index] = sin(TAU * (55.0 + 80.0 * exp(-time * 30.0)) * time) * exp(-time * 9.0) * 0.95 \
+					+ rng.randf_range(-0.5, 0.5) * exp(-time * 50.0)
 		_:
 			push_error("Unknown sound: %s" % sound)
 			out.resize(1)
