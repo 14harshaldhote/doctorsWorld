@@ -77,6 +77,7 @@ func step(view: TrainingView, delta: float) -> void:
 ## part of the push.
 var _cpr_down := false
 var _cpr_clock := 0.0
+var _cpr_phase := ""
 
 
 ## Runs an arrest: the check, thirty and two at about 110 a minute, the
@@ -87,6 +88,10 @@ func _cpr(view: CprView, delta: float) -> void:
 	var cpr := view.task as CprTask
 	var good := quality != "bad"
 	var point := view.chest_on_screen()
+	if cpr.phase != _cpr_phase:
+		# New buttons: give them a moment on screen before a finger goes in.
+		_cpr_phase = cpr.phase
+		_wait = maxf(_wait, minf(pace, 0.2))
 	match cpr.phase:
 		"check":
 			if not _act():

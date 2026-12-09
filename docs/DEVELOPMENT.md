@@ -1267,6 +1267,62 @@ apart can get round any of it, as with every offline game.
 `test_the_game_has_no_back_doors` keeps networking, outside code and debug
 keys out of `game/`.
 
+## Physics (stage 29)
+
+The project runs the Jolt physics engine (`physics/3d/physics_engine` in
+`project.godot`). Physics is kept small so the iPhone SE stays smooth: a few
+bodies at a time, and each goes to sleep once it settles. Game rules never
+wait on physics. Everything that decides an outcome (the chest, the arrest,
+who collapses, whether a tired doctor knocks something over) is plain seeded
+game code, so it plays the same on every device and in tests, where physics
+never steps.
+
+- **`PhysicsWorld`** (`game/physics/physics_world.gd`): static boxes for the
+  solid parts of a room. Rooms are built in code, so each adds its own:
+  casualty has a floor slab, walls, benches (seat and back), trolleys,
+  curtains and the triage desk; Ward 4 has its floor, walls and the nurses'
+  station. Layers: room 1, limp bodies 2 (hit only the room), loose things
+  4 (hit the room, bodies and each other).
+- **`Ragdoll`**: ten rigid bodies joined at the shoulders, elbows, hips,
+  knees and neck. While it holds a character, `AvatarRig` stops posing and
+  follows the bodies. `lay_flat(floor_y, spot, way)` rolls the body onto its
+  back at a chosen spot, which is also the fallback when a fall hasn't
+  settled in time.
+- **`SpringChest`**: the chest under CPR as a damped spring in fixed
+  1/120 s steps. Holding about 0.2 to 0.3 s gives 5 to 6 cm; a tap is too
+  shallow; leaning on it cracks ribs.
+- **`LooseProp`**: a tray, a glass of chai or a stack of files, held still
+  until knocked; it falls, makes its sound where it lands and settles.
+  `put_back()` returns it each morning.
+- **`Spills`**: at most one spill a day, only when tiredness
+  (`Life.tremor`) is 0.45 or more, one roll per approach to a desk. The
+  nurse who is there says something (`story/physics.json`); lines never
+  repeat across days (`PlayerProfile.fresh_telling`). Casualty's lines are
+  text only.
+
+### Code blue
+
+From Day 6, `ShiftSim.plan_fates` may pick a minute when someone waiting in
+casualty collapses (`COLLAPSE_CHANCE`, at most `MOST_CODES` a day). A patient
+whose illness crashes them also arrests in front of you when you are free in
+casualty (`responders`); anywhere else the crash team takes it as before.
+An arrest waits `ARREST_WAIT` minutes on the ward clock for you to start.
+
+`Ward._code_blue` sets mode `"code"`: the patient goes limp (`CasualtyRoom._go_down`
+pushes them off the bench or the trolley), you run to them, and once the
+body settles (or after `CODE_SETTLE` seconds) `CasualtyRoom.roll_flat` finds
+clear floor (`clear_spot`, turning the body if a bench is in the way) and
+`CprSpot.kneel_by` kneels you beside them. `CprView` is the CPR task seen
+through your own eyes (arms, gloves, the chest moving). Done calls
+`ShiftSim.resolve_arrest`: "revived" goes to intensive care, a death you ran
+yourself still brings the family.
+
+Checks: `tests/unit/test_code_blue.gd`, `tests/unit/test_spills.gd`,
+`tools/physics_check.gd` (bodies fall and settle in real physics),
+`tools/code_blue_look.gd OUT` (pictures of each step, fails on anything
+wrong) and the `codes` part of `tools/device_audit.gd` (a whole code blue
+played with real touches on every screen shape).
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

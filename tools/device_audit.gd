@@ -10,7 +10,8 @@ extends SceneTree
 ##
 ## DEVICE is one of DEVICES below (or "all", one after another). PARTS is a
 ## comma-separated list of ops (all eight operations at every difficulty),
-## lab (the skills lab's stations) and days (a career played from the title
+## lab (the skills lab's stations), codes (a code blue in casualty, from
+## the bench and from a trolley) and days (a career played from the title
 ## to day DAYS, 30 if left out, evenings and parties included). Ends with
 ## PASS, or FAIL and every problem with where it happened.
 
@@ -70,7 +71,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -92,6 +93,8 @@ func _run() -> void:
 			await _ops()
 		if "lab" in parts:
 			await _lab()
+		if "codes" in parts:
+			await _codes()
 		if "days" in parts:
 			await _days(days)
 		for error: String in _errors.take():
@@ -262,6 +265,110 @@ func _lab() -> void:
 			lab.update(1.0 / 30.0)
 	lab.free()
 	await process_frame
+
+
+# --- A code blue in casualty (stage 29) ---------------------------------------------
+
+func _codes() -> void:
+	var doctor := PlayerProfile.new()
+	doctor.name = "Kiran Rao"
+	doctor.day = 12
+	doctor.created = true
+	doctor.opening_seen = true
+	doctor.total_xp = 800
+	doctor.set_count("hospital_seed", 4242)
+	for flag: String in ["op_rohit_done", "op_rohit_won"]:
+		doctor.set_flag(flag)
+	var ward := Ward.new(doctor)
+	root.add_child(ward)
+	await process_frame
+	var step := 1.0 / 30.0
+	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+	ward._walk_to_door()
+	for frame in 900:
+		if ward.place == "casualty":
+			break
+		ward.update(step)
+	ward.shift.collapse_at = -1
+	for where: String in ["bench", "trolley"]:
+		_where = "code blue from the " + where
+		var patient := ward.shift.make_patient("heart_attack")
+		patient.age = 55
+		patient.worsens = 0.0
+		ward.shift.patients.append(patient)
+		if where == "trolley":
+			ward.see_patient(patient)
+			for frame in 600:
+				if ward.panel != null:
+					break
+				ward.update(step)
+		else:
+			for frame in 600:
+				if ward.casualty.seat_of(patient) >= 0:
+					break
+				ward.update(step)
+		patient.severity = ShiftSim.CRASH_AT - 0.01
+		patient.worsens = 60.0
+		if ward.panel != null:
+			ward.panel.button("Test_ct").pressed.emit()
+		for frame in 600:
+			if ward.view is CprView:
+				break
+			ward.update(step)
+		if not ward.view is CprView:
+			_note(_where, "the CPR screen never opened (mode %s)" % ward.mode)
+			continue
+		await _settle()
+		_audit()
+		var finished := false
+		var shown := ""
+		for frame in int(600.0 / step):
+			if ward.view == null:
+				break
+			if ward.view.result_open():
+				finished = true
+				await _settle()
+				_audit()
+				break
+			_bot.step(ward.view, step)
+			ward.update(step)
+			# A real screen lays out again before the next finger lands: let it,
+			# whenever a button comes or goes.
+			var now := _cpr_buttons(ward.view as CprView)
+			if now != shown:
+				shown = now
+				await process_frame
+				await process_frame
+			elif frame % 15 == 14:
+				await process_frame
+				if _bot._last_down == Vector2.ZERO:
+					_audit()
+		if not finished:
+			_note(_where, "the arrest never finished")
+		if ward.view != null:
+			ward.view.done_pressed.emit()
+		for frame in 30:
+			ward.update(step)
+		if ward.family_card() != null:
+			ward.family_card().choose(str(Fates.TELLINGS[0]))
+			await _settle()
+			_audit()
+			ward.family_card().done_button.pressed.emit()
+		for frame in 30:
+			ward.update(step)
+	ward.free()
+	await process_frame
+
+
+## Which of the CPR screen's buttons are showing, as one string.
+func _cpr_buttons(view: CprView) -> String:
+	if view == null:
+		return ""
+	var keys: Array[String] = []
+	for key: String in view._buttons:
+		if (view._buttons[key] as Control).visible:
+			keys.append(key)
+	return ",".join(keys)
 
 
 # --- A career ---------------------------------------------------------------------

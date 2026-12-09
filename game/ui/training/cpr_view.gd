@@ -25,19 +25,19 @@ func _build() -> void:
 	_leave.visible = false
 	_panel = _right_panel(280)
 	_panel.name = "Cpr"
-	_column = UiKit.vbox(8)
+	_column = UiKit.vbox(6)
 	_panel.add_child(_column)
 	_title_label = UiKit.kicker("", 11)
 	_column.add_child(_title_label)
 	_strip = EcgStrip.new()
 	_strip.name = "Monitor"
-	_strip.custom_minimum_size = Vector2(0, UiKit.px(70))
+	_strip.custom_minimum_size = Vector2(0, UiKit.px(52))
 	_column.add_child(_strip)
 	var readouts := UiKit.hbox(10)
 	_column.add_child(readouts)
 	_gauge = DepthGauge.new()
 	_gauge.name = "Depth"
-	_gauge.custom_minimum_size = Vector2(UiKit.px(46), UiKit.px(120))
+	_gauge.custom_minimum_size = Vector2(UiKit.px(46), UiKit.px(90))
 	readouts.add_child(_gauge)
 	var numbers := UiKit.vbox(4)
 	numbers.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -68,7 +68,7 @@ func _build() -> void:
 
 
 func _add_button(key: String, text: String, action: Callable, primary: bool = true) -> void:
-	var button := UiKit.primary_button(text, 42, 15) if primary else UiKit.ghost_button(text, 42, 15)
+	var button := UiKit.primary_button(text, 38, 15) if primary else UiKit.ghost_button(text, 38, 15)
 	button.name = key.capitalize().replace(" ", "")
 	button.pressed.connect(action)
 	_column.add_child(button)
@@ -217,7 +217,7 @@ func _sync() -> void:
 		"check":
 			_hint.text = "Shout, call for help, look for breathing. Or just hold the screen to start pushing."
 		"compress":
-			_hint.text = "Hold anywhere to push, lift to let the chest rise. About two a second."
+			_hint.text = "Hold to push. Lift to let it rise."
 		"breaths":
 			_hint.text = "One slow squeeze, then another."
 		"rhythm":
@@ -225,9 +225,9 @@ func _sync() -> void:
 		"charging":
 			_hint.text = "Keep pushing while it charges."
 		"clear":
-			_hint.text = "Lift your hands, then shock."
+			_hint.text = "Hands off the chest, then shock."
 		"decide":
-			_hint.text = "No pulse after every round. Keep going, or stop."
+			_hint.text = "No pulse after every round."
 		_:
 			_hint.text = ""
 	_show("shout", phase == "check" and not cpr.shouted)

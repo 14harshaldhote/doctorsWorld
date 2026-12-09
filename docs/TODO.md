@@ -98,11 +98,13 @@ voice is recorded and checked before it ships.
 12. **A world that pushes back.** Godot's built-in physics, kept light so the
     iPhone SE stays smooth (few moving objects, they settle when untouched)
     and every device plays the same.
-    - [ ] **CPR and the defibrillator.** The chest springs back as you push;
-      the body jolts when you shock
-    - [ ] **Collapses.** A patient or relative falls limp in the corridor
-      (ragdoll) and you have to reach them
-    - [ ] **Your body.** Exhausted, you knock over a tray, spill chai, drop
+    - [x] **CPR and the defibrillator.** The chest springs back as you push;
+      the body jolts when you shock (code blue in casualty, through your own
+      eyes)
+    - [x] **Collapses.** A patient or relative falls limp in the corridor
+      (ragdoll) and you have to reach them (casualty first; corridors
+      later)
+    - [x] **Your body.** Exhausted, you knock over a tray, spill chai, drop
       files
     - [ ] **Casualty trolley runs.** Push a stretcher through a crowded
       corridor to theatre, with weight and momentum; bump people, drip
