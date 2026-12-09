@@ -1,0 +1,67 @@
+{
+	"_about": "Stage 29 (physics): what happens when a doctor who barely slept walks too close to the chai, the files or a tray (Spills). The narration may come round again, like a sound; each nurse's line is said once in a career, and once they're all used the spill goes by with only the narration.",
+	"spill_text": {
+		"chai": "Your hand clips the counter and the chai goes over.",
+		"files": "Your elbow catches the files. They go everywhere.",
+		"tray": "Your hip catches the tray. Steel, everywhere."
+	},
+	"spill_quiet": "Clatter. Everyone pretends not to have seen.",
+	"spills": {
+		"chai": [
+			{
+				"say": "grace",
+				"text": "That was my chai. Sleep is free, Doctor, and it doesn't stain the floor."
+			},
+			{
+				"say": "grace",
+				"text": "Arre, my chai! Sit down. Before you knock over something that breathes."
+			},
+			{
+				"say": "grace",
+				"text": "Third cup I've made today. You've drunk none of them, and now you're wearing one."
+			},
+			{
+				"say": "priya",
+				"text": "My chai! Doctor, you're walking like the night shift is still holding your hand."
+			},
+			{
+				"say": "priya",
+				"text": "Leave it, I'll mop. You go and find a bed. A real one, not a trolley."
+			}
+		],
+		"files": [
+			{
+				"say": "grace",
+				"text": "Those files were in order. Were. Sit down before you fall down."
+			},
+			{
+				"say": "grace",
+				"text": "Thirty-one years I've kept that pile straight. You took three seconds. Sleep tonight."
+			},
+			{
+				"say": "priya",
+				"text": "Achha, so the files are on the floor now. Like you'll be, soon, if you don't sleep."
+			},
+			{
+				"say": "priya",
+				"text": "Don't help. Last time you helped, bed six's notes ended up in bed nine's file."
+			}
+		]
+	},
+	"casualty": {
+		"tray": [
+			"The triage nurse doesn't even look up. \"When did you last sleep? Don't answer. Your eyes already did.\"",
+			"The triage nurse, not looking up. \"That tray costs more than your stipend. Sit for two minutes.\"",
+			"The triage nurse kneels for the mess. \"Go and wash your face, Doctor. Cold water. Lots of it.\""
+		],
+		"files": [
+			"The triage nurse. \"Arre, yaar. Those were sorted by how sick they are. Now they're sorted by gravity.\"",
+			"The triage nurse doesn't even look up. \"When did you last sleep? Don't answer. Your eyes already did.\"",
+			"The triage nurse kneels for the mess. \"Go and wash your face, Doctor. Cold water. Lots of it.\""
+		]
+	},
+	"names": {
+		"grace": "Sister Grace",
+		"priya": "Priya"
+	}
+}

@@ -41,6 +41,10 @@ static func collect() -> Array:
 		for text: String in station_lines(station):
 			for who: String in VOICES[station]:
 				found[who + "\t" + text] = true
+	# The code blue's call-outs in casualty (CprTask), all in Priya's voice:
+	# she runs down from the ward with the trolley.
+	for text: String in CprTask.all_lines():
+		found["priya\t" + text] = true
 	var keys := found.keys()
 	keys.sort()
 	var lines := []

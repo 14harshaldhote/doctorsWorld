@@ -56,6 +56,8 @@ var held := -1
 ## Stage 29 (physics): patient id -> the Ragdoll of someone whose heart
 ## stopped (ShiftSim "arrest"), fallen where they were.
 var downed := {}
+## Things a tired doctor can knock off the triage desk (Spills).
+var props: Array[LooseProp] = []
 
 
 func _ready() -> void:
@@ -138,6 +140,12 @@ func _build_desk() -> void:
 	label.position = Vector3(0, 0.75, 0.36)
 	desk.add_child(label)
 	walk_area.add_blocker(Rect2(DESK.x - 1.15, DESK.z - 0.35, 2.3, 0.7))
+	# A stack of files and a steel tray at either end of the desk.
+	for entry: Array in [["files", Vector3(-0.8, 1.045, 0.16)], ["tray", Vector3(0.85, 1.03, 0.14)]]:
+		var prop := LooseProp.make(str(entry[0]))
+		prop.position = DESK + (entry[1] as Vector3)
+		add_child(prop)
+		props.append(prop)
 	var look := AvatarConfig.random(SeededRandom.new(23))
 	look.coat = false
 	look.stethoscope = false

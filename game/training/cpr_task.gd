@@ -77,7 +77,7 @@ const LINES := {
 	"adrenaline_early": "Adrenaline in. Bit early for a shockable heart, but in.",
 	"adrenaline_due": "Doctor, adrenaline's due.",
 	"pulse": "Wait. Pulse! I've got a pulse!",
-	"ask": "It's been twenty minutes, Doctor. Your call.",
+	"ask": "Still nothing, Doctor. We've given it everything. Your call.",
 	"keep_going": "One more round, then.",
 	"called": "Time of death noted.",
 }
@@ -405,7 +405,11 @@ func _start_compressions() -> void:
 	phase = "compress"
 	in_set = 0
 	_round_from = chest.compressions.size()
-	_call("push")
+	if called_help:
+		_call("push")
+	else:
+		# Nobody called: she says so (and fetches the trolley herself later).
+		_call("help_first", true)
 
 
 func _on_compression(made: Dictionary) -> void:

@@ -198,7 +198,7 @@ func _sync() -> void:
 	var pushing := phase in ["compress", "charging", "clear"]
 	_title_label.text = {
 		"check": "The first ten seconds", "compress": "Compressions", "breaths": "Two breaths",
-		"rhythm": "Rhythm check", "charging": "Charging", "clear": "Stand clear", "decide": "Twenty minutes in",
+		"rhythm": "Rhythm check", "charging": "Charging", "clear": "Stand clear", "decide": "Your call",
 	}.get(phase, "Arrest")
 	_strip.visible = cpr.pads_on
 	_strip.rhythm = cpr.rhythm

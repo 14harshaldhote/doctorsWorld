@@ -276,6 +276,9 @@ var code_patient: ShiftPatient
 var cpr_spot: CprSpot
 var _code_in := -1.0
 var _code_survived := false
+## Things a tired doctor knocks over (stage 29): the chai and the files at
+## the nurses' station, the tray and the files at casualty's triage desk.
+var spills := Spills.new()
 
 var _layer: CanvasLayer
 var _environment: Environment
@@ -381,6 +384,14 @@ func _build_room() -> void:
 	_build_desk()
 	_build_family_corner()
 	_build_door()
+	# What things knocked over land on (stage 29): the floor, the walls (an
+	# unseen one along the front) and the nurses' station.
+	var solids := Node3D.new()
+	solids.name = "Solids"
+	add_child(solids)
+	PhysicsWorld.floor_slab(solids, 0.0, Rect2(-9.0, -4.0, 18.4, 8.1))
+	PhysicsWorld.walls(solids, 0.0, Rect2(-9.0, -4.0, 18.4, 8.1), 3.2)
+	PhysicsWorld.box(solids, DESK + Vector3(0, 0.5, 0), Vector3(2.9, 1.0, 0.7), "NursesStation")
 
 
 func _build_side_room() -> void:
@@ -424,6 +435,13 @@ func _build_desk() -> void:
 	label.position = Vector3(0, 0.76, 0.37)
 	desk.add_child(label)
 	walk_area.add_blocker(Rect2(DESK.x - 1.45, DESK.z - 0.35, 2.9, 0.7))
+	# A glass of chai on one end of the counter, a stack of files on the
+	# other: close to where the doctor walks round it.
+	for entry: Array in [["chai", Vector3(-1.2, 1.06, 0.22)], ["files", Vector3(1.2, 1.045, 0.18)]]:
+		var prop := LooseProp.make(str(entry[0]))
+		prop.position = DESK + (entry[1] as Vector3)
+		add_child(prop)
+		spills.track(prop, "ward")
 
 
 func _build_family_corner() -> void:
@@ -486,6 +504,8 @@ func _build_stations() -> void:
 	casualty.visible = false
 	casualty.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(casualty)
+	for prop in casualty.props:
+		spills.track(prop, "casualty")
 	# Placed at the chest of whoever goes down, when they do.
 	cpr_spot = CprSpot.new()
 	cpr_spot.position = CASUALTY_AT
@@ -923,6 +943,7 @@ func _begin_day() -> void:
 		profile.minutes = maxi(profile.minutes, NIGHT_START)
 	_set_night(night)
 	_start_shift()
+	spills.new_day(profile.day, ShiftDay.hospital_seed(profile))
 	beats = _beats_for(profile.day)
 	beat_index = -1
 	done_beats.clear()
@@ -2097,6 +2118,8 @@ func update(delta: float) -> void:
 	_settle_crowd()
 	if mode == "code" and view == null:
 		_tick_code(delta)
+	if mode == "walk" and player.moving > 0.05:
+		_check_spill()
 	if view != null:
 		view.tick(delta)
 		var station := station_for(active)
@@ -2467,6 +2490,26 @@ func _on_shift_event(event: Dictionary) -> void:
 		"moment", "silly", "lift":
 			if feelings != null:
 				feelings.on_event(event)
+
+
+## A tired doctor walking past the chai or the files (stage 29): over it
+## goes, and a nurse has something to say about it.
+func _check_spill() -> void:
+	if place not in ["ward", "casualty"]:
+		return
+	var prop := spills.check(Life.tremor(profile), player.global_position, place)
+	if prop == null:
+		return
+	var away := prop.global_position - player.global_position
+	prop.knock(away if away.length() > 0.05 else player.global_transform.basis.z, 1.0)
+	var who_here: Array = []
+	for nurse: String in ["grace", "priya"]:
+		if present(nurse):
+			who_here.append(nurse)
+	var told := Spills.told(profile, prop.kind, place, who_here)
+	profile.add_count("spills", 1)
+	_queue_toast(str(told[0]), 3, false, told[1])
+	_toast_in = minf(_toast_in, 0.4)
 
 
 # --- Code blue (stage 29, physics) ------------------------------------------------
