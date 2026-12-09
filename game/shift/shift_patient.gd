@@ -25,8 +25,9 @@ var vitals := {}
 var severity := 0.0
 var worsens := 0.0
 var arrived_at := 0
-## "waiting", "seeing" (in a cubicle), "done" (plan chosen, about to leave)
-## or "gone".
+## "waiting", "seeing" (in a cubicle), "done" (plan chosen, about to leave),
+## "arrest" (down where they were, heart stopped, the doctor running it) or
+## "gone".
 var state := "waiting"
 var cubicle := -1
 var asked := {}
@@ -39,12 +40,18 @@ var results := {}
 var plan_order: Array = []
 var plan := -1
 ## "better", "worse", "harmed", "back", "fine", "crashed" (to intensive
-## care), "died", "left" or "" (still here).
+## care), "revived" (brought back by the doctor, to intensive care), "died",
+## "left" or "" (still here).
 var outcome := ""
 ## Whose fault a death was (Fates.FAULTS), once outcome is "died".
 var fault := ""
 ## Beyond saving whatever is done (Fates.doomed()): nobody's fault.
 var doomed := false
+## An arrest (stage 29): the minute it started, what the crash team's odds
+## would have said had nobody come, and whose fault a death would be.
+var arrest_at := -1
+var arrest_dies := false
+var arrest_fault := ""
 ## Waiting since before the shift, and left out of the handover.
 var forgotten := false
 ## A result the lab rang about: {test, error (a Fates lab error kind, or ""

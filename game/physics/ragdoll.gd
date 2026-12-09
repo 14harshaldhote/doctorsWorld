@@ -156,14 +156,13 @@ func head_point() -> Vector3:
 
 ## Rolls the body onto its back, lying straight where it fell: what anyone
 ## does before CPR. Frozen there.
-func lay_flat(floor_y: float) -> void:
-	var torso: RigidBody3D = bodies["torso"]
-	var along := torso.global_transform.basis.y
-	along.y = 0.0
-	if along.length() < 0.01:
-		along = Vector3.FORWARD
-	along = along.normalized()
-	var at := torso.global_position
+func lay_flat(floor_y: float, spot: Variant = null, way: Variant = null) -> void:
+	var at := torso_spot()
+	if spot != null:
+		at = Vector3((spot as Vector2).x, 0.0, (spot as Vector2).y)
+	var along := lying_along()
+	if way != null and (way as Vector2).length() > 0.01:
+		along = Vector3((way as Vector2).x, 0.0, (way as Vector2).y).normalized()
 	at.y = floor_y + 0.12 * _scale
 	# On the back: chest (z) up, head (y) along the floor the way it lay.
 	var lying := Transform3D(Basis(along.cross(Vector3.UP), along, Vector3.UP).orthonormalized(), at)
@@ -175,6 +174,24 @@ func lay_flat(floor_y: float) -> void:
 		body.linear_velocity = Vector3.ZERO
 		body.angular_velocity = Vector3.ZERO
 	_sync_rig()
+
+
+## Where the torso is now (in the world).
+func torso_spot() -> Vector3:
+	return (bodies["torso"] as RigidBody3D).global_position
+
+
+## Which way the head points along the floor (from the hips), flat.
+func lying_along() -> Vector3:
+	var along := (bodies["torso"] as RigidBody3D).global_transform.basis.y
+	along.y = 0.0
+	return along.normalized() if along.length() > 0.01 else Vector3.FORWARD
+
+
+## How far the body reaches from the torso's middle along the floor, lying
+## straight: towards the feet, and towards the top of the head.
+func reach() -> Vector2:
+	return Vector2(1.05, 0.55) * _scale
 
 
 ## Gives the rig back to its own posing and removes the bodies.

@@ -53,6 +53,9 @@ var _settled := false
 ## The patient whose result is on the card: they stay on the trolley until
 ## the doctor is done reading it (-1 for nobody).
 var held := -1
+## Stage 29 (physics): patient id -> the Ragdoll of someone whose heart
+## stopped (ShiftSim "arrest"), fallen where they were.
+var downed := {}
 
 
 func _ready() -> void:
@@ -84,6 +87,7 @@ func _build() -> void:
 	_build_benches()
 	_build_desk()
 	_build_door()
+	_build_solids()
 
 
 func _build_cubicles() -> void:
@@ -158,6 +162,27 @@ func _build_door() -> void:
 	label.position = Vector3(ROOM.end.x - 0.1, 2.62, DOOR.z)
 	label.rotation.y = -PI / 2
 	add_child(label)
+
+
+## What a falling body lands on (stage 29): the floor, the walls (and an
+## unseen one along the front, so nobody rolls out of the picture), the
+## benches, the trolleys, the curtains and the triage desk.
+func _build_solids() -> void:
+	var solids := Node3D.new()
+	solids.name = "Solids"
+	add_child(solids)
+	PhysicsWorld.floor_slab(solids, 0.0, ROOM.grow(0.3))
+	PhysicsWorld.walls(solids, 0.0, ROOM, 3.2)
+	var z: float = SEATS[0].z
+	for middle: float in BENCH_X:
+		PhysicsWorld.box(solids, Vector3(middle, 0.45, z), Vector3(2.3, 0.07, 0.5), "Bench")
+		PhysicsWorld.box(solids, Vector3(middle, 0.72, z - 0.22), Vector3(2.3, 0.5, 0.06), "Backrest")
+	for trolley in trolleys:
+		PhysicsWorld.box(solids, trolley.position + Vector3(0, WardBed.MATTRESS_TOP / 2.0, 0),
+			Vector3(0.75, WardBed.MATTRESS_TOP, 2.0), "Trolley")
+	for edge: float in [-3.6, 0.0, 3.6]:
+		PhysicsWorld.box(solids, Vector3(edge, 1.2, -2.9), Vector3(0.04, 2.2, 2.2), "Curtain")
+	PhysicsWorld.box(solids, DESK + Vector3(0, 0.5, 0), Vector3(2.3, 1.0, 0.68), "TriageDesk")
 
 
 # --- Places ------------------------------------------------------------------------
@@ -262,6 +287,9 @@ func sync(sim: ShiftSim, delta: float, everyone: Array = []) -> void:
 			"done":
 				if entry["state"] in ["seat", "walk_seat", "walk_in", "lying"] and patient.id != held:
 					_walk_out(entry, walkers)
+			"arrest":
+				if entry["state"] != "down":
+					_go_down(entry)
 	if not missing:
 		_settled = true
 	for id: int in bodies.keys():
@@ -375,6 +403,119 @@ func _lie(entry: Dictionary) -> void:
 		trolleys[patient.cubicle].lay_down(rig)
 
 
+## A heart stops (stage 29): off the bench forwards, down where they were
+## walking, or limp on the trolley (rolled flat there at once: a trolley
+## patient doesn't fall).
+func _go_down(entry: Dictionary) -> void:
+	var patient: ShiftPatient = entry["patient"]
+	var rig: AvatarRig = entry["rig"]
+	var push := Vector3.ZERO
+	var on_trolley := _trolley_of(rig) != null
+	if entry["state"] in ["walk_seat", "walk_in", "walk_out"]:
+		# Mid-step: forwards, the way they were going.
+		push = rig.global_transform.basis.z.normalized() * 14.0
+	var pitch := Vector3.ZERO
+	if rig.sitting:
+		# Forwards off the bench, a little sideways, as people do: the chest
+		# pitches over the knees and the head hits the floor first.
+		push = Vector3(0.12 if patient.id % 2 == 0 else -0.12, 0, 1).normalized() * 42.0
+		pitch = Vector3(0, -8, 30)
+	entry["state"] = "down"
+	entry["route"] = {}
+	entry["seat"] = -1
+	rig.moving = 0.0
+	var doll := Ragdoll.collapse(rig, self, push)
+	if pitch != Vector3.ZERO:
+		(doll.bodies["torso"] as RigidBody3D).apply_central_impulse(pitch)
+	downed[patient.id] = doll
+	if on_trolley:
+		_trolley_of(rig).uncover(true)
+		doll.lay_flat(world(Vector3.ZERO).y + WardBed.MATTRESS_TOP)
+
+
+func _trolley_of(rig: AvatarRig) -> WardBed:
+	for trolley in trolleys:
+		if trolley.patient == rig:
+			return trolley
+	return null
+
+
+## The body of someone down, or null.
+func ragdoll_of(patient: ShiftPatient) -> Ragdoll:
+	if patient == null or not downed.has(patient.id) or not is_instance_valid(downed[patient.id]):
+		return null
+	return downed[patient.id]
+
+
+## Rolls someone down onto their back, straight, ready for CPR: on the
+## trolley if that's where they are, else on the floor where they fell.
+func roll_flat(patient: ShiftPatient) -> void:
+	var doll := ragdoll_of(patient)
+	if doll == null:
+		return
+	var on_trolley := bodies.has(patient.id) and _trolley_of(bodies[patient.id]["rig"]) != null
+	if on_trolley:
+		doll.lay_flat(floor_y() + WardBed.MATTRESS_TOP)
+		return
+	var spot := clear_spot(doll)
+	doll.lay_flat(floor_y(), spot[0], spot[1])
+
+
+## Where (and which way) to lay someone flat on the floor: where they fell,
+## or the nearest spot, lying the way they fell or turned to fit, where all
+## of them (feet to head, and room to kneel) is clear of the benches, the
+## desk, the trolleys and the walls. Nobody lies half inside a bench.
+## Returns [middle (x, z), head's way (x, z)].
+func clear_spot(doll: Ragdoll) -> Array:
+	var torso := doll.torso_spot()
+	var here := Vector2(torso.x, torso.z)
+	var along := doll.lying_along()
+	var fell := Vector2(along.x, along.z)
+	var reach := doll.reach()
+	var ways: Array[Vector2] = [fell, Vector2(-fell.y, fell.x), Vector2(fell.y, -fell.x), -fell]
+	for ring in range(0, 16):
+		var step := ring * 0.15
+		for turn in (1 if ring == 0 else 16):
+			var angle := TAU * turn / 16.0
+			var tried := here + Vector2(cos(angle), sin(angle)) * step
+			for way in ways:
+				if _lies_clear(tried, way, reach):
+					return [tried, way]
+	return [walk_area.closest_walkable(here), fell]
+
+
+## The side to kneel on beside someone lying flat: the one with floor to
+## kneel on, towards the room's middle when both have.
+func kneel_side(doll: Ragdoll) -> Vector3:
+	var along := doll.lying_along()
+	var across := Vector3(-along.z, 0.0, along.x)
+	var chest := doll.chest_point()
+	var to_middle := middle_point() - chest
+	if across.dot(to_middle) < 0.0:
+		across = -across
+	var here := Vector2(chest.x, chest.z)
+	if not walk_area.is_walkable(here + Vector2(across.x, across.z) * 0.6) \
+			and walk_area.is_walkable(here - Vector2(across.x, across.z) * 0.6):
+		across = -across
+	return across
+
+
+func _lies_clear(middle: Vector2, axis: Vector2, reach: Vector2) -> bool:
+	for index in 7:
+		var t := lerpf(-reach.x, reach.y, index / 6.0)
+		if not walk_area.is_walkable(middle + axis * t):
+			return false
+	# And room beside them to kneel, on one side or the other.
+	var side := Vector2(-axis.y, axis.x) * 0.55
+	return walk_area.is_walkable(middle + side) or walk_area.is_walkable(middle - side)
+
+
+## The middle of the room's floor (in the world), for kneeling on the
+## open side of someone.
+func middle_point() -> Vector3:
+	return world(Vector3(0, 0, 0.6))
+
+
 ## Lies them down now if they are still on their way (the doctor got there
 ## first).
 func settle(patient: ShiftPatient) -> void:
@@ -422,6 +563,11 @@ func _step(id: int, delta: float, walkers: Array) -> void:
 func _remove(id: int) -> void:
 	var entry: Dictionary = bodies[id]
 	var rig: AvatarRig = entry["rig"]
+	if downed.has(id):
+		var doll: Ragdoll = downed[id]
+		downed.erase(id)
+		if is_instance_valid(doll):
+			doll.release()
 	for trolley in trolleys:
 		if trolley.patient == rig:
 			trolley.clear()
@@ -441,7 +587,7 @@ func patient_at(camera: Camera3D, screen_point: Vector2) -> ShiftPatient:
 	var best_distance := UiKit.px(44)
 	for id: int in bodies:
 		var entry: Dictionary = bodies[id]
-		if entry["state"] == "walk_out":
+		if entry["state"] in ["walk_out", "down"]:
 			continue
 		var rig: AvatarRig = entry["rig"]
 		var feet := rig.global_position

@@ -208,7 +208,8 @@ var story: StoryPlayer
 var people := {}
 ## The beds (by id) and the X-ray viewer ("scan").
 var stations := {}
-## "story", "walk", "approach", "task", "patient", "family" or "end".
+## "story", "walk", "approach", "task", "patient", "family", "code" (a code
+## blue in casualty, before the CPR screen opens) or "end".
 var mode := "story"
 var night := false
 ## Today's beats, the one under way and the ids of those done.
@@ -268,6 +269,13 @@ var _shown_minute := -1
 var _board_text := ""
 var _shift_over_said := false
 var _diverted_hour := -1
+## Stage 29 (physics): the patient whose arrest the doctor is running (null
+## for none), where the doctor kneels, and the seconds left for the fall to
+## settle before the CPR screen opens.
+var code_patient: ShiftPatient
+var cpr_spot: CprSpot
+var _code_in := -1.0
+var _code_survived := false
 
 var _layer: CanvasLayer
 var _environment: Environment
@@ -478,6 +486,12 @@ func _build_stations() -> void:
 	casualty.visible = false
 	casualty.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(casualty)
+	# Placed at the chest of whoever goes down, when they do.
+	cpr_spot = CprSpot.new()
+	cpr_spot.position = CASUALTY_AT
+	cpr_spot.visible = false
+	add_child(cpr_spot)
+	stations["cpr"] = cpr_spot
 	# Night: warm lamps at the desk and along the beds.
 	for at: Vector3 in [DESK + Vector3(0, 1.9, 0), Vector3(-4.0, 2.3, -2.0), Vector3(3.0, 2.3, -2.0),
 			Vector3(-5.6, 2.2, 1.6)]:
@@ -1638,6 +1652,9 @@ func _on_task_finished(task: TrainingTask) -> void:
 	if task is OperationTask:
 		_on_operation_finished(task as OperationTask)
 		return
+	if task is CprTask:
+		_on_code_finished(task as CprTask)
+		return
 	var case_id := ""
 	var right := false
 	var seen: Array[String] = []
@@ -1741,6 +1758,9 @@ func _close_task() -> void:
 func _on_done() -> void:
 	var was := active
 	_close_task()
+	if was == "cpr":
+		_end_code()
+		return
 	_camera_mode = "talk"
 	if was in Procedures.ids():
 		_leave_theatre()
@@ -2075,6 +2095,8 @@ func update(delta: float) -> void:
 	story.update(delta)
 	_update_routes(delta)
 	_settle_crowd()
+	if mode == "code" and view == null:
+		_tick_code(delta)
 	if view != null:
 		view.tick(delta)
 		var station := station_for(active)
@@ -2363,6 +2385,10 @@ func family_card() -> FamilyCard:
 func _catch_up() -> void:
 	if shift == null:
 		return
+	# Only a doctor who is here and free runs an arrest; anyone else's goes
+	# to the crash team, as it always did.
+	shift.responders = place == "casualty" and mode in ["walk", "approach", "patient"] and view == null \
+		and family == null and code_patient == null and not story.is_playing()
 	for event in shift.advance_to(profile.minutes):
 		_on_shift_event(event)
 	if seeing != null and not seeing.is_here():
@@ -2399,6 +2425,13 @@ func _on_shift_event(event: Dictionary) -> void:
 			_queue_toast(text, 3, true)
 		"crashed":
 			_queue_toast(text, 4, true)
+		"arrest":
+			if patient != null and place == "casualty" and code_patient == null:
+				_code_blue(patient, text)
+			else:
+				_queue_toast(text, 4, true)
+		"revived":
+			_queue_toast(text, 3, false)
 		"died":
 			# Heard about anywhere: the name goes on the wall now. The family
 			# of someone the doctor saw is waiting when the doctor is free
@@ -2406,7 +2439,7 @@ func _on_shift_event(event: Dictionary) -> void:
 			# grief); someone nobody got to is a page.
 			if patient != null:
 				ShiftDay.note_death(profile, patient)
-				if _was_seen(patient) and _deaths.size() < 2:
+				if (_was_seen(patient) or bool(event.get("ran", false))) and _deaths.size() < 2:
 					_deaths.append({"patient": patient, "text": text})
 				else:
 					_queue_toast(text, 4, true)
@@ -2434,6 +2467,121 @@ func _on_shift_event(event: Dictionary) -> void:
 		"moment", "silly", "lift":
 			if feelings != null:
 				feelings.on_event(event)
+
+
+# --- Code blue (stage 29, physics) ------------------------------------------------
+
+## How long a fall gets to settle before the doctor kneels, at most, and how
+## fast the doctor runs over.
+const CODE_SETTLE := 3.0
+const RUN_SPEED := 3.2
+
+## Someone's heart stops in casualty with the doctor in the room: they go
+## down (CasualtyRoom, Ragdoll), the doctor runs over, and once the body
+## lies still it's rolled flat and the CPR screen opens, through the
+## doctor's eyes.
+func _code_blue(patient: ShiftPatient, text: String) -> void:
+	code_patient = patient
+	_close_panel()
+	_stop_answer()
+	_routes.erase("you")
+	heading = ""
+	mode = "code"
+	_code_in = CODE_SETTLE
+	_code_survived = false
+	hud.set_talking(true)
+	hud.toast(text)
+	Sfx.play(self, "pager", -4.0)
+	Music.cue("emergency")
+	# The body now (at most one is built a call, so another may come first).
+	for attempt in 3:
+		casualty.sync(shift, 0.0, [player])
+		if casualty.ragdoll_of(patient) != null:
+			break
+	var doll := casualty.ragdoll_of(patient)
+	var there := doll.chest_point() if doll != null else casualty.middle_point()
+	var from_middle := casualty.middle_point() - there
+	from_middle.y = 0.0
+	var beside := there + (from_middle.normalized() if from_middle.length() > 0.01 else Vector3(0, 0, 1)) * 0.7
+	_send("you", Vector3(beside.x, CASUALTY_AT.y, beside.z), RUN_SPEED)
+
+
+## While the body falls: the CPR screen once it lies still (or after
+## CODE_SETTLE of game time, whatever the physics is doing).
+func _tick_code(delta: float) -> void:
+	if code_patient == null:
+		mode = "walk"
+		return
+	_code_in -= delta
+	var doll := casualty.ragdoll_of(code_patient)
+	if _code_in <= 0.0 or (doll != null and doll.settled() and _code_in < CODE_SETTLE - 1.0):
+		_start_cpr()
+
+
+func _start_cpr() -> void:
+	var patient := code_patient
+	_routes.erase("you")
+	player.moving = 0.0
+	casualty.roll_flat(patient)
+	var doll := casualty.ragdoll_of(patient)
+	if doll != null:
+		cpr_spot.kneel_by(doll, casualty.kneel_side(doll))
+	else:
+		cpr_spot.ragdoll = null
+		cpr_spot.place_at(casualty.middle_point() + Vector3(0, 0.12, 0), Vector3(0, 0, 1))
+	cpr_spot.visible = true
+	var cardiac := patient.condition_id in ["heart_attack", "heart_failure", "hyperkalaemia", "scorpion_sting"]
+	var task := CprTask.new(_case_seed("cpr") + patient.id, patient.doomed, patient.sex() == "f", cardiac)
+	active = "cpr"
+	mode = "task"
+	view = CprView.new(task, self)
+	view.name = "Training"
+	view.can_retry = false
+	view.done_text = "Back to casualty"
+	view.kicker_override = "Code blue · %s" % ("Cubicle %d" % (patient.cubicle + 1) if patient.cubicle >= 0
+		else "Waiting area")
+	_layer.add_child(view)
+	_layer.move_child(view, talk_ui.get_index())
+	view.done_pressed.connect(_on_done)
+	view.task_finished.connect(_on_task_finished)
+	cpr_spot.reset_task(task)
+	player.visible = false
+	hud.hide_toast()
+	hud.set_talking(true)
+	_camera_mode = "close"
+
+
+func _on_code_finished(cpr: CprTask) -> void:
+	_code_survived = cpr.survived
+	var xp := TASK_XP + cpr.score() / 2 + (TASK_XP if cpr.survived else 0)
+	profile.total_xp += xp
+	casualty_xp += xp
+	profile.add_count("codes_run", 1)
+	if cpr.survived:
+		profile.add_count("codes_saved", 1)
+	var best := profile.record_score(cpr.id, cpr.score())
+	view.show_result("+%d XP%s" % [xp, " · new best" if best else ""])
+	hud.refresh_profile()
+	_refresh_hud()
+
+
+## Done on the card: the arrest is over, either way. The doctor stands up
+## where they knelt; the body goes (to intensive care, or the morgue).
+func _end_code() -> void:
+	var patient := code_patient
+	code_patient = null
+	cpr_spot.visible = false
+	cpr_spot.ragdoll = null
+	var stand := cpr_spot.global_transform * Vector3(0, 0, 0.55)
+	player.position = Vector3(stand.x, CASUALTY_AT.y, stand.z)
+	_face(player, cpr_spot.global_position)
+	if shift != null and patient != null:
+		for event in shift.resolve_arrest(patient, _code_survived):
+			_on_shift_event(event)
+		casualty.sync(shift, 0.0, [player])
+	Music.cue(_place_music())
+	_back_to_walking()
+	save_requested.emit()
 
 
 ## Queues a message: weight orders what's kept when too many come at once.

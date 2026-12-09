@@ -117,8 +117,9 @@ func _note(sim: ShiftSim, event: Dictionary) -> void:
 			serious = triage == "red"
 		"worse", "critical", "back", "diverted":
 			tension += float(push.get(kind, 0.0))
-		"crashed", "died":
-			tension += float(push.get(kind, 0.0))
+		"crashed", "died", "arrest":
+			# An arrest pushes like a crash (it is one, with the doctor there).
+			tension += float(push.get("crashed" if kind == "arrest" else kind, 0.0))
 			serious = true
 	tension = minf(100.0, tension)
 	if serious and patient != null and not _scenes.has(patient.id):

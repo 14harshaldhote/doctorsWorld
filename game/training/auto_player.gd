@@ -64,9 +64,104 @@ func step(view: TrainingView, delta: float) -> void:
 			_rota(view as RotaView)
 		"crisis":
 			_crisis(view as CrisisView)
+		"cpr":
+			_cpr(view as CprView, delta)
 		_:
 			if view is OperationView:
 				_operation(view as OperationView, delta)
+
+
+# --- Code blue (stage 29) --------------------------------------------------------
+
+## Holding the chest: whether a finger is down, and the time left in this
+## part of the push.
+var _cpr_down := false
+var _cpr_clock := 0.0
+
+
+## Runs an arrest: the check, thirty and two at about 110 a minute, the
+## pads, the right call at the monitor, hands off to shock, adrenaline when
+## it's due, and keeps going when asked. "bad": shallow, slow, no help
+## called, the wrong call every time, and calling it at the first chance.
+func _cpr(view: CprView, delta: float) -> void:
+	var cpr := view.task as CprTask
+	var good := quality != "bad"
+	var point := view.chest_on_screen()
+	match cpr.phase:
+		"check":
+			if not _act():
+				return
+			if good and not cpr.called_help:
+				_press(view.button("help"), "Call the crash team")
+			elif good and not cpr.shouted:
+				_press(view.button("shout"), "Shout and shake them")
+			elif good:
+				_press(view.button("breathing"), "Look for breathing")
+			else:
+				_down(view, point, "the chest")
+				_cpr_down = true
+				_cpr_clock = _hold_time()
+		"compress", "charging":
+			if not _cpr_down and cpr.phase == "compress" and good and _adrenaline_now(cpr) \
+					and view.button("adrenaline").visible:
+				_press(view.button("adrenaline"), "Adrenaline")
+				_cpr_clock = 0.2
+				return
+			_cpr_clock -= delta
+			if _cpr_clock > 0.0:
+				return
+			if _cpr_down:
+				_up(view, point)
+				_cpr_down = false
+				_cpr_clock = 0.27 if good else 0.55
+			else:
+				_down(view, point, "the chest")
+				_cpr_down = true
+				_cpr_clock = _hold_time()
+		"clear":
+			if _cpr_down:
+				_up(view, point)
+				_cpr_down = false
+				_cpr_clock = 0.3
+				return
+			_cpr_clock -= delta
+			if _cpr_clock <= 0.0 and cpr.chest.depth <= SpringChest.COUNTED and _act():
+				_press(view.button("shock"), "Shock now")
+		"breaths":
+			if _cpr_down:
+				_up(view, point)
+				_cpr_down = false
+			if cpr.since_breath > CprTask.BREATH_GAP + 0.15 and _act():
+				_press(view.button("breathe"), "Squeeze the bag")
+		"rhythm":
+			if _cpr_down:
+				_up(view, point)
+				_cpr_down = false
+			if not _act():
+				return
+			if not cpr.pads_on:
+				_press(view.button("pads"), "Pads on")
+				return
+			var shockable := cpr.rhythm == CprTask.Rhythm.VF
+			var shock := shockable if good else not shockable
+			_press(view.button("shock_yes" if shock else "shock_no"), "Shock" if shock else "No shock")
+		"decide":
+			if not _act():
+				return
+			if good and cpr.can_keep_going():
+				_press(view.button("keep_going"), "Keep going")
+			else:
+				_press(view.button("call_it"), "Call it")
+
+
+func _hold_time() -> float:
+	return 0.25 if quality != "bad" else 0.14
+
+
+## Adrenaline is due: a flat line from the first round, or VF after the
+## second shock.
+func _adrenaline_now(cpr: CprTask) -> bool:
+	return not cpr.adrenaline_given and cpr.trolley_here and (cpr.rhythm == CprTask.Rhythm.ASYSTOLE or cpr.shocks >= 2)
 
 
 func _act() -> bool:

@@ -20,6 +20,14 @@ extends RefCounted
 ## A "died" event carries the death's "fault" (Fates.FAULTS); a "critical"
 ## one is the lab ringing about a result (ShiftPatient.alert).
 ##
+## Stage 29 (physics): while the doctor is in casualty and free (responders),
+## a heart that stops isn't the crash team's: the patient goes down where
+## they are ("arrest", state "arrest") and the sim waits for the ward's code
+## blue to call resolve_arrest(), which gives "revived" or "died". Nobody
+## coming within ARREST_WAIT minutes leaves it to the crash team's odds, as
+## before. Some days someone also just collapses (collapse_at), on a fourth
+## stream, so the other three don't move.
+##
 ## With a Director (stage 26, set by ShiftDay.make), the shift is paced too:
 ## "lift", "silly" and "moment" events, and trouble after a quiet stretch.
 ##
@@ -59,6 +67,12 @@ const RECENT := 3
 const SWEETS_XP := 5
 ## Points for catching a wrong lab result by repeating it.
 const POINTS_CAUGHT := 5
+## Arrests (stage 29): minutes before the crash team takes one nobody
+## answered, the most the doctor runs in a day, and the day's collapse.
+const ARREST_WAIT := 3
+const MOST_CODES := 2
+const COLLAPSE_FROM_DAY := 6
+const COLLAPSE_CHANCE := 0.45
 
 ## Who walks in, when, and what they have.
 var arrivals: SeededRandom
@@ -97,12 +111,22 @@ var _start_minute := 0
 var _came_back := {}
 ## The shift's pacing (stage 26), or null for a shift without one (tests).
 var director: Director
+## True while the doctor is in casualty and free to run an arrest (the ward
+## sets it before each catch-up).
+var responders := false
+## Arrests the doctor has run today.
+var codes := 0
+## The minute someone is due to collapse (-1: nobody today). It waits for
+## the doctor to be in casualty.
+var collapse_at := -1
+var _codes_rng: SeededRandom
 
 
 func _init(seed_value: int = 1, start_minute: int = 8 * 60, shift_load: float = 1.0) -> void:
 	arrivals = SeededRandom.new(seed_value)
 	rng = SeededRandom.new(absi(hash("shift|%d" % seed_value)) % 1000003 + 1)
 	fate = SeededRandom.new(absi(hash("fate|%d" % seed_value)) % 1000003 + 1)
+	_codes_rng = SeededRandom.new(absi(hash("codes|%d" % seed_value)) % 1000003 + 1)
 	minute = start_minute
 	_start_minute = start_minute
 	load = shift_load
@@ -115,6 +139,8 @@ func plan_fates() -> void:
 		doomed_at = _start_minute + fate.next_int_in(60, 360)
 	if day >= Fates.from_day("forgotten_from_day") and fate.chance(Fates.chance("forgotten_bed")):
 		_hold_over()
+	if day >= COLLAPSE_FROM_DAY and _codes_rng.chance(COLLAPSE_CHANCE):
+		collapse_at = _start_minute + _codes_rng.next_int_in(40, 300)
 	if director != null:
 		director.plan(day, _start_minute)
 
@@ -154,6 +180,8 @@ func _step_world(events: Array[Dictionary]) -> void:
 	if doomed_at >= 0 and minute >= doomed_at:
 		doomed_at = -1
 		_bring_doomed(events)
+	if collapse_at >= 0 and minute >= collapse_at and responders and codes < MOST_CODES:
+		_collapse(events)
 	# People who come back first (a full waiting area makes them wait
 	# outside a little longer), then new arrivals.
 	for index in range(returns.size() - 1, -1, -1):
@@ -194,6 +222,10 @@ func _step_world(events: Array[Dictionary]) -> void:
 
 
 func _tick_patient(patient: ShiftPatient, events: Array[Dictionary]) -> void:
+	if patient.state == "arrest":
+		if minute - patient.arrest_at >= ARREST_WAIT:
+			_crash_team(patient, patient.arrest_dies, events)
+		return
 	if patient.state == "done":
 		patient.severity = maxf(0.0, patient.severity - 1.0)
 		if minute >= patient.leave_at:
@@ -209,22 +241,96 @@ func _tick_patient(patient: ShiftPatient, events: Array[Dictionary]) -> void:
 		patient.paged["worse"] = true
 		events.append({"kind": "worse", "patient": patient, "text": "%s %s looks worse." % [patient.called(), where_text(patient)]})
 	if patient.severity >= CRASH_AT:
-		if patient.doomed or fate.chance(Fates.chance("crash_death")):
-			_die(patient, "nobody" if patient.doomed else "wait", events,
-				"%s crashed %s. The crash team worked for forty minutes and couldn't bring %s back." % [
-					patient.called(), where_text(patient), patient.them()])
+		var dies := patient.doomed or fate.chance(Fates.chance("crash_death"))
+		if responders and codes < MOST_CODES and can_code(patient):
+			_arrest(patient, dies, "nobody" if patient.doomed else "wait", events)
 			return
-		patient.state = "gone"
-		patient.cubicle = -1
-		patient.outcome = "crashed"
-		events.append({"kind": "crashed", "patient": patient,
-			"text": "%s crashed %s. The crash team took them to intensive care." % [patient.called(), where_text(patient)]})
+		_crash_team(patient, dies, events)
 		return
 	if patient.state == "waiting" and patient.triage() == "green" and patient.waited(minute) >= LEAVE_AFTER * patient.patience \
 			and rng.chance(1.0 / 60.0):
 		patient.state = "gone"
 		patient.outcome = "left"
 		events.append({"kind": "left", "patient": patient, "text": "%s got tired of waiting and went home." % patient.called()})
+
+
+## The crash team's way, with nobody from casualty there: the old odds.
+func _crash_team(patient: ShiftPatient, dies: bool, events: Array[Dictionary]) -> void:
+	if dies:
+		_die(patient, "nobody" if patient.doomed else "wait", events,
+			"%s crashed %s. The crash team worked for forty minutes and couldn't bring %s back." % [
+				patient.called(), where_text(patient), patient.them()])
+		return
+	patient.state = "gone"
+	patient.cubicle = -1
+	patient.outcome = "crashed"
+	events.append({"kind": "crashed", "patient": patient,
+		"text": "%s crashed %s. The crash team took them to intensive care." % [patient.called(), where_text(patient)]})
+
+
+## Whether the doctor can run this one: grown-ups only (a child's arrest,
+## and a pregnant woman's, are run differently, by the crash team).
+static func can_code(patient: ShiftPatient) -> bool:
+	return patient != null and patient.age >= 14 and patient.condition_id != "eclampsia"
+
+
+## A heart stops with the doctor in the room: down where they are.
+func _arrest(patient: ShiftPatient, dies: bool, fault: String, events: Array[Dictionary]) -> void:
+	codes += 1
+	var where := where_text(patient)
+	patient.state = "arrest"
+	patient.arrest_at = minute
+	patient.arrest_dies = dies
+	patient.arrest_fault = fault
+	patient.severity = CRASH_AT
+	events.append({"kind": "arrest", "patient": patient, "text": "Code blue! %s has collapsed %s." % [patient.called(), where]})
+
+
+## The day's collapse, once the doctor is here: someone waiting (or in a
+## cubicle) whose heart just stops. Grown-ups who aren't being sent home.
+func _collapse(events: Array[Dictionary]) -> void:
+	var options: Array[ShiftPatient] = []
+	for patient in board():
+		if patient.state in ["waiting", "seeing"] and can_code(patient):
+			options.append(patient)
+	if options.is_empty():
+		# Nobody it could be yet: look again in a while.
+		collapse_at = minute + 15
+		return
+	collapse_at = -1
+	# The sickest first, mostly; sometimes the one nobody worried about.
+	var patient: ShiftPatient = options[0] if _codes_rng.chance(0.6) else _codes_rng.pick(options)
+	_arrest(patient, patient.doomed, "wait" if patient.severity >= WORSE_AT else "nobody", events)
+
+
+## How the doctor's code blue ended: brought back (to intensive care) or
+## not (called). Returns the events to show.
+func resolve_arrest(patient: ShiftPatient, survived: bool) -> Array[Dictionary]:
+	var events: Array[Dictionary] = []
+	if patient == null or patient.state != "arrest":
+		return events
+	if survived:
+		patient.state = "gone"
+		patient.cubicle = -1
+		patient.outcome = "revived"
+		patient.severity = WORSE_AT
+		events.append({"kind": "revived", "patient": patient,
+			"text": "%s has a pulse again. Up to intensive care, sore ribs and all." % patient.called()})
+	else:
+		_die(patient, patient.arrest_fault if patient.arrest_fault in Fates.FAULTS else "nobody", events,
+			"%s didn't come back. You ran the arrest yourself, and you called it." % patient.called())
+		if not events.is_empty():
+			# The doctor was there: the family is the doctor's to tell.
+			events[-1]["ran"] = true
+	return events
+
+
+## Who's down right now, waiting for the doctor (null for nobody).
+func in_arrest() -> ShiftPatient:
+	for patient in patients:
+		if patient.state == "arrest":
+			return patient
+	return null
 
 
 func where_text(patient: ShiftPatient) -> String:
@@ -718,11 +824,13 @@ func score_for(patient: ShiftPatient, right: bool) -> int:
 
 ## The shift's tally for the handover card.
 func summary() -> Dictionary:
-	var tally := {"seen": 0, "right": 0, "wrong": 0, "crashed": 0, "died": 0, "caught": 0, "left": 0, "waiting": 0,
-		"points": 0, "diverted": diverted}
+	var tally := {"seen": 0, "right": 0, "wrong": 0, "crashed": 0, "revived": 0, "died": 0, "caught": 0, "left": 0,
+		"waiting": 0, "points": 0, "diverted": diverted}
 	for patient in patients:
 		if patient.outcome == "died":
 			tally["died"] += 1
+		if patient.outcome == "revived":
+			tally["revived"] += 1
 		if patient.caught:
 			tally["caught"] += 1
 		if patient.decided():

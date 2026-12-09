@@ -213,6 +213,8 @@ static func summary_line(sim: ShiftSim, xp: int) -> String:
 	var line := "Casualty: %d seen, %d right" % [int(tally["seen"]), int(tally["right"])]
 	if int(tally["crashed"]) > 0:
 		line += ", %d to intensive care" % int(tally["crashed"])
+	if int(tally["revived"]) > 0:
+		line += ", %d brought back" % int(tally["revived"])
 	if int(tally["died"]) > 0:
 		line += ", %d died" % int(tally["died"])
 	return line + ", +%d XP" % xp
