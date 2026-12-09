@@ -57,6 +57,8 @@ func _kicker_text() -> String:
 
 func _build() -> void:
 	_leave.visible = false
+	if _op() != null and not _op().torn.is_connected(_on_torn):
+		_op().torn.connect(_on_torn)
 	monitor = VitalsMonitor.new()
 	monitor.beeping = true
 	monitor.name = "Monitor"
@@ -257,17 +259,53 @@ func tie_off() -> void:
 	_op().tie_off()
 
 
+## Moved less than this (screen pixels) between press and lift, a touch is
+## a tap (the same as the scenes' own tap test).
+const TAP_SLOP := 24.0
+
+var _pressed_at := Vector2.ZERO
+
+
 func world_press(screen_point: Vector2) -> void:
 	var op := _op()
-	if op.phase != "act" or op.action != "trace":
+	_pressed_at = screen_point
+	if op.phase != "act":
 		return
-	var spot: Variant = _skin_at(screen_point)
-	if spot != null:
-		op.trace_begin(spot as Vector2)
+	match op.action:
+		"stitch":
+			# Down on the cut: the needle goes through. Drag away to pull the
+			# thread tight, or just lift for an ordinary stitch (the tap).
+			var at: Variant = _skin_at(screen_point)
+			if at != null:
+				op.pull_begin(at as Vector2)
+		"hold":
+			# The suction held by a finger in the wound instead of the button.
+			if op.in_hand == "suction":
+				var at: Variant = _skin_at(screen_point)
+				if at != null and _physics() != null:
+					_suck_at(op, at as Vector2)
+					op.hold_start()
+		"trace":
+			var spot: Variant = _skin_at(screen_point)
+			if spot != null:
+				op.trace_begin(spot as Vector2)
 
 
 func world_move(screen_point: Vector2) -> void:
 	var op := _op()
+	if not op.pull.is_empty():
+		var table := station() as OperatingTable
+		var camera := view_camera()
+		if table != null and camera != null:
+			var to: Variant = table.skin_point_free(camera, screen_point)
+			if to != null:
+				op.pull_to(to as Vector2)
+		return
+	if _physics() != null and _physics().finger != null:
+		var at: Variant = _skin_at(screen_point)
+		if at != null:
+			_suck_at(op, at as Vector2)
+		return
 	if not op.tracing:
 		return
 	var spot: Variant = _skin_at(screen_point)
@@ -275,10 +313,35 @@ func world_move(screen_point: Vector2) -> void:
 		op.trace_to(spot as Vector2)
 
 
-func world_release(_screen_point: Vector2) -> void:
+func world_release(screen_point: Vector2) -> void:
 	var op := _op()
+	if not op.pull.is_empty():
+		if screen_point.distance_to(_pressed_at) >= TAP_SLOP:
+			op.pull_end()
+		else:
+			# Hardly moved: the tap that follows ties an ordinary stitch.
+			op.pull_cancel()
+		return
+	if _physics() != null and _physics().finger != null:
+		_physics().finger = null
+		op.hold_stop()
+		return
 	if op.tracing:
 		op.trace_end()
+
+
+func _physics() -> SurgeryPhysics:
+	var table := station() as OperatingTable
+	return table.physics if table != null else null
+
+
+## The suction tip under the finger: it pulls up what's near it, and holding
+## it where the pool is deep clears it faster than over a dry patch.
+func _suck_at(op: OperationTask, spot: Vector2) -> void:
+	var physics := _physics()
+	physics.finger = spot
+	var wet := physics.pool.wetness_at(spot) if physics.pool != null else 0.5
+	op.hold_rate = lerpf(0.6, 1.35, clampf(wet, 0.0, 1.0))
 
 
 func world_tap(screen_point: Vector2) -> void:
@@ -333,13 +396,19 @@ func _tick(delta: float) -> void:
 ## Gas hisses in while the doctor holds to fill the belly.
 func _hiss(delta: float) -> void:
 	var op := _op()
-	if op == null or not op.holding or op.phase != "act" or op.action != "fill":
+	var gas := op != null and op.holding and op.phase == "act" and op.action == "fill"
+	var suction := op != null and op.holding and op.phase == "act" and op.action == "hold" and op.in_hand == "suction"
+	if not gas and not suction:
 		_hiss_in = 0.0
 		return
 	_hiss_in -= delta
 	if _hiss_in <= 0.0:
-		_hiss_in = 0.4
-		Sfx.play(self, "hiss", -20.0)
+		_hiss_in = 0.4 if gas else 0.36
+		Sfx.play(self, "hiss" if gas else "gurgle", -20.0 if gas else -14.0)
+
+
+func _on_torn() -> void:
+	Sfx.play(self, "snap", -6.0)
 
 
 ## With big text a tall choice can reach up to the team meter: the monitor

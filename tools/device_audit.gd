@@ -127,6 +127,8 @@ func _use_device(name: String) -> void:
 	UiKit.inset_override = insets * units
 	_bot = AuditBot.new()
 	_bot.strict = true
+	# Pull stitches tight and hold the suction with a finger (physics part 3).
+	_bot.physical = true
 
 
 func _audit(_view: Node = null) -> void:
@@ -781,6 +783,7 @@ func _days(last_day: int) -> void:
 				break
 		else:
 			stuck = 0
+	print("  days: played to day %d" % _main.profile.day)
 	_main.queue_free()
 	await process_frame
 	_clear()

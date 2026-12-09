@@ -34,6 +34,12 @@ signal day_finished
 
 const ACTIONS := ["arrive", "leave", "put", "card", "page"]
 const WALK_SPEED := 1.8
+## How far the walking camera may lean from the doctor towards the next place.
+const LEAN_MOST := 3.0
+## How long the camera looks at the crowd after the crisis card.
+const CROWD_MOMENT := 2.6
+## Where the camera sits and looks for the crowd at the door.
+const CROWD_VIEW := [Vector3(2.4, 3.2, 5.4), Vector3(6.8, 0.9, 1.3)]
 const PEOPLE_SPEED := 1.5
 const FIRST_DAY := 4
 const NIGHT_DAY := 6
@@ -281,6 +287,13 @@ var _code_survived := false
 ## Things a tired doctor knocks over (stage 29): the chai and the files at
 ## the nurses' station, the tray and the files at casualty's triage desk.
 var spills := Spills.new()
+## The rains, on a monsoon day (physics part 3), else null.
+var monsoon: Monsoon
+## The family at the door, in the flesh (physics part 3), on the crowd crisis.
+var door_crowd: DoorCrowd
+var _door_crowd_task: CrisisTask
+## The moment after the card when the camera looks at the door.
+var _door_crowd_in := -1.0
 ## Stage 30 (physics): the corridor for trolley runs, the patient the doctor
 ## is to push (once the card closes) and where to, and the one being pushed.
 var corridor: TrolleyCorridor
@@ -879,6 +892,8 @@ func _stage_day() -> void:
 ## Who moves where as a beat starts.
 func _stage_beat(entry: Dictionary) -> void:
 	_go_to_place(str(entry.get("where", "ward")))
+	if str(entry.get("crisis", "")) == "crowd":
+		_start_door_crowd()
 	if entry.has("slide"):
 		seminar.slide.text = str(entry["slide"])
 	_apply_puts(entry.get("put", []))
@@ -958,6 +973,7 @@ func _begin_day() -> void:
 	_set_night(night)
 	_start_shift()
 	spills.new_day(profile.day, ShiftDay.hospital_seed(profile))
+	_start_rains()
 	beats = _beats_for(profile.day)
 	beat_index = -1
 	done_beats.clear()
@@ -1229,6 +1245,11 @@ func _on_talk_finished(_skipped: bool) -> void:
 		_apply_puts(current.get("put_end", []))
 		if current.has("gowned"):
 			_leave_theatre()
+		if door_crowd != null and str(current.get("crisis", "")) == "crowd":
+			door_crowd.leave()
+			var line := door_crowd.after_line()
+			if not line.is_empty():
+				_queue_toast(line, 2, false)
 		_finish_beat()
 	save_requested.emit()
 
@@ -1275,6 +1296,14 @@ func _run_tasks() -> void:
 			open_task(str(next[0]), str(next[1]))
 		return
 	var current := beat()
+	if door_crowd != null and not door_crowd.moment_done and str(current.get("crisis", "")) == "crowd":
+		# A moment to look at the door: the crowd easing back, or the line
+		# broken and things on the floor.
+		door_crowd.moment_done = true
+		door_crowd.settle()
+		_camera_mode = "crowd"
+		_door_crowd_in = CROWD_MOMENT
+		return
 	if current.has("after"):
 		_talk(str(current["after"]), str(current.get("with", "iyer")))
 	else:
@@ -1625,6 +1654,9 @@ func open_task(task_id: String, which_case: String) -> void:
 	elif task_id == "crisis":
 		# Wherever it happens, with whoever is in the middle of it.
 		view = CrisisView.new(task, self)
+		if door_crowd != null and which_case == "crowd":
+			_door_crowd_task = task as CrisisTask
+			door_crowd.dress(_door_crowd_task.facts)
 		talking_with = (task as CrisisTask).actor
 		_camera_speaker = talking_with
 	else:
@@ -2008,7 +2040,7 @@ func _light(on: bool) -> void:
 	for window in find_children("Window", "", false, false):
 		var glass := window.get_node_or_null("Glass") as MeshInstance3D
 		if glass != null:
-			LabStation.set_colour(glass, Color("#24344A") if on else Color("#BFE7F0"))
+			LabStation.set_colour(glass, Color("#24344A") if on else (Monsoon.OVERCAST if monsoon != null else Color("#BFE7F0")))
 
 
 # --- Story hooks ------------------------------------------------------------------
@@ -2140,6 +2172,10 @@ func update(delta: float) -> void:
 		_tick_code(delta)
 	if mode == "walk" and player.moving > 0.05:
 		_check_spill()
+	if monsoon != null:
+		_tick_rains(delta)
+	if door_crowd != null:
+		_tick_door_crowd(delta)
 	if view != null:
 		view.tick(delta)
 		var station := station_for(active)
@@ -2228,6 +2264,12 @@ func _place_camera(weight: float) -> void:
 		goal = middle + looking * 3.9 + Vector3(0, 1.9, 0)
 		target = lean + Vector3(0, height, 0)
 		offset = 0.62
+	elif _camera_mode == "crowd" and door_crowd != null:
+		# The moment after the crisis card: the crowd at the door.
+		# One wide view from in front of the desk, high, so a surge stays in
+		# the picture and nobody at the desk stands in the way.
+		goal = CROWD_VIEW[0]
+		target = CROWD_VIEW[1]
 	else:
 		var focus := player.position
 		var place := _go_place() if mode == "walk" or mode == "approach" else ""
@@ -2238,6 +2280,11 @@ func _place_camera(weight: float) -> void:
 			# Lean towards where the doctor is going, so it's on screen.
 			var there := _tag_point(place)
 			focus = focus.lerp(Vector3(there.x, 0, there.z), 0.55)
+		# Never lean so far that the doctor walks off the screen (the place's
+		# tag points the way from the edge when it's out of view).
+		var lean := Vector3(focus.x - player.position.x, 0, focus.z - player.position.z)
+		if lean.length() > LEAN_MOST:
+			focus = player.position + lean.normalized() * LEAN_MOST
 		focus.x = clampf(focus.x, -6.2, 6.4)
 		focus.z = clampf(focus.z, -1.2, 1.4)
 		goal = focus + Vector3(0, 5.6, 6.6)
@@ -2517,6 +2564,119 @@ func _on_shift_event(event: Dictionary) -> void:
 				feelings.on_event(event)
 
 
+## The rains (physics part 3): rain on the windows, two leaks into buckets,
+## puddles by the door and round the buckets, a yellow sign. Buckets go in
+## open floor away from everywhere people are put, so no story mark is ever
+## under one.
+func _start_rains() -> void:
+	if monsoon != null:
+		monsoon.queue_free()
+		monsoon = null
+	if not Monsoon.on(profile, profile.day):
+		return
+	monsoon = Monsoon.new(profile, profile.day, walk_area, ShiftDay.hospital_seed(profile) * 31 + profile.day)
+	add_child(monsoon)
+	var windows: Array = []
+	for window in find_children("Window", "", false, false):
+		windows.append((window as Node3D).position)
+	var marks: Array[Vector3] = [DOOR, DESK + Vector3(0, 0, 0.85), FAMILY]
+	for id: String in BEDS:
+		for how: String in ["side", "other", "foot"]:
+			var at: Variant = bed(id).mark(how)
+			if at is Vector3:
+				marks.append(at as Vector3)
+	for name_: String in ["desk:left", "desk:right", "desk:far", "desk:behind", "lightbox", "lightbox:left",
+			"lightbox:right", "lightbox:far", "family:1", "family:2", "family:3"]:
+		var at: Variant = mark(name_)
+		if at is Vector3:
+			marks.append(at as Vector3)
+	var open_floor: Array = []
+	var x := -8.0
+	while x <= 8.4:
+		var z := -2.0
+		while z <= 2.6:
+			var spot := Vector2(x, z)
+			var clear := true
+			for offset: Vector2 in [Vector2.ZERO, Vector2(0.6, 0), Vector2(-0.6, 0), Vector2(0, 0.6), Vector2(0, -0.6)]:
+				if not walk_area.is_walkable(spot + offset):
+					clear = false
+			for at: Vector3 in marks:
+				if spot.distance_to(Vector2(at.x, at.z)) < 1.4:
+					clear = false
+			if clear:
+				open_floor.append(spot)
+			z += 0.8
+		x += 0.8
+	# Water walked in at the door first (the sign goes by that one), then the
+	# aisle.
+	var puddle_spots: Array = [Vector2(DOOR.x - 1.3, DOOR.z + 0.1)]
+	for spot: Vector2 in open_floor:
+		if absf(spot.y - 0.6) < 1.2:
+			puddle_spots.append(spot)
+	monsoon.build(windows, open_floor, puddle_spots)
+	# Overcast: greyer light through the windows by day.
+	if not night:
+		for window in find_children("Window", "", false, false):
+			var glass := window.get_node_or_null("Glass") as MeshInstance3D
+			if glass != null:
+				LabStation.set_colour(glass, Monsoon.OVERCAST)
+		_environment.ambient_light_energy = 0.34
+	var line := monsoon.morning_line()
+	if not line.is_empty():
+		_queue_toast(line, 1, false)
+
+
+func _tick_rains(delta: float) -> void:
+	var walking := _routes.has("you")
+	if monsoon.tick(delta, player if place == "ward" else null, walking):
+		profile.add_count("monsoon_slips", 1)
+		var line := monsoon.slip_line()
+		if not line.is_empty():
+			_queue_toast(line, 3, false)
+			_toast_in = minf(_toast_in, 0.4)
+	if monsoon.take_sign_knock():
+		var line := monsoon.sign_line()
+		if not line.is_empty():
+			_queue_toast(line, 2, false)
+
+
+## The crowd crisis (physics part 3): half the colony at the ward door,
+## the guard holding them, the glass door wide open. The family already
+## stands at the family marks (they don't move); the rains' sign, if it's
+## raining, can go over too.
+func _start_door_crowd() -> void:
+	if door_crowd != null:
+		door_crowd.queue_free()
+	door_crowd = DoorCrowd.new(profile, walk_area, _case_seed("crowd_push"))
+	add_child(door_crowd)
+	var seated: Array = []
+	for name_: String in ["family:1", "family:2", "family:3"]:
+		var at: Vector3 = mark(name_)
+		seated.append(Vector2(at.x, at.z))
+	var extra: Array = []
+	if monsoon != null and monsoon.sign != null:
+		extra.append(monsoon.sign)
+	door_crowd.build(get_node_or_null("Door") as Node3D, seated, extra)
+	_door_crowd_task = null
+	_door_crowd_in = -1.0
+
+
+func _tick_door_crowd(delta: float) -> void:
+	if _door_crowd_task != null:
+		door_crowd.read(_door_crowd_task)
+		if _door_crowd_task.finished:
+			_door_crowd_task = null
+	if not door_crowd.push.leaving and str(beat().get("crisis", "")) != "crowd":
+		# The beat ended some other way (a skip): they go anyway.
+		door_crowd.leave()
+	door_crowd.tick(delta)
+	if _door_crowd_in > 0.0:
+		_door_crowd_in -= delta
+		if _door_crowd_in <= 0.0:
+			_camera_mode = "talk"
+			_run_tasks()
+
+
 ## A tired doctor walking past the chai or the files (stage 29): over it
 ## goes, and a nurse has something to say about it.
 func _check_spill() -> void:
@@ -2665,7 +2825,7 @@ func _start_run(patient: ShiftPatient, going: String) -> void:
 	corridor.visible = true
 	corridor.process_mode = Node.PROCESS_MODE_INHERIT
 	var hard := 0 if profile.day < 13 else (1 if profile.day < 28 else 2)
-	var task := TrolleyTask.new(_case_seed("run") + patient.id, going, patient.sex() == "f", hard)
+	var task := TrolleyTask.new(_case_seed("run") + patient.id, going, patient.sex() == "f", hard, monsoon != null)
 	corridor.start(task, CasualtyRoom.body_for(patient))
 	view = TrolleyView.new(task, self)
 	view.name = "Training"

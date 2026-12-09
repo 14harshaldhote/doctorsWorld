@@ -1397,6 +1397,110 @@ screen shape: the row and both cards tapped, every ball met with a real
 press and flick, the card and ticker inside the safe area). `tools/soak.gd`
 and the `days` part play cricket whenever it is on.
 
+### Physical surgery (stage 32)
+
+Every operation (`OperatingTable`, Theatre 2 and the ward's theatre) has a
+`SurgeryPhysics` layer, all plain code in fixed steps:
+
+- **Skin that gives.** The skin window is a `TissueSheet`: a 21 by 15 grid of
+  points on springs to rest and to their neighbours, held at the drapes. The
+  scalpel while tracing, the needle while a stitch is pulled and every tap
+  press it in; the dent spreads, darkens in the dip and wobbles back past
+  flat before it settles (and stops costing anything once it has).
+- **Fluid that pools.** A bleeder, a burst appendix and a bile leak fill the
+  wound with a `FluidPool` (blood, pus or bile): cells inside the wound's
+  oval whose fluid runs downhill to the low side, topped up by the source.
+  The suction pulls up only what is within its reach, so held over a dry
+  patch it waits for the fluid to come to it. The hold button puts the tip
+  on the deepest part; pressing a finger into the wound holds the suction
+  there instead, and follows the finger (`OperationView._suck_at`): where
+  it's deep the hold counts faster (`OperationTask.hold_rate` up to 1.35),
+  over a dry patch slower (0.6). Once the complication is dealt with the
+  team mops up the rest.
+- **Stitches you pull tight.** A plain tap ties a stitch as before
+  (`TAP_TENSION`). Press on the cut and drag away instead, and the thread
+  (`SutureThread`, a Verlet chain from the stitch to the needle holder)
+  pulls tight: tension is the drag over `PULL_FULL` (3 cm). Under `LOOSE`
+  it gapes, past `TEAR` it cuts through the skin (a snap, a little
+  stability, the stitch goes in again). Loose and torn stitches cost stitch
+  points; a word about each pulled stitch shows for a moment where the
+  instruction is (text only, so nobody needs new recordings).
+- **Instruments with weight.** The right hand follows on a spring whose
+  stiffness depends on what it holds (`OperatingTable.HEFT`): a scalpel
+  keeps up with a quick finger, a retractor or a drill trails and settles.
+- **Parts that give.** Whatever is tapped inside squashes and wobbles for a
+  moment.
+
+New sounds: `snap` (a stitch tearing) and `gurgle` (suction). Checks:
+`tests/unit/test_surgery_physics.gd`, `tools/surgery_look.gd OUT` (the
+delayed appendectomy: the dent under the blade, the pus, a finger on the
+suction, stitches pulled and one torn) and the `ops` part of the device
+audit, whose robot now pulls every other stitch and holds the suction with
+a finger (`AutoPlayer.physical`) on every screen shape.
+
+### Monsoon (stage 33)
+
+On the dengue day (Day 15) and in the Chief's monsoon weeks
+(`ChiefDays.event_for == "monsoon"`) it rains on Ward 4 (`Monsoon`, built in
+`Ward._start_rains`):
+
+- **Rain and leaks.** Streaks run down every window, the glass goes grey
+  and the light dims. Two leaks drip into steel buckets (each a walk
+  blocker); every drop that lands raises the water a little and plinks.
+- **Puddles.** Water walked in at the door (always one there, with the
+  yellow sign beside it), more in the aisle and round each bucket: pale,
+  glassy and see-through so they read as wet floor.
+- **Slippery floors.** Stop on a wet patch and the feet carry on a little
+  (`CARRY`, gripping back at `GRIP`). A doctor who slept badly
+  (`Life.tremor` at least `SLIP_FROM`) can lose their footing walking into
+  a puddle: a sideways slide and a wobble, once a day, with a line about it.
+- **The sign.** Walk into it and over it goes (a `LooseProp`, stood with
+  its middle half-way up).
+- **The trolley run** on a rainy day always has a wet stretch
+  (`TrolleyTask` `in_the_rains`).
+
+The walking camera never leans more than `Ward.LEAN_MOST` (3 m) from the
+doctor towards the next place, so the doctor stays on screen anywhere on
+the ward (the place's tag points the way when it is out of view).
+
+Lines (`story/physics.json` "monsoon": mornings, slips, the sign) are text
+only and told once each per career. New sounds: `rain` (a two-second loop
+that crossfades into itself) and `plink`. Checks:
+`tests/unit/test_monsoon.gd` and `tools/monsoon_look.gd OUT` (the rainy
+ward, a drip into a bucket, a slide, a tired slip and the sign going over,
+each checked to be on screen).
+
+### Crowd at the door (stage 34)
+
+On the "family at the door" crisis (Day 24, then in turn with the other
+crises) half the colony is in the ward's doorway (`DoorCrowd`, started in
+`Ward._stage_beat`): six relatives and the hospital's guard, the glass door
+pushed wide, the family on their bench.
+
+- **Bodies that shove.** `CrowdPush` moves them: round bodies that push
+  apart, each pulled to a spot that creeps from the door towards the desk
+  as the pressure rises, with shoves from the back. Fixed steps and a
+  seeded random, so every phone plays it the same.
+- **The card moves them.** While the crisis card is open the crowd reads it
+  (`DoorCrowd.read`): a right answer eases the pressure (`EASE`), a wrong one
+  leans them in (`LEAN_IN`), and a wrong call when someone picks up a
+  weapon (step s4) breaks the line: they surge in, anyone hit hard goes
+  down for a moment, and the drip stand and the dustbin (placed on the way
+  a surge goes, clear of the doctor's way to the desk) go over.
+- **The moment after.** When the card closes the camera looks at the door
+  for `Ward.CROWD_MOMENT` from one wide view (`CROWD_VIEW`), then Grace's
+  closing talk plays. How it went matches her lines: every answer right is
+  "calm", anything less "rough", the broken line "burst".
+- **They leave.** After the talk they go one after another through the door,
+  the murmur fades and the door swings shut. Whatever fell stays fallen for
+  the day. One line for the walk after, by how it went (`story/physics.json`
+  "crowd", text only, told once each).
+
+New sound: `murmur` (a one-second loop of wordless voices, cheap to make).
+The dustbin now tips over when knocked (hit high on its side), here and in
+car-park cricket. Checks: `tests/unit/test_door_crowd.gd` and
+`tools/crowd_look.gd OUT calm|burst`.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

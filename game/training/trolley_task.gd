@@ -152,6 +152,8 @@ var said := ""
 var going := "theatre"
 ## The patient is a woman (for the screen's words).
 var her := false
+## In the rains (Monsoon): one patch of the floor is always wet.
+var rains := false
 ## 0 to 100 at the end.
 var final_score := 0
 var _left := 0.0
@@ -164,10 +166,12 @@ var _told := {}
 var _clock := 0.0
 
 
-func _init(with_seed: int = 1, destination: String = "theatre", is_her: bool = false, hard: int = 1) -> void:
+func _init(with_seed: int = 1, destination: String = "theatre", is_her: bool = false, hard: int = 1,
+		in_the_rains: bool = false) -> void:
 	id = "run"
 	going = destination if ENDS.has(destination) else "theatre"
 	her = is_her
+	rains = in_the_rains
 	_rng = SeededRandom.new(absi(with_seed) % 1000003 + 11)
 	_wobble_phase = _rng.range_float(0.0, TAU)
 	_lay_out(clampi(hard, 0, 2))
@@ -316,6 +320,9 @@ func _lay_out(hard: int) -> void:
 	# Keep a crosser in every run: someone always steps out.
 	if not "crosser" in picked:
 		picked[0] = "crosser"
+	# In the rains (Monsoon) someone has always walked water in.
+	if rains and not "wet" in picked and count > 1:
+		picked[count - 1] = "wet"
 	for index in count:
 		var y: float = spots[index]
 		var side := -1 if _rng.chance(0.5) else 1

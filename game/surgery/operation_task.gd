@@ -23,6 +23,9 @@ extends TrainingTask
 ## Positions on the skin are in centimetres: x along the body towards the
 ## feet, y across it towards the player, inside a window of SKIN.
 
+## A pulled stitch tore through the skin (the view plays the snap).
+signal torn
+
 ## The appendectomy's steps, kept for anything that wants Rohit's operation.
 const STEPS := ["incision", "retract", "find", "clamp", "cut", "close"]
 const SKIN := Vector2(20.0, 14.0)
@@ -50,6 +53,16 @@ const TREMOR_REACH := 0.5
 ## From this much tremor on the doctor notices it (the view says so).
 const SHAKY := 0.2
 const STITCH_TARGET := 6
+## Pulling a stitch tight (physics part 3): press on the cut and drag away.
+## Tension is the drag (skin cm) over PULL_FULL; a plain tap ties it at
+## TAP_TENSION. Below LOOSE it gapes; at TEAR the thread cuts through the
+## skin and the stitch has to go in again.
+const PULL_FULL := 3.0
+const TAP_TENSION := 0.9
+const LOOSE := 0.55
+const TEAR := 1.65
+## Seconds a note about the last stitch (torn, loose, just right) stays.
+const NOTE_TIME := 2.2
 const MAX_STITCHES := 10
 const SWAB_BASE_COUNT := 10
 ## Filling the belly with gas: how fast the gauge climbs, and the green band.
@@ -154,6 +167,20 @@ var timeout_points := 0.0
 var closed_on_bad_count := false
 var recounts := 0
 var stitch_misses := 0
+## Stitches pulled too hard (torn through) and left too loose.
+var stitch_tears := 0
+var stitch_loose := 0
+## The stitch being pulled now: {"spot", "to", "tension"}, or {}.
+var pull := {}
+## How fast holding counts: 1 for the button; the suction held by a finger
+## counts faster where the pool is deep and slower where it's dry.
+var hold_rate := 1.0
+## Every tap on something inside, and the last thing tapped (the table makes
+## it give a little).
+var taps := 0
+var last_tap := ""
+var _stitch_note_text := ""
+var _stitch_note_left := 0.0
 var fill_tries := 0
 var overfilled := false
 ## Step decisions (reading the bowel): {step: true when right first time}.
@@ -789,6 +816,8 @@ func tick(delta: float) -> void:
 	if finished:
 		return
 	super.tick(delta)
+	if _stitch_note_left > 0.0:
+		_stitch_note_left -= delta
 	if _drain > 0.0:
 		_hurt(_drain * delta)
 		if finished:
@@ -814,7 +843,7 @@ func tick(delta: float) -> void:
 				_hand(wanted, "Here. You want the %s." % Instruments.name_of(wanted).to_lower())
 		"act":
 			if action == "hold" and holding:
-				hold_time += delta
+				hold_time += delta * hold_rate
 				if hold_time >= hold_needed():
 					holding = false
 					_act_done()
@@ -1177,6 +1206,7 @@ func hold_stop() -> void:
 	if not holding:
 		return
 	holding = false
+	hold_rate = 1.0
 	if action == "fill":
 		_judge_fill()
 		return
@@ -1217,6 +1247,8 @@ func _judge_fill() -> void:
 func tap(spot: String) -> void:
 	if finished:
 		return
+	taps += 1
+	last_tap = spot
 	if phase == "search":
 		if spot == "swab":
 			swab_found = true
@@ -1301,7 +1333,7 @@ func side_of_cut(spot: Vector2) -> String:
 
 
 ## A stitch across the incision at a spot on the skin.
-func place_stitch(spot: Vector2) -> bool:
+func place_stitch(spot: Vector2, tension: float = TAP_TENSION) -> bool:
 	if phase != "act" or action != "stitch" or stitches.size() >= MAX_STITCHES:
 		return false
 	spot = shaken(spot)
@@ -1310,11 +1342,71 @@ func place_stitch(spot: Vector2) -> bool:
 		stitch_misses += 1
 		_say_by(_lead(), "Across the cut, not beside it.", true)
 		return false
-	stitches.append({"t": float(found[0]), "off": float(found[1])})
+	if tension < LOOSE:
+		stitch_loose += 1
+		_set_stitch_note("Loose. That one will gape: pull a little further next time")
+	elif tension > 1.35:
+		_set_stitch_note("Tight. It held, but the skin's puckering. Ease off on the next one")
+	elif not is_equal_approx(tension, TAP_TENSION):
+		_set_stitch_note("Snug. Edges together, skin not strangled")
+	stitches.append({"t": float(found[0]), "off": float(found[1]), "tension": tension})
 	stitches.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["t"]) < float(b["t"]))
 	_say_by(_lead(), "%d." % stitches.size() if stitches.size() < stitch_target() else "That'll hold. Tie it off.")
 	changed.emit()
 	return true
+
+
+## A finger down on the cut to pull a stitch through and tight.
+func pull_begin(spot: Vector2) -> bool:
+	if phase != "act" or action != "stitch" or stitches.size() >= MAX_STITCHES:
+		return false
+	pull = {"spot": spot, "to": spot, "tension": 0.0}
+	changed.emit()
+	return true
+
+
+## The finger dragging away: the thread tightens, and too far tears it
+## through the skin (the stitch is lost and goes in again).
+func pull_to(spot: Vector2) -> void:
+	if pull.is_empty():
+		return
+	pull["to"] = spot
+	pull["tension"] = (pull["spot"] as Vector2).distance_to(spot) / PULL_FULL
+	if float(pull["tension"]) >= TEAR:
+		stitch_tears += 1
+		pull = {}
+		_hurt(1.0)
+		_set_stitch_note("Too hard! The thread cut through the skin. Put that one in again, gentler")
+		torn.emit()
+		changed.emit()
+
+
+## The finger lifting: the stitch is tied at the tension it reached.
+## Returns whether a stitch went in.
+func pull_end() -> bool:
+	if pull.is_empty():
+		return false
+	var from: Vector2 = pull["spot"]
+	var tension := float(pull["tension"])
+	pull = {}
+	changed.emit()
+	return place_stitch(from, tension)
+
+
+func pull_cancel() -> void:
+	if not pull.is_empty():
+		pull = {}
+		changed.emit()
+
+
+func _set_stitch_note(text: String) -> void:
+	_stitch_note_text = text
+	_stitch_note_left = NOTE_TIME
+
+
+## A word about the last stitch for a moment after it ("" otherwise).
+func stitch_note() -> String:
+	return _stitch_note_text if _stitch_note_left > 0.0 else ""
 
 
 ## Where a tired hand puts the scalpel or the needle when aiming for spot:
@@ -1726,7 +1818,8 @@ func _stitch_score() -> int:
 		ends -= 0.5
 	if guide_length() - _distance_along(float(stitches[stitches.size() - 1]["t"])) > reach:
 		ends -= 0.5
-	var points := 100.0 * (0.3 * accuracy + 0.3 * count_part + 0.25 * evenness + 0.15 * ends) - 5.0 * stitch_misses
+	var points := 100.0 * (0.3 * accuracy + 0.3 * count_part + 0.25 * evenness + 0.15 * ends) - 5.0 * stitch_misses \
+		- 4.0 * stitch_loose - 6.0 * stitch_tears
 	return clampi(int(round(points)), 0, 100)
 
 
@@ -1844,11 +1937,17 @@ func instruction() -> String:
 					if data.has("sequence"):
 						return "%s: %d of %d" % [str(data.get("instruction", "Tap the marks")), sequence_index,
 							(data["sequence"] as Array).size()]
+					if action == "hold" and in_hand == "suction":
+						# Physics part 3: the suction can go where a finger puts it.
+						return "%s. Button, or a finger in it: deep side first" % _by_choice(data, "instruction", "Hold the suction")
 					return _by_choice(data, "instruction", "Tap it")
 				"fill":
 					return "%s · gas %d" % [str(_data(step).get("instruction", "Hold to fill")), int(fill_level)]
 				"stitch":
-					return "Tap across the cut to stitch: %d placed" % stitches.size()
+					var note := stitch_note()
+					if not note.is_empty():
+						return note
+					return "Tap across the cut to stitch, or press and pull to tighten: %d placed" % stitches.size()
 		"decide":
 			if not _is_complication(step):
 				return str(_data(step).get("instruction", "Decide"))

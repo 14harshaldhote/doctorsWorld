@@ -56,6 +56,11 @@ const TARGETS := {
 ## Heights above the skin for tap targets (things inside sit lower).
 ## The wound is drawn as dark discs on the skin, so what is inside sits
 ## just above them.
+## How each instrument sits in the hand: the hand's spring (higher is lighter
+## and quicker). Anything not listed: 120.
+const HEFT := {"scalpel": 170.0, "needle_holder": 160.0, "forceps": 150.0, "scissors": 140.0, "clip": 140.0,
+	"hook": 140.0, "syringe": 120.0, "clamp": 110.0, "suction": 100.0, "camera": 95.0, "port": 95.0, "retractor": 80.0,
+	"plate": 55.0, "wire": 70.0, "drill": 45.0}
 const TARGET_DEPTH := {"appendix": 0.011, "bowel": 0.01, "base": 0.02, "cut": 0.03, "bleeder": 0.012, "swab": 0.014}
 
 var look: AvatarConfig
@@ -87,6 +92,10 @@ var _op: OperationTask
 var _generic: Node3D
 var _generic_parts := {}
 var _appendix_nodes: Array[Node3D] = []
+## Skin that gives, pooling fluid, the thread and parts that wobble.
+var physics: SurgeryPhysics
+## The right hand's speed, for instruments that have weight.
+var _hand_speed := Vector3.ZERO
 
 
 ## Points the close-up camera at a spot on the skin (the middle of the work).
@@ -120,6 +129,9 @@ func _build() -> void:
 	_build_lights()
 	_build_wound()
 	_build_hands()
+	physics = SurgeryPhysics.new(self)
+	add_child(physics)
+	physics.build()
 
 
 func _build_table() -> void:
@@ -142,11 +154,9 @@ func _build_patient() -> void:
 	# The drape around the window, with the iodine-stained skin inside.
 	var window := Vector3(SKIN.x * SCALE, 0, SKIN.y * SCALE)
 	var centre := SKIN_ORIGIN + window / 2.0
-	LowPoly.put(body, LowPoly.box(Vector3(window.x + 0.02, 0.01, window.z + 0.02), IODINE), Vector3(centre.x, SKIN_Y - 0.004, centre.z))
-	# Where the iodine is thinner, skin shows through in soft patches.
-	for patch in [[Vector2(6.0, 4.5), 0.05], [Vector2(4.2, 10.4), 0.035], [Vector2(17.6, 3.6), 0.03]]:
-		LowPoly.put(body, LowPoly.cylinder(float(patch[1]), float(patch[1]), 0.004, 9, SKIN_TONE.lerp(IODINE, 0.6)),
-			skin_local(patch[0] as Vector2, -0.001), Vector3.ZERO, Vector3(1.3, 1.0, 0.8))
+	# Under the skin, which SurgeryPhysics draws (it dents, so this sits a
+	# little lower, out of the way of the deepest dent).
+	LowPoly.put(body, LowPoly.box(Vector3(window.x + 0.02, 0.01, window.z + 0.02), IODINE), Vector3(centre.x, SKIN_Y - 0.013, centre.z))
 	for edge in [[Vector3(window.x + 0.14, 0.03, 0.07), Vector3(centre.x, SKIN_Y, SKIN_ORIGIN.z - 0.035)],
 			[Vector3(window.x + 0.14, 0.03, 0.07), Vector3(centre.x, SKIN_Y, SKIN_ORIGIN.z + window.z + 0.035)],
 			[Vector3(0.07, 0.03, window.z), Vector3(SKIN_ORIGIN.x - 0.035, SKIN_Y, centre.z)],
@@ -339,6 +349,16 @@ func skin_point(camera: Camera3D, screen_point: Vector2) -> Variant:
 	return spot
 
 
+## The skin position under a screen point even past the window's edge (a
+## thread pulled out beyond it), or null when the ray misses.
+func skin_point_free(camera: Camera3D, screen_point: Vector2) -> Variant:
+	var hit: Variant = ray_to_height(camera, screen_point, SKIN_Y + global_position.y)
+	if hit == null:
+		return null
+	var local: Vector3 = transform.affine_inverse() * (hit as Vector3)
+	return Vector2((local.x - SKIN_ORIGIN.x) / SCALE, (local.z - SKIN_ORIGIN.z) / SCALE)
+
+
 ## Where a tap target is drawn, in the theatre.
 func target_point(which: String) -> Vector3:
 	if _generic_on():
@@ -414,6 +434,8 @@ func reset_task(task: TrainingTask) -> void:
 	_op = task as OperationTask
 	_frame_work(_op.procedure.get("view_centre", _op.procedure.get("wound_centre", WORK_CENTRE)) if _generic_on() else WORK_CENTRE)
 	_build_generic()
+	if physics != null:
+		physics.reset()
 	_clock = 0.0
 	_shown_stitches = -1
 	_shown_trace = -1
@@ -464,6 +486,14 @@ func show_task(task: TrainingTask, delta: float) -> void:
 	_show_trace(op)
 	_show_stitches(op)
 	_show_hands(op, delta)
+	var guide := op.guide()
+	var along := guide[guide.size() - 1] - guide[0]
+	_show_physics(op, delta, Vector2(13.0, 9.5), Vector2(2.9, 1.6), atan2(along.y, along.x))
+	# Once the pool is the fluid, the old flat puddles would show through it.
+	var pooled := physics != null and physics.pool != null
+	if pooled:
+		_pus.visible = false
+	(_blood.get_child(0) as Node3D).visible = not pooled
 	if _monitor_light != null:
 		var alarm := not op.active_complication.is_empty() or op.stability < 50.0
 		_monitor_light.visible = alarm and fmod(_clock, 0.6) < 0.35
@@ -543,6 +573,19 @@ func _show_hands(op: OperationTask, delta: float) -> void:
 				goal = op.guide_point(next) + Vector2(0.3, 0.1)
 				lift = 0.004
 				steady = op.guide_point(next) + Vector2(-2.6, 0.8)
+	# Physics part 3: the hand pulls the thread where the finger drags it, and
+	# takes the suction where the finger holds it (or to the deep side when
+	# the button holds it).
+	if op.phase == "act" and op.action == "stitch" and not op.pull.is_empty():
+		goal = op.pull["to"]
+		lift = 0.01 + 0.012 * clampf(float(op.pull["tension"]), 0.0, 1.5)
+	elif op.phase == "act" and op.action == "hold" and op.in_hand == "suction" and physics != null and physics.pool != null:
+		if physics.finger != null:
+			goal = physics.finger
+			lift = 0.008
+		elif op.holding:
+			goal = physics.pool.deepest()
+			lift = 0.008
 	_move_hand("R", goal, lift, delta)
 	_move_hand("L", steady, 0.02, delta)
 
@@ -550,7 +593,23 @@ func _show_hands(op: OperationTask, delta: float) -> void:
 func _move_hand(side: String, spot: Vector2, lift: float, delta: float) -> void:
 	var hand: Node3D = _hand[side]
 	var goal := skin_local(spot, lift) - hand.basis * _tip_in_hand(side)
-	hand.position = hand.position.lerp(goal, minf(1.0, delta * 8.0)) if delta > 0.0 else goal
+	if delta <= 0.0:
+		hand.position = goal
+		_hand_speed = Vector3.ZERO
+		return
+	if side != "R":
+		hand.position = hand.position.lerp(goal, minf(1.0, delta * 8.0))
+		return
+	# What the right hand holds has weight: a heavy instrument is slower to
+	# start and to stop, so it trails a quick finger and settles after it.
+	var spring := float(HEFT.get(_held_name, 120.0))
+	var damping := 2.0 * sqrt(spring) * 0.85
+	var left := minf(delta, 0.1)
+	while left > 0.0:
+		var step := minf(left, 1.0 / 60.0)
+		left -= step
+		_hand_speed += (spring * (goal - hand.position) - damping * _hand_speed) * step
+		hand.position += _hand_speed * step
 
 
 func _ribbon_on_skin(parent: Node3D, points: PackedVector2Array, width: float, colour: Color, lift: float) -> void:
@@ -760,6 +819,43 @@ func _show_generic(op: OperationTask, delta: float) -> void:
 	_show_trace(op)
 	_show_stitches(op)
 	_show_hands(op, delta)
+	var guide := op.guide()
+	var along := guide[guide.size() - 1] - guide[0]
+	_show_physics(op, delta, op.procedure.get("wound_centre", WORK_CENTRE), Vector2(2.6, 1.5), atan2(along.y, along.x))
+	if physics != null and physics.pool != null and _generic_parts.has("bile"):
+		(_generic_parts["bile"]["node"] as Node3D).visible = false
 	if _monitor_light != null:
 		var alarm := not op.active_complication.is_empty() or op.stability < 50.0
 		_monitor_light.visible = alarm and fmod(_clock, 0.6) < 0.35
+
+
+func _show_physics(op: OperationTask, delta: float, centre: Vector2, size: Vector2, along: float) -> void:
+	if physics != null:
+		physics.follow(op, delta, tip_spot(), centre, size, along)
+
+
+## Where the working tip in the right hand is on the skin now (skin cm).
+func tip_spot() -> Vector2:
+	var hand: Node3D = _hand["R"]
+	var tip := hand.transform * _tip_in_hand("R")
+	return Vector2((tip.x - SKIN_ORIGIN.x) / SCALE, (tip.z - SKIN_ORIGIN.z) / SCALE)
+
+
+## The thing drawn for a tap target, so it can give when touched.
+func part_for(which: String) -> Node3D:
+	if _generic_on():
+		if _generic_parts.has(which):
+			return _generic_parts[which]["node"] as Node3D
+		return null
+	match which:
+		"appendix":
+			return _appendix_in if _appendix_in.visible else _appendix_up
+		"base", "cut":
+			return _appendix_up
+		"bowel":
+			return get_node_or_null("Bowel") as Node3D
+		"bleeder":
+			return _blood
+		"swab":
+			return _swab
+	return null

@@ -23,6 +23,10 @@ var pace := 0.3
 var stitch_count := 10
 ## How well operations are played: "good", "shaky" or "bad".
 var quality := "good"
+## Physical surgery (physics part 3): every other stitch pulled tight with a
+## drag, and the suction held by a finger in the wound, not the button.
+var physical := false
+var _finger_down := false
 ## Real mouse events for every touch (see above), and what didn't land.
 var strict := false
 var misses: Array[String] = []
@@ -645,6 +649,7 @@ func _stitch(view: StitchView) -> void:
 
 func _operation(view: OperationView, delta: float) -> void:
 	var op := view.task as OperationTask
+	_lift_finger(view, op)
 	if op.busy():
 		return
 	match op.phase:
@@ -723,6 +728,8 @@ func _op_act(view: OperationView, op: OperationTask, delta: float) -> void:
 		"trace":
 			_op_trace(view, op, delta)
 		"hold":
+			if physical and op.in_hand == "suction" and _suction_by_finger(view, op):
+				return
 			if not op.holding:
 				if _act():
 					view.hold()
@@ -764,7 +771,60 @@ func _op_act(view: OperationView, op: OperationTask, delta: float) -> void:
 			var spot := op.guide_point(t)
 			if quality != "good":
 				spot += op.guide_direction(t).orthogonal() * (0.45 if op.stitches.size() % 2 == 0 else -0.3)
-			_tap_skin(view, op, spot)
+			if physical and op.stitches.size() % 2 == 1:
+				_pull_stitch(view, op, spot, t)
+			else:
+				_tap_skin(view, op, spot)
+
+
+## A stitch pulled tight: down on the cut, a drag towards the doctor about a
+## full pull (a little short or long on a worse day), then up.
+func _pull_stitch(view: OperationView, op: OperationTask, spot: Vector2, _t: float) -> void:
+	var from: Variant = _skin_screen(view, spot)
+	var reach := {"good": 1.0, "shaky": 0.8, "bad": 0.45}
+	var away := spot + Vector2(0.0, OperationTask.PULL_FULL * float(reach.get(quality, 1.0)))
+	var table := view.station() as OperatingTable
+	var camera := view.view_camera()
+	if from == null or table == null or camera == null:
+		_miss(view, "a stitch spot is off the skin on screen")
+		op.place_stitch(spot)
+		return
+	var to := camera.unproject_position(table.skin_world(away))
+	_down(view, from as Vector2, "a stitch to pull tight")
+	_drag_to(view, (from as Vector2).lerp(to, 0.5))
+	_drag_to(view, to)
+	var before := op.stitches.size()
+	_up(view, to)
+	if strict and op.stitches.size() == before and op.stitch_tears == 0:
+		_miss(view, "a pulled stitch didn't go in (from %s to %s)" % [(from as Vector2).round(), to.round()])
+
+
+## The suction held by a finger on the pool's deep side and kept there until
+## it's clear. False when there's no pool to hold it in (use the button).
+func _suction_by_finger(view: OperationView, op: OperationTask) -> bool:
+	var table := view.station() as OperatingTable
+	var camera := view.view_camera()
+	if table == null or camera == null or table.physics == null or table.physics.pool == null:
+		return false
+	var point := camera.unproject_position(table.skin_world(table.physics.pool.deepest(), 0.006))
+	if not _finger_down:
+		if not _act():
+			return true
+		_finger_down = true
+		_down(view, point, "the suction held in the wound")
+		if strict and not op.holding:
+			_miss(view, "a finger in the wound didn't hold the suction on")
+			view.hold()
+		return true
+	_drag_to(view, point)
+	return true
+
+
+## Lifts a finger left down on the wound once its moment is over.
+func _lift_finger(view: TrainingView, op: OperationTask) -> void:
+	if _finger_down and not (op.phase == "act" and op.action == "hold"):
+		_finger_down = false
+		_up(view, _last_down)
 
 
 ## Draws the incision over a second or so, wobbling with quality.

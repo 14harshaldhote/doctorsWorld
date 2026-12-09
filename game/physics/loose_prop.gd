@@ -141,7 +141,12 @@ func knock(direction: Vector3, strength: float = 1.0) -> void:
 	sleeping = false
 	var flat := Vector3(direction.x, 0.0, direction.z)
 	flat = flat.normalized() if flat.length() > 0.01 else Vector3.FORWARD
-	apply_central_impulse((flat * 1.9 + Vector3.UP * 0.8) * mass * strength)
+	var impulse := (flat * 1.9 + Vector3.UP * 0.8) * mass * strength
+	if kind == "dustbin":
+		# Hit high on its side, so it tips over instead of sliding upright.
+		apply_impulse(impulse, Vector3(0, CricketMatch.BIN_TOP * 0.3, 0))
+	else:
+		apply_central_impulse(impulse)
 	apply_torque_impulse(flat.cross(Vector3.UP) * -0.04 * mass * strength)
 
 

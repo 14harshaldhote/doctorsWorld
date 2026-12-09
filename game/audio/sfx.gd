@@ -8,12 +8,15 @@ extends RefCounted
 ## clock's tick and a dholak's flourish. For the physics (stage 29): a
 ## steel tray clattering, a thud, chai splashing, a rib cracking, and the
 ## defibrillator's charging whine and shock. For car-park cricket: bat on
-## a taped tennis ball, a plastic dustbin going over and a car alarm. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
+## a taped tennis ball, a plastic dustbin going over and a car alarm. For
+## the operating table (physics part 3): a suture snapping through skin and
+## the suction's wet gurgle. For the monsoon: rain on the windows (a loop)
+## and a drip landing in a bucket. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
 	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge",
-	"bat", "bin", "alarm"]
+	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "murmur"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -230,6 +233,67 @@ static func _samples(sound: String) -> PackedFloat32Array:
 				var noise := rng.randf_range(-1.0, 1.0)
 				low = low * 0.85 + noise * 0.15
 				out[index] = low * 1.6 * exp(-time * 9.0) + noise * 0.12 * exp(-time * 20.0)
+		"snap":
+			# A thread pulled too hard cutting through: a tight, dry tick.
+			out.resize(int(rate * 0.08))
+			for index in out.size():
+				var time := index / rate
+				out[index] = rng.randf_range(-1.0, 1.0) * exp(-time * 90.0) * 0.6 \
+					+ sin(TAU * 1750.0 * time) * exp(-time * 70.0) * 0.35
+		"gurgle":
+			# The suction pulling up fluid: wet bubbles that fade in and out, so
+			# repeats run together.
+			out.resize(int(rate * 0.45))
+			var low := 0.0
+			for index in out.size():
+				var time := index / rate
+				var noise := rng.randf_range(-1.0, 1.0)
+				low = low * 0.92 + noise * 0.08
+				var bubble := sin(TAU * (180.0 + 90.0 * sin(TAU * 11.0 * time)) * time) * maxf(0.0, sin(TAU * 7.0 * time))
+				out[index] = (low * 2.2 + bubble * 0.25) * sin(PI * time / 0.45)
+		"rain":
+			# Steady rain on glass: soft noise, darker underneath, with tiny
+			# taps. Two seconds that loop (Monsoon plays it round and round).
+			var length := int(rate * 2.0)
+			var fade := int(rate * 0.1)
+			out.resize(length + fade)
+			var low := 0.0
+			var lower := 0.0
+			for index in out.size():
+				var noise := rng.randf_range(-1.0, 1.0)
+				low = low * 0.6 + noise * 0.4
+				lower = lower * 0.97 + noise * 0.03
+				var tap := rng.randf_range(-1.0, 1.0) * 0.6 if rng.randf() < 0.0015 else 0.0
+				out[index] = (noise - low) * 0.25 + lower * 1.6 + tap
+			# The extra tenth of a second fades into the start, so the loop's
+			# end runs straight on into its beginning without a click.
+			for index in fade:
+				var share := float(index) / fade
+				out[index] = out[index] * share + out[length + index] * (1.0 - share)
+			out.resize(length)
+		"murmur":
+			# A corridor of upset relatives: several voices at once, no words.
+			# One second that loops (DoorCrowd plays it round and round):
+			# every voice's pitch and syllables are whole numbers a second, so
+			# it joins up. Kept cheap, since it's made as the crowd arrives.
+			out.resize(int(rate))
+			for voice in 4:
+				var pitch := float(rng.randi_range(100, 220))
+				var syllables := float(rng.randi_range(4, 7))
+				var offset := rng.randf() * TAU
+				var level := rng.randf_range(0.06, 0.1)
+				for index in out.size():
+					var time := index / rate
+					var phase := TAU * pitch * time
+					var say := maxf(0.0, sin(TAU * syllables * time + offset))
+					out[index] += (sin(phase) + 0.5 * sin(2.0 * phase + offset)) * say * say * level
+		"plink":
+			# A drip landing in a steel bucket of water.
+			out.resize(int(rate * 0.25))
+			for index in out.size():
+				var time := index / rate
+				var pitch := 1400.0 + 900.0 * exp(-time * 30.0)
+				out[index] = sin(TAU * pitch * time) * exp(-time * 22.0) * 0.5
 		"crack":
 			out.resize(int(rate * 0.12))
 			for index in out.size():

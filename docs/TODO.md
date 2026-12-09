@@ -111,10 +111,10 @@ voice is recorded and checked before it ships.
       stands and doors
     - [x] **Cricket in the car park**, next to carrom (which already has its
       own simple physics)
-    - [ ] **Surgery that feels physical.** Tissue that gives when you press,
+    - [x] **Surgery that feels physical.** Tissue that gives when you press,
       suction pulling up pooled blood, stitches as real thread you pull
       tight, instruments with weight
-    - [ ] **Crowd and monsoon.** The angry crowd pushes at the door; floors
+    - [x] **Crowd and monsoon.** The angry crowd pushes at the door; floors
       flood and turn slippery
 
 ## Order

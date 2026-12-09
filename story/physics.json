@@ -209,5 +209,47 @@
 			"Circular from the MS's office: cricket in the car park is strictly prohibited. Ganesh has pinned it up next to the scores.",
 			"The MS's car is at the garage and the MS is in a mood. Nobody on Ward 4 knows anything about tennis balls."
 		]
+	},
+	"monsoon": {
+		"_about": "The rains (physics part 3): on the dengue day of the story and every day of a Chief's monsoon week. A morning line, a line when a tired doctor slips on a puddle and one when the doctor walks into the wet floor sign: each told once in a career, then nothing. Text only, never voiced.",
+		"mornings": [
+			"It's been raining since four. The roof over Ward 4 has opinions about it. Two buckets so far.",
+			"Monsoon. Half the staff came in wet. The other half came in late and wet.",
+			"Rain hammering the windows. Every relative has walked half the road in, on chappals, straight onto your floor.",
+			"The window frame leaks again. Maintenance said 'after the monsoon', which is exactly what they said last monsoon.",
+			"Arre, the rain. Mani says the canteen roof only leaks onto the samosas. He's not wrong.",
+			"Monsoon morning. The ward floor is a skating rink with a duty roster."
+		],
+		"slips": [
+			"Your feet go one way, the file goes the other. You stay up. Mostly. Nobody saw. Everybody saw.",
+			"Whoa. The wet floor sign was right there. You read it. Your feet didn't.",
+			"Half a slide, one flailing arm, full dignity lost. A ward boy gives you a slow clap.",
+			"You skid across the puddle like a film hero, minus the hero part.",
+			"That was nearly a fracture clinic referral. For yourself.",
+			"Feet out, arms up, somehow upright. Your body has just filed a complaint about last night."
+		],
+		"sign": [
+			"You walked into the wet floor sign. The sign is fine. The floor is still wet.",
+			"Down goes the yellow sign. It had one job. Now so do you: pick it up.",
+			"The wet floor sign is lying in the wet. Somewhere, a safety officer feels a chill."
+		]
+	},
+	"crowd": {
+		"_about": "Physics part 3: the crowd at the ward door on the 'family at the door' crisis. One line for the walk after it's over, by how it went (calm: every answer right, matching Grace's 'gone down with the forms'; rough: not all right, so security walked them down; burst: the line broke at the weapon). Told once each per career, then nothing. Text only.",
+		"calm": [
+			"The corridor empties one slipper shuffle at a time. Somebody even says sorry to Grace. Grace accepts nothing and forgives everyone.",
+			"They go quietly, the corporator last, still explaining to the lift that he knows people.",
+			"The guard puts his arms down for the first time in an hour and discovers he has shoulders."
+		],
+		"rough": [
+			"The last of them shuffle out past the guard, still offended, still filming. Mostly the ceiling now.",
+			"They leave the way they came: loudly, in a group, and arguing about whose fault the parking was.",
+			"The guard waves the last of them out like a bus conductor at rush hour. Nobody thanks him. He expected nothing."
+		],
+		"burst": [
+			"Whatever was standing near the door isn't now. Security arrives, twenty minutes late and fully ironed.",
+			"Somebody lost a slipper in the shove. Nobody claims it. Grace puts it in lost property with a face that could stop a clock.",
+			"The police take statements in the corridor. Grace's is the longest. It has headings."
+		]
 	}
 }
