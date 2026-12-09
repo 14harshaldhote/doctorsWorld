@@ -5,7 +5,7 @@ extends RefCounted
 ## along -Y and the palm faces +Z, so with the forearm held out in front the
 ## prop sits the right way up.
 
-const ITEMS := ["pager", "letter", "certificate", "coffee", "phone"]
+const ITEMS := ["pager", "letter", "certificate", "coffee", "phone", "bat"]
 
 
 static func make(item: String) -> Node3D:
@@ -39,6 +39,11 @@ static func make(item: String) -> Node3D:
 			var glass := LowPoly.box(Vector3(0.062, 0.128, 0.003), Color("#7FD3E8"))
 			glass.material_override = LowPoly.glow(Color("#7FD3E8"), 0.8)
 			LowPoly.put(prop, glass, Vector3(0, -0.06, 0.036))
+		"bat":
+			# A tape-ball cricket bat: the handle in the hand, the blade below.
+			LowPoly.put(prop, LowPoly.cylinder(0.017, 0.017, 0.24, 6, Color("#2B2F33"), "Bat"), Vector3(0, -0.04, 0.02))
+			LowPoly.put(prop, LowPoly.box(Vector3(0.105, 0.56, 0.035), Color("#D8B57A")), Vector3(0, -0.44, 0.02))
+			LowPoly.put(prop, LowPoly.box(Vector3(0.06, 0.5, 0.02), Color("#C49A5C")), Vector3(0, -0.45, 0.042))
 		_:
 			push_error("Unknown prop: %s" % item)
 	return prop

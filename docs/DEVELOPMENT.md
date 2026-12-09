@@ -1355,6 +1355,48 @@ Checks: `tests/unit/test_trolley.gd`, `tools/trolley_look.gd OUT`
 part of `tools/device_audit.gd` (an easy corridor on Day 12 and a busy one
 on Day 30, with real touches on every screen shape).
 
+### Car-park cricket (stage 31)
+
+From Day 6, an evening without a party can have gully cricket in the car
+park behind the canteen (`CricketNights.on`: the first such evening if you
+have never played, then about one in three, seeded per career). It is a row
+on the canteen's list until ten o'clock and takes 45 minutes
+(`story/life.json` activities). `Evening._start_cricket` moves everyone to
+`CarPark` (built in code: walls, the Ward 4 block with its windows, parked
+cars, the MS's car, an ambulance, scooters, a dustbin for a wicket), shows
+the rules on a card, then plays `CricketGame` (a `MiniGame`).
+
+`CricketMatch` is plain seeded code in fixed 1/240 s steps, not Jolt: the
+ball's flight with a little drag, bounce, skid and roll; swing, pace and
+spin per bowler (Tom fast, Varun swing, Bablu off-spin); timing and reach
+decide a clean hit, an edge or a miss; four fielders who react, run, catch,
+drop, take it one tip one hand or let it through their legs. One over, one
+wicket, a target that rises with the days, and car-park rules
+(`_rules`): a wall on the full is six, along the ground four, over the wall
+or into a ward window out, a car two, the MS's car four, the ambulance a
+dead ball, nothing behind. Jolt only moves what the ball knocks (the
+dustbin, a `LooseProp`), and a car you hit flashes and sounds its alarm.
+
+Touch: press as the ball arrives (that is the swing), flick to aim; up the
+screen is straight, a long flick lofts it, a short touch pats it back. Keys:
+Space swings, the steer keys aim, Up lofts. The score card sits small at the
+top left and the call-outs in a ticker at the bottom left, clear of the
+pitch. Call-outs repeat like a scoreboard; the intros, the endings and the
+MS's car the next morning (`CricketNights.morning`, from `Life`) are story,
+told once each per career (`PlayerProfile.fresh_telling`), with a short
+plain line after that. Counters: `cricket_played`, `cricket_won`,
+`cricket_ms_car`. Cricket lines are text only (Bablu, Ganesh and Irfan
+have no voices).
+
+Checks: `tests/unit/test_cricket.gd` (the rules, the bowlers, catches,
+timing, the robot's win rate by skill and day, the evening flow, no-repeat
+lines), `tools/cricket_look.gd OUT [BOWLER]` (pictures of a whole evening
+from the canteen's list back to it) and the `cricket` part of
+`tools/device_audit.gd` (a cricket night on Day 10 and Day 30 on every
+screen shape: the row and both cards tapped, every ball met with a real
+press and flick, the card and ticker inside the safe area). `tools/soak.gd`
+and the `days` part play cricket whenever it is on.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

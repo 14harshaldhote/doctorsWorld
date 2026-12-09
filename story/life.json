@@ -11,6 +11,7 @@
 	"activities": {
 		"party": {"minutes": 0},
 		"canteen": {"title": "Chai in the canteen", "sub": "Mani's chai, whoever's on late, and the gossip", "minutes": 40},
+		"cricket": {"title": "Car-park cricket", "sub": "The late shift, a tennis ball and a dustbin", "minutes": 45},
 		"radio": {"title": "Ask Mani to turn up the radio", "sub": "Riverside FM, one song", "minutes": 5},
 		"hostel": {"title": "Back to the hostel", "sub": "Ten minutes' walk, five if it's raining", "minutes": 12},
 		"call": {"title": "Video call home", "sub": "Mum, Dad and Anu, all talking at once", "minutes": 30},

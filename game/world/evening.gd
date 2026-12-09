@@ -7,6 +7,8 @@ extends Node3D
 ##
 ##   canteen  chai with one of tonight's two colleagues: gossip, a little
 ##            trust, and a tip for tomorrow (shown again in the morning)
+##   cricket  on some evenings, car-park cricket with the late shift
+##            (CricketNights, CricketGame): forty-five minutes
 ##   radio    Riverside FM, one song, with the words on screen
 ##   hostel   the walk back to the hostel room, where there is:
 ##   call     a video call home: Mum, Dad and Anu, all talking at once
@@ -27,7 +29,7 @@ signal finished
 
 ## The party is winding down after this.
 const PARTY_UNTIL := 22 * 60
-const CANTEEN_ROWS := ["party", "canteen", "radio", "hostel"]
+const CANTEEN_ROWS := ["party", "canteen", "cricket", "radio", "hostel"]
 const HOSTEL_ROWS := ["party", "call", "eat", "study", "scroll"]
 ## How long a card that moves the evening on stays, if nobody taps it.
 const CARD_TIME := 5.0
@@ -231,6 +233,10 @@ func rows() -> Array[Dictionary]:
 			row["title"] = str(tonight.get("title", "A party"))
 			row["sub"] = str(tonight.get("sub", ""))
 			row["highlight"] = true
+		elif id == "cricket":
+			var line := CricketNights.row(CricketNights.bowler(profile, day))
+			row["title"] = str(line["title"])
+			row["sub"] = str(line["sub"])
 		elif id == "hostel" and not party.is_empty() and not done.has("party"):
 			row["sub"] = "Skip the party. They'll notice."
 		found.append(row)
@@ -246,6 +252,8 @@ func available(id: String) -> bool:
 			return not party.is_empty() and minutes <= PARTY_UNTIL
 		"canteen":
 			return not chai_staff().is_empty()
+		"cricket":
+			return where == "canteen" and minutes <= PARTY_UNTIL and CricketNights.on(profile, day)
 		"radio":
 			return not Songs.song(RADIO_SONG).is_empty()
 		"hostel":
@@ -269,6 +277,8 @@ func choose(id: String) -> void:
 			_start_party()
 		"canteen":
 			_start_chai()
+		"cricket":
+			_start_cricket()
 		"radio":
 			_start_radio()
 		"hostel":
@@ -297,6 +307,9 @@ func _go(place: String, guests: Array = [], late: Array = []) -> void:
 	match place:
 		"canteen":
 			current_set.add_canteen_people(staff)
+		"car_park":
+			current_set.add_people(guests)
+			current_set.add_crew(late)
 		"hostel_room":
 			current_set.add_hostel_people()
 		_:
@@ -321,6 +334,68 @@ func _walk_line() -> String:
 	if lines.is_empty():
 		return ""
 	return str(lines[absi(("walk|%d|%d" % [ShiftDay.hospital_seed(profile), day]).hash()) % lines.size()])
+
+
+# --- Cricket in the car park -------------------------------------------------------------
+
+## Out to the car park: the rules on a card while everyone takes their
+## places, then the innings.
+func _start_cricket() -> void:
+	var bowling := CricketNights.bowler(profile, day)
+	var crew := CricketNights.fielders(bowling)
+	var everyone: Array = [bowling]
+	everyone.append_array(crew)
+	_go("car_park", everyone.filter(func(id: String) -> bool: return CastLooks.has(id)), everyone)
+	_start_shot("wide")
+	var words := CricketNights.lines()
+	_card(str(words.get("rules_title", "Car-park rules")), str(words.get("rules", "")),
+		_play_cricket.bind(bowling, crew), CARD_TIME + 8.0)
+
+
+func _play_cricket(bowling: String, crew: Array) -> void:
+	var park := current_set.car_park
+	var people := {"you": story.actors.get("you")}
+	for id: String in [bowling] + crew:
+		if story.actors.has(id):
+			people[id] = story.actors[id]
+	park.rigs = people
+	var innings := CricketMatch.new(CricketNights.seed_for(profile, day), bowling, day, crew)
+	game = CricketGame.new(innings, park, profile)
+	game.name = "Game"
+	game.finished.connect(_on_cricket_finished)
+	_layer.add_child(game)
+	_layer.move_child(game, overlay.get_index())
+	ui.hide_line()
+	ui.visible = false
+	phase = "game"
+
+
+func _on_cricket_finished(result: String) -> void:
+	var cricket := game as CricketGame
+	var innings := cricket.innings
+	CricketNights.played(profile, day, innings)
+	var line := CricketNights.ending(profile, result == "won", innings.bowler)
+	if game.get_parent() != null:
+		game.get_parent().remove_child(game)
+	game.queue_free()
+	game = null
+	var you: AvatarRig = story.actors.get("you")
+	if you != null:
+		you.drop("R")
+		you.twist = 0.0
+	minutes += int(_activity("cricket").get("minutes", 45))
+	done["cricket"] = true
+	ui.visible = true
+	var title := ""
+	if result == "won":
+		var spare := CricketMatch.BALLS - innings.balls
+		title = "Won off the last ball" if spare == 0 else "Won, %d %s to spare" % [spare, "ball" if spare == 1 else "balls"]
+	else:
+		var short := innings.target - 1 - innings.runs
+		title = "Scores level, which here counts as lost" if short == 0 else "Lost by %d %s" % [short, "run" if short == 1 else "runs"]
+	_card(title, line, func() -> void:
+		_go("canteen")
+		show_menu())
 
 
 # --- Chai -----------------------------------------------------------------------------
@@ -896,7 +971,17 @@ func _start_shot(shot_name: String, offset: float = -1.0) -> void:
 
 
 func _update_camera(delta: float) -> void:
-	if _shot.is_empty() or current_set == null or not is_inside_tree():
+	if current_set == null or not is_inside_tree():
+		return
+	if game != null and game.has_method("camera_shot"):
+		var shot: Dictionary = game.camera_shot()
+		if not shot.is_empty():
+			camera.designed_fov = float(shot["fov"])
+			camera.h_offset = 0.0
+			camera.v_offset = 0.0
+			camera.look_at_from_position(current_set.to_global(shot["from"]), current_set.to_global(shot["at"]))
+			return
+	if _shot.is_empty():
 		return
 	_shot_t += delta
 	var from: Vector3 = _shot["from"]

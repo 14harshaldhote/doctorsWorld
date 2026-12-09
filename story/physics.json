@@ -63,5 +63,151 @@
 	"names": {
 		"grace": "Sister Grace",
 		"priya": "Priya"
+	},
+	"cricket": {
+		"_about": "Car-park cricket (physics part 2), an evening game after a late shift. The calls are like a scoreboard and may come round again; the intros, the endings and the MS's car in the morning are story and are each told once in a career ({bowler}, {by} and {target} are filled in). Ganesh and Irfan are the ward boys, Bablu the porter: always text, never voiced.",
+		"row_title": "Car-park cricket",
+		"rows": {
+			"tom": "Tom's short of a batter. The dustbin is the wicket.",
+			"bablu": "Bablu has the tennis ball out. Off-spin, apparently.",
+			"varun": "Varun's over from CarePlus, looking for someone to bowl at."
+		},
+		"rules_title": "Car-park rules",
+		"rules": "Dustbin's the wicket, first ball's a trial. Along the ground into a wall: four. On a wall without a bounce: six. Over a wall: out, and you fetch it. A ward window: out, and you apologise. A car: two. The MS's car: four, and we were never here. Ambulance: dead ball. Behind you: nothing. One tip one hand: out.",
+		"how": "Touch as the ball arrives and flick where you want it. A long flick lofts it.",
+		"intros": {
+			"tom": [
+				"Tom's team made {target}. Tom bowls fast, straight and very, very loudly.",
+				"{target} to win. Tom has taken his shoes off for pace. Nobody asked him to.",
+				"Tom's lot made {target}, and Tom would like you to know it was mostly him."
+			],
+			"bablu": [
+				"{target} to chase. Bablu bowls off-spin with a tennis ball he says has never lost.",
+				"Bablu's team made {target}. He walks in to bowl the way he pushes a trolley: no hurry, total control.",
+				"{target} to win. Bablu has taped the ball himself. Twice. For luck, he says."
+			],
+			"varun": [
+				"Varun came over from CarePlus to bowl. CarePlus has a parking app, not a car park. {target} to win.",
+				"{target} to chase. Varun swings it both ways, and talks about his salary both ways too.",
+				"Varun's team made {target}. He brought a real ball from CarePlus. It's wrapped in tape now, like a patient."
+			]
+		},
+		"intro_again": "{bowler} to bowl. {target} to win off six.",
+		"calls": {
+			"trial": [
+				"Trial ball. It doesn't count, which {bowler} will forget the moment you hit it.",
+				"Trial ball. Whatever that was, it didn't happen."
+			],
+			"four": [
+				"Four! Along the tarmac and into the wall. The wall did not field.",
+				"Four. Ganesh dived. The tarmac won.",
+				"Four, past everyone. Somebody's chappal went with it."
+			],
+			"six": [
+				"Six! Onto the wall without a bounce. Mani came out to look.",
+				"Six. Clean. The security guard has stopped pretending to sleep.",
+				"Six! The wall has a new mark, and {bowler} is already calling it a no-ball."
+			],
+			"over_wall": [
+				"Over the wall. That's out, and that's you climbing it to fetch the ball.",
+				"Gone, over the compound wall into the nursing hostel's garden. Out, and now the warden is involved."
+			],
+			"window": [
+				"Ward 4's window. Out. Somewhere upstairs, the night nurse has written down your name.",
+				"That was a ward window. Out, and an apology to the night nurse first thing tomorrow."
+			],
+			"car": [
+				"Off a parked car. Two runs, and an alarm the whole hospital can now hear.",
+				"Two, off the bonnet. Nobody touch it. Nobody saw anything."
+			],
+			"ms_car": [
+				"The Medical Superintendent's car. Four runs. We were never here.",
+				"Four, off the MS's car. Everybody is suddenly very interested in the sky."
+			],
+			"ambulance": [
+				"Off the ambulance. Dead ball. The driver gives you the look he saves for people who park in front of casualty.",
+				"Ambulance. Dead ball, no runs, and a lecture about respect that lasts longer than the over."
+			],
+			"caught": [
+				"Caught! {by} takes it, and will tell this story at every party until retirement.",
+				"Caught by {by}. Clean. Unbearable."
+			],
+			"one_tip": [
+				"One tip one hand! {by} takes it off the bounce. That's out, apparently, in this car park.",
+				"{by} takes it one-handed after one bounce. Gully law. Out."
+			],
+			"bowled": [
+				"Bowled! The dustbin goes over. So does your dignity.",
+				"Bowled. The bin is down, the ward boys are up."
+			],
+			"dragged_on": [
+				"Off the edge and onto the dustbin. Out. The bin didn't even try."
+			],
+			"dropped": [
+				"Dropped! {by}'s hands are still on night duty."
+			],
+			"misfield": [
+				"Misfield! Straight through {by}'s legs."
+			],
+			"edge": [
+				"Edge!"
+			],
+			"dot": [
+				"Dot ball. Straight to someone.",
+				"No run. The fielder looks very pleased with that.",
+				"Nothing. Defended like someone with a home loan."
+			],
+			"runs1": [
+				"One. A quick run between the bin and the chalk line.",
+				"Single. {bowler} calls it cheeky. It was not cheeky."
+			],
+			"runs2": [
+				"Two. They chase it down past the scooters.",
+				"Two runs. The ward boys are already arguing about it."
+			],
+			"runs3": [
+				"Three! A long way to chase in chappals.",
+				"Three. Bablu has stopped running and started walking with purpose."
+			],
+			"wide": [
+				"Wide. One run. Bowl it again, at the dustbin this time.",
+				"Wide. The bowler blames the streetlight."
+			],
+			"left": [
+				"Left alone. Very mature. Very boring.",
+				"You let it go. The dustbin breathes again."
+			],
+			"beaten": [
+				"Swing and a miss. The dustbin survives, unimpressed.",
+				"Beaten. That one went past like a consultant on rounds."
+			],
+			"behind": [
+				"Behind you. Nothing counts behind. That's the rule, and Mani's wall agrees.",
+				"Off the edge, behind. Zero. The canteen wall takes no runs."
+			]
+		},
+		"won": [
+			"Chased down. {bowler} wants a rematch, a recount and a new dustbin, in that order.",
+			"You won. Ganesh lifts you an inch off the tarmac, which is the only trophy this car park has ever had.",
+			"Won. Mani sends out chai on the house, then charges you for the cups.",
+			"Done, with a ball to spare. Irfan calls it fixing. Irfan calls everything fixing.",
+			"You won. {bowler} says the streetlight was in their eyes. It's behind them. It has always been behind them.",
+			"Won. Somewhere a WhatsApp group called Car Park Premier League has just been made, and you're the admin."
+		],
+		"lost": [
+			"Lost. {bowler} does a lap of the car park with the dustbin held high. You'll hear about this at handover.",
+			"Not enough. Ganesh pats your shoulder like you've just been given the biopsy results.",
+			"Lost. Irfan says doctors can't bat. You point out you can do a lumbar puncture. He says that's not batting.",
+			"You fell short. Mani says the canteen team would have chased that. There is no canteen team.",
+			"Lost. {bowler} is already typing it into the group. It has three exclamation marks.",
+			"Lost. The ward boys are kind about it, which is somehow worse."
+		],
+		"won_again": "Won. The dustbin is yours tonight.",
+		"lost_again": "Lost. The dustbin stands.",
+		"ms_car_morning": [
+			"The Medical Superintendent found a ball-shaped dent in his car this morning. He has asked every department. Every department was asleep.",
+			"Circular from the MS's office: cricket in the car park is strictly prohibited. Ganesh has pinned it up next to the scores.",
+			"The MS's car is at the garage and the MS is in a mood. Nobody on Ward 4 knows anything about tennis balls."
+		]
 	}
 }

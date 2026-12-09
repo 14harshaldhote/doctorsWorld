@@ -71,6 +71,11 @@ func _build_card() -> void:
 	_card.add_child(_card_title)
 	_card_sub = UiKit.label("", 15, UiKit.TEXT_KICKER, UiKit.heavy_font())
 	_card_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# A long line (the walk home, car-park rules) wraps instead of running
+	# off the screen.
+	_card_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_card_sub.custom_minimum_size = Vector2(UiKit.px(620), 0)
+	_card_sub.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_card.add_child(_card_sub)
 	# Under an end-of-day card: what keeps the career moving.
 	_card_hooks = UiKit.vbox(6)

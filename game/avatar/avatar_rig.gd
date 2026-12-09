@@ -90,6 +90,8 @@ const GESTURES := {
 	"raise": {"R": [-0.3, 0.0, 2.1, -0.35, 0.0, 0.0]},
 	"wag": {"R": [-0.5, 0.0, 0.1, -1.75, 0.0, 0.0], "swing": 0.28},
 	"hold": {"R": [-0.38, 0.0, 0.02, -1.22, 0.0, 0.0]},
+	# Holding a cricket bat in both hands, low in front (car-park cricket).
+	"bat": {"R": [-0.62, 0.0, -0.32, -0.42, 0.0, 0.0], "L": [-0.7, 0.0, -0.4, -0.3, 0.0, 0.0]},
 }
 ## Head movements: nods and shakes play once, the others hold for the line.
 const HEAD_GESTURES := ["nod", "shake", "tilt", "down", "up"]
@@ -122,6 +124,8 @@ var mortarboard := true
 var gesture := ""
 ## The current head movement (one of HEAD_GESTURES) or "".
 var head_gesture := ""
+## Extra turn of the body at the waist, in radians (a cricket swing).
+var twist := 0.0
 ## True while listening to someone: small nods now and then.
 var listening := false
 ## How high this character's voice is (1 is the middle).
@@ -910,7 +914,7 @@ func _update_upper(delta: float, snap: bool = false) -> void:
 	head.rotation.x += nod + _look.y
 	head.rotation.y = _look.x * 0.75 + shake
 	head.rotation.z = tilt
-	_j_torso.rotation.y = _look.x * 0.25
+	_j_torso.rotation.y = _look.x * 0.25 + twist
 
 
 func _process(delta: float) -> void:

@@ -3,7 +3,7 @@ extends StorySet
 ## The places of an evening off (stage 27): the hospital canteen at night,
 ## the doctor's hostel room, and the party places (the hostel common room,
 ## the terrace at Diwali, the nurses' break room, a wedding hall and the
-## seminar room). One class builds them all, from small shared pieces.
+## seminar room), and the car park, where the late shift plays cricket. One class builds them all, from small shared pieces.
 ##
 ## Every place has the same layout, so conversations stage the same way: the
 ## doctor stands front right at "you", guests gather at "g1".."g7" round
@@ -13,7 +13,7 @@ extends StorySet
 ## dance strip) and, in the hostel room, "desk". A shot may set "offset"
 ## and "lift" (the camera's h_offset and v_offset) to leave room for a card.
 
-const PLACES := ["canteen", "hostel_room", "hostel", "terrace", "breakroom", "wedding", "seminar"]
+const PLACES := ["canteen", "hostel_room", "hostel", "terrace", "breakroom", "wedding", "seminar", "car_park"]
 const YOU := Vector3(1.05, 0, 1.3)
 const GUESTS := [Vector3(-0.35, 0, -0.3), Vector3(-1.3, 0, 0.25), Vector3(0.45, 0, -0.95), Vector3(-0.95, 0, -1.05),
 	Vector3(-2.05, 0, -0.45), Vector3(-1.95, 0, 0.95), Vector3(-0.15, 0, 0.75)]
@@ -29,6 +29,8 @@ var guests: Array[String] = []
 ## Where the doctor ("you") and the rival ("rival") stand for the party's
 ## game: {who: [spot, facing]}. Empty: they play where they are.
 var play_spots := {}
+## The car park's cricket pitch (place "car_park" only).
+var car_park: CarPark
 var _fan: Node3D
 var _lights: Array[MeshInstance3D] = []
 var _clock := 0.0
@@ -50,6 +52,8 @@ func _ready() -> void:
 		"game": {"from": Vector3(0.6, 2.5, 5.8), "at": Vector3(-0.3, 0.95, -0.2), "fov": 46.0},
 	}
 	match place:
+		"car_park":
+			_build_car_park()
 		"canteen":
 			_build_canteen()
 		"hostel_room":
@@ -549,6 +553,32 @@ func _build_terrace() -> void:
 	_lamp(Vector3(-0.6, 2.2, 0.0), Color("#FFC98A"), 1.0, 7.0)
 	shots["wide"] = {"from": Vector3(4.6, 3.1, 6.6), "at": Vector3(-0.8, 1.0, -0.8), "fov": 48.0}
 	shots["game"] = {"from": Vector3(2.2, 2.4, 4.6), "at": Vector3(-0.6, 0.95, -0.2), "fov": 46.0, "offset": 0.95}
+
+
+# --- The car park, for cricket -------------------------------------------------------
+
+func _build_car_park() -> void:
+	StageLighting.add_to(self, Color("#0B1424"), Vector3(-55, 25, 0), 0.32, Color("#8C96B0"), 0.5, Color("#FFC98A"))
+	car_park = CarPark.new()
+	car_park.name = "CarPark"
+	add_child(car_park)
+	shots["wide"] = {"from": Vector3(5.5, 4.2, 7.5), "at": Vector3(-1.5, 0.8, -9.0), "fov": 52.0}
+	shots["game"] = {"from": CarPark.BEHIND_FROM, "at": CarPark.BEHIND_AT, "fov": 50.0}
+
+
+## The people playing who have no cast looks of their own (Bablu the porter
+## and the ward boys): the same face every night, from their name.
+func add_crew(ids: Array) -> void:
+	var spot := guests.size()
+	for id: String in ids:
+		if actors.has(id) or CastLooks.has(id):
+			continue
+		var look := PatientLook.make({"sex": "m"}, 30 + absi(id.hash()) % 18, absi(("crew|" + id).hash()))
+		var at: Vector3 = GUESTS[spot % GUESTS.size()]
+		var rig := add_actor(id, look["config"], at, atan2(YOU.x - at.x, YOU.z - at.z), "casual")
+		rig.set_mood(AvatarConfig.Mood.CALM)
+		guests.append(id)
+		spot += 1
 
 
 # --- The nurses' break room ---------------------------------------------------------------

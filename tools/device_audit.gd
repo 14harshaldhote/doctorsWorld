@@ -72,7 +72,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -99,6 +99,9 @@ func _run() -> void:
 		if "runs" in parts:
 			for day: int in [12, 30]:
 				await _runs(day)
+		if "cricket" in parts:
+			for day: int in [10, 30]:
+				await _cricket(day)
 		if "days" in parts:
 			await _days(days)
 		for error: String in _errors.take():
@@ -461,6 +464,178 @@ func _runs(day: int) -> void:
 	await process_frame
 
 
+## Car-park cricket on the first cricket night from a day: the canteen's row
+## picked with a real tap, the rules card tapped away, every ball met with a
+## real press and flick on the pitch (each one must reach the bat), the card
+## and ticker kept clear of the notch and of each other, then the result
+## card tapped and back to the canteen's list.
+func _cricket(from_day: int) -> void:
+	var doctor := PlayerProfile.new()
+	doctor.name = "Kiran Rao"
+	doctor.created = true
+	doctor.opening_seen = true
+	doctor.total_xp = 800 if from_day < 28 else 9000
+	doctor.set_count("hospital_seed", 4242 + from_day)
+	for flag: String in ["op_rohit_done", "op_rohit_won"]:
+		doctor.set_flag(flag)
+	# The first night it's on and not eaten by a long after-hours talk (an
+	# evening out can run past the car park's ten o'clock).
+	var day := from_day
+	var evening: Evening = null
+	while day < from_day + 60:
+		if CricketNights.on(doctor, day):
+			doctor.day = day + 1
+			evening = Evening.new(doctor, day, 18 * 60 + 40)
+			root.add_child(evening)
+			await process_frame
+			evening.play_until(func() -> bool: return evening.phase == "menu", 0, 0.7, 240.0)
+			if evening.available("cricket"):
+				break
+			await _drop(evening)
+			evening = null
+		day += 1
+	_where = "cricket, day %d" % day
+	if evening == null:
+		_note(_where, "no evening with cricket on in 60 days from day %d" % from_day)
+		return
+	var step := 1.0 / 60.0
+	await _settle()
+	_audit()
+	var row := evening.panel.find_child("Row_cricket", true, false) as Button
+	if row == null:
+		_note(_where, "no cricket on the canteen's list (%s)" % ", ".join(evening.panel.row_ids()))
+		await _drop(evening)
+		return
+	_bot._press(row, "the cricket row")
+	if evening.where != "car_park":
+		_note(_where, "never got to the car park (%s)" % evening.where)
+		await _drop(evening)
+		return
+	await _settle()
+	_audit()
+	if not await _tap_card(evening, "the rules card"):
+		await _drop(evening)
+		return
+	var game := evening.game as CricketGame
+	if game == null:
+		_note(_where, "the innings never started (phase %s)" % evening.phase)
+		await _drop(evening)
+		return
+	await _settle()
+	_audit()
+	var innings := game.innings
+	var size := root.get_visible_rect().size
+	var swung := -1
+	var flicks := [[0.0, -0.5], [-0.35, -0.45], [0.4, -0.4], [0.0, -0.9], [-0.2, -0.6], [0.25, -0.5]]
+	for frame in int(90.0 / step):
+		if evening.game != game or game.is_over():
+			break
+		var index := innings.history.size()
+		if innings.can_swing() and swung != index and innings.ideal > 0.0 \
+				and innings.since_release() >= innings.ideal - CricketMatch.SWING:
+			swung = index
+			var at := Vector2(size.x * 0.64, size.y * 0.58)
+			var problem := AutoPlayer.place_problem(game, at)
+			if not problem.is_empty():
+				_note(_where, "the swing touch: " + problem)
+			var under := AutoPlayer.control_at(root, at)
+			if under != game.pad:
+				_note(_where, "a press on the pitch lands on %s" % (str(under.get_path()) if under != null else "nothing"))
+			var before := innings.swung_at
+			AutoPlayer.push_mouse(root, at, true)
+			_bot.touches += 1
+			if innings.swung_at == before:
+				_note(_where, "a press on the pitch didn't swing the bat (ball %d)" % (index + 1))
+			var flick: Array = flicks[index % flicks.size()]
+			var to := at + Vector2(float(flick[0]), float(flick[1])) * size.y * CricketGame.FULL_FLICK
+			for part in 3:
+				var point := at.lerp(to, (part + 1) / 3.0)
+				var motion := InputEventMouseMotion.new()
+				motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+				motion.position = point
+				motion.global_position = point
+				root.push_input(motion, true)
+				evening.update(step)
+			AutoPlayer.push_mouse(root, to, false)
+			if absf(innings.swing_power - CricketGame.PAT_POWER) < 0.001:
+				_note(_where, "a flick on the pitch didn't aim the shot (ball %d)" % (index + 1))
+		evening.update(step)
+		if frame % 30 == 29:
+			await process_frame
+			_check_cricket(game)
+			if frame % 120 == 119:
+				_audit()
+	if not game.is_over():
+		_note(_where, "the over never finished (%d balls)" % innings.balls)
+	print("  %s: %s bowling, %d to win, made %d off %d, %s" % [_where, innings.bowler, innings.target, innings.runs,
+		innings.balls, innings.result])
+	await _settle()
+	_audit()
+	AutoPlayer.push_mouse(root, Vector2(size.x * 0.64, size.y * 0.58), true)
+	AutoPlayer.push_mouse(root, Vector2(size.x * 0.64, size.y * 0.58), false)
+	for frame in int(10.0 / step):
+		if evening.game == null:
+			break
+		evening.update(step)
+	await _settle()
+	_audit()
+	if not await _tap_card(evening, "the result card"):
+		await _drop(evening)
+		return
+	if evening.phase != "menu" or evening.where != "canteen":
+		_note(_where, "not back at the canteen's list (%s, %s)" % [evening.phase, evening.where])
+	await _drop(evening)
+
+
+## The cricket card and the ticker: inside the safe area, clear of each other.
+func _check_cricket(game: CricketGame) -> void:
+	var safe := AutoPlayer.safe_rect(game).grow(1.0)
+	for part: Control in [game.card, game.ticker]:
+		if part == null or not part.is_visible_in_tree():
+			continue
+		var rect := part.get_global_rect()
+		if not safe.encloses(rect):
+			_note(_where, "%s runs off the safe area (%s)" % [part.name, rect])
+	if game.card.is_visible_in_tree() and game.ticker.is_visible_in_tree() \
+			and game.card.get_global_rect().grow(-1.0).intersects(game.ticker.get_global_rect()):
+		_note(_where, "the score card and the ticker overlap")
+
+
+## Waits for the evening's card to take a tap, then taps it like a finger.
+func _tap_card(evening: Evening, what: String) -> bool:
+	for frame in 600:
+		if evening.phase == "card" and evening.overlay._card_t >= StoryOverlay.END_CARD_MIN:
+			break
+		evening.update(1.0 / 60.0)
+	await _settle()
+	_audit()
+	if evening.phase != "card":
+		_note(_where, "%s never came (phase %s)" % [what, evening.phase])
+		return false
+	var left := evening.overlay.card_left()
+	var centre := root.get_visible_rect().size * 0.5
+	AutoPlayer.push_mouse(root, centre, true)
+	AutoPlayer.push_mouse(root, centre, false)
+	_bot.touches += 1
+	if evening.overlay.card_left() >= left:
+		_note(_where, "%s didn't take a tap%s" % [what, AutoPlayer._covered_by(root, centre)])
+		evening.overlay.skip_end_card()
+	for frame in 300:
+		if evening.phase != "card":
+			break
+		evening.update(1.0 / 60.0)
+	return evening.phase != "card"
+
+
+## Frees a screen, then gives the audio thread a moment to let go of any
+## sound it was playing (an applause still going when a run ends).
+func _drop(node: Node) -> void:
+	node.free()
+	var until := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < until:
+		await process_frame
+
+
 ## Which of the CPR screen's buttons are showing, as one string.
 func _cpr_buttons(view: CprView) -> String:
 	if view == null:
@@ -611,12 +786,14 @@ func _days(last_day: int) -> void:
 	_clear()
 
 
-## Evenings take turns: the party when there is one, else the canteen, the
-## hostel and a call home, or bed. The screen is checked every two seconds.
+## Evenings take turns: the party when there is one, else cricket when it's
+## on, else the canteen, the hostel and a call home, or bed. The screen is checked every two seconds.
 func _evening(evening: Evening, count: int) -> void:
 	var plan: Array = [["canteen", "bed"], ["hostel", "call", "bed"], ["hostel", "eat", "study", "bed"]][count % 3]
 	if evening.available("party"):
 		plan = ["party", "bed"]
+	elif evening.available("cricket"):
+		plan = ["cricket", "bed"]
 	# Somebody waiting tonight (AfterHours) plays first, checked as it goes.
 	_where = "day %d evening after hours" % _main.profile.day
 	for chunk in 400:

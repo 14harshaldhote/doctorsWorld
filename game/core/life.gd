@@ -226,6 +226,9 @@ static func morning(profile: PlayerProfile) -> Array[String]:
 	var tip := morning_tip(profile)
 	if not tip.is_empty():
 		lines.append(tip)
+	var dent := CricketNights.morning(profile)
+	if not dent.is_empty():
+		lines.append(dent)
 	return lines
 
 

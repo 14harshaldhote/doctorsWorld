@@ -231,13 +231,16 @@ func _drill(lab: SkillsLab) -> void:
 	lab.view.done_pressed.emit()
 
 
-## Evenings take turns: the party when there is one, chai, the hostel and a
-## call home, or straight to bed.
+## Evenings take turns: the party when there is one, else cricket in the car
+## park when it's on, else chai, the hostel and a call home, or straight to
+## bed.
 func _evening(evening: Evening) -> void:
 	_evenings += 1
 	var plan: Array = [["bed"], ["canteen", "bed"], ["hostel", "call", "bed"], ["hostel", "eat", "study", "bed"]][_evenings % 4]
 	if evening.available("party"):
 		plan = ["party", "bed"]
+	elif evening.available("cricket"):
+		plan = ["cricket", "bed"] if _evenings % 2 == 0 else ["cricket", "hostel", "eat", "bed"]
 	for id: String in plan:
 		if _main.screen != evening:
 			return

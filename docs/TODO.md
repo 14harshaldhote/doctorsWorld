@@ -109,7 +109,7 @@ voice is recorded and checked before it ships.
     - [x] **Casualty trolley runs.** Push a stretcher through a crowded
       corridor to theatre, with weight and momentum; bump people, drip
       stands and doors
-    - [ ] **Cricket in the car park**, next to carrom (which already has its
+    - [x] **Cricket in the car park**, next to carrom (which already has its
       own simple physics)
     - [ ] **Surgery that feels physical.** Tissue that gives when you press,
       suction pulling up pooled blood, stitches as real thread you pull

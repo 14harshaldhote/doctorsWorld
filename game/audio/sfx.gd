@@ -7,11 +7,13 @@ extends RefCounted
 ## into casualty, a wedding band of a ringtone, and for Antakshari a
 ## clock's tick and a dholak's flourish. For the physics (stage 29): a
 ## steel tray clattering, a thud, chai splashing, a rib cracking, and the
-## defibrillator's charging whine and shock. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
+## defibrillator's charging whine and shock. For car-park cricket: bat on
+## a taped tennis ball, a plastic dustbin going over and a car alarm. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
-	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge"]
+	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge",
+	"bat", "bin", "alarm"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -248,6 +250,32 @@ static func _samples(sound: String) -> PackedFloat32Array:
 				var time := index / rate
 				out[index] = sin(TAU * (55.0 + 80.0 * exp(-time * 30.0)) * time) * exp(-time * 9.0) * 0.95 \
 					+ rng.randf_range(-0.5, 0.5) * exp(-time * 50.0)
+		"bat":
+			# Willow on a taped tennis ball: a dry knock with a woody ring.
+			out.resize(int(rate * 0.25))
+			for index in out.size():
+				var time := index / rate
+				out[index] = rng.randf_range(-1.0, 1.0) * exp(-time * 120.0) * 0.6 \
+					+ sin(TAU * 1250.0 * time) * exp(-time * 38.0) * 0.35 + sin(TAU * 640.0 * time) * exp(-time * 26.0) * 0.3
+		"bin":
+			# A plastic dustbin hitting tarmac: a hollow bonk, then a rattle.
+			out.resize(int(rate * 0.7))
+			for hit in 3:
+				var at := int(rate * float([0.0, 0.18, 0.32][hit]))
+				var level: float = [1.0, 0.5, 0.3][hit]
+				for index in mini(int(rate * 0.3), out.size() - at):
+					var time := index / rate
+					out[at + index] += (sin(TAU * 180.0 * time) * 0.7 + sin(TAU * 410.0 * time) * 0.25) \
+						* exp(-time * 16.0) * level + rng.randf_range(-0.2, 0.2) * exp(-time * 60.0) * level
+		"alarm":
+			# A car alarm: a siren that whoops up and down, for two seconds.
+			out.resize(int(rate * 2.0))
+			var phase := 0.0
+			for index in out.size():
+				var time := index / rate
+				var pitch := 900.0 + 500.0 * (0.5 + 0.5 * sin(TAU * 3.2 * time))
+				phase += TAU * pitch / rate
+				out[index] = (1.0 if sin(phase) > 0.0 else -1.0) * 0.16 * minf(1.0, time * 30.0) * minf(1.0, (2.0 - time) * 20.0)
 		_:
 			push_error("Unknown sound: %s" % sound)
 			out.resize(1)

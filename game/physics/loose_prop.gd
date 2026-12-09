@@ -8,9 +8,9 @@ extends RigidBody3D
 
 signal landed(prop: LooseProp)
 
-const KINDS := ["tray", "chai", "files", "drip", "sign"]
+const KINDS := ["tray", "chai", "files", "drip", "sign", "dustbin"]
 ## The sound each makes landing.
-const SOUNDS := {"tray": "clatter", "chai": "splash", "files": "thud", "drip": "clatter", "sign": "knock"}
+const SOUNDS := {"tray": "clatter", "chai": "splash", "files": "thud", "drip": "clatter", "sign": "knock", "dustbin": "bin"}
 const STILL_SPEED := 0.04
 
 var kind := "tray"
@@ -84,6 +84,17 @@ func _build() -> void:
 			caution.position = Vector3(0, 0.05, 0.075)
 			caution.rotation = Vector3(-0.2, 0, 0)
 			add_child(caution)
+		"dustbin":
+			# The blue plastic dustbin that is the wicket in car-park cricket.
+			# Its middle is half-way up.
+			mass = 1.4
+			material.friction = 0.6
+			material.bounce = 0.3
+			box.size = Vector3(0.44, CricketMatch.BIN_TOP, 0.44)
+			LowPoly.put(self, LowPoly.cylinder(0.24, 0.2, CricketMatch.BIN_TOP, 10, Color("#2F6FB0")), Vector3.ZERO)
+			LowPoly.put(self, LowPoly.cylinder(0.25, 0.25, 0.04, 10, Color("#245A91")), Vector3(0, CricketMatch.BIN_TOP / 2.0, 0))
+			LowPoly.put(self, LowPoly.box(Vector3(0.18, 0.12, 0.01), Color("#F2EEE4")), Vector3(0, 0.05, 0.225))
+			LowPoly.put(self, LowPoly.shadow_blob(0.3), Vector3(0, -CricketMatch.BIN_TOP / 2.0 + 0.01, 0))
 		_:
 			mass = 0.9
 			material.friction = 0.7
