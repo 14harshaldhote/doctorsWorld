@@ -456,6 +456,40 @@ much of your life to give it.
   the notes, not excuses. The first name goes up on Day 5, and there is
   nothing you can do about it, which is the point.
 
+### Things that fall over
+
+- Code blue. From Day 6, somebody in casualty stops breathing while you're
+  the only doctor free, and the camera drops into your own eyes: your
+  hands, their chest, Sister Priya with the trolley. Push too gently and
+  she says you're tickling them. Push properly and you may hear a rib,
+  which happens, and you keep going. Read the rhythm, shock the ones that
+  want shocking, and never a flat line, however much the films lie. You run
+  it until they come back or until you call it, and if you call it, the
+  family is waiting outside, and you are the one who goes.
+- No porter. From Day 5, a patient who needs theatre or ICU may have no
+  porter, because Bablu is on his chai break, again. So you push the
+  trolley yourself: forty-four metres of corridor, doors that open on you,
+  a wheelchair, an aunty who is already filming, and a wet floor that turns
+  a hospital trolley into a curling stone. Theatre notices how long it took.
+  Everyone notices.
+- Tired doctors drop things. Grace's chai. A pile of files she has kept
+  straight for thirty-one years. Never more than once a day, and the nurses
+  never forgive you in the same words twice.
+- Car-park cricket. On some evenings, after the canteen and before it
+  shuts, the night staff play one over in the car park, gully rules: the
+  dustbin is the wicket, over a wall is out, and a ward window is out plus
+  an apology. Touch as the ball arrives, flick where you want it, flick long
+  to loft it. The Medical Superintendent's car is worth four runs and, the
+  next morning, a circular. You will find this out.
+- Theatre gets hands-on: tissue that tears if you pull too hard, blood that
+  pools until you suction it away, stitches that hold or don't.
+- The monsoon gets into Ward 4. Buckets under the leaks, puddles on the
+  floor, a yellow sign that will be knocked over, and a slip if you're too
+  tired to look where you're walking.
+- And when a family crowds the ward door, the crowd pushes. Say the right
+  things and they go home quietly. Say the wrong one and the drip stand
+  goes over, followed by the dustbin, followed by your afternoon.
+
 ### The phone
 
 - Swipe up from the bottom of the screen (or press P on a Mac) and there it
