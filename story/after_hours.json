@@ -1,0 +1,1097 @@
+{
+	"ah_meet": [
+		{"say": "grace", "text": "{called}. Anaesthesia is here, asking for you by name. Thirty-one years on this ward. Anaesthesia has never once asked for anyone by name.", "gesture": "fold_arms"},
+		{"say": "flirt", "text": "{flirt_full}, anaesthesia. I put people to sleep for a living, so please, try to look a little more awake than my patients.", "mood": "happy", "gesture": "chest"},
+		{"say": "flirt", "text": "Mrs. Ansari, your gallbladder, the day after tomorrow. Dr. Khan gives the anaesthetic, I do the pre-op. I need her weight, her allergies, and ideally your number.", "gesture": "point"},
+		{"say": "grace", "text": "Her weight is on the chart. Her allergies are on the chart. Your number is on the duty roster. And the roster is on my desk, which is not a matrimonial site.", "gesture": "wag"},
+		{"say": "flirt", "text": "Sister Grace, you wound me. I'm asking for strictly professional reasons. Mostly.", "gesture": "open_hands"},
+		{"choose": [
+			{"tone": "Flirt back", "text": "My number's on the roster. Try not to get caught.", "trust": {"flirt": 4}, "flag": "ah_spark",
+				"then": [{"say": "flirt", "text": "Getting caught is half the fun. See you in theatre. I'll be the one at the head end, judging your knots.", "mood": "happy", "gesture": "point"}]},
+			{"tone": "Deflect", "text": "She weighs sixty-two kilos. Anything else is extra.", "flag": "ah_cool",
+				"then": [{"say": "flirt", "text": "Sixty-two kilos and a brick wall. Noted. I like a challenge. A wall is just a door that hasn't met me yet.", "gesture": "shrug"}]},
+			{"tone": "Pass it on", "text": "Ask Sister Grace for the roster. She'd love that.", "flag": "ah_cool", "trust": {"grace": 2},
+				"then": [
+					{"say": "grace", "text": "I would love that. Go on, ask me. I've been waiting all day to say no to somebody.", "mood": "happy", "gesture": "fold_arms"},
+					{"say": "flirt", "text": "Tempting. I'll find another way. I'm in anaesthesia. We always find a vein.", "gesture": "shrug"}
+				]}
+		]},
+		{"say": "grace", "text": "Write this down, {called}. Anaesthesia is charming for exactly as long as the patient is asleep.", "gesture": "explain"},
+		{"flag": "ah_met"}
+	],
+	"ah_mate_meet": [
+		{"say": "grace", "text": "{called}. This is {mate_title}. New on Ward 4, from Goa Medical College. So {mate_he} already knows how to work in a building that leaks.", "gesture": "open_hands"},
+		{"say": "mate", "text": "Hello, Doctor. I've heard about you. Mostly from Priya. Mostly good. One part was about your handwriting.", "mood": "happy", "gesture": "wave"},
+		{"say": "mate", "text": "I do nights, I get lines in first time, and I don't do gossip. People find the last one the hardest to believe.", "gesture": "shrug"},
+		{"choose": [
+			{"tone": "Warm", "text": "Welcome. If you ever need a doctor who picks up at three in the morning, that's me.", "trust": {"mate": 3}, "flag": "ah_mate_warm",
+				"then": [{"say": "mate", "text": "Careful, Doctor. I write promises down. In a small book. With dates.", "mood": "happy", "gesture": "point"}]},
+			{"tone": "Joke", "text": "No gossip? On Ward 4? You won't last a week.",
+				"then": [{"say": "mate", "text": "I've lasted twenty-six years in a Goan family WhatsApp group. I can last anywhere.", "gesture": "fold_arms"}]},
+			{"tone": "Brisk", "text": "Good. Bed three needs a cannula.",
+				"then": [{"say": "mate", "text": "Already in. Left forearm, first attempt. You're welcome, Doctor.", "gesture": "point"}]}
+		]},
+		{"say": "grace", "text": "{Mate_he}'s good. Don't scare {mate_him} off. I've lost three nurses this year to Dubai, and one to a man who sells insurance.", "gesture": "wag"},
+		{"flag": "ah_mate_met"}
+	],
+	"ah_ask": [
+		{"say": "flirt", "text": "There you are. I brought chai. Mani's chai, so it's mostly sugar and resentment.", "mood": "happy", "gesture": "offer"},
+		{"say": "flirt", "text": "Mrs. Ansari woke up asking for idli. Your stitches, my pre-op notes. We make a decent team.", "gesture": "explain"},
+		{"if": "ah_cool", "then": [
+			{"say": "flirt", "text": "You've ignored my messages with the dedication of a monk. I respect it. I'm also here anyway.", "gesture": "shrug"}
+		]},
+		{"say": "flirt", "text": "Okay. I'm bad at subtle, so I'll just say it.", "gesture": "open_hands"},
+		{"say": "flirt", "text": "I'm not looking for a {partner_word}. No time, and my mother has already shortlisted three candidates. With biodatas and horoscopes.", "gesture": "wag"},
+		{"say": "flirt", "text": "I'm looking for someone who's awake at three in the morning and doesn't want to talk about feelings after. No dinners. No strings. No Instagram.", "gesture": "explain"},
+		{"say": "flirt", "text": "So. Interested? You can say no. I'll survive. Anaesthetists survive everything except a full night's sleep.", "gesture": "shrug"},
+		{"about": "flirt", "choose": [
+			{"tone": "Suspicious", "text": "Is this a prank? Is Tom filming?", "if": "!ah_prank_asked", "flag": "ah_prank_asked", "again": true,
+				"then": [{"say": "flirt", "text": "Tom can't film a sunset without his thumb in it. No prank. Just a very real, very badly timed question.", "gesture": "open_hands"}]},
+			{"tone": "Yes", "text": "Yes. No strings.", "trust": {"flirt": 5}, "flag": "ah_fling",
+				"then": [
+					{"say": "flirt", "text": "Good. Third floor on-call room. The latch is broken, so bring a chair.", "mood": "happy", "gesture": "point"},
+					{"do": "card", "title": "Third floor, on-call room", "text": "The latch is broken. The chair holds. Mostly.", "time": 3.2},
+					{"say": "flirt", "text": "For the record, that was not in the anaesthesia syllabus.", "mood": "happy", "gesture": "shrug"},
+					{"say": "flirt", "text": "Rules. Nobody knows. Especially Grace. Grace knows everything, so especially, especially Grace.", "gesture": "wag"}
+				]},
+			{"tone": "Slow", "text": "Dinner first. I'm old-fashioned.", "trust": {"flirt": 3}, "flag": "ah_date",
+				"then": [
+					{"say": "flirt", "text": "Dinner. Like a date. With a menu and eye contact?", "mood": "shocked", "gesture": "open_hands"},
+					{"say": "flirt", "text": "Fine. The dhaba where your cut-hand patient cooks. She promised you free dal makhani. This weekend. If you're boring, I'm leaving through the kitchen.", "gesture": "point"}
+				]},
+			{"tone": "No", "text": "I don't mix work with that.", "flag": "ah_no",
+				"then": [
+					{"say": "flirt", "text": "Fair. Honestly, smart. Half this hospital mixes everything. Drugs, gossip, and Mani's chai.", "gesture": "shrug"},
+					{"say": "flirt", "text": "We're good. I'll still steal your pens.", "mood": "happy", "gesture": "wave"}
+				]}
+		]}
+	],
+	"ah_after13": [
+		{"if": "ah_fling", "then": [
+			{"say": "flirt", "text": "Riverside Confessions. Ward 4 doctor, five in the morning, scrubs inside out. You absolute amateur.", "mood": "happy", "gesture": "point"},
+			{"say": "flirt", "text": "Relax. It says Ward 4 doctor. There are eleven of you. The other ten can dress themselves.", "gesture": "shrug"},
+			{"say": "flirt", "text": "Same time next week? I'll bring a better chair.", "gesture": "offer"},
+			{"about": "flirt", "choose": [
+				{"tone": "Next week", "text": "Next week. Scrubs the right way out.", "flag": "ah_fling_on", "trust": {"flirt": 2},
+					"then": [{"say": "flirt", "text": "Look at you, learning. Basic hygiene, Doctor. They teach it in first year.", "mood": "happy"}]},
+				{"tone": "Slow down", "text": "Let's slow down a bit.", "flag": "ah_fling_pause",
+					"then": [{"say": "flirt", "text": "Slow down. Okay. I'll pretend that didn't sting. It didn't sting.", "mood": "tired", "gesture": "shrug"}]}
+			]}
+		], "else": [
+			{"if": "ah_date", "then": [
+				{"say": "flirt", "text": "The dhaba was shut. Gas cylinder strike. So here we are, a first date in Mani's canteen. Romance is dead, and a samosa killed it.", "mood": "happy", "gesture": "open_hands"},
+				{"say": "flirt", "text": "You eat like the food owes you money. It's weirdly attractive. I'm worried about what that says about me.", "gesture": "point"},
+				{"say": "flirt", "text": "I had fun. Don't tell anyone. I have a reputation for being unbearable.", "gesture": "chest"},
+				{"about": "flirt", "choose": [
+					{"tone": "Next time", "text": "Next time, a real restaurant.", "flag": "ah_date_on", "trust": {"flirt": 3},
+						"then": [{"say": "flirt", "text": "A real restaurant. With napkins. Doctor, don't make me fall for you. I don't have the time.", "mood": "happy"}]},
+					{"tone": "Same again", "text": "Same table next week. Same samosa.", "flag": "ah_date_on", "trust": {"flirt": 2},
+						"then": [{"say": "flirt", "text": "Done. I'll book the corner table. The one under the broken fan. Very exclusive.", "mood": "happy", "gesture": "point"}]}
+				]}
+			], "else": [
+				{"say": "flirt", "text": "Hi. Just a friendly chai. Purely platonic sugar.", "gesture": "offer"},
+				{"say": "flirt", "text": "You'll be glad to know I asked nobody else. I just wanted you to feel bad. Do you feel bad?", "mood": "happy", "gesture": "point"},
+				{"about": "flirt", "choose": [
+					{"tone": "A little", "text": "A little.", "trust": {"flirt": 2},
+						"then": [{"say": "flirt", "text": "Good. A little is the right amount. Any more would be needy.", "mood": "happy"}]},
+					{"tone": "Not at all", "text": "Not at all.",
+						"then": [{"say": "flirt", "text": "Liar. You're holding that chai with both hands. That's guilt. I read people for a living. Unconscious people, mostly.", "gesture": "wag"}]}
+				]}
+			]}
+		]}
+	],
+	"ah_ring": [
+		{"if": "ah_fling|ah_date", "then": [
+			{"if": "ah_date", "then": [
+				{"say": "flirt", "text": "A year. Fifty-something dinners, half of them under that broken fan. I counted.", "mood": "tired", "gesture": "point"}
+			], "else": [
+				{"say": "flirt", "text": "A year. Fifty-something nights. One chair we broke, and one we bought to replace it. I counted.", "mood": "tired", "gesture": "shrug"}
+			]},
+			{"say": "flirt", "text": "My parents fixed it. {fiance}. {fiance_job}. {Fiance_he}'s nice. Everybody keeps saying nice, like it's a diagnosis.", "gesture": "explain"},
+			{"say": "flirt", "text": "The engagement was last Sunday, in Chandigarh. I came back on Monday and did a twelve-hour list like nothing had happened.", "mood": "tired"},
+			{"if": "ah_date", "then": [
+				{"say": "flirt", "text": "I know. We were going to dinners. With napkins. I let you think it was going somewhere, because I wanted it to.", "mood": "worried", "gesture": "open_hands"}
+			]},
+			{"say": "flirt", "text": "The wedding's in December. I'm telling you myself, because you'd see it on Instagram, and I didn't want you finding out from a photo of me in a {wedding_outfit}.", "mood": "worried"},
+			{"about": "flirt", "choose": [
+				{"tone": "End it", "text": "Then this ends tonight.", "flag": "ah_ended", "trust": {"flirt": -2},
+					"then": [{"say": "flirt", "text": "Yeah. That's the right answer. I hate the right answer.", "mood": "tired", "gesture": "shrug"}]},
+				{"tone": "Stay", "text": "December's a long way off.", "flag": "ah_affair", "trust": {"flirt": 3},
+					"then": [
+						{"say": "flirt", "text": "That's the wrong answer. Say it again.", "mood": "happy"},
+						{"do": "card", "title": "Third floor, on-call room", "text": "Somebody has fixed the latch. Neither of you mentions it.", "time": 3.2},
+						{"say": "flirt", "text": "We're terrible people. Good doctors. Terrible people.", "gesture": "shrug"}
+					]},
+				{"tone": "The truth", "text": "Does {fiance} know about us?",
+					"then": [
+						{"say": "flirt", "text": "{Fiance_he} knows I'm a doctor who works nights. That's all anyone needs to know about anyone.", "gesture": "fold_arms"},
+						{"about": "flirt", "choose": [
+							{"tone": "Ultimatum", "text": "Tell {fiance_him}, or I will.", "flag": "ah_threat_tell",
+								"then": [{"say": "flirt", "text": "You wouldn't. You would. Okay. Give me till December.", "mood": "shocked", "gesture": "open_hands"}]},
+							{"tone": "Walk away", "text": "Then I'm out.", "flag": "ah_ended",
+								"then": [{"say": "flirt", "text": "Fair. Annoyingly fair. You were always the one with the conscience. I just had the drugs.", "mood": "tired"}]}
+						]}
+					]}
+			]}
+		], "else": [
+			{"say": "flirt", "text": "Guess who's getting married. Me. To {fiance}. {fiance_job}. My mother cried. My father made a spreadsheet.", "mood": "happy", "gesture": "open_hands"},
+			{"say": "flirt", "text": "Funny thing. If you'd said yes a year ago, I'd have said no to all of this. Not your problem. Just a fact. Facts are free.", "mood": "tired"},
+			{"about": "flirt", "choose": [
+				{"tone": "Congratulate", "text": "Congratulations. Really.", "flag": "ah_friends", "trust": {"flirt": 2},
+					"then": [{"say": "flirt", "text": "Thank you. Come to the sangeet. Dance badly. It'll make my mother happy, and she needs a hobby that isn't me.", "mood": "happy"}]},
+				{"tone": "Ask", "text": "Do you actually want to marry {fiance_him}?", "flag": "ah_friends",
+					"then": [{"say": "flirt", "text": "Want. Interesting word. Nobody's asked me that. Including me.", "mood": "tired", "gesture": "shrug"}]}
+			]}
+		]}
+	],
+	"ah_mate_night": [
+		{"say": "mate", "text": "Sorry. Can I hide in here for one minute? My mother's calling. Fourth time tonight.", "mood": "worried", "gesture": "open_hands"},
+		{"say": "mate", "text": "She's found someone for me. {mate_match}. Good family. Owns a car. Goes to church on Sundays and on the Sundays nobody's watching.", "gesture": "explain"},
+		{"say": "mate", "text": "I keep saying I'm too busy. You can only be too busy for so many years before they start asking questions.", "mood": "tired"},
+		{"say": "mate", "text": "Can I tell you something? I've never said it out loud. Not in Goa, not here. Not even to the mirror.", "mood": "worried"},
+		{"say": "mate", "text": "I like {mate_likes}. Only {mate_likes}. I've known since I was fourteen, when {mate_ex} sang next to me in the church choir.", "mood": "worried", "gesture": "chest"},
+		{"say": "mate", "text": "And for about a year now, I think I like you. That's it. That's the whole confession. Please say something.", "mood": "worried"},
+		{"about": "mate", "choose": [
+			{"tone": "Kiss", "text": "You don't have to hide in here. Not from me.", "flag": "ah_mate_kiss", "trust": {"mate": 6},
+				"then": [
+					{"say": "mate", "text": "Is that a yes? Doctor, I need words. I'm a nurse. I document everything.", "mood": "shocked", "gesture": "open_hands"},
+					{"do": "card", "title": "Side room · 04:50", "text": "The phone rings a fifth time. Nobody answers it."},
+					{"say": "mate", "text": "Nobody can know. Not Grace, not Priya, not that page. Where I come from, people don't come back from this.", "mood": "worried"}
+				]},
+			{"tone": "Gentle", "text": "I don't feel that way. But I'm with you. Always.", "flag": "ah_mate_friend", "trust": {"mate": 4},
+				"then": [
+					{"say": "mate", "text": "Okay. Okay. That's honestly the best no I've ever had. Thank you.", "mood": "tired", "gesture": "chest"},
+					{"say": "mate", "text": "You're the first person who knows. Please don't make me regret it.", "mood": "worried"}
+				]},
+			{"tone": "Step back", "text": "I think you should talk to someone. A counsellor.", "flag": "ah_mate_away", "trust": {"mate": -4},
+				"then": [
+					{"say": "mate", "text": "Right. A counsellor. Like it's an infection.", "mood": "angry", "gesture": "fold_arms"},
+					{"say": "mate", "text": "Forget I said anything. I'll go and check bed five's drip. At least the drip doesn't need a counsellor.", "mood": "angry"}
+				]}
+		]}
+	],
+	"ah_mate_after": [
+		{"if": "ah_mate_kiss", "then": [
+			{"say": "mate", "text": "I made you a sandwich. That's what I do when I'm terrified. Eat it. It has cheese.", "mood": "happy", "gesture": "offer"},
+			{"say": "mate", "text": "My mother called again. I told her I'm seeing someone. She asked for {assumed} name. I said I'd tell her at Christmas.", "gesture": "shrug"},
+			{"say": "mate", "text": "I've never lied to her before. I've just never told her the truth. Apparently there's a difference.", "mood": "tired"},
+			{"about": "mate", "choose": [
+				{"tone": "Patient", "text": "Christmas is a long way off. We'll take it slowly.", "trust": {"mate": 3}, "flag": "ah_mate_together",
+					"then": [{"say": "mate", "text": "Slowly. I can do slowly. I once waited four hours for a cannula to be signed for.", "mood": "happy"}]},
+				{"tone": "Brave", "text": "One day you'll tell her the truth. I'll be there when you do.", "trust": {"mate": 4}, "flag": "ah_mate_together",
+					"then": [{"say": "mate", "text": "You'll be there. In Margao. With my mother. She'll offer you sorpotel and then a lecture. In that order.", "mood": "happy", "gesture": "point"}]}
+			]}
+		], "else": [
+			{"if": "ah_mate_friend", "then": [
+				{"say": "mate", "text": "My friend the doctor. Here. Chai, from me, which is better than Mani's. Don't tell Mani.", "mood": "happy", "gesture": "offer"},
+				{"say": "mate", "text": "Last night I slept five hours straight. First time in a year. Turns out confessing is cheaper than sleeping pills.", "gesture": "shrug"},
+				{"say": "mate", "text": "There's a choir in Bengaluru. Sundays. People like me. I looked it up eleven times. I haven't gone.", "mood": "tired"}
+			], "else": [
+				{"say": "mate", "text": "Doctor. I'm only here for my bag. Don't get up.", "gesture": "point"},
+				{"say": "mate", "text": "I'm fine. I'm a professional. Professionals don't need counsellors, apparently. They need doors that lock.", "mood": "angry", "gesture": "fold_arms"}
+			]}
+		]}
+	],
+	"ah_grover_meet": [
+		{"say": "grover", "text": "Ah. The famous one. I won't learn your name yet. Dr. Iyer says you have good hands. Hands are cheap, Doctor. Judgement is expensive.", "mood": "happy", "gesture": "explain"},
+		{"say": "grover", "text": "Naveen Grover. Head of Orthopaedics. Twenty-two years, four thousand hips, two Padma Shri nominations. Neither came through. Politics.", "gesture": "chest"},
+		{"say": "grover", "text": "Your review is this afternoon, I hear. I sit on that panel, sometimes. Not today. Today, I'm only being friendly.", "gesture": "open_hands"},
+		{"say": "grover", "text": "I'm writing a paper. Hip fractures in the elderly. It needs a sharp young name under mine. Come to my office tonight. Nine o'clock.", "gesture": "point"},
+		{"say": "grace", "text": "{called}. Nine o'clock is when the cleaners leave the fourth floor. Just a fact. I collect facts.", "gesture": "fold_arms"},
+		{"about": "grover", "choose": [
+			{"tone": "Go", "text": "Nine o'clock. I'll be there.", "flag": "ah_grover_yes",
+				"then": [{"say": "grover", "text": "Good. Ambition. I like ambition. It's so cooperative.", "mood": "happy", "gesture": "point"}]},
+			{"tone": "Daytime", "text": "Can we meet in the day? In the seminar room?", "flag": "ah_grover_day",
+				"then": [{"say": "grover", "text": "The day is for patients, Doctor. Ambitious people work at night. Think about which kind you are.", "gesture": "wag"}]},
+			{"tone": "No", "text": "I'm not looking for a paper right now.", "flag": "ah_grover_no",
+				"then": [{"say": "grover", "text": "Pity. Papers are how juniors become seniors. Some juniors stay juniors. For a very long time.", "gesture": "shrug"}]}
+		]},
+		{"say": "grace", "text": "Seven nurses have asked to be moved off the fourth floor in two years. Also just a fact. I've got a whole file of them.", "gesture": "explain"},
+		{"flag": "ah_grover_met"}
+	],
+	"ah_grover_room": [
+		{"say": "grover", "text": "Sit. Not the chair, the sofa. Chairs are for patients.", "gesture": "point"},
+		{"say": "grover", "text": "Whisky? Single malt. From a grateful patient. New hip. She walks better than I do now.", "mood": "happy", "gesture": "offer"},
+		{"say": "grover", "text": "Rao listens to me. The board listens to me. One word from me, and your consultant post comes three years early.", "gesture": "explain"},
+		{"if": "ah_fling|ah_affair", "then": [
+			{"say": "grover", "text": "And you understand discretion, don't you? Third floor. On-call room. The night watchman tells me things. Everybody tells me things.", "gesture": "wag"}
+		], "else": [
+			{"say": "grover", "text": "All I ask in return is a little loyalty. Late nights. Discretion. You understand discretion, don't you?", "gesture": "open_hands"}
+		]},
+		{"do": "card", "title": "Fourth floor · 21:20", "text": "His hand lands on your knee like it has done this before."},
+		{"about": "grover", "choose": [
+			{"tone": "Leave", "text": "Move his hand away. Stand up. Walk out.", "flag": "ah_grover_left",
+				"then": [{"say": "grover", "text": "Sit down, Doctor. People don't walk out of this room. They walk out of this hospital.", "mood": "angry", "gesture": "point"}]},
+			{"tone": "Record", "text": "Start recording on the phone in your pocket. Keep him talking.", "flag": "ah_grover_recorded",
+				"then": [
+					{"say": "grover", "text": "Relax. You're so stiff. Like a fracture before the reduction.", "mood": "happy"},
+					{"say": "grover", "text": "You remind me of a nurse I helped once. She was grateful. Very grateful. Now she runs a clinic in Pune.", "gesture": "explain"},
+					{"do": "card", "title": "Recording · 4 min 12 s", "text": "Saved twice. Once on the phone, once somewhere he can't reach."}
+				]},
+			{"tone": "Whisky", "text": "Throw the whisky in his face.", "flag": "ah_grover_whisky",
+				"then": [
+					{"say": "grover", "text": "That was a twenty-five-year-old single malt.", "mood": "shocked", "gesture": "open_hands"},
+					{"say": "grover", "text": "Get out. And remember the harassment committee, Doctor. I chair it.", "mood": "angry", "gesture": "point"}
+				]}
+		]}
+	],
+	"ah_mate_texts": [
+		{"say": "mate", "text": "Doctor. Can you look at something? Not here. Okay, here. Nobody ever looks at the desk.", "mood": "worried", "gesture": "open_hands"},
+		{"if": "ah_mate_kiss", "then": [
+			{"say": "mate", "text": "Dr. Grover has a photo. From the side room, that night. Of us. Somebody took it through the glass in the door.", "mood": "worried"}
+		], "else": [
+			{"say": "mate", "text": "Dr. Grover has a photo. Me and {mate_ex}, outside the nurses' hostel. {mate_ex} came down from Goa for one day. One day.", "mood": "worried"}
+		]},
+		{"say": "mate", "text": "He's been asking for three months. Come to my office at nine. I've run out of excuses. He says tonight it goes to my father.", "mood": "worried", "gesture": "chest"},
+		{"say": "mate", "text": "My father is on the parish council. He reads the notices out loud on Sundays.", "mood": "tired"},
+		{"say": "mate", "text": "I can't go to the committee. He is the committee. And the police? And tell them what? That I'm... that?", "mood": "angry", "gesture": "open_hands"},
+		{"about": "mate", "choose": [
+			{"tone": "On paper", "text": "We file a complaint anyway. In writing, with dates.", "flag": "ah_help_complaint", "trust": {"mate": 2},
+				"then": [{"say": "mate", "text": "He'll read it first. With his morning tea. But okay. Okay. If you're with me.", "mood": "worried"}]},
+			{"tone": "Dr. Rao", "text": "We go to Dr. Rao. Today.", "flag": "ah_help_rao", "trust": {"mate": 2},
+				"then": [{"say": "mate", "text": "Dr. Rao plays golf with him. But Dr. Rao also loses to him at golf, every week. Maybe that helps.", "mood": "tired"}]},
+			{"tone": "The tape", "if": "ah_grover_recorded", "text": "I have him on tape. Saying worse.", "flag": "ah_help_tape", "trust": {"mate": 5},
+				"then": [{"say": "mate", "text": "You recorded him? You absolute lunatic. Okay. Okay. Now I'm scared in a useful way.", "mood": "shocked", "gesture": "open_hands"}]},
+			{"tone": "Wait", "text": "Don't do anything yet. Give it a week.", "flag": "ah_help_wait", "trust": {"mate": -3},
+				"then": [{"say": "mate", "text": "A week. He said tonight. But sure. A week.", "mood": "tired", "gesture": "shrug"}]}
+		]}
+	],
+	"ah_outed": [
+		{"say": "mate", "text": "It's up. On the page. Since four o'clock. Eleven thousand views. My cousin in Margao shared it before I'd even seen it.", "mood": "shocked"},
+		{"say": "mate", "text": "My father phoned. He's booked me on the night bus to Margao, nine o'clock. He didn't shout. He just read out the seat number.", "mood": "tired"},
+		{"if": "ah_help_wait", "then": [
+			{"say": "mate", "text": "You said give it a week. He didn't.", "mood": "angry"}
+		], "else": [
+			{"say": "mate", "text": "We went after him yesterday. The photo went up today. I'm a nurse, I only do drip rates, but even I can do that maths.", "mood": "angry", "gesture": "open_hands"}
+		]},
+		{"if": "ah_mate_away", "then": [
+			{"say": "mate", "text": "You were the first person who knew. I wish you'd been the last.", "mood": "tired"}
+		], "else": [
+			{"say": "mate", "text": "Don't call. They'll check my phone. Just, thank you for being kind. You were the only one who knew and stayed.", "mood": "tired", "gesture": "chest"}
+		]},
+		{"about": "mate", "choose": [
+			{"tone": "Stay", "text": "Don't get on that bus. Stay here.", "flag": "ah_asked_stay",
+				"then": [{"say": "mate", "text": "And live where? The hostel? With eleven thousand people who've seen that photo?", "mood": "angry"}]},
+			{"tone": "Call me", "text": "Call me the second you can. Any hour.", "flag": "ah_asked_call",
+				"then": [{"say": "mate", "text": "Any hour. You keep saying that. One day somebody's going to believe you.", "mood": "tired"}]},
+			{"tone": "Sorry", "text": "I'm so sorry.",
+				"then": [{"say": "mate", "text": "Everyone's sorry. Sorry is free. Ask anyone in Goa, we hand it out at funerals.", "mood": "tired", "gesture": "shrug"}]}
+		]},
+		{"say": "mate", "text": "I'll be fine. Goa's beautiful this time of year. Everybody says so.", "mood": "tired", "gesture": "wave"}
+	],
+	"ah_overdose": [
+		{"say": "priya", "text": "Found in a lodge by the bus stand. Thirty paracetamol, and half a strip of sleeping tablets. The lodge owner called it in.", "mood": "worried", "gesture": "explain"},
+		{"say": "priya", "text": "It's {mate}. {Mate_he} never got on the bus home. {Mate_he} checked into the lodge instead.", "mood": "worried"},
+		{"say": "mate", "text": "Sorry. Sorry about the paperwork.", "mood": "tired"},
+		{"about": "mate", "choose": [
+			{"tone": "Treat", "text": "Start the antidote now. Acetylcysteine, full dose. Bloods, and a level at four hours.", "flag": "ah_od_treated", "xp": 20,
+				"then": [{"say": "priya", "text": "Running. Bloods gone. Four-hour level at eleven.", "gesture": "point"}]},
+			{"tone": "Hold on", "text": "Take {mate_his} hand first. Then start the antidote.", "flag": "ah_od_stayed", "trust": {"mate": 4},
+				"then": [{"say": "priya", "text": "Thirty seconds. Then I'm starting the drip whether you're holding hands or not.", "gesture": "wag"}]}
+		]},
+		{"say": "mate", "text": "Don't tell my father. Or tell him. I don't know any more.", "mood": "tired"},
+		{"say": "priya", "text": "{Mate_he}'ll live. The liver's furious, but it'll live too.", "gesture": "explain"},
+		{"say": "priya", "text": "And Doctor? That page took the photo down an hour ago. Somebody's scared now.", "mood": "angry", "gesture": "fold_arms"}
+	],
+	"ah_wedding_eve": [
+		{"say": "flirt", "text": "Mehendi. My cousins held me down. There's a tiny scalpel in it, because they think I'm a surgeon. Nobody in my family listens.", "mood": "happy", "gesture": "open_hands"},
+		{"say": "flirt", "text": "The wedding's on Sunday. I have one question, and I need you not to be clever about it.", "gesture": "point"},
+		{"say": "flirt", "text": "Tell me not to. One sentence. I'll call it off tonight. My mother will need a ventilator. Luckily, I know a good anaesthetist.", "mood": "worried"},
+		{"about": "flirt", "choose": [
+			{"tone": "Don't", "text": "Don't marry {fiance_him}.", "flag": "ah_stopped", "trust": {"flirt": 5},
+				"then": [
+					{"say": "flirt", "text": "Okay. Okay. I'm going to go and ruin everybody's Sunday.", "mood": "shocked"},
+					{"say": "flirt", "text": "If this goes badly, I'm moving into your place. I'm bringing the mehendi lady.", "mood": "happy", "gesture": "point"}
+				]},
+			{"tone": "Marry", "text": "Marry {fiance_him}. Be happy. Or at least try.", "flag": "ah_let_go",
+				"then": [{"say": "flirt", "text": "Be happy. Or try. That's going on my wedding cake.", "mood": "tired", "gesture": "shrug"}]},
+			{"tone": "Your call", "text": "I can't decide your life for you.", "flag": "ah_let_go",
+				"then": [{"say": "flirt", "text": "No. Nobody can, apparently. Least of all me.", "mood": "tired"}]}
+		]}
+	],
+	"ah_committee": [
+		{"say": "malhotra", "text": "Let's be quick. Dr. Grover has stepped down as chair for today, which he'd like noted as generous. He also brings in forty percent of our surgical revenue. Forty. Percent.", "gesture": "explain"},
+		{"say": "malhotra", "text": "One complaint, withdrawn, the nurse has left. One anonymous. Anonymous is just another word for gossip.", "gesture": "shrug"},
+		{"say": "grace", "text": "Nine months ago it was seven nurses asking to be moved off the fourth floor. It's eleven now. I have every letter. With dates.", "gesture": "fold_arms"},
+		{"say": "iyer", "text": "He replaced my father's hip. Beautiful work. I'd still like him nowhere near a junior nurse.", "gesture": "open_hands"},
+		{"say": "grover", "text": "This is a witch hunt. Twenty-two years I've given this hospital. Twenty-two years and four thousand hips.", "mood": "angry", "gesture": "chest"},
+		{"if": "ah_grover_recorded", "then": [
+			{"say": "grace", "text": "Before anyone votes. The head of department has a recording. Four minutes. Shall we listen, Dr. Grover?", "gesture": "point"},
+			{"say": "grover", "text": "That's... that's been taken out of context.", "mood": "shocked", "gesture": "open_hands"}
+		]},
+		{"about": "grover", "choose": [
+			{"tone": "Police", "if": "ah_grover_recorded|ah_help_tape", "text": "Suspend him today. The recording goes to the police.", "flag": "ah_grover_out", "trust": {"grace": 6, "iyer": 3},
+				"then": [
+					{"say": "malhotra", "text": "The board will crucify me. Fine. Fine. Write it in the minutes.", "mood": "tired"},
+					{"say": "grover", "text": "You'll regret this, Doctor. Four thousand hips, and who does them now? Hips don't replace themselves.", "mood": "angry", "gesture": "point"}
+				]},
+			{"tone": "Suspend", "text": "Suspend him while we investigate properly.", "flag": "ah_grover_moved",
+				"then": [
+					{"say": "malhotra", "text": "Suspended means the board writes him a glowing reference, and he joins a hospital in Nashik by Monday. That's how this goes.", "gesture": "shrug"},
+					{"say": "grace", "text": "So now the nurses in Nashik get him. Lucky Nashik.", "gesture": "fold_arms"}
+				]},
+			{"tone": "Clear him", "text": "There's no proof that will hold. Close it.", "flag": "ah_grover_cleared", "trust": {"grace": -8, "iyer": -4},
+				"then": [
+					{"say": "grover", "text": "Thank you, Doctor. I'll remember this. I remember everything.", "mood": "happy", "gesture": "point"},
+					{"say": "grace", "text": "So will I.", "mood": "angry", "gesture": "fold_arms"}
+				]}
+		]}
+	],
+	"ah_after_wedding": [
+		{"if": "ah_stopped", "then": [
+			{"say": "flirt", "text": "Six months since I called off a wedding with four hundred guests. My mother still hasn't spoken to me. Best six months of my life.", "mood": "happy", "gesture": "open_hands"},
+			{"say": "flirt", "text": "{fiance} sent a card. {Fiance_he}'s seeing someone in {fiance_city}. I'm genuinely happy for {fiance_him}. I'm also petty, so I've seen every photo. Twice. Zoomed in.", "gesture": "shrug"},
+			{"say": "flirt", "text": "So. Us. Out loud, this time. Grace already knows. Grace knew before we did.", "mood": "happy", "gesture": "point"}
+		], "else": [
+			{"if": "ah_let_go", "then": [
+				{"say": "flirt", "text": "Married life. {fiance} moved here for me. Dinner at nine, goodnight at ten. I set an alarm so I remember to sound happy.", "mood": "tired", "gesture": "shrug"},
+				{"say": "flirt", "text": "Don't look at me like that. I chose this. Everyone keeps telling me I chose this.", "mood": "tired"}
+			], "else": [
+				{"say": "flirt", "text": "Six months married. {Fiance_he}'s still nice. I've started to think nice might be enough. That's either growing up or giving up.", "gesture": "shrug"},
+				{"say": "flirt", "text": "Anyway. You look tired. Head of department suits you. Badly.", "mood": "happy", "gesture": "point"}
+			]}
+		]}
+	],
+	"ah_mate_return": [
+		{"if": "ah_mate_away", "then": [
+			{"say": "mate", "text": "Hello, Doctor. I've come for my certificates. Grace kept them in a drawer marked Do Not Lose. She lost two.", "gesture": "wave"},
+			{"say": "mate", "text": "Goa. My mother's friend's clinic. I give injections to aunties and I smile. I'm very good at smiling now.", "mood": "tired", "gesture": "shrug"}
+		], "else": [
+			{"say": "mate", "text": "Hello, Doctor. I've come for my certificates. And to see if Mani has learned to make chai yet. He hasn't.", "mood": "happy", "gesture": "wave"},
+			{"say": "mate", "text": "Bengaluru. A clinic in Indiranagar. Half the staff are like me. The other half pretend not to be shocked. It's a start.", "gesture": "explain"},
+			{"say": "mate", "text": "My father calls on Sundays now. He talks about the weather. In Goa that's practically a hug.", "mood": "happy", "gesture": "chest"},
+			{"if": "ah_mate_together", "then": [
+				{"say": "mate", "text": "And you. I don't know what we are now. I know what you were. You were the door that didn't lock me in.", "mood": "worried"}
+			]}
+		]}
+	],
+	"ah_e_flirt_one": [
+		{"if": "ah_stopped", "then": [
+			{"say": "flirt", "text": "My mother called. First time in six months. She didn't say hello. She said, bring the doctor for dinner on Sunday. Like you're a dish.", "mood": "happy", "gesture": "shrug"},
+			{"say": "flirt", "text": "She's made a list of questions. I've seen it. Question four is your salary. Question five is your salary, after tax.", "gesture": "explain"},
+			{"say": "flirt", "text": "She also asked if you're the reason I called off the wedding. I said no, I'm the reason. She said that's worse."},
+			{"about": "flirt", "choose": [
+				{"tone": "Go", "text": "Sunday. I'll bring sweets and my payslip.", "flag": "ah_f_mother", "trust": {"flirt": 3},
+					"then": [{"say": "flirt", "text": "Bring kaju katli. Nobody can argue with their mouth full. That's not romance, that's medicine.", "mood": "happy", "gesture": "point"}]},
+				{"tone": "Not yet", "text": "Can we wait till she's angry at someone else?", "flag": "ah_f_notyet",
+					"then": [{"say": "flirt", "text": "She's been angry since 1994. You'll be waiting a long time. Fine. I'll tell her you're on call. You're always on call.", "gesture": "shrug"}]}
+			]}
+		], "else": [
+			{"if": "ah_let_go", "then": [
+				{"say": "flirt", "text": "{fiance} is asleep by ten. Every night. Nine-fifty, the gas. Nine-fifty-five, the locks. Ten, goodnight. I could set my watch by my own marriage.", "mood": "tired", "gesture": "shrug"},
+				{"say": "flirt", "text": "You look well. Annoyingly well. Chief of Medicine. Do they give you a car? They should give you a car."},
+				{"say": "flirt", "text": "I'll say this once, and then I'll go back to being a respectable {flirt_married}.", "gesture": "open_hands"},
+				{"say": "flirt", "text": "On my call nights, {fiance_he} sleeps at ten and I'm here till six. Eight hours nobody's watching. I miss you in them.", "mood": "worried"},
+				{"about": "flirt", "choose": [
+					{"tone": "Again", "text": "Your next call night, then.", "flag": "ah_f_again", "trust": {"flirt": 4},
+						"then": [
+							{"do": "card", "title": "Third floor, on-call room", "text": "The latch still works. That's the problem.", "time": 3.2},
+							{"say": "flirt", "text": "We once said we were terrible people. We were being modest.", "gesture": "shrug"}
+						]},
+					{"tone": "No", "text": "You chose this. Live in it. Not with me.", "flag": "ah_f_done", "trust": {"flirt": -2},
+						"then": [{"say": "flirt", "text": "Fair. Brutal, but fair. You always did the right thing with the wrong face.", "mood": "tired"}]}
+				]}
+			], "else": [
+				{"say": "flirt", "text": "Don't mind me. I'm hiding. {fiance} wants a baby. I want one full night's sleep. We're negotiating. I'm losing.", "mood": "tired", "gesture": "shrug"},
+				{"say": "flirt", "text": "Everybody said marriage would settle me. I'm very settled. Like dust."},
+				{"say": "flirt", "text": "Sorry. You didn't come up here for my problems. Why did you come up here? Don't say air. Nobody comes up here for the air. Look at it.", "gesture": "point"},
+				{"about": "flirt", "choose": [
+					{"tone": "Listen", "text": "I came up for the view. Talk. I'm listening.", "flag": "ah_f_listen", "trust": {"flirt": 3},
+						"then": [{"say": "flirt", "text": "The view is a water tank and a pigeon with one leg. You're a terrible liar and a good friend.", "mood": "happy"}]},
+					{"tone": "Home", "text": "Go home, {flirt}. Talk to {fiance_him}.", "flag": "ah_f_home",
+						"then": [{"say": "flirt", "text": "Home. Yes. The place with the wedding photos. Goodnight, Doctor.", "mood": "tired", "gesture": "wave"}]}
+				]}
+			]}
+		]}
+	],
+	"ah_e_flirt_two": [
+		{"if": "ah_stopped", "then": [
+			{"if": "ah_f_mother", "then": [
+				{"say": "flirt", "text": "So. My mother. She asked about your horoscope, your salary, and why your shoes were brown. You survived. Barely.", "mood": "happy", "gesture": "explain"},
+				{"say": "flirt", "text": "She liked you. She hid it well. She hid it in a second helping."}
+			], "else": [
+				{"say": "flirt", "text": "My mother has stopped asking about you. That's not peace. That's a ceasefire with snipers.", "gesture": "shrug"}
+			]},
+			{"say": "flirt", "text": "Different news. London. A two-year fellowship in cardiac anaesthesia. I applied as a joke. The joke said yes.", "mood": "worried", "gesture": "open_hands"},
+			{"say": "flirt", "text": "It's the thing I wanted before I wanted you. I don't know which one I want more. Don't tell me which. Or do. I hate both options."},
+			{"about": "flirt", "choose": [
+				{"tone": "Go", "text": "Go. Two years is nothing. I'll visit. I'll complain about the weather.", "flag": "ah_f_london", "trust": {"flirt": 4},
+					"then": [{"say": "flirt", "text": "You'll hate it. It rains sideways there. Okay. I'm going to London. Somebody stop me. No, don't.", "mood": "happy"}]},
+				{"tone": "Stay", "text": "Stay. There's a fellowship in Mumbai next year.", "flag": "ah_f_stays",
+					"then": [{"say": "flirt", "text": "Mumbai. Next year. You said that very fast, like you'd rehearsed it. Okay. I'll stay. If I resent you, I'll do it quietly. Mostly.", "gesture": "shrug"}]},
+				{"tone": "Your call", "text": "It's your career. Your call.", "flag": "ah_f_london", "trust": {"flirt": 2},
+					"then": [{"say": "flirt", "text": "My call. I keep waiting for someone else to make it. My mother, my father, you. Fine. I'm going. You'll write. Emails, not WhatsApp. I want paragraphs.", "gesture": "point"}]}
+			]}
+		], "else": [
+			{"if": "ah_f_again", "then": [
+				{"say": "flirt", "text": "{fiance} read my phone. Last night. No shouting. {Fiance_he} just held it out, like a lab report, and asked who.", "mood": "worried"},
+				{"say": "flirt", "text": "I said a patient. {Fiance_he} said I don't text patients goodnight. True. I've never been that kind of doctor."},
+				{"say": "flirt", "text": "{Fiance_he} wants a name. If I don't give it, {fiance_he}'ll find it. {Fiance_he}'s {fiance_job_short}. {Fiance_he} finds things for a living.", "gesture": "open_hands"},
+				{"about": "flirt", "choose": [
+					{"tone": "Tell", "text": "Give {fiance_him} my name. I won't hide behind you.", "flag": "ah_f_named", "trust": {"flirt": 3},
+						"then": [{"say": "flirt", "text": "You're either very brave or very stupid. In this hospital, those are the same department.", "gesture": "shrug"}]},
+					{"tone": "Deny", "text": "Delete everything. Deny it.", "flag": "ah_f_denied",
+						"then": [{"say": "flirt", "text": "Deny it. Yes. That's what we do, isn't it? That's the one thing we're really good at.", "mood": "tired"}]},
+					{"tone": "End it", "text": "This is over. Tonight. For real this time.", "flag": "ah_f_over", "trust": {"flirt": -3},
+						"then": [{"say": "flirt", "text": "For real this time. You said that like a diagnosis. Okay, Doctor. Okay.", "mood": "tired"}]}
+				]}
+			], "else": [
+				{"if": "ah_f_listen", "then": [
+					{"say": "flirt", "text": "Remember the terrace? I went home. We talked. We decided to try for a baby. So now we try. On a schedule. With an app. There's a chart.", "mood": "tired", "gesture": "explain"},
+					{"say": "flirt", "text": "I'm a doctor. I know exactly how all of it works. That's what makes it so unromantic."},
+					{"say": "flirt", "text": "Can I say something terrible? Some nights I miss being asked things. Not told. Asked.", "mood": "worried"},
+					{"say": "flirt", "text": "One night. For old times. Or for no times. Nobody would know. I'm a very good liar now. Marriage is excellent practice.", "gesture": "open_hands"},
+					{"about": "flirt", "choose": [
+						{"tone": "Yes", "text": "One night.", "flag": "ah_f_once", "trust": {"flirt": 2},
+							"then": [
+								{"do": "card", "title": "Third floor · 23:40", "text": "Nobody mentions the chart. Nobody mentions anything.", "time": 3.2},
+								{"say": "flirt", "text": "That was a terrible idea. Thank you. I'm going home to be a good {flirt_spouse_role} now.", "mood": "tired", "gesture": "wave"}
+							]},
+						{"tone": "No", "text": "No. You'd hate me by Thursday. You'd hate yourself by Wednesday.", "flag": "ah_f_refused", "trust": {"flirt": 2},
+							"then": [{"say": "flirt", "text": "Wednesday. You're generous. Tuesday. Okay. Thank you. You just saved me from me.", "gesture": "chest"}]}
+					]}
+				], "else": [
+					{"say": "flirt", "text": "I went home. We talked. Turns out {fiance} wanted a baby because {fiance_he} thought I'd stay home more. I said I'd stay home more if they built a hospital in the kitchen.", "mood": "happy", "gesture": "shrug"},
+					{"say": "flirt", "text": "So we're trying something new. Talking. Every night. It's awful. I recommend it.", "gesture": "point"},
+					{"say": "flirt", "text": "You told me to go home. Nobody in this building has ever told me to go home. They usually tell me to stay late."},
+					{"about": "flirt", "choose": [
+						{"tone": "Proud", "text": "That took more nerve than anything in theatre.", "trust": {"flirt": 2},
+							"then": [{"say": "flirt", "text": "Don't. If you're nice to me I'll cry, and I've got a list at seven.", "mood": "happy"}]},
+						{"tone": "Joke", "text": "A kitchen hospital. Mani would apply.",
+							"then": [{"say": "flirt", "text": "Mani would charge twenty rupees for the privilege, and the samosas would still be cold.", "mood": "happy", "gesture": "shrug"}]}
+					]}
+				]}
+			]}
+		]}
+	],
+	"ah_e_flirt_london": [
+		{"say": "flirt", "text": "It's four in the afternoon and it's dark. Who designed this country? Somebody who hated people.", "mood": "tired"},
+		{"say": "flirt", "text": "The anaesthetists here have a union, a lunch break, and a man called Nigel who brings cake on Fridays. I'm never coming home."},
+		{"say": "flirt", "text": "I'm coming home. Twenty-three months. I've made a countdown on the fridge. Nigel thinks it's a drug chart.", "mood": "happy"},
+		{"say": "flirt", "text": "Don't you dare get bored and fall for some new registrar. I'll know. Grace will tell me. Grace and I talk on Sundays now. It's terrifying."},
+		{"about": "flirt", "choose": [
+			{"tone": "Promise", "text": "Twenty-three months. I'm counting too.", "trust": {"flirt": 3},
+				"then": [{"say": "flirt", "text": "Liar. You can't count past twelve without a calculator. Goodnight, Doctor. It's afternoon here. Goodnight anyway.", "mood": "happy"}]},
+			{"tone": "Tease", "text": "Who else would put up with me?",
+				"then": [{"say": "flirt", "text": "Exactly my point. Only me. I'm the only one stupid enough. Remember that when Grace sets you up with someone.", "mood": "happy"}]}
+		]}
+	],
+	"ah_e_flirt_court": [
+		{"if": "ah_f_mother", "then": [
+			{"say": "flirt", "text": "My mother wants a date. A wedding date. She says six months of living in sin is long enough. She said sin like it was a postcode.", "mood": "happy", "gesture": "explain"}
+		], "else": [
+			{"say": "flirt", "text": "My mother has broken her ceasefire. She wants a wedding date. She hasn't met you, and she's already planning your seating.", "mood": "happy", "gesture": "explain"}
+		]},
+		{"say": "flirt", "text": "Mumbai said yes, by the way. Next year, like you said. I resented you exactly twice. Once was a Tuesday.", "gesture": "shrug"},
+		{"say": "flirt", "text": "So. Court marriage? Small. Grace as witness. Mani does the food, and we all go back on shift after.", "gesture": "open_hands"},
+		{"about": "flirt", "choose": [
+			{"tone": "Yes", "text": "Court marriage. Grace in a sari, glaring at the judge.", "flag": "ah_f_married", "trust": {"flirt": 5},
+				"then": [{"say": "flirt", "text": "She'll glare. The judge will apologise. Okay. We're getting married. Somebody tell the gossip page before they tell us.", "mood": "happy", "gesture": "cheer"}]},
+			{"tone": "Not yet", "text": "Not yet. Let's not do it on your mother's timetable.", "flag": "ah_f_wait",
+				"then": [{"say": "flirt", "text": "Not for my mother. Fair. We'll do it for us, later. She'll live. She'll complain, but she'll live.", "gesture": "shrug"}]}
+		]}
+	],
+	"ah_e_spouse": [
+		{"if": "ah_f_named", "then": [
+			{"say": "spouse", "text": "Doctor. I'm {fiance}. Sit. I'm not here to hit you. I thought about it in the car park. Forty minutes. That's a very long time in a car park.", "mood": "calm"},
+			{"say": "spouse", "text": "I wanted to see who {flirt} chose instead of me.", "mood": "tired"},
+			{"say": "spouse", "text": "You're shorter than I imagined. And tired. {Flirt_she} likes tired people. I used to think it was kindness. It's because {flirt_she}'s tired too."},
+			{"say": "spouse", "text": "We're getting a divorce. Mutual consent. Six months. The lawyer says it's very civilised. I've never wanted to break a window so civilly.", "gesture": "open_hands"},
+			{"about": "spouse", "choose": [
+				{"tone": "Sorry", "text": "I'm sorry. Truly.",
+					"then": [{"say": "spouse", "text": "I believe you. That's the worst part. Everybody's sorry. Nobody stopped.", "mood": "tired"}]},
+				{"tone": "Share it", "text": "It wasn't all {flirt}. Half of it was me.",
+					"then": [{"say": "spouse", "text": "Half was yours. Good. I'm keeping the half that was mine. It's the only thing in this I get to keep.", "gesture": "fold_arms"}]}
+			]}
+		], "else": [
+			{"say": "spouse", "text": "Doctor. I'm {fiance}. {flirt}'s {fiance_role}. {Flirt_she} says it was a patient. I've come to meet the patient.", "mood": "calm", "gesture": "fold_arms"},
+			{"say": "spouse", "text": "Six calls at eleven at night. Same number. Yours. I checked it against the duty roster. Your Sister Grace left her desk for nine seconds."},
+			{"say": "spouse", "text": "I'm not going to make a scene. Your hospital has enough of those. I'm just going to look at you until you say it.", "gesture": "fold_arms"},
+			{"about": "spouse", "choose": [
+				{"tone": "Admit", "text": "It's true. It started before your wedding.", "flag": "ah_f_admitted",
+					"then": [{"say": "spouse", "text": "Before the wedding. Thank you. That's the first true sentence anyone's said to me this year.", "mood": "tired"}]},
+				{"tone": "Deny", "text": "I don't know what you're talking about.", "flag": "ah_f_lied",
+					"then": [{"say": "spouse", "text": "Then we're both liars tonight. Only one of us is good at it.", "gesture": "shrug"}]}
+			]}
+		]},
+		{"say": "spouse", "text": "Goodnight, Doctor. You look like someone who sleeps well. I used to.", "mood": "tired"}
+	],
+	"ah_e_flirt_leaving": [
+		{"say": "flirt", "text": "We're moving back to {fiance_city}. {fiance}'s old job wants {fiance_him} back. I asked {fiance_him} to say yes.", "mood": "tired"},
+		{"say": "flirt", "text": "Don't. I know why I asked. You know why I asked. The latch knows why I asked.", "gesture": "open_hands"},
+		{"say": "flirt", "text": "There's a hospital there with a decent anaesthesia department and nobody in it I'd ever want to see at eleven at night. That's the whole job description."},
+		{"about": "flirt", "choose": [
+			{"tone": "Goodbye", "text": "Then this is goodbye. A proper one.", "trust": {"flirt": 2},
+				"then": [{"say": "flirt", "text": "A proper one. No on-call room. Just a terrace and a pigeon. It's more than we ever gave anyone else.", "mood": "worried"}]},
+			{"tone": "Don't go", "text": "Don't run away because of me.",
+				"then": [{"say": "flirt", "text": "I'm not running away because of you. I'm running away because of me. You're just the place I keep running to.", "mood": "tired"}]}
+		]},
+		{"say": "flirt", "text": "Look after yourself. Somebody should. You never let anyone else.", "gesture": "wave"}
+	],
+	"ah_e_flirt_baby": [
+		{"say": "flirt", "text": "News. We're having a baby. Due in March. And before your face does anything, I've done the maths. It's all very legal.", "mood": "happy", "gesture": "open_hands"},
+		{"if": "ah_f_done", "then": [
+			{"say": "flirt", "text": "You told me to live in it. So I'm living in it. It's turning out to have a nursery.", "gesture": "shrug"}
+		], "else": [
+			{"if": "ah_f_refused", "then": [
+				{"say": "flirt", "text": "You said no to me, that night. Thank you. I'd have made a mess of three lives. Four, now.", "gesture": "chest"}
+			], "else": [
+				{"say": "flirt", "text": "You told me to go home and talk. So I did. Look what happened. This is entirely your fault.", "mood": "happy", "gesture": "point"}
+			]}
+		]},
+		{"say": "flirt", "text": "I've already decided I'll be the cool parent. The one who knows all the drugs and refuses to use any of them."},
+		{"about": "flirt", "choose": [
+			{"tone": "Happy", "text": "Congratulations. Really.", "trust": {"flirt": 2},
+				"then": [{"say": "flirt", "text": "Really. I can tell you mean it. You do that thing with your eyebrows. Go away before I cry into Mani's chai.", "mood": "happy"}]},
+			{"tone": "Joke", "text": "Please don't name it after an anaesthetic.",
+				"then": [{"say": "flirt", "text": "Too late. Ketamine. Just Ketamine, like a pop star. It's going to have a terrible time at school.", "mood": "happy", "gesture": "shrug"}]}
+		]}
+	],
+	"ah_e_mate_one": [
+		{"if": "ah_mate_away", "then": [
+			{"say": "mate", "text": "Doctor. I'm in town for one night. The clinic sent me for a training. Blood pressure machines. I'm now a nurse with a certificate in buttons.", "gesture": "wave"},
+			{"say": "mate", "text": "I'm engaged. To {mate_match}. My mother cried for an hour. Happy crying. The worst kind.", "mood": "tired", "gesture": "shrug"},
+			{"say": "mate", "text": "Don't look at me like that. {mate_match_name} is kind. We go for walks. We talk about the weather. In Goa, that's love."},
+			{"about": "mate", "choose": [
+				{"tone": "Don't", "text": "Don't do this. Not to yourself, not to {mate_match_name}.", "flag": "ah_m_warned", "trust": {"mate": 2},
+					"then": [{"say": "mate", "text": "To myself. I've been doing things to myself since I was fourteen. At least this one comes with a cake.", "mood": "tired"}]},
+				{"tone": "Ask", "text": "Is this what you want?", "flag": "ah_m_asked", "trust": {"mate": 1},
+					"then": [{"say": "mate", "text": "What I want gets photos put on a page. What I want ends in a lodge by the bus stand. This, I can survive.", "mood": "worried"}]},
+				{"tone": "Congratulate", "text": "Congratulations.", "flag": "ah_m_congrats", "trust": {"mate": -1},
+					"then": [{"say": "mate", "text": "Thank you. You're the first person who said it like a question. No. You didn't. I imagined it.", "mood": "tired"}]}
+			]}
+		], "else": [
+			{"if": "ah_mate_together", "then": [
+				{"say": "mate", "text": "Surprise. I took the night bus. Twelve hours. A man behind me snored in four languages.", "mood": "happy", "gesture": "wave"},
+				{"say": "mate", "text": "Bengaluru is good. The clinic is good. The flat is small. It has a balcony the size of a stretcher.", "gesture": "explain"},
+				{"say": "mate", "text": "My mother has asked me home for Christmas. She says, bring your friend. She said friend like she was holding it with tongs.", "mood": "worried"},
+				{"about": "mate", "choose": [
+					{"tone": "Come", "text": "I'll come to Margao for Christmas.", "flag": "ah_m_christmas", "trust": {"mate": 4},
+						"then": [{"say": "mate", "text": "You'll come. Okay. I'm going to need a sandwich. A big one. With fear in it.", "mood": "happy"}]},
+					{"tone": "Not yet", "text": "Go alone this time. Tell her when you're ready.", "flag": "ah_m_alone", "trust": {"mate": 1},
+						"then": [{"say": "mate", "text": "When I'm ready. I've been getting ready since I was fourteen. Fine. Alone. With sorpotel.", "gesture": "shrug"}]}
+				]}
+			], "else": [
+				{"say": "mate", "text": "Doctor! I came down for my cousin's engagement. And to show you this.", "mood": "happy", "gesture": "offer"},
+				{"say": "mate", "text": "That's {mate_new}. From the choir. {Mate_new_he} sings {mate_new_part}. Badly. I've never been happier listening to someone sing badly.", "mood": "happy"},
+				{"say": "mate", "text": "I went, in the end. One Sunday I just went. I sat at the back. {mate_new} sat next to me and said, you're late. I said, by about fourteen years.", "gesture": "chest"},
+				{"about": "mate", "choose": [
+					{"tone": "Happy", "text": "I'm so happy for you.", "trust": {"mate": 2},
+						"then": [{"say": "mate", "text": "Don't. If you're nice to me I'll cry, and Mani will think it's the samosa.", "mood": "happy"}]},
+					{"tone": "Tease", "text": "Does {mate_new} sing better than you?",
+						"then": [{"say": "mate", "text": "Nobody sings worse than me. That's why it works. Two bad singers. We drown each other out.", "mood": "happy", "gesture": "shrug"}]}
+				]}
+			]}
+		]}
+	],
+	"ah_e_mate_two": [
+		{"if": "ah_mate_away", "then": [
+			{"say": "mate", "text": "I'm in the bathroom of a hotel in Calangute. My {mate_spouse_word} is asleep. It was a beautiful wedding. Everybody said so.", "mood": "tired"},
+			{"say": "mate", "text": "I danced with my mother. She cried. My father made a speech about grandchildren. He said grandchildren seventeen times. I counted."},
+			{"say": "mate", "text": "I'm not calling for anything. I just wanted to hear one voice tonight that knows who I am.", "mood": "worried"},
+			{"about": "mate", "choose": [
+				{"tone": "Stay on", "text": "I'm here. Talk as long as you want.", "trust": {"mate": 3},
+					"then": [{"say": "mate", "text": "Just stay on the line. Don't say anything. The sea's very loud. It's the only honest thing in this hotel.", "mood": "tired"}]},
+				{"tone": "The truth", "text": "Does {mate_match_name} know?", "flag": "ah_m_truth",
+					"then": [{"say": "mate", "text": "Know what? That I'm in a bathroom at half past one, on our wedding night, phoning a doctor? I think {mate_match_he}'s starting to guess.", "mood": "worried"}]}
+			]}
+		], "else": [
+			{"if": "ah_mate_together", "then": [
+				{"if": "ah_m_christmas", "then": [
+					{"do": "card", "title": "Margao · Christmas Eve", "text": "Midnight mass. Sorpotel. A long silence at the table.", "time": 3.2},
+					{"say": "mate", "text": "She's in the kitchen. She's been in the kitchen for forty minutes. There's nothing left to cook. She's cooking the silence.", "mood": "worried"},
+					{"say": "mate", "text": "She asked me one question while you were washing your hands. Are you happy? I said yes. She said, then eat, you're thin."},
+					{"say": "mate", "text": "And she gave you more sorpotel than me. In Goa, that's a blessing. Signed. In triplicate.", "mood": "happy"},
+					{"about": "mate", "choose": [
+						{"tone": "Hand", "text": "Hold {mate_his} hand under the table.", "trust": {"mate": 3},
+							"then": [{"say": "mate", "text": "Under the table. Where every good thing in this family has always been hidden. Thank you.", "mood": "happy"}]},
+						{"tone": "Joke", "text": "I think she likes me more than you.",
+							"then": [{"say": "mate", "text": "Of course she does. You're a doctor. I'm only the nurse who cancelled her grandchildren.", "mood": "happy", "gesture": "shrug"}]}
+					]}
+				], "else": [
+					{"say": "mate", "text": "Merry Christmas, Doctor. I told her. In the kitchen. Between the sorpotel and the bebinca.", "mood": "worried"},
+					{"say": "mate", "text": "She didn't speak for a whole day. Then this morning she knocked on my door and asked if you eat pork."},
+					{"say": "mate", "text": "I said yes. She said, good, and went back to the kitchen. I think that was a yes. To everything.", "mood": "happy"},
+					{"about": "mate", "choose": [
+						{"tone": "Proud", "text": "I'm proud of you.", "trust": {"mate": 3},
+							"then": [{"say": "mate", "text": "Say that again in January, when my aunts find out.", "mood": "happy"}]},
+						{"tone": "Pork", "text": "Tell her I'll eat whatever she cooks.",
+							"then": [{"say": "mate", "text": "She'll test that. She has recipes she only uses on enemies.", "mood": "happy", "gesture": "shrug"}]}
+					]}
+				]}
+			], "else": [
+				{"say": "mate", "text": "Doctor. Sorry. It's late. It's my father. A heart attack. Goa Medical College, the ICU, bed nine.", "mood": "worried"},
+				{"say": "mate", "text": "They're saying the main artery. They want to do an angioplasty tonight. He keeps asking for me. He hasn't asked for me in two years."},
+				{"say": "mate", "text": "{mate_new} is driving me. Eleven hours. Tell me what to ask them. Tell me what I'm supposed to ask.", "mood": "worried"},
+				{"about": "mate", "choose": [
+					{"tone": "Advise", "text": "Ask if it's the left main artery, and if a heart surgeon is standing by. Then hold his hand.", "flag": "ah_m_advised", "trust": {"mate": 3},
+						"then": [{"say": "mate", "text": "Left main. Surgeon. Hand. I'm writing it on my palm. I'm a nurse. We write everything on our palms.", "mood": "focused"}]},
+					{"tone": "Call", "text": "Give me the ICU number. I'll speak to their doctor myself.", "flag": "ah_m_called", "trust": {"mate": 4},
+						"then": [{"say": "mate", "text": "You'd do that? It's two in the morning. Of course you would. Any hour. You keep saying it. You keep meaning it.", "mood": "worried"}]}
+				]}
+			]}
+		]}
+	],
+	"ah_e_mate_three": [
+		{"if": "ah_mate_away", "then": [
+			{"say": "mate", "text": "{mate_match_name} told me something. On the third night. {Mate_match_he} likes {mate_match_likes}. Only {mate_match_likes}.", "mood": "happy", "gesture": "open_hands"},
+			{"say": "mate", "text": "We laughed for an hour. Then we cried for two. Then we made tea. Two closets, one marriage, one very good kettle."},
+			{"say": "mate", "text": "We're staying married. For our parents. For the photographs. And some weekends we go to Bengaluru. Separately. It's the most honest lie I've ever told.", "gesture": "shrug"},
+			{"about": "mate", "choose": [
+				{"tone": "Plan", "text": "That's not a lie. That's a plan.", "trust": {"mate": 2},
+					"then": [{"say": "mate", "text": "A plan. Yes. A plan sounds better than a lie. You should be in public relations.", "mood": "happy"}]},
+				{"tone": "More", "text": "You both deserve more than a plan.",
+					"then": [{"say": "mate", "text": "Everybody deserves more. Most people get Goa. It's not bad. The beaches are lovely.", "mood": "tired", "gesture": "shrug"}]}
+			]}
+		], "else": [
+			{"if": "ah_mate_together", "then": [
+				{"say": "mate", "text": "Grace phoned me. Herself. She said, Riverside needs night nurses, the new ones cry. I said I cry too. She said, yes, but you cry efficiently.", "mood": "happy", "gesture": "explain"},
+				{"say": "mate", "text": "So. I could come back. Same ward, same leaking roof. Or I stay in Bengaluru, and we keep doing this. Buses. Calls. Twelve hours of snoring strangers."},
+				{"about": "mate", "choose": [
+					{"tone": "Come back", "text": "Come back. Let the whole ward know. Let the page know.", "flag": "ah_m_back", "trust": {"mate": 4},
+						"then": [{"say": "mate", "text": "The page. Yes. Let them post it. This time I'll write the caption myself.", "mood": "happy", "gesture": "cheer"}]},
+					{"tone": "Stay", "text": "Stay. You're happy there. I'll take the bus.", "flag": "ah_m_stays_blr", "trust": {"mate": 2},
+						"then": [{"say": "mate", "text": "Happy there, happy here. Happy is very inconvenient for a person who's used to being sad.", "mood": "happy", "gesture": "shrug"}]}
+				]}
+			], "else": [
+				{"say": "mate", "text": "He's home. Walking. Complaining. He met {mate_new} in the ICU corridor. He shook {mate_new_his} hand and didn't let go for a long time.", "mood": "happy"},
+				{"say": "mate", "text": "He didn't say anything. In Goa, that's a speech."},
+				{"if": "ah_m_called", "then": [{"say": "mate", "text": "You phoned the ICU at two in the morning. Their registrar still talks about it. They had a surgeon standing by. They needed him.", "gesture": "chest"}], "else": [{"say": "mate", "text": "You told me what to ask. I asked. They had a surgeon standing by. They needed him.", "gesture": "chest"}]},
+				{"about": "mate", "choose": [
+					{"tone": "Glad", "text": "I'm glad he's home. And that you were there.", "trust": {"mate": 2},
+						"then": [{"say": "mate", "text": "I was there. For once, I was there. Not hiding in a side room. In a corridor, with the lights on.", "mood": "happy"}]},
+					{"tone": "Joke", "text": "Did he complain about the hospital food?",
+						"then": [{"say": "mate", "text": "He said Goa Medical College's food was worse than mine. From him, that's a medal.", "mood": "happy", "gesture": "shrug"}]}
+				]}
+			]}
+		]}
+	],
+	"ah_e_grover_still": [
+		{"say": "grace", "text": "Number twelve. Sister Diya, fourth floor, two years out of college. She's asked to be moved to nights. Nobody asks to be moved to nights.", "mood": "calm", "gesture": "hold"},
+		{"say": "grace", "text": "She won't say why. She doesn't have to. I've got eleven letters that say why."},
+		{"say": "grace", "text": "You closed his case. I'm not asking you to say sorry. I'm asking what you're going to do now that you know what you already knew.", "mood": "angry", "gesture": "fold_arms"},
+		{"about": "grace", "choose": [
+			{"tone": "Reopen", "text": "Reopen it. I'll take it to the board myself.", "flag": "ah_g_reopen", "trust": {"grace": 6},
+				"then": [{"say": "grace", "text": "The board. Good. Wear the dark suit. They listen to dark suits.", "mood": "calm"}]},
+			{"tone": "Diya first", "text": "Let me speak to Diya first.", "flag": "ah_g_diya", "trust": {"grace": 2},
+				"then": [{"say": "grace", "text": "Speak to her. Listen more than you speak. She's had enough people talk at her.", "mood": "calm"}]},
+			{"tone": "Move her", "text": "Move her to nights. Quietly.", "flag": "ah_g_quiet", "trust": {"grace": -4},
+				"then": [{"say": "grace", "text": "Quietly. That's how we got to twelve, Doctor. Quietly.", "mood": "angry"}]}
+		]}
+	],
+	"ah_e_grover_nashik": [
+		{"say": "malhotra", "text": "Have you seen this? Nashik. A staff nurse has filed a police complaint against Dr. Grover. The papers have it. Page three, next to a cricket score.", "mood": "worried", "gesture": "hold"},
+		{"say": "malhotra", "text": "She says the hospital in Riverside knew. Riverside. That's us. The board wants to know who knew what, and how much it'll cost."},
+		{"say": "malhotra", "text": "A journalist is phoning tomorrow. I'll say no comment. I'm very good at no comment. I've said it at two funerals.", "gesture": "shrug"},
+		{"about": "malhotra", "choose": [
+			{"tone": "Speak", "text": "I'll talk to the journalist. On the record.", "flag": "ah_g_spoke", "trust": {"malhotra": -4, "grace": 4},
+				"then": [{"say": "malhotra", "text": "On the record. Wonderful. I'll draft my resignation and yours, and we can compare fonts.", "mood": "worried"}]},
+			{"tone": "Letters", "text": "Give the police every letter Grace has.", "flag": "ah_g_letters", "trust": {"grace": 4},
+				"then": [{"say": "malhotra", "text": "Every letter. Grace has a filing cabinet. I've seen it. It has a lock and a personality.", "gesture": "shrug"}]},
+			{"tone": "No comment", "text": "No comment. For now.", "flag": "ah_g_silent", "trust": {"grace": -3},
+				"then": [{"say": "malhotra", "text": "Look at you. You'll make an administrator yet. God help us both.", "mood": "happy"}]}
+		]}
+	],
+	"ah_e_grover_bail": [
+		{"say": "iyer", "text": "He's out on bail. And he's sent you this. A defamation notice. Five crore rupees. He's valued his reputation very generously.", "mood": "calm", "gesture": "offer"},
+		{"say": "iyer", "text": "His lawyer is the one who got that builder off. The one whose building fell down. Twice."},
+		{"say": "iyer", "text": "The nurse from Pune has agreed to testify. She's scared. She's coming anyway. That's what courage looks like at forty-five. It looks tired.", "mood": "worried"},
+		{"about": "iyer", "choose": [
+			{"tone": "Fight", "text": "We fight it. Every page.", "flag": "ah_g_fight", "trust": {"iyer": 3},
+				"then": [{"say": "iyer", "text": "Good. I've told my lawyer. He's eighty, he's deaf, and he's never lost. He simply can't hear the other side.", "mood": "happy"}]},
+			{"tone": "Settle", "text": "Can we make it go away quietly?", "flag": "ah_g_settle", "trust": {"iyer": -4},
+				"then": [{"say": "iyer", "text": "Quietly. With him, quietly means he gets to do it again somewhere quieter.", "mood": "angry"}]}
+		]}
+	],
+	"ah_e_grover_end": [
+		{"if": "ah_grover_cleared", "then": [
+			{"if": "ah_g_quiet", "then": [
+				{"say": "grace", "text": "Diya resigned. She's working in a call centre in Pune. Her nursing certificate is in a drawer. He sent flowers to her farewell.", "mood": "angry", "gesture": "hold"},
+				{"say": "grace", "text": "I've started a new letter in the file. Number thirteen. I'm going to keep counting, Doctor. Somebody in this building has to."}
+			], "else": [
+				{"say": "grace", "text": "Diya spoke. Then the other eleven spoke. Twelve women in one room. The board couldn't find a chair big enough to hide behind.", "mood": "calm", "gesture": "hold"},
+				{"if": "ah_l_proof", "then": [
+					{"say": "grace", "text": "And a message from his own phone, printed double-spaced, in court format. I don't know who your friend is. I'd like to buy them a samosa."}
+				]},
+				{"say": "grace", "text": "He's gone. Not to Nashik, not to Indore. Sacked, and reported to the medical council. I went home and slept nine hours. First time since I was twenty-three.", "mood": "happy"}
+			]}
+		], "else": [
+			{"if": "ah_grover_moved", "then": [
+				{"if": "ah_g_silent", "then": [
+					{"say": "grace", "text": "Nashik let him go. Quietly. He's joined a hospital in Indore. New city, new nurses, same hands.", "mood": "angry", "gesture": "fold_arms"},
+					{"say": "grace", "text": "No comment, the board said. You said it too. I've written down who said it. With dates."}
+				], "else": [
+					{"if": "ah_g_letters", "then": [
+						{"say": "grace", "text": "He was arrested in Nashik this morning. Our letters went in with her complaint. All eleven. They were the first thing the inspector read.", "mood": "calm", "gesture": "hold"}
+					], "else": [
+						{"say": "grace", "text": "He was arrested in Nashik this morning. Your interview ran on Sunday. By Wednesday, three more nurses had walked into the police station.", "mood": "calm", "gesture": "hold"}
+					]},
+					{"say": "grace", "text": "The papers put it on page one this time. No cricket score. Just his face, looking surprised. He's never been surprised in his life.", "mood": "happy"}
+				]}
+			], "else": [
+				{"if": "ah_g_settle", "then": [
+					{"say": "grace", "text": "The hospital settled the defamation notice. Quietly. A sum nobody will say out loud. The criminal case drags on. He plays golf on Sundays.", "mood": "angry", "gesture": "fold_arms"},
+					{"say": "grace", "text": "The nurse from Pune testified anyway. Alone. I sat in the back row so she could see one face from Riverside."}
+				], "else": [
+					{"say": "grace", "text": "The court threw out his notice. Five crore, reduced to the price of the stamp paper. The criminal case is listed for March.", "mood": "calm", "gesture": "hold"},
+					{"say": "grace", "text": "The nurse from Pune testified for two hours. When she came out, she asked me for a chai. Just a chai. As if she'd done nothing at all.", "mood": "happy"}
+				]}
+			]}
+		]},
+		{"about": "grace", "choose": [
+			{"tone": "Thank her", "text": "None of this happens without your file, Grace.", "trust": {"grace": 3},
+				"then": [{"say": "grace", "text": "Don't. I'll start leaking, and I'm made of starch. It's not a good look.", "mood": "happy"}]},
+			{"tone": "Next", "text": "Then we make sure there isn't a next one.",
+				"then": [{"say": "grace", "text": "There's always a next one, Doctor. The trick is to be in the room when he arrives.", "mood": "calm"}]}
+		]}
+	],
+	"ah_e_lobo_one": [
+		{"say": "lobo", "text": "Doctor. Don't look at the samosa. The samosa and I have an understanding. My potassium doesn't need to know.", "mood": "calm", "gesture": "hold"},
+		{"say": "lobo", "text": "Agnelo Lobo. Dialysis, six years, three times a week, four hours a time. I've spent more nights in this hospital than you have. I have seniority.", "gesture": "chest"},
+		{"say": "lobo", "text": "Twenty-eight years a court stenographer. I typed what people said. Now I sit in a chair and listen to what people say. Same lies. Better snacks."},
+		{"say": "lobo", "text": "You'd be amazed what people say in front of a man with a needle in his arm. They think dialysis is a coma with a magazine.", "mood": "happy", "gesture": "shrug"},
+		{"about": "lobo", "choose": [
+			{"tone": "Curious", "text": "What do they say?", "flag": "ah_l_curious", "trust": {"lobo": 2},
+				"then": [{"say": "lobo", "text": "Everything, Doctor. Who's leaving, who's sleeping where, who's lying about which. I could write a book. Maybe I am writing a book.", "mood": "happy"}]},
+			{"tone": "Potassium", "text": "Put the samosa down, Mr. Lobo.", "flag": "ah_l_strict", "trust": {"lobo": -1},
+				"then": [{"say": "lobo", "text": "Doctor, two kidneys have failed me and one wife has left me. A samosa is not going to be the thing that gets me.", "gesture": "shrug"}]}
+		]},
+		{"say": "lobo", "text": "Go home, Doctor. You've got the face of someone who's going to be on that gossip page by Friday.", "mood": "happy", "gesture": "point"}
+	],
+	"ah_e_lobo_two": [
+		{"say": "lobo", "text": "Sit down, Doctor. I'm going to tell you something. Then you can decide whether I go on the transplant list or into the river.", "mood": "worried", "gesture": "hold"},
+		{"say": "lobo", "text": "Riverside Confessions. It's me. Six years. Twenty-two thousand followers. I started it in the dialysis chair because the television only shows cookery programmes.", "gesture": "chest"},
+		{"if": "ah_mate_met", "then": [
+			{"say": "lobo", "text": "The photo of {mate}. It came in a message. No name. I posted it at four o'clock. I took it down the next morning, when I heard about the lodge.", "mood": "worried"},
+			{"say": "lobo", "text": "Eighteen hours. I typed murder trials for twenty-eight years, and I've never done anything as bad as those eighteen hours."}
+		], "else": [
+			{"say": "lobo", "text": "I've posted things I shouldn't have. A nurse's photo, once. It came from a man who knew exactly what it would do. I didn't ask why. I should have asked why.", "mood": "worried"}
+		]},
+		{"say": "lobo", "text": "The message came from a phone in Orthopaedics. I still have it. I've had it for months. Nobody ever asked me.", "gesture": "offer"},
+		{"about": "lobo", "choose": [
+			{"tone": "Shut it", "text": "Delete the page. Tonight.", "flag": "ah_l_shut", "trust": {"lobo": -1},
+				"then": [{"say": "lobo", "text": "Tonight. Six years. Twenty-two thousand people will have to gossip like animals now. Face to face.", "mood": "tired", "gesture": "shrug"}]},
+			{"tone": "Proof", "text": "Keep the page. And send me that message.", "flag": "ah_l_proof", "trust": {"lobo": 3},
+				"then": [{"say": "lobo", "text": "A doctor who wants evidence. In this hospital. I'll print it for you. Court format. Double-spaced.", "mood": "happy"}]},
+			{"tone": "Your call", "text": "It's your page. And your conscience.", "flag": "ah_l_left",
+				"then": [{"say": "lobo", "text": "My conscience. I've been looking for it under the dialysis chair for six years. Fine. I'll keep looking.", "mood": "tired"}]}
+		]}
+	],
+	"ah_e_lobo_three": [
+		{"say": "lobo", "text": "Nil by mouth from midnight. It's eleven-fifty. Don't look at me like that. This is my last samosa as a man with two bad kidneys.", "mood": "happy", "gesture": "hold"},
+		{"say": "lobo", "text": "A kidney. Twenty-four years old. A boy on a motorbike, on the highway. His mother signed the papers in casualty.", "mood": "worried"},
+		{"say": "lobo", "text": "I'll be carrying her son around inside me. That's a lot of responsibility for a man who eats samosas."},
+		{"if": "ah_l_shut", "then": [
+			{"say": "lobo", "text": "No page now. I sit in the chair, I listen, and I tell nobody. It's like retiring twice.", "gesture": "shrug"}
+		], "else": [
+			{"say": "lobo", "text": "If I don't wake up, the page's password is in my Bible. Page forty. Somebody should tell the stories properly. Kindly, this time.", "gesture": "point"}
+		]},
+		{"about": "lobo", "choose": [
+			{"tone": "Promise", "text": "You'll wake up. I'll make sure of it.", "trust": {"lobo": 3},
+				"then": [{"say": "lobo", "text": "You'll make sure. Doctor, you've been making sure of things for years. Look at your hair. Just look at it.", "mood": "happy"}]},
+			{"tone": "Samosa", "text": "Finish the samosa. I didn't see anything.", "trust": {"lobo": 2},
+				"then": [{"say": "lobo", "text": "That is the kindest thing anyone has said to me in six years. Don't tell my nephrologist.", "mood": "happy"}]}
+		]}
+	],
+	"ah_e_rep_one": [
+		{"say": "rep", "text": "Doctor! {rep_full}, Velora Pharma. Three weeks I've been trying to see you. Your Sister Grace is very protective. She threw a calendar at me.", "mood": "happy", "gesture": "wave"},
+		{"say": "rep", "text": "A small gift. A pen, a diary, and a mug that says World's Best Doctor. I give it to everybody, but with you I meant it.", "gesture": "offer"},
+		{"say": "rep", "text": "Our new antibiotic. Velocef. Does what the old one does, at four times the price, in a much nicer box.", "gesture": "explain"},
+		{"say": "rep", "text": "And there's a conference in Bangkok. Five days. Two lectures. Business class. I'll be there too. Just saying. Bangkok is very educational.", "mood": "happy", "gesture": "shrug"},
+		{"about": "rep", "choose": [
+			{"tone": "Dinner", "text": "Bangkok, no. Dinner, maybe.", "flag": "ah_r_dinner", "trust": {"rep": 3},
+				"then": [{"say": "rep", "text": "Dinner. Friday. The five-star on the highway. Velora is paying, so order the lobster. Order two. Take one back for Sister Grace. She frightens me.", "mood": "happy", "gesture": "point"}]},
+			{"tone": "No", "text": "Leave the samples with pharmacy. Goodnight.", "flag": "ah_r_no",
+				"then": [{"say": "rep", "text": "Goodnight, Doctor. I'll be back. Medical reps are like dengue. We come back every monsoon.", "gesture": "wave"}]},
+			{"tone": "Price", "text": "Four times the price? My patients sell goats for a scan.", "flag": "ah_r_scold", "trust": {"grace": 2},
+				"then": [{"say": "rep", "text": "I don't set the price, Doctor. I just smile at it. My manager sets the price. My manager has never met a goat.", "gesture": "shrug"}]}
+		]}
+	],
+	"ah_e_rep_two": [
+		{"say": "rep", "text": "No dessert? You're the first doctor who hasn't ordered dessert on a Velora card. It's refreshing. My manager will hate you.", "mood": "happy"},
+		{"say": "rep", "text": "Let me be honest. My target is four lakh rupees of Velocef from your hospital this quarter. If I miss it, I'm out. My manager actually said, use what you've got.", "mood": "worried", "gesture": "open_hands"},
+		{"say": "rep", "text": "So. Look at me. That's what I've got. There's a room upstairs. The company's paying for that too."},
+		{"about": "rep", "choose": [
+			{"tone": "The deal", "text": "Upstairs. And the ward switches to Velocef.", "flag": "ah_r_deal", "trust": {"rep": 2},
+				"then": [
+					{"do": "card", "title": "Room 614", "text": "The minibar costs more than the drug. Nobody opens it.", "time": 3.2},
+					{"say": "rep", "text": "Pleasure doing business. That's a joke. Sort of. It's my job, Doctor. I hate it, and I'm very good at it.", "mood": "tired"}
+				]},
+			{"tone": "Just you", "text": "Upstairs. But the antibiotic stays the same.", "flag": "ah_r_room", "trust": {"rep": 3},
+				"then": [
+					{"do": "card", "title": "Room 614", "text": "Two phones face-down. Neither of you mentions Velocef. It's in the room anyway.", "time": 3.2},
+					{"say": "rep", "text": "The antibiotic stays the same. You said that before we went up. I'm going to pretend I didn't hear it.", "mood": "worried"}
+				]},
+			{"tone": "No", "text": "No. And tell your manager what you just told me. In writing.", "flag": "ah_r_refused", "trust": {"rep": 2},
+				"then": [{"say": "rep", "text": "In writing. My manager doesn't read. He forwards. Okay, Doctor. Okay. Thank you, I think.", "mood": "tired"}]},
+			{"tone": "Report", "text": "I'm reporting this to the drug committee.", "flag": "ah_r_reported", "trust": {"rep": -4},
+				"then": [{"say": "rep", "text": "Report it. They'll fire me, and Velora will send someone new on Monday with a nicer smile. It's not a person, Doctor. It's a system with my face on it.", "mood": "angry"}]}
+		]}
+	],
+	"ah_e_rep_bhatt": [
+		{"say": "grace", "text": "Orthopaedics has switched to Velocef. All of it. Dr. Bhatt's patients.", "mood": "calm", "gesture": "hold"},
+		{"say": "grace", "text": "Savitri Kale, from the tea stall at the bus stand. Her wrist, this time. Her son sold his autorickshaw for the course. Eleven days. Four times the price of the old one, which works just as well. I asked pharmacy."},
+		{"say": "grace", "text": "Dr. Bhatt has a new watch. Gold. I notice watches. I notice everything. It's a curse, and occasionally a career.", "gesture": "fold_arms"},
+		{"about": "grace", "choose": [
+			{"tone": "Audit", "text": "Audit every Velocef prescription. Tonight.", "flag": "ah_r_audit", "trust": {"grace": 4},
+				"then": [{"say": "grace", "text": "Tonight. I'll bring the files, you bring the coffee. Not Mani's. We need to stay awake, not angry.", "mood": "calm"}]},
+			{"tone": "Bhatt", "text": "I'll talk to Bhatt. Doctor to doctor.", "flag": "ah_r_talk", "trust": {"grace": 1},
+				"then": [{"say": "grace", "text": "Doctor to doctor. Ask him the time. Watch him look at his wrist.", "mood": "calm"}]},
+			{"tone": "Leave it", "text": "It's a legal drug, Grace.", "flag": "ah_r_shrug", "trust": {"grace": -4},
+				"then": [{"say": "grace", "text": "Legal. So was selling the autorickshaw. Goodnight, Doctor.", "mood": "angry"}]}
+		]}
+	],
+	"ah_e_rep_three": [
+		{"if": "ah_r_deal", "then": [
+			{"say": "rep", "text": "Velora made its target. I got a bonus and a plaque. And a call from your pharmacy. Three families couldn't afford the course. One took a loan at five percent a month.", "mood": "tired", "gesture": "hold"},
+			{"say": "rep", "text": "I sold it. You signed it. Grace looked at me in the corridor like I was a bad smell in a good bottle."},
+			{"about": "rep", "choose": [
+				{"tone": "Switch back", "text": "We switch back. Tomorrow.", "flag": "ah_r_back", "trust": {"grace": 3, "rep": 2},
+					"then": [{"say": "rep", "text": "Then I'm out of a job by Friday. No. Do it. Do it anyway. Somebody in this should be a doctor.", "mood": "worried"}]},
+				{"tone": "Keep it", "text": "It works. It's a good drug.", "flag": "ah_r_kept", "trust": {"grace": -6},
+					"then": [{"say": "rep", "text": "It's a good drug. It's a good box. It's a good watch I'm going to buy myself. Goodnight, Doctor.", "mood": "tired"}]}
+			]}
+		], "else": [
+			{"if": "ah_r_room", "then": [
+				{"say": "rep", "text": "You didn't switch. I knew you wouldn't. I missed the target, and they've moved me to Patna. Patna in May, Doctor. That's not a transfer. That's a sentence.", "mood": "tired", "gesture": "shrug"},
+				{"say": "rep", "text": "I'm not angry. You told me before we went upstairs. I just didn't believe anyone in a white coat could say no to the drug and yes to me."},
+				{"about": "rep", "choose": [
+					{"tone": "Sorry", "text": "I'm sorry about Patna.", "trust": {"rep": 1},
+						"then": [{"say": "rep", "text": "Don't be. Patna has very honest doctors. They don't even pretend to like me.", "gesture": "shrug"}]},
+					{"tone": "Call me", "text": "Call me when you're in town.", "flag": "ah_r_affair", "trust": {"rep": 3},
+						"then": [{"say": "rep", "text": "In town. Patna to here is two flights and one lie. I'm very good at all three.", "mood": "happy"}]}
+				]}
+			], "else": [
+				{"if": "ah_r_refused", "then": [
+					{"say": "rep", "text": "I sent it to my manager. In writing, like you said. He forwarded it to HR. HR sent me a warning. For insubordination.", "mood": "tired", "gesture": "hold"},
+					{"say": "rep", "text": "So I quit. I'm teaching pharmacology at a nursing college now. Eighteen thousand a month. I've never slept better.", "mood": "happy"},
+					{"about": "rep", "choose": [
+						{"tone": "Job", "text": "Riverside needs a pharmacist with a spine.", "flag": "ah_r_hired", "trust": {"rep": 4},
+							"then": [{"say": "rep", "text": "I do have a pharmacy degree. I've just never used it for good. Okay. When do I start?", "mood": "happy"}]},
+						{"tone": "Proud", "text": "Good for you. Truly.", "trust": {"rep": 2},
+							"then": [{"say": "rep", "text": "Truly. My mother says the same, and then asks how much I earn. You're cheaper.", "mood": "happy", "gesture": "shrug"}]}
+					]}
+				], "else": [
+					{"say": "rep", "text": "They fired me. Like I said they would. And then your drug committee banned Velora from the hospital, which I did not say they would.", "mood": "happy", "gesture": "open_hands"},
+					{"say": "rep", "text": "Velora's lawyers are very upset. I've never been so happy to be unemployed. I'm not thanking you. I'm just telling you."},
+					{"about": "rep", "choose": [
+						{"tone": "Sorry", "text": "I'm sorry it cost you your job.", "trust": {"rep": 2},
+							"then": [{"say": "rep", "text": "It didn't. It cost me Velora. Those are different things. I'm learning the difference.", "gesture": "shrug"}]},
+						{"tone": "Right call", "text": "It was the right call.",
+							"then": [{"say": "rep", "text": "For you. For your patients. Not for my rent. But fine. Somebody should get to be right.", "mood": "tired"}]}
+					]}
+				]}
+			]}
+		]}
+	],
+	"ah_e_junior_one": [
+		{"say": "junior", "text": "Oh. It's you. Chief. That's your chair, isn't it. And your mug. I'm keeping the mug. It's been a long day.", "mood": "tired", "gesture": "hold"},
+		{"say": "junior", "text": "{junior_full}. Junior resident, second year. You won't remember me. I asked you a question at grand rounds. You said, good question, and never answered it.", "gesture": "point"},
+		{"say": "junior", "text": "I'm applying for the cardiology seat. There's one seat. Eleven of us. Your letter decides it. Everybody knows your letter decides it.", "gesture": "explain"},
+		{"say": "junior", "text": "So I'm going to be very good at my job, and very annoying, until you notice me. Consider this the annoying part.", "mood": "happy", "gesture": "shrug"},
+		{"about": "junior", "choose": [
+			{"tone": "Answer", "text": "Ask the question again. I'll answer it this time.", "flag": "ah_j_warm", "trust": {"junior": 3},
+				"then": [{"say": "junior", "text": "Why we still give oxygen to everyone with chest pain. You said, good question. Forty people wrote down good question.", "mood": "happy", "gesture": "point"}]},
+			{"tone": "The chair", "text": "The mug stays with me. The chair's yours for ten minutes.", "trust": {"junior": 1},
+				"then": [{"say": "junior", "text": "Ten minutes. In this hospital, that's a sabbatical.", "mood": "happy"}]},
+			{"tone": "Go home", "text": "Go home and sleep. Tired doctors kill people.", "flag": "ah_j_cold",
+				"then": [{"say": "junior", "text": "Tired doctors are the only kind this hospital makes. But okay. I'm going. With the mug.", "gesture": "wave"}]}
+		]}
+	],
+	"ah_e_junior_two": [
+		{"say": "junior", "text": "The shortlist is out. Four names. Mine's fourth. Fourth is where they put the people they're going to say no to politely.", "mood": "worried", "gesture": "hold"},
+		{"say": "junior", "text": "I'm going to say something. You can report me. I'll deserve it."},
+		{"say": "junior", "text": "Dr. Sood runs cardiology. He told me how seats work here. They go to people who are nice to the right people, after hours. His letter for me was ready, he said, if I came to his flat on Sunday.", "mood": "angry"},
+		{"say": "junior", "text": "I didn't go. So I'm asking you instead. You're younger. You're not disgusting. If I'm going to do this, I'd rather do it with someone I respect.", "mood": "worried", "gesture": "open_hands"},
+		{"about": "junior", "choose": [
+			{"tone": "No", "text": "No. And your seat won't depend on that. Not while I sign the letters.", "flag": "ah_j_no", "trust": {"junior": 4},
+				"then": [{"say": "junior", "text": "Everybody says that. Okay. I'm going to believe you. And if you're lying, I'm going to be very loud about it.", "mood": "worried"}]},
+			{"tone": "Yes", "text": "Sunday. My place.", "flag": "ah_j_yes", "trust": {"junior": 2},
+				"then": [
+					{"do": "card", "title": "Sunday · your flat", "text": "Neither of you says the word cardiology. It's in the room anyway.", "time": 3.2},
+					{"say": "junior", "text": "So. That happened. I'll see you at rounds. I'll call you Chief. You'll call me Doctor. Very professional.", "mood": "tired"}
+				]},
+			{"tone": "Sood", "text": "Tell me exactly what Sood said. Dates. Times. Messages.", "flag": "ah_j_bhatt", "trust": {"junior": 3},
+				"then": [{"say": "junior", "text": "You want it on paper. Like Grace. I've got screenshots. My generation documents everything. It's the only thing we're good at.", "mood": "focused"}]}
+		]}
+	],
+	"ah_e_junior_committee": [
+		{"say": "malhotra", "text": "This is awkward. The harassment committee. Again. Different chair, same table. Same biscuits, I think. Nobody ever eats the biscuits.", "mood": "worried", "gesture": "hold"},
+		{"say": "malhotra", "text": "A complaint. From a resident who didn't get the cardiology seat. He says the seat went to the person sleeping with the Chief. His words were ruder. I've cleaned them up."},
+		{"say": "grace", "text": "Dr. Roy says it was consensual. Dr. Roy also says it happened on a Sunday, the week the shortlist came out. I've written both down. With dates.", "mood": "calm", "gesture": "fold_arms"},
+		{"say": "grace", "text": "You've sat on the other side of this table, Doctor. You've heard a senior man explain why it was all fine. Your turn."},
+		{"about": "grace", "choose": [
+			{"tone": "Own it", "text": "It happened. The letter was mine. I'll step away from the seat decision, and from the next one.", "flag": "ah_j_owned", "trust": {"grace": 2},
+				"then": [{"say": "grace", "text": "Step away. Good. It doesn't undo anything. But it's the first sentence at this table I haven't had to check.", "mood": "calm"}]},
+			{"tone": "Deny", "text": "It was consensual. The seat was on merit.", "flag": "ah_j_denied", "trust": {"grace": -6},
+				"then": [{"say": "grace", "text": "Consensual. Merit. I've heard both words at this table before. From him.", "mood": "angry"}]}
+		]},
+		{"say": "malhotra", "text": "The board will want this kept quiet. The board always wants things quiet. Quiet is very expensive, Doctor. You'll be paying for a long time.", "gesture": "shrug"}
+	],
+	"ah_e_junior_three": [
+		{"if": "ah_j_bhatt", "then": [
+			{"say": "junior", "text": "Dr. Sood was suspended this morning. Grace walked the screenshots to the board herself. In the rain. No umbrella. I think she wanted it to look like a film.", "mood": "happy", "gesture": "explain"},
+			{"say": "junior", "text": "Three more residents came forward. Three. They'd all been to his flat on a Sunday. Two of them got seats."},
+			{"say": "junior", "text": "And I'm still on the shortlist. Still fourth. Merit, they said. Merit is boring. I've never been so happy to be boring.", "mood": "happy", "gesture": "shrug"},
+			{"about": "junior", "choose": [
+				{"tone": "Credit", "text": "You did this. Not me.", "trust": {"junior": 3},
+					"then": [{"say": "junior", "text": "We did this. You, me and some screenshots. Very modern. Very tiring.", "mood": "happy"}]},
+				{"tone": "Work", "text": "Fourth isn't fifth. Work harder.",
+					"then": [{"say": "junior", "text": "That's the most Chief thing anyone has ever said to me. I'm putting it on a mug. Your mug. I still have it.", "mood": "happy", "gesture": "point"}]}
+			]}
+		], "else": [
+			{"say": "junior", "text": "I didn't get the seat. Number two got it. He's very good. I hate him, and he's very good.", "mood": "tired", "gesture": "shrug"},
+			{"say": "junior", "text": "I wanted to say thank you. For saying no. I was angry for a week. Then I wasn't. Then I was grateful, which was worse."},
+			{"say": "junior", "text": "Dr. Sood still makes his Sunday offers. To the new juniors now. I hear things. Everybody hears things.", "mood": "worried"},
+			{"about": "junior", "choose": [
+				{"tone": "Stop him", "text": "Then help me stop him. Messages. Dates.", "flag": "ah_j_late", "trust": {"junior": 3},
+					"then": [{"say": "junior", "text": "Now you sound like Grace. Okay. I'll find the new ones. They'll talk to me. They won't talk to you. You're the Chief. Chiefs are furniture with signatures.", "mood": "focused"}]},
+				{"tone": "Next year", "text": "Apply again next year. I'll be watching. Fairly.", "trust": {"junior": 2},
+					"then": [{"say": "junior", "text": "Fairly. That's all I asked. Well. That's not all I asked. But it's all I should have.", "mood": "tired"}]}
+			]}
+		]}
+	],
+	"ah_e_rad_one": [
+		{"say": "rad", "text": "Chief. Don't worry, I'm not here about the CT backlog. I'm here about something with a much longer backlog.", "mood": "calm", "gesture": "hold"},
+		{"say": "rad", "text": "{rad_full}. Radiology. Nineteen years. I read shadows for a living. I'm very good at seeing what people hide. Including me, in the mirror, every morning.", "gesture": "chest"},
+		{"say": "rad", "text": "I'm married. Twelve years. {rad_spouse_name} is a good {rad_spouse_word}. A daughter, Myra, seven. A dog called Biscuit. A very good life, and none of it is the truth."},
+		{"if": "ah_mate_met", "then": [
+			{"say": "rad", "text": "I've watched you. Not like that. Well, a little like that. You didn't flinch when that photo of {mate} went up. Everyone else flinched, or laughed.", "mood": "worried"}
+		], "else": [
+			{"say": "rad", "text": "I've watched you. Not like that. Well, a little like that. You never laugh at the jokes in the doctors' group. The ones about people like me.", "mood": "worried"}
+		]},
+		{"say": "rad", "text": "There's a hotel in Lonavala where nobody knows my face. One night. No names. I just want to be the person I am, once, with someone who'd understand.", "gesture": "open_hands"},
+		{"about": "rad", "choose": [
+			{"tone": "Yes", "text": "Lonavala. One night.", "flag": "ah_a_yes", "trust": {"rad": 4},
+				"then": [
+					{"do": "card", "title": "Lonavala · Saturday", "text": "Rain on the window. Two phones face-down. For once, nobody is pretending.", "time": 3.2},
+					{"say": "rad", "text": "Thank you. I've never said that in a hotel before. I usually say, is breakfast included.", "mood": "happy"}
+				]},
+			{"tone": "No", "text": "No. But your secret's safe with me. And you're not alone.", "flag": "ah_a_no", "trust": {"rad": 3},
+				"then": [{"say": "rad", "text": "Safe. Not alone. Best words anyone's said to me in nineteen years. That's more than two words. I read scans, not grammar.", "mood": "happy"}]},
+			{"tone": "Your family", "text": "And {rad_spouse_name}? And Myra?", "flag": "ah_a_family", "trust": {"rad": 1},
+				"then": [{"say": "rad", "text": "{rad_spouse_name} deserves a whole person. So does Myra. I've been giving them a very convincing half for twelve years.", "mood": "tired"}]}
+		]}
+	],
+	"ah_e_rad_two": [
+		{"side": "man", "then": [
+			{"say": "priya", "text": "Sorry to call you in, Doctor. It's Dr. Arora from radiology. An auto driver brought him in. Beaten. Two broken ribs, a cut over the eye. Phone gone, wallet gone.", "mood": "worried"},
+			{"say": "priya", "text": "He keeps saying he fell. Nobody falls on four sides."},
+			{"say": "rad", "text": "I met someone on an app. A hotel near the highway. Three of them were waiting. They filmed it. Two lakh rupees, or the video goes to Pallavi. And her father. And the hospital group.", "mood": "worried"},
+			{"say": "rad", "text": "This happens, you know. Gangs. They pick men like me because we can't go to the police. What do I tell the police? That I was there for that?"},
+			{"about": "rad", "choose": [
+				{"tone": "Police", "text": "We go to the police. The cyber cell. Tonight. I'm coming with you.", "flag": "ah_a_police", "trust": {"rad": 4},
+					"then": [{"say": "rad", "text": "Tonight. With a black eye and that story. Okay. If they laugh, you hit them. Radiology doesn't hit people. We just look.", "mood": "worried"}]},
+				{"tone": "Pay", "text": "Pay them. Make it go away.", "flag": "ah_a_paid",
+					"then": [{"say": "rad", "text": "Make it go away. They never go away. They come back with a bigger number. But okay. Okay.", "mood": "tired"}]},
+				{"tone": "Tell her", "text": "Tell Pallavi first. Before they do.", "flag": "ah_a_told", "trust": {"rad": 2},
+					"then": [{"say": "rad", "text": "Before they do. Yes. From me, it's a confession. From them, it's a video.", "mood": "worried"}]}
+			]}
+		]},
+		{"side": "woman", "then": [
+			{"say": "priya", "text": "Sorry to call you in, Doctor. It's Dr. Arora from radiology. A fractured wrist, and a bruise on her neck she's covering with a dupatta.", "mood": "worried"},
+			{"say": "priya", "text": "She says she fell in the bathroom. It's always the bathroom. Bathrooms in this city must be very dangerous."},
+			{"say": "rad", "text": "Manish found my phone. Messages. Nothing happened, I swear. Only messages, to a woman in Bengaluru. Words. He said words are worse.", "mood": "worried"},
+			{"say": "rad", "text": "He's never done this before. He cried after. That's what they all say, I know. I read the X-rays here. I know exactly what a fall looks like, and this isn't one."},
+			{"about": "rad", "choose": [
+				{"tone": "Police", "text": "We report it. Police, tonight. And you don't go back there.", "flag": "ah_a_police", "trust": {"rad": 4},
+					"then": [{"say": "rad", "text": "Not go back. Myra's there. Asleep. With him. Okay. Call the police. Then call my sister. In that order.", "mood": "worried"}]},
+				{"tone": "Shelter", "text": "Stay at my place tonight. Decide in the morning.", "flag": "ah_a_shelter", "trust": {"rad": 3},
+					"then": [{"say": "rad", "text": "At yours. People will talk. Let them. People have been talking about me in my own head for twenty years. Theirs will be quieter.", "mood": "tired"}]},
+				{"tone": "Home", "text": "Go home. Talk to him when he's calm.", "flag": "ah_a_home", "trust": {"rad": -4},
+					"then": [{"say": "rad", "text": "When he's calm. He's always calm. That's the frightening part.", "mood": "worried"}]}
+			]}
+		]}
+	],
+	"ah_e_rad_three": [
+		{"side": "man", "then": [
+			{"if": "ah_a_police", "then": [
+				{"say": "rad", "text": "They caught them. Four men. Twenty-three victims in their phones. Doctors, teachers, a priest. The inspector said I was the first one who ever walked in.", "mood": "calm", "gesture": "hold"},
+				{"say": "rad", "text": "Pallavi knows. Everybody knows. The video went round before the arrests. She took Myra to her mother's. She said she wasn't angry about the men. She was angry about the twelve years.", "mood": "tired"}
+			], "else": [
+				{"if": "ah_a_paid", "then": [
+					{"say": "rad", "text": "They came back. Five lakh this time. I paid. Then they wanted ten. I'm a radiologist, not a bank.", "mood": "tired", "gesture": "hold"},
+					{"say": "rad", "text": "Pallavi found the withdrawals before she found the video. She thought it was gambling. I wish it had been gambling."}
+				], "else": [
+					{"say": "rad", "text": "I told her. Before they could. She listened to all of it. Then she made tea. Two cups. She said, you could have told me before you married me. I said I didn't know how to tell myself.", "mood": "tired", "gesture": "hold"},
+					{"say": "rad", "text": "The video came anyway. She deleted it before her father saw it. She did that for me. I don't know what we are now. Something more honest than married."}
+				]}
+			]},
+			{"say": "rad", "text": "Myra drew a picture at school. Papa and Mamma, two houses, one dog. The teacher was worried. It's the most accurate scan I've ever seen.", "gesture": "shrug"}
+		]},
+		{"side": "woman", "then": [
+			{"if": "ah_a_police", "then": [
+				{"say": "rad", "text": "The case is in court. His family says I ruined a good man. A good man with a very good lawyer. I'm at my sister's. Myra sleeps in my bed. She says it's so I won't be scared. She's seven.", "mood": "tired", "gesture": "hold"}
+			], "else": [
+				{"if": "ah_a_shelter", "then": [
+					{"say": "rad", "text": "One night at yours. A week at my sister's. Then a flat. One bedroom, a balcony, and a lock I chose myself. Manish sends flowers. I send them to the wards.", "mood": "calm", "gesture": "hold"}
+				], "else": [
+					{"say": "rad", "text": "I went home. He was calm. For nine days. On the tenth day it was the stairs. Grace found me. She didn't ask. She sat with me in the plaster room until I was ready to say it.", "mood": "tired", "gesture": "hold"},
+					{"say": "rad", "text": "I've filed it now. Nine days late. You told me to go home. I told myself the same thing. We were both wrong."}
+				]}
+			]},
+			{"say": "rad", "text": "The woman from Bengaluru writes every week. Letters. Paper ones. Nothing has happened. Something might. For once, I'm allowed to wait and see.", "gesture": "shrug"}
+		]},
+		{"about": "rad", "choose": [
+			{"tone": "Here", "text": "Whatever you need. I'm here.", "trust": {"rad": 3},
+				"then": [{"say": "rad", "text": "I know. That's why I keep coming up to this terrace. The view is terrible. The company isn't.", "mood": "happy"}]},
+			{"tone": "Lonavala", "text": "Lonavala again, some Saturday?", "if": "ah_a_yes", "flag": "ah_a_again",
+				"then": [{"say": "rad", "text": "Not yet. Ask me again when my life has fewer lawyers in it.", "mood": "happy", "gesture": "shrug"}]}
+		]}
+	],
+	"ah_e_tom_one": [
+		{"say": "tom", "text": "Chief. Two minutes. It's personal. It's about Priya. Don't make that face.", "mood": "worried", "gesture": "hold"},
+		{"say": "tom", "text": "Seven years she's brought patients down to my theatre. I know exactly how she does a handover. I don't know if she likes me."},
+		{"say": "tom", "text": "I'm going to ask her out. To a film. A proper film, in a hall. Not on my phone in the changing room.", "gesture": "chest"},
+		{"say": "tom", "text": "Don't tell Grace. Grace has a rule about romance on Ward 4. The rule is, Grace finds out.", "gesture": "point"},
+		{"about": "tom", "choose": [
+			{"tone": "Go", "text": "Ask her. Worst case, she says no and you still do handovers.", "flag": "ah_t_go",
+				"then": [{"say": "tom", "text": "Worst case, I take handovers for the rest of my life from a woman who said no to me. Very motivating, Chief.", "mood": "worried", "gesture": "shrug"}]},
+			{"tone": "Warn", "text": "She'll say no. In red ink, on a drug chart.", "flag": "ah_t_warn",
+				"then": [{"say": "tom", "text": "That's how I know it's love. I've seen her say no to surgeons. It's beautiful. It's terrifying.", "mood": "happy"}]}
+		]}
+	],
+	"ah_e_tom_two": [
+		{"say": "priya", "text": "Doctor. Sit. We have news, and Tom's not allowed to say it, because he cries.", "mood": "happy", "gesture": "point"},
+		{"say": "tom", "text": "I don't cry. I perspire through my eyes.", "gesture": "shrug"},
+		{"say": "priya", "text": "We're getting married. In June. He asked me in the scrub room, between two hernias. He knelt on the floor. I made him change his scrubs after. That floor is not clean.", "mood": "happy", "gesture": "explain"},
+		{"say": "priya", "text": "Grace says she knew years ago. She has a file. Of course she has a file."},
+		{"about": "priya", "choose": [
+			{"tone": "Congratulations", "text": "Congratulations. Both of you.", "trust": {"priya": 2},
+				"then": [{"say": "tom", "text": "Thank you, Chief. You're invited. You have to dance. It's in the contract. Priya wrote the contract.", "mood": "happy"}]},
+			{"tone": "Who's boss", "text": "So who's in charge now? Theatre or the ward?", "trust": {"priya": 1},
+				"then": [{"say": "priya", "text": "The ward. Obviously. I told him. He nodded like a scrub nurse. Instantly, and without opinions.", "mood": "happy", "gesture": "shrug"}]}
+		]}
+	],
+	"ah_e_grace": [
+		{"say": "grace", "text": "Sit, Doctor. You've always wondered about my file. Everyone does. Nobody asks. You're asking now. With your face.", "mood": "calm", "gesture": "hold"},
+		{"say": "grace", "text": "My first job. A hospital in Kochi. I was twenty-three. There was a surgeon. Very senior, very charming. He's dead now. A heart attack, on a golf course. I didn't send flowers.", "mood": "tired"},
+		{"say": "grace", "text": "I went to the Matron. She said, Grace, he's a good surgeon and you're a pretty girl, and both of those things will pass. Be patient."},
+		{"say": "grace", "text": "So I started a file. Every girl after me, every boy too. Every name, every date. When I came here, I brought it with me.", "gesture": "fold_arms"},
+		{"if": "ah_grover_met", "then": [
+			{"say": "grace", "text": "Nobody ever asked to see it. Not once. Until that committee."}
+		], "else": [
+			{"say": "grace", "text": "Nobody has ever asked to see it. Not once. Not one doctor."}
+		]},
+		{"say": "grace", "text": "I'm telling you because you're the Chief, and one day I'll retire, and somebody has to keep the file. Somebody who'll open it.", "mood": "worried"},
+		{"about": "grace", "choose": [
+			{"tone": "Keep it", "text": "I'll keep it. And I'll open it.", "flag": "ah_gr_file", "trust": {"grace": 6},
+				"then": [{"say": "grace", "text": "Good. Third drawer. It sticks. Kick it. Gently. It's old. Like me.", "mood": "happy"}]},
+			{"tone": "A system", "text": "Let's build a system, so nobody ever needs a file.", "flag": "ah_gr_system", "trust": {"grace": 5},
+				"then": [{"say": "grace", "text": "A system. You sound like Malhotra. No. You sound like someone who means it. That's new.", "mood": "calm"}]}
+		]},
+		{"say": "grace", "text": "Now go home. And tell nobody I talked about myself. I have a reputation for being made of starch.", "gesture": "point"}
+	],
+	"ah_e_varun": [
+		{"say": "varun", "text": "Oye, Chief! Guess who's getting divorced. Me! She got the flat, the dog and the OTT password. I got the car loan.", "mood": "happy", "gesture": "cheer"},
+		{"say": "varun", "text": "CarePlus has a new rule. No relationships between staff. So now everybody has relationships between staff, quietly. Like a government.", "gesture": "explain"},
+		{"say": "varun", "text": "There's a nurse in our ICU, Sonia, who says I look like a sad film hero. I've decided that's a compliment."},
+		{"say": "varun", "text": "So I'm asking my oldest friend. Is it too soon? It's been eleven days.", "mood": "worried", "gesture": "open_hands"},
+		{"about": "varun", "choose": [
+			{"tone": "Too soon", "text": "Eleven days? Yes. Far too soon.",
+				"then": [{"say": "varun", "text": "You're right. You're always right. I'll wait. Till Friday.", "gesture": "shrug"}]},
+			{"tone": "Go", "text": "Life's short. Ask her.", "flag": "ah_v_go",
+				"then": [{"say": "varun", "text": "This is why you're my favourite. Terrible advice, total confidence. Like a surgeon.", "mood": "happy", "gesture": "point"}]}
+		]}
+	]
+}

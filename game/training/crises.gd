@@ -121,11 +121,63 @@ static func lines() -> Dictionary:
 
 
 ## What the coach says for a crisis's line key ("" if it isn't written).
-static func line(crisis: String, key: String) -> String:
+##
+## Given the doctor's save, a story line (a brief, a right answer, an ending)
+## is never said on two days: a line heard on an earlier day gives way to its
+## next telling ("key~2", "key~3"), a replayed brief to the crisis's
+## "brief_again" tellings, and once every telling is used up, to the coach's
+## short call-out under "_again", which, like an instrument call, may come
+## back. The telling picked is noted as said. Wrong answers and hints teach,
+## so they stay the same every time.
+static func line(crisis: String, key: String, profile: PlayerProfile = null) -> String:
 	# The daily quick cases share one set of lines.
 	var group := "quick" if crisis.begins_with("quick_") else crisis
-	var entry: Variant = (lines().get(group, {}) as Dictionary).get(key, {})
-	return str((entry as Dictionary).get("text", "")) if entry is Dictionary else ""
+	var written: Dictionary = lines().get(group, {})
+	var entry: Variant = written.get(key, {})
+	if not entry is Dictionary:
+		return ""
+	var first := str((entry as Dictionary).get("text", ""))
+	var kind := story_kind(key)
+	if profile == null or kind.is_empty():
+		return first
+	var who := str((entry as Dictionary).get("say", ""))
+	var told := tellings(written, key)
+	if kind == "brief":
+		told.append_array(tellings(written, "brief_again"))
+	var fresh := profile.fresh_telling(who, told)
+	if not fresh.is_empty():
+		return fresh
+	var short: Variant = ((lines().get("_again", {}) as Dictionary).get(who, {}) as Dictionary).get(kind, {})
+	return str((short as Dictionary).get("text", first)) if short is Dictionary else first
+
+
+## A line's tellings in order: the key, then "key~2", "key~3" and on. A
+## telling is a {"say", "text"} entry (story/crisis_lines.json) or the words
+## themselves (story/cases.json).
+static func tellings(written: Dictionary, key: String) -> Array[String]:
+	var found: Array[String] = []
+	var entry: Variant = written.get(key)
+	var at := 2
+	while entry is Dictionary or entry is String:
+		found.append(str((entry as Dictionary).get("text", "")) if entry is Dictionary else str(entry))
+		entry = written.get("%s~%d" % [key, at])
+		at += 1
+	return found
+
+
+## Which lines are story, told once each ("brief", "right", "end_all",
+## "end_some", "end_none"), or "" for a call-out (the quick case's
+## "Correct. Next.") or a line that teaches (a wrong answer, a hint, a
+## warning), which may be said again.
+static func story_kind(key: String) -> String:
+	var base := key.get_slice("~", 0)
+	if base.begins_with("brief_"):
+		return "brief"
+	if base in ["end_all", "end_some", "end_none"]:
+		return base
+	if base.contains("_right"):
+		return "right"
+	return ""
 
 
 # --- Building a crisis ----------------------------------------------------------------

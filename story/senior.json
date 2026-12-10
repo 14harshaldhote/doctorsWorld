@@ -888,7 +888,7 @@
 		},
 		{
 			"say": "tom",
-			"text": "Time-out first, Doctor. I'll read out the board.",
+			"text": "Time-out, Doctor. Board's up. Patient, side, procedure, and nobody touches a drill till we all agree.",
 			"mood": "calm",
 			"gesture": "point",
 			"to": "you"
@@ -1416,7 +1416,7 @@
 							"then": [
 								{
 									"say": "you",
-									"text": "His pulse went from 88 to 112, temperature 38.4, his belly is rigid, and he's made forty millilitres of urine in four hours. I think the join is leaking."
+									"text": "His pulse went from 90 to 112, temperature 38.4, his belly is rigid, and he's made forty millilitres of urine in four hours. I think the join is leaking."
 								},
 								{
 									"say": "sethi",

@@ -10,6 +10,12 @@ extends RefCounted
 ##
 ## Used by the tests' play-through of every station and by the screenshot
 ## tool to reach a moment in the middle of a task.
+##
+## Strict (the device audit, tools/device_audit.gd): every tap in the 3D
+## scene, every drag and every button the robot presses goes in as a real
+## mouse event at its place on the screen, through the scene's own input,
+## so a target off the screen, under a panel or too close to another shows
+## up in misses. The robot then does it directly, so the run goes on.
 
 ## Seconds between actions, so a watched run looks like play.
 var pace := 0.3
@@ -17,6 +23,11 @@ var pace := 0.3
 var stitch_count := 10
 ## How well operations are played: "good", "shaky" or "bad".
 var quality := "good"
+## Real mouse events for every touch (see above), and what didn't land.
+var strict := false
+var misses: Array[String] = []
+## Real touches made when strict (taps, presses and buttons).
+var touches := 0
 var _wait := 0.2
 ## What the robot has already done in each moment of an operation.
 var _done := {}
@@ -351,9 +362,14 @@ func _exam(view: ExamView) -> void:
 			# Taps the patient's body where the spot is, like a finger.
 			var point: Variant = view.spot_point(spot_id)
 			var cam := view.view_camera()
-			if point != null and cam != null and view.spot_at(cam.unproject_position(point as Vector3)) == spot_id:
-				view.world_tap(cam.unproject_position(point as Vector3))
+			var dot := view.spot_button(spot_id)
+			if strict and dot != null and dot.is_visible_in_tree():
+				# A finger goes for the dot.
+				_press(dot, "exam spot %s's dot" % spot_id)
+			elif point != null and cam != null and view.spot_at(cam.unproject_position(point as Vector3)) == spot_id:
+				_click(view, cam.unproject_position(point as Vector3), "exam spot " + spot_id)
 			else:
+				_miss(view, "exam spot %s can't be tapped on the screen" % spot_id)
 				view.examine(spot_id)
 			return
 	view.ready_to_decide()
@@ -393,15 +409,16 @@ func _instruments(view: InstrumentView) -> void:
 	if tray.part == "call":
 		var button := view.ring.button_for(tray.wanted)
 		if button != null:
-			button.pressed.emit()
+			_press(button, "ring button " + tray.wanted)
 			return
 	var trolley := view.station() as InstrumentTrolley
 	var camera := view.view_camera()
 	if trolley != null and camera != null:
 		var point := camera.unproject_position(trolley.instrument_point(tray.wanted))
 		if trolley.instrument_at(camera, point) == tray.wanted:
-			view.world_tap(point)
+			_click(view, point, "instrument " + tray.wanted)
 			return
+	_miss(view, "instrument %s can't be tapped on the screen" % tray.wanted)
 	view.pick(tray.wanted)
 
 
@@ -416,8 +433,9 @@ func _iv(view: IvView) -> void:
 			if arm != null and camera != null:
 				var point := camera.unproject_position(arm.vein_point("forearm"))
 				if arm.vein_at(camera, point) == "forearm":
-					view.world_tap(point)
+					_click(view, point, "the vein")
 					return
+			_miss(view, "the vein can't be tapped on the screen")
 			view.pick_vein("forearm")
 		"angle":
 			if not _act():
@@ -446,8 +464,9 @@ func _stitch(view: StitchView) -> void:
 		var point := camera.unproject_position(pad.pad_point_world(target))
 		var found: Variant = pad.pad_point(camera, point)
 		if found != null and (found as Vector2).distance_to(target) < 0.3:
-			view.world_tap(point)
+			_click(view, point, "a stitch on the pad")
 			return
+	_miss(view, "the suture pad can't be tapped there")
 	view.place(target)
 
 
@@ -520,8 +539,9 @@ func _op_call(view: OperationView, op: OperationTask) -> void:
 	_done[key] = wrong_picks + 1
 	var button := view.ring.button_for(pick)
 	if button != null and view.ring.visible:
-		button.pressed.emit()
+		_press(button, "ring button " + pick)
 	else:
+		_miss(view, "no ring button for %s" % pick)
 		view.call_for(pick)
 
 
@@ -587,8 +607,12 @@ func _op_trace(view: OperationView, op: OperationTask, delta: float) -> void:
 		var start := _trace_spot(op, 0.0, float(wobble[quality]))
 		var point: Variant = _skin_screen(view, start)
 		if point != null:
-			view.world_press(point)
+			_down(view, point as Vector2, "the start of the cut")
+		else:
+			_miss(view, "the start of the cut is off the skin on screen")
 		if not op.tracing:
+			if strict and point != null:
+				_miss(view, "pressing at the start of the cut didn't start it")
 			op.trace_begin(start)
 		return
 	_trace_t = minf(reach, _trace_t + delta * 1.1)
@@ -596,11 +620,11 @@ func _op_trace(view: OperationView, op: OperationTask, delta: float) -> void:
 	var screen: Variant = _skin_screen(view, spot)
 	var before := op.trace.size()
 	if screen != null:
-		view.world_move(screen)
+		_drag_to(view, screen as Vector2)
 	if op.trace.size() == before:
 		op.trace_to(spot)
 	if _trace_t >= reach:
-		view.world_release(Vector2.ZERO)
+		_up(view, screen as Vector2 if screen != null else _last_down)
 		_wait = pace
 
 
@@ -623,8 +647,9 @@ func _skin_screen(view: OperationView, spot: Vector2) -> Variant:
 func _tap_skin(view: OperationView, op: OperationTask, spot: Vector2) -> void:
 	var point: Variant = _skin_screen(view, spot)
 	if point != null:
-		view.world_tap(point)
+		_click(view, point, "a stitch on the skin")
 	else:
+		_miss(view, "a stitch spot is off the skin on screen")
 		op.place_stitch(spot)
 
 
@@ -634,6 +659,291 @@ func _tap_target(view: OperationView, op: OperationTask, which: String) -> void:
 	if table != null and camera != null:
 		var point := camera.unproject_position(table.target_point(which))
 		if table.target_at(camera, point, op) == which:
-			view.world_tap(point)
+			_click(view, point, "%s (%s)" % [which, op.step])
 			return
+	_miss(view, "%s (%s) can't be tapped on the screen" % [which, op.step])
 	op.tap(which)
+
+
+# --- Real touches (strict) ---------------------------------------------------------
+
+var _last_down := Vector2.ZERO
+
+
+## A tap at a point on the screen: through the scene's input when strict.
+func _click(view: TrainingView, point: Vector2, what: String) -> void:
+	if not strict:
+		view.world_tap(point)
+		return
+	var problem := place_problem(view, point)
+	if not problem.is_empty():
+		_miss(view, "%s: %s" % [what, problem])
+	var heard := view.heard
+	var viewport := view.get_viewport()
+	touches += 1
+	push_mouse(viewport, point, true)
+	push_mouse(viewport, point, false)
+	if view.heard == heard:
+		_miss(view, "%s: a click at %s didn't reach the scene%s" % [what, point.round(), _covered_by(viewport, point)])
+		view.world_tap(point)
+
+
+## The start of a drag.
+func _down(view: TrainingView, point: Vector2, what: String) -> void:
+	_last_down = point
+	if not strict:
+		view.world_press(point)
+		return
+	var problem := place_problem(view, point)
+	if not problem.is_empty():
+		_miss(view, "%s: %s" % [what, problem])
+	var heard := view.heard
+	touches += 1
+	push_mouse(view.get_viewport(), point, true)
+	if view.heard == heard:
+		_miss(view, "%s: a press at %s didn't reach the scene%s" % [what, point.round(),
+			_covered_by(view.get_viewport(), point)])
+		view.world_press(point)
+
+
+func _drag_to(view: TrainingView, point: Vector2) -> void:
+	if not strict:
+		view.world_move(point)
+		return
+	var motion := InputEventMouseMotion.new()
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	motion.position = point
+	motion.global_position = point
+	motion.relative = point - _last_down
+	_last_down = point
+	view.get_viewport().push_input(motion, true)
+
+
+func _up(view: TrainingView, point: Vector2) -> void:
+	if not strict:
+		view.world_release(point)
+		return
+	push_mouse(view.get_viewport(), point, false)
+
+
+## A button pressed the way a finger would, when strict.
+func _press(button: BaseButton, what: String) -> void:
+	if not strict:
+		button.pressed.emit()
+		return
+	var problem := button_problem(button)
+	var fired := [false]
+	var note := func() -> void: fired[0] = true
+	button.pressed.connect(note)
+	var centre := button.get_global_rect().get_center()
+	touches += 1
+	push_mouse(button.get_viewport(), centre, true)
+	push_mouse(button.get_viewport(), centre, false)
+	if button.pressed.is_connected(note):
+		button.pressed.disconnect(note)
+	if not fired[0]:
+		_miss(button, "%s didn't take a click%s" % [what, ": " + problem if not problem.is_empty() else ""])
+		button.pressed.emit()
+
+
+func _miss(node: Node, text: String) -> void:
+	if not strict:
+		return
+	var where := ""
+	if node is TrainingView and (node as TrainingView).task != null:
+		var task := (node as TrainingView).task
+		where = task.id
+		if task is OperationTask:
+			where = "%s %s/%s" % [str((task as OperationTask).procedure.get("id", "op")), (task as OperationTask).step,
+				(task as OperationTask).phase]
+	var size := node.get_viewport().get_visible_rect().size if node.is_inside_tree() else Vector2.ZERO
+	misses.append("[%s @ %dx%d] %s" % [where, int(size.x), int(size.y), text])
+
+
+static func push_mouse(viewport: Viewport, point: Vector2, pressed: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = pressed
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	event.position = point
+	event.global_position = point
+	viewport.push_input(event, true)
+
+
+## The control a pointer at this point lands on (it moves the pointer there).
+static func control_at(viewport: Viewport, point: Vector2) -> Control:
+	var motion := InputEventMouseMotion.new()
+	motion.position = point
+	motion.global_position = point
+	viewport.push_input(motion, true)
+	return viewport.gui_get_hovered_control()
+
+
+static func _covered_by(viewport: Viewport, point: Vector2) -> String:
+	var over := control_at(viewport, point)
+	return " (under %s)" % _path(over) if over != null else ""
+
+
+## What's wrong with a touch at this point: off the screen, in the notch or
+## the home bar's strip, or under a panel. "" when it's fine.
+static func place_problem(node: Node, point: Vector2) -> String:
+	var visible := node.get_viewport().get_visible_rect()
+	if not visible.has_point(point):
+		return "off the screen at %s" % point.round()
+	if not safe_rect(node).has_point(point):
+		return "in the notch or home bar strip at %s" % point.round()
+	return ""
+
+
+## The part of the screen clear of the notch and the home bar.
+static func safe_rect(node: Node) -> Rect2:
+	var visible := node.get_viewport().get_visible_rect()
+	var insets := UiKit.safe_insets()
+	return Rect2(visible.position + Vector2(insets.x, insets.y),
+		visible.size - Vector2(insets.x * 2.0, insets.y + insets.z))
+
+
+## What's wrong with a button a finger should reach: out of the safe area
+## (where nothing scrolls it back) or under another control. "" when fine.
+static func button_problem(button: Control) -> String:
+	var rect := button.get_global_rect()
+	var reach := safe_rect(button).grow(1.0)
+	var scroller := _scroller_of(button)
+	if scroller != null:
+		# In a scrolling list: only the part showing counts, and only it must
+		# be clear of the edges.
+		rect = rect.intersection(scroller.get_global_rect())
+		if rect.size.x < 2.0 or rect.size.y < 2.0:
+			return ""
+	if not reach.encloses(rect):
+		return "outside the safe area (%s, screen %s)" % [_rect_text(rect), _rect_text(reach)]
+	var over := control_at(button.get_viewport(), rect.get_center())
+	if over == null:
+		return "nothing takes a touch at its middle"
+	var node: Node = over
+	while node != null and node != button:
+		if node is Control and (node as Control).mouse_filter == Control.MOUSE_FILTER_STOP and node != over:
+			break
+		node = node.get_parent()
+	if node != button:
+		return "covered by %s" % _path(over)
+	return ""
+
+
+## Every button showing under a node that a finger can't reach, with why.
+static func audit_buttons(top: Node) -> Array[String]:
+	var found: Array[String] = []
+	for child in top.find_children("*", "BaseButton", true, false):
+		var button := child as BaseButton
+		if not button.is_visible_in_tree() or button.disabled or button.mouse_filter == Control.MOUSE_FILTER_IGNORE:
+			continue
+		if _fading(button):
+			continue
+		var problem := button_problem(button)
+		if not problem.is_empty():
+			found.append("%s \"%s\": %s" % [_path(button), _button_text(button), problem])
+	return found
+
+
+## Every scrolling list showing that has more than fits: a finger drag that
+## starts anywhere on it must reach the list (nothing inside stops the press,
+## see TouchScroll), and a mouse wheel or a trackpad swipe over it must move
+## it. Each check puts the list back where it was.
+static func audit_scrolls(top: Node) -> Array[String]:
+	var found: Array[String] = []
+	for child in top.find_children("*", "ScrollContainer", true, false):
+		var scroll := child as ScrollContainer
+		if not scroll.is_visible_in_tree() or _fading(scroll) or scroll.get_global_rect().size.y < 4.0:
+			continue
+		var bar := scroll.get_v_scroll_bar()
+		var vertical := scroll.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED
+		if not vertical or bar.max_value - bar.page <= 2.0:
+			continue
+		for inner in scroll.find_children("*", "Control", true, false):
+			var control := inner as Control
+			if control.is_visible_in_tree() and TouchScroll.blocks_drag(control):
+				found.append("%s: stops a finger drag in the list %s" % [_path(control), _path(scroll)])
+				break
+		found.append_array(_wheel_problems(scroll))
+	return found
+
+
+static func _wheel_problems(scroll: ScrollContainer) -> Array[String]:
+	var found: Array[String] = []
+	var viewport := scroll.get_viewport()
+	var rect := scroll.get_global_rect()
+	var point := scroll.get_global_transform_with_canvas() * (rect.size / 2.0)
+	var reached := [false]
+	var hear := func(_event: InputEvent) -> void: reached[0] = true
+	scroll.gui_input.connect(hear)
+	var start := scroll.scroll_vertical
+	scroll.scroll_vertical = 0
+	var wheel := InputEventMouseButton.new()
+	wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+	wheel.pressed = true
+	wheel.factor = 1.0
+	wheel.position = point
+	wheel.global_position = point
+	viewport.push_input(wheel)
+	var after_wheel := scroll.scroll_vertical
+	scroll.scroll_vertical = 0
+	var swipe := InputEventPanGesture.new()
+	swipe.delta = Vector2(0, 2)
+	swipe.position = point
+	viewport.push_input(swipe)
+	var after_swipe := scroll.scroll_vertical
+	scroll.scroll_vertical = start
+	scroll.gui_input.disconnect(hear)
+	# Nothing reached the list at all: something else is in front of it,
+	# which the button check reports.
+	if not bool(reached[0]) and after_wheel == 0 and after_swipe == 0:
+		return found
+	if after_wheel <= 0:
+		found.append("%s: a mouse wheel doesn't move the list" % _path(scroll))
+	if after_swipe <= 0:
+		found.append("%s: a trackpad swipe doesn't move the list" % _path(scroll))
+	return found
+
+
+static func _fading(control: Control) -> bool:
+	var node: Node = control
+	while node is CanvasItem:
+		if (node as CanvasItem).modulate.a < 0.6 or (node as CanvasItem).self_modulate.a < 0.05 and node == control:
+			return true
+		node = node.get_parent()
+	return false
+
+
+static func _scroller_of(control: Control) -> ScrollContainer:
+	var node := control.get_parent()
+	while node != null:
+		if node is ScrollContainer:
+			return node as ScrollContainer
+		node = node.get_parent()
+	return null
+
+
+static func _button_text(button: BaseButton) -> String:
+	if button is Button and not (button as Button).text.is_empty():
+		return (button as Button).text.left(40)
+	for label in button.find_children("*", "Label", true, false):
+		if not (label as Label).text.is_empty():
+			return (label as Label).text.left(40)
+	return button.name
+
+
+static func _path(node: Node) -> String:
+	if node == null:
+		return "nothing"
+	var names := PackedStringArray()
+	var at := node
+	for depth in 4:
+		if at == null or at is Window:
+			break
+		names.insert(0, str(at.name))
+		at = at.get_parent()
+	return "/".join(names)
+
+
+static func _rect_text(rect: Rect2) -> String:
+	return "%d,%d %dx%d" % [int(rect.position.x), int(rect.position.y), int(rect.size.x), int(rect.size.y)]

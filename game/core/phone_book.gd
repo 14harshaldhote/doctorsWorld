@@ -48,6 +48,7 @@ const ID_CHARS := "abcdefghijklmnopqrstuvwxyz0123456789_#*:-"
 static var _data := {}
 static var _cache_key := ""
 static var _cache: Array = []
+static var _contacts := {}
 ## Bumped by anything that changes what the phone holds.
 static var _version := 0
 
@@ -65,7 +66,11 @@ static func data() -> Dictionary:
 
 
 static func contacts() -> Dictionary:
-	return data().get("contacts", {})
+	if _contacts.is_empty():
+		_contacts = (data().get("contacts", {}) as Dictionary).duplicate()
+		# The after-hours people and the gossip page (AfterHours).
+		_contacts.merge(AfterHours.contacts())
+	return _contacts
 
 
 ## A person, group or page: {name, short, colour, group, about, handle,
@@ -319,10 +324,12 @@ static func items(profile: PlayerProfile) -> Array:
 		return _cache
 	var found: Array = []
 	var source := data()
+	# The after-hours messages join the story's own, filled in for this career.
+	var chats: Array = (source.get("chats", []) as Array) + AfterHours.phone(profile, "chats")
 	var by_id := {}
-	for entry: Dictionary in source.get("chats", []):
+	for entry: Dictionary in chats:
 		by_id[str(entry.get("id", ""))] = entry
-	for entry: Dictionary in source.get("chats", []):
+	for entry: Dictionary in chats:
 		if entry.has("answer_to"):
 			_add_answer(profile, phone, entry, by_id, found)
 			continue
@@ -343,7 +350,10 @@ static func items(profile: PlayerProfile) -> Array:
 		if holds(profile, str(entry.get("when", ""))):
 			_add_call(profile, phone, entry, found)
 	for kind: String in ["feed", "photos", "lab"]:
-		for entry: Dictionary in source.get(kind, []):
+		var entries: Array = source.get(kind, [])
+		if kind == "feed":
+			entries = entries + AfterHours.phone(profile, "feed")
+		for entry: Dictionary in entries:
 			if holds(profile, str(entry.get("when", ""))):
 				found.append(_item(profile, entry, {"feed": "feed", "photos": "photo", "lab": "lab"}[kind]))
 	for entry: Dictionary in phone["kept"]:
@@ -362,8 +372,9 @@ static func items(profile: PlayerProfile) -> Array:
 # replies, calls), the name in the texts, and the counts, trust, experience
 # and wall the made-up messages read. Hashes are cheap next to the rebuild.
 static func _state_key(profile: PlayerProfile) -> String:
-	return "%d|%d|%d|%d|%d|%d|%s|%s|%d|%d|%d|%d|%d|%d" % [profile.get_instance_id(), _version, profile.day,
-		profile.rank(), profile.rank_held, profile.total_xp, profile.name, profile.address_form, profile.flags.hash(),
+	return "%d|%d|%d|%d|%d|%d|%s|%s|%s|%d|%d|%d|%d|%d|%d" % [profile.get_instance_id(), _version, profile.day,
+		profile.rank(), profile.rank_held, profile.total_xp, profile.name, profile.address_form, profile.gender,
+		profile.flags.hash(),
 		profile.counters.hash(), profile.phone.hash(), profile.relationships.hash(), profile.wall.hash(),
 		profile.patients.hash()]
 

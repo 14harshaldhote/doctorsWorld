@@ -10,8 +10,6 @@ extends RefCounted
 ## patient's own recorded voice), "relative" (someone with them) or "kid"
 ## (a child's voice, "boy" or "girl").
 
-## Days before the same moment can come back.
-const MOMENT_REST := 10
 ## How much likelier a breather that remembers something the doctor did is.
 const MEMORY_WEIGHT := 3
 ## Who a relative's line can be recorded in, unless the line says.
@@ -141,13 +139,14 @@ static func fits(id: String, patient: ShiftPatient) -> bool:
 
 
 ## The day's moment: {"id", "patient"} for one that fits someone here (or a
-## colleague's), not had in the last MOMENT_REST days, or {}.
+## colleague's) and that this career has never had, or {}. A moment's words
+## are story, so like every story line they are never heard twice.
 static func pick_moment(rng: SeededRandom, sim: ShiftSim, seen: Dictionary) -> Dictionary:
 	var options := []
 	var ids := moments().keys()
 	ids.sort()
 	for id: String in ids:
-		if seen.has(id) and sim.day - int(seen[id]) < MOMENT_REST:
+		if seen.has(id):
 			continue
 		var entry := moment(id)
 		if sim.day < int(entry.get("from_day", 0)):

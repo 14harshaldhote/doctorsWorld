@@ -39,6 +39,8 @@ func _initialize() -> void:
 	UiKit.inset_override = Vector3(UiKit.px(47), 0, UiKit.px(21)) if _prefix.begins_with("iphone") \
 		else Vector3(0, 0, UiKit.px(20))
 	DirAccess.make_dir_recursive_absolute(_out)
+	# Lists follow a finger the way they do in the game.
+	TouchScroll.watch(self)
 	# The shots are taken on story time, without waiting for voices.
 	Speech.enabled = false
 	# Nothing of the director's comes round by itself except where a shot
@@ -247,6 +249,11 @@ func _ward_shots() -> void:
 		return w.conversation == "raju_arrive" and w.talk_ui.is_choosing(), junior)
 	await _ward_shot("65-bowel", 12, year + ["credit_proof", "raju_first"], "raju_op", func(w: Ward) -> bool:
 		return w.operation != null and w.operation.step == "check" and w.operation.phase == "decide", junior)
+	# The side room: the talk inside it, and the walk up to its door.
+	await _ward_shot("65b-side-room-talk", 12, year + ["mehra_first"], "mehra", func(w: Ward) -> bool:
+		return w.conversation in ["mehra_seen", "mehra_waited"] and w.story.runner.history.size() >= 2 and not w.talk_ui.is_typing(), junior)
+	await _ward_shot("65c-side-room-walk", 12, year + ["mehra_first"], "mehra", func(w: Ward) -> bool:
+		return w.mode == "approach" and Ward.in_side_room(w.player.position), junior)
 	var reviewed := year + ["credit_proof", "raju_first", "op_raju_won", "mehra_charmed", "mehra_home"]
 	await _ward_shot("66-senior-review", 13, reviewed, "review", func(w: Ward) -> bool:
 		return w.conversation == "review_senior" and w.talk_ui.line_text().contains("Senior Resident") and not w.talk_ui.is_typing(),
@@ -1156,10 +1163,18 @@ static func _evening_until(evening: Evening, shot_name: String, condition: Calla
 		evening.ui.finish_typing()
 
 
+## Plays out tonight's after-hours talk, if someone was waiting for the
+## doctor (AfterHours), until the evening's menu is up.
+static func _past_after(evening: Evening, shot_name: String) -> void:
+	if not evening.after.is_empty():
+		_evening_until(evening, shot_name, func() -> bool: return evening.phase == "menu")
+
+
 ## A party on its evening, played on to a moment.
 func _party_shot(shot_name: String, finished: int, flags: Array, moment: Callable, reply: int = 0) -> void:
 	var evening := _evening_after(finished, flags)
 	await _shot(shot_name, evening, func() -> void:
+		_past_after(evening, shot_name)
 		evening.choose("party")
 		_evening_until(evening, shot_name, moment.bind(evening), reply)
 		evening.set_process(false))
@@ -1241,6 +1256,7 @@ func _life_shots() -> void:
 	var dance := _evening_after(13)
 	dance.profile.set_count(Lives.PREFIX + "khan_wedding", 12)
 	await _shot("211-game-dance", dance, func() -> void:
+		_past_after(dance, "211-game-dance")
 		dance.choose("party")
 		_evening_until(dance, "211-game-dance", func() -> bool: return dance.game is DanceGame)
 		var floor_game := dance.game as DanceGame
@@ -1253,6 +1269,14 @@ func _life_shots() -> void:
 		var varun: AvatarRig = e.current_set.actors.get("varun")
 		return varun != null and varun.visible and not e.story.is_walking("varun") and e.ui.is_open() \
 			and e.ui.line_text().length() > 0 and not e.ui.is_typing())
+	# After hours, Day 11: someone is waiting on the terrace when the shift ends.
+	var asked := _evening_after(11)
+	asked.profile.gender = "man"
+	await _shot("212b-after-hours", asked, func() -> void:
+		_evening_until(asked, "212b-after-hours", func() -> bool:
+			return not asked.after.is_empty() and asked.where != "canteen" and asked.ui.is_open() \
+				and asked.ui.line_text().length() > 0 and not asked.ui.is_typing() and asked.story.runner.history.size() >= 2)
+		asked.set_process(false))
 	# Mum on Ward 4, with a steel dabba.
 	var mum := Ward.new(sample_profile_on_ward(10, ["beds_checked", "casualty_intro"]))
 	mum.profile.set_count("hospital_seed", 2026)
@@ -1575,3 +1599,6 @@ func _shot(shot_name: String, node: Node, prepare: Callable = Callable()) -> voi
 	var path := _out.path_join("%s-%s.png" % [_prefix, shot_name])
 	root.get_viewport().get_texture().get_image().save_png(path)
 	print("saved ", path)
+	# Every list showing must scroll under a finger, a wheel and a trackpad.
+	for problem: String in AutoPlayer.audit_scrolls(root):
+		print("SCROLL %s: %s" % [shot_name, problem])

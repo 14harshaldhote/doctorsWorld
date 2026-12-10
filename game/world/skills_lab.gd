@@ -825,6 +825,7 @@ func tap(screen_point: Vector2) -> void:
 		return
 	if view != null:
 		if not view.result_open():
+			view.heard += 1
 			view.world_tap(screen_point)
 		return
 	if mode != "walk" and mode != "approach":
@@ -1122,8 +1123,8 @@ func go_to_task(id: String, seconds: float = 60.0) -> bool:
 
 ## Plays the open task with an AutoPlayer until stop() says so (or it ends
 ## and the score card is up). Returns true if stop() was met.
-func play_task(stop: Callable = Callable(), seconds: float = 120.0) -> bool:
-	var bot := AutoPlayer.new()
+func play_task(stop: Callable = Callable(), seconds: float = 120.0, with_bot: AutoPlayer = null) -> bool:
+	var bot := with_bot if with_bot != null else AutoPlayer.new()
 	var step := 1.0 / 30.0
 	for frame in int(seconds / step):
 		if view == null:

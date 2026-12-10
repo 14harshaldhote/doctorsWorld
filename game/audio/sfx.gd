@@ -4,12 +4,12 @@ extends RefCounted
 ## siren, the pager, button taps, a chime for a job well done, a buzz for a
 ## mistake, the monitor's beep, gas hissing into a keyhole port and a
 ## level-up flourish, the phone ringing and pinging, a goat that wandered
-## into casualty, and a wedding band of a ringtone. No sound files to ship
-## or license. Effects play on the Effects bus, so the Sound effects
+## into casualty, a wedding band of a ringtone, and for Antakshari a
+## clock's tick and a dholak's flourish. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
-	"bleat", "ringtone"]
+	"bleat", "ringtone", "tick", "dholak"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -172,6 +172,33 @@ static func _samples(sound: String) -> PackedFloat32Array:
 					var time := index / rate
 					var drum := sin(TAU * (90.0 if low else 180.0) * time * (1.0 + 0.6 * exp(-time * 30.0)))
 					out[at + index] += (drum * 0.55 + rng.randf_range(-0.15, 0.15)) * exp(-time * (14.0 if low else 26.0))
+		"tick":
+			# A wooden clock's tick: a short knock of two hollow tones.
+			out.resize(int(rate * 0.12))
+			_tone(out, 0, 1850.0, 0.08, 0.32, 70.0, 2)
+			_tone(out, 0, 920.0, 0.1, 0.22, 45.0, 2)
+			for index in int(rate * 0.012):
+				out[index] += rng.randf_range(-0.2, 0.2) * (1.0 - index / (rate * 0.012))
+		"dholak":
+			# Dha, dhin-dhin, DHA: the dholak's flourish at the end of a song,
+			# the low head bending down under the palm, the high head ringing.
+			out.resize(int(rate * 1.1))
+			var hits := [[0.0, true, 0.8], [0.16, false, 0.55], [0.27, false, 0.6], [0.4, true, 1.0]]
+			for hit: Array in hits:
+				var at := int(rate * float(hit[0]))
+				var low := bool(hit[1])
+				var level := float(hit[2])
+				for index in mini(int(rate * 0.6), out.size() - at):
+					var time := index / rate
+					var value := 0.0
+					if low:
+						value = sin(TAU * (95.0 + 60.0 * exp(-time * 18.0)) * time) * exp(-time * 7.0) * 0.8
+					else:
+						value = sin(TAU * 440.0 * time) * exp(-time * 22.0) * 0.45
+						value += sin(TAU * 660.0 * time) * exp(-time * 30.0) * 0.18
+					if index < int(rate * 0.006):
+						value += rng.randf_range(-0.5, 0.5)
+					out[at + index] += value * level * 0.6
 		_:
 			push_error("Unknown sound: %s" % sound)
 			out.resize(1)

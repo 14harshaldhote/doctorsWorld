@@ -42,7 +42,7 @@ var moment_at := -1
 var moment_from := -1
 var moment_until := -1
 ## Moments seen on earlier days: id -> the day (kept by the ward in the
-## profile), so the same one doesn't come back for a while.
+## profile), so none comes back.
 var seen := {}
 ## The career's story flags (the ward passes the profile's own), for lifts
 ## that remember what the doctor did ("if").
@@ -198,7 +198,7 @@ func _maybe_moment(sim: ShiftSim, events: Array[Dictionary]) -> void:
 		for patient in sim.patients:
 			if patient.is_here() and patient.decided() and not _looked.has(patient.id):
 				_looked[patient.id] = true
-				if Feelings.fits("papers", patient) and not _recent("papers", sim.day):
+				if Feelings.fits("papers", patient) and not seen.has("papers"):
 					_fire(sim, events, "papers", patient)
 					return
 	if sim.minute < moment_at:
@@ -216,7 +216,3 @@ func _fire(_sim: ShiftSim, events: Array[Dictionary], id: String, patient: Shift
 	moments += 1
 	moment_at = -1
 	events.append({"kind": "moment", "moment": id, "patient": patient, "text": Feelings.moment_title(id)})
-
-
-func _recent(id: String, day: int) -> bool:
-	return seen.has(id) and day - int(seen[id]) < Feelings.MOMENT_REST

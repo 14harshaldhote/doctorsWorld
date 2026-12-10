@@ -337,7 +337,9 @@ func test_a_late_arrival_is_further_along() -> void:
 	expect(patient != null, "appendicitis sometimes arrives late")
 	if patient == null:
 		return
-	expect(str(patient.condition["answers"]["pain"]).ends_with(str(late["answers"]["pain"])), "they say how it's spread")
+	var version := PatientMaker.version_of(patient, base)
+	var told: Dictionary = late if version == 0 else (base["versions"][version - 1] as Dictionary)["late"]
+	expect(str(patient.condition["answers"]["pain"]).ends_with(str(told["answers"]["pain"])), "they say how it's spread")
 	expect_equal(str(patient.condition["exam"]), str(late["exam"]))
 	expect_equal(str(patient.condition["results"]["usg"]), str(late["results"]["usg"]), "the scan shows it burst")
 	expect(patient.severity >= float(late["start"][0]), "and they start sicker")
@@ -788,3 +790,44 @@ func test_news_while_the_card_is_up_shows_beside_it() -> void:
 		expect(absf(centred.get_center().x - screen.size.x * 0.5) < 2.0, "%s: back in the middle once it closes" % size)
 		ward.queue_free()
 	tree.root.size = Vector2i(1688, 780)
+
+
+func test_every_illness_is_told_three_ways_with_the_same_medicine() -> void:
+	for id: String in Conditions.ids():
+		var base := Conditions.get_condition(id)
+		var versions: Array = base.get("versions", [])
+		expect_equal(versions.size(), 2, "%s has two more ways to be told" % id)
+		var seen := {}
+		for answer: Variant in (base["answers"] as Dictionary).values():
+			seen[str(answer)] = true
+		for told: Dictionary in versions:
+			expect_equal((told["answers"] as Dictionary).keys().size(), (base["answers"] as Dictionary).keys().size(),
+				"%s: a version answers the same questions" % id)
+			for question: String in base["answers"]:
+				var answer := str((told["answers"] as Dictionary).get(question, ""))
+				expect(not answer.is_empty(), "%s: a version answers %s" % [id, question])
+				expect(not seen.has(answer), "%s: %s is said twice" % [id, answer])
+				seen[answer] = true
+			var late: Dictionary = (base.get("late", {}) as Dictionary).get("answers", {})
+			expect_equal(((told.get("late", {}) as Dictionary).get("answers", {}) as Dictionary).keys().size(), late.keys().size(),
+				"%s: arriving late, a version says what the late words say, in its own" % id)
+			for key: String in told:
+				expect(key in ["answers", "late", "exam", "board"], "%s: a version only changes words (%s)" % [id, key])
+
+
+func test_patients_with_the_same_illness_tell_it_different_ways() -> void:
+	var sim := ShiftSim.new(12, 8 * 60, 1.0)
+	var told := {}
+	for index in 60:
+		var patient := _made(sim, "renal_colic", func(_made_one: ShiftPatient) -> bool: return true)
+		if patient == null:
+			continue
+		var base := Conditions.get_condition("renal_colic")
+		var version := PatientMaker.version_of(patient, base)
+		told[version] = true
+		var expected: Dictionary = base["answers"] if version == 0 else base["versions"][version - 1]["answers"]
+		expect(str(patient.condition["answers"]["when"]) == str(expected["when"]), "they tell the version picked for them")
+		if patient.extra.is_empty() and patient.stage == "early":
+			expect_equal(patient.condition["results"], base["results"], "the tests show the same illness whatever they say")
+		expect(not patient.condition.has("versions"), "the case keeps no copy of the versions")
+	expect_equal(told.size(), 3, "all three ways come up")

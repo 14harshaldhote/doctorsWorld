@@ -7,6 +7,7 @@
 	"worst_sleep": 4.0,
 	"hungry_sleep": 0.5,
 	"home_every": 4,
+	"quiet_call": "Thirty minutes with home. Everybody talked at once, nobody said anything new, and Mum still made you show her what you ate. That's the job too.",
 	"activities": {
 		"party": {"minutes": 0},
 		"canteen": {"title": "Chai in the canteen", "sub": "Mani's chai, whoever's on late, and the gossip", "minutes": 40},
@@ -157,31 +158,84 @@
 		"pt_sangeet_left": ["23:30 · Casualty", "One fish bone, one tonsil, one influencer who films the forceps. He tags the hospital. Malhotra is thrilled."]
 	},
 	"antakshari": {
+		"_about": "Every song is Riverside's own: our own words, sung by the people at the party over the game's own dholak (assets/music/song_antakshari.ogg, made by tools/make_music.py), so no film song and nobody's music. Each side has its own book; a song's words start with its title.",
 		"rounds": 8,
 		"seconds": 8.0,
 		"miss": 0.25,
-		"titles": [
-			"Aankhon Mein Saline", "Ambulance Wali Raat", "Aaja Mere OPD", "Aadhi Raat Ka Ward",
-			"Bechari Night Shift", "Bas Ek Chai", "Bulbul Ka Bypass", "Bina Bleep Ke Raat",
-			"Chai Ke Bahane", "Chalo Canteen", "Chhota Sa Drip",
-			"Dil Mera Pager", "Do Pal Ka Breakfast", "Dhak Dhak Monitor", "Dawa Ki Dukaan",
-			"Ek Pyaali Chai", "Emergency Mein Milna", "Ek Raat Ka Rota",
-			"Gulabi Gloves", "Gol Gol Goli", "Gale Mein Stethoscope",
-			"Haath Dho Le Re", "Hum Tum Aur Swab", "Hawa Mein Oxygen",
-			"Ishq Ka Injection", "Itni Si Shift", "Intezaar OPD Ka",
-			"Jab Bleep Baje", "Jhoomo Night Duty", "Jaldi Aao Doctor",
-			"Khushi Ke Stitches", "Kahin Door Ka Rota", "Kya Hua Plaster",
-			"Lambi Shift Ka Gaana", "Labon Pe Mask", "Lo Aa Gayi Report",
-			"Masala Chai Tera Pyaar", "Mohabbat Aur Mop", "Meri Neend Kahan",
-			"Neend Na Aaye Ward Mein", "Nabz Dekho Na", "Naya Naya Intern",
-			"OT Mein Dil Lagaa", "Oxygen Wali Saans",
-			"Pyaar Ka Pulse", "Pehli Baar Suture", "Pagal Pager",
-			"Raat Bhar Rounds", "Rimjhim Saline", "Rota Ka Raja",
-			"Saanson Ka Monitor", "Sunday Bhi Duty", "Sister Ki Diary",
-			"Tere Bina OT Soona", "Thoda Sa Tetanus", "Tum Aur Teen Taanke",
-			"Udaas Ambulance", "Uff Yeh Rota",
-			"Yaadon Ka X-ray", "Yeh Shift Na Hoti", "Yaar Mera Ward Boy"
-		]
+		"doctors": [
+			{"title": "Always On Call", "words": "Always on call, always on call. My phone has a life. I have none at all."},
+			{"title": "Bleep At Three", "words": "Bleep at three, bleep at four. A bleep for a patient who isn't even on my floor."},
+			{"title": "Coffee Is A Food Group", "words": "Coffee is a food group, biscuits are a meal. Sleep is a rumour. None of this is real."},
+			{"title": "Discharge Me Instead", "words": "Discharge me instead, I'm the one who's unwell. Twelve hours of rounds and that canteen smell."},
+			{"title": "Eight Hour Shift", "words": "Eight hour shift, they told us. Ha! It started on Tuesday. It's Thursday now, yaar."},
+			{"title": "Fasting Since Midnight", "words": "Fasting since midnight, said bed number four. Then I found the samosa he hid in the drawer."},
+			{"title": "Google Says It's Cancer", "words": "Google says it's cancer, uncle says it's gas. I studied for seven years. Google didn't even pass."},
+			{"title": "Handwriting Of Love", "words": "Handwriting of love, nobody can read. The chemist gave cough syrup for a broken knee."},
+			{"title": "I Am Not Tired", "words": "I am not tired, I am perfectly fine. I just put my coffee in the sharps bin. Twice."},
+			{"title": "Just A Small Prick", "words": "Just a small prick, I promised with a smile. He's crying in the corridor. He'll be there a while."},
+			{"title": "Locum On Sunday", "words": "Locum on Sunday, the money is good. My mother has stopped asking if I eat food."},
+			{"title": "Mummy Wants A Doctor", "words": "Mummy wants a doctor, Mummy got her wish. Now I eat my dinner off a kidney dish."},
+			{"title": "Nobody Reads The Notes", "words": "Nobody reads the notes, I write them anyway. Three pages of poetry, binned the same day."},
+			{"title": "On Call On My Birthday", "words": "On call on my birthday, the cake has gone cold. They lit the candles at six. It's ten now. I'm old."},
+			{"title": "Pager In My Pocket", "words": "Pager in my pocket, buzzing like a bee. Ninety-nine pages, and every one is for me."},
+			{"title": "Rounds At Seven", "words": "Rounds at seven, sharp, the consultant said. He came at nine fifteen with jam on his bread."},
+			{"title": "Stethoscope Necklace", "words": "Stethoscope necklace, worn for the photo. Never been used. Looks very pro, though."},
+			{"title": "Twelve Missed Calls", "words": "Twelve missed calls from Mummy, and one from the ward. I called back the ward first. Now Mummy's gone to war."},
+			{"title": "Unpaid And Unslept", "words": "Unpaid and unslept, but my parents are proud. They tell the whole colony. Loud. Very loud."},
+			{"title": "Vending Machine Dinner", "words": "Vending machine dinner, a biscuit and a prayer. I ate it on the stairs, because nobody gave me a chair."},
+			{"title": "Wash Your Hands, Uncle", "words": "Wash your hands, uncle, not only your face. He said, beta, germs don't come to a nice place."},
+			{"title": "X-ray Of My Heart", "words": "X-ray of my heart, the radiologist said. No fractures, no feelings. Just paperwork instead."},
+			{"title": "Yes Sir, Right Away", "words": "Yes sir, right away, I said with a smile. I didn't understand a word. I've been nodding for a while."}
+		],
+		"nurses": [
+			{"title": "Arre Doctor Saab", "words": "Arre doctor saab, you've written it wrong. Ten milligrams, not ten grams. We knew all along."},
+			{"title": "Bring Your Own Pen", "words": "Bring your own pen, doctor, I'm not a shop. I've lent you nine this month. Today it stops."},
+			{"title": "Cannula Queen", "words": "Cannula queen, that's what they call me. The doctor tried six times. I did it in one. For free."},
+			{"title": "Don't Say It's Quiet", "words": "Don't say it's quiet, never say the word. Ten ambulances heard you. Every one of them heard."},
+			{"title": "Eleven Signatures", "words": "Eleven signatures, the doctor forgot. I chased him through three wards. He was eating. A lot."},
+			{"title": "Five Minutes, He Said", "words": "Five minutes, he said, I'll be there in five. That was in October. He's late, but alive."},
+			{"title": "Gloves Are Not Free", "words": "Gloves are not free, doctor, that box was the last. You went through forty pairs like a fashion show cast."},
+			{"title": "Handover At Eight", "words": "Handover at eight, the doctor came at ten. He asked me what happened. I told him. Again."},
+			{"title": "Ice Pack For My Feet", "words": "Ice pack for my feet, and a chair for my back. Twelve hours walking. The doctor sat on my snack."},
+			{"title": "Junior Doctor Panic", "words": "Junior doctor panic at two in the night. The monitor is beeping. It's unplugged. All right."},
+			{"title": "Keep Your Coffee Off My Chart", "words": "Keep your coffee off my chart, that ring is not a dose. Pharmacy rang to ask me. I said, the doctor knows."},
+			{"title": "Label The Sample", "words": "Label the sample, doctor, write the name. The lab got six tubes called blood. Now who do we blame?"},
+			{"title": "My Shift Ended Hours Ago", "words": "My shift ended hours ago, I'm still on the ward. The doctor said, one quick thing. That was two hours back. Lord."},
+			{"title": "Naya Naya Intern", "words": "Naya naya intern, stethoscope so shiny. Fainted at a cannula. The needle was tiny."},
+			{"title": "One More Admission", "words": "One more admission, at a quarter to eight. Every doctor's favourite way to make me late."},
+			{"title": "Paging Doctor Nobody", "words": "Paging Doctor Nobody, he's never around. We found him in the canteen, asleep on the ground."},
+			{"title": "Quick Question, Sister", "words": "Quick question, sister, he says every hour. Forty quick questions. I still haven't had a shower."},
+			{"title": "Round And Round The Ward", "words": "Round and round the ward, looking for the loo. Doctor, it's the door that says Toilet. In blue."},
+			{"title": "Sign Here, Doctor", "words": "Sign here, doctor, and here, and here, and here. You signed my leave form too. Thank you. See you next year."},
+			{"title": "Two Sugars For The Consultant", "words": "Two sugars for the consultant, none for me. He takes all the credit. I take the BP."},
+			{"title": "Uncle In Bed Two", "words": "Uncle in bed two wants to talk to the boss. The boss is a nurse. Now uncle is cross."},
+			{"title": "Very Important Patient", "words": "Very important patient, with a very loud son. He's googled the whole hospital. We are not having fun."},
+			{"title": "Who Wrote This Drug Chart", "words": "Who wrote this drug chart, was it a cat? Is this morphine or Mumbai? Doctor, answer that."},
+			{"title": "You Said You'd Come Back", "words": "You said you'd come back, doctor, in a while. It's been two shifts. The patient grew a beard. Smile."},
+			{"title": "Zero Thank Yous", "words": "Zero thank yous, and a hundred demands. And a doctor who takes the credit for my hands."}
+		],
+		"lines": {
+			"grace": {
+				"wrong_letter": ["Wrong letter, Doctor. I'm writing that down. In red.", "That doesn't start with the letter. Seven years of college, and the alphabet beat you.", "Wrong letter. Even the drip stand knows that one.", "Wrong letter. I've seen better spelling on a discharge summary, and that's saying something.", "That's not the letter, Doctor. The nurses accept your donation of one point.", "Wrong letter. Somewhere, your school teacher just felt a chill.", "Not that letter. Read the board, Doctor. It's the big one in the middle."],
+				"repeat": ["We've heard that one already. Tonight. You were there.", "Sung already. Repeating yourself is for drug charts, Doctor. And even there, I'd rather you didn't.", "That one's gone. No repeats. The rules are on the wall. I wrote them.", "Already sung. We remember, Doctor. Nurses remember everything. Ask any surgeon.", "That one's been sung. Twice now, if you count the one in your head.", "A repeat. In this game, like on a drug chart, twice is a mistake.", "We had that one. Fresh songs only, Doctor. This isn't the canteen dal."],
+				"time": ["Time. The silence was lovely, though.", "Time's up. I've had faster answers from patients under anaesthesia.", "Time. We'll take that as a no.", "Time. I could hear you thinking. It wasn't loud.", "Time's up. The kettle boils faster, and it's older than you.", "Time. Take a deep breath. Then take the loss.", "And time. Silence is golden. Points are better."],
+				"doctors_sang": ["Fine. That counts. Don't smile about it.", "Hm. Not bad. Not good either. But not bad.", "That was nearly a tune. Nearly.", "Hm. That counts. I'll pretend I didn't tap my foot.", "Acceptable. Like your discharge summaries. Just about.", "Fine. A point. The ward will never hear of this.", "That was in tune. Mostly. Fine."]
+			},
+			"priya": {
+				"wrong_letter": ["Wrong letter! Oh my God, wrong letter! Somebody screenshot this.", "That's not even the right letter, yaar. Did you learn the alphabet from a prescription?", "Wrong letter. It's okay. It's not okay. Point to us.", "Wrong letter! I'm framing this. Next to the duty roster.", "That's not the letter, Doctor. It's not even the letter's neighbour.", "Wrong! The letter was right there. It was waving at you.", "Wrong letter, yaar. My ammumma would have got that one, and she hasn't heard a new song since 1975."],
+				"repeat": ["Already sung! You're recycling, Doctor. Very eco-friendly. Still a point to us.", "That one's done. No repeats. We're not a radio station.", "Sung already, na. Were you even listening, or just pretending, like on rounds?", "Repeat! Doctor, we heard it the first time. We clapped. Don't push your luck.", "Already done, na. The same song twice gets you an encore, not a point.", "Sung! You're like the hospital WhatsApp group. Same thing, again and again.", "That one's taken. Recycled songs, recycled jokes. Classic doctor."],
+				"time": ["Time! Wow. The suspense. Point to us.", "Time's up. Blink twice if you need help.", "And that's time. You looked so confident, too.", "Time! That was the longest eight seconds of my life, and I do night shifts.", "Time's up. The nurses thank you for your silent contribution.", "Time! You froze like the hospital Wi-Fi.", "And time. Should I call the crash team, or just take the point?"],
+				"doctors_sang": ["Okay, okay. That one was actually good. I hate it.", "Fine, that counts. Don't let it go to your head. It's big enough already.", "Not bad, Doctor! Who knew you had a voice, and not just a pager?", "Okay, that was good. I'm only saying it once. Tonight. Ever.", "Fine, fine. One point. Don't do the dance.", "Wow, Doctor. A voice and a stethoscope. Some people get everything.", "Not bad! I'm still going to tell everyone you were off-key."]
+			},
+			"khan": {
+				"nurses_blank": ["They've gone quiet. Write down the date. Nurses, speechless.", "Nothing? From the nurses? Give me a moment to enjoy this.", "Blank. I've seen that look before. Usually just before I put someone to sleep.", "Silence. From nurses. I'm going to need this in writing.", "Nothing? I've had chattier patients with a tube down their throat.", "Blank. Quick, somebody check their pulse. Joking. Mostly.", "No song. The terrace has never been this quiet. I could get used to it."],
+				"nurses_sang": ["That was very loud. I'm not saying it was good. It was loud.", "Fine. They can sing. They can't read our handwriting, but they can sing.", "Hm. I give it a seven. For volume.", "Loud and proud. Mostly loud.", "Fine. A point. My ears would like a word, though.", "That was a song. I checked. It had words and everything.", "Hm. Eight out of ten. Two off for the shouting."]
+			},
+			"zoya": {
+				"nurses_blank": ["They've got nothing! Oh, this is going in the group chat.", "Blank! The nurses are buffering. Love that for us.", "No song? Doctors' team, main character energy. Let's go.", "Nothing! The nurses have left the chat.", "Blank! I'm screenshotting this silence. It's iconic.", "No song? Oh, the doctors are so back.", "They're stuck! This is literally the best day of my internship."],
+				"nurses_sang": ["Okay, that was a vibe. A loud vibe. But a vibe.", "Rude. Catchy. But rude.", "Are we allowed to clap for the enemy? I'm clapping a little.", "Okay, that slapped. I'm not supposed to say that. It slapped.", "Ugh, that was good. Why was that good?", "Fine. Point to them. I'm adding it to my playlist, and I'm furious about it.", "That was so loud my phone thought it was a fire alarm."]
+			}
+		}
 	},
 	"speeches": {
 		"grace_toast": {

@@ -9,7 +9,7 @@ extends RefCounted
 const FOLDER := "res://story"
 ## Story files that hold rules and data, not conversations.
 const RULE_BOOKS := ["cast.json", "phone.json", "patients.json", "mistakes.json", "feelings.json", "songs.json", "arcs.json",
-	"life.json"]
+	"life.json", "nights.json", "after_hours.json"]
 
 static var _cache := {}
 
@@ -48,13 +48,25 @@ static func chapter_names() -> PackedStringArray:
 
 ## Every line spoken in the conversations, by who says it: {who, text},
 ## where "you" is the player (their lines and the replies they can pick).
-## Text still holds {called} and the like.
+## Text still holds {called} and the like. The after-hours talks are in
+## twice, once for each side of the story (AfterHours), with their people
+## and words filled in.
 static func spoken_lines() -> Array[Dictionary]:
 	var lines: Array[Dictionary] = []
 	for chapter_name in chapter_names():
 		var book := chapter(chapter_name)
 		for id: String in book:
 			_collect_lines(book[id], lines)
+	var seen := {}
+	var both: Dictionary = AfterHours.every_talk()
+	for on_side: String in both:
+		var found: Array[Dictionary] = []
+		_collect_lines(both[on_side], found)
+		for line: Dictionary in found:
+			var key := "%s|%s" % [line["who"], line["text"]]
+			if not seen.has(key):
+				seen[key] = true
+				lines.append(line)
 	return lines
 
 

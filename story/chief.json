@@ -11,11 +11,35 @@
 			"if": "cb_yesterday_lost",
 			"then": [
 				{
-					"say": "grace",
-					"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "I heard about yesterday. Thirty-one years I've lost patients on this ward. It never gets lighter. Your arms just get stronger.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Yesterday's name is on the wall now. Read it once. Then come and work. That's how we carry them here.",
+								"mood": "calm",
+								"gesture": "hold",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -23,11 +47,35 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "grace",
-					"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Another nurse gave notice. She cried while she did it. Then she asked if she could keep her badge.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "We're short again. I've asked the retired sisters to come back for a week. Two said yes. One said, Grace, are you mad.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -35,11 +83,35 @@
 					"if": "money_low",
 					"then": [
 						{
-							"say": "grace",
-							"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
-							"mood": "tired",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "grace",
+										"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Mr. Malhotra wants to know if we really need two kinds of gloves. Yes, Chief. Yes, we do.",
+										"mood": "angry",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
@@ -47,11 +119,35 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "grace",
-									"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
-									"mood": "worried",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "grace",
+												"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
+												"mood": "worried",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "A man filmed the waiting hall on his phone and posted it with sad music. Forty thousand views. The music was very sad.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "Three complaints at the front desk before seven. One about the parking, two about me. I've taken those as compliments.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							],
 							"else": [
@@ -59,11 +155,35 @@
 									"if": "staff_high&public_high",
 									"then": [
 										{
-											"say": "grace",
-											"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
+											"one_of": [
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses have asked to stay on your team next month. All of them. I've never seen that. Don't make it weird.",
+														"mood": "happy",
+														"gesture": "wag",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "A family from bed nine brought sweets for the whole ward. We're out of boxes. That's how you know it's a good week.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												]
+											]
 										}
 									]
 								}
@@ -77,11 +197,26 @@
 			"if": "report_today",
 			"then": [
 				{
-					"say": "grace",
-					"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
-					"mood": "focused",
-					"gesture": "wag",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
+								"mood": "focused",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Board report at five, Chief. Mrs. Rajan's rung twice already to ask if the numbers are coming. They're coming. Slowly.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -99,11 +234,25 @@
 			"to": "you"
 		},
 		{
-			"say": "grace",
-			"text": "She told the ambulance she'd only see the doctor who held her hand. The crew asked me who that was. I said, the Chief.",
-			"mood": "happy",
-			"gesture": "chest",
-			"to": "you"
+			"if": "banerjee_sat",
+			"then": [
+				{
+					"say": "grace",
+					"text": "She told the ambulance she'd only see the doctor who held her hand. The crew asked me who that was. I said, the Chief.",
+					"mood": "happy",
+					"gesture": "chest",
+					"to": "you"
+				}
+			],
+			"else": [
+				{
+					"say": "grace",
+					"text": "She told the ambulance she'd only see the doctor who checked her oxygen at two in the morning. The crew asked me who that was. I said, the Chief.",
+					"mood": "happy",
+					"gesture": "chest",
+					"to": "you"
+				}
+			]
 		},
 		{
 			"choose": [
@@ -285,11 +434,25 @@
 			"to": "you"
 		},
 		{
-			"say": "banerjee",
-			"text": "Hold my hand while they numb it? Like last time?",
-			"mood": "worried",
-			"head": "tilt",
-			"to": "you"
+			"if": "banerjee_sat",
+			"then": [
+				{
+					"say": "banerjee",
+					"text": "Hold my hand while they numb it? Like last time?",
+					"mood": "worried",
+					"head": "tilt",
+					"to": "you"
+				}
+			],
+			"else": [
+				{
+					"say": "banerjee",
+					"text": "Hold my hand while they numb it? Last time you only held my oxygen probe.",
+					"mood": "worried",
+					"head": "tilt",
+					"to": "you"
+				}
+			]
 		},
 		{
 			"choose": [
@@ -522,11 +685,35 @@
 			"if": "cb_yesterday_lost",
 			"then": [
 				{
-					"say": "grace",
-					"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "I heard about yesterday. Thirty-one years I've lost patients on this ward. It never gets lighter. Your arms just get stronger.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Yesterday's name is on the wall now. Read it once. Then come and work. That's how we carry them here.",
+								"mood": "calm",
+								"gesture": "hold",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -534,11 +721,35 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "grace",
-					"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Another nurse gave notice. She cried while she did it. Then she asked if she could keep her badge.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "We're short again. I've asked the retired sisters to come back for a week. Two said yes. One said, Grace, are you mad.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -546,11 +757,35 @@
 					"if": "money_low",
 					"then": [
 						{
-							"say": "grace",
-							"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
-							"mood": "tired",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "grace",
+										"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Mr. Malhotra wants to know if we really need two kinds of gloves. Yes, Chief. Yes, we do.",
+										"mood": "angry",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
@@ -558,11 +793,35 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "grace",
-									"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
-									"mood": "worried",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "grace",
+												"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
+												"mood": "worried",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "A man filmed the waiting hall on his phone and posted it with sad music. Forty thousand views. The music was very sad.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "Three complaints at the front desk before seven. One about the parking, two about me. I've taken those as compliments.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							],
 							"else": [
@@ -570,11 +829,35 @@
 									"if": "staff_high&public_high",
 									"then": [
 										{
-											"say": "grace",
-											"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
+											"one_of": [
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses have asked to stay on your team next month. All of them. I've never seen that. Don't make it weird.",
+														"mood": "happy",
+														"gesture": "wag",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "A family from bed nine brought sweets for the whole ward. We're out of boxes. That's how you know it's a good week.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												]
+											]
 										}
 									]
 								}
@@ -588,11 +871,26 @@
 			"if": "report_today",
 			"then": [
 				{
-					"say": "grace",
-					"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
-					"mood": "focused",
-					"gesture": "wag",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
+								"mood": "focused",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Board report at five, Chief. Mrs. Rajan's rung twice already to ask if the numbers are coming. They're coming. Slowly.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -1063,11 +1361,35 @@
 			"if": "cb_yesterday_lost",
 			"then": [
 				{
-					"say": "grace",
-					"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "I heard about yesterday. Thirty-one years I've lost patients on this ward. It never gets lighter. Your arms just get stronger.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Yesterday's name is on the wall now. Read it once. Then come and work. That's how we carry them here.",
+								"mood": "calm",
+								"gesture": "hold",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -1075,11 +1397,35 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "grace",
-					"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Another nurse gave notice. She cried while she did it. Then she asked if she could keep her badge.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "We're short again. I've asked the retired sisters to come back for a week. Two said yes. One said, Grace, are you mad.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -1087,11 +1433,35 @@
 					"if": "money_low",
 					"then": [
 						{
-							"say": "grace",
-							"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
-							"mood": "tired",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "grace",
+										"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Mr. Malhotra wants to know if we really need two kinds of gloves. Yes, Chief. Yes, we do.",
+										"mood": "angry",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
@@ -1099,11 +1469,35 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "grace",
-									"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
-									"mood": "worried",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "grace",
+												"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
+												"mood": "worried",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "A man filmed the waiting hall on his phone and posted it with sad music. Forty thousand views. The music was very sad.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "Three complaints at the front desk before seven. One about the parking, two about me. I've taken those as compliments.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							],
 							"else": [
@@ -1111,11 +1505,35 @@
 									"if": "staff_high&public_high",
 									"then": [
 										{
-											"say": "grace",
-											"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
+											"one_of": [
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses have asked to stay on your team next month. All of them. I've never seen that. Don't make it weird.",
+														"mood": "happy",
+														"gesture": "wag",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "A family from bed nine brought sweets for the whole ward. We're out of boxes. That's how you know it's a good week.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												]
+											]
 										}
 									]
 								}
@@ -1129,11 +1547,26 @@
 			"if": "report_today",
 			"then": [
 				{
-					"say": "grace",
-					"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
-					"mood": "focused",
-					"gesture": "wag",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
+								"mood": "focused",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Board report at five, Chief. Mrs. Rajan's rung twice already to ask if the numbers are coming. They're coming. Slowly.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -1146,7 +1579,7 @@
 		},
 		{
 			"say": "iyer",
-			"text": "A lump in his groin that goes back in when he lies down. Since he lifted the new instrument trays last week. Except this morning, it won't go back.",
+			"text": "A lump in his groin. Six months it's gone back in when he lies down, and he told nobody, obviously. Since last night, it won't go back.",
 			"mood": "focused",
 			"gesture": "hold",
 			"to": "you"
@@ -1460,11 +1893,35 @@
 			"if": "chief_rota_gap",
 			"then": [
 				{
-					"say": "priya",
-					"text": "Somebody's got nobody tonight, Chief. So I'll stay till midnight and cover them myself. Again. Love that for me.",
-					"mood": "tired",
-					"gesture": "fold_arms",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "priya",
+								"text": "Somebody's got nobody tonight, Chief. So I'll stay till midnight and cover them myself. Again. Love that for me.",
+								"mood": "tired",
+								"gesture": "fold_arms",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "priya",
+								"text": "Someone's on their own tonight, Chief. I'll be the someone. My mother asked what I do for fun. I said this.",
+								"mood": "tired",
+								"gesture": "fold_arms",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "priya",
+								"text": "There's a hole in it. I'll fill it with me. Again. At this point the rota could just say Priya, with an arrow.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -1472,20 +1929,77 @@
 					"if": "chief_rota_right",
 					"then": [
 						{
-							"say": "priya",
-							"text": "That holds. Every bed has a name, and nobody's carrying more than they can. I'll sign it.",
-							"mood": "happy",
-							"head": "nod",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "priya",
+										"text": "That holds. Every bed has a name, and nobody's carrying more than they can. I'll sign it.",
+										"mood": "happy",
+										"head": "nod",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "That holds. Nobody doubled up, nobody alone. I'm framing this one and hanging it next to Grace's.",
+										"mood": "happy",
+										"head": "nod",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "Clean. Every bed, a name. Every name, a break. Lata saw it and asked if she's being fired. That's how rare this is.",
+										"mood": "happy",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "Signed, and it holds. If anyone complains, I'll show them this and walk away. Very slowly.",
+										"mood": "happy",
+										"gesture": "point",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
 						{
-							"say": "priya",
-							"text": "Signed. It'll do. But someone's carrying more than they should, and they'll feel it at four in the morning.",
-							"mood": "calm",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "priya",
+										"text": "Signed. It'll do. But someone's carrying more than they should, and they'll feel it at four in the morning.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "It'll do. Someone's carrying two heavy beds tonight. They won't say a word. They'll just look at me tomorrow.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "Signed. It works on paper. Paper doesn't do four in the morning.",
+										"mood": "calm",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								]
+							]
 						}
 					]
 				}
@@ -1495,11 +2009,26 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "priya",
-					"text": "We can't keep doing this, Chief. We need more nurses, not cleverer rotas.",
-					"mood": "focused",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "priya",
+								"text": "We can't keep doing this, Chief. We need more nurses, not cleverer rotas.",
+								"mood": "focused",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "priya",
+								"text": "Another nurse asked me about CarePlus today. I said the pay's better and the bosses are worse. She's still thinking about it, Chief.",
+								"mood": "worried",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		}
@@ -1620,11 +2149,35 @@
 			"if": "cb_yesterday_lost",
 			"then": [
 				{
-					"say": "grace",
-					"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "I heard about yesterday. Thirty-one years I've lost patients on this ward. It never gets lighter. Your arms just get stronger.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Yesterday's name is on the wall now. Read it once. Then come and work. That's how we carry them here.",
+								"mood": "calm",
+								"gesture": "hold",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -1632,11 +2185,35 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "grace",
-					"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Another nurse gave notice. She cried while she did it. Then she asked if she could keep her badge.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "We're short again. I've asked the retired sisters to come back for a week. Two said yes. One said, Grace, are you mad.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -1644,11 +2221,35 @@
 					"if": "money_low",
 					"then": [
 						{
-							"say": "grace",
-							"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
-							"mood": "tired",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "grace",
+										"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Mr. Malhotra wants to know if we really need two kinds of gloves. Yes, Chief. Yes, we do.",
+										"mood": "angry",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
@@ -1656,11 +2257,35 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "grace",
-									"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
-									"mood": "worried",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "grace",
+												"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
+												"mood": "worried",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "A man filmed the waiting hall on his phone and posted it with sad music. Forty thousand views. The music was very sad.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "Three complaints at the front desk before seven. One about the parking, two about me. I've taken those as compliments.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							],
 							"else": [
@@ -1668,11 +2293,35 @@
 									"if": "staff_high&public_high",
 									"then": [
 										{
-											"say": "grace",
-											"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
+											"one_of": [
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses have asked to stay on your team next month. All of them. I've never seen that. Don't make it weird.",
+														"mood": "happy",
+														"gesture": "wag",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "A family from bed nine brought sweets for the whole ward. We're out of boxes. That's how you know it's a good week.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												]
+											]
 										}
 									]
 								}
@@ -1686,11 +2335,26 @@
 			"if": "report_today",
 			"then": [
 				{
-					"say": "grace",
-					"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
-					"mood": "focused",
-					"gesture": "wag",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
+								"mood": "focused",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Board report at five, Chief. Mrs. Rajan's rung twice already to ask if the numbers are coming. They're coming. Slowly.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -1754,11 +2418,35 @@
 			"if": "chief_triage_under",
 			"then": [
 				{
-					"say": "priya",
-					"text": "One you tagged to wait went grey on the trolley, Chief. Dr. Iyer pulled them forward. They'll live. Just.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "priya",
+								"text": "One you tagged to wait went grey on the trolley, Chief. Dr. Iyer pulled them forward. They'll live. Just.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "priya",
+								"text": "One you sent to wait was bleeding inside. The bay sister caught it. Next time, check the quiet ones twice.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "priya",
+								"text": "A green went grey, Chief. He walked in, and then he couldn't. They've got him now. That was close.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -1766,20 +2454,77 @@
 					"if": "chief_triage_right",
 					"then": [
 						{
-							"say": "priya",
-							"text": "Every tag right. The trauma bay says it's the calmest crash they've ever had.",
-							"mood": "happy",
-							"head": "nod",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "priya",
+										"text": "Every tag right. The trauma bay says it's the calmest crash they've ever had.",
+										"mood": "happy",
+										"head": "nod",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "Every tag right. The bay sister asked who did the tags. I said the Chief. She said, obviously.",
+										"mood": "happy",
+										"head": "nod",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "All right. Not one bed wasted, not one patient missed. Dr. Khan nodded at me. She's never nodded at me.",
+										"mood": "happy",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "Every tag right. Even the man shouting the loudest, who was fine. He's still shouting. He's still fine.",
+										"mood": "happy",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
 						{
-							"say": "priya",
-							"text": "Sent in. Dr. Iyer will check the tags again inside. Some of them were... generous.",
-							"mood": "calm",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "priya",
+										"text": "Sent in. Dr. Iyer will check the tags again inside. Some of them were... generous.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "Sent in. A few of your yellows were really greens. They're very happy about the upgrade.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "priya",
+										"text": "Done. Some tags were a bit worried for them. Better worried than sorry, but the bay's full of people who could have waited.",
+										"mood": "calm",
+										"gesture": "open_hands",
+										"to": "you"
+									}
+								]
+							]
 						}
 					]
 				}
@@ -1799,7 +2544,7 @@
 			"then": [
 				{
 					"say": "salim",
-					"text": "You stopped the bleeding in my leg. Pooja was seven. She drew you a picture. Purple, with a stethoscope.",
+					"text": "You stopped the bleeding in my leg. Pooja was nine. She drew you a picture. Purple, with a stethoscope.",
 					"mood": "calm",
 					"gesture": "chest",
 					"to": "you"
@@ -2157,11 +2902,35 @@
 			"if": "cb_yesterday_lost",
 			"then": [
 				{
-					"say": "grace",
-					"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "I heard about yesterday. Thirty-one years I've lost patients on this ward. It never gets lighter. Your arms just get stronger.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Yesterday's name is on the wall now. Read it once. Then come and work. That's how we carry them here.",
+								"mood": "calm",
+								"gesture": "hold",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -2169,11 +2938,35 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "grace",
-					"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Another nurse gave notice. She cried while she did it. Then she asked if she could keep her badge.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "We're short again. I've asked the retired sisters to come back for a week. Two said yes. One said, Grace, are you mad.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -2181,11 +2974,35 @@
 					"if": "money_low",
 					"then": [
 						{
-							"say": "grace",
-							"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
-							"mood": "tired",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "grace",
+										"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Mr. Malhotra wants to know if we really need two kinds of gloves. Yes, Chief. Yes, we do.",
+										"mood": "angry",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
@@ -2193,11 +3010,35 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "grace",
-									"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
-									"mood": "worried",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "grace",
+												"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
+												"mood": "worried",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "A man filmed the waiting hall on his phone and posted it with sad music. Forty thousand views. The music was very sad.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "Three complaints at the front desk before seven. One about the parking, two about me. I've taken those as compliments.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							],
 							"else": [
@@ -2205,11 +3046,35 @@
 									"if": "staff_high&public_high",
 									"then": [
 										{
-											"say": "grace",
-											"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
+											"one_of": [
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses have asked to stay on your team next month. All of them. I've never seen that. Don't make it weird.",
+														"mood": "happy",
+														"gesture": "wag",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "A family from bed nine brought sweets for the whole ward. We're out of boxes. That's how you know it's a good week.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												]
+											]
 										}
 									]
 								}
@@ -2223,11 +3088,26 @@
 			"if": "report_today",
 			"then": [
 				{
-					"say": "grace",
-					"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
-					"mood": "focused",
-					"gesture": "wag",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
+								"mood": "focused",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Board report at five, Chief. Mrs. Rajan's rung twice already to ask if the numbers are coming. They're coming. Slowly.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -2246,11 +3126,25 @@
 			"to": "you"
 		},
 		{
-			"say": "grace",
-			"text": "You met her years ago, when she waited two hours for her heartburn. She remembers. She remembers everything.",
-			"mood": "calm",
-			"gesture": "wag",
-			"to": "you"
+			"if": "mehra_first",
+			"then": [
+				{
+					"say": "grace",
+					"text": "You met her years ago. You saw her heartburn before a bricklayer's trapped bowel. She remembers. She remembers everything.",
+					"mood": "calm",
+					"gesture": "wag",
+					"to": "you"
+				}
+			],
+			"else": [
+				{
+					"say": "grace",
+					"text": "You met her years ago, when she waited two hours for her heartburn. She remembers. She remembers everything.",
+					"mood": "calm",
+					"gesture": "wag",
+					"to": "you"
+				}
+			]
 		},
 		{
 			"if": "mehra_charmed",
@@ -2313,39 +3207,66 @@
 	],
 	"cb_mehra_arrive": [
 		{
-			"say": "mehra",
-			"text": "You. The young doctor who made me wait for a bricklayer.",
-			"mood": "calm",
-			"gesture": "point",
-			"to": "you"
-		},
-		{
-			"if": "mehra_charmed",
+			"if": "mehra_first",
 			"then": [
 				{
 					"say": "mehra",
-					"text": "I told my son you were right. He didn't like it. I enjoyed that.",
-					"mood": "happy",
-					"gesture": "shrug"
+					"text": "You. The young doctor who saw me before the bricklayer.",
+					"mood": "calm",
+					"gesture": "point",
+					"to": "you"
 				}
 			],
 			"else": [
 				{
-					"if": "mehra_complaint",
+					"say": "mehra",
+					"text": "You. The young doctor who made me wait for a bricklayer.",
+					"mood": "calm",
+					"gesture": "point",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "mehra_first",
+			"then": [
+				{
+					"say": "mehra",
+					"text": "I found out afterwards what that boy lost while you listened to my lunch. I've thought about him more than you'd expect.",
+					"mood": "calm",
+					"gesture": "hold"
+				}
+			],
+			"else": [
+				{
+					"if": "mehra_charmed",
 					"then": [
 						{
 							"say": "mehra",
-							"text": "I wrote to the board about your manners. They wrote back about your skills. Very irritating.",
-							"mood": "calm",
-							"gesture": "fold_arms"
+							"text": "I told my son you were right. He didn't like it. I enjoyed that.",
+							"mood": "happy",
+							"gesture": "shrug"
 						}
 					],
 					"else": [
 						{
-							"say": "mehra",
-							"text": "And now you're the Chief. My son says you're too young. I told him he was too young once. He still is.",
-							"mood": "calm",
-							"gesture": "wag"
+							"if": "mehra_complaint",
+							"then": [
+								{
+									"say": "mehra",
+									"text": "I wrote to the board about your manners. They wrote back about your skills. Very irritating.",
+									"mood": "calm",
+									"gesture": "fold_arms"
+								}
+							],
+							"else": [
+								{
+									"say": "mehra",
+									"text": "And now you're the Chief. My son says you're too young. I told him he was too young once. He still is.",
+									"mood": "calm",
+									"gesture": "wag"
+								}
+							]
 						}
 					]
 				}
@@ -2704,11 +3625,35 @@
 			"if": "cb_yesterday_lost",
 			"then": [
 				{
-					"say": "grace",
-					"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "About yesterday. You did everything that could be done. Today's a new list, and it's a long one.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "I heard about yesterday. Thirty-one years I've lost patients on this ward. It never gets lighter. Your arms just get stronger.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Yesterday's name is on the wall now. Read it once. Then come and work. That's how we carry them here.",
+								"mood": "calm",
+								"gesture": "hold",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -2716,11 +3661,35 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "grace",
-					"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "Two more resignation letters on my desk. CarePlus pays better and shouts less. Hard to compete with that.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Another nurse gave notice. She cried while she did it. Then she asked if she could keep her badge.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "We're short again. I've asked the retired sisters to come back for a week. Two said yes. One said, Grace, are you mad.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -2728,11 +3697,35 @@
 					"if": "money_low",
 					"then": [
 						{
-							"say": "grace",
-							"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
-							"mood": "tired",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "grace",
+										"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Mr. Malhotra wants to know if we really need two kinds of gloves. Yes, Chief. Yes, we do.",
+										"mood": "angry",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "grace",
+										"text": "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
@@ -2740,11 +3733,35 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "grace",
-									"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
-									"mood": "worried",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "grace",
+												"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
+												"mood": "worried",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "A man filmed the waiting hall on his phone and posted it with sad music. Forty thousand views. The music was very sad.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "grace",
+												"text": "Three complaints at the front desk before seven. One about the parking, two about me. I've taken those as compliments.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							],
 							"else": [
@@ -2752,11 +3769,35 @@
 									"if": "staff_high&public_high",
 									"then": [
 										{
-											"say": "grace",
-											"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
+											"one_of": [
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses sent you a cake. I've had it tested. It's just a cake. Suspicious, but just a cake.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "The night nurses have asked to stay on your team next month. All of them. I've never seen that. Don't make it weird.",
+														"mood": "happy",
+														"gesture": "wag",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "grace",
+														"text": "A family from bed nine brought sweets for the whole ward. We're out of boxes. That's how you know it's a good week.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												]
+											]
 										}
 									]
 								}
@@ -2770,11 +3811,26 @@
 			"if": "report_today",
 			"then": [
 				{
-					"say": "grace",
-					"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
-					"mood": "focused",
-					"gesture": "wag",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "grace",
+								"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
+								"mood": "focused",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "grace",
+								"text": "Board report at five, Chief. Mrs. Rajan's rung twice already to ask if the numbers are coming. They're coming. Slowly.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -3221,7 +4277,7 @@
 	"cb_grace_morning": [
 		{
 			"say": "priya",
-			"text": "Chief. Grace rang in sick. Grace has never rung in sick. Not in twenty-six years. She did a morning shift on her wedding day.",
+			"text": "Chief. Grace rang in sick. Grace has never rung in sick. Not once in thirty years. She did a morning shift on her wedding day.",
 			"mood": "worried",
 			"gesture": "open_hands",
 			"to": "you"
@@ -3464,7 +4520,7 @@
 					"then": [
 						{
 							"say": "grace",
-							"text": "You. The one who couldn't find the sink on Day 2.",
+							"text": "You. The one who couldn't find the sink on your second day.",
 							"mood": "happy",
 							"gesture": "shrug"
 						},
@@ -3565,7 +4621,7 @@
 		},
 		{
 			"say": "grace",
-			"text": "Did you count?",
+			"text": "And the count, Chief? Did you hear it yourself?",
 			"mood": "tired",
 			"head": "tilt",
 			"to": "you"
@@ -3677,7 +4733,7 @@
 					"then": [
 						{
 							"say": "grace",
-							"text": "An agency matron won't know that bed three hates the window, or that Mrs. Lobo only takes her tablets for Priya.",
+							"text": "An agency matron won't know that bed three hates the window, or that Mrs. Pinto only takes her tablets for Priya.",
 							"mood": "angry",
 							"gesture": "fold_arms"
 						}
@@ -3777,77 +4833,202 @@
 							"if": "grace_away",
 							"then": [
 								{
-									"if": "rounds_a",
-									"then": [
-										{
-											"say": "iyer",
-											"text": "Grace rang at six to ask who left the drug cupboard open. Nobody did. She just wanted to ring.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
-										}
-									]
-								},
-								{
-									"if": "rounds_b",
-									"then": [
-										{
-											"say": "iyer",
-											"text": "Grace has sent a list. Forty-one things. Number one says, don't let the Chief skip lunch.",
-											"mood": "happy",
-											"gesture": "point",
-											"to": "you"
-										}
-									]
-								},
-								{
-									"if": "rounds_c",
-									"then": [
-										{
-											"say": "iyer",
-											"text": "Grace walked to the end of her road this morning. She rang to tell me. Then she rang to tell Priya.",
-											"mood": "happy",
-											"gesture": "open_hands",
-											"to": "you"
-										}
+									"one_of": [
+										[
+											{
+												"say": "iyer",
+												"text": "Grace rang at six to ask who left the drug cupboard open. Nobody did. She just wanted to ring.",
+												"mood": "happy",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Grace has sent a list. Forty-one things. Number one says, don't let the Chief skip lunch.",
+												"mood": "happy",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Grace walked to the end of her road this morning. She rang to tell me. Then she rang to tell Priya.",
+												"mood": "happy",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Grace sent a voice note at five. Eleven minutes. Mostly about the linen cupboard. The last minute was about you eating breakfast.",
+												"mood": "happy",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Priya moved one chair at the desk yesterday. Grace knew by eight this morning. Nobody told her. We're still investigating.",
+												"mood": "happy",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Grace's husband rang to ask us to stop sending her the duty sheets. We haven't been. She's been getting them from the night porter.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
 									]
 								}
 							],
 							"else": [
 								{
-									"if": "rounds_a",
-									"then": [
-										{
-											"say": "iyer",
-											"text": "Mr. Malhotra's chart has four bars now. He added one for morale. It's purple.",
-											"mood": "calm",
-											"gesture": "shrug",
-											"to": "you"
-										}
-									]
-								},
-								{
-									"if": "rounds_b",
-									"then": [
-										{
-											"say": "iyer",
-											"text": "Tom's back at the ring. He's told Neha she can keep three of her changes. Only three.",
-											"mood": "happy",
-											"gesture": "wag",
-											"to": "you"
-										}
-									]
-								},
-								{
-									"if": "rounds_c",
-									"then": [
-										{
-											"say": "iyer",
-											"text": "Dr. Saxena did her first night alone. Nobody died, and she labelled every drawer in the doctors' room. She called it a reset. It's very beige.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
-										}
+									"one_of": [
+										[
+											{
+												"say": "iyer",
+												"text": "Mr. Malhotra's chart has four bars now. He added one for morale. It's purple.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Tom's back at the ring. He's told Neha she can keep three of her changes. Only three.",
+												"mood": "happy",
+												"gesture": "wag",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Dr. Saxena did her first night alone. Nobody died, and she labelled every drawer in the doctors' room. She called it a reset. It's very beige.",
+												"mood": "happy",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Mr. Malhotra wants every doctor to log their tea breaks. To the minute. I've logged mine. It says, none.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Dr. Khan has put a sign on the anaesthesia trolley. Touch this and I'll know. Nobody's touched it. Nobody's sure how she'd know.",
+												"mood": "calm",
+												"gesture": "wag",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "The lift got stuck between two and three last night. A porter, a patient and a very large flask of sambar. They're all fine. The sambar didn't make it.",
+												"mood": "happy",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Tom wants a second scrub sink. He wrote to the board in capitals. The board wrote back in capitals. It's a whole thing now.",
+												"mood": "calm",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "The man in bed two asked if we have Wi-Fi. Then if it's free. Then if it's fast. Then he asked to be discharged.",
+												"mood": "happy",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Housekeeping found a stethoscope in the laundry. Third one this month. I think the washing machine is training to be a doctor.",
+												"mood": "happy",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "The night registrar slept two hours on the seminar room floor and calls it a power nap. That's not a nap. That's a cry for help with a pillow.",
+												"mood": "tired",
+												"gesture": "fold_arms",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Neha keeps a list of surgeons who say thank you in theatre. It's very short. You're on it. Don't let it go to your head.",
+												"mood": "happy",
+												"gesture": "wag",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "The new vending machine takes coins, notes and UPI, and gives nothing back. The interns have named it CarePlus.",
+												"mood": "happy",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "A drug rep left a box of pens with his medicine's name on them. Grace confiscated every one. She's using them, obviously. She calls it a punishment.",
+												"mood": "happy",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "The X-ray printer jammed at six, again. The radiographer kicked it, and it started. He's writing that up as a technique.",
+												"mood": "calm",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Mrs. Rajan walked the wards at seven. She didn't say a word. She just looked at the floors. The floors have never been cleaner.",
+												"mood": "calm",
+												"gesture": "explain",
+												"to": "you"
+											}
+										]
 									]
 								}
 							]
@@ -3861,7 +5042,7 @@
 			"then": [
 				{
 					"say": "iyer",
-					"text": "Today's a milestone, Chief. Grace has counted every day since you read the fire notices on your first morning. The number's on a cake.",
+					"text": "Today's a milestone, Chief. Grace has counted every day since your first morning here. The number's on a cake.",
 					"mood": "happy",
 					"gesture": "clap",
 					"to": "you"
@@ -4110,39 +5291,52 @@
 			"if": "walkin_today",
 			"then": [
 				{
-					"if": "rounds_a",
-					"then": [
-						{
-							"say": "iyer",
-							"text": "And a walk-in on the board, Chief. Somebody new. Priya will page you once they're on a trolley.",
-							"mood": "calm",
-							"gesture": "point",
-							"to": "you"
-						}
-					]
-				},
-				{
-					"if": "rounds_b",
-					"then": [
-						{
-							"say": "iyer",
-							"text": "There's a new name on the admissions board. Came in off the street this morning. Yours, if you want them. You do.",
-							"mood": "calm",
-							"gesture": "explain",
-							"to": "you"
-						}
-					]
-				},
-				{
-					"if": "rounds_c",
-					"then": [
-						{
-							"say": "iyer",
-							"text": "Somebody walked in at dawn and asked for the best surgeon. The porter sent them to you. I didn't correct him. Don't make me regret it.",
-							"mood": "happy",
-							"gesture": "shrug",
-							"to": "you"
-						}
+					"one_of": [
+						[
+							{
+								"say": "iyer",
+								"text": "And a walk-in on the board, Chief. Somebody new. Priya will page you once they're on a trolley.",
+								"mood": "calm",
+								"gesture": "point",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "There's a new name on the admissions board. Came in off the street this morning. Yours, if you want them. You do.",
+								"mood": "calm",
+								"gesture": "explain",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "Somebody walked in at dawn and asked for the best surgeon. The porter sent them to you. I didn't correct him. Don't make me regret it.",
+								"mood": "happy",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "A walk-in this morning, Chief. Didn't want an appointment, didn't want the queue. Wanted you. Priya's finding a trolley.",
+								"mood": "calm",
+								"gesture": "point",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "New face on the board. Came by auto, paid the driver in coins, and asked for the Chief by name. You're famous at the auto stand now.",
+								"mood": "happy",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
 					]
 				}
 			]
@@ -4151,11 +5345,44 @@
 			"if": "cb_yesterday_lost",
 			"then": [
 				{
-					"say": "iyer",
-					"text": "About yesterday. I've lost patients on that table too. You carry it, and you come back in. Today's a new list.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "iyer",
+								"text": "About yesterday. I've lost patients on that table too. You carry it, and you come back in. Today's a new list.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "Yesterday. I know. Read the name on the wall once, properly. Then come and do rounds. It only works in that order.",
+								"mood": "calm",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "About yesterday. Nobody here thinks less of you. The one person who does is you. Overrule them, Chief.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "I went through yesterday's notes at midnight. You didn't miss anything. Sometimes the body just decides. Today's list is long.",
+								"mood": "tired",
+								"gesture": "open_hands",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
@@ -4163,11 +5390,35 @@
 			"if": "staff_low",
 			"then": [
 				{
-					"say": "iyer",
-					"text": "Two more nurses have resigned. Grace hasn't said anything. That's how you know it's bad.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "iyer",
+								"text": "Two more nurses have resigned. Grace hasn't said anything. That's how you know it's bad.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "Nurses are still leaving. One wrote her reason on the form. It just says, tired. Underlined twice.",
+								"mood": "worried",
+								"gesture": "hold",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "We're on agency nurses again. One of them asked me where we keep the patients. I showed her. She seemed surprised.",
+								"mood": "tired",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -4175,11 +5426,35 @@
 					"if": "money_low",
 					"then": [
 						{
-							"say": "iyer",
-							"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
-							"mood": "tired",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "iyer",
+										"text": "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.",
+										"mood": "tired",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "iyer",
+										"text": "Money's tight again. Mr. Malhotra asked if surgeons could reuse their caps. I said no. He wrote down no, with a question mark.",
+										"mood": "tired",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "iyer",
+										"text": "Pharmacy's down to the last box of the good antibiotic. Mr. Malhotra calls it lean. I call it a gamble.",
+										"mood": "worried",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
@@ -4187,11 +5462,35 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "iyer",
-									"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
-									"mood": "worried",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "iyer",
+												"text": "There's a reporter in the lobby again. Waiting times, she says. She's timing the lifts. They're losing.",
+												"mood": "worried",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "Somebody posted a video of our waiting hall with sad violin music. Forty thousand views. The violin was very good.",
+												"mood": "tired",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "iyer",
+												"text": "The newspaper's done another piece on us. They spelt my name wrong and our waiting times right.",
+												"mood": "tired",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										]
+									]
 								}
 							],
 							"else": [
@@ -4199,11 +5498,35 @@
 									"if": "staff_high&public_high",
 									"then": [
 										{
-											"say": "iyer",
-											"text": "The night nurses sent you a cake. Grace has had it tested. Apparently it's just a cake.",
-											"mood": "happy",
-											"gesture": "shrug",
-											"to": "you"
+											"one_of": [
+												[
+													{
+														"say": "iyer",
+														"text": "The night nurses sent you a cake. Grace has had it tested. Apparently it's just a cake.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "iyer",
+														"text": "A family from bed nine brought sweets for the whole floor. A good week has a smell, Chief. It's mostly jalebi.",
+														"mood": "happy",
+														"gesture": "shrug",
+														"to": "you"
+													}
+												],
+												[
+													{
+														"say": "iyer",
+														"text": "Two nurses from CarePlus have asked to join us. For less money. Mr. Malhotra had to sit down.",
+														"mood": "happy",
+														"gesture": "open_hands",
+														"to": "you"
+													}
+												]
+											]
 										}
 									]
 								}
@@ -4217,86 +5540,172 @@
 			"if": "report_today",
 			"then": [
 				{
-					"say": "iyer",
-					"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
-					"mood": "focused",
-					"gesture": "wag",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "iyer",
+								"text": "And the board report's at five. Mrs. Rajan wants the numbers by two. She'll have read them by two-oh-one.",
+								"mood": "focused",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "Board report at five. Mr. Malhotra's been here since six, ironing his chart. I'm not exaggerating. I saw the iron.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "It's report day. Mrs. Rajan has already rung to ask if the numbers are ready. They're ready. They're just shy.",
+								"mood": "calm",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "iyer",
+								"text": "Report at five, Chief. Wear the clean coat. Mrs. Rajan reads the numbers. The rest of the board reads the coat.",
+								"mood": "calm",
+								"gesture": "wag",
+								"to": "you"
+							}
+						]
+					]
 				}
 			]
 		},
 		{
-			"if": "!walkin_today&rounds_a",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "The interns have the simulator booked for half past one. They've asked for you. Apparently you're intense. And also, quote, a whole vibe.",
-					"mood": "happy",
-					"gesture": "shrug",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "!walkin_today&rounds_b",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "Dr. Saxena's loaded another real case into the simulator. She's made it harder. She says you'd want that. She's not wrong, sadly.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "!walkin_today&rounds_c",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "The simulator's booked all afternoon. The interns are placing bets on your score. I've put money on you. Don't embarrass me.",
-					"mood": "happy",
-					"gesture": "point",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "iyer",
+						"text": "The interns have the simulator booked for half past one. They've asked for you. Apparently you're intense. And also, quote, a whole vibe.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "Dr. Saxena's loaded another real case into the simulator. She's made it harder. She says you'd want that. She's not wrong, sadly.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "The simulator's booked all afternoon. The interns are placing bets on your score. I've put money on you. Don't embarrass me.",
+						"mood": "happy",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "The simulator's free after lunch. Dr. Saxena's polished it. She says it isn't a toy. She also talks to it, so.",
+						"mood": "calm",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "Interns at half past one, in the simulator. One of them has watched every one of your old cases. Be nice. Or be good. Ideally both.",
+						"mood": "happy",
+						"gesture": "wag",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "Simulator after lunch. Dr. Khan has offered to run the monitor. She says she'll be fair. She has never once been fair.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
 			]
 		}
 	],
 	"rounds_rota_arrive": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "Four off sick, Chief. The flu again. Every bed needs a name before eight.",
-					"mood": "tired",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "priya",
-					"text": "Two on leave, two off sick, and one stuck behind a landslide on the ghat road. Rota, Chief.",
-					"mood": "tired",
-					"gesture": "shrug",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The agency's cancelled three of tonight's nurses. They found a hospital that pays more. Loyalty, na. Rota, Chief.",
-					"mood": "angry",
-					"gesture": "fold_arms",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "Four off sick, Chief. The flu again. Every bed needs a name before eight.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "Two on leave, two off sick, and one stuck behind a landslide on the ghat road. Rota, Chief.",
+						"mood": "tired",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The agency's cancelled three of tonight's nurses. They found a hospital that pays more. Loyalty, na. Rota, Chief.",
+						"mood": "angry",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "Three off for a wedding. The same wedding. They swear they're not related. Rota, Chief.",
+						"mood": "tired",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "Nights are one short, days are two short, and the agency's sent a man who's never seen a drip. Rota, Chief.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "Lata swapped with Reena, Reena swapped with Lata's sister, who doesn't even work here. I've untangled it. Mostly. Rota, Chief.",
+						"mood": "tired",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "Two on exam leave, one at a funeral, and one at a cricket match. He says it's a funeral. Rota, Chief.",
+						"mood": "angry",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -4314,39 +5723,70 @@
 	],
 	"rounds_triage_arrive": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The highway again, Chief. A bus and a lorry, head on. They're coming in now.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "priya",
-					"text": "A bus went off the ghat road and landed on its wheels, thank God. Everyone off it is coming here.",
-					"mood": "worried",
-					"gesture": "point",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The toll plaza again. Another bus with no brakes. Somebody really should close that road.",
-					"mood": "angry",
-					"gesture": "open_hands",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "The highway again, Chief. A bus and a lorry, head on. They're coming in now.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "A bus went off the ghat road and landed on its wheels, thank God. Everyone off it is coming here.",
+						"mood": "worried",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The toll plaza again. Another bus with no brakes. Somebody really should close that road.",
+						"mood": "angry",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "A tempo full of wedding guests hit the divider on the bypass. They're all coming in, still dressed for the photos.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The school bus and a milk tanker, at the level crossing. The kids are scared, the driver's worse, and there's milk everywhere.",
+						"mood": "worried",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "A wall came down at the building site past the bypass. Labourers, Chief. And the contractor's already on the phone to his lawyer.",
+						"mood": "angry",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "A pile-up in the fog on the ghat road. Seven vehicles, and nobody knows who hit who first. They're all coming here to argue about it.",
+						"mood": "worried",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -4359,39 +5799,79 @@
 	],
 	"sim_arrive": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "saxena",
-					"text": "Chief! The simulator's loaded. A real case from last month, same scans, same surprises. I've turned the difficulty up. You said you liked it hard. Your funeral. Not literally.",
-					"mood": "happy",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "saxena",
-					"text": "Chief. The new interns are behind the glass. Someone told them you never lose a patient. So, no pressure, but please don't lose a patient.",
-					"mood": "worried",
-					"gesture": "point",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "saxena",
-					"text": "I've loaded one of your own cases. Not saying which. Dr. Iyer says that's cheeky. I looked it up. It's basically a compliment. I'll take it.",
-					"mood": "happy",
-					"gesture": "shrug",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "saxena",
+						"text": "Chief! The simulator's loaded. A real case from last month, same scans, same surprises. I've turned the difficulty up. You said you liked it hard. Your funeral. Not literally.",
+						"mood": "happy",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "Chief. The new interns are behind the glass. Someone told them you never lose a patient. So, no pressure, but please don't lose a patient.",
+						"mood": "worried",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "I've loaded one of your own cases. Not saying which. Dr. Iyer says that's cheeky. I looked it up. It's basically a compliment. I'll take it.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "Chief! Today's case has a twist. I'm not saying what. Okay, it bleeds. It always bleeds. Act surprised.",
+						"mood": "happy",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "The interns have a bet on your time. The loser gives the winner a week of canteen coupons. I bet on you. Please don't make me eat Mani's upma for a week.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "The simulator updated itself overnight. It groans now, when you're slow. I didn't programme that. I'm a little scared of it.",
+						"mood": "worried",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "I've loaded a case Dr. Iyer did years ago. She says she remembers every second of it. She's watching. So no pressure. Also, all the pressure.",
+						"mood": "happy",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "New batch of interns today. One asked if the simulator patient has feelings. I said no. Then it beeped, and he apologised to it.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
 			]
 		}
 	],
@@ -4416,11 +5896,35 @@
 			"if": "op_sim_failed",
 			"then": [
 				{
-					"say": "saxena",
-					"text": "The simulator won that one. The interns went very quiet. Then they asked to watch it again. That's good, isn't it? Please say that's good.",
-					"mood": "worried",
-					"head": "tilt",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "saxena",
+								"text": "The simulator won that one. The interns went very quiet. Then they asked to watch it again. That's good, isn't it? Please say that's good.",
+								"mood": "worried",
+								"head": "tilt",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "saxena",
+								"text": "The simulator won. The interns wrote down everything you did, and next to it, in brackets, don't. Honestly, character development.",
+								"mood": "worried",
+								"head": "tilt",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "saxena",
+								"text": "Lost it. In here, at least, the patient sits up again afterwards. I'm telling the interns that's the lesson. I've decided that's the lesson.",
+								"mood": "calm",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				}
 			],
 			"else": [
@@ -4428,20 +5932,77 @@
 					"if": "op_sim_won",
 					"then": [
 						{
-							"say": "saxena",
-							"text": "Clean run! The interns clapped. Dr. Iyer told them to stop clapping. Then she clapped. Honestly, iconic.",
-							"mood": "happy",
-							"gesture": "clap",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "saxena",
+										"text": "Clean run! The interns clapped. Dr. Iyer told them to stop clapping. Then she clapped. Honestly, iconic.",
+										"mood": "happy",
+										"gesture": "clap",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "saxena",
+										"text": "Clean run. One intern started a slow clap. Dr. Khan stared at him until he stopped. Then she wrote your time on the board.",
+										"mood": "happy",
+										"gesture": "clap",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "saxena",
+										"text": "Flawless. The simulator logged it as its worst day ever. I've printed the report. It's going on the fridge.",
+										"mood": "happy",
+										"gesture": "point",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "saxena",
+										"text": "Clean! The interns wanted a selfie. I said the Chief doesn't do selfies. They took one through the glass anyway. You look very focused. And slightly blurry.",
+										"mood": "happy",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								]
+							]
 						}
 					],
 					"else": [
 						{
-							"say": "saxena",
-							"text": "You got there. The interns saw every wobble. One of them wrote even the Chief wobbles in her notebook, and underlined it. Twice.",
-							"mood": "calm",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "saxena",
+										"text": "You got there. The interns saw every wobble. One of them wrote even the Chief wobbles in her notebook, and underlined it. Twice.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "saxena",
+										"text": "You got there, with a wobble in the middle. The interns loved the wobble. They had a theory you were a robot. Theory's dead.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "saxena",
+										"text": "Done. A bit messy. One of them asked if the mess was on purpose, to teach recovery. I said yes. You're welcome.",
+										"mood": "happy",
+										"gesture": "point",
+										"to": "you"
+									}
+								]
+							]
 						}
 					]
 				}
@@ -7130,7 +8691,7 @@
 			"then": [
 				{
 					"say": "iyer",
-					"text": "The liver bed oozed. I finished it. She's fine, Chief.",
+					"text": "Her liver bed kept oozing after the stones were out. I took over and sealed it. She's fine, Chief. She'll want that in writing.",
 					"mood": "calm",
 					"gesture": "open_hands",
 					"to": "you"
@@ -8465,24 +10026,104 @@
 	],
 	"board_report": [
 		{
-			"say": "rajan",
-			"text": "Chief. Sit, please. The board has your numbers. Staff, money, and what the town thinks of us. Mr. Malhotra has made a chart.",
-			"mood": "calm",
-			"gesture": "open_hands",
-			"to": "you"
+			"one_of": [
+				[
+					{
+						"say": "rajan",
+						"text": "Chief. Sit, please. The board has your numbers. Staff, money, and what the town thinks of us. Mr. Malhotra has made a chart.",
+						"mood": "calm",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "rajan",
+						"text": "Chief. The numbers again. Sit. Mr. Malhotra has a new chart, and a new pointer to go with it.",
+						"mood": "calm",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "rajan",
+						"text": "Report day, Chief. I read it twice. Once as the board, once as somebody's daughter. Sit, please.",
+						"mood": "calm",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "rajan",
+						"text": "Sit, Chief. The board has questions. Most of them are Mr. Malhotra's, and most of those are about the canteen bill.",
+						"mood": "calm",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "rajan",
+						"text": "Chief. Your numbers. I asked for them on one page. Mr. Malhotra gave me four. Sit.",
+						"mood": "calm",
+						"gesture": "wag",
+						"to": "you"
+					}
+				]
+			]
 		},
 		{
-			"say": "malhotra",
-			"text": "Three bars. I chose the colours myself.",
-			"mood": "happy",
-			"gesture": "point"
+			"one_of": [
+				[
+					{
+						"say": "malhotra",
+						"text": "Three bars. I chose the colours myself.",
+						"mood": "happy",
+						"gesture": "point"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "I've added a trend line. It's dotted. Dotted means hope.",
+						"mood": "happy",
+						"gesture": "point"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "New font this time. It makes the money look more confident.",
+						"mood": "happy",
+						"gesture": "point"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "I printed it in colour. Accounts says that alone puts us over budget.",
+						"mood": "worried",
+						"gesture": "shrug"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "Three bars, three colours, and a little arrow. I drew the arrow by hand. It was a long night.",
+						"mood": "happy",
+						"gesture": "point"
+					}
+				]
+			]
 		},
 		{
 			"if": "board_first",
 			"then": [
 				{
 					"say": "rajan",
-					"text": "Your first report. I was a judge for nineteen years. First reports tell you less than people think, and more than they'd like.",
+					"text": "Your first report. I was a judge for twenty years. First reports tell you less than people think, and more than they'd like.",
 					"mood": "calm",
 					"gesture": "wag",
 					"to": "you"
@@ -8493,17 +10134,55 @@
 			"if": "board_strong",
 			"then": [
 				{
-					"say": "rajan",
-					"text": "Strong. The nurses are staying, the money adds up, and the town trusts us with its relatives. I'll keep this one.",
-					"mood": "happy",
-					"head": "nod",
-					"to": "you"
+					"one_of": [
+						[
+							{
+								"say": "rajan",
+								"text": "Strong. The nurses are staying, the money adds up, and the town trusts us with its relatives. I'll keep this one.",
+								"mood": "happy",
+								"head": "nod",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "rajan",
+								"text": "Strong again. Nurses staying, money adding up, a town that trusts us. Don't get comfortable. Comfortable is how hospitals start losing.",
+								"mood": "happy",
+								"head": "nod",
+								"to": "you"
+							}
+						],
+						[
+							{
+								"say": "rajan",
+								"text": "Strong. I've had to ask two board members to stop smiling. It's unsettling.",
+								"mood": "happy",
+								"gesture": "shrug",
+								"to": "you"
+							}
+						]
+					]
 				},
 				{
-					"say": "malhotra",
-					"text": "Even the money bar is green! I've never had a green money bar. I may frame it.",
-					"mood": "happy",
-					"gesture": "clap"
+					"one_of": [
+						[
+							{
+								"say": "malhotra",
+								"text": "Even the money bar is green! I've never had a green money bar. I may frame it.",
+								"mood": "happy",
+								"gesture": "clap"
+							}
+						],
+						[
+							{
+								"say": "malhotra",
+								"text": "Green again. Green twice in a row. I don't know what to do with my hands.",
+								"mood": "happy",
+								"gesture": "clap"
+							}
+						]
+					]
 				},
 				{
 					"xp": 200,
@@ -8517,21 +10196,60 @@
 					"if": "board_poor",
 					"then": [
 						{
-							"say": "rajan",
-							"text": "Poor. I won't decorate it.",
-							"mood": "focused",
-							"gesture": "fold_arms",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "rajan",
+										"text": "Poor. I won't decorate it.",
+										"mood": "focused",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "rajan",
+										"text": "Poor again, Chief. I've sat in court through better news than this.",
+										"mood": "focused",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "rajan",
+										"text": "Poor. The board read it in silence. Silence from this board is expensive.",
+										"mood": "focused",
+										"gesture": "fold_arms",
+										"to": "you"
+									}
+								]
+							]
 						},
 						{
 							"if": "staff_low",
 							"then": [
 								{
-									"say": "rajan",
-									"text": "Nurses are leaving. A hospital without nurses is an expensive car park.",
-									"mood": "focused",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "rajan",
+												"text": "Nurses are leaving. A hospital without nurses is an expensive car park.",
+												"mood": "focused",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "rajan",
+												"text": "Nurses are still leaving. CarePlus has started parking a van outside our gate at shift change.",
+												"mood": "focused",
+												"gesture": "point",
+												"to": "you"
+											}
+										]
+									]
 								}
 							]
 						},
@@ -8539,11 +10257,26 @@
 							"if": "money_low",
 							"then": [
 								{
-									"say": "rajan",
-									"text": "The money doesn't add up. Mr. Malhotra has stopped sleeping.",
-									"mood": "focused",
-									"gesture": "shrug",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "rajan",
+												"text": "The money doesn't add up. Mr. Malhotra has stopped sleeping.",
+												"mood": "focused",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "rajan",
+												"text": "The money's still short. Mr. Malhotra has started switching off the lights in rooms people are sitting in.",
+												"mood": "focused",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							]
 						},
@@ -8551,11 +10284,26 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "rajan",
-									"text": "And the town's losing faith. The newspaper has a weekly column about our waiting times. It's very well written.",
-									"mood": "focused",
-									"gesture": "open_hands",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "rajan",
+												"text": "And the town's losing faith. The newspaper has a weekly column about our waiting times. It's very well written.",
+												"mood": "focused",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "rajan",
+												"text": "And the town's still doubtful. Somebody's started a WhatsApp group about our waiting times. Mr. Malhotra has joined it. Under a false name.",
+												"mood": "focused",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										]
+									]
 								}
 							]
 						},
@@ -8588,21 +10336,60 @@
 					],
 					"else": [
 						{
-							"say": "rajan",
-							"text": "Mixed. Some of it's good. Some of it will be a problem by the next report.",
-							"mood": "calm",
-							"gesture": "shrug",
-							"to": "you"
+							"one_of": [
+								[
+									{
+										"say": "rajan",
+										"text": "Mixed. Some of it's good. Some of it will be a problem by the next report.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "rajan",
+										"text": "Mixed. The good parts are very good. The bad parts are the parts the newspaper reads.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								[
+									{
+										"say": "rajan",
+										"text": "Mixed, Chief. Like a monsoon morning. Sunny at nine, flooded by eleven.",
+										"mood": "calm",
+										"gesture": "open_hands",
+										"to": "you"
+									}
+								]
+							]
 						},
 						{
 							"if": "staff_low",
 							"then": [
 								{
-									"say": "rajan",
-									"text": "Nurses are leaving. A hospital without nurses is an expensive car park.",
-									"mood": "focused",
-									"gesture": "point",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "rajan",
+												"text": "Nurses are leaving. A hospital without nurses is an expensive car park.",
+												"mood": "focused",
+												"gesture": "point",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "rajan",
+												"text": "Nurses are still leaving. CarePlus has started parking a van outside our gate at shift change.",
+												"mood": "focused",
+												"gesture": "point",
+												"to": "you"
+											}
+										]
+									]
 								}
 							]
 						},
@@ -8610,11 +10397,26 @@
 							"if": "money_low",
 							"then": [
 								{
-									"say": "rajan",
-									"text": "The money doesn't add up. Mr. Malhotra has stopped sleeping.",
-									"mood": "focused",
-									"gesture": "shrug",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "rajan",
+												"text": "The money doesn't add up. Mr. Malhotra has stopped sleeping.",
+												"mood": "focused",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "rajan",
+												"text": "The money's still short. Mr. Malhotra has started switching off the lights in rooms people are sitting in.",
+												"mood": "focused",
+												"gesture": "shrug",
+												"to": "you"
+											}
+										]
+									]
 								}
 							]
 						},
@@ -8622,11 +10424,26 @@
 							"if": "public_low",
 							"then": [
 								{
-									"say": "rajan",
-									"text": "And the town's losing faith. The newspaper has a weekly column about our waiting times. It's very well written.",
-									"mood": "focused",
-									"gesture": "open_hands",
-									"to": "you"
+									"one_of": [
+										[
+											{
+												"say": "rajan",
+												"text": "And the town's losing faith. The newspaper has a weekly column about our waiting times. It's very well written.",
+												"mood": "focused",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										],
+										[
+											{
+												"say": "rajan",
+												"text": "And the town's still doubtful. Somebody's started a WhatsApp group about our waiting times. Mr. Malhotra has joined it. Under a false name.",
+												"mood": "focused",
+												"gesture": "open_hands",
+												"to": "you"
+											}
+										]
+									]
 								}
 							]
 						},
@@ -8679,11 +10496,44 @@
 			]
 		},
 		{
-			"say": "rajan",
-			"text": "What will you do before the next report?",
-			"mood": "calm",
-			"head": "tilt",
-			"to": "you"
+			"one_of": [
+				[
+					{
+						"say": "rajan",
+						"text": "What will you do before the next report?",
+						"mood": "calm",
+						"head": "tilt",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "rajan",
+						"text": "So. Before we meet again, what comes first?",
+						"mood": "calm",
+						"head": "tilt",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "rajan",
+						"text": "Before the next report, Chief. Where does your effort go?",
+						"mood": "calm",
+						"head": "tilt",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "rajan",
+						"text": "One thing to fix by next time. Which?",
+						"mood": "calm",
+						"head": "tilt",
+						"to": "you"
+					}
+				]
+			]
 		},
 		{
 			"choose": [

@@ -101,7 +101,35 @@
 					124
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "Low on the right side of my stomach. Yesterday it was in the middle, near the navel. Now it's moved, and coughing hurts.",
+					"when": "Since yesterday evening. I thought it was the pav bhaji. My mother gave me ajwain water. It did nothing.",
+					"other": "I vomited in the morning. I can't even look at food, and I always look at food."
+				},
+				"late": {
+					"answers": {
+						"pain": "It started on the right. Now my whole stomach is hard and sore. I can't stand up straight.",
+						"when": "Two days now. My mother gave me ajwain water, then more ajwain water. Now even breathing hurts."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "It began around my navel, a dull ache. Now it's sharp, low on the right. Every bump in the auto was torture.",
+					"when": "Last night after dinner. I took an antacid and slept. It woke me up at three.",
+					"other": "I feel like vomiting all the time. A little fever since morning. No loose motions."
+				},
+				"late": {
+					"answers": {
+						"pain": "It was only on the right. Now it's everywhere. Even the bedsheet touching me hurts.",
+						"when": "Since the day before yesterday. I kept taking antacids and hoping. Now I'm shivering."
+					}
+				}
+			}
+		]
 	},
 	"dengue": {
 		"name": "Dengue with warning signs",
@@ -178,7 +206,23 @@
 		],
 		"weight": 7,
 		"from_day": 4,
-		"plain": "the dengue"
+		"plain": "the dengue",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My whole body aches, like I've been beaten. Pain behind the eyes. Since this morning, stomach pain, and I've vomited three times.",
+					"when": "Fever from four days. Today it came down, so my family said, see, you're fine. I'm not fine.",
+					"other": "Small red spots came on my legs. My nose bled a little last night. Our colony is full of mosquitoes, the drains are blocked."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Fever, headache, the bones paining. Now my stomach hurts on the right side, and I keep throwing up. Even water.",
+					"when": "Fourth day today. The fever broke last night. I thought the worst was over.",
+					"other": "My gums bled while brushing. Two people in my office have dengue. The society says it's under control."
+				}
+			}
+		]
 	},
 	"renal_colic": {
 		"name": "Kidney stone",
@@ -256,7 +300,23 @@
 		],
 		"weight": 8,
 		"from_day": 4,
-		"plain": "the kidney stone"
+		"plain": "the kidney stone",
+		"versions": [
+			{
+				"answers": {
+					"pain": "In my back, on the right, going down to the front, towards the groin. It comes in waves. I can't lie still, I've tried every position.",
+					"when": "It started at dawn. One wave, then quiet, then a bigger wave.",
+					"other": "My urine is a little reddish. No fever. My father had stones too, if that helps."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Right side of my back, a twisting pain, going down. Like someone's wringing a towel inside me. Sitting is worse, so I'm walking up and down.",
+					"when": "Since four or five in the morning. It comes and goes, every few minutes.",
+					"other": "There was a pink tinge when I passed urine. No burning, no fever. I drink very little water, I'm told."
+				}
+			}
+		]
 	},
 	"asthma": {
 		"name": "Severe asthma attack",
@@ -330,7 +390,23 @@
 		],
 		"weight": 5,
 		"from_day": 4,
-		"plain": "the asthma attack"
+		"plain": "the asthma attack",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Chest... very tight. Can't get... the air in. There's a whistling.",
+					"when": "Since evening. They were painting... the flat next door. The smell.",
+					"other": "Asthma since childhood. My pump got over... I was going to buy one... tomorrow."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Can't breathe... properly. Every breath... is a fight.",
+					"when": "Since evening. A dust storm... on the way home. No mask.",
+					"other": "I have asthma. The inhaler finished... two weeks ago. I thought I'd manage... without it."
+				}
+			}
+		]
 	},
 	"heart_attack": {
 		"name": "Heart attack",
@@ -406,7 +482,23 @@
 		],
 		"weight": 5,
 		"from_day": 4,
-		"plain": "the heart attack"
+		"plain": "the heart attack",
+		"versions": [
+			{
+				"answers": {
+					"pain": "In the centre of my chest. Heavy, squeezing, like a tight belt. It's going into my left arm and up to my jaw.",
+					"when": "Half an hour, maybe more. I was walking back from the market with the vegetable bag.",
+					"other": "Sugar and BP, both. I stopped my BP tablet last month. I was feeling fine, so why take it?"
+				}
+			},
+			{
+				"answers": {
+					"pain": "A heavy pressure in the middle of my chest. My left arm is aching, and my jaw. I'm sweating, and it's not even hot.",
+					"when": "Forty minutes ago. I was carrying the water can up the stairs. I had to sit down on the steps.",
+					"other": "BP and sugar for ten years. I skipped the BP tablets, they made me dizzy. I smoke also. Less now."
+				}
+			}
+		]
 	},
 	"dka": {
 		"name": "Diabetic ketoacidosis",
@@ -509,7 +601,33 @@
 					102
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "My stomach is paining badly. I keep vomiting. And I'm so thirsty, I've finished two bottles of water.",
+					"when": "From yesterday. I had loose motions and couldn't eat, so I thought, no food, no insulin.",
+					"other": "Type one diabetes since I was eleven. Normally, insulin four times a day."
+				},
+				"late": {
+					"answers": {
+						"when": "From two days. I couldn't eat, so I stopped the insulin. Today I keep falling asleep while I'm talking."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "Stomach pain, vomiting since last night. My mouth is completely dry. I'm passing urine again and again.",
+					"when": "Since last night. My insulin pen broke on Sunday, and the chemist didn't have a refill. I thought one day won't matter.",
+					"other": "Diabetic since school. Type one. My sugar machine just says high. No number. Only high."
+				},
+				"late": {
+					"answers": {
+						"when": "Since two days. My insulin pen broke, and I couldn't get a refill. Now I can't keep my eyes open."
+					}
+				}
+			}
+		]
 	},
 	"gastro": {
 		"name": "Food poisoning",
@@ -582,7 +700,23 @@
 		],
 		"weight": 10,
 		"from_day": 4,
-		"plain": "the food poisoning"
+		"plain": "the food poisoning",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Stomach cramps, and I've been running to the toilet all day. I've vomited four times.",
+					"when": "Since early morning. Last night was an office party. Chicken from a new place. Very cheap. Now I know why.",
+					"other": "No blood. Two colleagues have called in sick too. The new place is closed today, funnily enough."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Loose motions, I've lost count. Vomiting also. My stomach is twisting.",
+					"when": "Since last night. We had street food at the fair. Pani puri, then kulfi, then more pani puri.",
+					"other": "No blood in it. My brother ate the same, and he's in the bathroom at home right now."
+				}
+			}
+		]
 	},
 	"viper_bite": {
 		"name": "Viper bite",
@@ -663,7 +797,23 @@
 		],
 		"weight": 3,
 		"from_day": 4,
-		"plain": "the snake bite"
+		"plain": "the snake bite",
+		"versions": [
+			{
+				"answers": {
+					"pain": "On my foot, here. It's getting fatter every hour. And there's blood when I spit.",
+					"when": "Two hours back, cutting grass near the canal. My cousin tied a cloth very tight above it and made a cut.",
+					"other": "A brown snake, with round patterns down its back like a chain. My cousin brought it in a plastic bag. It's dead. Mostly."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My foot is swelling and burning. My gums started bleeding in the auto.",
+					"when": "About two hours ago, in the paddy field at dusk. My cousin tied a rope on my leg and cut the bite with his blade.",
+					"other": "A thick brown snake with a chain pattern. My cousin killed it with a stick. It's outside in a sack, if you need it."
+				}
+			}
+		]
 	},
 	"wrist_fracture": {
 		"name": "Broken wrist",
@@ -739,7 +889,23 @@
 		"with": "daughter-in-law",
 		"weight": 7,
 		"from_day": 4,
-		"plain": "the broken wrist"
+		"plain": "the broken wrist",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My wrist. I tripped on the doormat and fell on my hand.",
+					"when": "About an hour ago. My daughter-in-law came running and brought me here in an auto.",
+					"other": "The doctor said my bones are thin. I'm meant to take calcium. I take it when I remember, which is not often."
+				}
+			},
+			{
+				"answers": {
+					"pain": "This wrist. I slipped on the wet kitchen floor and landed on my palm.",
+					"when": "One hour ago. My daughter-in-law heard me shout. She was very calm. I was not.",
+					"other": "My bones are weak, they told me last year. Calcium tablets, yes. Some days."
+				}
+			}
+		]
 	},
 	"malaria": {
 		"name": "Falciparum malaria",
@@ -840,7 +1006,33 @@
 					106
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "Shivering so badly my teeth rattle. Then a high fever, then sweating. Every day the same, and a bad headache.",
+					"when": "Four days. Last week I came back from a mining job in Jharkhand. Mosquitoes everywhere there.",
+					"other": "The chemist gave me some tablets. I vomit them out. I vomit everything."
+				},
+				"late": {
+					"answers": {
+						"when": "Six days. I came back from the mining job in Jharkhand last week. My family says today I was talking rubbish."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "Fever with chills. I cover myself with three blankets and still shake. Then I'm soaking wet. Headache, body pain.",
+					"when": "Since four days. I came back from work in the forest in Chhattisgarh. We slept outside most nights.",
+					"other": "I'm vomiting everything. Even the paracetamol."
+				},
+				"late": {
+					"answers": {
+						"when": "Six days. I came back from the forest work in Chhattisgarh. Since this morning, they say, I don't know where I am."
+					}
+				}
+			}
+		]
 	},
 	"brain_bleed": {
 		"name": "Bleed around the brain",
@@ -915,7 +1107,23 @@
 		],
 		"weight": 3,
 		"from_day": 4,
-		"plain": ""
+		"plain": "",
+		"versions": [
+			{
+				"answers": {
+					"pain": "At the back of my head, like something exploded. Never in my life such a headache.",
+					"when": "Suddenly, about an hour ago. I was in the gym, lifting weights. Then, bang.",
+					"other": "I vomited in the car. The light is killing my eyes. My neck feels stiff."
+				}
+			},
+			{
+				"answers": {
+					"pain": "The worst headache I've ever had. Like a bomb went off at the back of my head.",
+					"when": "All at once, an hour ago. I was straining in the toilet. Sorry. That's what happened.",
+					"other": "I threw up two times. Please, the lights. I'm not a headache person. Never."
+				}
+			}
+		]
 	},
 	"ectopic": {
 		"name": "Burst ectopic pregnancy",
@@ -993,7 +1201,23 @@
 		],
 		"weight": 3,
 		"from_day": 4,
-		"plain": ""
+		"plain": "",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Low in my stomach, on the right, very sharp. And a strange pain in my shoulder. How is that connected?",
+					"when": "Since this morning. I felt dizzy and had to sit down on the kitchen floor.",
+					"other": "My period's late, six or seven weeks. I thought it was just irregular. It's always irregular."
+				}
+			},
+			{
+				"answers": {
+					"pain": "A sharp pain, low down on the right. Now my right shoulder hurts too. I didn't do anything to my shoulder.",
+					"when": "Since morning. I nearly fainted on the bus. Somebody actually gave me their seat. That's how bad I looked.",
+					"other": "My period is late. Six weeks. I haven't done a test. I was scared to."
+				}
+			}
+		]
 	},
 	"pneumonia": {
 		"name": "Pneumonia",
@@ -1070,7 +1294,23 @@
 		"with": "son",
 		"weight": 6,
 		"from_day": 4,
-		"plain": "the chest infection"
+		"plain": "the chest infection",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Coughing all the time. Green-yellow phlegm. Even walking to the door, I'm out of breath.",
+					"when": "Three, four days. My son says I didn't recognise the milkman this morning. I recognised him. I just didn't like him.",
+					"other": "BP tablets, and the sugar tablet. The small white one."
+				}
+			},
+			{
+				"answers": {
+					"pain": "This cough, with thick phlegm. And fever. I'm breathless just sitting here.",
+					"when": "Since three days. My son brought me because I was mixing up the days. Today is Tuesday. Isn't it?",
+					"other": "Sugar and BP. I take my tablets. My son puts them in a little box for me, one for every day."
+				}
+			}
+		]
 	},
 	"chest_wall": {
 		"name": "Strained chest muscle",
@@ -1145,7 +1385,23 @@
 		],
 		"weight": 7,
 		"from_day": 4,
-		"plain": "the chest pain that wasn't the heart"
+		"plain": "the chest pain that wasn't the heart",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Left side of my chest. Sharp. If I press here, it hurts. If I turn, it hurts.",
+					"when": "Since yesterday. I helped my friend move house. Fridge, washing machine, almirah, four floors.",
+					"other": "No sweating, no breathlessness. But my uncle had a heart attack, so my family has already planned my funeral."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Here on the left, a sharp catch. When I twist or take a deep breath, it pinches. Pressing on it, same pain.",
+					"when": "Since yesterday evening. I did a hundred push-ups for a bet. I won the bet.",
+					"other": "No sweating, no breathlessness, nothing in my arm. I read online it could be a heart attack. Then I read it could be anything."
+				}
+			}
+		]
 	},
 	"typhoid": {
 		"name": "Typhoid fever",
@@ -1221,7 +1477,23 @@
 		],
 		"weight": 5,
 		"from_day": 6,
-		"plain": "the typhoid"
+		"plain": "the typhoid",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Fever every day, worse in the evenings. A headache, and a dull pain in my stomach. No energy at all.",
+					"when": "One week. I had chaat from a stall near college. Everyone ate it. Only I got this, it seems.",
+					"other": "No cough, no rash. Constipated for days. My grandmother blames the chaat, and also my phone."
+				}
+			},
+			{
+				"answers": {
+					"pain": "This fever goes up a little more every day. My head aches, and my tummy has a dull pain.",
+					"when": "About a week. We had a family picnic by the river. The water there, I don't know.",
+					"other": "No loose motions. Actually, the opposite. No cough. I just feel heavy and slow, like a sack of rice."
+				}
+			}
+		]
 	},
 	"leptospirosis": {
 		"name": "Leptospirosis",
@@ -1334,7 +1606,33 @@
 					102
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "High fever, and my calf muscles are so painful I can hardly walk. My eyes have been red since yesterday.",
+					"when": "Four days. Last week our basement flooded, and I spent a whole day pumping the water out, barefoot.",
+					"other": "Very little urine today. Dark, like tea."
+				},
+				"late": {
+					"answers": {
+						"when": "Six days. Our basement flooded, and I spent a day in that water, barefoot. Now I'm breathless also."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "Fever, headache, and my calves are aching badly. My eyes have gone red.",
+					"when": "Since four days. After the rains I cleared the drain outside our shop with my hands. Rats everywhere in that drain.",
+					"other": "I'm hardly passing urine. What comes is dark brown."
+				},
+				"late": {
+					"answers": {
+						"when": "Six days now. After the rains I cleaned out the drain by our shop. Since yesterday, I can't catch my breath."
+					}
+				}
+			}
+		]
 	},
 	"scrub_typhus": {
 		"name": "Scrub typhus",
@@ -1446,7 +1744,33 @@
 					106
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "Fever and a terrible headache. My whole body aches.",
+					"when": "Almost a week. Before that we were cutting the bushes behind our house in the village.",
+					"other": "There's a little black mark near my armpit, like a cigarette burn. It doesn't pain, so I didn't think about it."
+				},
+				"late": {
+					"answers": {
+						"when": "Nine days. We cut the bushes in the village before this. Now I'm breathless just sitting up."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "Headache, high fever, every muscle hurting. I feel like I've been run over.",
+					"when": "Six days. Before that I went trekking in the hills, through tall grass all day.",
+					"other": "Somebody at home found a small black scab in my armpit. I never felt anything bite me."
+				},
+				"late": {
+					"answers": {
+						"when": "Nine days. I'd been trekking through tall grass before this. Now even the stairs make me breathless."
+					}
+				}
+			}
+		]
 	},
 	"tb": {
 		"name": "Pulmonary tuberculosis",
@@ -1522,7 +1846,23 @@
 		],
 		"weight": 2,
 		"from_day": 11,
-		"plain": "the cough"
+		"plain": "the cough",
+		"versions": [
+			{
+				"answers": {
+					"pain": "A cough for six weeks, maybe more. Some mornings there's blood in the spit. I've lost so much weight my belt has new holes.",
+					"when": "Since the start of the rains. The chemist gave me cough syrup, then stronger cough syrup, then an antibiotic.",
+					"other": "At night I sweat so much I change my vest. My uncle who lives with us had TB treatment last year. Well, half of it."
+				}
+			},
+			{
+				"answers": {
+					"pain": "This cough won't stop. Almost two months. Once or twice, a little blood. My clothes don't fit any more.",
+					"when": "Since about two months. I thought it was the dust at the factory.",
+					"other": "Night sweats, and fever in the evenings. A man at work coughs the same way. He went home to his village and hasn't come back."
+				}
+			}
+		]
 	},
 	"chikungunya": {
 		"name": "Chikungunya",
@@ -1598,7 +1938,23 @@
 		],
 		"weight": 3,
 		"from_day": 6,
-		"plain": "the chikungunya"
+		"plain": "the chikungunya",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Every joint is paining. Fingers, wrists, knees, ankles. I walked in here like a penguin.",
+					"when": "Two days of fever. Our whole society has it. The lift is full of people limping.",
+					"other": "A red rash on my chest since yesterday. No bleeding from anywhere."
+				}
+			},
+			{
+				"answers": {
+					"pain": "High fever, and my joints are on fire. I couldn't hold my tea cup this morning.",
+					"when": "Since two days. My neighbour had the same last week. She still can't put her hands together for namaste.",
+					"other": "Some rash on my arms. No bleeding, no black motions."
+				}
+			}
+		]
 	},
 	"meningitis": {
 		"name": "Bacterial meningitis",
@@ -1694,7 +2050,33 @@
 					140
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "My head is going to split. Please, the light. It's like knives.",
+					"when": "Since last night. I thought it was flu. I have fever, and I'm shivering.",
+					"other": "I can't bend my neck. I've vomited many times. My friend says I wasn't making sense on the phone."
+				},
+				"late": {
+					"answers": {
+						"when": "Since yesterday evening. I thought it was flu. Now I can't stay awake."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "A terrible headache. Fever. Please switch off that light.",
+					"when": "From last night. I took a paracetamol and went to bed. I woke up worse.",
+					"other": "My neck is very stiff. Vomiting since morning. I found some purple spots on my legs. I thought they were bruises."
+				},
+				"late": {
+					"answers": {
+						"when": "Since yesterday afternoon. I took a paracetamol and slept. Today they couldn't wake me properly."
+					}
+				}
+			}
+		]
 	},
 	"pyelonephritis": {
 		"name": "Kidney infection",
@@ -1771,7 +2153,23 @@
 		],
 		"weight": 3,
 		"from_day": 6,
-		"plain": "the kidney infection"
+		"plain": "the kidney infection",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My back, on the left, under the ribs. And burning when I pass urine. I'm going every few minutes.",
+					"when": "Burning for three days, and I ignored it. Last night the fever came, with shivering.",
+					"other": "I've been vomiting, so the tablets I bought came straight out. Periods are regular. The last one ended about two weeks ago."
+				}
+			},
+			{
+				"answers": {
+					"pain": "A pain in my left side, at the back. Burning urine, and I keep needing to go, but very little comes.",
+					"when": "Three, four days of burning. Since last night, fever and back pain. I was shaking under the blanket.",
+					"other": "Vomited twice. I can't keep anything down. My period came two weeks back, on time."
+				}
+			}
+		]
 	},
 	"cholera": {
 		"name": "Cholera",
@@ -1844,7 +2242,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the cholera"
+		"plain": "the cholera",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Watery motions, white, like rice water. Every few minutes. My legs won't hold me.",
+					"when": "Since four in the morning. The water pipe in our area broke last week. People have been filling buckets from the leak.",
+					"other": "My legs keep cramping. My mouth is totally dry. I haven't passed urine since morning."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Diarrhoea, pure water, again and again. I'm so weak they had to carry me in.",
+					"when": "Since early morning. There was a cholera case two streets away last week. They said boil the water. We boiled. Mostly.",
+					"other": "Cramps in my calves. So thirsty. I haven't peed all day."
+				}
+			}
+		]
 	},
 	"hepatitis": {
 		"name": "Hepatitis E",
@@ -1920,7 +2334,23 @@
 		],
 		"weight": 2,
 		"from_day": 6,
-		"plain": "the jaundice"
+		"plain": "the jaundice",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My eyes are yellow, my skin also. I feel like vomiting all day. I can't even smell food.",
+					"when": "Weak for a week, and the yellow started two days ago. The water in our area has been dirty since the pipeline work.",
+					"other": "My urine is very dark. My aunt wants to take me to a baba who removes jaundice through the nose. I came here first."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My eyes went yellow. I have no appetite at all. Food makes me sick, even the smell of it.",
+					"when": "Around a week. I had sugarcane juice from a cart, with ice. The ice, I'm told now, was the problem.",
+					"other": "Dark urine, like strong tea. A little itching. And nobody in my family drinks, before you ask."
+				}
+			}
+		]
 	},
 	"febrile_seizure": {
 		"name": "Febrile seizure",
@@ -1997,7 +2427,23 @@
 		"told_by": "parent",
 		"weight": 3,
 		"from_day": 6,
-		"plain": "the fit"
+		"plain": "the fit",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Baby went stiff, then jerked all over. The eyes went up, not looking at me. The worst two minutes of my life.",
+					"when": "About an hour back. It lasted maybe two minutes. The fever started this afternoon.",
+					"other": "Pulling at the ear since yesterday. Never happened before. Somebody in my family had fits with fever as a child, my mother says."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My baby was shaking all over, arms and legs, and wouldn't answer me. Then just went to sleep.",
+					"when": "Around an hour ago. A minute or two. Fever since this morning. I gave the fever syrup.",
+					"other": "A cold and runny nose for two days. The first fit ever. My sister's son had the same thing when he was two."
+				}
+			}
+		]
 	},
 	"croup": {
 		"name": "Croup",
@@ -2071,7 +2517,23 @@
 		"told_by": "parent",
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the croup"
+		"plain": "the croup",
+		"versions": [
+			{
+				"answers": {
+					"pain": "This cough sounds like a dog barking. And when breathing in, there's a whistling noise.",
+					"when": "Woke up crying at one in the morning with it. A cold and runny nose for two days before that.",
+					"other": "Drinking fine, no drooling. Not much fever. Smoke? Not at home. But the neighbours burn their garbage every night."
+				}
+			},
+			{
+				"answers": {
+					"pain": "A barking cough, very loud. And a harsh noise every time the baby breathes in.",
+					"when": "Since midnight. Before that just a normal cold, nothing special.",
+					"other": "Still drinking milk, no drooling, swallowing fine. The whole family was up all night. The neighbours too, probably."
+				}
+			}
+		]
 	},
 	"child_diarrhoea": {
 		"name": "Diarrhoea with some dehydration",
@@ -2145,7 +2607,23 @@
 		"told_by": "parent",
 		"weight": 4,
 		"from_day": 6,
-		"plain": "the loose motions"
+		"plain": "the loose motions",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Loose motions, I think ten times since yesterday. Vomited twice. Not playing, only crying.",
+					"when": "From yesterday afternoon. Half the children in our building had loose motions last week.",
+					"other": "The nappies are drier today. The chemist gave a syrup to stop the motions. My mother said, ask a doctor first."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Watery motions, many times. Vomited twice. So cranky, nothing makes the baby happy.",
+					"when": "Since yesterday. It started after a birthday party. Lots of kids, lots of cake.",
+					"other": "Only two wet nappies today. Drinks water very fast whenever we give it. No blood in the motions."
+				}
+			}
+		]
 	},
 	"diabetic_foot": {
 		"name": "Infected diabetic foot",
@@ -2223,7 +2701,23 @@
 		],
 		"weight": 2,
 		"from_day": 11,
-		"plain": "the foot"
+		"plain": "the foot",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My foot. A small blister under the big toe, from new shoes. Now the whole foot is red and swollen, and it smells bad.",
+					"when": "The blister for two weeks. The redness spreading for four days. I put a home paste on it. My neighbour's recipe.",
+					"other": "Sugar for twenty years. I don't feel much in my feet, so it didn't hurt much. That's why I didn't come."
+				}
+			},
+			{
+				"answers": {
+					"pain": "This foot is swollen and red. There's a wound under the big toe with pus. My family says they can smell it from the next room.",
+					"when": "The wound for about two weeks, from a stone in my chappal. Red and swollen since four, five days.",
+					"other": "Diabetes for many years. Tablets, when I remember. My feet are numb, so I didn't notice till it got bad."
+				}
+			}
+		]
 	},
 	"cholecystitis": {
 		"name": "Gallbladder infection",
@@ -2327,7 +2821,33 @@
 					112
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "Under my right ribs. It goes through to my back, to the shoulder blade. Constant. It isn't going.",
+					"when": "Since last night, after a wedding dinner. Fried everything. I had this pain before, smaller, after Diwali.",
+					"other": "Vomited twice. A scan last year showed gallstones. The doctor said operation. I said after my daughter's wedding. This was the wedding."
+				},
+				"late": {
+					"answers": {
+						"when": "Three days. It began after the wedding dinner. Today fever and shivering, and I can't stand up straight."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "Here, below the right ribs. A constant pain going into my right shoulder. When I breathe in deep, it catches.",
+					"when": "Since last evening. We had a big Sunday lunch, mutton and puris. Twice before I had smaller pains like this.",
+					"other": "Vomiting since the night. They found stones in my gallbladder two years ago. I've been meaning to get it done."
+				},
+				"late": {
+					"answers": {
+						"when": "Three days now, since that Sunday lunch. Today I'm shivering, and I feel terrible."
+					}
+				}
+			}
+		]
 	},
 	"pancreatitis": {
 		"name": "Acute pancreatitis",
@@ -2435,7 +2955,33 @@
 					28
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "Top of my stomach, in the centre, going straight through to my back. I can only sit bent forward.",
+					"when": "Since last night. Vomiting since then. Even a sip of water comes back.",
+					"other": "They found gallstones on a scan last year. I was told to get operated. I was busy."
+				},
+				"late": {
+					"answers": {
+						"when": "Two days now. Vomiting since then. I've barely passed urine today."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "A terrible pain in my upper stomach, boring into my back. Lying down is impossible. Bending forward helps a little.",
+					"when": "Since yesterday evening, after a big dinner. Vomiting all night.",
+					"other": "I have stones in my gallbladder, I know. A doctor told me two years ago. And I don't drink, before anyone asks."
+				},
+				"late": {
+					"answers": {
+						"when": "Since two days. Vomiting since then. Very little urine today, and dark."
+					}
+				}
+			}
+		]
 	},
 	"perforated_ulcer": {
 		"name": "Perforated stomach ulcer",
@@ -2511,7 +3057,23 @@
 		],
 		"weight": 1,
 		"from_day": 11,
-		"plain": "the ulcer"
+		"plain": "the ulcer",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Suddenly, a terrible pain at the top of my stomach, like a stab. Now it's the whole stomach. I can't move at all.",
+					"when": "About two hours ago. I was having tea. The cup fell.",
+					"other": "Painkillers for my back, for months, from the medical shop. Acidity also. I take antacids for that."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Like something burst inside me. Top of the stomach first, now everywhere. Even breathing pains.",
+					"when": "Two hours ago. Suddenly, at my desk. I fell off the chair.",
+					"other": "I've been taking pain tablets for my knees, three a day, for months. Burning in the stomach on and off. I ignored it."
+				}
+			}
+		]
 	},
 	"bowel_obstruction": {
 		"name": "Bowel obstruction",
@@ -2612,7 +3174,33 @@
 					38.6
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "Stomach cramps that come and go. My stomach is bloated like a drum.",
+					"when": "Two days. No toilet and no gas since yesterday. This morning I vomited green water.",
+					"other": "My appendix was taken out years ago. The scar's here, on the right. I tried a laxative. Nothing."
+				},
+				"late": {
+					"answers": {
+						"when": "Four days. No motion and no gas for three days. Now the pain stays. It doesn't come and go any more."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "Cramping pain all over my stomach, and it keeps swelling up. I feel like I'll burst.",
+					"when": "Since two days. No motion or gas since yesterday. Vomiting since morning, green-coloured.",
+					"other": "An appendix operation ten, twelve years back. I took Isabgol and a laxative. Nothing moved."
+				},
+				"late": {
+					"answers": {
+						"when": "Four days. No motion, no gas for three days. The pain doesn't go away at all now."
+					}
+				}
+			}
+		]
 	},
 	"strangulated_hernia": {
 		"name": "Strangulated hernia",
@@ -2686,7 +3274,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the hernia"
+		"plain": "the hernia",
+		"versions": [
+			{
+				"answers": {
+					"pain": "This swelling in my right groin. It used to go in when I lay down. Today it's stuck, and it's very painful.",
+					"when": "Since this morning, after I lifted a sack of rice. I vomited once in the auto.",
+					"other": "Two years I've had it. The doctor said operate. I said I'll manage with a belt. The belt didn't manage."
+				}
+			},
+			{
+				"answers": {
+					"pain": "There's a lump in my groin, on the right. Usually I push it back. Today it won't go, and it's paining badly.",
+					"when": "Since morning. I was coughing a lot, and then it came out and stayed out. I've vomited twice.",
+					"other": "The lump is old, three years. My son said, Papa, get it operated. I said, later. Later is today."
+				}
+			}
+		]
 	},
 	"testicular_torsion": {
 		"name": "Testicular torsion",
@@ -2771,7 +3375,33 @@
 				65
 			],
 			"worsens": 10
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "Down below. The left side. Very bad pain. Can you not ask me to point?",
+					"when": "About two hours back. Suddenly, during football practice. Nobody touched me.",
+					"other": "No injury, before you ask. I vomited once. Please be quick. My mother is telling the whole waiting room."
+				},
+				"late": {
+					"answers": {
+						"when": "Since last night, during football. I didn't tell anyone. Too embarrassed. I've vomited twice."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "In my... the left one. Down there. It's very painful. Please talk softly.",
+					"when": "Two hours ago, suddenly, while I was sitting in class. I vomited in the washroom.",
+					"other": "No injury. Never had this before. My friend brought me. He's outside, googling it, and looking scared."
+				},
+				"late": {
+					"answers": {
+						"when": "Since yesterday evening. It started in class. I didn't want to tell anyone. I've vomited twice."
+					}
+				}
+			}
+		]
 	},
 	"variceal_bleed": {
 		"name": "Bleeding from swollen veins in the food pipe",
@@ -2846,7 +3476,23 @@
 		],
 		"weight": 1,
 		"from_day": 11,
-		"plain": ""
+		"plain": "",
+		"versions": [
+			{
+				"answers": {
+					"pain": "I vomited blood. Nearly a bucket. Red, with dark clots in it.",
+					"when": "One hour ago. Since yesterday my motions are black, like tar.",
+					"other": "My liver is damaged, the doctor told me last year. From the drinking. I've stopped. Except at weddings. There were two weddings."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Blood came up when I vomited. A lot of it, bright red, then dark, like coffee.",
+					"when": "About an hour back. Black motions since yesterday morning.",
+					"other": "The doctors said cirrhosis. From alcohol. I stopped two months ago. Almost completely. Almost."
+				}
+			}
+		]
 	},
 	"hip_fracture": {
 		"name": "Broken hip",
@@ -2949,7 +3595,33 @@
 					116
 				]
 			}
-		}
+		},
+		"versions": [
+			{
+				"answers": {
+					"pain": "My right hip. I slipped on the bathroom step. I can't put any weight on that leg.",
+					"when": "In the morning. I was on the floor till my grandson came back from college.",
+					"other": "BP tablets and calcium. I didn't feel dizzy. The floor was wet. My daughter-in-law had just mopped it. I'm only saying."
+				},
+				"late": {
+					"answers": {
+						"when": "Last night. I was on the floor till morning. My grandson found me when he came down for breakfast."
+					}
+				}
+			},
+			{
+				"answers": {
+					"pain": "My right hip, very painful. I fell turning around in the kitchen. Now I can't stand up at all.",
+					"when": "This morning. My grandson found me when he came home for lunch.",
+					"other": "A BP tablet daily. Calcium, sometimes. I didn't faint, I just turned too fast. At my age, everything is too fast."
+				},
+				"late": {
+					"answers": {
+						"when": "Yesterday evening. I lay on the kitchen floor all night. My grandson found me in the morning."
+					}
+				}
+			}
+		]
 	},
 	"shoulder_dislocation": {
 		"name": "Dislocated shoulder",
@@ -3031,7 +3703,23 @@
 		],
 		"weight": 2,
 		"from_day": 6,
-		"plain": "the shoulder"
+		"plain": "the shoulder",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My shoulder came out of its place. Don't touch it. Please don't touch it.",
+					"when": "One hour ago. A kabaddi match. I was the raider. I won the point.",
+					"other": "There's a small numb patch on the outside of the shoulder. Fingers are fine. First time it's happened."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My shoulder. It's out of the socket. I can't move the arm at all. I'm holding it like this.",
+					"when": "About an hour back. I slipped on the wet stairs and grabbed the railing. My shoulder said no.",
+					"other": "A little numbness on the side of the shoulder. Fingers are moving, see. Never happened before."
+				}
+			}
+		]
 	},
 	"head_injury": {
 		"name": "Head injury",
@@ -3106,7 +3794,23 @@
 		],
 		"weight": 4,
 		"from_day": 6,
-		"plain": "the head injury"
+		"plain": "the head injury",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My head hurts, on the right side. I fell off my bike. There was a pothole the size of a swimming pool.",
+					"when": "Two hours back. The helmet was in the dicky. Yes, I know.",
+					"other": "I've vomited twice since then. I don't remember the first few minutes after I fell. People say I asked the same question five times."
+				}
+			},
+			{
+				"answers": {
+					"pain": "A headache, here on the right, where I hit the road. I came off my scooter on a speed breaker.",
+					"when": "About two hours ago. No helmet. My family is going to finish what the road started.",
+					"other": "I've vomited two times. I don't remember getting up after the fall. That bit is blank."
+				}
+			}
+		]
 	},
 	"burns": {
 		"name": "Burns",
@@ -3179,7 +3883,23 @@
 		],
 		"weight": 3,
 		"from_day": 6,
-		"plain": "the burns"
+		"plain": "the burns",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My right arm and my chest. Burning, burning, like it's still on fire.",
+					"when": "One hour ago. The kadhai of hot oil tipped over while I was frying pakoras.",
+					"other": "My neighbour put toothpaste on the arm. I know. I know. Somebody also suggested ghee. I ran here before the ghee."
+				}
+			},
+			{
+				"answers": {
+					"pain": "The burns on my arm and chest. The pain is too much. Even air touching it hurts.",
+					"when": "About an hour back. Boiling water from the pot spilled when the handle broke.",
+					"other": "My mother put toothpaste on my arm. She swears by it. I swear at it."
+				}
+			}
+		]
 	},
 	"dog_bite": {
 		"name": "Dog bite",
@@ -3250,7 +3970,23 @@
 		],
 		"weight": 4,
 		"from_day": 6,
-		"plain": "the dog bite"
+		"plain": "the dog bite",
+		"versions": [
+			{
+				"answers": {
+					"pain": "A dog bit me on the right leg, on the calf. Deep teeth marks, two holes, bleeding.",
+					"when": "Half an hour ago, walking to the dairy. That dog has a grudge against me. He barks at me every single day.",
+					"other": "I've never had rabies injections. My grandfather says put chilli powder in the wound. I didn't."
+				}
+			},
+			{
+				"answers": {
+					"pain": "This bite, on my calf. A street dog. Two deep holes, and blood.",
+					"when": "Forty-five minutes ago, outside the temple. The dog was fine, then he was not fine.",
+					"other": "No rabies vaccine ever. Someone in my building says apply haldi and wait. I didn't want to wait."
+				}
+			}
+		]
 	},
 	"scorpion_sting": {
 		"name": "Scorpion sting",
@@ -3334,7 +4070,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the scorpion sting"
+		"plain": "the scorpion sting",
+		"versions": [
+			{
+				"answers": {
+					"pain": "A scorpion stung my foot. The red kind. It was hiding in my slipper. The pain shot up like an electric current.",
+					"when": "Two hours back, early morning. I didn't shake out the slipper. I always shake it. Today I didn't.",
+					"other": "I'm sweating buckets. My heart is going very fast. I vomited in the auto."
+				}
+			},
+			{
+				"answers": {
+					"pain": "A scorpion sting, on my foot. A red one. The pain went all the way up my leg.",
+					"when": "About two hours ago. I walked into the shed barefoot, at dawn, to get the milk cans.",
+					"other": "I'm sweating so much my shirt is wet. My heart is pounding. Vomited once. My mouth keeps watering."
+				}
+			}
+		]
 	},
 	"krait_bite": {
 		"name": "Krait bite",
@@ -3410,7 +4162,23 @@
 		],
 		"weight": 1,
 		"from_day": 11,
-		"plain": "the snake bite"
+		"plain": "the snake bite",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My eyelids keep falling. I'm seeing two of everything. My stomach is paining, and my arms are weak.",
+					"when": "I woke up like this, early morning. It was hot, so we slept on the floor near the door.",
+					"other": "I didn't feel any bite. My son found a black snake with white rings in the corner. Thin and shiny."
+				}
+			},
+			{
+				"answers": {
+					"pain": "I can't keep my eyes open. My voice sounds strange. Stomach pain since I woke up.",
+					"when": "I woke up at three in the night like this. We sleep on mats on the floor in summer.",
+					"other": "No bite. I didn't feel anything. In the morning, under the bedding, there was a thin black snake with white stripes."
+				}
+			}
+		]
 	},
 	"pneumothorax": {
 		"name": "Collapsed lung",
@@ -3492,7 +4260,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the lung"
+		"plain": "the lung",
+		"versions": [
+			{
+				"answers": {
+					"pain": "A sharp pain on the right side of my chest. When I breathe in, it stabs. I can't take a full breath.",
+					"when": "This morning, lying in bed, scrolling on my phone. Nothing strenuous. Very unfair.",
+					"other": "I smoke. Eight, ten a day. And I'm six foot two. Everyone tells me. All the time."
+				}
+			},
+			{
+				"answers": {
+					"pain": "On the right side of my chest, a sudden sharp pain. It feels like my lung is only half working.",
+					"when": "About three hours ago, watching a match on TV. Just sitting there.",
+					"other": "I smoke a little. Sometimes more than a little. I'm tall and thin. My mother says I'm all bones."
+				}
+			}
+		]
 	},
 	"stroke": {
 		"name": "Stroke",
@@ -3571,7 +4355,23 @@
 		"with": "wife",
 		"weight": 2,
 		"from_day": 11,
-		"plain": "the stroke"
+		"plain": "the stroke",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My right arm... it isn't working. My mouth... the words are... wrong.",
+					"when": "One hour. Watching TV. The remote... fell. My wife... saw my face.",
+					"other": "BP... tablets. I skip... sometimes. Sugar, also. No... blood thinner."
+				}
+			},
+			{
+				"answers": {
+					"pain": "This hand... the right one... won't hold anything. Talking... is hard.",
+					"when": "An hour ago. Brushing my teeth. The brush fell. My wife came running.",
+					"other": "High BP. I... stopped the tablet. Sugar, a little. No blood thinners."
+				}
+			}
+		]
 	},
 	"hypoglycaemia": {
 		"name": "Low sugar",
@@ -3647,7 +4447,23 @@
 		"with": "son",
 		"weight": 3,
 		"from_day": 6,
-		"plain": "the low sugar"
+		"plain": "the low sugar",
+		"versions": [
+			{
+				"answers": {
+					"pain": "I'm shaking... sweating. Everything feels far away. Who are all these people?",
+					"when": "About an hour. I took my insulin, then the guests came, and I forgot to eat.",
+					"other": "Diabetic for fifteen years. Insulin injection morning and night. My son says I called him by my brother's name."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Dizzy... sweaty... my hands are trembling. I don't feel right.",
+					"when": "Since an hour, maybe. I took the insulin, then skipped lunch. I was fasting for the temple.",
+					"other": "Sugar patient, ten years. Insulin twice a day. My son found me sitting in the bathroom, talking to the bucket."
+				}
+			}
+		]
 	},
 	"hyperkalaemia": {
 		"name": "High potassium",
@@ -3724,7 +4540,23 @@
 		],
 		"weight": 1,
 		"from_day": 11,
-		"plain": ""
+		"plain": "",
+		"versions": [
+			{
+				"answers": {
+					"pain": "I'm so weak. My legs won't carry me. My heart is beating slow and funny.",
+					"when": "Since morning. I missed my dialysis on Monday and on Wednesday. There was a family function in the village.",
+					"other": "Kidney failure for four years. Dialysis three times a week. At the function I ate bananas. I know I shouldn't."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Very weak. My arms and legs feel heavy. My heartbeat feels strange, not regular.",
+					"when": "Since this morning. I missed two dialysis sessions this week. The machine at the centre was broken.",
+					"other": "My kidneys failed some years ago. Dialysis three days a week. Yesterday I had a whole plate of tomatoes and oranges. Someone said it was good for me."
+				}
+			}
+		]
 	},
 	"heart_failure": {
 		"name": "Fluid on the lungs",
@@ -3802,7 +4634,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the breathing"
+		"plain": "the breathing",
+		"versions": [
+			{
+				"answers": {
+					"pain": "I can't breathe. If I lie flat, I feel I'm drowning. I've been sleeping sitting up on the sofa.",
+					"when": "Getting worse for three days, very bad since last night. I'm coughing up pink, frothy stuff.",
+					"other": "I had a heart attack six years ago. I'm meant to take the water pill. I stopped it for the wedding. Too many trips to the toilet."
+				}
+			},
+			{
+				"answers": {
+					"pain": "I'm breathless all the time. Lying down is impossible. Three pillows, still not enough.",
+					"when": "Worse since last night. I'm coughing up pink foam. My legs are swollen like pillars.",
+					"other": "An old heart attack, seven years back. The water tablet, I take it. Sometimes. It makes me run to the bathroom every half hour."
+				}
+			}
+		]
 	},
 	"copd": {
 		"name": "Lung disease flare-up",
@@ -3878,7 +4726,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the breathing"
+		"plain": "the breathing",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Breathless like never before. My pump isn't helping. The phlegm is thick and green.",
+					"when": "Three days, since the weather turned cold. They've been burning stubble in the fields also.",
+					"other": "I smoked for thirty-five years. I gave up when my grandson was born. And I cooked on a wood fire most of my life."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Very breathless. I can't finish a sentence. The inhaler does nothing now. Green phlegm.",
+					"when": "Since three days. I caught a cold from my grandchildren, and then this.",
+					"other": "I smoked bidis for forty years. Stopped some years back. The kitchen at home was always smoky too. A wood stove."
+				}
+			}
+		]
 	},
 	"anaphylaxis": {
 		"name": "Severe allergic reaction",
@@ -3949,7 +4813,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the allergy"
+		"plain": "the allergy",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My lips and eyes are swelling up. My throat feels closed. Itching all over my body.",
+					"when": "Fifteen minutes ago. A fish fry at a stall. I think it had prawns. The man said no prawns. The man lied.",
+					"other": "Once before, with prawns, my lips swelled a bit. I thought, small thing, once only."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My face is swelling. My throat is tight, I can hardly swallow. An itchy rash everywhere.",
+					"when": "Twenty minutes ago, at a friend's birthday. There was a prawn biryani. I had one spoon. One.",
+					"other": "Last year, after crab curry, my lips swelled a little. I took a tablet and forgot about it."
+				}
+			}
+		]
 	},
 	"organophosphate": {
 		"name": "Pesticide poisoning",
@@ -4027,7 +4907,23 @@
 		],
 		"weight": 1,
 		"from_day": 11,
-		"plain": "the spray poisoning"
+		"plain": "the spray poisoning",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Sweating, so much sweating. My chest is tight. I can't see properly. Everything is foggy.",
+					"when": "In the afternoon. I was spraying the vegetable field. No gloves, no mask. It was too hot.",
+					"other": "Vomiting and loose motions. Saliva keeps coming. My shirt is still wet from the spray."
+				}
+			},
+			{
+				"answers": {
+					"pain": "I can't breathe properly. My chest is tight. I'm drooling. My eyes are blurry.",
+					"when": "This afternoon. I was mixing the pesticide with my bare hands and spraying the sugarcane.",
+					"other": "Vomiting, loose motions, sweating. My muscles are twitching. I didn't change my clothes. There was no time."
+				}
+			}
+		]
 	},
 	"heat_stroke": {
 		"name": "Heat stroke",
@@ -4110,7 +5006,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the heat stroke"
+		"plain": "the heat stroke",
+		"versions": [
+			{
+				"answers": {
+					"pain": "He's very hot to touch and not making sense. He called me by his son's name.",
+					"when": "He collapsed on the road job at about two o'clock. Terrible sun today. Forty-five, they're saying.",
+					"other": "No medicines that I know of. One bottle of water the whole day. The supervisor didn't give a break."
+				}
+			},
+			{
+				"answers": {
+					"pain": "He's burning up and confused. He was arguing with me, saying it's raining. It's not raining.",
+					"when": "Around two in the afternoon, at the building site. On the roof, in the full sun.",
+					"other": "He had hardly any water since morning. No illness, no tablets. He's never like this."
+				}
+			}
+		]
 	},
 	"eclampsia": {
 		"name": "Eclampsia",
@@ -4186,7 +5098,23 @@
 		],
 		"weight": 1,
 		"from_day": 11,
-		"plain": ""
+		"plain": "",
+		"versions": [
+			{
+				"answers": {
+					"pain": "A bad headache, at the front. And bright flashes in my eyes.",
+					"when": "About an hour ago. My mother-in-law says I had a fit in the kitchen. I don't remember anything.",
+					"other": "My face and legs have been swelling for days. I couldn't go for my last check-ups. The bus to the clinic comes once a day."
+				}
+			},
+			{
+				"answers": {
+					"pain": "Such a headache. And my eyes are blurry, with spots of light.",
+					"when": "One hour back. My husband found me shaking on the bed. I can't remember it.",
+					"other": "My hands, face, feet, all swollen for a week. I missed my last two check-ups. I was at my mother's village."
+				}
+			}
+		]
 	},
 	"panic_attack": {
 		"name": "Panic attack",
@@ -4270,7 +5198,23 @@
 		],
 		"weight": 3,
 		"from_day": 6,
-		"plain": "the panic"
+		"plain": "the panic",
+		"versions": [
+			{
+				"answers": {
+					"pain": "I can't get enough air. My chest is tight. My fingers are tingling and stiff. Am I having a heart attack?",
+					"when": "Half an hour ago, in the middle of my viva. The examiner said, take your time. I didn't have time.",
+					"other": "Once before, before my board exams. No medicines. Four energy drinks since last night. Studying."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My heart is racing. I can't breathe properly. My hands and lips are tingling. I feel like I'm dying.",
+					"when": "Twenty minutes ago, on a crowded bus, stuck in traffic. Suddenly I couldn't breathe.",
+					"other": "It happened once before, at a wedding. No medicines. A lot of tea today. A lot."
+				}
+			}
+		]
 	},
 	"sickle_crisis": {
 		"name": "Sickle cell pain crisis",
@@ -4346,7 +5290,23 @@
 		],
 		"weight": 1,
 		"from_day": 8,
-		"plain": "the pain crisis"
+		"plain": "the pain crisis",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Pain in my legs and back, deep in the bones. This is a crisis. I know them. I've had them since I was a child.",
+					"when": "Since last night. I went swimming in the cold river with my friends. Stupid, I know.",
+					"other": "Sickle cell disease. Folic acid and hydroxyurea every day. Please, I'm not here for drugs. I'm here because it hurts."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My bones. My back and legs. That deep pain. It's a sickle crisis, I can tell.",
+					"when": "Since this morning. I travelled all night in an AC bus, freezing, and I didn't drink enough water.",
+					"other": "Sickle cell, from birth. Folic acid and hydroxyurea. Last time a doctor said I was exaggerating. I wasn't."
+				}
+			}
+		]
 	},
 	"nosebleed": {
 		"name": "Nosebleed",
@@ -4419,7 +5379,23 @@
 		],
 		"weight": 3,
 		"from_day": 6,
-		"plain": "the nosebleed"
+		"plain": "the nosebleed",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Blood from my nose, and it won't stop. I've soaked my handkerchief and my son's handkerchief.",
+					"when": "Half an hour ago. I was sitting watching the news. Then drip, drip, then a tap.",
+					"other": "BP patient, yes. Tablets? I take them. When I remember. I don't always remember."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My nose is bleeding and bleeding. Some of it is going down my throat. It tastes terrible.",
+					"when": "Forty minutes back, while I was doing my morning prayers. Not a good sign, my wife says.",
+					"other": "High BP for years. The tablets ran out last week. I was going to buy more. Today, actually."
+				}
+			}
+		]
 	},
 	"swallowed_coin": {
 		"name": "Swallowed coin",
@@ -4495,7 +5471,23 @@
 		"told_by": "parent",
 		"weight": 2,
 		"from_day": 6,
-		"plain": "the coin"
+		"plain": "the coin",
+		"versions": [
+			{
+				"answers": {
+					"pain": "Swallowed a two-rupee coin. Put it in the mouth to show me a magic trick. The trick was the coin disappearing.",
+					"when": "About an hour back, while playing with my purse.",
+					"other": "No coughing, no choking, no drooling. Already asking for chips. So, normal."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My child swallowed a coin. A one-rupee coin, from the puja plate.",
+					"when": "One hour ago, maybe less. I turned around for one second.",
+					"other": "Breathing fine, no drooling, no vomiting. Eating a banana right now, as if nothing happened."
+				}
+			}
+		]
 	},
 	"dvt": {
 		"name": "Clot in the leg",
@@ -4571,7 +5563,23 @@
 		],
 		"weight": 2,
 		"from_day": 8,
-		"plain": "the leg clot"
+		"plain": "the leg clot",
+		"versions": [
+			{
+				"answers": {
+					"pain": "My left leg, the calf. It's swollen, hot and tight. Walking pains.",
+					"when": "Since two days. I came back from a long train journey, two nights. I hardly got off my berth.",
+					"other": "No breathing problem, no chest pain. I had a knee operation four weeks back. They said walk around. I mostly sat."
+				}
+			},
+			{
+				"answers": {
+					"pain": "My left calf is swollen and sore. It looks bigger than the other one. It pains when I walk.",
+					"when": "Two days now. I flew back from Dubai on Sunday, sitting the whole way.",
+					"other": "No breathlessness. A month ago I had my knee replaced. I'm supposed to do exercises. I did them. A little."
+				}
+			}
+		]
 	},
 	"urinary_retention": {
 		"name": "Can't pass urine",
@@ -4648,6 +5656,22 @@
 		],
 		"weight": 2,
 		"from_day": 6,
-		"plain": ""
+		"plain": "",
+		"versions": [
+			{
+				"answers": {
+					"pain": "I can't pass even one drop of urine. My lower stomach is so full it's paining.",
+					"when": "Since last night. For years the stream has been weak. I have to wait and wait. Last night, nothing.",
+					"other": "Yesterday I took a strong cold and cough tablet from the medical store. The man said it'll dry everything up. He was right."
+				}
+			},
+			{
+				"answers": {
+					"pain": "I can't pee. Not since last night. My bladder feels like it's going to burst.",
+					"when": "From last night. My urine has been slow for some years. I get up three, four times at night.",
+					"other": "I took a medicine for my cold yesterday. Very strong. It made me sleepy. Since then, nothing."
+				}
+			}
+		]
 	}
 }

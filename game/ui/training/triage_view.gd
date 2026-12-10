@@ -102,15 +102,25 @@ func _build_detail(column: VBoxContainer) -> void:
 	_detail_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_detail_box.visible = false
 	column.add_child(_detail_box)
+	# A casualty's card scrolls on a short screen (an iPhone held sideways),
+	# so the buttons under it stay on the screen.
+	var scroll := ScrollContainer.new()
+	scroll.name = "Card"
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_detail_box.add_child(scroll)
+	var card := UiKit.vbox(6)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(card)
 	_who = UiKit.label("", 14, UiKit.TEXT, UiKit.heavy_font())
 	_who.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_detail_box.add_child(_who)
+	card.add_child(_who)
 	_found = UiKit.label("", 12, UiKit.TEXT_SOFT)
 	_found.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_detail_box.add_child(_found)
+	card.add_child(_found)
 	var checks := UiKit.grid(3, 6)
 	checks.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_detail_box.add_child(checks)
+	card.add_child(checks)
 	for check: String in TriageTask.CHECKS:
 		var button := small_button(str(CHECK_BUTTONS[check]), 34, 12)
 		button.name = check.to_pascal_case()
@@ -121,7 +131,7 @@ func _build_detail(column: VBoxContainer) -> void:
 		_checks[check] = button
 	var tags := UiKit.grid(4, 6)
 	tags.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_detail_box.add_child(tags)
+	card.add_child(tags)
 	for which: String in TriageTask.TAGS:
 		var button := _tag_button(which)
 		button.pressed.connect(give_tag.bind(which))

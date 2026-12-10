@@ -15,6 +15,10 @@ var editing := false
 var name_field: LineEdit
 var next_button: Button
 var _form_chips: Array[Button] = []
+var _gender_chips: Array[Button] = []
+## The pick so far: "" until a new career taps one (an old career that was
+## never asked starts with nothing picked too).
+var _gender := ""
 var _badge_name: Label
 ## True once the player has tapped first or last name, so the pick shows
 ## even before a name is typed.
@@ -26,6 +30,7 @@ func _init(for_profile: PlayerProfile = null, for_editing: bool = false) -> void
 	editing = for_editing
 	# A name already there shows which way people use it.
 	_form_tapped = editing
+	_gender = profile.gender if editing else ""
 
 
 func _ready() -> void:
@@ -93,6 +98,30 @@ func _ready() -> void:
 		chip.set_meta("form", form_id)
 		chips.add_child(chip)
 		_form_chips.append(chip)
+	form.add_child(UiKit.label("Your doctor is", 14, UiKit.TEXT_LABEL))
+	if editing and profile.needs_gender():
+		var asked := UiKit.label("New in the story: from your second year on, the hospital gets personal. "
+			+ "It needs to know who it's getting personal with.", 13, UiKit.TEXT_SOFT)
+		asked.name = "GenderNote"
+		asked.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		asked.custom_minimum_size = Vector2(UiKit.px(300), 0)
+		form.add_child(asked)
+	var genders := UiKit.hbox(8)
+	form.add_child(genders)
+	for gender_id: String in PlayerProfile.GENDERS:
+		var chip := UiKit.chip("A man" if gender_id == "man" else "A woman", _gender == gender_id)
+		chip.name = "Gender" + gender_id.capitalize()
+		chip.pressed.connect(_on_gender_picked.bind(gender_id))
+		chip.set_meta("gender", gender_id)
+		genders.add_child(chip)
+		_gender_chips.append(chip)
+	if _gender_locked():
+		var settled := UiKit.label("Settled since your second year. The hospital has a long memory.", 13,
+			UiKit.TEXT_SOFT)
+		settled.name = "GenderSettled"
+		settled.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		settled.custom_minimum_size = Vector2(UiKit.px(300), 0)
+		form.add_child(settled)
 
 	var badge_column := UiKit.vbox(10)
 	badge_column.custom_minimum_size = Vector2(UiKit.px(196), 0)
@@ -126,9 +155,12 @@ func _ready() -> void:
 	next_button.name = "Next"
 	next_button.pressed.connect(_on_next)
 	badge_column.add_child(next_button)
-	var back := UiKit.ghost_button("Keep it as it is" if editing and profile.needs_name_check() else "Back")
+	var back := UiKit.ghost_button("Keep it as it is" if editing and profile.needs_name_check() and not profile.needs_gender()
+		else "Back")
 	back.name = "Back"
 	back.pressed.connect(func() -> void: back_pressed.emit())
+	# An old career that was never asked has to answer: the story needs it.
+	back.visible = not (editing and profile.needs_gender())
 	badge_column.add_child(back)
 	_refresh()
 
@@ -143,11 +175,25 @@ func _on_form_picked(form_id: String) -> void:
 	_refresh()
 
 
+## Once the second year has begun, people have already asked: the answer
+## stays.
+func _gender_locked() -> bool:
+	return editing and not profile.needs_gender() and profile.day >= AfterHours.FIRST_DAY
+
+
+func _on_gender_picked(gender_id: String) -> void:
+	if _gender_locked():
+		return
+	_gender = gender_id
+	_refresh()
+
+
 func _on_next() -> void:
-	if PlayerProfile.clean_name(name_field.text).is_empty():
+	if PlayerProfile.clean_name(name_field.text).is_empty() or _gender not in PlayerProfile.GENDERS:
 		return
 	profile.name = name_field.text
 	profile.name_checked = true
+	profile.gender = _gender
 	next_pressed.emit()
 
 
@@ -166,4 +212,7 @@ func _refresh() -> void:
 			chip.text = "Dr. " + (preview.first_name() if form_id == "first" else preview.last_name())
 		UiKit.set_chip(chip, profile.address_form == form_id and (_form_tapped or not typed.is_empty()))
 	_badge_name.text = "Dr. " + (typed if not typed.is_empty() else "Your Name")
-	next_button.disabled = typed.is_empty()
+	for chip in _gender_chips:
+		UiKit.set_chip(chip, _gender == str(chip.get_meta("gender")))
+		chip.disabled = _gender_locked() and _gender != str(chip.get_meta("gender"))
+	next_button.disabled = typed.is_empty() or _gender not in PlayerProfile.GENDERS

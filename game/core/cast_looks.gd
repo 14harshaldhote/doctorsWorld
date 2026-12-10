@@ -150,6 +150,36 @@ const LOOKS := {
 	# the chai, here since before the lifts worked.
 	"mani": [{"skin": 6, "face": 5, "body": 2, "height": 2, "hair_style": 1, "hair_colour": 6, "facial_hair": 2,
 		"brows": 4, "scrubs": 5, "coat": false, "stethoscope": false}, AvatarConfig.Mood.HAPPY, "kurta"],
+	# After hours (AfterHours): only the pair this career's story uses is built.
+	"rhea": [{"skin": 2, "face": 3, "height": 3, "hair_style": 5, "hair_colour": 3, "eyes": 7, "brows": 1,
+		"scrubs": 3, "coat": false, "watch": true}, AvatarConfig.Mood.HAPPY, "doctor"],
+	"aditya": [{"skin": 3, "face": 4, "height": 4, "hair_style": 2, "hair_colour": 0, "facial_hair": 1, "brows": 2,
+		"scrubs": 3, "coat": false, "watch": true}, AvatarConfig.Mood.HAPPY, "doctor"],
+	"neil": [{"skin": 5, "face": 1, "height": 2, "body": 0, "hair_style": 3, "hair_colour": 0, "eyes": 4,
+		"brows": 4, "scrubs": 2, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "doctor"],
+	"tanya": [{"skin": 5, "face": 0, "height": 1, "hair_style": 9, "hair_colour": 1, "eyes": 4, "brows": 4,
+		"scrubs": 2, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "doctor"],
+	"grover": [{"skin": 2, "face": 2, "body": 2, "height": 4, "hair_style": 2, "hair_colour": 5, "facial_hair": 2,
+		"glasses": 4, "brows": 5, "scrubs": 6, "watch": true}, AvatarConfig.Mood.HAPPY, "doctor"],
+	# The endless days after hours.
+	"lobo": [{"skin": 4, "face": 5, "body": 1, "height": 2, "hair_style": 0, "hair_colour": 6, "facial_hair": 2,
+		"glasses": 1, "brows": 3, "scrubs": 7, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "casual"],
+	"karan": [{"skin": 3, "face": 2, "body": 1, "height": 3, "hair_style": 2, "hair_colour": 0, "facial_hair": 1,
+		"brows": 2, "scrubs": 1, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "casual"],
+	"ishita": [{"skin": 2, "face": 3, "height": 2, "hair_style": 5, "hair_colour": 1, "eyes": 1, "brows": 1,
+		"scrubs": 5, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "casual"],
+	"ritika": [{"skin": 2, "face": 1, "height": 3, "hair_style": 9, "hair_colour": 3, "eyes": 7, "brows": 1,
+		"scrubs": 6, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.HAPPY, "casual"],
+	"nikhil": [{"skin": 3, "face": 4, "height": 4, "hair_style": 2, "hair_colour": 0, "brows": 2,
+		"scrubs": 1, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.HAPPY, "casual"],
+	"anika": [{"skin": 4, "face": 1, "height": 2, "hair_style": 6, "hair_colour": 0, "eyes": 5, "brows": 0,
+		"scrubs": 0, "coat": true, "watch": true}, AvatarConfig.Mood.TIRED, "doctor"],
+	"dhruv": [{"skin": 4, "face": 1, "height": 3, "hair_style": 3, "hair_colour": 0, "facial_hair": 1, "brows": 2,
+		"scrubs": 0, "coat": true, "watch": true}, AvatarConfig.Mood.TIRED, "doctor"],
+	"vikas": [{"skin": 3, "face": 4, "body": 1, "height": 3, "hair_style": 2, "hair_colour": 5, "glasses": 2,
+		"brows": 0, "scrubs": 6, "coat": true, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "doctor"],
+	"shalini": [{"skin": 3, "face": 1, "height": 2, "hair_style": 7, "hair_colour": 1, "glasses": 4, "brows": 1,
+		"scrubs": 6, "coat": true, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "doctor"],
 }
 ## Children and a teenager are smaller.
 const SCALES := {"aarav": 0.64, "dev": 0.9}

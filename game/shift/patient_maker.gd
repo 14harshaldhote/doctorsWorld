@@ -39,8 +39,13 @@ const MEN := ["father", "brother", "elder brother", "husband", "son", "grandson"
 static func build(patient: ShiftPatient, base: Dictionary, rng: SeededRandom, known: Dictionary = {}) -> void:
 	var case := base.duplicate(true)
 	case.erase("late")
+	case.erase("versions")
+	var version := version_of(patient, base)
+	var telling: Dictionary = (base.get("versions", []) as Array)[version - 1] if version > 0 else {}
+	_merge_version(case, telling)
 	patient.stage = "early"
-	var late: Dictionary = base.get("late", {})
+	var late: Dictionary = (base.get("late", {}) as Dictionary).duplicate(true)
+	_merge_version(late, telling.get("late", {}))
 	if not late.is_empty() and (bool(known.get("worse", false)) or rng.chance(float(late.get("chance", 0.3)))):
 		patient.stage = "late"
 		_merge_late(case, late)
@@ -76,6 +81,32 @@ static func build(patient: ShiftPatient, base: Dictionary, rng: SeededRandom, kn
 	_compose(case, patient, rng, known)
 	patient.invented = bool(case.get("invented", false))
 	patient.condition = case
+
+
+## Which way this patient tells their illness: 0 for the library's own
+## words, or one of its "versions" (the same illness, the same findings,
+## other words), so two people with the same illness don't say the same
+## thing. Fixed by who they are, not by the dice: someone who comes back
+## tells it the same way, and nothing else about the day moves.
+static func version_of(patient: ShiftPatient, base: Dictionary) -> int:
+	var count := (base.get("versions", []) as Array).size()
+	if count == 0:
+		return 0
+	var who := "%s|%s" % [str(patient.person.get("full", "")), patient.condition_id]
+	return absi(who.hash()) % (count + 1)
+
+
+## Puts a version's own words in place: its answers (and exam or board if it
+## has them) over the case's.
+static func _merge_version(case: Dictionary, told: Dictionary) -> void:
+	for key: String in ["board", "exam"]:
+		if told.has(key):
+			case[key] = told[key]
+	if told.has("answers"):
+		var answers: Dictionary = case.get("answers", {})
+		for part: String in told["answers"]:
+			answers[part] = told["answers"][part]
+		case["answers"] = answers
 
 
 ## The mixes and twists that change the plan for this illness and fit this

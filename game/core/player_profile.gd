@@ -16,6 +16,11 @@ var address_form := "last"
 ## the sample name filled in, so such a career can still carry part of it
 ## ("Neha Verma"); see needs_name_check. A new career types its own name.
 var name_checked := true
+## "man" or "woman": who the doctor is, which decides who asks them out
+## from Day 9 on (AfterHours). A new career picks it on the name screen;
+## "" for a career from before 1.23.0 that has not been asked yet
+## (needs_gender).
+var gender := "man"
 var avatar := AvatarConfig.new()
 var total_xp := 0
 var day := 1
@@ -56,10 +61,25 @@ var patients: Array = []
 ## The names on the wall in the doctors' room: everyone who died on the
 ## player's watch (see Fates.wall_entry), newest last.
 var wall: Array = []
+## What this career has already heard, by kind ("songs": Antakshari's
+## titles), oldest first, so the game can bring back the least recent last.
+## Not part of a day's snapshot: a song heard stays heard.
+var heard := {}
+
+## The most a kind of heard things keeps (the oldest go first).
+const HEARD_KEEP := 400
+
+## Every story line this career has heard said aloud, by a short key, and
+## the day it was first said (StoryRunner skips a line heard on an earlier
+## day: nobody in the story says the same thing twice). Not in the morning
+## snapshot: a day that starts over hears its own lines again anyway, since
+## only lines from earlier days are skipped.
+var said := {}
 
 const DAY_START := 7 * 60
 ## The words of the sample name, which old versions put in the name box.
 const SAMPLE_WORDS := ["asha", "verma"]
+const GENDERS := ["man", "woman"]
 ## What a day keeps in the morning snapshot.
 const MORNING_KEYS := ["total_xp", "minutes", "relationships", "flags", "skills", "rank", "counters", "patients",
 	"wall"]
@@ -94,6 +114,12 @@ func needs_name_check() -> bool:
 		if word in SAMPLE_WORDS:
 			return true
 	return false
+
+
+## True for a career under way that the story has not asked yet whether
+## the doctor is a man or a woman (saves from before 1.23.0).
+func needs_gender() -> bool:
+	return created and gender not in GENDERS
 
 
 ## "Dr. Asha Verma", or "Dr. Doctor" never: an empty name reads "Doctor".
@@ -196,6 +222,7 @@ func to_dict() -> Dictionary:
 		"name": name,
 		"address_form": address_form,
 		"name_checked": name_checked,
+		"gender": gender,
 		"avatar": avatar.to_dict(),
 		"total_xp": total_xp,
 		"day": day,
@@ -213,6 +240,8 @@ func to_dict() -> Dictionary:
 		"phone": phone.duplicate(true),
 		"patients": patients.duplicate(true),
 		"wall": wall.duplicate(true),
+		"heard": heard.duplicate(true),
+		"said": said.duplicate(),
 	}
 
 
@@ -226,6 +255,8 @@ static func from_dict(data: Variant) -> PlayerProfile:
 		profile.address_form = data["address_form"]
 	# Saves from before 1.22.0 have no mark: their name is looked over once.
 	profile.name_checked = typeof(data.get("name_checked")) == TYPE_BOOL and data["name_checked"]
+	# Saves from before 1.23.0 never said: the story asks once (needs_gender).
+	profile.gender = str(data["gender"]) if data.get("gender") in GENDERS else ""
 	profile.avatar = AvatarConfig.from_dict(data.get("avatar"))
 	var xp: Variant = data.get("total_xp")
 	if typeof(xp) in [TYPE_INT, TYPE_FLOAT] and float(xp) >= 0.0:
@@ -277,7 +308,101 @@ static func from_dict(data: Variant) -> PlayerProfile:
 		profile.phone = PhoneBook.clean(data["phone"])
 	profile.patients = ShiftDay.clean_patients(data.get("patients"))
 	profile.wall = Fates.clean_wall(data.get("wall"))
+	profile.heard = clean_heard(data.get("heard"))
+	profile.said = clean_said(data.get("said"))
 	return profile
+
+
+## A saved "said" read safely: short keys to the day each was first said.
+static func clean_said(data: Variant) -> Dictionary:
+	var clean := {}
+	if typeof(data) != TYPE_DICTIONARY:
+		return clean
+	for key: Variant in data:
+		var first: Variant = data[key]
+		if typeof(key) == TYPE_STRING and (key as String).length() == SAID_KEY_SIZE \
+				and typeof(first) in [TYPE_INT, TYPE_FLOAT] and float(first) >= -1.0:
+			clean[key] = int(first)
+	return clean
+
+
+const SAID_KEY_SIZE := 12
+
+
+## A line's key in said: its words only, so the same words from anyone
+## (Grace on most mornings, Dr. Iyer when she's away) count as heard. Who
+## is kept in the calls for the reader's sake.
+static func said_key(_who: String, text: String) -> String:
+	return text.md5_text().substr(0, SAID_KEY_SIZE)
+
+
+## True for a line with no words in it ("...", a silent beat), which is
+## never "heard" and so may come back as often as the story wants.
+static func wordless(text: String) -> bool:
+	for at in text.length():
+		var code := text.unicode_at(at)
+		if (code >= 65 and code <= 90) or (code >= 97 and code <= 122) or (code >= 48 and code <= 57):
+			return false
+	return true
+
+
+## True when this line (as written, before the name is filled in) was said
+## on an earlier day of this career, by anyone.
+func said_before(who: String, text: String) -> bool:
+	if wordless(text):
+		return false
+	var key := said_key(who, text)
+	return said.has(key) and int(said[key]) < day
+
+
+## The first of a line's tellings not heard on an earlier day, noted as
+## said today; "" once every one of them has been.
+func fresh_telling(who: String, tellings: Array) -> String:
+	for telling: Variant in tellings:
+		if not said_before(who, str(telling)):
+			note_said(who, str(telling))
+			return str(telling)
+	return ""
+
+
+## Notes a line as said today (the first time only).
+func note_said(who: String, text: String) -> void:
+	if wordless(text):
+		return
+	var key := said_key(who, text)
+	if not said.has(key):
+		said[key] = day
+
+
+## A saved "heard" read safely: kinds to lists of short strings, capped.
+static func clean_heard(data: Variant) -> Dictionary:
+	var clean := {}
+	if typeof(data) != TYPE_DICTIONARY:
+		return clean
+	for kind: Variant in data:
+		if typeof(kind) != TYPE_STRING or typeof(data[kind]) != TYPE_ARRAY:
+			continue
+		var items: Array = []
+		for item: Variant in data[kind]:
+			if typeof(item) == TYPE_STRING and item.length() <= 200 and item not in items:
+				items.append(item)
+		clean[kind] = items.slice(maxi(items.size() - HEARD_KEEP, 0))
+	return clean
+
+
+## What this career has heard of a kind, oldest first.
+func heard_list(kind: String) -> Array:
+	return (heard.get(kind, []) as Array).duplicate()
+
+
+## Notes things as heard just now (moving any heard before to the end).
+func note_heard(kind: String, items: Array) -> void:
+	var list: Array = heard.get(kind, [])
+	for item: Variant in items:
+		var text := str(item)
+		list.erase(text)
+		list.append(text)
+	heard[kind] = list.slice(maxi(list.size() - HEARD_KEEP, 0))
 
 
 ## Called as a day begins from its first beat. The first time, remembers how

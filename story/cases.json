@@ -897,7 +897,7 @@
 				"id": "radio",
 				"ask": "Do you still listen to the radio?",
 				"weight": "none",
-				"answer": "Every night. Forty years a radio officer on ships. I still listen to the weather at sea. Nobody else in my building does."
+				"answer": "Every night. Forty years my husband was a radio officer on ships. I still listen to the weather at sea. Nobody else in my building does."
 			},
 			{
 				"id": "grandchildren",
@@ -1105,19 +1105,19 @@
 				"id": "pooja",
 				"ask": "Who should we call?",
 				"weight": "none",
-				"answer": "Pooja's school. She's ten now. Don't frighten her. Call her teacher. The teacher is calmer than me."
+				"answer": "Pooja's school. She's eleven now. Don't frighten her. Call her teacher. The teacher is calmer than me."
 			},
 			{
 				"id": "job",
 				"ask": "What do you deliver?",
 				"weight": "none",
-				"answer": "Food. Biryani, mostly. Forty orders a day. The app gives me stars. I have four point nine."
+				"answer": "Food. Biryani, mostly. Fourteen orders a day, same as always. The app gives me stars. I have four point nine."
 			}
 		]
 	},
 	"cb_mehra_history": {
 		"patient": "Mrs. Kamala Mehra",
-		"about": "79 · broken left hip, a fall at breakfast",
+		"about": "73 · broken left hip, a fall on the stairs",
 		"actor": "mehra",
 		"limit": 5,
 		"him": "her",
@@ -1145,8 +1145,8 @@
 				"id": "fall",
 				"ask": "How did you fall? Did you black out or feel dizzy first?",
 				"weight": "key",
-				"answer": "I slipped on the bathroom tiles. I didn't faint. I remember every second, and the language I used.",
-				"fact": "Slipped on wet tiles, no blackout",
+				"answer": "I slipped on my own stairs. Marble, polished every morning by a cook who hates me. I didn't faint. I remember every second, and the language I used.",
+				"fact": "Slipped on her polished stairs, no blackout",
 				"why": "A fall from a faint means the heart or the brain needs looking at first. A slip means the hip is the whole story."
 			},
 			{
@@ -1328,8 +1328,13 @@
 		"actor": "priya",
 		"brief": {
 			"easy": "Four off sick, so it's whoever's left. Six patients, three of us. Every bed gets a name. The rules are on the card.",
+			"easy~2": "Short again, Chief. Six patients, three of us. The rules are on the card. Read them, then hand out the beds.",
 			"hard": "Eight patients, four of us, and Ananya's still a student. I'll check it when you sign. Not before.",
-			"extreme": "Ten patients, five of us, and the rules stay in your head. No card, no help. You've had the practice, Chief."
+			"hard~2": "Eight patients, four of us, and Ananya is still learning. Sign when it's right, not when it's done.",
+			"extreme": "Ten patients, five of us, and the rules stay in your head. No card, no help. You've had the practice, Chief.",
+			"extreme~2": "Ten patients, five of us. No card tonight either. I'd say good luck, but you'll want rules, not luck.",
+			"extreme~3": "Same floor, different disasters. Ten beds, five pairs of hands. Rules in your head, Chief.",
+			"extreme~4": "Ten again. I've stopped asking for more staff. I've started asking for miracles. Your board, Chief."
 		},
 		"warn": {
 			"load": "{staff} can't carry that much. Somebody's three a.m. checks get missed.",
@@ -1350,8 +1355,18 @@
 		},
 		"signed": {
 			"all": "Signed. Every bed has a name, and nobody's carrying too much.",
+			"all~2": "Signed, and it holds. Nobody's drowning tonight. Not even me.",
+			"all~3": "Every bed covered, every rule kept. I might even get a break. I won't, but I might.",
 			"gap": "There's a bed with no name next to it, Chief.",
-			"some": "Signed. Somebody's carrying too much tonight."
+			"gap~2": "Chief, one bed has nobody. Beds don't look after themselves.",
+			"some": "Signed. Somebody's carrying too much tonight.",
+			"some~2": "Signed, but someone's carrying too much. I'll know who by midnight. So will they."
+		},
+		"again": {
+			"brief": "Your board, Chief. Same rules as ever.",
+			"all": "Signed. It holds.",
+			"gap": "A bed's empty, Chief.",
+			"some": "Signed. Someone's overloaded."
 		},
 		"staff": [
 			{
@@ -1610,8 +1625,13 @@
 		"actor": "priya",
 		"brief": {
 			"easy": "Six off the first ambulances. Red now, yellow soon, green walks, black beyond help. The rules are on the card. In order.",
+			"easy~2": "Six off the ambulances. Red now, yellow soon, green walks, black beyond help. The card's there. Use it in order.",
 			"hard": "Eight of them, and more on the road. The loud ones aren't the sick ones. You know that. Prove it.",
-			"extreme": "Ten, and I'm needed inside. No card, no checks from me. The rules are in your head, Chief."
+			"hard~2": "Eight, and more coming. Quiet ones first, Chief. The screaming ones are breathing.",
+			"extreme": "Ten, and I'm needed inside. No card, no checks from me. The rules are in your head, Chief.",
+			"extreme~2": "Ten more off the highway. I'm needed inside again. Tag them by the rules, not by the noise.",
+			"extreme~3": "Another pile-up. Ten of them, no card, no me. The rules are in your head. Use them.",
+			"extreme~4": "Ten. The highway never takes a day off, Chief. Neither do the rules."
 		},
 		"tagged": {
 			"red": "Red. {who} goes in first.",
@@ -1621,8 +1641,18 @@
 		},
 		"sent": {
 			"all": "Every tag right. Sending them in.",
+			"all~2": "Every tag right. The trauma bay owes you a samosa.",
+			"all~3": "All correct. Sending them in. Even Dr. Iyer won't find anything to fix.",
 			"some": "Sending them in. Dr. Iyer will check the tags again inside.",
-			"under": "Sending them in. Chief, one you tagged to wait is going grey."
+			"some~2": "Sending them in. Some tags will change inside. Dr. Iyer will be checking.",
+			"under": "Sending them in. Chief, one you tagged to wait is going grey.",
+			"under~2": "Sending them in. Chief, one of the ones you held back is turning grey. Dr. Iyer's pulling them forward."
+		},
+		"again": {
+			"brief": "Tag them, Chief. Rules first.",
+			"all": "All tagged right.",
+			"some": "Sent. The tags get checked inside.",
+			"under": "Sent. One is going grey, Chief."
 		},
 		"casualties": [
 			{
@@ -1975,8 +2005,11 @@
 		"actor": "priya",
 		"brief": {
 			"easy": "Six off the first ambulances from the festival grounds. Red now, yellow soon, green walks, black beyond help. The rules are on the card. In order.",
+			"easy~2": "Another festival, another crush at the gate. Six off the ambulances. Rules on the card, in order.",
 			"hard": "Eight of them, and the grounds are still emptying. The loud ones aren't the sick ones. You know that. Prove it.",
-			"extreme": "Ten, and I'm needed inside. No card, no checks from me. The rules are in your head, Chief."
+			"hard~2": "Eight from the festival, and the grounds are still emptying. Don't let the loud ones choose for you.",
+			"extreme": "Ten, and I'm needed inside. No card, no checks from me. The rules are in your head, Chief.",
+			"extreme~2": "Ten from the grounds, and I'm needed inside. No card. Rules in your head, Chief."
 		},
 		"tagged": {
 			"red": "Red. {who} goes in first.",
@@ -1986,8 +2019,17 @@
 		},
 		"sent": {
 			"all": "Every tag right. Sending them in.",
+			"all~2": "Every tag right. The festival committee should hire you for crowd control.",
 			"some": "Sending them in. Dr. Iyer will check the tags again inside.",
-			"under": "Sending them in. Chief, one you tagged to wait is going grey."
+			"some~2": "Sending them in. Dr. Iyer will go over the tags again inside.",
+			"under": "Sending them in. Chief, one you tagged to wait is going grey.",
+			"under~2": "Sending them in. Chief, one you held back is going grey."
+		},
+		"again": {
+			"brief": "Tag them, Chief. Rules first.",
+			"all": "All tagged right.",
+			"some": "Sent. The tags get checked inside.",
+			"under": "Sent. One is going grey, Chief."
 		},
 		"casualties": [
 			{
@@ -2341,8 +2383,11 @@
 		"title": "Outbreak cover",
 		"brief": {
 			"easy": "The bug's taken Lata and two others. Six patients, three of us, and half of them have the bug. Every bed gets a name. The rules are on the card.",
+			"easy~2": "The bug's still going round. Six patients, three of us, and half of them infectious. Rules on the card.",
 			"hard": "Eight patients, four of us, and Ananya's still a student. Keep the bug away from the ones who can't fight it. I'll check it when you sign.",
-			"extreme": "Ten patients, five of us, and the bug in every other bed. No card, no help. You know the rules, Chief."
+			"hard~2": "Eight patients, four of us, and the bug in the side rooms. Keep the fragile ones away from it.",
+			"extreme": "Ten patients, five of us, and the bug in every other bed. No card, no help. You know the rules, Chief.",
+			"extreme~2": "Ten patients, five of us, and the bug is winning. No card. Keep it away from the ones who can't fight it."
 		},
 		"warn": {
 			"load": "{staff} can't carry that much. Somebody's three a.m. checks get missed.",
@@ -2363,8 +2408,17 @@
 		},
 		"signed": {
 			"all": "Signed. Every bed has a name, and nobody's carrying too much.",
+			"all~2": "Signed. Nobody fragile is anywhere near the bug. That's how outbreaks end.",
 			"gap": "There's a bed with no name next to it, Chief.",
-			"some": "Signed. Somebody's carrying too much tonight."
+			"gap~2": "Chief, someone's got no nurse. In an outbreak, that's how it spreads. Fill it.",
+			"some": "Signed. Somebody's carrying too much tonight.",
+			"some~2": "Signed. Somebody's carrying too much, and the bug loves a tired nurse."
+		},
+		"again": {
+			"brief": "Your board, Chief. Same rules as ever.",
+			"all": "Signed. It holds.",
+			"gap": "A bed's empty, Chief.",
+			"some": "Signed. Someone's overloaded."
 		},
 		"staff": [
 			{

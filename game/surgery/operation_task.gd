@@ -41,6 +41,10 @@ const SHORT_BEAT := 0.8
 ## A trace closer than this to the guide covers it.
 const TRACE_NEAR := 0.7
 const STITCH_MISS := 1.0
+## Numbing either side of a cut (sides_of_cut): a tap this far from the cut
+## (cm) counts as that side; nearer is into the cut itself.
+const SIDE_NEAR := 0.25
+const SIDE_FAR := 3.0
 ## How far (in skin units) the worst tremor moves the scalpel or the needle.
 const TREMOR_REACH := 0.5
 ## From this much tremor on the doctor notices it (the view says so).
@@ -105,6 +109,9 @@ var stitches: Array[Dictionary] = []
 ## night). Every cut point and stitch lands up to TREMOR_REACH off, the
 ## same way every time.
 var tremor := 0.0
+## The doctor's save, in the story: end lines with several tellings are
+## then said in turn (told). Practice has none.
+var profile: PlayerProfile = null
 var _shakes := 0
 ## Steps done so far (and complications handled), for the 3D view.
 var done_steps: Array[String] = []
@@ -129,6 +136,9 @@ var parts: Array[Dictionary] = []
 var variants := {}
 ## Taps in a step that needs several (the ports), done so far.
 var sequence_index := 0
+## The taps that step still needs, in any order: a player taps the mark
+## they see first, not the one the script lists first.
+var sequence_left: Array = []
 var hints_used := 0
 ## Score parts.
 var calls := 0
@@ -1067,11 +1077,13 @@ func _begin_act() -> void:
 	trace = PackedVector2Array()
 	tracing = false
 	sequence_index = 0
+	sequence_left = []
 	var data := _data(step)
 	action = str(data.get("act", ""))
 	target = ""
 	if data.has("sequence"):
-		target = str((data["sequence"] as Array)[0])
+		sequence_left = (data["sequence"] as Array).duplicate()
+		target = str(sequence_left[0])
 	elif data.has("target"):
 		target = str(data["target"])
 	if action == "fill":
@@ -1219,16 +1231,18 @@ func tap(spot: String) -> void:
 	if phase != "act" or action != "tap":
 		return
 	var data := _data(step)
-	if spot == target:
-		if data.has("sequence"):
-			var hits: Array = data.get("hits", [])
-			var sequence: Array = data["sequence"]
-			sequence_index += 1
-			_say_by(_lead(), str(hits[mini(sequence_index - 1, hits.size() - 1)]) if not hits.is_empty() else "Good.")
-			if sequence_index < sequence.size():
-				target = str(sequence[sequence_index])
-				return
-		elif data.has("hit"):
+	if data.has("sequence") and spot in sequence_left:
+		var hits: Array = data.get("hits", [])
+		sequence_left.erase(spot)
+		sequence_index += 1
+		_say_by(_lead(), str(hits[mini(sequence_index - 1, hits.size() - 1)]) if not hits.is_empty() else "Good.")
+		if not sequence_left.is_empty():
+			target = str(sequence_left[0])
+			return
+		_act_done()
+		return
+	if spot == target and not data.has("sequence"):
+		if data.has("hit"):
 			_say_by(_lead(), _by_choice(data, "hit"))
 		_act_done()
 		return
@@ -1242,6 +1256,48 @@ func tap(spot: String) -> void:
 		return
 	var lines: Dictionary = data.get("trap_lines", {})
 	_say_by(_lead(), str(lines.get(spot, data.get("miss", "Not there."))), true)
+
+
+## A tap on bare skin during a tap step: the step's own "not there" line,
+## so the player knows the tap landed. Nothing is lost for it.
+func tap_nothing() -> void:
+	if finished:
+		return
+	if phase == "search":
+		_say_by(_lead(), "Not there. Look in the corners, under the edges.", true)
+		return
+	if phase != "act" or action != "tap":
+		return
+	var data := _data(step)
+	_say_by(_lead(), str(data.get("miss", "Not there.")), true)
+
+
+## True for a step that numbs both sides of the cut (Deepa's hand): any
+## spot along either side counts as that side, in either order.
+func numbs_sides() -> bool:
+	if phase != "act" or action != "tap":
+		return false
+	var sequence: Array = _data(step).get("sequence", [])
+	return "edge_a" in sequence and "edge_b" in sequence
+
+
+## Which side of the cut a spot on the skin is ("edge_a" or "edge_b"),
+## "cut" when it is in the cut itself, or "" when it is nowhere near it.
+func side_of_cut(spot: Vector2) -> String:
+	var nearest := guide_nearest(spot)
+	var t := float(nearest[0])
+	var distance := float(nearest[1])
+	# Past either end of the cut is not beside it.
+	if distance > SIDE_FAR or ((t <= 0.0 or t >= 1.0) and distance > 0.6):
+		return ""
+	if distance < SIDE_NEAR:
+		return "cut"
+	var along := guide_direction(t)
+	var off := spot - guide_point(t)
+	var edge: Vector2 = targets.get("edge_a", guide_point(0.5))
+	var edge_off := edge - guide_point(float(guide_nearest(edge)[0]))
+	var same := signf(along.cross(off)) == signf(along.cross(edge_off))
+	return "edge_a" if same else "edge_b"
 
 
 ## A stitch across the incision at a spot on the skin.
@@ -1554,8 +1610,26 @@ func _finish_operation() -> void:
 	outcome = _outcome()
 	_write_notes()
 	if not takeover:
-		_say_by(_lead(), str((procedure["end_lines"] as Dictionary)[outcome]))
+		_say_by(_lead(), told((procedure["end_lines"] as Dictionary)[outcome]))
 	_finish()
+
+
+## An end line. A list holds its tellings, said in turn so none is heard on
+## two days (when the doctor's save is known): the first not heard yet, or
+## once all are, the last, which is kept short so it can come back.
+func told(lines: Variant) -> String:
+	if not lines is Array:
+		return str(lines)
+	var tellings: Array = lines
+	if tellings.is_empty():
+		return ""
+	for telling: Variant in tellings:
+		if profile == null:
+			return str(telling)
+		if not profile.said_before(_lead(), str(telling)):
+			profile.note_said(_lead(), str(telling))
+			return str(telling)
+	return str(tellings[-1])
 
 
 func _outcome() -> String:

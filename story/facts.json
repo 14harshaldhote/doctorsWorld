@@ -1,8 +1,36 @@
 {
 	"openers": {
-		"iyer": "Ten minutes before tomorrow. I'm spending them on you. Come on.",
-		"grace": "The lab's open and the kettle's on. One station, then home.",
-		"tom": "Trolley's laid out. I timed myself. Beat it."
+		"iyer": [
+			"Ten minutes before tomorrow. I'm spending them on you. Come on.",
+			"One practice patient, one history. He's paid in samosas, so ask nicely and ask everything.",
+			"Needle, thread, and a practice pad that never complains. Stitch it like it's somebody's mother.",
+			"The monitor again. It beeps, you think, then you move. In that order, Doctor.",
+			"New practice patient. Same rule as always: the history is the diagnosis. You just have to let them tell it.",
+			"Stitches tonight. Neat ones. Scars outlive surgeons, and patients show them off at weddings.",
+			"Five minutes on the monitor, then sleep. Numbers lie less than people. Less, not never.",
+			"Sit, ask, listen. Most doctors stop listening at the second sentence. The answer is usually in the third.",
+			"You stitch faster than you used to. Now let's see if you stitch better.",
+			"You're busy, I'm busy, and the monitor doesn't care. Ten minutes.",
+			"The practice patient asked for you by name. I told him not to get attached.",
+			"Good surgeons still practise, Doctor. That's the secret nobody puts on a poster.",
+			"Last drill of the lot. I'm not getting sentimental. Sit down before I do."
+		],
+		"grace": [
+			"The lab's open and the kettle's on. One station, then home.",
+			"Scrub sink, Doctor. Thirty-one years and I still time everyone. The surgeons especially.",
+			"Cannula practice. The dummy arm has better veins than anyone on the ward, so no excuses.",
+			"Hands. Every surface, every finger, every time. Germs don't care how tired you are.",
+			"One cannula, first time, no fishing. Fishing is for Goa, not for veins.",
+			"Scrubbing again. Yes, again. The day you think you don't need it is the day you do.",
+			"Kettle's on, the arm's ready, and I've hidden the good tape, so you'll have to earn it.",
+			"Last scrub drill. I'll still be watching your thumbs. Everyone forgets the thumbs."
+		],
+		"tom": [
+			"Trolley's laid out. I timed myself. Beat it.",
+			"New trolley, new order. I moved everything round, because surgeons get lazy when things stay put.",
+			"Trolley's ready. My record is still standing. Go on. Disappoint me.",
+			"Last trolley run, Doctor. If you beat my time, I'm telling everyone you cheated."
+		]
 	},
 	"facts": {
 		"scrub": [

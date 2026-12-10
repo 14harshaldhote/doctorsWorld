@@ -436,7 +436,7 @@
 	"sinha_ready": [
 		{
 			"say": "sinha",
-			"text": "My son is driving from Lucknow. He's a lawyer. Please be finished before he arrives. He asks questions in paragraphs.",
+			"text": "My son is flying in from Lucknow. He's a lawyer. Please be finished before he lands. He asks questions in paragraphs.",
 			"mood": "worried",
 			"gesture": "point",
 			"to": "you"
@@ -2078,7 +2078,7 @@
 			"then": [
 				{
 					"say": "iyer",
-					"text": "Zoya's a registrar in Pune now. She's very good. She's never rung.",
+					"text": "Zoya's a registrar on Dr. Bhatt's team now. She's very good. She nods at you in the lift. That's all. For now.",
 					"mood": "calm",
 					"head": "down"
 				}

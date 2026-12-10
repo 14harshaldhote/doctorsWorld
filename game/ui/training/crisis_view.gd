@@ -90,6 +90,7 @@ func _build_card() -> void:
 	_card_scroll.name = "Facts"
 	_card_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_card_scroll.mouse_filter = Control.MOUSE_FILTER_PASS
+	_card_scroll.set_meta(TouchScroll.PASS_ON, true)
 	column.add_child(_card_scroll)
 	_card_facts = UiKit.vbox(2)
 	_card_facts.size_flags_horizontal = Control.SIZE_EXPAND_FILL

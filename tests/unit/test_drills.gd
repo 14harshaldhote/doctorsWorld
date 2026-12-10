@@ -32,6 +32,7 @@ func _past_evening(main: Main) -> void:
 	var evening := main.screen as Evening
 	expect(evening != null, "the evening comes first")
 	if evening != null:
+		evening.play_until(func() -> bool: return evening.phase == "menu" or main.screen != evening, 0, 0.7, 900.0)
 		evening.choose("bed")
 		evening.play_until(func() -> bool: return main.screen != evening, 0, 0.7, 60.0)
 
@@ -289,7 +290,7 @@ func test_the_trainer_reads_the_drill_card_aloud() -> void:
 	profile.name = "Kiran Rao"
 	var card := add_node(DrillCard.new("instruments", 8, profile)) as DrillCard
 	expect_equal(card.trainer, "tom", "Tom runs the instrument drill")
-	expect((card.find_child("Opener", true, false) as Label).text.contains(Drills.opener("instruments")), "his opener is on the card")
+	expect((card.find_child("Opener", true, false) as Label).text.contains(Drills.opener("instruments", 8)), "his opener is on the card")
 	expect(card.line > 0 and Speech.speaking(card.line), "and he says it")
 	expect(fake.spoken.size() == 1 and str(fake.spoken[0]["text"]).begins_with("Trolley"), "the opener first")
 	for frame in 300:
@@ -302,3 +303,15 @@ func test_the_trainer_reads_the_drill_card_aloud() -> void:
 	Speech.use_backend(backend_before)
 	VoiceBank.reset()
 	GameSettings.current = settings_before
+
+
+func test_every_drill_opens_with_a_line_never_said_before() -> void:
+	var heard := {}
+	for day in range(Drills.FIRST_BEFORE, Drills.LAST_BEFORE + 1):
+		var said := Drills.opener(Drills.before_day(day), day)
+		expect(not said.is_empty(), "the drill before Day %d has an opener" % day)
+		expect(not heard.has(said), "Day %d's opener is new: %s" % [day, said])
+		heard[said] = true
+	expect(Drills.opener("monitor", 4).begins_with("Ten minutes"), "Dr. Iyer's first opener comes first")
+	expect(Drills.opener("instruments", 26).begins_with("Last trolley"), "Tom's last drill says so")
+	expect(Drills.opener("scrub", 27).begins_with("Last scrub"), "and so does Grace's")

@@ -112,6 +112,9 @@ static func catalogue() -> Array:
 		var mood := str(MOODS.get(str(condition.get("triage", "green")), "calm"))
 		var said: Array = (condition.get("answers", {}) as Dictionary).values()
 		said.append_array((condition.get("late", {}).get("answers", {}) as Dictionary).values())
+		for told: Dictionary in condition.get("versions", []):
+			said.append_array((told.get("answers", {}) as Dictionary).values())
+			said.append_array((told.get("late", {}).get("answers", {}) as Dictionary).values())
 		for text: Variant in said:
 			for who: String in voices:
 				add.call(who, str(text), mood)

@@ -35,9 +35,9 @@
 		]},
 		{"id": "banerjee", "after": 9, "letters": [
 			{"when": "banerjee_room", "from": "Mrs. Banerjee", "title": "From the quiet little room",
-				"body": "Beta,\n\nI went home after nine days. The cough is gone, mostly. My neighbour says I sound like a tractor in second gear now, instead of fourth.\n\nSister told me someone fought for that little glass room so I could sleep. I slept. I dreamt of the sea, and my husband was listening to it on his radio.\n\nThank you for holding my hand. Hold everybody's, na. Old people don't ask.\nIla Banerjee"},
+				"body": "Beta,\n\nI went home after nine days. The cough is gone, mostly. My neighbour says I sound like a tractor in second gear now, instead of fourth.\n\nSister told me someone fought for that little glass room so I could sleep. I slept. I dreamt of the sea, and my husband was listening to it on his radio.\n\nThank you for coming when I couldn't sleep. Hold everybody's hand, na. Old people don't ask.\nBela Banerjee"},
 			{"when": "", "from": "Mrs. Banerjee", "title": "Thump, thump, thump",
-				"body": "Beta,\n\nI went home after two weeks. That boy in the glass room played his music every night. Thump, thump. I learnt all his songs. I don't like any of them.\n\nThe cough is better. The other patients on my side of the ward are also coughing now, so I'm not lonely.\n\nYou were kind to me at night. That I will remember. The music also I will remember, unfortunately.\nIla Banerjee"}
+				"body": "Beta,\n\nI went home after two weeks. That boy in the glass room played his music every night. Thump, thump. I learnt all his songs. I don't like any of them.\n\nThe cough is better. The other patients on my side of the ward are also coughing now, so I'm not lonely.\n\nYou were kind to me at night. That I will remember. The music also I will remember, unfortunately.\nBela Banerjee"}
 		]},
 		{"id": "kunal", "after": 9, "letters": [
 			{"when": "kunal_room", "from": "Kunal Bhatia", "title": "Five stars. Follow me.",
@@ -46,6 +46,8 @@
 				"body": "Doc,\n\nI've updated my review from one star to two. The splint is actually quite aesthetic. My followers think I broke it doing something cool. I have not corrected them.\n\nMy uncle still says I should have had the side room. My mother says a sprain is a sprain and a pneumonia is a pneumonia. Nobody listens to my mother. Except you, apparently.\n\nKunal"}
 		]},
 		{"id": "mehra", "after": 13, "letters": [
+			{"when": "mehra_first", "from": "Mrs. Kamala Mehra", "title": "Make me wait next time",
+				"body": "Doctor,\n\nYou saw me first. Heartburn, a clicking knee, and a side room with a broken television. I was very pleased with myself for nearly a full afternoon.\n\nThen Sister told me about the bricklayer down the corridor, and what he lost while you listened to my lunch.\n\nMy husband laid bricks before Suresh became important. I had forgotten. That boy reminded me.\n\nNext time, make me wait. I can afford it. He couldn't.\n\nKamala Mehra"},
 			{"when": "mehra_charmed", "from": "Mrs. Kamala Mehra", "title": "Tea, on Sunday",
 				"body": "Doctor,\n\nYou made me wait for a bricklayer. I was very insulted for nearly a full afternoon. Then you told me his bowel was dying while I complained about my lunch.\n\nMy husband laid bricks before Suresh became important. I had forgotten. You reminded me without knowing.\n\nCome for tea on Sunday. Not for Suresh, not for the board. For me. Bring nothing, I have too many things.\nKamala Mehra"},
 			{"when": "mehra_complaint", "from": "Mrs. Kamala Mehra", "title": "Copy of a letter to the board",
@@ -79,7 +81,7 @@
 		]},
 		{"id": "kurup", "after": 23, "letters": [
 			{"when": "kurup_promise", "from": "Mrs. Shanta Kurup", "title": "In writing, with stamps",
-				"body": "Dear Doctor,\n\nForty years in the post office. I trust nothing that is not in writing, stamped and signed.\n\nVenu went to the hospital last month for his eyes. He saw the new rule on the theatre wall: nobody signs a count correct unless they finished it themselves. He took a photo. It is on our fridge, next to the grandchildren.\n\nYou kept your promise. In writing. That is rarer than you think.\nShanta Kurup (retd. postmistress)"}
+				"body": "Dear Doctor,\n\nThirty years in the post office. I trust nothing that is not in writing, stamped and signed.\n\nVenu went to the hospital last month for his eyes. He saw the new rule on the theatre wall: nobody signs a count correct unless they finished it themselves. He took a photo. It is on our fridge, next to the grandchildren.\n\nYou kept your promise. In writing. That is rarer than you think.\nShanta Kurup (retd. postmistress)"}
 		]},
 		{"id": "priya", "after": 23, "letters": [
 			{"when": "crash_credit_priya", "from": "Priya", "title": "My mother framed the newspaper",

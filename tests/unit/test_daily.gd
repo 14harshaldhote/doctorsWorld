@@ -107,7 +107,15 @@ func test_every_quick_line_is_written_and_spoken_by_dr_iyer() -> void:
 			expect(not str(entry.get("text", "")).is_empty(), "quick.%s has words" % key)
 			expect(not ("{" in str(entry["text"])), "quick.%s: no placeholders" % key)
 	for key: String in group:
-		expect(keys.has(key), "quick.%s is used" % key)
+		# "brief_easy~2" is another telling of brief_easy, told on a later case
+		# so the story never repeats (PlayerProfile.fresh_telling).
+		var base := key.get_slice("~", 0)
+		expect(keys.has(base), "quick.%s is used" % key)
+		if key != base:
+			var entry: Dictionary = group[key]
+			expect_equal(str(entry.get("say", "")), "iyer", "quick.%s: Dr. Iyer says it" % key)
+			expect(not str(entry.get("text", "")).is_empty(), "quick.%s has words" % key)
+			expect(not ("{" in str(entry["text"])), "quick.%s: no placeholders" % key)
 	expect_equal(Crises.line("quick_burns", "right"), Crises.line("quick_sugar", "right"), "one set of lines for all six")
 
 

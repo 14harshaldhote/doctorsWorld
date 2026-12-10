@@ -258,8 +258,11 @@ def ref_for(who, style):
     path = os.path.join(CACHE, "%s_%s_%s.wav" % (who, style, ref_digest(who)))
     if not os.path.exists(path):
         os.makedirs(CACHE, exist_ok=True)
-        reshape(ref_file(who), path + ".tmp.wav", tune, slower)
-        os.replace(path + ".tmp.wav", path)
+        # Each worker writes its own copy, so two making the same one at once
+        # don't trip over each other's half-written file.
+        scratch = "%s.%d.tmp.wav" % (path, os.getpid())
+        reshape(ref_file(who), scratch, tune, slower)
+        os.replace(scratch, path)
     return path
 
 

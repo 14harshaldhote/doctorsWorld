@@ -18,6 +18,10 @@ const RESULT_DELAY := 1.4
 const TYPE_SPEED := 55.0
 
 var task: TrainingTask
+## Touches the scene has passed on to this view (a tap, or the start of a
+## drag), so the device audit can tell a click that landed from one that a
+## panel swallowed.
+var heard := 0
 var lab: Node
 var trainer := "iyer"
 ## Who the coach line is from, if not the trainer (an acting patient).
@@ -347,6 +351,10 @@ func _build_header() -> void:
 	UiKit.fill(_progress_fill)
 	_progress_fill.anchor_right = 0.0
 	_progress_track.add_child(_progress_fill)
+	# The header only tells: none of it (the progress bar's strips are
+	# Controls, which catch touches) may take a tap meant for a spot under it.
+	for part: Node in _header.find_children("*", "Control", true, false):
+		(part as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _build_coach() -> void:

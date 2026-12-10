@@ -1,0 +1,3156 @@
+{
+ "banerjee\tBeta! Look at you! A white coat with your name stitched on it. In gold!": {
+  "where": "chief/cb_banerjee_arrive",
+  "who": "banerjee",
+  "lines": [
+   "Beta! Look at you! A white coat with your name stitched on it. In gold!",
+   "I dropped my husband's old glass bowl making payesh. Fifty-one years that bowl lasted. One bad evening."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "3cb86b959a36b9ae",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "But there, look at you, a white coat with your name stitched on it, in gold!",
+   "I dropped my husband's old glass bowl making pa'yesh. Fifty-one years that bowl lasted. One bad evening."
+  ]
+ },
+ "bansal\tDoctor... my back. Like someone's twisting a knife, and then the knife goes down into my groin.": {
+  "where": "junior/bansal_arrive",
+  "who": "bansal",
+  "lines": [
+   "Doctor... my back. Like someone's twisting a knife, and then the knife goes down into my groin.",
+   "The night doctor said it's a stone. Forty years of cigarettes, and I get a stone? I thought it would be my lungs."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "3ebc19609ade27bc",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, my back, like someone's twisting a knife and then the knife goes down into my groin.",
+   "The night doctor said it's a stone, forty years of cigarettes, and I get a stone. I thought it would be my lungs.\""
+  ]
+ },
+ "dev\tPapa, stop. You're doing the voice. The budget meeting voice. It's so cringe.": {
+  "where": "chief/cb_dev_arrive",
+  "who": "dev",
+  "lines": [
+   "Papa, stop. You're doing the voice. The budget meeting voice. It's so cringe.",
+   "It hurts here. Low down, on the right. Since last night. I threw up in Mama's car. Don't tell her it was on the seat. She'll literally end me."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "b5868b5493ca44ec",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Ah, Papa, stop! You're doing the voice, the budget meeting voice. It's so cringe.",
+   "It hurts here low down on the right since last night. I threw up in mama's car Don't tell her it was on the seat. She'll literally end me"
+  ]
+ },
+ "farida\tMrs. Ansari, yes. I teach chemistry, Class Ten. They'll be setting the lab on fire without me.": {
+  "where": "junior/farida_arrive",
+  "who": "farida",
+  "lines": [
+   "Mrs. Ansari, yes. I teach chemistry, Class Ten. They'll be setting the lab on fire without me.",
+   "Tomorrow's the keyhole surgery. Tiny holes, they said. I googled it. I wish I hadn't."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "f15e5843591c388f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Mrs. Ansari, yes. I teach chemistry class 10. They'll be setting the lab on fire without me.",
+   "tomorrow's the keyhole surgery tiny holes they said I googled it I wish I hadn't"
+  ]
+ },
+ "farida\tRarely, and very rarely. You chose those words carefully.": {
+  "where": "junior/farida_consent/choose0.then",
+  "who": "farida",
+  "lines": [
+   "Rarely, and very rarely. You chose those words carefully.",
+   "Good. I tell my students words are measurements."
+  ],
+  "style": "dry",
+  "take": 1,
+  "digest": "b6b3ae5cfb58224a",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "words: heard 'Good. I tell my students words or measurements.'"
+    ]
+   }
+  ],
+  "heard": [
+   "Rarely and very rarely. You chose those words carefully.",
+   "Good. I tell my students words are measurements."
+  ]
+ },
+ "grace\tAn IV line. You'll do about a hundred of these before you ever do an operation.": {
+  "where": "training/iv_intro",
+  "who": "grace",
+  "lines": [
+   "An IV line. You'll do about a hundred of these before you ever do an operation.",
+   "Pick a good vein, get the angle right, and keep your hand still. The arm's plastic. Pretend it isn't."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "1de23c7546b7fe78",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "An IV line. You'll do about a hundred of these before you ever do an operation.",
+   "Pick a good vein, get the angle right, and keep your hands still, the arms plastic, pretend it isn't."
+  ]
+ },
+ "grace\tAnd your new intern is here. First day. She's been in the corridor since six, reading the fire notices.": {
+  "where": "hod/morning28",
+  "who": "grace",
+  "lines": [
+   "And your new intern is here. First day. She's been in the corridor since six, reading the fire notices.",
+   "Go on. You've waited years to do this to somebody."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "18caab1d9490f1d6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "And your new intern is here. First day. She's been in the corridor since six, reading the fire notices.",
+   "Go on. You've waited years to do this to somebody."
+  ]
+ },
+ "grace\tBed one, Rohit Kulkarni, first day after his appendix. His mother hasn't left that chair since.": {
+  "where": "ward/handover",
+  "who": "grace",
+  "lines": [
+   "Bed one, Rohit Kulkarni, first day after his appendix. His mother hasn't left that chair since.",
+   "Bed five, Mrs. Banerjee, seventy-seven, pneumonia. Coughs like a tractor and calls everyone beta.",
+   "Three, four and six are sleeping off their operations. And Emergency's sending us a new one."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "63bc086da5fa00c8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "BED 1. Rohit Kolkani. First day after his appendix. His mother hasn't left that chair since.",
+   "Bed 5, Mrs. Banerjee, 77, pneumonia. Coughs like a tractor and calls every one beta.",
+   "3, 4 and 6 are sleeping off their operations and emergencies sending us a new one."
+  ]
+ },
+ "grace\tDiya resigned. She's working in a call centre in Pune. Her nursing certificate is in a drawer. He sent flowers to her farewell.": {
+  "where": "after_hours/ah_e_grover_end/then/then",
+  "who": "grace",
+  "lines": [
+   "Diya resigned. She's working in a call centre in Pune. Her nursing certificate is in a drawer. He sent flowers to her farewell.",
+   "I've started a new letter in the file. Number thirteen. I'm going to keep counting, Doctor. Somebody in this building has to."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "575b82d2c73bdaf7",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Dia resigned. She's working in a call center in Pune. Her nursing certificate is in a drawer. He sent flowers to her farewell.",
+   "I've started a new letter in the file. Number 13. I'm going to keep counting, Doctor. Somebody in this building has to."
+  ]
+ },
+ "grace\tDo you know why I do the rota in pencil? Because everybody wants to change it, and nobody wants to ask me.": {
+  "where": "evenings/ch_grace_2",
+  "who": "grace",
+  "lines": [
+   "Do you know why I do the rota in pencil? Because everybody wants to change it, and nobody wants to ask me.",
+   "The ones who ask, I say yes. Mostly. The ones who go behind my back get Sundays. Every Sunday. Forever."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "8b752df079ec0eea",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Do you know why I do the rotor in pencil? Because everybody wants to change it and nobody wants to ask me.",
+   "The ones who ask, I say yes, mostly, the ones who go behind my back get Sundays, every Sunday, forever."
+  ]
+ },
+ "grace\tDon't look at me like that. I'm lying on a trolley in my own admissions bay, and I'm fine.": {
+  "where": "chief/cb_grace_arrive",
+  "who": "grace",
+  "lines": [
+   "Don't look at me like that. I'm lying on a trolley in my own admissions bay, and I'm fine.",
+   "Who's on the desk? Has anyone checked the controlled drugs? Priya, you're here. So who's on the desk?"
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "dabec45de3ae7c81",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Don't look at me like that. I'm lying on a trolley in my own admissions bay, and I'm fine.",
+   "Who's on the desk? Has anyone checked the controlled drugs? Priya, you're here. So who's on the desk?"
+  ]
+ },
+ "grace\tDr. Roy says it was consensual. Dr. Roy also says it happened on a Sunday, the week the shortlist came out. I've written both down. With dates.": {
+  "where": "after_hours/ah_e_junior_committee",
+  "who": "grace",
+  "lines": [
+   "Dr. Roy says it was consensual. Dr. Roy also says it happened on a Sunday, the week the shortlist came out. I've written both down. With dates.",
+   "You've sat on the other side of this table, Doctor. You've heard a senior man explain why it was all fine. Your turn."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "bae061e3051ef757",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Dr. Roy says it was consensual. Dr. Roy also says it happened on a Sunday, the week the shortlist came out, I've written both down, with dates.",
+   "You've sat on the other side of this table, Doctor. You've heard a senior man explain why it was all fine. Your turn."
+  ]
+ },
+ "grace\tI went to the Matron. She said, Grace, he's a good surgeon and you're a pretty girl, and both of those things will pass. Be patient.": {
+  "where": "after_hours/ah_e_grace",
+  "who": "grace",
+  "lines": [
+   "I went to the Matron. She said, Grace, he's a good surgeon and you're a pretty girl, and both of those things will pass. Be patient.",
+   "So I started a file. Every girl after me, every boy too. Every name, every date. When I came here, I brought it with me."
+  ],
+  "style": "plain",
+  "ok": false,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "extra words: heard 'So I started a file, every girl after me, every boy too, every name, every doi too, every name, every date. When I came here, I brought it with me.'"
+    ]
+   },
+   {
+    "take": 1,
+    "why": [
+     "extra words: heard 'So, I started a file. Every girl after me, every boy too. Every name, every boy too. Every name, every date. When I came here, I brought it with me.'"
+    ]
+   },
+   {
+    "take": 2,
+    "why": [
+     "extra words: heard 'So, I started a file. Every girl after me, every boy, too. Every name, every boy, too. Every name, every date. When I came here, I brought it with me.'"
+    ]
+   },
+   {
+    "take": 3,
+    "why": [
+     "extra words: heard 'So, I started a file. Every girl after me, every boy too, every name, every boy too, every name, every date. When I came here, I brought it with me.'"
+    ]
+   },
+   {
+    "take": 4,
+    "why": [
+     "extra words: heard 'So I started a file. Every girl after me, every boy too. Every name, every boy too. Bone name, every date. When I came here, I brought it with me.'"
+    ]
+   },
+   {
+    "take": 5,
+    "why": [
+     "extra words: heard 'So, I started a file. Every girl after me, every boy too. Every name, every boy too. Every name, every date. When I came here, I brought it with me.'"
+    ]
+   }
+  ]
+ },
+ "grace\tIn writing! Dr. Rao never put anything in writing.": {
+  "where": "hod/morning24/choose0.then",
+  "who": "grace",
+  "lines": [
+   "In writing! Dr. Rao never put anything in writing.",
+   "...Thank you. They'll still say no. But at least they'll have to say it to you."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "ad15fa9e71fe7dc5",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "In writing, Dr. Rao never put anything in writing.",
+   "Thank you. They'll still say no, but at least they'll have to say it to you."
+  ]
+ },
+ "grace\tLife and limb cover. Priya, Tom from theatres, an agency nurse who started yesterday, and whoever else I could beg. They stay. Everyone else walks at eight.": {
+  "where": "hod/strike_rota_arrive",
+  "who": "grace",
+  "lines": [
+   "Life and limb cover. Priya, Tom from theatres, an agency nurse who started yesterday, and whoever else I could beg. They stay. Everyone else walks at eight.",
+   "Every patient gets a name next to them. Nobody carries more than they can. Do it with me. Then I go."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "77c4c69db13a2738",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Life and limb cover. Priya, Tom from Theatres, an agency nurse who started yesterday, and whoever else I could beg, they stay. Everyone else walks at eight.",
+   "Every patient gets a name next to them. Nobody carries more than they can. Do it with me. Then I go."
+  ]
+ },
+ "grace\tListen to me, before I go to sleep.": {
+  "where": "chief/cb_grace_ready",
+  "who": "grace",
+  "lines": [
+   "Listen to me, before I go to sleep.",
+   "Count everything. Twice. The way I taught Tom, and Tom taught Neha."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "d65cc45dbaf2f7ad",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Listen to me before I go to sleep.",
+   "count everything twice the way I taught Tom and Tom taught Neha"
+  ]
+ },
+ "grace\tMr. Malhotra rang at five. His son has a pain in his belly. He rang me, then the Dean, then the Dean's wife.": {
+  "where": "chief/cb_dev_morning",
+  "who": "grace",
+  "lines": [
+   "Mr. Malhotra rang at five. His son has a pain in his belly. He rang me, then the Dean, then the Dean's wife.",
+   "The Dean is retired. The Dean's wife is not amused."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "d3958b3b1996daf8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Mr. Malhutra rang at five. His son has a pain in his belly. He rang me, then the Dean, then the Dean's wife.",
+   "The dean is retired, the dean's wife is not amused."
+  ]
+ },
+ "grace\tNashik let him go. Quietly. He's joined a hospital in Indore. New city, new nurses, same hands.": {
+  "where": "after_hours/ah_e_grover_end/else/then/then",
+  "who": "grace",
+  "lines": [
+   "Nashik let him go. Quietly. He's joined a hospital in Indore. New city, new nurses, same hands.",
+   "No comment, the board said. You said it too. I've written down who said it. With dates."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "7d02efb61e66f6f8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Nashik let him go, quietly. He's joined a hospital in Indore. New city, new nurses, same hands.",
+   "No comment, the board said. You said it too. I've written down who said it. With dates."
+  ]
+ },
+ "grace\tNumber twelve. Sister Diya, fourth floor, two years out of college. She's asked to be moved to nights. Nobody asks to be moved to nights.": {
+  "where": "after_hours/ah_e_grover_still",
+  "who": "grace",
+  "lines": [
+   "Number twelve. Sister Diya, fourth floor, two years out of college. She's asked to be moved to nights. Nobody asks to be moved to nights.",
+   "She won't say why. She doesn't have to. I've got eleven letters that say why."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "9650a38330a0d248",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "12. Sister Diya, fourth floor, two years out of college, she's asked to be moved to Knights. Nobody asks to be moved to Knights.",
+   "She won't say why, she doesn't have to. I've got 11 letters that say why."
+  ]
+ },
+ "grace\tOrthopaedics has switched to Velocef. All of it. Dr. Bhatt's patients.": {
+  "where": "after_hours/ah_e_rep_bhatt",
+  "who": "grace",
+  "lines": [
+   "Orthopaedics has switched to Velocef. All of it. Dr. Bhatt's patients.",
+   "Savitri Kale, from the tea stall at the bus stand. Her wrist, this time. Her son sold his autorickshaw for the course. Eleven days. Four times the price of the old one, which works just as well. I asked pharmacy."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "936f13cf5a500d58",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Orthopedics has switched to Velotif, all of it, Dr Bhatt's patients.",
+   "Savitri Kale, from the tea-stall at the bus-stand, her wrist this time, her son sold his autorickshaw for the course, eleven days, four times the price of the old one, which worked just as well. I asked pharmacy."
+  ]
+ },
+ "grace\tPriya has my number. If anyone's dying, I come back in, strike or no strike. Everyone knows that. Even the board.": {
+  "where": "hod/strike_rota_after",
+  "who": "grace",
+  "lines": [
+   "Priya has my number. If anyone's dying, I come back in, strike or no strike. Everyone knows that. Even the board.",
+   "Eight o'clock. Right."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "320fcacea9640b06",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Priya has my number. If anyone's dying, I come back in. Strike or no strike. Everyone knows that. Even the board.",
+   "8 o'clock, right."
+  ]
+ },
+ "grace\tSit properly. You slouch like an intern who's just been told they're not an intern any more.": {
+  "where": "evenings/ch_grace_1",
+  "who": "grace",
+  "lines": [
+   "Sit properly. You slouch like an intern who's just been told they're not an intern any more.",
+   "Thirty-one years on Ward 4. The building got older, the doctors got younger, and the biscuits got smaller."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "f3b80b012c8474d5",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sit properly. You slouch like an intern who's just been told they're not an intern anymore.",
+   "Thirty-one years on Ward 4, the building got older, the doctors got younger, and the biscuits got smaller."
+  ]
+ },
+ "grace\tSit, Doctor. You've always wondered about my file. Everyone does. Nobody asks. You're asking now. With your face.": {
+  "where": "after_hours/ah_e_grace",
+  "who": "grace",
+  "lines": [
+   "Sit, Doctor. You've always wondered about my file. Everyone does. Nobody asks. You're asking now. With your face.",
+   "My first job. A hospital in Kochi. I was twenty-three. There was a surgeon. Very senior, very charming. He's dead now. A heart attack, on a golf course. I didn't send flowers."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "9038d7671389f026",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sit doctor, you've always wondered about my file. Everyone does, nobody asks, you're asking now, with your face.",
+   "My first job, a hospital in Coachee. I was twenty-three. There was a surgeon, very senior, very charming. He's dead now. A heart attack on a golf course. I didn't send flowers."
+  ]
+ },
+ "grace\tThe court threw out his notice. Five crore, reduced to the price of the stamp paper. The criminal case is listed for March.": {
+  "where": "after_hours/ah_e_grover_end/else/else/else",
+  "who": "grace",
+  "lines": [
+   "The court threw out his notice. Five crore, reduced to the price of the stamp paper. The criminal case is listed for March.",
+   "The nurse from Pune testified for two hours. When she came out, she asked me for a chai. Just a chai. As if she'd done nothing at all."
+  ],
+  "style": "soft",
+  "take": 1,
+  "digest": "4d569cf58a0ba1bf",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "words: heard 'The court throughout his notice, five-crawl, reduced to the price of the stamped paper, the criminal case is listed for March.'"
+    ]
+   }
+  ],
+  "heard": [
+   "The court threw out his notice, five crore, reduced to the price of the stamp paper. The criminal case is listed from March.",
+   "The nurse from Pune testified for two hours. When she came out she asked me for a chai, just a chai, as if she'd done nothing at all."
+  ]
+ },
+ "grace\tThe hospital settled the defamation notice. Quietly. A sum nobody will say out loud. The criminal case drags on. He plays golf on Sundays.": {
+  "where": "after_hours/ah_e_grover_end/else/else/then",
+  "who": "grace",
+  "lines": [
+   "The hospital settled the defamation notice. Quietly. A sum nobody will say out loud. The criminal case drags on. He plays golf on Sundays.",
+   "The nurse from Pune testified anyway. Alone. I sat in the back row so she could see one face from Riverside."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "18314874da54bbe4",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The hospital settled the defamation notice, quietly, as some nobody will say out loud. The criminal case drags on. He plays golf on Sundays.",
+   "The nurse from Pune testified anyway, alone. I sat in the back row so she could see one face from Riverside."
+  ]
+ },
+ "grace\tThe inspectors are in the car park, Doctor. Mr. Malhotra is already sweating through his good shirt.": {
+  "where": "crises/crisis_inspection_arrive",
+  "who": "grace",
+  "lines": [
+   "The inspectors are in the car park, Doctor. Mr. Malhotra is already sweating through his good shirt.",
+   "I've made a list of everything that's wrong. It's long. We can't do all of it, so we do what matters."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "392b6a9ce2184fd6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The inspectors are in the car park, Doctor. Mr Malhotra is already sweating through his good shirt.",
+   "I've made a list of everything that's wrong, it's long, we can't do all of it so we do what matters."
+  ]
+ },
+ "grace\tTheatre rule one. Nothing dirty touches the patient. That includes you.": {
+  "where": "training/scrub_intro",
+  "who": "grace",
+  "lines": [
+   "Theatre rule one. Nothing dirty touches the patient. That includes you.",
+   "Water, soap, every bit of both hands, properly. Then rinse, towel, gown, gloves. In that order.",
+   "And once you've soaped up, don't touch your face. Not your mask, not your nose. I'm watching."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "ee2d50f3dab819f6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Theater Rule 1. Nothing dirty touches the patient. That includes you.",
+   "Water, soap, every bit of both hands, properly, then rinse, towel, gown, gloves, in that order.",
+   "And once you've soaked up don't touch your face, not your mask, not your nose, I'm watching."
+  ]
+ },
+ "grace\tTheatre's on the phone asking for 'Ramesh Kumar'. Just that. As if that narrows it down in India.": {
+  "where": "crises/crisis_ramesh_arrive",
+  "who": "grace",
+  "lines": [
+   "Theatre's on the phone asking for 'Ramesh Kumar'. Just that. As if that narrows it down in India.",
+   "Bed 3 and Bed 5, both Ramesh Kumar, both in their fifties, both fasting and grumpy, both answer to 'uncle'.",
+   "One gallbladder is coming out today. Only one. Check properly, Doctor."
+  ],
+  "style": "dry",
+  "take": 1,
+  "digest": "e47a4bad08a35324",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "extra words: heard 'One gold ladder is coming out today, only one. Check properly, doctor.'"
+    ]
+   }
+  ],
+  "heard": [
+   "Ah! Theatres on the phone asking for Ramesh Kumar. Just that. As if that narrows it down in India.",
+   "BED 3 and BED 5, both Ramesh Kumar, both in their fifties, both fasting and grumpy, both answer to Anka.",
+   "One gall bladder is coming out today. Only one. Check properly, doctor."
+  ]
+ },
+ "grace\tTwelve agency nurses went in by the side door at four. Kapoor's. Everyone on this line saw them.": {
+  "where": "hod/picket/then",
+  "who": "grace",
+  "lines": [
+   "Twelve agency nurses went in by the side door at four. Kapoor's. Everyone on this line saw them.",
+   "They'll go home tonight, and so will we. The strike's over, because you broke it. So the board won't need to offer us anything now. Well done."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "4b99eeb1398af07e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Twelve agency nurses went in by the side door at four. Kapoor's. Everyone on this line saw them.",
+   "They'll go home tonight, and so will we. The strike's over, because you broke it, so the board won't need to offer us anything now. Well done."
+  ]
+ },
+ "grace\tYou. The one who couldn't find the sink on Day 2.": {
+  "where": "chief/cb_grace_after/choose0.then",
+  "who": "grace",
+  "lines": [
+   "You. The one who couldn't find the sink on Day 2.",
+   "Good. I'd trust nobody else. Don't tell Dr. Iyer I said so."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "ced64f2b75be081e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Haha, you, the one who couldn't find the sink on day two.",
+   "Good. I trust nobody else. Don't tell Dr. Iyer I said so."
+  ]
+ },
+ "grace\tYou. The one who couldn't find the sink on your second day.": {
+  "where": "chief/cb_grace_after/choose0.then",
+  "who": "grace",
+  "lines": [
+   "You. The one who couldn't find the sink on your second day.",
+   "Good. I'd trust nobody else. Don't tell Dr. Iyer I said so."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "b978af83ae134d23",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Heh, you, the one who couldn't find the sink on your second day.",
+   "Good. I trust nobody else. Don't tell Dr. Iyer I said so."
+  ]
+ },
+ "grover\tAh. The famous one. I won't learn your name yet. Dr. Iyer says you have good hands. Hands are cheap, Doctor. Judgement is expensive.": {
+  "where": "after_hours/ah_grover_meet",
+  "who": "grover",
+  "lines": [
+   "Ah. The famous one. I won't learn your name yet. Dr. Iyer says you have good hands. Hands are cheap, Doctor. Judgement is expensive.",
+   "Naveen Grover. Head of Orthopaedics. Twenty-two years, four thousand hips, two Padma Shri nominations. Neither came through. Politics."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "000df1a4574c4f07",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Ah, the famous one. I won't learn your name yet. Dr. Iyer says you have good hands. Hands are cheap, doctor. Judgment is expensive.",
+   "Naveen Grover, head of orthopedics, 22 years, 4,000 hips, two Padma Shri nominations, neither came through, politics."
+  ]
+ },
+ "grover\tNaveen Grover. Head of Orthopaedics. Twenty-two years, four thousand hips, two Padma Shri nominations. Neither came through. Politics.": {
+  "where": "after_hours/ah_grover_meet",
+  "who": "grover",
+  "lines": [
+   "Naveen Grover. Head of Orthopaedics. Twenty-two years, four thousand hips, two Padma Shri nominations. Neither came through. Politics.",
+   "Your review is this afternoon, I hear. I sit on that panel, sometimes. Not today. Today, I'm only being friendly."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "1c30b805abfbeb50",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Naveen Grover, head of orthopedics, 22 years, 4,000 hips, two Padma Shri nominations, neither came through. Politics",
+   "Your review is this afternoon I hear. I sit on that panel sometimes, not today. Today I'm only being friendly."
+  ]
+ },
+ "grover\tRelax. You're so stiff. Like a fracture before the reduction.": {
+  "where": "after_hours/ah_grover_room/choose1.then",
+  "who": "grover",
+  "lines": [
+   "Relax. You're so stiff. Like a fracture before the reduction.",
+   "You remind me of a nurse I helped once. She was grateful. Very grateful. Now she runs a clinic in Pune."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "4692c7bc7e59694f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Relax, you're so stiff, like a fracture before the reduction.",
+   "you remind me of a nurse I helped once she was grateful very grateful now she runs a clinic in Pune"
+  ]
+ },
+ "grover\tSit. Not the chair, the sofa. Chairs are for patients.": {
+  "where": "after_hours/ah_grover_room",
+  "who": "grover",
+  "lines": [
+   "Sit. Not the chair, the sofa. Chairs are for patients.",
+   "Whisky? Single malt. From a grateful patient. New hip. She walks better than I do now.",
+   "Rao listens to me. The board listens to me. One word from me, and your consultant post comes three years early."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "12b2bed01d566e24",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sit, not the chair, the sofa. Chairs are for patients.",
+   "Whiskey, single malt, from a grateful patient, new hip, she walks better than I do now.",
+   "Rao listens to me. The board listens to me. One word from me, and your consultant post comes three years early."
+  ]
+ },
+ "grover\tThat was a twenty-five-year-old single malt.": {
+  "where": "after_hours/ah_grover_room/choose2.then",
+  "who": "grover",
+  "lines": [
+   "That was a twenty-five-year-old single malt.",
+   "Get out. And remember the harassment committee, Doctor. I chair it."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "92fa8c4add54d77d",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "That was a 25-year-old single malt.",
+   "Get out, and remember the harassment committee, Doctor. I chair it."
+  ]
+ },
+ "grover\tYour review is this afternoon, I hear. I sit on that panel, sometimes. Not today. Today, I'm only being friendly.": {
+  "where": "after_hours/ah_grover_meet",
+  "who": "grover",
+  "lines": [
+   "Your review is this afternoon, I hear. I sit on that panel, sometimes. Not today. Today, I'm only being friendly.",
+   "I'm writing a paper. Hip fractures in the elderly. It needs a sharp young name under mine. Come to my office tonight. Nine o'clock."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "94357aa12cdba1a4",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Your review is this afternoon I hear. I sit on that panel sometimes. Not today. Today, I'm only being friendly.",
+   "I'm writing a paper. It fractures in the elderly. It needs a sharp young name under mine. Come to my office tonight. Nine o'clock."
+  ]
+ },
+ "iyer\tA bleeding artery, and you reached for the transfer form. He nearly died in our lift.": {
+  "where": "ward/day7_morning/then",
+  "who": "iyer",
+  "lines": [
+   "A bleeding artery, and you reached for the transfer form. He nearly died in our lift.",
+   "Policies are written in daylight by people who never see the patient. You see the patient."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "61325c87f7dd9c3f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "A bleeding artery and you reach for the transfer form. He nearly died in our life.",
+   "Policies are written in daylight by people who never see the patient, you see the patient."
+  ]
+ },
+ "iyer\tA little duct straight out of the liver bed. One person in a hundred has one. Nobody's fault.": {
+  "where": "hod/sinha_after_op/then",
+  "who": "iyer",
+  "lines": [
+   "A little duct straight out of the liver bed. One person in a hundred has one. Nobody's fault.",
+   "But she was home by six on Saturday, with a leaflet that told her pain was normal, and nobody rang her. That part is somebody's fault."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "c7656037f4b1d977",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "A little dut straight out of the liver bed. One person in a hundred has one. Nobody's fault.",
+   "But she was home by six on Saturday, with a leaflet that told her pain was normal and nobody rang her. That part is somebody's fault."
+  ]
+ },
+ "iyer\tAdmissions has a CarePlus day case. Keyhole gallbladder three days ago, home the same evening. Fever, yellow, belly like a board.": {
+  "where": "chief/cb_verghese_morning",
+  "who": "iyer",
+  "lines": [
+   "Admissions has a CarePlus day case. Keyhole gallbladder three days ago, home the same evening. Fever, yellow, belly like a board.",
+   "We've seen this one before, Chief. Mrs. Sinha. Different hospital, same leaflet."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "4a38aabc6c21df18",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Admissions has a Care Plus day case. Keyhole gallbladder three days ago, home the same evening. Fever, yellow, belly like a board.",
+   "We've seen this one before, Chief. Mrs. Sinha. Different hospital, same leaflet."
+  ]
+ },
+ "iyer\tCan you take my clinic for an hour? My mother's care home rang. She's decided the nurses are spies again.": {
+  "where": "lives/lv_iyer_ask",
+  "who": "iyer",
+  "lines": [
+   "Can you take my clinic for an hour? My mother's care home rang. She's decided the nurses are spies again.",
+   "She was a judge for thirty years. She's very good at accusing people. Less good at evidence."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "14d2204fff91a41c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Can you take my clinic for an hour? My mother's care home rang. She's decided the nurses are spies again.",
+   "She was a judge for thirty years. She's very good at accusing people, less good at evidence."
+  ]
+ },
+ "iyer\tCheck everything she writes. Teach her the way you wanted to be taught. You do remember how you wanted to be taught, na?": {
+  "where": "senior/handover14",
+  "who": "iyer",
+  "lines": [
+   "Check everything she writes. Teach her the way you wanted to be taught. You do remember how you wanted to be taught, na?",
+   "One more thing. Orthopaedics is a senior short this month, so Dr. Bhatt has borrowed you for tomorrow's hip list. Dr. Rao says it'll be good for you."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "3630c948558ba0d3",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Check everything she writes. Teach her the way you wanted to be taught. You do remember how you wanted to be taught, na?",
+   "One more thing. Orthopedics is a senior short this month, so Dr. Batt has borrowed you for tomorrow's hip-list. Dr. Rao says it'll be good for you."
+  ]
+ },
+ "iyer\tChief. I'm going to have to practise that. Chief. No, it still sounds strange.": {
+  "where": "hod/morning28",
+  "who": "iyer",
+  "lines": [
+   "Chief. I'm going to have to practise that. Chief. No, it still sounds strange.",
+   "Rajan wants a name for Head of Surgery by tonight. Your old office. The door that sticks."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "924b567a3c0ae918",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, I'm going to have to practice that. Chief, no, it still sounds strange.",
+   "Rajan wants a name for head of surgery by tonight, your old office, the door that sticks."
+  ]
+ },
+ "iyer\tConsent first. He's in bed four. His mother is... with him.": {
+  "where": "theatre/morning",
+  "who": "iyer",
+  "lines": [
+   "Consent first. He's in bed four. His mother is... with him.",
+   "You explain it. I'll stand right here and pretend I'm not listening."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "0728d2d7057f4d5f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Consent first, he's in bed for, his mother is with him.",
+   "You explain it. I'll stand right here and pretend I'm not listening."
+  ]
+ },
+ "iyer\tDo you remember your first operation? Rohit's appendix. You held the scalpel like a pen and apologised to it.": {
+  "where": "hod/ending",
+  "who": "iyer",
+  "lines": [
+   "Do you remember your first operation? Rohit's appendix. You held the scalpel like a pen and apologised to it.",
+   "Rohit sent a card last week. He builds bridges now. His mother still rings him twice a day. Once to ask if the bridges are safe."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "c47ee0ca709cd9dd",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Do you remember your first operation, Rohit's appendix? You held the scalpel like a pen and apologized to it.",
+   "Rohit sent a card last week. He builds bridges now. His mother still rings him twice a day. Wants to ask if the bridges are safe."
+  ]
+ },
+ "iyer\tDon't look so alarmed. Surgeons are allowed chai. It's in the constitution.": {
+  "where": "evenings/ch_iyer_1",
+  "who": "iyer",
+  "lines": [
+   "Don't look so alarmed. Surgeons are allowed chai. It's in the constitution.",
+   "My mother rang. She's decided I should have been a lawyer. She says it isn't too late. I'm fifty-two."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "7003d6948699c177",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Don't look so alarmed. Surgeons are allowed chai. It's in the constitution.",
+   "My mother rang, she's decided I should have been a lawyer, she says it isn't too late, and fifty-two."
+  ]
+ },
+ "iyer\tDon't push it.": {
+  "where": "theatre/debrief_won/choose1.then",
+  "who": "iyer",
+  "lines": [
+   "Don't push it.",
+   "...Soon."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "82a0b3d4019277fd",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Don't push it.",
+   "soon"
+  ]
+ },
+ "iyer\tEmergency sent one up at five. Mrs. Rekha Sinha, fifty-two. Dr. Sethi took out her gallbladder on Saturday. The day-case pilot. Home by six.": {
+  "where": "hod/morning25",
+  "who": "iyer",
+  "lines": [
+   "Emergency sent one up at five. Mrs. Rekha Sinha, fifty-two. Dr. Sethi took out her gallbladder on Saturday. The day-case pilot. Home by six.",
+   "Fever, and her belly's tight. Dr. Sethi's in clinic all morning, then at the board's lunch for Dr. Kapoor. Priorities."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "640870a919d7c1da",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Emergency sent one up at 5. Mrs. Rika Signa, 52. Dr. Sethi took out her gallbladder on Saturday, the day-case pilot, home by 6.",
+   "fever and her bellies tight. Dr Sethi's in clinic all morning then at the board's lunch for Dr Kapoor. Priorities."
+  ]
+ },
+ "iyer\tEvery operation ends the same way. Somebody has to close.": {
+  "where": "training/stitch_intro",
+  "who": "iyer",
+  "lines": [
+   "Every operation ends the same way. Somebody has to close.",
+   "Stitches across the cut, end to end, nice and even. Patients judge you by the scar, not the surgery."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "9ff051643deb5645",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Every operation ends the same way, somebody has to close",
+   "Stitches across the cut, end to end, nice and even. Patients judge you by the scar, not the surgery."
+  ]
+ },
+ "iyer\tFestival week, Chief. Lights on every building, fireworks every night, and half the staff on leave.": {
+  "where": "chief/rounds_morning/then",
+  "who": "iyer",
+  "lines": [
+   "Festival week, Chief. Lights on every building, fireworks every night, and half the staff on leave.",
+   "Burns, crushes and food poisoning. It costs us overtime every year. Mr. Malhotra's already sighed twice."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "b5e954b08e86ec82",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Festival week, Chief. Lights on every building, fireworks every night, and half the staff on leave.",
+   "Burns, crushes and food poisoning. It cost us overtime every year. Mr. Malhotra's already sighed twice."
+  ]
+ },
+ "iyer\tHalf of surgery is asking the right question before the knife comes out.": {
+  "where": "training/history_intro",
+  "who": "iyer",
+  "lines": [
+   "Half of surgery is asking the right question before the knife comes out.",
+   "I'll be the patient. Mr. Kumar. You get five questions. Find what could hurt him on the table."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "2a2ee5ba6bc05eef",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Half of surgery is asking the right question before the knife comes out.",
+   "I'll be the patient. Mr. Kumar, you get five questions. Find what could hurt him on the table."
+  ]
+ },
+ "iyer\tHe made it. Just. He lost a lot of blood while we waited to feel his belly.": {
+  "where": "junior/morning11/else",
+  "who": "iyer",
+  "lines": [
+   "He made it. Just. He lost a lot of blood while we waited to feel his belly.",
+   "Dr. Sethi's telling everyone that the morning round missed it. Never mind who admitted him as a stone."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "7358ffd6576c9e92",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "He made it, just, he lost a lot of blood while we waited to feel his belly.",
+   "Dr. Sethi's telling everyone that the morning round missed it, never mind who admitted him as a stone."
+  ]
+ },
+ "iyer\tHe's out on bail. And he's sent you this. A defamation notice. Five crore rupees. He's valued his reputation very generously.": {
+  "where": "after_hours/ah_e_grover_bail",
+  "who": "iyer",
+  "lines": [
+   "He's out on bail. And he's sent you this. A defamation notice. Five crore rupees. He's valued his reputation very generously.",
+   "His lawyer is the one who got that builder off. The one whose building fell down. Twice."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "3771aa845e3b227f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "He's out on bail, and he's sent you this, a defamation notice, five cruel rupees, he's valued his reputation very generously.\"",
+   "His lawyer is the one who got that builder off, the one whose building fell down, twice."
+  ]
+ },
+ "iyer\tHm. That's fine. It means you're nervous.": {
+  "where": "day1/arrival",
+  "who": "iyer",
+  "lines": [
+   "Hm. That's fine. It means you're nervous.",
+   "I'm Meera Iyer. For the next year, every mistake you make is my mistake. So let's not make too many, okay?"
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "b176f39c9f453ef8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Hmm, that's fine. It means you're nervous.",
+   "I'm Mira Iyer. For the next year, every mistake you make is my mistake, so let's not make too many, okay?"
+  ]
+ },
+ "iyer\tI read her notes again at midnight. The nurse in 2004 wrote, count interrupted, emergency in casualty. The registrar signed it correct anyway. At two in the morning.": {
+  "where": "surgeon/morning20",
+  "who": "iyer",
+  "lines": [
+   "I read her notes again at midnight. The nurse in 2004 wrote, count interrupted, emergency in casualty. The registrar signed it correct anyway. At two in the morning.",
+   "Anand Rao was a good registrar. Exhausted, like all of them. That isn't a defence. It's a fact."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "8b3a3dba99cbe565",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I read her notes again at midnight, the nurse in 2004 wrote, Count interrupted, Emergency and Casualty, the register signed it correct anyway, at two in the morning.",
+   "Anand Rao was a good registrar, exhausted like all of them, that isn't a defence, it's a fact."
+  ]
+ },
+ "iyer\tIt's an outbreak, Chief. The burst water main in the old town. Forty cases of the stomach bug overnight, and it's in the nurses' hostel.": {
+  "where": "chief/rounds_morning/then",
+  "who": "iyer",
+  "lines": [
+   "It's an outbreak, Chief. The burst water main in the old town. Forty cases of the stomach bug overnight, and it's in the nurses' hostel.",
+   "This week, keep it away from the patients who can't fight it, and keep enough nurses standing to do that."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "529384de742c9ef7",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "It's an outbreak chief, the burst water main in the old town, 40 cases of the stomach bug overnight, and it's in the nurse's hostel.",
+   "This week, keep it away from the patients who can't fight it and keep enough nurses standing to do that."
+  ]
+ },
+ "iyer\tLook at the edge again. Two rings, a halo. And that step from the side. It's a battery.": {
+  "where": "ward/aarav_after/else",
+  "who": "iyer",
+  "lines": [
+   "Look at the edge again. Two rings, a halo. And that step from the side. It's a battery.",
+   "A coin can wait. A battery burns. Never guess with a child's gullet."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "d792b2702d8cefd0",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Look at the edge again. Two rings, a halo, and that step from the side. It's a battery.",
+   "A coin can wait, a battery burns, never guess with the child's gullet."
+  ]
+ },
+ "iyer\tMrs. Pillai came back at three this morning. Fever of thirty-nine, yellow as turmeric.": {
+  "where": "ward/day5_morning/then",
+  "who": "iyer",
+  "lines": [
+   "Mrs. Pillai came back at three this morning. Fever of thirty-nine, yellow as turmeric.",
+   "Sent home with tablets, back in an ambulance. She's on my list as an emergency now."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "823d0dbfd63dc41f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Mrs Pillai came back at three this morning, fever of 39, yellow is turmeric.",
+   "Sent home with tablets, back in an ambulance. She's on my list as an emergency now."
+  ]
+ },
+ "iyer\tNow. Mrs. Ansari's gallbladder, keyhole. You lead, I assist, and Dr. Khan keeps her asleep.": {
+  "where": "junior/morning11",
+  "who": "iyer",
+  "lines": [
+   "Now. Mrs. Ansari's gallbladder, keyhole. You lead, I assist, and Dr. Khan keeps her asleep.",
+   "Three ports, the gas, then the critical view. Clip the wrong tube and her liver can't drain for the rest of her life. No pressure."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "1400a30dc063cfaa",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Now, Mrs. Ansari's gallbladder—keyhole—you lead, I assist, and Dr. Khan keeps her asleep.",
+   "Three ports, the gas, then the critical view. Clip the wrong tube, and her liver can't drain for the rest of her life. No pressure."
+  ]
+ },
+ "iyer\tNow. This.": {
+  "where": "surgeon/kurup_after_op",
+  "who": "iyer",
+  "lines": [
+   "Now. This.",
+   "Cotton, from 2004, wrapped in scar. Records sent her old notes up. Open gallbladder, twelfth of March. Swab count, correct. Signed by the registrar.",
+   "A. Rao."
+  ],
+  "style": "plain",
+  "take": 4,
+  "digest": "c0703bb96a0a26c2",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "words: heard 'a row'"
+    ]
+   },
+   {
+    "take": 1,
+    "why": [
+     "words: heard 'a row'"
+    ]
+   },
+   {
+    "take": 2,
+    "why": [
+     "words: heard 'A. Rau'"
+    ]
+   },
+   {
+    "take": 3,
+    "why": [
+     "words: heard 'a row'"
+    ]
+   }
+  ],
+  "heard": [
+   "Now, this.",
+   "Cotton, from 2004 wrapped in scar. Records sent her old notes up. Open gallbladder, 12th of March. Swab count, correct. Signed by the registrar.",
+   "A. Rao"
+  ]
+ },
+ "iyer\tOne clip on the stump, and one lying loose in her belly. Dr. Sethi's notes say two clips applied, secure.": {
+  "where": "hod/sinha_after_op/then",
+  "who": "iyer",
+  "lines": [
+   "One clip on the stump, and one lying loose in her belly. Dr. Sethi's notes say two clips applied, secure.",
+   "One of them was never on properly. He was rushing. Six cases on a pilot list, and a train to a conference at seven."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "92b03e3dc602c9fb",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "one clip on the stump, and one lying loose in her belly. Dr. Sethi's notes say two clips applied, secure.",
+   "One of them was never on properly. He was rushing. Six cases on a pilot list and a train to a conference at seven."
+  ]
+ },
+ "iyer\tScrubbing, monitors, histories, instruments: those four before theatre tomorrow. IV lines and stitches too, if you're keen. Theatre usually wants all of them at once.": {
+  "where": "training/welcome",
+  "who": "iyer",
+  "lines": [
+   "Scrubbing, monitors, histories, instruments: those four before theatre tomorrow. IV lines and stitches too, if you're keen. Theatre usually wants all of them at once.",
+   "Pick a station. Mistakes are free today. Tomorrow, they aren't."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "0e40b82a14a61fa7",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Scrubbing, monitors, histories, instruments, those four before theatre, tomorrow. IV lines and stitches, too, if you're keen. Theatre usually wants all of them at once.",
+   "Pick a station, mistakes are free today, tomorrow they aren't."
+  ]
+ },
+ "iyer\tSit down a minute.": {
+  "where": "theatre/debrief_failed",
+  "who": "iyer",
+  "lines": [
+   "Sit down a minute.",
+   "Today was the most expensive lesson in this job. It's rarely the hands. It's everything before the hands."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "6dd4d4d581a1e09e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sit down a minute.",
+   "Today was the most expensive lesson in this job. It's rarely the hands. It's everything before the hands."
+  ]
+ },
+ "iyer\tSit down a minute. No, sit. The ward can manage five minutes without you. It managed thirty years without you.": {
+  "where": "ward/saroja_wall",
+  "who": "iyer",
+  "lines": [
+   "Sit down a minute. No, sit. The ward can manage five minutes without you. It managed thirty years without you.",
+   "There was nothing to change. Not the drugs, not the timing, not you. Her heart had done seventy-eight years, and it was finished."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "caefab6c42d8a7c8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sit down a minute. No. Sit. The ward can manage five minutes without you. It managed thirty years without you.\"",
+   "There was nothing to change, not the drugs, not the timing, not you. Her heart had done seventy-eight years, and it was finished."
+  ]
+ },
+ "iyer\tSomebody missed it, Kabir. Take him to vascular. We'll talk later.": {
+  "where": "junior/bansal_after/else",
+  "who": "iyer",
+  "lines": [
+   "Somebody missed it, Kabir. Take him to vascular. We'll talk later.",
+   "Any man over sixty with his first kidney stone has an aneurysm until you've felt his belly. Every single time."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "a7443216986b8507",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Somebody missed it, Kabir. Take him to Vascular. We'll talk later.",
+   "Any man over sixty with his first kidney stone has an aneurysm until you've felt his belly every single time."
+  ]
+ },
+ "iyer\tStraight to theatre, and you told Mr. Malhotra goodnight. He told the whole board.": {
+  "where": "ward/day7_morning/else/else",
+  "who": "iyer",
+  "lines": [
+   "Straight to theatre, and you told Mr. Malhotra goodnight. He told the whole board.",
+   "Half of them were horrified. The other half bought you a samosa. It's on the desk."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "bb59db79a41d0b4e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Straight to theatre and you told Mr Malhotra good night, he told the whole board.\"",
+   "Half of them were horrified. The other half bought you a samosa. It's on the desk."
+  ]
+ },
+ "iyer\tThat's Day 1 done. Tomorrow, seven sharp, the skills lab. Grace and I want to see what your hands can do.": {
+  "where": "day1/iyer_report",
+  "who": "iyer",
+  "lines": [
+   "That's Day 1 done. Tomorrow, seven sharp, the skills lab. Grace and I want to see what your hands can do.",
+   "Now go home. Sleep. Come back sharper."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "7e92830a1542d7a4",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "That's day one done. Tomorrow, seven sharp, the skills lab. Grace and I want to see what your hands can do.",
+   "Now go home, sleep, come back sharper."
+  ]
+ },
+ "iyer\tThe board votes for the next one on Friday. Your name's on the list. Mine isn't. I asked them to take it off. I'd rather teach than sit in meetings.": {
+  "where": "hod/morning24",
+  "who": "iyer",
+  "lines": [
+   "The board votes for the next one on Friday. Your name's on the list. Mine isn't. I asked them to take it off. I'd rather teach than sit in meetings.",
+   "The other name is Dr. Sameer Kapoor, Medical Director of CarePlus Hospitals. Mr. Malhotra found him. He's touring the wards today."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "98d36c89e5de60a6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The board votes for the next one on Friday. Your name's on the list. Mine isn't. I asked them to take it off. I'd rather teach than sit in meetings.\"",
+   "The other name is Dr. Samir Kapoor, Medical Director of Care Plus Hospitals. Mr. Malhotra found him. He's touring the wards today."
+  ]
+ },
+ "iyer\tThe rains have come, Chief. All of them, at once. The underpass is a river, and the highway's a skating rink.": {
+  "where": "chief/rounds_morning/then",
+  "who": "iyer",
+  "lines": [
+   "The rains have come, Chief. All of them, at once. The underpass is a river, and the highway's a skating rink.",
+   "This week, more crashes, nurses who can't get in, and fevers in every bed. And the town will remember how we coped."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "a2f61dcef59b809e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The rains have come, chief, all of them, at once. The underpass is a river and the highway is a skating rink.",
+   "This week, more crashes, nurses who can't get in, and fevers in every bed. And the town will remember how we coped."
+  ]
+ },
+ "iyer\tThe secret of thirty years in surgery? Sit when you can. Eat when you can. Sleep when you can.": {
+  "where": "evenings/ch_iyer_2",
+  "who": "iyer",
+  "lines": [
+   "The secret of thirty years in surgery? Sit when you can. Eat when you can. Sleep when you can.",
+   "And never, ever say it's quiet tonight. The building hears you."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "544ec943e685ccfa",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The secret of thirty years in surgery, sit when you can, eat when you can, sleep when you can.",
+   "And never, ever say it's quiet to-night. The building hears you."
+  ]
+ },
+ "iyer\tThey sewed in a new piece of aorta at midnight. He's in intensive care, sitting up and asking for a cigarette.": {
+  "where": "junior/morning11/then",
+  "who": "iyer",
+  "lines": [
+   "They sewed in a new piece of aorta at midnight. He's in intensive care, sitting up and asking for a cigarette.",
+   "Dr. Sethi went to theatre with him. I hear he's telling the story at lunch. Loudly."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "3feb1b81fb8de801",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "They sewed in a new piece of aorta at midnight, he's in intensive care, sitting up and asking for a cigarette.",
+   "Dr. Sethy went to theatre with him—I hear he's telling the story at lunch—loudly."
+  ]
+ },
+ "iyer\tThis coffee is mine. And this one's yours.": {
+  "where": "day1/arrival",
+  "who": "iyer",
+  "lines": [
+   "This coffee is mine. And this one's yours.",
+   "When this beeps, you move. Now go and meet Sister Grace at the desk. Honestly, she runs this hospital. I just operate in it."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "f87cece75fec3f7f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "This coffee is mine, and this one's yours.",
+   "When this beeps you move. Now go and meet Sister Grace at the desk. Honestly, she runs this hospital. I just operate in it."
+  ]
+ },
+ "iyer\tThis screen talks to you the whole operation. Most people stop listening. And then it starts screaming.": {
+  "where": "training/monitor_intro",
+  "who": "iyer",
+  "lines": [
+   "This screen talks to you the whole operation. Most people stop listening. And then it starts screaming.",
+   "Learn the four numbers first. Then I'll show you some patients, and you tell me what's wrong before it's too late."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "c9ce6f6559c73ae3",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "This screen talks to you the whole operation, most people stop listening, and then it starts screaming.",
+   "Learn the four numbers first, then I'll show you some patience, and you tell me what's wrong before it's too late."
+  ]
+ },
+ "iyer\tToday's a milestone, Chief. Grace has counted every day since you read the fire notices on your first morning. The number's on a cake.": {
+  "where": "chief/rounds_morning/then",
+  "who": "iyer",
+  "lines": [
+   "Today's a milestone, Chief. Grace has counted every day since you read the fire notices on your first morning. The number's on a cake.",
+   "Don't make a speech. The interns will film it. It'll be a reel by lunch."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "9ca25a0fd8cc77c5",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Today's a milestone, Chief. Grace has counted every day since you read the fire notices on your first morning, the numbers on a cake.",
+   "Don't make a speech, the interns will film it, it'll be a real by lunch."
+  ]
+ },
+ "iyer\tToday's a milestone, Chief. Grace has counted every day since your first morning here. The number's on a cake.": {
+  "where": "chief/rounds_morning/then",
+  "who": "iyer",
+  "lines": [
+   "Today's a milestone, Chief. Grace has counted every day since your first morning here. The number's on a cake.",
+   "Don't make a speech. The interns will film it. It'll be a reel by lunch."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "95482c6a41e0b78c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Today's a milestone, Chief. Grace has counted every day since your first morning here. The numbers on a cake.",
+   "Don't make a speech, the interns will film it. It'll be a reel by lunch."
+  ]
+ },
+ "joseph\tI want to see my granddaughter married in December. If a tube in my nose gets me there, then a tube it is.": {
+  "where": "ward/joseph_family/choose0.then",
+  "who": "joseph",
+  "lines": [
+   "I want to see my granddaughter married in December. If a tube in my nose gets me there, then a tube it is.",
+   "And if it needs the knife, I'll take the knife. But not today. And not because anybody shouted."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "9fbd863de63bbf9e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I want to see my granddaughter married in December. If a tube in my nose gets me there, then a tube it is.",
+   "And if it needs the knife, I'll take the knife. But not today, and not because anybody shouted."
+  ]
+ },
+ "kapoor\tChief. Congratulations, belatedly. Board votes are so very public.": {
+  "where": "chief/hc_kapoor_back",
+  "who": "kapoor",
+  "lines": [
+   "Chief. Congratulations, belatedly. Board votes are so very public.",
+   "Mrs. Verghese is ours. We'd like her back. Our ambulance is outside, our surgeon's waiting, our cost entirely. No paperwork."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "029d681e95159a0e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, congratulations belatedly. Board votes are so very public.",
+   "Mrs. Vergase is ours. We'd like her back. Our ambulance is outside, our surgeon's waiting, our cost entirely. No paperwork."
+  ]
+ },
+ "kapoor\tCome back? To us? Hardly any.": {
+  "where": "hod/kapoor_tour/choose0.then",
+  "who": "kapoor",
+  "lines": [
+   "Come back? To us? Hardly any.",
+   "Where they go afterwards isn't really our department."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "cf2a73bc8c6a7bb5",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Come back, to us hardly any.",
+   "Where they go afterwards isn't really our department."
+  ]
+ },
+ "kapoor\tFourteen, since Tuesday. Lovely ward. Very... authentic. Paper charts! My grandfather would weep.": {
+  "where": "hod/kapoor_tour",
+  "who": "kapoor",
+  "lines": [
+   "Fourteen, since Tuesday. Lovely ward. Very... authentic. Paper charts! My grandfather would weep.",
+   "At CarePlus a gallbladder is a day case. In at seven, home by six. Your average is two nights. That's a hotel, not a hospital."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "2f2a75d69f20a5a4",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "14. Since Tuesday Lovely Ward Very Authentic Paper Charts My Grandfather Would Weep",
+   "At care plus a gallbladder is a day case. In at seven, home by six. Your average is two nights. That's a hotel, not a hospital."
+  ]
+ },
+ "kapoor\tI hear your nurses are threatening to strike. At CarePlus we use agency staff. Nobody strikes when nobody's permanent.": {
+  "where": "hod/kapoor_tour",
+  "who": "kapoor",
+  "lines": [
+   "I hear your nurses are threatening to strike. At CarePlus we use agency staff. Nobody strikes when nobody's permanent.",
+   "Friday, then. May the best manager win."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "c796d5c5707b5491",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I hear your nurses are threatening to strike. At Care Plus, we use agency staff. Nobody strikes when nobody's permanent.",
+   "Friday then, may the best manager win!"
+  ]
+ },
+ "khan\tA man asked me to count backwards from ten in Urdu this morning before I put him to sleep. I did. He was out by seven.": {
+  "where": "evenings/ch_khan_1",
+  "who": "khan",
+  "lines": [
+   "A man asked me to count backwards from ten in Urdu this morning before I put him to sleep. I did. He was out by seven.",
+   "Then he woke up and asked if I was single. Anaesthesia does strange things. Mostly to men."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "45502dd0b443a894",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "A man asked me to count backwards from ten in Odoo this morning before I put him to sleep. I did. He was out by seven.",
+   "Then he woke up and asked if I was single. Anna Estezia does strange things, mostly to men."
+  ]
+ },
+ "khan\tBefore you say anything about the ringtone. My cousin set it, and now it's tradition. I'm not allowed to change it.": {
+  "where": "lives/lv_khan_ask",
+  "who": "khan",
+  "lines": [
+   "Before you say anything about the ringtone. My cousin set it, and now it's tradition. I'm not allowed to change it.",
+   "Here. A card. The nikah is on the twentieth, the reception's after. You're invited. Bring an appetite, and a gift that isn't a pressure cooker."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "a29c20f309362a25",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Before you say anything about the ringtone, my cousin set it, and now it's tradition. I'm not allowed to change it.",
+   "Here, a card. The knicker is on the twentieth, the reception's after. You're invited. Bring an appetite and a gift that isn't a pressure cooker."
+  ]
+ },
+ "khan\tWedding planning is worse than a crash section at three in the morning. At least in theatre people listen to me.": {
+  "where": "evenings/ch_khan_2",
+  "who": "khan",
+  "lines": [
+   "Wedding planning is worse than a crash section at three in the morning. At least in theatre people listen to me.",
+   "My mother wants four hundred guests. His mother wants six hundred. We are at war over plastic chairs."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "626ad847c9f340b2",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Huh! Wedding planning is worse than a crash section at three in the morning. At least in theatre people listen to me.",
+   "My mother wants four hundred guests. His mother wants six hundred. We are at war over plastic chairs."
+  ]
+ },
+ "kurup\tDr. Rao came at seven, before the tea. Stood at the end of my bed like a schoolboy outside the headmaster's office. Told me everything.": {
+  "where": "surgeon/kurup_truth/else/then",
+  "who": "kurup",
+  "lines": [
+   "Dr. Rao came at seven, before the tea. Stood at the end of my bed like a schoolboy outside the headmaster's office. Told me everything.",
+   "He cried, a bit. I didn't. I'm saving it for the lawyer."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "78e86777d996469e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Dr. Rao came at seven, before the tea, stood at the end of my bed like a schoolboy outside the headmaster's office, told me everything.",
+   "He cried a bit, I didn't, I'm saving it for the lawyer."
+  ]
+ },
+ "lakshmi\tIt comes like a wave. Then it squeezes. Then it goes. And then it comes back.": {
+  "where": "ward/lakshmi_arrive",
+  "who": "lakshmi",
+  "lines": [
+   "It comes like a wave. Then it squeezes. Then it goes. And then it comes back.",
+   "Doctor, I've left a pressure cooker on at home. Can this be quick?"
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "66f15c1d12492824",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "It comes like a wave, then it squeezes, then it goes, and then it comes back.",
+   "Doctor, I've left a pressure cooker on at home, can this be quick?"
+  ]
+ },
+ "lakshmi\tSurgery? I said quick, not surgery!": {
+  "where": "ward/lakshmi_after",
+  "who": "lakshmi",
+  "lines": [
+   "Surgery? I said quick, not surgery!",
+   "My son's going to call. He'll want to know everything. Everything."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "6b95f998f73746d7",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Surgery, I said quick, not surgery.",
+   "My son's going to call. He'll want to know everything. Everything."
+  ]
+ },
+ "lobo\tDoctor. Don't look at the samosa. The samosa and I have an understanding. My potassium doesn't need to know.": {
+  "where": "after_hours/ah_e_lobo_one",
+  "who": "lobo",
+  "lines": [
+   "Doctor. Don't look at the samosa. The samosa and I have an understanding. My potassium doesn't need to know.",
+   "Agnelo Lobo. Dialysis, six years, three times a week, four hours a time. I've spent more nights in this hospital than you have. I have seniority."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "8e3c29516cfb26f8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, don't look at the samosa. The samosa and I have an understanding. My potassium doesn't need to know.\"",
+   "at Niello Lobo dialysis six years three times a week four hours a time I've spent more nights in this hospital than you have I have seniority"
+  ]
+ },
+ "lobo\tNil by mouth from midnight. It's eleven-fifty. Don't look at me like that. This is my last samosa as a man with two bad kidneys.": {
+  "where": "after_hours/ah_e_lobo_three",
+  "who": "lobo",
+  "lines": [
+   "Nil by mouth from midnight. It's eleven-fifty. Don't look at me like that. This is my last samosa as a man with two bad kidneys.",
+   "A kidney. Twenty-four years old. A boy on a motorbike, on the highway. His mother signed the papers in casualty."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "904fe590092be20e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Kneel by mouth from midnight. It's eleven fifty. Don't look at me like that. This is my last samosa as a man with two bad kidneys.",
+   "A kidney, 24 years old, a boy on a motorbike on the highway. His mother signed the papers in casualty."
+  ]
+ },
+ "lobo\tSit down, Doctor. I'm going to tell you something. Then you can decide whether I go on the transplant list or into the river.": {
+  "where": "after_hours/ah_e_lobo_two",
+  "who": "lobo",
+  "lines": [
+   "Sit down, Doctor. I'm going to tell you something. Then you can decide whether I go on the transplant list or into the river.",
+   "Riverside Confessions. It's me. Six years. Twenty-two thousand followers. I started it in the dialysis chair because the television only shows cookery programmes."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "f34971a4f3122816",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sit down, doctor. I'm going to tell you something. Then you can decide whether I go on the transplant list or into the river.",
+   "Riverside Confessions, it's me. Six years. Twenty-two thousand followers. I started it in the dialysis chair because the television only shows cookery programs.\""
+  ]
+ },
+ "lobo\tTwenty-eight years a court stenographer. I typed what people said. Now I sit in a chair and listen to what people say. Same lies. Better snacks.": {
+  "where": "after_hours/ah_e_lobo_one",
+  "who": "lobo",
+  "lines": [
+   "Twenty-eight years a court stenographer. I typed what people said. Now I sit in a chair and listen to what people say. Same lies. Better snacks.",
+   "You'd be amazed what people say in front of a man with a needle in his arm. They think dialysis is a coma with a magazine."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "58875fe9d17f51f5",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Twenty-eight years a court stenographer. I typed what people said. Now I sit in a chair and listen to what people say. Same lies. Better snacks.",
+   "You'd be amazed what people say in front of a man with a needle in his arm. They think dialysis is a coma with a magazine."
+  ]
+ },
+ "malhotra\tChief, every bed in the building is full of dengue. Forty fevers, more every hour, and forty planned operations on this fortnight's list.": {
+  "where": "chief/hc_monsoon_beds",
+  "who": "malhotra",
+  "lines": [
+   "Chief, every bed in the building is full of dengue. Forty fevers, more every hour, and forty planned operations on this fortnight's list.",
+   "I suggest we cancel all the planned operations for two weeks and free the beds. It's what CarePlus did."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "c48d610b4f1a990b",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, every bed in the building is full of dengue. Forty fevers, more every hour, and forty planned operations on this fortnight's list.",
+   "I suggest we cancel all the planned operations for two weeks and free the beds. It's what Care Plus did."
+  ]
+ },
+ "malhotra\tChief. Congratulations again. Now. The budget. The strike settlement promised two nurses on every night shift.": {
+  "where": "chief/hc_night_nurses",
+  "who": "malhotra",
+  "lines": [
+   "Chief. Congratulations again. Now. The budget. The strike settlement promised two nurses on every night shift.",
+   "That's eleven new salaries. The settlement didn't say where the money comes from. Settlements never do."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "917432ac3c91275f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, congratulations again, now. The budget. The strike settlement promised two nurses on every night shift.",
+   "That's 11 new salaries. The settlement didn't say where the money comes from. Settlements never do."
+  ]
+ },
+ "malhotra\tChief. One small thing. After his operation, the side room. Dev would rest better there. Quieter. Private.": {
+  "where": "chief/hc_dev_room",
+  "who": "malhotra",
+  "lines": [
+   "Chief. One small thing. After his operation, the side room. Dev would rest better there. Quieter. Private.",
+   "I know Mrs. Chawla's in it. Her chest. But she could go in the bay for one night, surely. With a curtain."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "3fbfaf4db3a57c55",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, one small thing, after his operation the side room, Dev would rest better there. Quieter, private.",
+   "I know Mrs. Chall is in it, her chest, but she could go in the bay for one night surely, with a curtain."
+  ]
+ },
+ "malhotra\tChief. There's a television van outside. They want the doctor who ran the crash. In front of the trauma bay, looking tired but heroic.": {
+  "where": "chief/hc_reporter",
+  "who": "malhotra",
+  "lines": [
+   "Chief. There's a television van outside. They want the doctor who ran the crash. In front of the trauma bay, looking tired but heroic.",
+   "They also want to film inside. The patients. Faces."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "6cf5b54a909d4641",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, there's a television van outside. They want a doctor who ran the crash, in front of the trauma bay, looking tired but heroic.",
+   "They also want to film inside the patients' faces."
+  ]
+ },
+ "malhotra\tChoice B, a second doctor at night, so the senior resident isn't alone with the whole floor. Very worthy. Nobody puts a night doctor in a newspaper.": {
+  "where": "senior/budget_preview",
+  "who": "malhotra",
+  "lines": [
+   "Choice B, a second doctor at night, so the senior resident isn't alone with the whole floor. Very worthy. Nobody puts a night doctor in a newspaper.",
+   "Dr. Sethi wants the robot, Dr. Iyer wants the doctor, and Dr. Rao chairs and won't say. Which leaves you with the deciding vote. Congratulations."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "598ff56fdf0d49dc",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Choice be a second doctor at night, so the senior resident isn't alone with the whole flaw. Very worthy. Nobody puts a night doctor in a newspaper.",
+   "Dr. Sethi wants the robot, Dr. Iyer wants the doctor, and Dr. Rao chairs and won't say, which leaves you with a deciding vote. Congratulations."
+  ]
+ },
+ "malhotra\tDoctor! Five minutes, please. On Thursday the budget committee votes. One big item for surgery. Two choices.": {
+  "where": "senior/budget_preview",
+  "who": "malhotra",
+  "lines": [
+   "Doctor! Five minutes, please. On Thursday the budget committee votes. One big item for surgery. Two choices.",
+   "Choice A, a surgical robot. Patients from three districts, our name in the newspaper. Look, the brochure even has a smiling grandmother."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "39ab2ecc6eea6aff",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, five minutes, please. On Thursday the Budget Committee votes, one big item for surgery. Two choices.",
+   "Choice. A surgical robot. Patients from three districts, our name in the newspaper. Look, the brochure even has a smiling grandmother."
+  ]
+ },
+ "malhotra\tDoctor! One moment, please. Mrs. Kamala Mehra is at the desk. Her son, Mr. Suresh Mehra, is on the hospital board.": {
+  "where": "junior/raju_arrive",
+  "who": "malhotra",
+  "lines": [
+   "Doctor! One moment, please. Mrs. Kamala Mehra is at the desk. Her son, Mr. Suresh Mehra, is on the hospital board.",
+   "She has... heartburn. And a sore knee. She'd like to be seen. First. Now. In the side room, ji."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "006afda1ed04f99f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, one moment please. Mrs. Kamala Mera is at the desk. Her son, Mr. Shuresh Mera, is on the hospital board.",
+   "She has heartburn and a sore knee she'd like to be seen first now in the side room, June."
+  ]
+ },
+ "malhotra\tDoctor, the insurance company has sent the form back. With comments. In red ink.": {
+  "where": "crises/crisis_insurance_arrive",
+  "who": "malhotra",
+  "lines": [
+   "Doctor, the insurance company has sent the form back. With comments. In red ink.",
+   "Every rejected claim is money this hospital has already spent. I would like it back. So would my blood pressure."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "2f951e47cb8e485f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, the insurance company has sent the form back with comments in red ink.",
+   "Every rejected claim is money this hospital has already spent. I would like it back. So would my blood pressure."
+  ]
+ },
+ "malhotra\tGood news, Chief! Medivance Pharma wants to pay for the new day surgery unit. All of it. The building, the beds, the coffee machine.": {
+  "where": "chief/hc_sponsor",
+  "who": "malhotra",
+  "lines": [
+   "Good news, Chief! Medivance Pharma wants to pay for the new day surgery unit. All of it. The building, the beds, the coffee machine.",
+   "In return, their name over the door. Their antibiotics first on our list. And their reps in the canteen on Tuesdays. With pens."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "cb9c853c4a0729ec",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Good news, Chief. Medivans Pharma wants to pay for the new day surgery unit. All of it. The building, the beds, the coffee machine.",
+   "In return, their name over the door, their antibiotics first on our list, and their reps in the canteen on Tuesdays, with pens."
+  ]
+ },
+ "malhotra\tHave you seen this? Nashik. A staff nurse has filed a police complaint against Dr. Grover. The papers have it. Page three, next to a cricket score.": {
+  "where": "after_hours/ah_e_grover_nashik",
+  "who": "malhotra",
+  "lines": [
+   "Have you seen this? Nashik. A staff nurse has filed a police complaint against Dr. Grover. The papers have it. Page three, next to a cricket score.",
+   "She says the hospital in Riverside knew. Riverside. That's us. The board wants to know who knew what, and how much it'll cost."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "d27e4ab091b6215a",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Have you seen this? Nashik. A staff nurse has filed a police complaint against Dr. Grover. The papers have it. Page 3. Next to a cricket score.",
+   "She says the hospital in Riverside knew Riverside. That's us. The board wants to know who knew what and how much it'll cost."
+  ]
+ },
+ "malhotra\tLet's be quick. Dr. Grover has stepped down as chair for today, which he'd like noted as generous. He also brings in forty percent of our surgical revenue. Forty. Percent.": {
+  "where": "after_hours/ah_committee",
+  "who": "malhotra",
+  "lines": [
+   "Let's be quick. Dr. Grover has stepped down as chair for today, which he'd like noted as generous. He also brings in forty percent of our surgical revenue. Forty. Percent.",
+   "One complaint, withdrawn, the nurse has left. One anonymous. Anonymous is just another word for gossip."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "9df266475e01ab95",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Let's be quick. Dr. Grover has stepped down as chair for today, which he'd like noted as generous. He also brings in 40% of our surgical revenue. 40%!",
+   "One complaint withdrawn, the nurse has left. One anonymous. Anonymous is just another word for gossip."
+  ]
+ },
+ "malhotra\tLike anyone else.": {
+  "where": "chief/hc_dev_room/choose0.then",
+  "who": "malhotra",
+  "lines": [
+   "Like anyone else.",
+   "That's what I'd have told you to say, twelve years ago."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "72a45f47605b4f25",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "like anyone else.",
+   "That's what I'd have told you to say 12 years ago."
+  ]
+ },
+ "malhotra\tNot safe, not safe. Everybody says not safe. Emergency is also not safe, Doctor, with six on trolleys.": {
+  "where": "ward/malhotra_beds/choose1.then",
+  "who": "malhotra",
+  "lines": [
+   "Not safe, not safe. Everybody says not safe. Emergency is also not safe, Doctor, with six on trolleys.",
+   "I'll remember this conversation."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "c4f23b911fae2570",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Not safe, not safe. Everybody says not safe. Emergency is also not safe, doctor, with six on trolleys.",
+   "I'll remember this conversation."
+  ]
+ },
+ "malhotra\tThey may walk away.": {
+  "where": "chief/hc_sponsor/choose1.then",
+  "who": "malhotra",
+  "lines": [
+   "They may walk away.",
+   "...They won't. They need the sign more than we need their antibiotic. Probably."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "ead7d83a140ca8e3",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "They may walk away.",
+   "They won't. They need the sign more than we need their antibiotic. Probably."
+  ]
+ },
+ "malhotra\tThis is awkward. The harassment committee. Again. Different chair, same table. Same biscuits, I think. Nobody ever eats the biscuits.": {
+  "where": "after_hours/ah_e_junior_committee",
+  "who": "malhotra",
+  "lines": [
+   "This is awkward. The harassment committee. Again. Different chair, same table. Same biscuits, I think. Nobody ever eats the biscuits.",
+   "A complaint. From a resident who didn't get the cardiology seat. He says the seat went to the person sleeping with the Chief. His words were ruder. I've cleaned them up."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "b956771741cfaf20",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "This is awkward. The harassment committee. Again, different chair, same table. Same biscuits, I think. Nobody ever eats the biscuits.",
+   "A complaint from a resident who didn't get the cardiology seat. He says the seat went to the person sleeping with the chief. His words were ruder. I've cleaned them up."
+  ]
+ },
+ "malhotra\tWard 4 is at a hundred and four percent. Emergency has six on trolleys. I need two beds by noon.": {
+  "where": "ward/malhotra_beds",
+  "who": "malhotra",
+  "lines": [
+   "Ward 4 is at a hundred and four percent. Emergency has six on trolleys. I need two beds by noon.",
+   "Bed one, the appendix boy. He's walking, he's eating. Send him home.",
+   "Bed two, the gallstones lady. Tablets, home, back in six weeks for the operation. Everybody wins."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "6b110526b14f5357",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Ward 4 is at 104%. Emergency has 6 on trolleys. I need 2 beds by noon.",
+   "Bed one, the appendix boy. He's walking, he's eating. Send him home.",
+   "Bed two, the gallstones lady. Tablets, home, back in six weeks for the operation. Everybody wins."
+  ]
+ },
+ "mani\tRiverside canteen! Dal of the day!": {
+  "where": "songs/songs/dal/lines",
+  "who": "mani",
+  "lines": [
+   "Riverside canteen! Dal of the day!",
+   "Same as yesterday, in a brand new way.",
+   "Yellow dal, yellow dal, a little bit of salt.",
+   "Water with a rumour of dal. Not our fault.",
+   "Twenty rupees, rice is free. Extra pickle, don't ask me.",
+   "Riverside canteen. Your stomach is on call."
+  ],
+  "style": "lively",
+  "ok": false,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "words: heard 'Riverside Canteen, Doll of the Day'",
+     "words: heard 'Yellow doll, yellow doll, a little bit of salt.'",
+     "extra words: heard 'Yellow doll, yellow doll, a little bit of salt.'",
+     "words: heard 'Water with a rumor of doll, not our fault.'"
+    ]
+   },
+   {
+    "take": 1,
+    "why": [
+     "words: heard 'Yellow doll, yellow doll, a little bit of salt.'",
+     "extra words: heard 'Yellow doll, yellow doll, a little bit of salt.'",
+     "words: heard 'Water with a rumor of dull, not our fault.'"
+    ]
+   },
+   {
+    "take": 2,
+    "why": [
+     "words: heard 'Riverside Canteen, Doll of the Day'",
+     "words: heard 'Yellow doll, yellow doll, a little bit of salt.'",
+     "extra words: heard 'Yellow doll, yellow doll, a little bit of salt.'",
+     "words: heard 'Water with a rumor of doll, not our fault.'"
+    ]
+   },
+   {
+    "take": 3,
+    "why": [
+     "words: heard 'Riverside Canteen, doll of the day.'",
+     "words: heard 'Yellow dau, yellow dau, a little bit of salt.'",
+     "extra words: heard 'Yellow dau, yellow dau, a little bit of salt.'"
+    ]
+   },
+   {
+    "take": 4,
+    "why": [
+     "words: heard 'Riverside Canteen, DOWL OF THE DAY'"
+    ]
+   },
+   {
+    "take": 5,
+    "why": [
+     "words: heard 'YELLOW DOW, YELLOW DOW, A LITTLE BIT OF SALT'",
+     "extra words: heard 'YELLOW DOW, YELLOW DOW, A LITTLE BIT OF SALT'"
+    ]
+   }
+  ]
+ },
+ "mehra\tDying. Right in front of me, and I was complaining about my lunch.": {
+  "where": "junior/mehra_waited/choose0.then",
+  "who": "mehra",
+  "lines": [
+   "Dying. Right in front of me, and I was complaining about my lunch.",
+   "My husband was a bricklayer too. Before Suresh got rich. Did you know that? No. Why would you.",
+   "You did right, young doctor. I'll tell my son so. He won't like it. Good."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "87cbb52996660f37",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "dying, right in front of me, and I was complaining about my lunch.",
+   "My husband was a bricklayer, too. Before Suresh got rich, did you know that? No. Why would you?",
+   "You did right, young doctor. I'll tell my son so. He won't like it. Good.\""
+  ]
+ },
+ "mehra\tFinally. A private room, as it should be. My son pays for half this hospital's air conditioning.": {
+  "where": "junior/mehra_seen",
+  "who": "mehra",
+  "lines": [
+   "Finally. A private room, as it should be. My son pays for half this hospital's air conditioning.",
+   "It burns here, after lunch. And my knee clicks on the stairs. Forty years it's been clicking."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "da5ab861b47bc88c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Finally, a private room as it should be, my son pays for half this hospital's air conditioning.",
+   "It burns here after lunch, and my knee clicks on the stairs, forty years it's been clicking."
+  ]
+ },
+ "mehra\tTwo hours. But your nurse did a heart tracing in five minutes. Nobody's ever done that for me so fast.": {
+  "where": "junior/mehra_waited/then",
+  "who": "mehra",
+  "lines": [
+   "Two hours. But your nurse did a heart tracing in five minutes. Nobody's ever done that for me so fast.",
+   "Normal, she said. So. My heartburn waited for a bricklayer."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "cfc3fa63159665f3",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "2 hours. But your nurse did a heart tracing in 5 minutes. Nobody's ever done that for me so fast.\"",
+   "Normal,\" she said, so, my heartburn waited for a brick layer."
+  ]
+ },
+ "priya\tA bus lost its brakes at the toll plaza. It went through the queue of motorbikes like skittles.": {
+  "where": "chief/cb_salim_triage_arrive",
+  "who": "priya",
+  "lines": [
+   "A bus lost its brakes at the toll plaza. It went through the queue of motorbikes like skittles.",
+   "Six off the first ambulances, more coming. Tag them, Chief. Red now, yellow soon, green walks, black is beyond help."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "33f3a7d13babd944",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "A bus lost its brakes at the toll plaza. It went through the queue of motorbikes like Skittles.",
+   "Six of the first ambulances more coming tag them chief red now yellow soon green walks black is beyond help"
+  ]
+ },
+ "priya\tBed nine asked if I'm married. Then if my sister's married. Then if I have a cousin. He's ninety-one.": {
+  "where": "evenings/ch_priya_1",
+  "who": "priya",
+  "lines": [
+   "Bed nine asked if I'm married. Then if my sister's married. Then if I have a cousin. He's ninety-one.",
+   "I said I'm married to the drug chart. He said the drug chart can't cook. Rude. Accurate, but rude."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "449330ab0a210204",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Bed-9 asked if I'm married, then if my sister's married, then if I have a cousin, he's 91.",
+   "I said I'm married to the drug chart. He said the drug chart can't cook. Rude. Accurate, but rude."
+  ]
+ },
+ "priya\tChief. Grace went home at noon. Grace never goes home. She said it was indigestion, and she said it sitting down.": {
+  "where": "chief/cb_verghese_rota_arrive",
+  "who": "priya",
+  "lines": [
+   "Chief. Grace went home at noon. Grace never goes home. She said it was indigestion, and she said it sitting down.",
+   "So it's you and me on tonight's cover. And the flu's still in the hostel."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "e32d14bad6b20ae9",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief. Grace went home at noon. Grace never goes home. She said it was indigestion and she said it's sitting down.",
+   "So it's you and me on tonight's cover, and the flu's still in the hostel."
+  ]
+ },
+ "priya\tDoctor. Major incident. A city bus went off the flyover onto the market road. Forty on board. First ambulances in six minutes.": {
+  "where": "surgeon/crash22",
+  "who": "priya",
+  "lines": [
+   "Doctor. Major incident. A city bus went off the flyover onto the market road. Forty on board. First ambulances in six minutes.",
+   "Dr. Iyer's in Theatre 1 with a burst aorta. Dr. Sethi's on his way in. So right now, you're the senior surgeon on the floor."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "28b36736ed3c2728",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, major incident. A city bus went off the flyover onto the market road. Forty on board. First ambulances in six minutes.",
+   "Dr. Iyer's in Theatre One with a burst aorta, Dr. Sethi's on his way in. So right now, you're the senior surgeon on the floor."
+  ]
+ },
+ "priya\tFour nurses off sick, Chief. The flu's going round the nurses' hostel like gossip.": {
+  "where": "chief/cb_tom_rota_arrive",
+  "who": "priya",
+  "lines": [
+   "Four nurses off sick, Chief. The flu's going round the nurses' hostel like gossip.",
+   "And with Tom in bed four, that's one more bed and one less pair of hands. Grace says you do tonight's rota with me. She says it's good for you."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "008db7c0451843d6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "4 nurses off sick chief, the flu is going round the nurses hostel like gossip",
+   "And with Tom in bed four, that's one more bed and one less pair of hands. Gray says you do to-night's roto with me. She says it's good for you."
+  ]
+ },
+ "priya\tGot a minute? Okay, thirty seconds. Vellore called. The critical care nursing course. The interview is on Thursday.": {
+  "where": "lives/lv_priya_ask",
+  "who": "priya",
+  "lines": [
+   "Got a minute? Okay, thirty seconds. Vellore called. The critical care nursing course. The interview is on Thursday.",
+   "Grace has me on nights all week. If I ask her to swap, she'll look at me like I asked for a kidney. Her kidney."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "ee1acdd2dbaa848b",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Got a minute? Okay, 30 seconds,\" Velor called, the critical care nursing course. The interview is on Thursday.",
+   "Grace has me on nights all week. If I ask her to swap, she'll look at me like I asked for a kidney. Her kidney."
+  ]
+ },
+ "priya\tGrace is doing next month's rota. In pencil. Nobody has ever seen her rubber. Nobody.": {
+  "where": "evenings/ch_priya_2",
+  "who": "priya",
+  "lines": [
+   "Grace is doing next month's rota. In pencil. Nobody has ever seen her rubber. Nobody.",
+   "If I get four nights in a row again, I'm going to start talking to the drip stands. They're good listeners."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "73e50a0fb01d76fb",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Grace is doing next month's rota in pencil. Nobody has ever seen her rubber. Nobody.",
+   "If I get four nights in a row again, I'm going to start talking to the drip stands. They're good listeners."
+  ]
+ },
+ "priya\tI'll answer it. Someone should.": {
+  "where": "ward/rider_after/choose1.then",
+  "who": "priya",
+  "lines": [
+   "I'll answer it. Someone should.",
+   "His name's Salim Sheikh. That was his daughter. His wife's on her way."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "a2b558b4b64b10f4",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I'll answer it. Someone should.",
+   "His name's Salim Sheikh, that was his daughter, his wife's on her way"
+  ]
+ },
+ "priya\tMotorbike. No helmet. Someone brought him in and left. No wallet, no name.": {
+  "where": "ward/rider_arrive",
+  "who": "priya",
+  "lines": [
+   "Motorbike. No helmet. Someone brought him in and left. No wallet, no name.",
+   "His pressure's dropping. Where do you want me?"
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "1f90f7b92a54b4b7",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "motorbike no helmet someone brought him in and left no wallet no name",
+   "His pressure's dropping. Where do you want me?"
+  ]
+ },
+ "priya\tSnakebite! Two hours on a tempo from the village, and the whole family came along.": {
+  "where": "crises/crisis_snakebite_arrive",
+  "who": "priya",
+  "lines": [
+   "Snakebite! Two hours on a tempo from the village, and the whole family came along.",
+   "One cousin brought a dead snake in a plastic bag. Nobody's sure it's the one that bit.",
+   "The twenty-minute clotting test is done. The card's on the trolley. Read it before the family tells you their theory."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "a1f96b19f9980331",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Snakebite. Two hours on a temple from the village, and the whole family came along.",
+   "One cousin brought a dead snake in a plastic bag, nobody's sure it's the one that bit.",
+   "The 20-minute clotting test is done, the cards on the trolley, read it before the family tells you their theory."
+  ]
+ },
+ "priya\tSorry to call you in, Doctor. It's Dr. Arora from radiology. A fractured wrist, and a bruise on her neck she's covering with a dupatta.": {
+  "where": "after_hours/ah_e_rad_two/then",
+  "who": "priya",
+  "lines": [
+   "Sorry to call you in, Doctor. It's Dr. Arora from radiology. A fractured wrist, and a bruise on her neck she's covering with a dupatta.",
+   "She says she fell in the bathroom. It's always the bathroom. Bathrooms in this city must be very dangerous."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "da23248de124cec8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sorry to call you in, Doctor. It's Dr. Aurora from Radiology. A fractured wrist and a bruise on her neck she's covering with a dupatta.",
+   "She says she fell in the bathroom. It's always the bathroom. Bathrooms in this city must be very dangerous."
+  ]
+ },
+ "priya\tSorry to call you in, Doctor. It's Dr. Arora from radiology. An auto driver brought him in. Beaten. Two broken ribs, a cut over the eye. Phone gone, wallet gone.": {
+  "where": "after_hours/ah_e_rad_two/then",
+  "who": "priya",
+  "lines": [
+   "Sorry to call you in, Doctor. It's Dr. Arora from radiology. An auto driver brought him in. Beaten. Two broken ribs, a cut over the eye. Phone gone, wallet gone.",
+   "He keeps saying he fell. Nobody falls on four sides."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "fd47f84eb8692e74",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sorry to call you in, Doctor. It's Dr. Aurora from Radiology. An auto-driver brought him in. Beaten. Two broken ribs. A cut over the eye. Phone gone. Wallet gone.",
+   "He keeps saying he fell, nobody falls on four sides."
+  ]
+ },
+ "priya\tThe blood bank has nothing in the patient's group, Doctor. Nothing. The fridge is basically a cupboard.": {
+  "where": "crises/crisis_donors_arrive",
+  "who": "priya",
+  "lines": [
+   "The blood bank has nothing in the patient's group, Doctor. Nothing. The fridge is basically a cupboard.",
+   "So the whole family has lined up outside to donate. One uncle came straight from a wedding, by the smell of it.",
+   "Everyone says they're perfectly healthy. Everyone always says that."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "4e2e3035d8dcf7d9",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The blood bank has nothing in the patient's group, Doctor. Nothing. The fridge is basically a cupboard.",
+   "So the whole family has lined up outside to donate. One uncle came straight from a wedding, by the smell of it.",
+   "Everyone says they're perfectly healthy. Everyone always says that."
+  ]
+ },
+ "priya\tThe bug's in every other bed, Chief, and now the highway's sent a bus crash. They don't take turns.": {
+  "where": "chief/outbreak_triage_arrive",
+  "who": "priya",
+  "lines": [
+   "The bug's in every other bed, Chief, and now the highway's sent a bus crash. They don't take turns.",
+   "Red now, yellow soon, green walks, black is beyond help. Tag them, and wash your hands after."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "2d7d7e80ec1612a1",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The bugs in every other bed, Chief, and now the highway's sent a bus crash. They don't take turns.",
+   "Red now, yellow soon, green walks, black is beyond help, tad them, and wash your hands after."
+  ]
+ },
+ "priya\tWalking wounded to the gate. Everyone else, you check, you tag, you move on. Thirty seconds each.": {
+  "where": "surgeon/triage_arrive",
+  "who": "priya",
+  "lines": [
+   "Walking wounded to the gate. Everyone else, you check, you tag, you move on. Thirty seconds each.",
+   "The loud ones will grab your sleeve. The quiet ones are the ones who die. Remember that."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "82709397f82362bf",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "walking wounded to the gate everyone else you check you tag you move on 30 seconds each",
+   "The loved ones will grab your sleeve. The quiet ones are the ones who die. Remember that."
+  ]
+ },
+ "priya\tWe're getting married. In June. He asked me in the scrub room, between two hernias. He knelt on the floor. I made him change his scrubs after. That floor is not clean.": {
+  "where": "after_hours/ah_e_tom_two",
+  "who": "priya",
+  "lines": [
+   "We're getting married. In June. He asked me in the scrub room, between two hernias. He knelt on the floor. I made him change his scrubs after. That floor is not clean.",
+   "Grace says she knew years ago. She has a file. Of course she has a file."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "f1faf51f010824c1",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "We're getting married. In June, he asked me in the scrub-room between two hernias. He knelt on the floor. I made him change his scrubs after. That floor is not clean.\"",
+   "Grace says she knew years ago she has a file. Of course she has a file."
+  ]
+ },
+ "rajan\tNirmala Rajan, chair of the board. Twenty years a judge, so I can tell a rehearsed answer. Don't bother.": {
+  "where": "surgeon/review_hod",
+  "who": "rajan",
+  "lines": [
+   "Nirmala Rajan, chair of the board. Twenty years a judge, so I can tell a rehearsed answer. Don't bother.",
+   "Dr. Sethi gave us a very good presentation. Forty slides. Two about parking.",
+   "First question. A surgeon in your department makes a serious mistake, and asks you to keep it quiet. What do you do?"
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "f9acaf5d1f928c65",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Nirmala Rajan, chair of the board, twenty years a judge, so I can tell a rehearsed answer. Don't bother.\"",
+   "Dr. Sethi gave us a very good presentation, 40 slides, to about parking.",
+   "First question, a surgeon in your department makes a serious mistake and asks you to keep it quiet. What do you do?"
+  ]
+ },
+ "rajan\tWe've heard Dr. Kapoor. Forty minutes, three videos, and a pause that lasted longer than my marriage. Now you.": {
+  "where": "hod/board_vote",
+  "who": "rajan",
+  "lines": [
+   "We've heard Dr. Kapoor. Forty minutes, three videos, and a pause that lasted longer than my marriage. Now you.",
+   "First question. On Thursday the nurses walked out. Tell me what you did."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "066044e659fd48e2",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "We've heard Dr. Kapoor, forty minutes, three videos, and a pause that lasted longer than my marriage. Now you.",
+   "First question, on Thursday the nurses walked out, tell me what you did."
+  ]
+ },
+ "rao\t...Thank you.": {
+  "where": "surgeon/rao_swab/else/choose2.then",
+  "who": "rao",
+  "lines": [
+   "...Thank you.",
+   "I thought I'd feel better."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "409b2957d59663d8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Thank you.",
+   "I thought I'd feel better."
+  ]
+ },
+ "rao\tChief. Don't get up. I've been retired for seven months. I've read every book I own. Twice.": {
+  "where": "chief/hc_rao_returns",
+  "who": "rao",
+  "lines": [
+   "Chief. Don't get up. I've been retired for seven months. I've read every book I own. Twice.",
+   "My wife says if I reorganise the spice rack once more, she'll leave me. So I'm offering you two days a week. Teaching. Unpaid."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "1d4805c13fdcf084",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, don't get up. I've been retired for seven months. I've read every book I own. Twice.",
+   "My wife says if I reorganize the spice rack once more, she'll leave me, so I'm offering you two days a week, teaching, unpaid."
+  ]
+ },
+ "rao\tThe scan says adhesions. Scar tissue. It's true, as far as it goes. The pot goes to the lab as foreign body, and nobody upstairs reads lab reports.": {
+  "where": "surgeon/rao_swab/else",
+  "who": "rao",
+  "lines": [
+   "The scan says adhesions. Scar tissue. It's true, as far as it goes. The pot goes to the lab as foreign body, and nobody upstairs reads lab reports.",
+   "I'm two years from my pension. I'm asking, not ordering. What will you write?"
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "dcb8b748119274ae",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The scan says adhesions, scar tissue. It's true as far as it goes. The part goes to the lab's foreign body and nobody upstairs reads lab reports.",
+   "I'm two years from my pension. I'm asking not ordering. What will you write?"
+  ]
+ },
+ "rao\tThirty-one years in this building. I'll keep it short, which will be a first.": {
+  "where": "surgeon/rao_retires",
+  "who": "rao",
+  "lines": [
+   "Thirty-one years in this building. I'll keep it short, which will be a first.",
+   "I'm retiring at the end of the month. Early. My wife is delighted. My golf is not."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "9635266362aaf702",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Thirty-one years in this building. I'll keep it short, which will be a first.",
+   "I am retiring at the end of the month, early. My wife is delighted. My golf is not."
+  ]
+ },
+ "rao\tTwo actions. One, any doctor can call any consultant at any hour, and nobody says sore. Two, a rising pulse after a bowel join is a leak until proven otherwise.": {
+  "where": "senior/mm",
+  "who": "rao",
+  "lines": [
+   "Two actions. One, any doctor can call any consultant at any hour, and nobody says sore. Two, a rising pulse after a bowel join is a leak until proven otherwise.",
+   "Write it on the wall. And write it on your hand, Dr. Qureshi. I've seen you do it."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "a0f56a23d9ef7c22",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Two actions. 1. Any doctor can call any consultant at any hour, and nobody says so. 2. A rising pulse after a bowel join is a leak until proven otherwise.",
+   "Please write it on the wall, and write it on your hand, Dr. Koreshi. I've seen you do it."
+  ]
+ },
+ "rao\tVenu Kurup already knows. You told him last night. Good. That decides the easy part.": {
+  "where": "surgeon/rao_swab/then",
+  "who": "rao",
+  "lines": [
+   "Venu Kurup already knows. You told him last night. Good. That decides the easy part.",
+   "I'd like to tell her the rest myself. With you beside me, or without you. Which?"
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "740ecd66384c1052",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Venukurop already knows. You told him last night. Good. That decides the easy part.",
+   "I'd like to tell her the rest myself. With you beside me, or without you, which?"
+  ]
+ },
+ "rj\tDoctor, doctor, your handwriting's a crime. The chemist needs a priest every time.": {
+  "where": "songs/songs/roast/lines",
+  "who": "rj",
+  "lines": [
+   "Doctor, doctor, your handwriting's a crime. The chemist needs a priest every time.",
+   "You said, just a small prick. It was not small. It was a lie.",
+   "Ordered every test the lab can do. For a sprained ankle. Well done, you.",
+   "Doctor, doctor, eleven missed calls from your mum. Pick up. She's found a rishta."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "84c1b281e1877881",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, doctor, your handwriting's a crime. The chemist needs a priest every time.",
+   "You said, just a small prick. It was not small. It was a lie.",
+   "Ordered every test the lab can do for a sprained ankle. Well done you!",
+   "Doctor, 11 missed calls from your mom. Pick up, she's found Arishta."
+  ]
+ },
+ "rj\tTen years of medical college. Still can't find a parking space.": {
+  "where": "songs/songs/roast/lines",
+  "who": "rj",
+  "lines": [
+   "Ten years of medical college. Still can't find a parking space.",
+   "You're fine, go home, drink water. That's it? That's the whole degree?",
+   "Doctor, doctor, we love you, it's true. But wash your hands. We saw you.",
+   "That was a request from bed four. He's still waiting for his discharge."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "aee7cd2e60a60abe",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "10 years of medical college, still can't find a parking space.",
+   "You're fine. Go home. Drink water. That's it? That's the whole degree?",
+   "Doctor, Doctor, we love you, it's true, but wash your hands, we saw you.",
+   "That was a request from Bed 4. He's still waiting for his discharge."
+  ]
+ },
+ "salim\tYou're the night doctor? Pooja said a doctor talked to her. A kind one.": {
+  "where": "ward/salim_morning",
+  "who": "salim",
+  "lines": [
+   "You're the night doctor? Pooja said a doctor talked to her. A kind one.",
+   "Fourteen orders a day, Doctor. Rain or sun. Last night a car came round the corner, and then... nothing.",
+   "Who's going to pay for all this? I have twelve hundred rupees in the bank."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "76de685729c82bcc",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "You're the night doctor? Pooja said a doctor talked to her, a kind one.",
+   "Fourteen orders a day, Doctor. Rain or sun. Last night a car came round the corner and then nothing.",
+   "Who is going to pay for all this? I have twelve hundred rupees in the bank."
+  ]
+ },
+ "saroja\tHe's still angry. He just has better manners in the morning.": {
+  "where": "ward/saroja_round",
+  "who": "saroja",
+  "lines": [
+   "He's still angry. He just has better manners in the morning.",
+   "Go, go. You have other patients. Come back after and tell me who's been naughty on the ward."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "6da50c6da80837d1",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "He's still angry, he just has better manners in the morning.",
+   "Go! Go! You have other patients. Come back after and tell me who's been naughty on the ward."
+  ]
+ },
+ "saxena\tChief. Last night I gave Mr. Arora his blood thinner twice. At ten, and again at midnight. I didn't check the chart. Priya caught it at two.": {
+  "where": "chief/hc_intern_slip",
+  "who": "saxena",
+  "lines": [
+   "Chief. Last night I gave Mr. Arora his blood thinner twice. At ten, and again at midnight. I didn't check the chart. Priya caught it at two.",
+   "His clotting's fine. He's fine. Nobody else knows except Priya. She said I had to tell you. So. I'm telling you. This is me, telling you."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "120e04b2c64ad837",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, last night I gave Mr. Aurora his blood thinner twice, at ten, and again at midnight. I didn't check the chart. Priya caught it at two.",
+   "His clotting's fine. He's fine. Nobody else knows except Priya. She said I had to tell you. So, I'm telling you. This is me, telling you.\""
+  ]
+ },
+ "saxena\tIs it normal for a patient to review me out loud? He said ten on ten, would get appendicitis again.": {
+  "where": "evenings/ch_saxena_1",
+  "who": "saxena",
+  "lines": [
+   "Is it normal for a patient to review me out loud? He said ten on ten, would get appendicitis again.",
+   "I told him that's not how appendicitis works. He said manifesting."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "132350898970d26a",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Is it normal for a patient to review me out loud? He said 10 on 10 would get a pandasitis again.",
+   "I told him that's not how appendicitis works. He said manifesting."
+  ]
+ },
+ "sethi\tBed three, Mr. Bansal, sixty-seven. Came in at two with back pain going down to his groin, and blood in his urine. Kidney stone.": {
+  "where": "junior/morning10",
+  "who": "sethi",
+  "lines": [
+   "Bed three, Mr. Bansal, sixty-seven. Came in at two with back pain going down to his groin, and blood in his urine. Kidney stone.",
+   "Painkillers, and a scan once radiology wakes up. He'll pass it by lunch. Easy one."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "389b220b6123c6c1",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Bet 3, Mr. Vonsal, 67, came in at 2 with back pain going down to his groin and blood in his urine. Kidney Stone",
+   "Painkillers and a scan once radiology wakes up. He'll pass it by lunch. Easy one."
+  ]
+ },
+ "sethi\tDon't laugh. I'm sitting the super-speciality entrance. Again. Third time.": {
+  "where": "lives/lv_sethi_ask",
+  "who": "sethi",
+  "lines": [
+   "Don't laugh. I'm sitting the super-speciality entrance. Again. Third time.",
+   "Quiz me. Anything. Ask something horrible and pretend I'm not sweating."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "469bbfca97cc9b7a",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Don't laugh, I'm sitting the super-specialty entrance, again, third time.",
+   "Quiz me. Anything. Ask something horrible and pretend I'm not sweating."
+  ]
+ },
+ "sethi\tI've been awake so long my coffee is drinking me now.": {
+  "where": "evenings/ch_sethi_1",
+  "who": "sethi",
+  "lines": [
+   "I've been awake so long my coffee is drinking me now.",
+   "If anyone pages me in the next six hours, tell them I've emigrated. Say Canada. Everyone believes Canada."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "a4d960945548b14f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I've been awake so long my coffee is drinking me now.",
+   "If anyone pages me in the next six hours tell them I've emigrated say Canada everyone believes, Canada"
+  ]
+ },
+ "sethi\tMy mother sent me a biodata. Height, hobbies, blood group. Blood group. In case I need a transfusion on the first date.": {
+  "where": "evenings/ch_sethi_2",
+  "who": "sethi",
+  "lines": [
+   "My mother sent me a biodata. Height, hobbies, blood group. Blood group. In case I need a transfusion on the first date.",
+   "Her hobby is travelling. Everyone's hobby is travelling. Nobody's hobby is sitting in a canteen at nine at night."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "66f58c280662a907",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "My mother sent me a biodata, height, hobbies, blood group, blood group, in case I need a transfusion on the first date.",
+   "Her hobby is traveling. Everyone's hobby is traveling. Nobody's hobby is sitting in a canteen at nine at night."
+  ]
+ },
+ "sethi\tShe did. I took him to theatre between your case and dawn. Leaking like a tap. He's in intensive care. He'll live.": {
+  "where": "senior/imran_after/then",
+  "who": "sethi",
+  "lines": [
+   "She did. I took him to theatre between your case and dawn. Leaking like a tap. He's in intensive care. He'll live.",
+   "Your intern made the call that should've been made at midnight."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "6cc81afd2606b42e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "She did. I took him to theatre between your case and Don, leaking like a tap. He's in intensive care. He'll live.\"",
+   "Your intern made the call that should have been made at midnight."
+  ]
+ },
+ "sethi\tSide by side. Like you did for Dr. Rao.": {
+  "where": "hod/sethi_leak/choose0.then",
+  "who": "sethi",
+  "lines": [
+   "Side by side. Like you did for Dr. Rao.",
+   "He told me about that. He said it was the worst hour of his life, and the best thing anyone ever did for him."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "34bdd60524f228cc",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Side by side, like you did for Dr. Rao.",
+   "He told me about that. He said it was the worst hour of his life and the best thing anyone ever did for him."
+  ]
+ },
+ "sethi\tSo you're my intern tonight. Kabir Sethi. Senior resident. Nine years of nights.": {
+  "where": "ward/night_start",
+  "who": "sethi",
+  "lines": [
+   "So you're my intern tonight. Kabir Sethi. Senior resident. Nine years of nights.",
+   "Two rules. Call me if someone's dying. Don't call me if they're not.",
+   "I'll be in the doctors' room. Asleep. I'll forgive you exactly once."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "679ce079f2727ee6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "So you're my intern tonight, Kabir Sethi, senior resident, nine years of nights.",
+   "Two rules. Call me if someone's dying. Don't call me if they're not.",
+   "I'll be in the doctor's room, asleep, I'll forgive you exactly once."
+  ]
+ },
+ "sethi\tThank you, sir. A near miss. Mr. Bansal, sixty-seven, leaking aneurysm. Sadly, the morning round treated it as a kidney stone.": {
+  "where": "junior/meeting/else",
+  "who": "sethi",
+  "lines": [
+   "Thank you, sir. A near miss. Mr. Bansal, sixty-seven, leaking aneurysm. Sadly, the morning round treated it as a kidney stone.",
+   "A pulsating mass, missed by the junior. He nearly bled to death. A lesson for all of us."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "7a6095e92a25d147",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Thank you, sir. A near miss. Mr. Vinsal, 67, leaking aneurysm. Sadly, the morning round treated it as a kidney stone.",
+   "A pulsating mass, missed by the junior, he nearly bled to death. A lesson for all of us."
+  ]
+ },
+ "sethi\tThank you, sir. Mr. Bansal, sixty-seven. Back pain, blood in the urine. A textbook kidney stone.": {
+  "where": "junior/meeting/then",
+  "who": "sethi",
+  "lines": [
+   "Thank you, sir. Mr. Bansal, sixty-seven. Back pain, blood in the urine. A textbook kidney stone.",
+   "But something didn't fit, sir. So I kept him under close watch, I got the vascular team in, and we got him to theatre in time."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "791324376377d803",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Thank you, sir. Mr. Bensall, 67. Back Pain, Blood in the Urine. A textbook kidney stone.",
+   "But something didn't fit, sir. So I kept him under close watch. I got the vascular team in and we got him to theatre in time."
+  ]
+ },
+ "sethi\tThe board votes on Friday. Kapoor's whole pitch is that we're careless and slow. If this is on the incident list before Friday, it's his entire presentation.": {
+  "where": "hod/sethi_leak",
+  "who": "sethi",
+  "lines": [
+   "The board votes on Friday. Kapoor's whole pitch is that we're careless and slow. If this is on the incident list before Friday, it's his entire presentation.",
+   "I'm not asking for me. Well. Not only for me. Wait till Monday. Then I'll tell her everything, I promise. Just not this week."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "b6812c3719c89f70",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The board votes on Friday. Kapoor's whole pitch is that we're careless and slow. If this is on the incident list before Friday, it's his entire presentation.",
+   "I'm not asking for me. Well, not only for me. Wait till Monday. Then I'll tell her everything, I promise. Just not this week."
+  ]
+ },
+ "sinha\tDoctor. I taught Hindi for thirty-one years. I know the difference between some pain and this.": {
+  "where": "hod/sinha_arrive",
+  "who": "sinha",
+  "lines": [
+   "Doctor. I taught Hindi for thirty-one years. I know the difference between some pain and this.",
+   "The leaflet said some pain is normal. I waited two days, because of a leaflet. Ask me what you need to ask."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "392928eeb2497914",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, I taught Hindi for thirty-one years. I know the difference between some pain and this.",
+   "The leaflet said some pain is normal. I waited two days because of a leaflet. Ask me what you need to ask."
+  ]
+ },
+ "sinha\tGoing home. My son says I should ask you something directly, so I will.": {
+  "where": "hod/sinha27/else",
+  "who": "sinha",
+  "lines": [
+   "Going home. My son says I should ask you something directly, so I will.",
+   "Why was I in theatre twice, Doctor? Whole sentence, please."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "f9076ca7e63ccae5",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Going home. My son says I should ask you something directly, so I will.",
+   "Why was I in theatre twice, Doctor? Whole sentence, please."
+  ]
+ },
+ "sinha\tGoing home. With a phone number, and a nurse who's going to ring me tomorrow at nine. I've written it in my diary. In ink.": {
+  "where": "hod/sinha27/then",
+  "who": "sinha",
+  "lines": [
+   "Going home. With a phone number, and a nurse who's going to ring me tomorrow at nine. I've written it in my diary. In ink.",
+   "Dr. Sethi came back last night and sat with me for an hour. He's frightened of you, you know. In the good way."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "4a42b75545af6d74",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Going home. With the phone number and a ness who's going to ring me tomorrow at nine. I've written it in my diary. In ink.",
+   "Dr. Sethy came back last night and sat with me for an hour. He's frightened of you, you know, in the good way.\""
+  ]
+ },
+ "sinha\tMy son is driving from Lucknow. He's a lawyer. Please be finished before he arrives. He asks questions in paragraphs.": {
+  "where": "hod/sinha_ready",
+  "who": "sinha",
+  "lines": [
+   "My son is driving from Lucknow. He's a lawyer. Please be finished before he arrives. He asks questions in paragraphs.",
+   "And, Doctor. Whatever you find, tell me the whole sentence. Not half of it."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "bfe22f0b7bf0c39c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "My son is driving from Lucknow. He's a lawyer. Please be finished before he arrives. He asks questions and paragraphs.",
+   "And, Doctor, whatever you find, tell me the whole sentence, not half of it."
+  ]
+ },
+ "sinha\tMy son is flying in from Lucknow. He's a lawyer. Please be finished before he lands. He asks questions in paragraphs.": {
+  "where": "hod/sinha_ready",
+  "who": "sinha",
+  "lines": [
+   "My son is flying in from Lucknow. He's a lawyer. Please be finished before he lands. He asks questions in paragraphs.",
+   "And, Doctor. Whatever you find, tell me the whole sentence. Not half of it."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "640c8c25594f7586",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "My son is flying in from Lucknow. He's a lawyer. Please be finished before he lands. He asks questions in paragraphs.",
+   "And, Doctor, whatever you find, tell me the whole sentence, not half of it."
+  ]
+ },
+ "sinha\tThirty-one years of girls telling me the dog ate their homework. You know which ones I liked? The ones who said, I didn't do it, Ma'am. I'm sorry.": {
+  "where": "hod/sinha_truth/then",
+  "who": "sinha",
+  "lines": [
+   "Thirty-one years of girls telling me the dog ate their homework. You know which ones I liked? The ones who said, I didn't do it, Ma'am. I'm sorry.",
+   "Full sentence, Doctor. Subject, verb, sorry. Well done."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "cef1472cc5a866a8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "31 years of girls telling me the dog ate their homework. You know which ones I liked, the ones who said, I didn't do it, ma'am, I'm sorry.",
+   "Full sentence doctor, subject, verb, sorry. Well done."
+  ]
+ },
+ "sunita\tA whole day he hid it from me. I'm going to shout at him.": {
+  "where": "theatre/after_won/then",
+  "who": "sunita",
+  "lines": [
+   "A whole day he hid it from me. I'm going to shout at him.",
+   "...After I hug him."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "c8ef5b238a91b3eb",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "A whole day he hid it from me. I'm going to shout at him",
+   "After I hug him"
+  ]
+ },
+ "sunita\tA whole day. And he said nothing.": {
+  "where": "theatre/consent/choose3.then/choose0.then/then",
+  "who": "sunita",
+  "lines": [
+   "A whole day. And he said nothing.",
+   "Okay. Okay. Take it out. Where do I sign?"
+  ],
+  "style": "lively",
+  "take": 1,
+  "digest": "d8b4f792e97ea111",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "words: heard 'A whole day, and he said noth-'"
+    ]
+   }
+  ],
+  "heard": [
+   "A whole day, and he said nothing.",
+   "Okay, okay, take it out. Where do I sign?"
+  ]
+ },
+ "tom\t...That's not funny.": {
+  "where": "chief/cb_tom_after_op/choose1.then",
+  "who": "tom",
+  "lines": [
+   "...That's not funny.",
+   "That's a little bit funny. Never say it again."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "bccba1e52cf0e4aa",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "That's not funny.",
+   "That's a little bit funny. Never say it again."
+  ]
+ },
+ "tom\tBefore I go to sleep. Count the swabs out loud. I want to hear it, even asleep.": {
+  "where": "chief/cb_tom_ready",
+  "who": "tom",
+  "lines": [
+   "Before I go to sleep. Count the swabs out loud. I want to hear it, even asleep.",
+   "And when Neha says all present, make her say it twice."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "badf3ff7e3a45b7c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Before I go to sleep, count the swabs out loud, I want to hear it, even asleep.",
+   "And when Neha says all present, make her say it twice."
+  ]
+ },
+ "tom\tChief. Two minutes. It's personal. It's about Priya. Don't make that face.": {
+  "where": "after_hours/ah_e_tom_one",
+  "who": "tom",
+  "lines": [
+   "Chief. Two minutes. It's personal. It's about Priya. Don't make that face.",
+   "Seven years she's brought patients down to my theatre. I know exactly how she does a handover. I don't know if she likes me."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "2457155c2cbc68f2",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Chief, two minutes. It's personal. It's about Priya. Don't make that face.",
+   "Seven years, she's brought patience down to my theatre. I know exactly how she does a handover. I don't know if she likes me."
+  ]
+ },
+ "tom\tDoctor. Small favour. Not small. Medium.": {
+  "where": "lives/lv_tom_ask",
+  "who": "tom",
+  "lines": [
+   "Doctor. Small favour. Not small. Medium.",
+   "A hospital in Dubai wants a scrub nurse. Four times the money. They want a reference from a doctor who's seen me work.",
+   "My daughter got engineering in Manipal. The fees have more zeroes than my salary."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "776fc45e44ce005d",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Dr. Small favor, not small, medium.",
+   "A hospital in Dubai wants a scrub nurse. Four times the money. They want a reference from a doctor who's seen me work.",
+   "My daughter got engineering in Moneypol. The fees have more zeros than my salary."
+  ]
+ },
+ "tom\tDr. Iyer threw a clip today. Not at anyone. Near someone. Near me.": {
+  "where": "evenings/ch_tom_1",
+  "who": "tom",
+  "lines": [
+   "Dr. Iyer threw a clip today. Not at anyone. Near someone. Near me.",
+   "Twenty years I've been scrubbing. My reflexes are excellent. My heart is not."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "918b79dd84135515",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Dr. Iyer threw a clip today, not at anyone, near someone, near me.",
+   "Twenty years I've been scrubbing. My reflexes are excellent. My heart is not."
+  ]
+ },
+ "tom\tI'm going to ask her out. To a film. A proper film, in a hall. Not on my phone in the changing room.": {
+  "where": "after_hours/ah_e_tom_one",
+  "who": "tom",
+  "lines": [
+   "I'm going to ask her out. To a film. A proper film, in a hall. Not on my phone in the changing room.",
+   "Don't tell Grace. Grace has a rule about romance on Ward 4. The rule is, Grace finds out."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "4b7c4d4e9f946757",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I am going to ask her out to a film a proper film in a hole not on my phone in the changing room",
+   "Don't tell Grace. Grace has a rule about romance on Ward 4. The rule is, Grace finds out."
+  ]
+ },
+ "tom\tMorning, Doctor. Same as the lab, just faster. He's already asleep in there.": {
+  "where": "theatre/scrub",
+  "who": "tom",
+  "lines": [
+   "Morning, Doctor. Same as the lab, just faster. He's already asleep in there.",
+   "And don't touch your face. Everyone touches their face."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "35a067e02b317f0a",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "morning doctor same as the lab just faster he's already asleep in there",
+   "And don't touch your face. Everyone touches their face."
+  ]
+ },
+ "tom\tMy daughter wants a laptop for college. A specific one. The one with the fruit on it.": {
+  "where": "evenings/ch_tom_2",
+  "who": "tom",
+  "lines": [
+   "My daughter wants a laptop for college. A specific one. The one with the fruit on it.",
+   "I asked how much. She said, Papa, don't look at the price, look at the vibe. The vibe is two months of my salary."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "fd3f8653f7e31572",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "My daughter wants a laptop for college, a specific one, the one with the fruit on it.",
+   "I asked how much. She said, Papa, don't look at the price, look at the vibe. The vibe is two months of my salary."
+  ]
+ },
+ "tom\tTom D'Souza. Scrub nurse. I hand you things, you don't drop them. That's basically our whole relationship.": {
+  "where": "training/instruments_intro",
+  "who": "tom",
+  "lines": [
+   "Tom D'Souza. Scrub nurse. I hand you things, you don't drop them. That's basically our whole relationship.",
+   "First, match each job to the right instrument. Then Dr. Iyer calls for things, and you tell me. Fast."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "19ae4a30a81c7cc2",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Tom DeSouza, Scrub Nurse. I hand you things, you don't drop them. That's basically our whole relationship.",
+   "First, match each job to the right instrument. Then Dr. Iyer calls for things, and you tell me. Fast!"
+  ]
+ },
+ "varun\tLook who it is! The government hospital legend. Still living on canteen samosas? I'd hug you, but this shirt is linen.": {
+  "where": "evenings/pt_hostel",
+  "who": "varun",
+  "lines": [
+   "Look who it is! The government hospital legend. Still living on canteen samosas? I'd hug you, but this shirt is linen.",
+   "CarePlus gave me my own parking spot. With my name on it. In gold. Well, gold coloured."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "ae184c0b4c2b4069",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "look who it is the government hospital legend still living on canteen samosas I'd hug you but this shirt is linen",
+   "Care Plus gave me my own parking spot, with my name on it, in gold, well, gold-colored."
+  ]
+ },
+ "varun\tOye, Chief! Guess who's getting divorced. Me! She got the flat, the dog and the OTT password. I got the car loan.": {
+  "where": "after_hours/ah_e_varun",
+  "who": "varun",
+  "lines": [
+   "Oye, Chief! Guess who's getting divorced. Me! She got the flat, the dog and the OTT password. I got the car loan.",
+   "CarePlus has a new rule. No relationships between staff. So now everybody has relationships between staff, quietly. Like a government."
+  ],
+  "style": "lively",
+  "ok": false,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "extra words: heard 'Care Plus has a new rule. No relationships between staff. So now everybody has relationships between staff. So now everybody has relationships between staff, quietly, like a government.'"
+    ]
+   },
+   {
+    "take": 1,
+    "why": [
+     "extra words: heard \"Ha ha ha ha, ye chief! Guess who's getting divorced. Me! She got the flat, the dog, and the OTT password. I got the car loan.\"",
+     "extra words: heard 'Care Plus has a new rule. No relationships between staff, so now everybody has relationships between staff. So now everybody has relationships between staff, quietly. Like a government.'"
+    ]
+   },
+   {
+    "take": 2,
+    "why": [
+     "extra words: heard 'Care Plus has a new rule. No relationships between staff. So now everybody has relationships between staff. So now everybody has relationships between staff. Quietly. Like a government.'"
+    ]
+   },
+   {
+    "take": 3,
+    "why": [
+     "extra words: heard 'care plus has a new rule no relationships between staff so now everybody has relationships between staff so now everybody has relationships between staff quietly like a government'"
+    ]
+   },
+   {
+    "take": 4,
+    "why": [
+     "extra words: heard 'Care Plus has a new rule. No relationships between staff. So now everybody has relationships between staff, so now everybody has relationships between staff quietly. Like a government.'"
+    ]
+   },
+   {
+    "take": 5,
+    "why": [
+     "extra words: heard 'Care Plus has a new rule. No relationships between staff. So now everybody has relationships between staff, so now everybody has relationships between staff quietly, like a government.'"
+    ]
+   }
+  ]
+ },
+ "varun\tThere's a nurse in our ICU, Sonia, who says I look like a sad film hero. I've decided that's a compliment.": {
+  "where": "after_hours/ah_e_varun",
+  "who": "varun",
+  "lines": [
+   "There's a nurse in our ICU, Sonia, who says I look like a sad film hero. I've decided that's a compliment.",
+   "So I'm asking my oldest friend. Is it too soon? It's been eleven days."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "83657fea08de8877",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "There's a nurse in our ICU, Sonya, who says I look like a sad film hero. I've decided that's a compliment.",
+   "So I'm asking my oldest friend, is it too soon? It's been 11 days."
+  ]
+ },
+ "venkat\tTwenty minutes. I was buying tea. Twenty minutes, and I was buying tea.": {
+  "where": "ward/saroja_son/choose0.then",
+  "who": "venkat",
+  "lines": [
+   "Twenty minutes. I was buying tea. Twenty minutes, and I was buying tea.",
+   "Thank you for saying it straight. She hated it when people talked around things."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "66941413194f3b58",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "20 minutes, I was buying tea 20 minutes, and I was buying tea",
+   "Thank you for saying it straight. She hated it when people talked around things."
+  ]
+ },
+ "zoya\tI have three alarms. One normal, one loud, and one that's just my mother saying my full name.": {
+  "where": "evenings/ch_zoya_2",
+  "who": "zoya",
+  "lines": [
+   "I have three alarms. One normal, one loud, and one that's just my mother saying my full name.",
+   "The third one works every time. Trauma is a powerful motivator."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "6a9b7c0d7f6f7ff3",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I have three alarms, one normal, one loud, and one that's just my mother saying my full name.",
+   "The third one works every time. Trauma is a powerful motivator."
+  ]
+ },
+ "zoya\tOkay so I accidentally called a consultant bro today. Out loud. To his face.": {
+  "where": "evenings/ch_zoya_1",
+  "who": "zoya",
+  "lines": [
+   "Okay so I accidentally called a consultant bro today. Out loud. To his face.",
+   "He said excuse me. I said, sorry sir, bro is gender neutral now. It is not. I made that up on the spot."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "7f0178baa53eae11",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Okay, so I accidentally called the consultant bro today out loud to his face.",
+   "He said, excuse me, I said, sorry sir, bro is gender neutral now. It is not. I made that up on the spot."
+  ]
+ },
+ "zoya\tQuick question. Is it normal to forget whether you ate today? Asking for a friend. The friend is me.": {
+  "where": "lives/lv_zoya_ask",
+  "who": "zoya",
+  "lines": [
+   "Quick question. Is it normal to forget whether you ate today? Asking for a friend. The friend is me.",
+   "I've been here since six. I had a biscuit at ten. Or I dreamt the biscuit. Unclear."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "f20763db2cf9c244",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "quick question is it normal to forget whether you ate today asking for a friend the friend is me",
+   "I've been here since six. I had a biscuit at ten. Or I dreamt the biscuit. Unclear."
+  ]
+ }
+}

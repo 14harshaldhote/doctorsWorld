@@ -66,5 +66,19 @@
 	"mani": {"name": "Mani", "role": "Runs the canteen", "voice": 0.92, "gender": "male"},
 	"boy": {"name": "A boy", "role": "Patient · a child in casualty", "voice": 1.55, "gender": "male", "child": true, "pace": 1.05},
 	"girl": {"name": "A girl", "role": "Patient · a child in casualty", "voice": 1.6, "gender": "female", "child": true, "pace": 1.05},
-	"varun": {"name": "Dr. Varun Khanna", "role": "Your batchmate · CarePlus Hospitals", "voice": 1.02, "gender": "male", "pace": 1.06}
+	"varun": {"name": "Dr. Varun Khanna", "role": "Your batchmate · CarePlus Hospitals", "voice": 1.02, "gender": "male", "pace": 1.06},
+	"rhea": {"name": "Dr. Rhea Sehgal", "role": "Anaesthesia resident", "voice": 1.08, "trust": 40, "gender": "female", "pace": 1.04, "later_roles": {"14": "Anaesthesia registrar", "24": "Consultant anaesthetist"}},
+	"aditya": {"name": "Dr. Aditya Sehgal", "role": "Anaesthesia resident", "voice": 0.97, "trust": 40, "gender": "male", "pace": 1.04, "later_roles": {"14": "Anaesthesia registrar", "24": "Consultant anaesthetist"}},
+	"neil": {"name": "Brother Neil Menezes", "role": "Staff nurse · nights", "voice": 1.02, "trust": 45, "gender": "male", "later_roles": {"27": "Staff nurse · visiting"}},
+	"tanya": {"name": "Sister Tanya Menezes", "role": "Staff nurse · nights", "voice": 1.12, "trust": 45, "gender": "female", "later_roles": {"27": "Staff nurse · visiting"}},
+	"grover": {"name": "Dr. Naveen Grover", "role": "Head of Orthopaedics", "voice": 0.9, "trust": 30, "gender": "male", "pace": 0.96},
+	"lobo": {"name": "Mr. Agnelo Lobo", "role": "Patient · 61, dialysis three times a week", "voice": 0.9, "trust": 40, "gender": "male", "pace": 0.94},
+	"karan": {"name": "Karan", "role": "Rhea's husband", "voice": 0.96, "trust": 30, "gender": "male", "pace": 0.98},
+	"ishita": {"name": "Ishita", "role": "Aditya's wife", "voice": 1.06, "trust": 30, "gender": "female", "pace": 0.98},
+	"ritika": {"name": "Ritika Bajaj", "role": "Medical rep · Velora Pharma", "voice": 1.06, "trust": 35, "gender": "female", "pace": 1.08},
+	"nikhil": {"name": "Nikhil Bajaj", "role": "Medical rep · Velora Pharma", "voice": 0.98, "trust": 35, "gender": "male", "pace": 1.08},
+	"anika": {"name": "Dr. Anika Roy", "role": "Junior resident · Medicine", "voice": 1.08, "trust": 40, "gender": "female", "pace": 1.06},
+	"dhruv": {"name": "Dr. Dhruv Roy", "role": "Junior resident · Medicine", "voice": 1.0, "trust": 40, "gender": "male", "pace": 1.06},
+	"vikas": {"name": "Dr. Vikas Arora", "role": "Consultant radiologist", "voice": 0.94, "trust": 40, "gender": "male", "pace": 0.98},
+	"shalini": {"name": "Dr. Shalini Arora", "role": "Consultant radiologist", "voice": 1.02, "trust": 40, "gender": "female", "pace": 0.98}
 }

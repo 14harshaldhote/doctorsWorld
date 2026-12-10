@@ -516,6 +516,7 @@ func tap(screen_point: Vector2) -> void:
 		return
 	if view != null:
 		if not view.result_open():
+			view.heard += 1
 			view.world_tap(screen_point)
 		return
 	if mode != "walk" and mode != "approach":
@@ -840,6 +841,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_pressed = true
 			_moved = false
 			if view != null and not view.result_open():
+				view.heard += 1
 				view.world_press(button.position)
 		else:
 			_pressed = false

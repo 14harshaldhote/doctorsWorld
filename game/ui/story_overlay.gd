@@ -80,6 +80,9 @@ func _build_card() -> void:
 	_card.add_child(_card_hooks)
 	var gap := Control.new()
 	gap.custom_minimum_size = Vector2(0, UiKit.px(8))
+	# The card is only words over the scene: nothing on it may catch a tap
+	# meant for a button underneath (a spacer is a Control, which would).
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card_hooks.add_child(gap)
 	_card_streak = UiKit.label("", 15, UiKit.AMBER, UiKit.heavy_font())
 	_card_streak.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

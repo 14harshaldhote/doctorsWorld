@@ -201,6 +201,71 @@ func choice_button(diagnosis_id: String) -> Button:
 	return _choice_buttons.get(diagnosis_id)
 
 
+## Every dot gets its own room: two spots that sit close on the body (a
+## pulse by a hernia, on a small or tall screen) are pushed apart until a
+## finger can tell them apart, and a dot that would sit under a panel (the
+## header, the notes, the monitor, the coach) moves just clear of it.
+func _spread_dots() -> void:
+	var shown: Array[Control] = []
+	for spot_id: String in _spots:
+		var holder: Control = _spots[spot_id]
+		if holder.visible:
+			shown.append(holder)
+	if shown.is_empty():
+		return
+	var room := UiKit.px(DOT) + UiKit.px(10)
+	var half := UiKit.px(DOT) / 2.0
+	var centres: Array[Vector2] = []
+	for holder in shown:
+		centres.append(holder.position + Vector2(holder.size.x / 2.0, half))
+	var panels: Array[Rect2] = []
+	for panel: Control in [_header, _notes_card, monitor, _coach_box, _decide]:
+		if panel != null and panel.is_visible_in_tree():
+			panels.append(Rect2(panel.global_position - global_position, panel.size).grow(UiKit.px(4)))
+	var screen := get_viewport_rect().size if is_inside_tree() else size
+	var edge := UiKit.safe_insets()
+	var inside := Rect2(Vector2(edge.x + half, edge.y + half),
+		screen - Vector2(edge.x * 2.0 + half * 2.0, edge.y + edge.z + half * 2.0))
+	for pass_index in 12:
+		var moved := false
+		for a in centres.size():
+			for b in range(a + 1, centres.size()):
+				var apart := centres[b] - centres[a]
+				var gap := apart.length()
+				if gap >= room:
+					continue
+				var away := apart / gap if gap > 0.01 else Vector2.RIGHT.rotated(a * 2.4)
+				var push := (room - gap) / 2.0
+				centres[a] -= away * push
+				centres[b] += away * push
+				moved = true
+		for index in centres.size():
+			var dot_box := Rect2(centres[index] - Vector2(half, half), Vector2(half, half) * 2.0)
+			for panel in panels:
+				if panel.intersects(dot_box):
+					centres[index] = _out_of(panel, centres[index], half)
+					moved = true
+			if inside.has_area():
+				centres[index] = centres[index].clamp(inside.position, inside.end)
+		if not moved:
+			break
+	for index in shown.size():
+		shown[index].position = centres[index] - Vector2(shown[index].size.x / 2.0, half)
+
+
+## The nearest place for a dot centred at point to sit clear of a panel.
+static func _out_of(panel: Rect2, point: Vector2, half: float) -> Vector2:
+	var options := [
+		Vector2(point.x, panel.position.y - half), Vector2(point.x, panel.end.y + half),
+		Vector2(panel.position.x - half, point.y), Vector2(panel.end.x + half, point.y),
+	]
+	var best: Vector2 = options[0]
+	for option: Vector2 in options:
+		if option.distance_to(point) < best.distance_to(point):
+			best = option
+	return best
+
+
 # --- Every frame ------------------------------------------------------------
 
 func _coach_line() -> Array:
@@ -235,6 +300,7 @@ func _sync() -> void:
 		if dot.disabled != done:
 			dot.disabled = done
 			_style_dot(dot, done)
+	_spread_dots()
 	_decide.visible = exam.phase == "examine" and not result_open()
 	_decide.disabled = exam.examined.is_empty()
 	_choices.visible = exam.phase == "decide" and not result_open()

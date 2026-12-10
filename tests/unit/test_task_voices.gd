@@ -76,6 +76,7 @@ func test_the_first_two_days_say_only_recorded_lines() -> void:
 	var naming := main.screen as NameScreen
 	naming.name_field.text = "Kiran Rao"
 	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("man")
 	naming._on_next()
 	(main.screen as AvatarCreator)._on_done()
 	(main.screen as Opening).skip()

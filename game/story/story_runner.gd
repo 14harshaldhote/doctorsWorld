@@ -19,13 +19,19 @@ extends RefCounted
 ##       Silent changes to the career.
 ##   {"if": "flag_name", "then": [...], "else": [...]}   ("!flag" means not set;
 ##   "a&b" both, "a|b" either)
+##   {"one_of": [[...], [...]]}   one of these, the first whose opening line
+##       this career hasn't heard yet; nothing once every one has been heard
 ##   {"end": true}
+##
+## Nobody says the same thing twice: a line heard on an earlier day of the
+## career is skipped (PlayerProfile.said), unless the step has "again": true
+## (an instruction a task needs every time it comes round).
 ##
 ## Text can use {name}, {first}, {last}, {called} (how people address the
 ## player, "Dr. Verma") and {title} ("Dr. Asha Verma").
 
 const MOODS := ["calm", "happy", "worried", "focused", "tired", "angry", "shocked"]
-const LINE_KEYS := ["say", "text", "mood", "gesture", "head", "to"]
+const LINE_KEYS := ["say", "text", "mood", "gesture", "head", "to", "again"]
 const OPTION_KEYS := ["tone", "text", "skill", "trust", "flag", "xp", "effect", "detail", "then", "gesture", "mood", "if",
 	"again", "standing", "unflag", "minutes"]
 const SILENT_KEYS := ["trust", "flag", "unflag", "xp", "minutes", "standing"]
@@ -89,7 +95,14 @@ func next() -> Dictionary:
 		frame[1] = index + 1
 		var step: Dictionary = steps[index]
 		if step.has("say"):
+			if heard_before(step):
+				continue
 			return _line_event(step)
+		if step.has("one_of"):
+			var variant := _fresh_variant(step["one_of"])
+			if not variant.is_empty():
+				_stack.append([variant, 0])
+			continue
 		if step.has("choose"):
 			_pending = _offered(step["choose"])
 			if _pending.is_empty():
@@ -190,10 +203,59 @@ static func mood_index(mood_name: String) -> int:
 	return MOODS.find(mood_name)
 
 
+## True when a line was said on an earlier day of this career and isn't
+## one that is said every time ("again"). The player's own replies are
+## theirs to repeat.
+func heard_before(step: Dictionary) -> bool:
+	var speaker := str(step.get("say", ""))
+	if speaker == "you" or bool(step.get("again", false)):
+		return false
+	return profile.said_before(speaker, str(step.get("text", "")))
+
+
+## True when steps hold a line this career hasn't heard on an earlier day
+## (on any branch), so playing them would say something new.
+static func has_news(for_profile: PlayerProfile, steps: Variant) -> bool:
+	if typeof(steps) == TYPE_ARRAY:
+		for step: Variant in steps:
+			if has_news(for_profile, step):
+				return true
+	elif typeof(steps) == TYPE_DICTIONARY:
+		var step: Dictionary = steps
+		var words := str(step.get("text", ""))
+		if step.has("say") and str(step["say"]) != "you" and not PlayerProfile.wordless(words) \
+				and (bool(step.get("again", false)) or not for_profile.said_before(str(step["say"]), words)):
+			return true
+		for key: String in step:
+			if typeof(step[key]) in [TYPE_ARRAY, TYPE_DICTIONARY] and has_news(for_profile, step[key]):
+				return true
+	return false
+
+
+## The first of a list of variants whose opening line hasn't been heard on
+## an earlier day, or [] once all of them have.
+func _fresh_variant(variants: Variant) -> Array:
+	if typeof(variants) != TYPE_ARRAY:
+		return []
+	for variant: Variant in variants:
+		if typeof(variant) != TYPE_ARRAY or (variant as Array).is_empty():
+			continue
+		var opening := {}
+		for step: Variant in variant:
+			if typeof(step) == TYPE_DICTIONARY and (step as Dictionary).has("say"):
+				opening = step
+				break
+		if opening.is_empty() or not heard_before(opening):
+			return variant
+	return []
+
+
 func _line_event(step: Dictionary) -> Dictionary:
 	var speaker := str(step["say"])
 	var text := fill(str(step.get("text", "")), speaker)
 	history.append([speaker, text])
+	if speaker != "you":
+		profile.note_said(speaker, str(step.get("text", "")))
 	if speaker != "you" and start_trust(speaker) >= 0:
 		_about = speaker
 	return {
@@ -339,6 +401,13 @@ static func _validate_step(step: Dictionary, known_cast: Dictionary, actions: Ar
 		for key: String in ["then", "else"]:
 			if step.has(key):
 				problems.append_array(validate(step[key], known_cast, actions, "%s.%s" % [at, key]))
+	elif step.has("one_of"):
+		var variants: Variant = step["one_of"]
+		if typeof(variants) != TYPE_ARRAY or (variants as Array).size() < 2:
+			problems.append("%s: one_of needs two or more variants" % at)
+			return problems
+		for number in (variants as Array).size():
+			problems.append_array(validate(variants[number], known_cast, actions, "%s.one_of[%d]" % [at, number]))
 	elif not step.get("end", false):
 		var silent := false
 		for key: String in step:

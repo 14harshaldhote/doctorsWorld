@@ -288,6 +288,18 @@ func world_tap(screen_point: Vector2) -> void:
 		if spot != null:
 			op.place_stitch(spot as Vector2)
 		return
+	if op.numbs_sides():
+		# "Either side of the cut": anywhere along a side counts as that side.
+		var skin: Variant = _skin_at(screen_point)
+		if skin != null:
+			var side := op.side_of_cut(skin as Vector2)
+			if side == "edge_a" or side == "edge_b":
+				if side in op.sequence_left:
+					op.tap(side)
+				else:
+					# That side is numb already: a click, so the tap is felt.
+					Sfx.play(self, "tap", -10.0)
+				return
 	if op.phase == "search" or (op.phase == "act" and op.action == "tap"):
 		var table := station() as OperatingTable
 		var camera := view_camera()
@@ -296,6 +308,9 @@ func world_tap(screen_point: Vector2) -> void:
 		var found := table.target_at(camera, screen_point, op)
 		if not found.is_empty():
 			op.tap(found)
+		else:
+			# A tap on nothing still gets an answer, so it never feels lost.
+			op.tap_nothing()
 
 
 func _skin_at(screen_point: Vector2) -> Variant:

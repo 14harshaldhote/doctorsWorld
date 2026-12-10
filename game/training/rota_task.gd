@@ -59,9 +59,13 @@ var moves := 0
 var solution := {}
 var speaker := "grace"
 var _case := {}
+## The doctor's save, in the story: the brief and the ending are then told
+## once each (told). Practice and tests have none.
+var profile: PlayerProfile = null
 
 
-func _init(which_case: String = "strike_rota", with_seed: int = 1, level: String = "easy") -> void:
+func _init(which_case: String = "strike_rota", with_seed: int = 1, level: String = "easy", save: PlayerProfile = null) -> void:
+	profile = save
 	id = "rota"
 	case_id = which_case
 	difficulty = level if COUNTS.has(level) else "easy"
@@ -71,7 +75,21 @@ func _init(which_case: String = "strike_rota", with_seed: int = 1, level: String
 	speaker = actor
 	_roll(SeededRandom.new(with_seed))
 	var briefs: Dictionary = _case.get("brief", {})
-	_say(str(briefs.get(difficulty, briefs.get("easy", "Everyone needs someone. Mind the rules."))))
+	_say(told(briefs, difficulty if briefs.has(difficulty) else "easy", "brief", "Everyone needs someone. Mind the rules."))
+
+
+## A brief or an ending from the case. With the doctor's save, a line heard
+## on an earlier day gives way to its next telling ("key~2", "key~3"), then
+## to the case's short call-out under "again" (by kind: "brief", or the
+## ending's own key), which may come back.
+func told(written: Dictionary, key: String, kind: String, fallback: String) -> String:
+	var first := str(written.get(key, fallback))
+	if profile == null:
+		return first
+	var fresh := profile.fresh_telling(actor, Crises.tellings(written, key))
+	if not fresh.is_empty():
+		return fresh
+	return str((_case.get("again", {}) as Dictionary).get(key if kind.is_empty() else kind, first))
 
 
 ## The strike's own name for the puzzle; any other night is cover.
@@ -376,7 +394,7 @@ func sign_rota() -> void:
 			str(StoryBook.cast().get(actor, {}).get("name", actor)).split(" ")[0], hints_used * hint_cost()])
 	speaker = actor
 	var endings: Dictionary = _case.get("signed", {})
-	_say(str(endings.get("all" if all_right() else ("gap" if not gaps.is_empty() else "some"), "Signed.")))
+	_say(told(endings, "all" if all_right() else ("gap" if not gaps.is_empty() else "some"), "", "Signed."))
 	_finish()
 
 

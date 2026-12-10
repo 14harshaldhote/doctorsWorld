@@ -397,6 +397,10 @@ func _generic_targets(task: OperationTask) -> Array[String]:
 			found.append(str(part["id"]))
 	if task.phase == "act" and task.action == "tap" and not task.target.is_empty() and task.target not in found:
 		found.append(task.target)
+	# Every mark still waiting can be tapped, in whatever order.
+	for left: Variant in task.sequence_left:
+		if task.phase == "act" and task.action == "tap" and str(left) not in found:
+			found.append(str(left))
 	if task.active_complication == "bleeding" and "bleeder" not in found:
 		found.append("bleeder")
 	if task.phase == "search":

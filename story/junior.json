@@ -2130,7 +2130,7 @@
 			"then": [
 				{
 					"say": "rao",
-					"text": "Eight months ago you spoke up for six beds. And you've kept speaking up. That's rarer than good hands.",
+					"text": "Eight months ago you spoke up for four beds. And you've kept speaking up. That's rarer than good hands.",
 					"mood": "calm",
 					"gesture": "explain"
 				}

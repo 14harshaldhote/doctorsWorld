@@ -263,11 +263,19 @@ static func call_for(profile: PlayerProfile, day: int) -> Dictionary:
 		var reason := str(entry.get("if", ""))
 		if reason.is_empty():
 			ordinary.append(entry)
-		elif _reason(profile, reason, day):
+		elif _reason(profile, reason, day) \
+				and StoryRunner.has_news(profile, StoryBook.conversation("evenings", str(entry.get("id", "")))):
 			return entry
 	if ordinary.is_empty():
 		return {}
-	return ordinary[(profile.count(CALLS) + _roll(profile, "calls") % 3) % ordinary.size()]
+	# The ordinary calls in turn, but never one already heard: once they all
+	# have been, a call home is a call with nothing new to say (no scene).
+	var start := profile.count(CALLS) + _roll(profile, "calls") % 3
+	for step in ordinary.size():
+		var entry: Dictionary = ordinary[(start + step) % ordinary.size()]
+		if StoryRunner.has_news(profile, StoryBook.conversation("evenings", str(entry.get("id", "")))):
+			return entry
+	return {}
 
 
 static func _reason(profile: PlayerProfile, reason: String, day: int) -> bool:
@@ -315,9 +323,17 @@ static func staff_tonight(profile: PlayerProfile, day: int) -> Array:
 
 
 ## Mani's hello tonight.
+## (A hello he has said before isn't said again: then he just waves.)
 static func mani_line(profile: PlayerProfile, day: int) -> Dictionary:
 	var lines: Array = rule("mani", [])
-	return lines[_roll(profile, "mani|%d" % day) % lines.size()] if not lines.is_empty() else {}
+	if lines.is_empty():
+		return {}
+	var start := _roll(profile, "mani|%d" % day)
+	for step in lines.size():
+		var line: Dictionary = lines[(start + step) % lines.size()]
+		if StoryRunner.has_news(profile, line):
+			return line
+	return {}
 
 
 ## The chat over chai with a colleague: their chats take turns.
@@ -325,7 +341,13 @@ static func chai_talk(profile: PlayerProfile, who: String) -> String:
 	var talks: Array = (rule("chai", {}) as Dictionary).get(who, [])
 	if talks.is_empty():
 		return ""
-	return str(talks[profile.count(CHAI + who) % talks.size()])
+	# Their chats take turns, and one already had isn't had again: once all
+	# of them have been, there's nothing new to sit down for ("").
+	for step in talks.size():
+		var id := str(talks[(profile.count(CHAI + who) + step) % talks.size()])
+		if StoryRunner.has_news(profile, StoryBook.conversation("evenings", id)):
+			return id
+	return ""
 
 
 ## A colleague's tip for a day: one meant for that kind of day if they have

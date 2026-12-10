@@ -10,6 +10,9 @@ extends SceneTree
 ##
 ## The number is the minutes to play (30 if left out). Ends with PASS or
 ## FAIL; any error the engine or a script reports on the way is a failure.
+##
+## With --lines=OUT.json it also writes down every line said aloud, day by
+## day ({"day": ["who<tab>text", ...]}), to see what comes round again.
 
 const Runner := preload("res://tests/run_tests.gd")
 const DIR := "user://soak/"
@@ -44,12 +47,18 @@ var _problems: PackedStringArray = []
 var _evenings := 0
 var _done := {}
 var _errors: Runner.ErrorCatcher
+var _lines_out := ""
+var _lines := {}
 
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty() and (args[0] as String).is_valid_float():
 		_minutes = float(args[0])
+	for argument: String in args:
+		if argument.begins_with("--lines="):
+			_lines_out = argument.trim_prefix("--lines=")
+			Speech.noting = true
 	_run.call_deferred()
 
 
@@ -72,6 +81,8 @@ func _run() -> void:
 		_close_cards()
 		var screen := _main.screen
 		if _main.profile.day != last_day and screen is Ward:
+			if not _lines_out.is_empty():
+				_take_lines(last_day)
 			last_day = _main.profile.day
 			await _note(screen)
 		var before := screen
@@ -85,11 +96,24 @@ func _run() -> void:
 		else:
 			stuck = 0
 	OS.remove_logger(_errors)
+	if not _lines_out.is_empty():
+		_take_lines(last_day)
+		var file := FileAccess.open(_lines_out, FileAccess.WRITE)
+		file.store_string(JSON.stringify(_lines, "\t"))
+		file.close()
 	_report()
 	_main.queue_free()
 	await process_frame
 	_clear()
 	quit(1 if not _problems.is_empty() else 0)
+
+
+## The lines said since the last day began, filed under that day.
+func _take_lines(day: int) -> void:
+	var said: Array = _lines.get(str(day), [])
+	said.append_array(Speech.heard.keys())
+	_lines[str(day)] = said
+	Speech.heard.clear()
 
 
 func _elapsed() -> float:
@@ -103,6 +127,7 @@ func _new_career() -> void:
 	var naming := _main.screen as NameScreen
 	naming.name_field.text = "Meera Joshi"
 	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("woman")
 	naming._on_next()
 	(_main.screen as AvatarCreator)._pick("hair_style", 3)
 	(_main.screen as AvatarCreator)._on_done()

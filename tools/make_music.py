@@ -35,6 +35,10 @@ tunes play in the intro, the outro and the gaps at the end of a line.
   song_night  the night nurses' song: a tired lo-fi lullaby (E minor, 88)
   song_dal    the canteen's dal jingle: bouncy and bright (G major, 112)
   song_roast  Riverside FM's roast: a funk vamp with brass stabs (D minor, 100)
+  song_antakshari  the terrace's Antakshari: a dholak in keherwa, the crowd
+             clapping on two and four, a harmonium's drone and a little
+             tune between lines (C, 96). It loops quietly under the whole
+             game and comes up when someone sings.
 """
 
 import json
@@ -875,6 +879,51 @@ def party():
     }, reverb=0.18, rt60=1.4, loudness=LOOP_LOUDNESS)
 
 
+def song_antakshari():
+    """Antakshari on the terrace: a dholak in keherwa (dha ge na ti, na ka
+    dhi na), claps on two and four from whoever isn't singing, a manjira on
+    the off-beats and a harmonium holding the chord, with a short answering
+    tune in every other bar so the loop never just sits there."""
+    song = Song(96, 8, seed=41)
+    plan = ["C", "C", "F", "C", "C", "G", "F", "C"]
+    chords = {"C": ("C3 G3 C4 E4", "C2"), "F": ("C3 F3 A3 C4", "F2"), "G": ("B2 D3 G3 B3", "G2")}
+    tune = {"C": phrase("G4:0.5 A4:0.5 G4:0.5 E4:0.5 G4:1 r:1"),
+            "F": phrase("A4:0.5 C5:0.5 A4:0.5 G4:0.5 F4:1 r:1"),
+            "G": phrase("B4:0.5 D5:0.5 B4:0.5 A4:0.5 G4:1 r:1")}
+    # Keherwa on eight half-beats: low head (dha, ge, dhi) and high head (na, ti, ka).
+    keherwa = [("low", 1.0), ("low", 0.55), ("high", 0.7), ("high", 0.45),
+               ("high", 0.65), ("high", 0.4), ("low", 0.8), ("high", 0.6)]
+    for bar, name in enumerate(plan):
+        start = bar * 4
+        chord = voicing(chords[name][0])
+        for step, (head, vel) in enumerate(keherwa):
+            at = start + step * 0.5
+            if head == "low":
+                song.put("dholak", drum(85.0, 190.0, vel * 0.8, decay=9.0, seed=bar * 8 + step), at, pan=-0.1)
+            else:
+                song.put("dholak", tilli(vel * 1.1, bar * 8 + step), at, pan=0.15)
+        if bar % 2 == 1:
+            song.put("dholak", tilli(0.45, bar * 8 + 9), start + 3.75, pan=0.15)
+        for beat in (1, 3):
+            song.put("claps", clap(0.65, bar * 2 + beat), start + beat, pan=-0.25)
+            song.put("claps", clap(0.45, bar * 2 + beat + 40), start + beat + 0.02, pan=0.3)
+        for step in range(4):
+            song.put("manjira", bell(96 + (step % 2), 0.0, 0.18), start + step + 0.5, pan=0.4, human=0.004)
+        song.chord("harmonium", pad, chord, start, 4.0, spread=0.3, vel=0.32, attack=0.08, release=0.4, seed=bar)
+        song.put("bass", bass(bass_note(chords[name][1]), 1.2 * song.beat, 0.55), start)
+        song.put("bass", bass(bass_note(chords[name][1]) + 7, 0.6 * song.beat, 0.45), start + 2.5)
+        if bar % 2 == 1:
+            song.notes("tune", kalimba, tune[name], pan=0.2, vel=0.42, offset=start)
+    return song.mix({
+        "dholak": {"lp": 7000, "gain": 0.95, "send": 0.1},
+        "claps": {"gain": 0.45, "send": 0.2},
+        "manjira": {"lp": 9000, "gain": 0.25, "send": 0.25},
+        "harmonium": {"lp": 2400, "gain": 0.4, "send": 0.25},
+        "bass": {"lp": 700, "gain": 0.5, "send": 0.03},
+        "tune": {"lp": 5000, "gain": 0.45, "send": 0.3},
+    }, reverb=0.16, rt60=1.2, loudness=LOOP_LOUDNESS)
+
+
 def song_shape(song_id):
     """A song's tempo and bar plan from story/songs.json, the same numbers
     the game times the lines by: (bpm, intro bars, bars a line, lines,
@@ -1065,7 +1114,8 @@ def song_roast():
 
 TRACKS = (("title", title), ("hospital", hospital), ("theatre", theatre), ("night", night),
           ("emergency", emergency), ("sad", sad), ("fanfare", fanfare), ("party", party),
-          ("song_night", song_night), ("song_dal", song_dal), ("song_roast", song_roast))
+          ("song_night", song_night), ("song_dal", song_dal), ("song_roast", song_roast),
+          ("song_antakshari", song_antakshari))
 
 
 def write_ogg(name, samples):

@@ -57,6 +57,8 @@ var talking := ""
 var bedtime := -1
 ## The two colleagues on late tonight.
 var staff: Array = []
+## Tonight's after-hours talk while it plays (AfterHours.tonight), else {}.
+var after := {}
 
 var camera: FitCamera
 var ui: ConversationUi
@@ -71,6 +73,8 @@ var songs: SongPlayer
 var banner: LyricsBanner
 
 var _layer: CanvasLayer
+## Black under the conversation, for a talk nobody should have to see.
+var _dark: ColorRect
 var _shot := {}
 var _shot_t := 0.0
 var _after_card := Callable()
@@ -98,6 +102,13 @@ func _ready() -> void:
 	panel.name = "Panel"
 	panel.chosen.connect(choose)
 	_layer.add_child(panel)
+	_dark = ColorRect.new()
+	_dark.name = "Dark"
+	_dark.color = Color(0.01, 0.02, 0.03)
+	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dark.visible = false
+	UiKit.fill(_dark)
+	_layer.add_child(_dark)
 	call_frame = CallFrame.new()
 	call_frame.name = "CallFrame"
 	call_frame.visible = false
@@ -124,7 +135,12 @@ func _ready() -> void:
 	_go("canteen")
 	Music.cue("night")
 	overlay.fade("clear", 0.7)
-	show_menu()
+	# Somebody is waiting for the doctor tonight (AfterHours).
+	var waiting := AfterHours.tonight(profile, day)
+	if waiting.is_empty():
+		show_menu()
+	else:
+		_start_after(waiting)
 
 
 func _process(delta: float) -> void:
@@ -229,7 +245,7 @@ func available(id: String) -> bool:
 		"party":
 			return not party.is_empty() and minutes <= PARTY_UNTIL
 		"canteen":
-			return not staff.is_empty()
+			return not chai_staff().is_empty()
 		"radio":
 			return not Songs.song(RADIO_SONG).is_empty()
 		"hostel":
@@ -317,7 +333,7 @@ func _start_chai() -> void:
 	if not hello.is_empty():
 		steps.append(hello)
 	var options := []
-	for who: String in staff:
+	for who: String in chai_staff():
 		var then: Array = [{"do": "join", "who": who}]
 		then.append_array(StoryBook.conversation("evenings", Life.chai_talk(profile, who)))
 		var tip := Life.tip_for(who, day + 1)
@@ -329,6 +345,12 @@ func _start_chai() -> void:
 	elif not options.is_empty():
 		steps.append({"choose": options})
 	_play("chai", steps)
+
+
+## Tonight's colleagues who have something new to talk about (a chat not
+## had yet). Nobody tells the same story over chai twice.
+func chai_staff() -> Array:
+	return staff.filter(func(who: String) -> bool: return not Life.chai_talk(profile, who).is_empty())
 
 
 # --- The radio ------------------------------------------------------------------------
@@ -371,7 +393,8 @@ func _start_call() -> void:
 	var entry := Life.call_for(profile, day)
 	var steps := StoryBook.conversation("evenings", str(entry.get("id", "")))
 	if steps.is_empty():
-		_after_call()
+		# Every call home has been had: a call with nothing new in it.
+		_card(str(_activity("call").get("title", "Call home")), str(Life.rule("quiet_call", "")), _after_call)
 		return
 	var names := PackedStringArray()
 	for who: String in entry.get("with", []):
@@ -482,7 +505,7 @@ func _after_party() -> void:
 # --- What the conversations ask for ----------------------------------------------------
 
 ## The evening's own story actions (see perform).
-const ACTIONS := ["shot", "join", "game", "page", "arrive"]
+const ACTIONS := ["shot", "join", "game", "page", "arrive", "card"]
 
 
 func perform(step: Dictionary) -> Variant:
@@ -501,6 +524,15 @@ func perform(step: Dictionary) -> Variant:
 			return 1.4
 		"arrive":
 			return _arrive(str(step.get("who", "")))
+		"card":
+			# A card over a dark screen inside a talk; the talk comes back after.
+			var time := float(step.get("time", 2.4))
+			overlay.card(str(step.get("title", "")), str(step.get("text", "")), time)
+			return func() -> bool:
+				if overlay.card_left() > 0.0:
+					return false
+				overlay.fade("clear", 0.45)
+				return true
 	return null
 
 
@@ -530,6 +562,55 @@ func _on_story_finished(_skipped: bool) -> void:
 			_after_call()
 		"party":
 			_after_party()
+		"after":
+			_end_after()
+
+
+# --- After hours ----------------------------------------------------------------------
+
+## The person waiting tonight finds the doctor: a card, then the talk where
+## it happens (the terrace, the break room, the canteen, or nowhere anyone
+## should see), then the evening goes on from the canteen.
+func _start_after(waiting: Dictionary) -> void:
+	after = waiting
+	var place := str(waiting.get("place", "canteen"))
+	var who := str(waiting.get("with", ""))
+	var people: Array = [who]
+	people.append_array(waiting.get("also", []))
+	var begin := func() -> void:
+		minutes = maxi(minutes, int(waiting.get("from", 0)))
+		var steps: Array = []
+		if place == "dark":
+			_dark.visible = true
+		elif place == "canteen":
+			if where != "canteen":
+				_go("canteen")
+			for id: String in people:
+				current_set.add_late(id)
+				steps.append({"do": "arrive", "who": id})
+		else:
+			_go(place, people)
+		if place != "dark":
+			steps.append({"do": "shot", "name": "talk"})
+		steps.append_array(AfterHours.steps(str(waiting.get("talk", "")), profile))
+		_play("after", steps)
+		story.focus = who
+	_card(str(waiting.get("title", "")), str(waiting.get("sub", "")), begin, 3.4)
+
+
+func _end_after() -> void:
+	AfterHours.mark_played(profile, str(after.get("talk", "")), day)
+	minutes += int(after.get("minutes", 30))
+	# A night that went on longer than a chai (the on-call room).
+	var more: Dictionary = after.get("more", {})
+	for flag: String in more:
+		if profile.has_flag(flag):
+			minutes += int(more[flag])
+	after = {}
+	_dark.visible = false
+	if where != "canteen":
+		_go("canteen")
+	show_menu()
 
 
 ## The party's game, over the scene; the conversation waits for it.
@@ -541,7 +622,11 @@ func _start_game() -> Variant:
 		"carrom":
 			game = CarromGame.new(against, seed_value)
 		"antakshari":
-			game = AntakshariGame.new(against, seed_value, Life.rule("antakshari", {}))
+			var songs := AntakshariGame.new(against, seed_value, Life.rule("antakshari", {}), entry.get("guests", []),
+				profile.heard_list("songs"))
+			songs.profile = profile
+			songs.singing.connect(_on_singing)
+			game = songs
 		"dance":
 			game = DanceGame.new(against, seed_value)
 		"speech":
@@ -594,6 +679,9 @@ func _stage_game(against: String) -> void:
 func _on_game_finished(result: String) -> void:
 	if result in ["won", "great", "ok", "flop"]:
 		profile.set_flag(Life.result_flag(party, result))
+	if game is AntakshariGame:
+		# Tonight's songs go to the back of the queue for the next party.
+		profile.note_heard("songs", (game as AntakshariGame).sung)
 	if game != null:
 		if game.get_parent() != null:
 			game.get_parent().remove_child(game)
@@ -618,6 +706,21 @@ func _on_game_moment(kind: String) -> void:
 	var you: AvatarRig = story.actors.get("you")
 	if you != null:
 		you.set_gesture({"great": "cheer", "good": "open_hands", "bad": "shrug"}[kind])
+
+
+## Antakshari: whoever sings opens their arms to the terrace and everyone
+## else claps along; when the song stops, they all stand easy again.
+func _on_singing(who: String) -> void:
+	for id: String in story.actors:
+		var rig := story.actors[id] as AvatarRig
+		if not rig.visible:
+			continue
+		if who.is_empty():
+			rig.set_gesture("")
+		elif id == who:
+			rig.set_gesture("open_hands")
+		elif id != "you":
+			rig.set_gesture("clap")
 
 
 ## Dancing: on every beat of a dance-off, the doctor and the rival strike

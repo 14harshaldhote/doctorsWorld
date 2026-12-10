@@ -38,7 +38,8 @@ const MILESTONES := [50, 75, 100]
 const MILESTONE_EVERY := 50
 ## The hardest trouble in theatre can hit (OperationTask's own limit).
 const MOST_INTENSE := 2.0
-## The hard calls after Day 38, one a day, none twice within CALL_GAP days.
+## The hard calls after Day 38, one a day: each once before any comes back,
+## and none twice within CALL_GAP days.
 const ROUNDS_CALLS := ["budget_month", "family_complaint", "staff_poach", "inspection", "vip_queue", "drug_shortage",
 	"resident_tired", "scanner_down", "blood_bank", "tv_hero", "drug_trial", "night_allowance", "corridor_beds",
 	"careplus_offer"]
@@ -523,8 +524,13 @@ static func call_for(profile: PlayerProfile, day: int) -> String:
 	var first := _last_written_call() + 1
 	var made: Array = _calls.get(profile.name, [])
 	while first + made.size() <= day:
-		var recent := made.slice(maxi(made.size() - CALL_GAP, 0))
-		var options: Array = ROUNDS_CALLS.filter(func(id: String) -> bool: return not id in recent)
+		# Every call comes once before any comes back (nobody says the same
+		# thing twice: a call that does come back is the choice alone, its
+		# lines already heard), and none comes back within CALL_GAP days.
+		var options: Array = ROUNDS_CALLS.filter(func(id: String) -> bool: return not id in made)
+		if options.is_empty():
+			var recent := made.slice(maxi(made.size() - CALL_GAP, 0))
+			options = ROUNDS_CALLS.filter(func(id: String) -> bool: return not id in recent)
 		made.append(str(SeededRandom.new(_seed(profile, first + made.size(), "call")).pick(options)))
 	_calls[profile.name] = made
 	return str(made[day - first])
@@ -888,6 +894,23 @@ static func outfit(day: int) -> String:
 	return str((CASEBOOK.get(patient_for(day), {}) as Dictionary).get("outfit", ""))
 
 
+## What Dr. Iyer says when a simulator run ends, in turn (see casebook_setup).
+const SIM_WON := ["Clean run. The interns are clapping behind the glass. Don't let it go to your head.",
+	"Clean. The interns are taking notes. One of them drew a heart next to your name. I've confiscated it.",
+	"Not a wobble. The dummy's vital signs have never looked better. Neither have yours.",
+	"Textbook. Somebody behind the glass said 'goals'. I don't know what that means, and I won't ask.",
+	"That was the run I'll show next year's interns. Don't make me regret saying it.",
+	"Clean run. Reset it for the next one."]
+const SIM_STRUGGLED := ["You got there. The interns saw every wobble. That's what a simulator is for.",
+	"Through it, with a few wobbles. The dummy forgives you. Real patients keep score.",
+	"Done, not pretty. Better the dummy sees your bad day than Mrs. Somebody from bed four.",
+	"Through it. Reset, and let's do it smoother."]
+const SIM_FAILED := ["It's done. Reset it. Again.",
+	"The dummy didn't make it. Luckily, the dummy never does anything. Reset, and think it through.",
+	"That's why it's called practice. Reset it, and talk me through it this time.",
+	"Reset it. Again."]
+
+
 ## What the case on the table changes in the procedure (Procedures.for_patient).
 static func casebook_setup(id: String, sim: bool = false) -> Dictionary:
 	var entry: Dictionary = CASEBOOK.get(id, {})
@@ -910,9 +933,9 @@ static func casebook_setup(id: String, sim: bool = false) -> Dictionary:
 		made["lead"] = lead
 	if sim:
 		made["theatre"] = "Simulation lab"
-		made["end_lines"] = {"won": "Clean run. The interns are clapping behind the glass. Don't let it go to your head.",
-			"struggled": "You got there. The interns saw every wobble. That's what a simulator is for.",
-			"failed": "It's done. Reset it. Again."}
+		# Each ending's tellings, said in turn so none comes twice
+		# (OperationTask.told); the last is a short call-out that may.
+		made["end_lines"] = {"won": SIM_WON, "struggled": SIM_STRUGGLED, "failed": SIM_FAILED}
 		made["outcome_lines"] = {"won": "A clean run, in front of the interns.", "struggled": "Through it, wobbles and all.",
 			"failed": "The simulator won this one."}
 	return made

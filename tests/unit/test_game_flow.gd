@@ -36,6 +36,8 @@ func test_new_career_runs_name_then_look_then_the_opening_then_hospital() -> voi
 	naming.name_field.text = "  Kiran   Rao "
 	naming._on_name_changed(naming.name_field.text)
 	naming._on_form_picked("first")
+	expect(naming.next_button.disabled, "Next waits for who the doctor is")
+	naming._on_gender_picked("man")
 	naming._on_next()
 	var creator := main.screen as AvatarCreator
 	expect(creator != null, "avatar creator after the name")
@@ -86,6 +88,7 @@ func test_a_new_career_starts_with_an_empty_name_box() -> void:
 	expect(naming._form_chips[0].button_pressed, "a tap shows its pick even with the box empty")
 	naming.name_field.text = "Meera Verma"
 	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("woman")
 	naming._on_next()
 	expect_equal(main.profile.called(), "Dr. Meera")
 	expect(main.profile.name_checked and not main.profile.needs_name_check(),
@@ -163,6 +166,32 @@ func _old_career(main: Main, name: String) -> void:
 	main.profile.name_checked = false
 	main._save()
 	main.show_title()
+
+
+func test_an_old_career_is_asked_once_who_the_doctor_is() -> void:
+	# Saves from before 1.23.0 never said; from Day 9 the story needs it.
+	var main := _main()
+	_old_career(main, "Kiran Rao")
+	main.profile.name_checked = true
+	var old := main.profile.to_dict()
+	old.erase("gender")
+	main.profile = PlayerProfile.from_dict(old)
+	main._save()
+	main.show_title()
+	(main.screen as TitleScreen).continue_pressed.emit()
+	var naming := main.screen as NameScreen
+	expect(naming != null and naming.editing, "continue first asks")
+	expect(naming.find_child("GenderNote", true, false) != null, "with a word on why")
+	expect(not (naming.find_child("Back", true, false) as Button).visible, "and no way round it")
+	expect(naming.next_button.disabled, "nothing picked for them")
+	naming._on_gender_picked("woman")
+	naming._on_next()
+	expect(main.screen is Lobby, "then the hospital")
+	main.show_title()
+	(main.screen as TitleScreen).continue_pressed.emit()
+	expect(main.screen is Lobby, "asked only once")
+	expect_equal((SaveStore.new(SAVE).load_or_start()["profile"] as PlayerProfile).gender, "woman", "and it is saved")
+	_clear()
 
 
 func test_an_old_career_with_half_the_sample_name_is_asked_once() -> void:
@@ -357,6 +386,8 @@ func _past_evening(main: Main) -> void:
 	var evening := main.screen as Evening
 	if evening == null:
 		return
+	# Somebody may be waiting first (AfterHours): that plays, then bed.
+	evening.play_until(func() -> bool: return evening.phase == "menu" or main.screen != evening, 0, 0.7, 900.0)
 	evening.choose("bed")
 	evening.play_until(func() -> bool: return main.screen != evening, 0, 0.7, 60.0)
 
@@ -384,6 +415,7 @@ func test_a_whole_career_from_new_game_to_junior_resident() -> void:
 	var naming := main.screen as NameScreen
 	naming.name_field.text = "Asha Verma"
 	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("woman")
 	naming._on_next()
 	(main.screen as AvatarCreator)._pick("hair_style", 7)
 	(main.screen as AvatarCreator)._on_done()

@@ -147,11 +147,19 @@ func test_common_names_are_said_in_every_story_line_that_uses_the_name() -> void
 		var text: String = line[1]
 		if who == "you" or not "{called}" in text:
 			continue
-		for called: String in ["Dr. Sharma", "Dr. Meera", "Dr. D'Souza"]:
-			checked += 1
-			var parts := VoiceBank.find(who, text.replace("{called}", called))
-			if not parts.any(func(part: Dictionary) -> bool: return part.has("from")):
-				missing.append("%s: %s" % [who, text.replace("{called}", called)])
+		# An after-hours line has the cast's tokens filled in first, for
+		# each side of the story, the way the game plays it.
+		var tellings: Array[String] = []
+		for on_side: String in ["man", "woman"]:
+			var resolved := str((AfterHours.resolve({"text": text}, on_side) as Dictionary)["text"])
+			if not resolved in tellings:
+				tellings.append(resolved)
+		for telling in tellings:
+			for called: String in ["Dr. Sharma", "Dr. Meera", "Dr. D'Souza"]:
+				checked += 1
+				var parts := VoiceBank.find(who, telling.replace("{called}", called))
+				if not parts.any(func(part: Dictionary) -> bool: return part.has("from")):
+					missing.append("%s: %s" % [who, telling.replace("{called}", called)])
 	expect(checked > 250, "%d lines checked" % checked)
 	expect_equal(missing.slice(0, 5), [], "%d lines say the name" % (checked - missing.size()))
 

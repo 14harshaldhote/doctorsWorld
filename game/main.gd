@@ -17,6 +17,8 @@ var _curtain: ColorRect
 
 
 func _ready() -> void:
+	# Every scrolling list follows a finger, whatever it holds.
+	TouchScroll.watch(get_tree())
 	VoiceBank.warm()
 	var loaded := store.load_or_start()
 	profile = loaded["profile"]
@@ -187,8 +189,9 @@ func _on_opening_finished(_skipped: bool) -> void:
 ## and the review that makes them a Junior Resident, then (Day 9, eight
 ## months later) the Junior Resident's operations, up to Senior Resident.
 func show_hospital() -> void:
-	if profile.needs_name_check():
-		# A career from before 1.18.1 whose name kept part of the sample one.
+	if profile.needs_name_check() or profile.needs_gender():
+		# A career from before 1.18.1 whose name kept part of the sample one,
+		# or from before 1.23.0, which never said who the doctor is.
 		show_name(true)
 		return
 	if not profile.opening_seen:

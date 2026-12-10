@@ -277,6 +277,8 @@ var _leaving := {}
 var _press_at := Vector2.ZERO
 var _pressed := false
 var _camera_target := Vector3.ZERO
+## The side room's front wall and its sign: see _cut_away_side.
+var _side_front: Array[GeometryInstance3D] = []
 var _camera_mode := "follow"
 var _camera_speaker := ""
 var _intro_in := -1.0
@@ -379,11 +381,17 @@ func _build_side_room() -> void:
 	LowPoly.put(self, glass, Vector3(5.85, 1.2, -2.55))
 	LowPoly.put(self, LowPoly.box(Vector3(0.1, 0.08, 3.1), Color("#8FA1A6")), Vector3(5.85, 2.42, -2.55))
 	LowPoly.put(self, LowPoly.box(Vector3(0.1, 0.8, 3.1), WALL.darkened(0.06)), Vector3(5.85, 0.4, -2.55))
-	LowPoly.put(self, LowPoly.box(Vector3(0.45, 2.6, 0.12), WALL.darkened(0.06)), Vector3(6.08, 1.3, -1.0))
-	LowPoly.put(self, LowPoly.box(Vector3(2.15, 2.6, 0.12), WALL.darkened(0.06)), Vector3(8.43, 1.3, -1.0))
+	# The front wall stands between the ward's cameras and the bed, so it
+	# fades away whenever the camera looks into the room (_cut_away_side),
+	# the way a doll's house opens at the front.
+	var left := LowPoly.box(Vector3(0.45, 2.6, 0.12), WALL.darkened(0.06))
+	LowPoly.put(self, left, Vector3(6.08, 1.3, -1.0))
+	var right := LowPoly.box(Vector3(2.15, 2.6, 0.12), WALL.darkened(0.06))
+	LowPoly.put(self, right, Vector3(8.43, 1.3, -1.0))
 	var label := LabStation.label3d("SIDE ROOM", 34, TEAL, 0.004)
 	label.position = Vector3(8.4, 2.2, -0.93)
 	add_child(label)
+	_side_front = [left, right, label]
 	walk_area.add_blocker(Rect2(5.75, -4.0, 0.2, 3.05))
 	walk_area.add_blocker(Rect2(5.75, -1.1, 0.6, 0.2))
 	walk_area.add_blocker(Rect2(7.35, -1.1, 2.2, 0.2))
@@ -499,7 +507,7 @@ func bed(bed_id: String) -> WardBed:
 
 func _build_people() -> void:
 	for id: String in CastLooks.LOOKS:
-		if id in CastLooks.OFF_THE_WARD:
+		if id in CastLooks.OFF_THE_WARD or not AfterHours.in_this_career(id, profile):
 			continue
 		var rig := _person(id, (CastLooks.LOOKS[id] as Array)[0], CastLooks.mood(id), CastLooks.outfit(id))
 		rig.scale = Vector3.ONE * CastLooks.scale(id)
@@ -945,6 +953,8 @@ func _beats_for(day: int) -> Array[Dictionary]:
 	var source: Array = DAYS.get(day, WardStory.DAYS.get(day, QUIET))
 	for beat: Dictionary in source:
 		found.append(beat)
+	# After hours: who asks the doctor out, and what it costs (AfterHours).
+	found = AfterHours.with_beats(found, profile, day)
 	# The day's crisis comes before its last beat.
 	var crisis := Crises.beat(profile, day)
 	if not crisis.is_empty():
@@ -1135,7 +1145,7 @@ func _tag_text(place: String) -> String:
 
 
 func _talk(key: String, partner: String) -> void:
-	var steps := StoryBook.conversation("ward", key)
+	var steps := AfterHours.steps(key, profile) if AfterHours.is_talk(key) else StoryBook.conversation("ward", key)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings"]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
@@ -1317,6 +1327,7 @@ func tap(screen_point: Vector2) -> void:
 		return
 	if view != null:
 		if not view.result_open():
+			view.heard += 1
 			view.world_tap(screen_point)
 		return
 	if mode != "walk" and mode != "approach":
@@ -1536,12 +1547,12 @@ func open_task(task_id: String, which_case: String) -> void:
 			forced[line_id] = WardStory.holds(profile, str(rules[line_id]))
 		task = ChartTask.new(which_case, _case_seed("chart"), _case_level(beat()), forced)
 	elif task_id == "triage":
-		task = TriageTask.new(which_case, _case_seed("triage"), _case_level(beat()))
+		task = TriageTask.new(which_case, _case_seed("triage"), _case_level(beat()), profile)
 	elif task_id == "rota":
-		task = RotaTask.new(which_case, _case_seed("rota"), _case_level(beat()))
+		task = RotaTask.new(which_case, _case_seed("rota"), _case_level(beat()), profile)
 	elif task_id == "crisis":
 		task = CrisisTask.new(which_case, _case_seed("crisis_" + which_case), _case_level(beat()),
-			{"story": Crises.STORY_DAYS.get(profile.day, "") == which_case})
+			{"story": Crises.STORY_DAYS.get(profile.day, "") == which_case, "profile": profile})
 	else:
 		task = TrainingTask.make(task_id, 7 + profile.day * 3, which_case)
 	if task_id == "scan":
@@ -1826,6 +1837,7 @@ func open_operation(procedure: String) -> void:
 	setup["anaesthetist"] = str(team[2]) if team.size() > 2 else "khan"
 	operation = OperationTask.new(_case_seed(procedure), setup)
 	operation.tremor = Life.tremor(profile)
+	operation.profile = profile
 	view = OperationView.new(operation, self, profile)
 	view.name = "Training"
 	view.done_text = "Back to the ward"
@@ -1958,8 +1970,11 @@ func perform(step: Dictionary) -> Variant:
 			put(who, str(step.get("at", "off")))
 			return 0.0
 		"card":
-			overlay.card(str(step.get("title", "")), str(step.get("text", "")), 2.4)
-			return 2.4
+			# A card over a dark screen, then the ward comes back.
+			var time := float(step.get("time", 2.4))
+			overlay.card(str(step.get("title", "")), str(step.get("text", "")), time)
+			_clear_in = time
+			return time
 		"page":
 			hud.set_pager(story.runner.fill(str(step.get("text", ""))))
 			Sfx.play(self, "pager", -6.0)
@@ -1982,6 +1997,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_press_at = button.position
 			_pressed = true
 			if view != null and not view.result_open():
+				view.heard += 1
 				view.world_press(button.position)
 		else:
 			_pressed = false
@@ -2163,6 +2179,21 @@ func _place_camera(weight: float) -> void:
 	camera.h_offset = lerpf(camera.h_offset, offset, weight)
 	camera.designed_fov = lerpf(camera.designed_fov, fov, weight)
 	camera.look_at(_camera_target)
+	_cut_away_side(place == "ward" and (in_side_room(target) or in_side_room(player.position)), weight)
+
+
+## True for a point inside the side room (behind its glass and front wall).
+static func in_side_room(point: Vector3) -> bool:
+	return point.x > 5.9 and point.z < -1.06
+
+
+## Fades the side room's front wall out while the camera looks into the room
+## or follows the doctor inside it, and back in once it looks elsewhere:
+## otherwise a talk at the side room's bed is a close-up of a wall.
+func _cut_away_side(open: bool, weight: float) -> void:
+	for part in _side_front:
+		part.transparency = lerpf(part.transparency, 1.0 if open else 0.0, weight)
+		part.visible = part.transparency < 0.98
 
 
 func _room_pose() -> Array:

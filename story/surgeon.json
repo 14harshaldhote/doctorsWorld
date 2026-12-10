@@ -462,7 +462,7 @@
 			"else": [
 				{
 					"say": "tom",
-					"text": "Time-out, Doctor. I'll read out the board.",
+					"text": "Time-out, Doctor. Board's up, and I'm reading every word of it.",
 					"mood": "calm",
 					"gesture": "point",
 					"to": "you"

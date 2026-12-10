@@ -202,6 +202,57 @@ name. The full list of keys is at the top of `game/story/story_runner.gd`, and
 and the actions each scene knows, so a typo fails the build. The export preset
 includes `story/*.json`, and CI checks the exported game carries them.
 
+**Nobody says it twice.** A line heard on an earlier day of the career is
+skipped (`PlayerProfile.said`: a short key per line's words, as written, and
+the day it was first said; the same words from someone else count as heard,
+and a wordless beat such as `"..."` never does; it isn't in the morning
+snapshot, because a day that starts over only skips lines from earlier days
+anyway). A line marked
+`"again": true` is said every time: keep that for an instruction a repeated
+task can't do without. Scenes that come round often (the Chief's mornings,
+the simulator, rotas, crashes, the board report) use pools:
+
+```json
+{"one_of": [[{"say": "iyer", "text": "First visit."}], [{"say": "iyer", "text": "Second visit."}]]}
+```
+
+plays the first variant whose opening line hasn't been heard, and nothing
+once all of them have. `StoryRunner.has_news(profile, steps)` says whether a
+talk would say anything new: the evening uses it so a colleague with no new
+chat isn't offered over chai, a call home that has been had isn't had again
+(the last resort is a text card, `quiet_call` in `story/life.json`), and
+Mani waves instead of repeating a hello. The Chief's generated hard calls
+each come once before any comes back. Outside the runner the same rule
+holds: a replayed hospital crisis (`story/crisis_lines.json`) tells its
+brief, right answers and endings afresh (`key~2`, `key~3`, then the
+crisis's `brief_again` lines) and then falls back on the coach's short
+call-outs under `_again` (`Crises.line`); each skills-lab drill has its own
+opener (`story/facts.json` `openers`, one per drill a trainer runs); a
+feelings moment comes once a career; the Chief's rota and crash puzzles
+tell their briefs and endings the same way (`"extreme~2"` in
+`story/cases.json`, then the case's `again` call-outs, `TriageTask.told`
+and `RotaTask.told`); an Antakshari jibe heard at one party
+is never used at another (silence beats a repeat); and the simulator's end
+lines (`ChiefDays.SIM_WON` and friends) are said in turn, ending on a short
+call-out (`OperationTask.told`). Game call-outs (instrument names, counts,
+operation steps, triage readings, rota rows, the daily case's coach, a
+wrong answer's explanation) are the game's controls, not story, and do
+repeat; so do songs, as songs do. `tests/unit/test_no_repeat.gd`,
+`test_crises.gd` and `test_drills.gd` hold the rules.
+
+**After hours** (from Day 9). `story/nights.json` and
+`story/after_hours.json` are written once with stand-ins (`flirt`, `mate`,
+`spouse`, `rep`, `junior`, `rad`) and `{tokens}` that change with the
+doctor's gender (asked once on the name screen, `PlayerProfile.gender`).
+`AfterHours.resolve()` turns them into real cast ids and finished lines
+before anything plays, so the runner, the voices and the phone never see a
+stand-in; a step with `"side": "man"` or `"woman"` is kept on that side only.
+`nights.json` says where each talk plays (ward beats, evenings, the phone)
+and lists the endless scenes from Day 30: one every five to eight days
+(seeded), the first in the list whose `if` holds and whose `after` scenes
+are `days` old, each once. Intimacy is never shown: a card says what
+happened. `tests/unit/test_after_hours.gd` checks both sides are whole.
+
 Patient cases live in `story/cases.json`. A history case (the default
 `kind`) has the patient, who plays them, how many questions you get, and each
 question with its answer, the fact it adds to the notes, its weight (`key`,
@@ -714,6 +765,27 @@ holds them to everything but the likeness (they are a different voice from
 the Kokoro sample), and never retakes one: a failure is listed for a person
 to listen to. The About screen credits ElevenLabs.
 
+**One take for back-to-back lines.** When one character says two or three
+lines in a row, made one at a time they could come out as two people
+taking turns. `tools/scene_takes.py` finds every such run in `story/*.json`
+(not lines with the player's name, ElevenLabs lines, the player's own, or
+pools the game picks one line from), performs it as one passage in the
+style most of its words are directed in, and cuts it back into its lines
+at the pauses Whisper hears. Every piece goes through the checker; a run
+whose pieces don't all pass is performed again, a few times, and otherwise
+keeps its separate takes. Pieces sit in
+`tools/voice_scenes/<who>/<first 12 of the sha1 of the line>.ogg`
+(`takes.json` notes what each run was made from, so a second run only
+makes runs whose words or direction changed) and `make_voices.py` plays
+them like the ElevenLabs recordings. The checker holds a piece to
+everything, likeness included; a piece that fails there is dropped and the
+line goes back to its own take.
+
+```sh
+python3 tools/scene_takes.py --list     # the runs, nothing made
+python3 tools/scene_takes.py --jobs 2   # then a full make_voices run
+```
+
 - What is said comes from `story/*.json` (every line and reply),
   `story/cases.json` (every answer and finding), `tools/task_lines.json` and
   `tools/voice_lines.json`. `tools/task_lines.gd` plays each skills lab
@@ -864,6 +936,11 @@ patient is, so the day's arrivals and their times never depend on it, and
   some arrive `late`, further along and worse (a burst appendix, cerebral
   malaria, DKA that waited two days), with their own answers, findings,
   results, start and pace.
+- How they tell it: each illness has two `versions` besides its own words
+  (the same illness and findings, other answers, and their own late answers
+  where it has a late stage). `PatientMaker.version_of` picks one from the
+  patient's name and illness, not the dice, so the rest of the day doesn't
+  move and someone who comes back tells it the same way.
 - A mix or twist (`extras` in `story/patients.json`, 40 percent of those
   that fit): warfarin, a pregnancy, years of steroids, weak kidneys, the
   drinking, a penicillin allergy. A known one is on the card in amber; a
@@ -1288,6 +1365,21 @@ godot --headless --path . -s res://tests/run_tests.gd
 Each `test_*` method in `tests/unit/` runs on a fresh instance. A test fails if
 an expectation fails, if any engine or script error is logged while it runs, or
 if its file does not load. Pass `-- --only=lobby` to run only matching files.
+
+Longer checks, run before a release:
+
+```sh
+godot --headless --path . -s res://tools/soak.gd -- 30 --lines=lines.json   # 30 minutes of career; every line said, by day
+godot --headless --path . -s res://tools/device_audit.gd -- all             # every tap and button on every device shape
+godot --headless --path . -s res://tools/name_audit.gd                      # the player's name, never the sample one
+```
+
+`lines.json` shows what comes round again: story lines should appear once.
+`device_audit.gd` plays with real mouse events at each tap's place on the
+screen and checks every button showing is on screen, clear of the notch and
+home bar, and not under a panel. Every scrolling list follows a finger from
+anywhere on it, buttons and cards included (`TouchScroll`, which watches
+every control as it joins the scene).
 
 ## Screenshots
 

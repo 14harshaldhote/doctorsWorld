@@ -363,6 +363,17 @@
 		{"say": "grace", "text": "No rockets this year. Last year Tom's rocket went into the ICU window. The patient said it was the best Diwali of his life.", "mood": "calm"},
 		{"say": "tom", "text": "He did say that. I have it in writing.", "mood": "happy", "gesture": "raise"},
 		{"say": "priya", "text": "Antakshari! Nurses against doctors. Losers wash the sweet boxes. All of them. Even the sticky ones.", "mood": "happy", "gesture": "cheer"},
+		{
+			"say": "grace",
+			"text": "House rules. Only our own songs. Last year somebody sang a film song on the hospital page, and we got a copyright notice.",
+			"mood": "focused"
+		},
+		{
+			"say": "tom",
+			"text": "It was me. It was a very polite notice. I've framed it.",
+			"mood": "happy",
+			"gesture": "shrug"
+		},
 		{"do": "game"},
 		{"do": "shot", "name": "talk"},
 		{"if": "pt_diwali_won", "then": [
@@ -436,7 +447,7 @@
 	],
 	"pt_rao": [
 		{"do": "shot", "name": "talk"},
-		{"say": "grace", "text": "Thirty-four years, and nobody has ever seen him without that pen. Tonight he's put it down. It's unsettling.", "mood": "calm"},
+		{"say": "grace", "text": "Thirty-one years, and nobody has ever seen him without that pen. Tonight he's put it down. It's unsettling.", "mood": "calm"},
 		{"say": "rao", "text": "Please. No speeches. I hate speeches. Especially ones about me.", "mood": "calm", "gesture": "open_hands"},
 		{"say": "iyer", "text": "Which is why the new Head of Department is giving one. Go on. You've been volunteered. By me.", "mood": "happy"},
 		{"do": "game"},
@@ -479,7 +490,7 @@
 	"pt_antakshari_night": [
 		{"do": "shot", "name": "talk"},
 		{"say": "priya", "text": "Antakshari night! Nurses against doctors. We're unbeaten since Diwali. Mostly. Shh.", "mood": "happy", "gesture": "cheer"},
-		{"say": "grace", "text": "Same rules. No repeats, no humming, and no pretending a song exists when it doesn't, Dr. Qureshi.", "mood": "focused"},
+		{"say": "grace", "text": "Same rules. Our own songs only, no repeats, no humming, and no pretending a song exists when it doesn't, Dr. Qureshi.", "mood": "focused"},
 		{"say": "zoya", "text": "It existed. In my heart.", "mood": "calm"},
 		{"do": "game"},
 		{"do": "shot", "name": "talk"},

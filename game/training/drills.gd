@@ -80,9 +80,22 @@ static func trainer_of(station: String) -> String:
 	return str(TrainingTask.TRAINERS.get(station, "iyer"))
 
 
-## What the trainer says as the drill's card opens (story/facts.json).
-static func opener(station: String) -> String:
+## What the trainer says as the drill's card opens before a day
+## (story/facts.json). Each trainer has one opener for each drill they run,
+## said in turn, so none is heard twice; "" if they run out.
+static func opener(station: String, day: int) -> String:
 	var openers: Variant = StoryBook.chapter("facts").get("openers", {})
 	if typeof(openers) != TYPE_DICTIONARY:
 		return ""
-	return str(openers.get(trainer_of(station), openers.get("iyer", "")))
+	var told: Variant = openers.get(trainer_of(station), [])
+	var turn := trainer_turn(day)
+	return str(told[turn]) if told is Array and turn < (told as Array).size() else ""
+
+
+## How many drills the trainer of the drill before a day has already run.
+static func trainer_turn(day: int) -> int:
+	var trainer := trainer_of(before_day(day))
+	var turn := 0
+	for earlier in range(FIRST_BEFORE, day):
+		turn += int(trainer_of(before_day(earlier)) == trainer)
+	return turn

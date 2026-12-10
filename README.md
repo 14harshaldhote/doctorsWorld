@@ -349,7 +349,8 @@ much of your life to give it.
   a cheque, cameras at the door, a family with a lawyer's card. Your answers
   move three numbers (staff, money, and whether the town trusts you), and
   every fifth day the board reads them back to you, slowly.
-- Fourteen kinds of hard call, and none comes back inside a week: somebody
+- Fourteen kinds of hard call, and you'll see every one before any comes
+  back: somebody
   important wants to skip the queue, the antivenom runs out in snake season,
   a resident falls asleep at a red light, the scanner dies, the television
   wants a hero, and Dr. Kapoor drops by with a proposal and a smile.
@@ -387,6 +388,32 @@ much of your life to give it.
   operated on them, the interns get them in the simulator. Forever.
 - Every day ends on a card with your winning run, how close the next review
   or board report is, and a line about tomorrow, which is usually worse.
+- Nobody says the same thing twice. Not Dr. Iyer at rounds, not Mrs. Rajan
+  at the board, not Mani at the counter. Once a line has been said to you,
+  it has been said; the people around you find something new to complain
+  about or they keep quiet, which in a hospital counts as a miracle. Even
+  the patients vary: every illness can be told three different ways, so the
+  fifth kidney stone of the week doesn't recite the first one's speech.
+  The second time two Ramesh Kumars turn up, Grace has a new opinion about
+  it; the fifth time, she has run out of opinions and just says "Correct."
+  Instrument calls and swab counts do repeat. Tom will not stop counting
+  swabs for your entertainment, and you wouldn't want him to.
+
+### After hours (17+)
+
+- From Day 9, the hospital has a night side, and it is not a rom-com. Tell
+  the game whether your doctor is a man or a woman, once, and a colleague of
+  the other sex starts building up to asking you for something casual. A
+  night nurse of your own sex falls for you more quietly. What you answer
+  decides who you become: the fling, the engagement, the side room with the
+  door that doesn't lock, the wedding eve.
+- There's a consultant who uses people, a pharma rep who trades in more than
+  samples, a radiologist with a secret, a junior who asks the Chief the same
+  question you once had to answer, and a gossip page called Riverside
+  Confessions that knows everything and is run by the least likely person in
+  the building. It keeps coming back long after Day 28, because so does real
+  life. Nothing explicit is shown; a card says what happened, and the
+  consequences say the rest.
 
 ### Casualty, the clock, and the wall
 

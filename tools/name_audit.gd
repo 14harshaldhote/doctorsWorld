@@ -58,6 +58,7 @@ func _new_career() -> void:
 	naming.name_field.text = PLAYER_NAME
 	naming._on_name_changed(naming.name_field.text)
 	naming._on_form_picked(PLAYER_FORM)
+	naming._on_gender_picked("man")
 	naming._on_next()
 	(_main.screen as AvatarCreator)._pick("hair_style", 3)
 	(_main.screen as AvatarCreator)._on_done()

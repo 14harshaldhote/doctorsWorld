@@ -69,10 +69,12 @@ func _ready() -> void:
 	_scroll.add_child(_body)
 	trainer = Drills.trainer_of(station)
 	_body.add_child(UiKit.kicker(str(NAMES.get(trainer, "Dr. Iyer")), 11))
-	var opener := UiKit.label("“%s”" % Drills.opener(station), 14, UiKit.TEXT)
+	var said := Drills.opener(station, day)
+	var opener := UiKit.label("“%s”" % said, 14, UiKit.TEXT)
 	opener.name = "Opener"
 	opener.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	opener.custom_minimum_size.x = UiKit.px(530)
+	opener.visible = not said.is_empty()
 	_body.add_child(opener)
 	var fact_box := UiKit.panel(Color(1, 1, 1, 0.06), 14, Vector2(14, 10))
 	fact_box.name = "Fact"
@@ -115,7 +117,11 @@ func _ready() -> void:
 
 ## The trainer says the opener, then tells the story.
 func _read_aloud() -> void:
-	line = Speech.say(Drills.opener(station), trainer, Callable(), Callable(), _on_opener_done)
+	var said := Drills.opener(station, day)
+	if said.is_empty():
+		_on_opener_done()
+		return
+	line = Speech.say(said, trainer, Callable(), Callable(), _on_opener_done)
 
 
 func _on_opener_done() -> void:
@@ -163,6 +169,10 @@ func _answer(start: bool) -> void:
 		Speech.stop_line(line)
 		line = 0
 	Sfx.play(get_parent(), "tap", -8.0)
+	# Gone at once, so the first tap on the station isn't caught by the card
+	# on its way out.
+	visible = false
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if start:
 		start_pressed.emit()
 	else:

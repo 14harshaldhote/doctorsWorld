@@ -73,6 +73,11 @@ TIMINGS_FILE = os.path.join(os.path.expanduser("~"), ".cache", "doctorsworld", "
 # Lines recorded with ElevenLabs (tools/voice_eleven/<who>/<first 12 of the
 # sha1 of the line as written>.ogg): played instead of the acting voice's.
 ELEVEN = os.path.join(ROOT, "tools", "voice_eleven")
+# Lines a character says back to back, performed as one take and cut into
+# its lines (tools/scene_takes.py; tools/voice_scenes/<who>/<first 12 of the
+# sha1 of the line as written>.ogg): played instead of the line's own take,
+# so the run sounds like one breath, not two people taking turns.
+SCENES = os.path.join(ROOT, "tools", "voice_scenes")
 MADE_FILE = os.path.join(os.path.expanduser("~"), ".cache", "doctorsworld", "voice_made.jsonl")
 
 # --- The cast's voices -------------------------------------------------------
@@ -157,6 +162,29 @@ VOICES = {
     "girl": {"mix": {"af_sky": 0.5, "hf_alpha": 0.5}, "speed": 1.06, "child": True},
     # Stage 27: Dr. Varun Khanna, the batchmate at CarePlus, in person at last.
     "varun": {"mix": {"hm_psi": 0.5, "am_echo": 0.3, "am_fenrir": 0.2}, "speed": 1.07},
+    # After hours (story/after_hours.json): each person chosen for who they are.
+    # Rhea: quick, sharp, warm under it. Aditya: dry, easy charm.
+    "rhea": {"mix": {"af_kore": 0.4, "hf_alpha": 0.35, "af_nicole": 0.25}, "speed": 1.05},
+    "aditya": {"mix": {"hm_psi": 0.45, "am_michael": 0.3, "bm_lewis": 0.25}, "speed": 1.03},
+    # The night nurses: soft, a little nervous, wry when safe.
+    "neil": {"mix": {"hm_omega": 0.45, "am_eric": 0.3, "am_puck": 0.25}, "speed": 1.0},
+    "tanya": {"mix": {"hf_alpha": 0.5, "af_river": 0.3, "af_sky": 0.2}, "speed": 1.0},
+    # Grover: smooth, older, very sure of himself.
+    "grover": {"mix": {"hm_omega": 0.35, "bm_fable": 0.4, "am_onyx": 0.25}, "speed": 0.93},
+    # Mr. Lobo: an old Goan stenographer, dry and gravelly.
+    "lobo": {"mix": {"hm_omega": 0.45, "bm_lewis": 0.3, "am_santa": 0.25}, "speed": 0.92},
+    # The spouses: calm, hurt, controlled.
+    "karan": {"mix": {"hm_psi": 0.5, "am_liam": 0.25, "bm_george": 0.25}, "speed": 0.97},
+    "ishita": {"mix": {"hf_alpha": 0.5, "bf_emma": 0.25, "af_sarah": 0.25}, "speed": 0.97},
+    # The medical reps: bright sales voices that tire.
+    "ritika": {"mix": {"hf_beta": 0.5, "af_jessica": 0.3, "af_nova": 0.2}, "speed": 1.07},
+    "nikhil": {"mix": {"hm_omega": 0.45, "am_fenrir": 0.3, "am_liam": 0.25}, "speed": 1.07},
+    # The junior residents: blunt, quick, tired.
+    "anika": {"mix": {"hf_beta": 0.45, "af_aoede": 0.3, "af_sky": 0.25}, "speed": 1.06},
+    "dhruv": {"mix": {"hm_psi": 0.45, "am_echo": 0.3, "am_adam": 0.25}, "speed": 1.05},
+    # The radiologists: gentle, precise, careful with words.
+    "vikas": {"mix": {"hm_omega": 0.5, "bm_daniel": 0.25, "am_michael": 0.25}, "speed": 0.96},
+    "shalini": {"mix": {"bf_lily": 0.4, "hf_alpha": 0.4, "af_alloy": 0.2}, "speed": 0.96},
     # The people casualty makes up (PatientVoices, story/patients.json): a
     # young, a middle-aged and an old voice for men and for women, a warmer
     # and a sharper one where there's room, so a temper sounds like itself.
@@ -298,9 +326,86 @@ def story_lines():
                     walk(value, phone_call)
 
     for name in sorted(os.listdir(os.path.join(ROOT, "story"))):
-        if name.endswith(".json") and name not in ("cast.json", "cases.json", "patients.json", "mistakes.json"):
+        if name.endswith(".json") and name not in ("cast.json", "cases.json", "patients.json", "mistakes.json",
+                                                   "after_hours.json", "nights.json"):
             with open(os.path.join(ROOT, "story", name)) as file:
                 walk(json.load(file), False)
+    # After hours: written once with stand-ins, recorded for each side of the
+    # story with its own people and words (game/story/after_hours.gd).
+    for side in ("man", "woman"):
+        walk(after_hours(side), False)
+    return found + antakshari_lines()
+
+
+AFTER_HOURS_IDS = ("say", "about", "with", "who", "to", "from", "chat")
+AFTER_HOURS_TEXT = ("text", "title", "sub", "page", "row", "reply", "card", "slide")
+
+
+def after_hours(side):
+    """The after-hours talks for one side ("man" or "woman"), filled in the
+    way AfterHours.resolve does it in the game."""
+    with open(os.path.join(ROOT, "story", "nights.json")) as file:
+        rules = json.load(file)
+    with open(os.path.join(ROOT, "story", "after_hours.json")) as file:
+        talks = json.load(file)
+    aliases = {alias: by_side[side] for alias, by_side in rules["aliases"].items()}
+    words = rules["tokens"][side]
+
+    def fill(text):
+        for token, word in words.items():
+            text = text.replace("{" + token + "}", word)
+        return text
+
+    def resolve(value, key=""):
+        if isinstance(value, dict):
+            made = {}
+            for name, item in value.items():
+                if name == "trust" and isinstance(item, dict):
+                    made[name] = {aliases.get(who, who): change for who, change in item.items()}
+                else:
+                    made[name] = resolve(item, name)
+            return made
+        if isinstance(value, list):
+            made = []
+            for item in value:
+                # A step for one side of the story only (AfterHours.resolve).
+                if isinstance(item, dict) and "side" in item:
+                    if item["side"] != side:
+                        continue
+                    if "then" in item and len(item) == 2:
+                        made.extend(resolve(item["then"], key))
+                        continue
+                    item = {name: inner for name, inner in item.items() if name != "side"}
+                made.append(resolve(item, key))
+            return made
+        if isinstance(value, str):
+            if key in AFTER_HOURS_IDS:
+                return aliases.get(value, value)
+            if key in AFTER_HOURS_TEXT and "{" in value:
+                return fill(value)
+        return value
+
+    return resolve(talks)
+
+
+## Who can sing for each side of Antakshari (AntakshariGame.singers).
+ANTAKSHARI_SINGERS = {"doctors": ("khan", "zoya"), "nurses": ("grace", "priya")}
+
+
+def antakshari_lines():
+    """(who, text, mood) for Antakshari: every song in the voice of everyone
+    who may sing it for its side, and everyone's jibes (story/life.json)."""
+    with open(os.path.join(ROOT, "story", "life.json")) as file:
+        data = json.load(file).get("antakshari", {})
+    found = []
+    for side, singers in ANTAKSHARI_SINGERS.items():
+        for song in data.get(side, []):
+            for who in singers:
+                found.append((who, str(song["words"]), "happy"))
+    for who, events in data.get("lines", {}).items():
+        for pool in events.values():
+            for text in pool:
+                found.append((who, str(text), ""))
     return found
 
 
@@ -384,7 +489,8 @@ def case_lines(heard):
         if case.get("kind") == "triage":
             # The nurse running the line says everything: what each casualty
             # looks like, what a check finds, and each tag as it's given.
-            for text in list(case.get("brief", {}).values()) + list(case.get("sent", {}).values()):
+            for text in list(case.get("brief", {}).values()) + list(case.get("sent", {}).values()) \
+                    + list(case.get("again", {}).values()):
                 found.append((actor, text))
             for casualty in case.get("casualties", []):
                 for key in ("looks", "walks", "stays"):
@@ -398,6 +504,7 @@ def case_lines(heard):
             staff = case.get("staff", [])
             people = case.get("patients", [])
             texts = list(case.get("brief", {}).values()) + list(case.get("signed", {}).values())
+            texts += list(case.get("again", {}).values())
             texts += ["Start again from the sickest. It can be done.", "Everyone has someone. Sign it."]
             for patient in people:
                 who = patient.get("short", "Them")
@@ -434,7 +541,8 @@ def fact_lines():
     the true stories of their stations, told in their voice."""
     with open(os.path.join(ROOT, "story", "facts.json")) as file:
         book = json.load(file)
-    found = [(who, text) for who, text in book.get("openers", {}).items()]
+    found = [(who, text) for who, told in book.get("openers", {}).items()
+             for text in ([told] if isinstance(told, str) else told)]
     for station, facts in book.get("facts", {}).items():
         found += [(TRAINERS.get(station, "iyer"), text) for text in facts]
     return found
@@ -842,6 +950,15 @@ def eleven_take(who, text, mood, lead=0.0, tail=0.0):
     return path if os.path.exists(path) else None
 
 
+def scene_take(who, text, mood, lead=0.0, tail=0.0):
+    """The piece of a back-to-back run recorded as one take, or None. Only a
+    whole story line, never a piece of one or a name."""
+    if mood is None or lead or tail:
+        return None
+    path = os.path.join(SCENES, who, hashlib.sha1(text.encode()).hexdigest()[:12] + ".ogg")
+    return path if os.path.exists(path) else None
+
+
 def eleven_digest(path):
     if path not in _eleven_digests:
         with open(path, "rb") as file:
@@ -879,7 +996,7 @@ def turbo_clip(who, text, mood, ending, whole=True):
     (spread by letters; tools/check_voices.py puts in where they really end).
     whole: a line said on its own, not a piece of one or a name."""
     import act_voice
-    recorded = eleven_take(who, text, mood)
+    recorded = eleven_take(who, text, mood) or scene_take(who, text, mood)
     if recorded:
         samples = trim(decode_take(recorded), keep=0.04)
         if "..." not in text:
@@ -905,8 +1022,11 @@ def clip_name(who, text, speed, ending, mood=None, lead=0.0, tail=0.0, whole=Tru
     if ENGINE == "turbo":
         import act_voice
         recorded = eleven_take(who, text, mood, lead, tail)
+        kind = "eleven"
+        if not recorded:
+            recorded, kind = scene_take(who, text, mood, lead, tail), "scene"
         if recorded:
-            said = ["eleven", who, eleven_digest(recorded), VOICES[who].get("phone", False), ending]
+            said = [kind, who, eleven_digest(recorded), VOICES[who].get("phone", False), ending]
             digest = hashlib.sha1(json.dumps(said).encode()).hexdigest()
             return "%s/%s.ogg" % (who.replace(".", "_"), digest[:12])
         style, say, take = turbo_plan(who, text, mood)
@@ -1139,7 +1259,11 @@ def write_jobs(jobs, keep_others=False):
             style, say, take = turbo_plan(who, text, mood)
         found[name] = {"who": who, "text": text, "say": say, "style": style, "take": take,
                        "mood": mood, "piece": mood is None or len(job) > 7}
-        if style != "eleven" and by_full_model(who, say, mood, *(job[6:8] if len(job) > 7 else ())):
+        if style != "eleven" and scene_take(who, text, mood, *(job[6:8] if len(job) > 7 else ())):
+            # Checked like the acting voice's own take (it is that voice),
+            # but a failing piece is dropped, not given another take.
+            found[name]["scene"] = os.path.relpath(scene_take(who, text, mood), ROOT)
+        elif style != "eleven" and by_full_model(who, say, mood, *(job[6:8] if len(job) > 7 else ())):
             found[name]["model"] = "full"
     os.makedirs(os.path.dirname(JOBS_FILE), exist_ok=True)
     with open(JOBS_FILE + ".tmp", "w") as file:
@@ -1246,8 +1370,28 @@ def main():
         write_jobs(jobs, keep_others=bool(only))
     print("%d clips already made, %d to make" % (len(made), len(todo)), flush=True)
     bank = [] if only else name_bank()
-    names_todo = [(args.model, who, said, ending) for _keys, said in bank for who, ending in voices
+    # A name already packed with every voice in it (the last manifest) is
+    # kept as it is: its separate recordings live only in a cache that a new
+    # computer doesn't have, and the packed file is what the game plays.
+    old_names = {}
+    if os.path.exists(os.path.join(OUT, "manifest.json")):
+        with open(os.path.join(OUT, "manifest.json")) as file:
+            old_names = json.load(file).get("names", {})
+
+    def kept_name(keys):
+        entry = old_names.get(keys[0]) if keys else None
+        if not entry or not os.path.exists(os.path.join(OUT, entry["clip"])):
+            return None
+        if any(old_names.get(key, {}).get("clip") != entry["clip"] for key in keys):
+            return None
+        if any(ending not in entry["said"].get(who, {}) for who, ending in voices):
+            return None
+        return entry
+
+    kept = {said: kept_name(keys) for keys, said in bank}
+    names_todo = [(args.model, who, said, ending) for _keys, said in bank if not kept[said] for who, ending in voices
                   if not os.path.exists(name_cache_path(who, said, ending))]
+    print("%d names kept as packed before" % sum(1 for entry in kept.values() if entry), flush=True)
     print("%d names in %d voices, %d recordings to make" % (len(bank), len(voices), len(names_todo)), flush=True)
     os.makedirs(os.path.dirname(MADE_FILE), exist_ok=True)
     # Each worker is replaced after a while: the voice model's memory creeps
@@ -1278,6 +1422,10 @@ def main():
             entry["named"] = [spec if isinstance(spec, dict) else made[clip_name(*spec[1:])] for spec in named]
         manifest["lines"].append(entry)
     for keys, said in bank:
+        if kept[said]:
+            for key in keys:
+                manifest["names"][key] = kept[said]
+            continue
         clip, found = pack_name(said, voices)
         for key in keys:
             manifest["names"][key] = {"clip": clip, "said": found}

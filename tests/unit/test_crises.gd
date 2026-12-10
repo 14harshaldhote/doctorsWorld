@@ -155,7 +155,11 @@ func test_every_line_the_coach_can_say_is_written_and_spoken_by_the_right_person
 				expect_equal(str(entry.get("say", "")), str(Crises.ACTORS[crisis_id]), "%s.%s: who says it" % [crisis_id, key])
 				expect(not ("{" in str(entry["text"])), "%s.%s: no placeholders in a coach line" % [crisis_id, key])
 		for key: String in (lines.get(crisis_id, {}) as Dictionary):
-			expect(keys.has(key), "%s.%s is used somewhere" % [crisis_id, key])
+			# Later tellings ("key~2", "brief_again") stand in for a line already heard.
+			var base := key.get_slice("~", 0)
+			expect(keys.has(base) or base == "brief_again", "%s.%s is used somewhere" % [crisis_id, key])
+			var later: Dictionary = (lines[crisis_id] as Dictionary)[key]
+			expect_equal(str(later.get("say", "")), str(Crises.ACTORS[crisis_id]), "%s.%s: who says it" % [crisis_id, key])
 	for crisis_id: String in Crises.IDS:
 		for talk: String in ["crisis_%s_arrive" % crisis_id, "crisis_%s_after" % crisis_id]:
 			expect(not StoryBook.conversation("crises", talk).is_empty(), "%s is written" % talk)
@@ -516,3 +520,49 @@ func test_the_power_cut_happens_in_theatre_and_everyone_changes_back_after() -> 
 	expect(gowned[0], "gowned in theatre")
 	expect(ward.player.outfit != "theatre", "back in ward clothes")
 	expect(ward.profile.has_flag("crisis_power_cut_done"))
+
+
+# --- Told once ----------------------------------------------------------------------------
+
+func test_a_replayed_crisis_tells_its_story_lines_afresh_then_falls_back_on_short_calls() -> void:
+	var profile := PlayerProfile.new()
+	profile.day = 10
+	var lines := Crises.lines()
+	var heard := {}
+	var briefs: Array[String] = []
+	for day in [10, 34, 58, 82, 106, 130]:
+		profile.day = day
+		var brief := Crises.line("ramesh", "brief_easy", profile)
+		briefs.append(brief)
+		expect(not brief.is_empty(), "day %d has a brief" % day)
+		expect(Crises.line("ramesh", "brief_easy", profile) == brief, "day %d: the same brief again that day" % day)
+	var short := str(lines["_again"]["grace"]["brief"]["text"])
+	expect_equal(str(briefs.slice(0, 4)), str([str(lines["ramesh"]["brief_easy"]["text"]), str(lines["ramesh"]["brief_easy~2"]["text"]),
+		str(lines["ramesh"]["brief_again"]["text"]), str(lines["ramesh"]["brief_again~2"]["text"])]), "each telling once, in order")
+	expect_equal(briefs[4], short, "then the short call-out")
+	expect_equal(briefs[5], short, "which may come back")
+	for brief: String in briefs.slice(0, 4):
+		expect(not heard.has(brief), "never twice: %s" % brief)
+		heard[brief] = true
+	# Teaching lines stay the same, and no save means the first telling.
+	expect_equal(Crises.line("ramesh", "s1_wrong", profile), str(lines["ramesh"]["s1_wrong"]["text"]), "a wrong answer still teaches")
+	expect_equal(Crises.line("ramesh", "end_all"), str(lines["ramesh"]["end_all"]["text"]), "practice: the first telling")
+
+
+func test_every_coach_has_short_calls_for_a_crisis_heard_out() -> void:
+	var lines := Crises.lines()
+	var coaches := {}
+	for crisis_id: String in Crises.ACTORS:
+		coaches[str(Crises.ACTORS[crisis_id])] = true
+	for who: String in coaches:
+		for kind: String in ["brief", "right", "end_all", "end_some", "end_none"]:
+			var entry: Variant = ((lines.get("_again", {}) as Dictionary).get(who, {}) as Dictionary).get(kind)
+			expect(entry is Dictionary and not str(entry.get("text", "")).is_empty(), "%s has a short %s" % [who, kind])
+			if entry is Dictionary:
+				expect_equal(str(entry.get("say", "")), who, "%s's short %s is theirs" % [who, kind])
+	for crisis_id: String in Crises.IDS:
+		var told := Crises.tellings(lines[crisis_id], "brief_again")
+		expect(told.size() >= 2, "%s has replay briefs" % crisis_id)
+		for key: String in (lines[crisis_id] as Dictionary):
+			if not Crises.story_kind(key).is_empty() and not "~" in key and not key.begins_with("brief_again"):
+				expect(Crises.tellings(lines[crisis_id], key).size() >= 2, "%s.%s has a second telling" % [crisis_id, key])

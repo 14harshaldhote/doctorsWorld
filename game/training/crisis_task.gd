@@ -57,11 +57,16 @@ var time_total := -1.0
 var speaker := "grace"
 ## Anything the story needs to know about how it went (flags to set).
 var outcome := {}
+## The doctor's save, when the crisis is played in the story: its lines are
+## then told once each (Crises.line). Practice and the daily case have none.
+var profile: PlayerProfile = null
 
 
 func _init(which_case: String = "ramesh", with_seed: int = 1, level: String = "easy", context: Dictionary = {}) -> void:
 	id = "crisis"
 	case_id = which_case
+	if context.get("profile") is PlayerProfile:
+		profile = context["profile"]
 	difficulty = level if URGENT_TIME.has(level) else "easy"
 	var built := Crises.build(which_case, SeededRandom.new(with_seed), difficulty, context)
 	actor = str(built.get("actor", "grace"))
@@ -75,7 +80,7 @@ func _init(which_case: String = "ramesh", with_seed: int = 1, level: String = "e
 	for step: Variant in built.get("steps", []):
 		steps.append(step as Dictionary)
 	_begin_step()
-	_say(Crises.line(case_id, "brief_" + difficulty))
+	_say(Crises.line(case_id, "brief_" + difficulty, profile))
 
 
 func title() -> String:
@@ -140,7 +145,7 @@ func toggle(item_id: String) -> void:
 	else:
 		var step := current()
 		if step.has("budget") and spent() + int((step.get("costs", {}) as Dictionary).get(item_id, 0)) > int(step["budget"]):
-			_say(Crises.line(case_id, "over_budget"), true)
+			_say(Crises.line(case_id, "over_budget", profile), true)
 			return
 		chosen.append(item_id)
 	changed.emit()
@@ -220,9 +225,9 @@ func _lock(timed_out: bool) -> void:
 		_end()
 		return
 	if not key.is_empty():
-		_say(Crises.line(case_id, key), mark < 0.999)
+		_say(Crises.line(case_id, key, profile), mark < 0.999)
 	else:
-		_say(Crises.line(case_id, "next"), false)
+		_say(Crises.line(case_id, "next", profile), false)
 	_begin_step()
 	changed.emit()
 
@@ -237,7 +242,7 @@ func _end() -> void:
 	var ending := "end_all" if right == steps.size() else ("end_some" if right > 0 else "end_none")
 	outcome["right"] = right == steps.size()
 	speaker = actor
-	_say(Crises.line(case_id, ending), ending != "end_all")
+	_say(Crises.line(case_id, ending, profile), ending != "end_all")
 	_finish()
 
 
@@ -419,7 +424,7 @@ func hint() -> String:
 		return ""
 	hints_used += 1
 	speaker = actor
-	_say(Crises.line(case_id, key))
+	_say(Crises.line(case_id, key, profile))
 	return coach
 
 

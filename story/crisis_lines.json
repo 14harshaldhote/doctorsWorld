@@ -5,17 +5,41 @@
    "say": "tom",
    "text": "Arre, the lights! Don't worry, the generator kicks in within a minute. Usually. Tell me what you need, Doctor."
   },
+  "brief_easy~2": {
+   "say": "tom",
+   "text": "Lights gone again, Doctor. The generator is thinking about it. Tell me what you need while it thinks."
+  },
   "brief_hard": {
    "say": "tom",
    "text": "Lights gone, generator coughing like a Pune rickshaw. The card's on the trolley, Doctor. Read it before you do anything brave."
+  },
+  "brief_hard~2": {
+   "say": "tom",
+   "text": "Dark again. The generator sounds like my uncle climbing stairs. Card's on the trolley. Read it first, be brave later."
   },
   "brief_extreme": {
    "say": "tom",
    "text": "Everything's dead, and the generator's diesel was 'arranged' by purchase. No hints from me today, Doctor. Your call."
   },
+  "brief_extreme~2": {
+   "say": "tom",
+   "text": "Mains off, backup off, and purchase says the new battery is 'in process'. No hints from me today, Doctor."
+  },
+  "brief_again": {
+   "say": "tom",
+   "text": "Power cut. Again. The electricity board and this theatre have a long and complicated relationship. Your call, Doctor."
+  },
+  "brief_again~2": {
+   "say": "tom",
+   "text": "Lights out. I keep a torch in one pocket and a prayer in the other now. Tell me what you need."
+  },
   "s1_right_general": {
    "say": "tom",
    "text": "Good, the bag's going and Dr. Khan is counting breaths. Now we need light, na."
+  },
+  "s1_right_general~2": {
+   "say": "tom",
+   "text": "Bag's squeezing, Dr. Khan's counting. Breathing's sorted. Now somebody find us some light."
   },
   "s1_wrong_general": {
    "say": "tom",
@@ -24,6 +48,10 @@
   "s1_right_spinal": {
    "say": "tom",
    "text": "Haan, good. Calm voice, still patient. Awake people in the dark imagine the worst. Now, light."
+  },
+  "s1_right_spinal~2": {
+   "say": "tom",
+   "text": "Good. You talked first, so the patient stayed still. Being awake in the dark is scary. Now, light."
   },
   "s1_wrong_spinal": {
    "say": "tom",
@@ -36,6 +64,10 @@
   "s2_right": {
    "say": "tom",
    "text": "Light! Not pretty, but light. Keep it steady on the wound, everybody."
+  },
+  "s2_right~2": {
+   "say": "tom",
+   "text": "Light on the wound, and nobody waving it about. It's an operation, not a wedding procession."
   },
   "s2_wrong_kit": {
    "say": "tom",
@@ -53,6 +85,10 @@
    "say": "tom",
    "text": "Hands still. Nobody moves a thing inside till the camera's back. Good."
   },
+  "s3_right_keyhole~2": {
+   "say": "tom",
+   "text": "Hands still, instruments still. No camera means no eyes, and people without eyes don't poke. Good."
+  },
   "s3_wrong_keyhole": {
    "say": "tom",
    "text": "Doctor, those instruments are inside a belly nobody can see. Moving them blind is how livers get personal. Hold still."
@@ -61,6 +97,10 @@
    "say": "tom",
    "text": "Pressure, and patience. The bleeding's slowing. My heart is not, but the bleeding is."
   },
+  "s3_right_bleeding~2": {
+   "say": "tom",
+   "text": "Firm pressure, no panic. The bleeding gave up before we did. Good."
+  },
   "s3_wrong_bleeding": {
    "say": "tom",
    "text": "Clamping in the dark catches whatever's nearby, Doctor. And the diathermy needs power. Press. Just press."
@@ -68,6 +108,10 @@
   "s3_right_closing": {
    "say": "tom",
    "text": "Good. We stop, and count again with light. Swabs love dark corners."
+  },
+  "s3_right_closing~2": {
+   "say": "tom",
+   "text": "Good. Nothing gets closed in the dark. Swabs hide, and they don't send postcards."
   },
   "s3_wrong_closing": {
    "say": "tom",
@@ -80,6 +124,10 @@
   "s4_right": {
    "say": "tom",
    "text": "Correct. The patient's numbers first. The surgeon's comfort can wait in the queue like everyone else."
+  },
+  "s4_right~2": {
+   "say": "tom",
+   "text": "Right. Whatever else happens, somebody keeps watching the patient's numbers. Everything else is decoration."
   },
   "s4_wrong_ups": {
    "say": "tom",
@@ -97,6 +145,10 @@
    "say": "tom",
    "text": "Lights back, settings checked. Now we can thank the generator. Quietly."
   },
+  "s5_right~2": {
+   "say": "tom",
+   "text": "Power's back, every setting checked twice. Machines wake up confused, same as surgeons."
+  },
   "s5_wrong": {
    "say": "tom",
    "text": "Arre, the lights came back, not the settings! Machines restart on their own ideas, Doctor. Check first."
@@ -109,13 +161,25 @@
    "say": "tom",
    "text": "Patient stable, wound clean, everyone still employed. I'm writing to the generator company. Strongly."
   },
+  "end_all~2": {
+   "say": "tom",
+   "text": "Patient fine, wound fine, and the generator has been given a strong talking-to. By me."
+  },
   "end_some": {
    "say": "tom",
    "text": "Patient's okay. Some of that was luck, Doctor, and luck doesn't come with a maintenance contract."
   },
+  "end_some~2": {
+   "say": "tom",
+   "text": "We managed. Half skill, half luck. Next time, Doctor, let's make it more skill."
+  },
   "end_none": {
    "say": "tom",
    "text": "Patient survived, thanks to Dr. Khan and God, in that order. We'll practise this in daylight, na?"
+  },
+  "end_none~2": {
+   "say": "tom",
+   "text": "Patient's alive, mostly because Dr. Khan refused to let go. We'll practise this with the lights on, na?"
   }
  },
  "ramesh": {
@@ -123,17 +187,41 @@
    "say": "grace",
    "text": "Two Ramesh Kumars, Doctor. Same age, same ward, one gallbladder between them. Check properly, please."
   },
+  "brief_easy~2": {
+   "say": "grace",
+   "text": "Another pair of Ramesh Kumars, Doctor. This city makes them in batches. One is for theatre. Find out which."
+  },
   "brief_hard": {
    "say": "grace",
    "text": "Two Ramesh Kumars, and the night staff banded them in a hurry. Somebody's band may be lying. Look closely."
+  },
+  "brief_hard~2": {
+   "say": "grace",
+   "text": "Two Ramesh Kumars again, and the night staff did the bands at four in the morning. Trust nothing that's printed."
   },
   "brief_extreme": {
    "say": "grace",
    "text": "Two Ramesh Kumars, a hurried night shift, and theatre shouting for the nine o'clock. No hints today, Doctor. Read every digit."
   },
+  "brief_extreme~2": {
+   "say": "grace",
+   "text": "Two Ramesh Kumars, both hungry, both cross, and theatre has called twice. No hints today, Doctor. Every digit."
+  },
+  "brief_again": {
+   "say": "grace",
+   "text": "Two Ramesh Kumars. Again. I asked admissions to call the next one Ramesh Kumar Number Three. They laughed. I wasn't joking."
+  },
+  "brief_again~2": {
+   "say": "grace",
+   "text": "The Ramesh Kumars are back, Doctor. Different men, same name, same chaos. Check them properly."
+  },
   "s1_right": {
    "say": "grace",
    "text": "Exactly. His own name and birthday, and the band against the slip. Not 'You're Ramesh, na?'."
+  },
+  "s1_right~2": {
+   "say": "grace",
+   "text": "Yes. He tells you his name and birthday, you read the band. A nodding patient is not an identity check."
   },
   "s1_wrong": {
    "say": "grace",
@@ -147,13 +235,25 @@
    "say": "grace",
    "text": "Correct. His birthday, his band and the slip all agree. The other Ramesh gets breakfast and an apology."
   },
+  "s2_right_clean~2": {
+   "say": "grace",
+   "text": "Correct. All three agree. The other Ramesh can stop fasting and start complaining."
+  },
   "s2_right_misprint": {
    "say": "grace",
    "text": "Well caught. His birthday matches, but his band's number is swapped. We re-band him, then theatre."
   },
+  "s2_right_misprint~2": {
+   "say": "grace",
+   "text": "Good eyes. Right man, wrong band. A new band first, theatre after."
+  },
   "s2_right_swapped": {
    "say": "grace",
    "text": "Very good. Their birthdays match each other's bands. Swapped! Nobody moves till they're re-banded."
+  },
+  "s2_right_swapped~2": {
+   "say": "grace",
+   "text": "Very good. They're wearing each other's bands. Nobody moves until they're themselves again."
   },
   "s2_wrong": {
    "say": "grace",
@@ -167,6 +267,10 @@
    "say": "grace",
    "text": "Right. Clear fluids two hours, milk and food six. You've just saved me a fight with anaesthesia."
   },
+  "s3_right~2": {
+   "say": "grace",
+   "text": "Correct. Two hours for clear fluids, six for chai and food. Anaesthesia might even be polite."
+  },
   "s3_wrong": {
    "say": "grace",
    "text": "Doctor, clear fluids are two hours. Milk, chai and food are six. Count from what he had, not from what he wishes he hadn't."
@@ -179,13 +283,25 @@
    "say": "grace",
    "text": "Right man, right band, right time. Theatre's happy. The other Ramesh is happier. He's eating poha."
   },
+  "end_all~2": {
+   "say": "grace",
+   "text": "Right man in theatre, other man eating breakfast, and both still have the organs they came in with. Lovely."
+  },
   "end_some": {
    "say": "grace",
    "text": "We got there, Doctor. Slowly. Theatre sends their love, and their schedule."
   },
+  "end_some~2": {
+   "say": "grace",
+   "text": "We got the right man, Doctor. Eventually. Theatre has opinions about 'eventually'."
+  },
   "end_none": {
    "say": "grace",
    "text": "Doctor, if I hadn't checked again, the wrong Ramesh would be losing a perfectly good gallbladder. Please."
+  },
+  "end_none~2": {
+   "say": "grace",
+   "text": "Doctor, the wrong man nearly went down to theatre. I checked again. Next time, you check first."
   }
  },
  "crowd": {
@@ -193,17 +309,41 @@
    "say": "grace",
    "text": "Twenty relatives, one corridor, and the security guard is 'on tea'. They want a doctor. That's you."
   },
+  "brief_easy~2": {
+   "say": "grace",
+   "text": "The corridor's full again, Doctor. One family, one loss, and a great many cousins. Security is 'nearby'. Go gently."
+  },
   "brief_hard": {
    "say": "grace",
    "text": "They're angry, Doctor, and someone's filming. Read the card. See what they're actually angry about."
+  },
+  "brief_hard~2": {
+   "say": "grace",
+   "text": "They're shouting, two phones are filming, and one uncle is a lawyer. Read the card. Find out what actually hurt them."
   },
   "brief_extreme": {
    "say": "grace",
    "text": "It's getting ugly out there. Security is 'coming'. Keep your voice low, and no hints from me today."
   },
+  "brief_extreme~2": {
+   "say": "grace",
+   "text": "The corridor is boiling, Doctor. Security is 'on the way', the way the monsoon is on the way. No hints from me today."
+  },
+  "brief_again": {
+   "say": "grace",
+   "text": "Another angry corridor, Doctor. Grief always brings a crowd. Same rules: quiet voice, right person, closed door."
+  },
+  "brief_again~2": {
+   "say": "grace",
+   "text": "A family outside, and not a calm one. You've done this before. It doesn't get easier. You just get better at it."
+  },
   "s1_right": {
    "say": "grace",
    "text": "Good. The next of kin first. The volume can wait outside."
+  },
+  "s1_right~2": {
+   "say": "grace",
+   "text": "Yes. Find the next of kin and talk to them. The rest of the family can hear it from them."
   },
   "s1_wrong": {
    "say": "grace",
@@ -217,6 +357,10 @@
    "say": "grace",
    "text": "Good. Chairs, a closed door, and I stay. Nobody gets bad news standing up."
   },
+  "s2_right~2": {
+   "say": "grace",
+   "text": "Good. A quiet room, chairs, and a nurse who stays. Bad news is never a corridor conversation."
+  },
   "s2_wrong": {
    "say": "grace",
    "text": "Arre, Doctor, not like that! Bad news is given sitting down, in a private room, with a nurse."
@@ -228,6 +372,10 @@
   "s3_right": {
    "say": "grace",
    "text": "That's it. You said sorry for exactly what was hurting them. Listen to how quiet it's gone."
+  },
+  "s3_right~2": {
+   "say": "grace",
+   "text": "That's it. You named what went wrong for them, and said sorry for that. Not for 'any inconvenience caused'."
   },
   "s3_wrong": {
    "say": "grace",
@@ -241,6 +389,10 @@
    "say": "grace",
    "text": "Good. Calm, out, together. Security's here now. Nobody was a hero, and everybody's fine."
   },
+  "s4_right~2": {
+   "say": "grace",
+   "text": "Good. Calm, together, out of the way. Nobody's a hero today, and nobody's hurt."
+  },
   "s4_wrong": {
    "say": "grace",
    "text": "Doctor! When something becomes a weapon, the talking is over. Out, calmly, and call one one two."
@@ -253,6 +405,10 @@
    "say": "grace",
    "text": "Gently and correctly. A road accident is a medico-legal case. Kindness is explaining that, not skipping it."
   },
+  "s5_right_accident~2": {
+   "say": "grace",
+   "text": "Correct, and kind. A road accident means a police case. Explaining it is kinder than pretending it isn't."
+  },
   "s5_wrong_accident": {
    "say": "grace",
    "text": "Doctor, a death after an accident must be reported. The police and the post-mortem are the law, not our choice."
@@ -260,6 +416,10 @@
   "s5_right_natural": {
    "say": "grace",
    "text": "Correct. A known cause gets a certificate, not a post-mortem. The corporator will find someone else to shout at."
+  },
+  "s5_right_natural~2": {
+   "say": "grace",
+   "text": "Right. A known illness gets a death certificate, not a post-mortem. One less fight for this family."
   },
   "s5_wrong_natural": {
    "say": "grace",
@@ -273,13 +433,25 @@
    "say": "grace",
    "text": "They're still crying, but they're not shouting. That's the best this room ever gets, Doctor."
   },
+  "end_all~2": {
+   "say": "grace",
+   "text": "The shouting's stopped. Now it's just grief, and grief we can sit with. Well done, Doctor."
+  },
   "end_some": {
    "say": "grace",
    "text": "It calmed down. Some of that was you, some was the chai I sent in. Let's not ask which."
   },
+  "end_some~2": {
+   "say": "grace",
+   "text": "It settled. Partly you, partly my chai, partly they ran out of breath. We'll take it."
+  },
   "end_none": {
    "say": "grace",
    "text": "Doctor, that went badly, and the video's already on three WhatsApp groups. We'll talk about this."
+  },
+  "end_none~2": {
+   "say": "grace",
+   "text": "Doctor, that went wrong, and somebody's cousin has already posted it. We'll talk. Over chai. A long chai."
   }
  },
  "donors": {
@@ -287,17 +459,41 @@
    "say": "priya",
    "text": "Five family members, all very keen, all very sure they're perfect donors. Check them, Doctor."
   },
+  "brief_easy~2": {
+   "say": "priya",
+   "text": "The whole family's here to donate, Doctor. Very loving, very loud, and nobody has read the rules. Check them."
+  },
   "brief_hard": {
    "say": "priya",
    "text": "Six donors, and every one of them says 'I'm totally healthy'. They also said the uncle doesn't drink."
+  },
+  "brief_hard~2": {
+   "say": "priya",
+   "text": "Six donors, and all of them have 'never been sick in their life'. Check them anyway, Doctor. Especially the confident ones."
   },
   "brief_extreme": {
    "say": "priya",
    "text": "Seven donors, three units needed, and a family that lies with love. No hints today, Doctor."
   },
+  "brief_extreme~2": {
+   "say": "priya",
+   "text": "Seven keen donors, three units, and a family that would lie under oath for their nani. No hints today, Doctor."
+  },
+  "brief_again": {
+   "say": "priya",
+   "text": "Blood bank's short again, and another family has arrived to save the day. Bless them. Now check every one, Doctor."
+  },
+  "brief_again~2": {
+   "say": "priya",
+   "text": "Donors at the desk, Doctor. All volunteers, all 'perfectly healthy', at least according to themselves."
+  },
   "s1_right": {
    "say": "priya",
    "text": "Every unit compatible and safe. The blood bank is impressed, and they're never impressed."
+  },
+  "s1_right~2": {
+   "say": "priya",
+   "text": "Every donor safe, every unit a match. Even the blood bank lady nodded. She doesn't nod."
   },
   "s1_wrong": {
    "say": "priya",
@@ -311,6 +507,10 @@
    "say": "priya",
    "text": "Two of us, at the bed, against the band. Boring and correct, the best kind of correct."
   },
+  "s2_right~2": {
+   "say": "priya",
+   "text": "Two of us, at the bedside, band against bag. Slow, boring, and nobody dies of it. Perfect."
+  },
   "s2_wrong": {
    "say": "priya",
    "text": "Doctor, a name on the bag isn't enough. Two people check it at the bed, against the band. Every time."
@@ -323,13 +523,25 @@
    "say": "priya",
    "text": "Blood's running, the patient's pinking up, and the uncle has been told, kindly, to stop drinking at weddings."
   },
+  "end_all~2": {
+   "say": "priya",
+   "text": "Blood's going in, colour's coming back, and the family's arguing about who gets the credit. Normal."
+  },
   "end_some": {
    "say": "priya",
    "text": "The patient's getting blood. One donor's going home very offended. He'll live."
   },
+  "end_some~2": {
+   "say": "priya",
+   "text": "The patient's got blood. One cousin was sent home and is telling everyone we insulted him."
+  },
   "end_none": {
    "say": "priya",
    "text": "Doctor, the blood bank sent half of them back. Please read the donor rules. I'll laminate them for you."
+  },
+  "end_none~2": {
+   "say": "priya",
+   "text": "Doctor, half those units came back from the blood bank. The rules are on the wall. I'll stick another copy at your eye level."
   }
  },
  "insurance": {
@@ -337,17 +549,41 @@
    "say": "malhotra",
    "text": "The TPA has returned the form. Two mistakes, they say. I say, find them before they find more."
   },
+  "brief_easy~2": {
+   "say": "malhotra",
+   "text": "The insurance form is back, Doctor. They've found mistakes. I'd like us to find them first, for once."
+  },
   "brief_hard": {
    "say": "malhotra",
    "text": "The insurer's desk has a new officer. Young, keen, reads everything. Terrible. Check every field."
+  },
+  "brief_hard~2": {
+   "say": "malhotra",
+   "text": "The TPA has hired someone thorough. I've never hated a word more. Check every field, Doctor."
   },
   "brief_extreme": {
    "say": "malhotra",
    "text": "This one reads forms with a magnifying glass, Doctor, and he dislikes hospitals. No hints. I am not a doctor."
   },
+  "brief_extreme~2": {
+   "say": "malhotra",
+   "text": "The insurer has sent their sharpest officer, and he's in a mood. No hints from me. I'm an administrator, not an astrologer."
+  },
+  "brief_again": {
+   "say": "malhotra",
+   "text": "Another claim, Doctor. Another form, and another officer who thinks hospitals write fiction. Please prove him wrong."
+  },
+  "brief_again~2": {
+   "say": "malhotra",
+   "text": "The insurance desk again. I've started keeping an antacid in the claims file. Check it, please."
+  },
   "s1_right": {
    "say": "malhotra",
    "text": "Every mismatch found. The TPA will have to invent a new reason to reject us. They will, but still."
+  },
+  "s1_right~2": {
+   "say": "malhotra",
+   "text": "Every mismatch caught. The insurer will have to be creative now. They are very creative."
   },
   "s1_wrong": {
    "say": "malhotra",
@@ -361,6 +597,10 @@
    "say": "malhotra",
    "text": "Correct. Waiting periods: the first thirty days, then the specific ones. The family hears it from us, today."
   },
+  "s2_right~2": {
+   "say": "malhotra",
+   "text": "Correct. The first thirty days, then the longer waits for particular illnesses. The family hears it from us, not from a rejection letter."
+  },
   "s2_wrong": {
    "say": "malhotra",
    "text": "Doctor, read the policy date. First thirty days, nothing except accidents. Some illnesses wait two years. And no fake accidents."
@@ -373,6 +613,10 @@
    "say": "malhotra",
    "text": "Patient first, paperwork second. The accounts department will faint, but they faint every month."
   },
+  "s3_right~2": {
+   "say": "malhotra",
+   "text": "Treatment first, forms after. Accounts will complain. Accounts complain about sunrise."
+  },
   "s3_wrong": {
    "say": "malhotra",
    "text": "Doctor, an appendix doesn't wait for approval. Operate. Approval or the bill follows. My department will cope. Somehow."
@@ -380,6 +624,10 @@
   "s3_right_hernia": {
    "say": "malhotra",
    "text": "The truth on the form, and help with the cost. Even I can't find a flaw in that, and I try."
+  },
+  "s3_right_hernia~2": {
+   "say": "malhotra",
+   "text": "An honest form, and help with the bill. I looked for a problem. Annoyingly, there isn't one."
   },
   "s3_wrong_hernia": {
    "say": "malhotra",
@@ -393,13 +641,25 @@
    "say": "malhotra",
    "text": "Claim clean, family informed, nobody committed fraud. I may put you on the billing committee. That's a threat."
   },
+  "end_all~2": {
+   "say": "malhotra",
+   "text": "A clean claim, a family that understands it, and no fraud. I may actually sleep tonight."
+  },
   "end_some": {
    "say": "malhotra",
    "text": "The claim went in. It'll come back once, as all claims do. Next time, fewer surprises, please."
   },
+  "end_some~2": {
+   "say": "malhotra",
+   "text": "The claim has gone in. It'll come back with one question, as they always do. Fewer questions next time, Doctor."
+  },
   "end_none": {
    "say": "malhotra",
    "text": "Doctor, the claim's rejected, the family is upset, and I have a headache. Please learn the policy rules."
+  },
+  "end_none~2": {
+   "say": "malhotra",
+   "text": "Rejected, Doctor. The family is upset, and I'm reading about early retirement. Please learn the policy rules."
   }
  },
  "snakebite": {
@@ -407,17 +667,41 @@
    "say": "priya",
    "text": "Snakebite, Doctor, two hours on a tempo from the village. Read the signs. The snake isn't here to ask."
   },
+  "brief_easy~2": {
+   "say": "priya",
+   "text": "Another snakebite, Doctor, two hours by tempo. Everyone has a story about the snake. Read the signs, not the stories."
+  },
   "brief_hard": {
    "say": "priya",
    "text": "Snakebite, and the village is very sure what snake it was. They're usually wrong. The signs aren't."
+  },
+  "brief_hard~2": {
+   "say": "priya",
+   "text": "Snakebite, and the whole village has a theory about the snake. Ignore the theories. Read the patient."
   },
   "brief_extreme": {
    "say": "priya",
    "text": "Snakebite, middle of the night, no senior answering. The antivenom fridge is open. No hints, Doctor. Go."
   },
+  "brief_extreme~2": {
+   "say": "priya",
+   "text": "Snakebite, late at night, and the senior's phone is 'switched off'. No hints, Doctor. The fridge is open."
+  },
+  "brief_again": {
+   "say": "priya",
+   "text": "Snakebite again. It's the season, Doctor. Snakes don't take holidays, so neither do we."
+  },
+  "brief_again~2": {
+   "say": "priya",
+   "text": "Another bite from the villages. You know the drill. The snake doesn't."
+  },
   "s1_right": {
    "say": "priya",
    "text": "Right. The signs and the clotting test together. Now, the antivenom."
+  },
+  "s1_right~2": {
+   "say": "priya",
+   "text": "Yes. The signs plus the clotting test. That's how we know, not by the size of the story."
   },
   "s1_wrong": {
    "say": "priya",
@@ -431,9 +715,17 @@
    "say": "priya",
    "text": "Ten vials, slowly, adrenaline drawn up. Snakes don't do half measures, so neither do we."
   },
+  "s2_right~2": {
+   "say": "priya",
+   "text": "Full dose, slowly, adrenaline ready just in case. Antivenom isn't something you do halfway."
+  },
   "s2_right_none": {
    "say": "priya",
    "text": "Correct. No signs of venom, no antivenom yet. We watch, and repeat the clotting test every six hours."
+  },
+  "s2_right_none~2": {
+   "say": "priya",
+   "text": "Correct. No signs of venom, so no antivenom yet. We watch, and repeat the clotting test every six hours."
   },
   "s2_wrong": {
    "say": "priya",
@@ -447,6 +739,10 @@
    "say": "priya",
    "text": "Good. First aid fixed without making it worse. The village will be told, nicely, about ropes and razors."
   },
+  "s3_right~2": {
+   "say": "priya",
+   "text": "Good. The tight rope off, carefully, nothing cut, nothing sucked. The village needs to stop watching films."
+  },
   "s3_wrong": {
    "say": "priya",
    "text": "Doctor, that makes it worse. Ropes are loosened slowly after the antivenom, cuts are cleaned, splints stay."
@@ -458,6 +754,10 @@
   "s4_right": {
    "say": "priya",
    "text": "Right call. You're thinking about the hours after, not just the minutes. That's the job."
+  },
+  "s4_right~2": {
+   "say": "priya",
+   "text": "Right call. The danger is in the next hours, not the next minutes. You're thinking ahead."
   },
   "s4_wrong": {
    "say": "priya",
@@ -471,13 +771,25 @@
    "say": "priya",
    "text": "Stable, and the family has stopped arguing about which snake it was. Mostly."
   },
+  "end_all~2": {
+   "say": "priya",
+   "text": "Stable. The family's still arguing about the snake, but now they're arguing quietly."
+  },
   "end_some": {
    "say": "priya",
    "text": "They'll be okay. Some of that was you, Doctor, and some of that was a very forgiving snake."
   },
+  "end_some~2": {
+   "say": "priya",
+   "text": "They'll be fine. Part skill, part a very lazy snake. More skill next time, na?"
+  },
   "end_none": {
    "say": "priya",
    "text": "Doctor, the registrar had to come in at four in the morning. He is not happy. Let's revise snakebite, na?"
+  },
+  "end_none~2": {
+   "say": "priya",
+   "text": "Doctor, the registrar came in at four and gave me a look. The look was meant for you. Let's revise, na?"
   }
  },
  "dengue": {
@@ -485,17 +797,41 @@
    "say": "iyer",
    "text": "Five families, two units of platelets, and every one of them has a cousin who's a doctor on WhatsApp. Decide."
   },
+  "brief_easy~2": {
+   "say": "iyer",
+   "text": "Dengue again, Doctor. Five fevers, two units of platelets, and every family has a forwarded message. Decide."
+  },
   "brief_hard": {
    "say": "iyer",
    "text": "Six patients, two units, and on most of these sheets the platelet count is the least interesting number."
+  },
+  "brief_hard~2": {
+   "say": "iyer",
+   "text": "Six patients, two units. The platelet count is shouting, and the real danger is whispering. Read the whole sheet."
   },
   "brief_extreme": {
    "say": "iyer",
    "text": "Seven patients, two units, and two of them are in trouble their families can't see. No hints today, Doctor."
   },
+  "brief_extreme~2": {
+   "say": "iyer",
+   "text": "Seven patients, two units, and somebody quiet is getting worse. No hints today, Doctor."
+  },
+  "brief_again": {
+   "say": "iyer",
+   "text": "Dengue season again. Same mosquitoes, same papaya leaves, same panic about platelets. Read them properly."
+  },
+  "brief_again~2": {
+   "say": "iyer",
+   "text": "Fever ward's full, Doctor. Every family wants platelets, and most of them don't need any. Find the ones who do."
+  },
   "s1_right": {
    "say": "iyer",
    "text": "Good. Platelets to the two who need them, fluids for the ones in danger, and home for the rest."
+  },
+  "s1_right~2": {
+   "say": "iyer",
+   "text": "Right. Platelets where they're needed, fluids where they're needed, and reassurance for everyone else."
   },
   "s1_wrong": {
    "say": "iyer",
@@ -509,6 +845,10 @@
    "say": "iyer",
    "text": "Paracetamol only, fluids, and the truth about papaya. You'll be very popular. Not."
   },
+  "s2_right~2": {
+   "say": "iyer",
+   "text": "Paracetamol, fluids, and a gentle word about papaya juice. They'll ignore the papaya part. Still correct."
+  },
   "s2_wrong": {
    "say": "iyer",
    "text": "Ibuprofen thins the blood when the platelets are already low. Paracetamol only. And papaya isn't a drip."
@@ -521,13 +861,25 @@
    "say": "iyer",
    "text": "Two units, the two right patients, and nobody in shock left on the ward. That's dengue season done properly."
   },
+  "end_all~2": {
+   "say": "iyer",
+   "text": "Platelets to the right two, and nobody in shock on the ward. That's how dengue season should look."
+  },
   "end_some": {
    "say": "iyer",
    "text": "Most of them are where they should be. Most. In dengue season, most isn't quite enough."
   },
+  "end_some~2": {
+   "say": "iyer",
+   "text": "Most of them are fine. In dengue, 'most' is how people end up in the ICU. Close, Doctor, not quite."
+  },
   "end_none": {
    "say": "iyer",
    "text": "Doctor, someone in shock waited on the ward and the platelets went to the wrong arm. Read the warning signs again."
+  },
+  "end_none~2": {
+   "say": "iyer",
+   "text": "Doctor, the platelets went to the loudest families, and the quiet one is in shock. Warning signs, tonight."
   }
  },
  "inspection": {
@@ -535,17 +887,41 @@
    "say": "grace",
    "text": "The inspectors are parking, Doctor. Thirty minutes. Safety first. The damp patch can stay damp."
   },
+  "brief_easy~2": {
+   "say": "grace",
+   "text": "The inspectors are in the lift, Doctor. Thirty minutes. Patient safety first. The paint can wait."
+  },
   "brief_hard": {
    "say": "grace",
    "text": "Thirty minutes, ten jobs, and the inspectors always open the sluice room. Always."
+  },
+  "brief_hard~2": {
+   "say": "grace",
+   "text": "Thirty minutes, ten jobs, and they'll open the sluice room first. They always open the sluice room first."
   },
   "brief_extreme": {
    "say": "grace",
    "text": "Twenty-five minutes, twelve jobs, and the lead inspector is the one who shut a hospital in Satara. No hints."
   },
+  "brief_extreme~2": {
+   "say": "grace",
+   "text": "Twenty-five minutes, twelve jobs, and the lead inspector writes reports like horror novels. No hints today."
+  },
+  "brief_again": {
+   "say": "grace",
+   "text": "The inspectors are back, Doctor. They're like dengue: they come every season, and nobody is ever ready. Choose well."
+  },
+  "brief_again~2": {
+   "say": "grace",
+   "text": "Another inspection, Doctor. Mr. Malhotra has polished his shoes. That's how I know it's serious."
+  },
   "s1_right": {
    "say": "grace",
    "text": "Everything that keeps patients safe, done honestly, and on time. I could hug you, but they're watching."
+  },
+  "s1_right~2": {
+   "say": "grace",
+   "text": "Everything that keeps people safe, done properly and in time. If they weren't watching, I'd clap."
   },
   "s1_wrong": {
    "say": "grace",
@@ -557,7 +933,11 @@
   },
   "s2_right": {
    "say": "grace",
-   "text": "Honest, with the paperwork. The inspector actually smiled. Nineteen years here, I've never seen that."
+   "text": "Honest, with the paperwork. The inspector actually smiled. Thirty-one years here, I've never seen that."
+  },
+  "s2_right~2": {
+   "say": "grace",
+   "text": "Honest, with the paperwork to prove it. The inspector smiled. I'm reporting it as an incident."
   },
   "s2_wrong": {
    "say": "grace",
@@ -575,13 +955,25 @@
    "say": "grace",
    "text": "Passed, with a remark that says 'well maintained'. I'm framing it. Next to my retirement countdown."
   },
+  "end_all~2": {
+   "say": "grace",
+   "text": "Passed. 'Well maintained', in writing. I'm photocopying it for everyone who ever complained."
+  },
   "end_some": {
    "say": "grace",
    "text": "Passed, with three remarks. Mr. Malhotra wants a meeting. Mr. Malhotra always wants a meeting."
   },
+  "end_some~2": {
+   "say": "grace",
+   "text": "Passed, with remarks. Mr. Malhotra has called a meeting about the remarks, and a meeting about that meeting."
+  },
   "end_none": {
    "say": "grace",
    "text": "We failed, Doctor. The ward's on notice. And somebody hid a BP machine. Somebody."
+  },
+  "end_none~2": {
+   "say": "grace",
+   "text": "We failed, Doctor. A notice on the board and a very long week ahead. Let's fix it properly."
   }
  },
  "quick": {
@@ -589,13 +981,29 @@
    "say": "iyer",
    "text": "Sixty seconds, Doctor. Casualty doesn't wait for you to finish your chai. Read the card, then decide."
   },
+  "brief_easy~2": {
+   "say": "iyer",
+   "text": "Sixty seconds, Doctor. The card has everything. Read first, then act."
+  },
   "brief_hard": {
    "say": "iyer",
    "text": "One minute on the clock, and the facts are hiding in the small print. Like every patient's history, na."
   },
+  "brief_hard~2": {
+   "say": "iyer",
+   "text": "A minute on the clock, and the answer is in the line you'd skip. Read every line."
+  },
+  "brief_hard~3": {
+   "say": "iyer",
+   "text": "Sixty seconds again. Patients don't come with headlines, Doctor. The detail is the diagnosis."
+  },
   "brief_extreme": {
    "say": "iyer",
    "text": "Sixty seconds, no hints, and a patient who did not read the textbook. Go."
+  },
+  "brief_extreme~2": {
+   "say": "iyer",
+   "text": "One minute, no hints, and a patient who's getting worse while you read. Go."
   },
   "right": {
    "say": "iyer",
@@ -613,13 +1021,149 @@
    "say": "iyer",
    "text": "Every answer right, inside the minute. Don't let it go to your head. Tomorrow's case is already waiting."
   },
+  "end_all~2": {
+   "say": "iyer",
+   "text": "Every answer right, in time. I'll pretend I'm not impressed. The next one's already in the queue."
+  },
+  "end_all~3": {
+   "say": "iyer",
+   "text": "All correct, inside the minute. Don't frame it. Casualty will humble you by Thursday."
+  },
   "end_some": {
    "say": "iyer",
    "text": "Some right, some not. In casualty that's called a normal Tuesday. Same time tomorrow."
   },
+  "end_some~2": {
+   "say": "iyer",
+   "text": "Some right, some wrong. The patient noticed which. Read the notes."
+  },
+  "end_some~3": {
+   "say": "iyer",
+   "text": "Half there, Doctor. In casualty, half a right answer is a whole wrong one. Read the notes tonight."
+  },
   "end_none": {
    "say": "iyer",
    "text": "Not one. I'm not angry, I'm just disappointed. Read the explanations, and come back tomorrow."
+  },
+  "end_none~2": {
+   "say": "iyer",
+   "text": "None right. It happens to everyone once. Twice is a habit. Read the explanations."
+  },
+  "end_none~3": {
+   "say": "iyer",
+   "text": "Nothing right, Doctor. Breathe, read the notes, and come back sharper."
+  }
+ },
+ "_again": {
+  "grace": {
+   "brief": {
+    "say": "grace",
+    "text": "You know this one, Doctor. Card first, then decide."
+   },
+   "right": {
+    "say": "grace",
+    "text": "Correct."
+   },
+   "end_all": {
+    "say": "grace",
+    "text": "All correct. Thank you, Doctor."
+   },
+   "end_some": {
+    "say": "grace",
+    "text": "Done. Read the notes, please."
+   },
+   "end_none": {
+    "say": "grace",
+    "text": "That went badly. The notes, Doctor. Tonight."
+   }
+  },
+  "iyer": {
+   "brief": {
+    "say": "iyer",
+    "text": "Card first, Doctor. Then decide."
+   },
+   "right": {
+    "say": "iyer",
+    "text": "Right."
+   },
+   "end_all": {
+    "say": "iyer",
+    "text": "All correct."
+   },
+   "end_some": {
+    "say": "iyer",
+    "text": "Some right. Read the notes."
+   },
+   "end_none": {
+    "say": "iyer",
+    "text": "None right. Read the notes."
+   }
+  },
+  "priya": {
+   "brief": {
+    "say": "priya",
+    "text": "Card's up, Doctor. Your call."
+   },
+   "right": {
+    "say": "priya",
+    "text": "Yes. Good."
+   },
+   "end_all": {
+    "say": "priya",
+    "text": "All done, all right."
+   },
+   "end_some": {
+    "say": "priya",
+    "text": "Done. Some of it right."
+   },
+   "end_none": {
+    "say": "priya",
+    "text": "Not good, Doctor. Read the notes."
+   }
+  },
+  "tom": {
+   "brief": {
+    "say": "tom",
+    "text": "Same drill, Doctor. Card's on the trolley."
+   },
+   "right": {
+    "say": "tom",
+    "text": "Right."
+   },
+   "end_all": {
+    "say": "tom",
+    "text": "All good, Doctor."
+   },
+   "end_some": {
+    "say": "tom",
+    "text": "We managed."
+   },
+   "end_none": {
+    "say": "tom",
+    "text": "That was rough. Read the notes."
+   }
+  },
+  "malhotra": {
+   "brief": {
+    "say": "malhotra",
+    "text": "The form, Doctor. Every field."
+   },
+   "right": {
+    "say": "malhotra",
+    "text": "Correct."
+   },
+   "end_all": {
+    "say": "malhotra",
+    "text": "Clean. Thank you."
+   },
+   "end_some": {
+    "say": "malhotra",
+    "text": "It went in. Mostly clean."
+   },
+   "end_none": {
+    "say": "malhotra",
+    "text": "Rejected. Read the rules, please."
+   }
   }
  }
 }

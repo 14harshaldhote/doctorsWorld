@@ -575,6 +575,16 @@ def main():
                 # A recording can't be retaken here: a person listens to it.
                 stuck.append((job["who"], job["text"], ["ElevenLabs recording"] + failed[name]["why"]))
                 continue
+            if job.get("scene"):
+                # A piece of a one-take run that fails here is dropped: the
+                # line goes back to its own take on the next make_voices run.
+                piece = os.path.join(make_voices.ROOT, job["scene"])
+                if os.path.exists(piece):
+                    os.unlink(piece)
+                    if os.path.exists(piece + ".import"):
+                        os.unlink(piece + ".import")
+                print("  dropped one-take piece %s: %s" % (job["who"], job["text"][:60]))
+                continue
             if int(takes.get(key, 0)) + 1 >= MAX_TAKES:
                 stuck.append((job["who"], job["text"], failed[name]["why"]))
                 continue

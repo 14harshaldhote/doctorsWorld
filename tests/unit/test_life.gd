@@ -84,12 +84,31 @@ func test_the_evenings_book_hangs_together() -> void:
 		if party.has("left"):
 			expect((Life.rule("left_cards", {}) as Dictionary).has(str(party["left"])), "leaving %s has a card" % id)
 			expect((Life.rule("pages", {}) as Dictionary).has(str(party["talk"])), "and a page")
-	var titles: Array = (Life.rule("antakshari", {}) as Dictionary).get("titles", [])
-	expect(titles.size() >= 40, "plenty of made-up songs")
+	var songs: Dictionary = Life.rule("antakshari", {})
 	var unique := {}
-	for song: String in titles:
-		unique[song] = true
-	expect_equal(unique.size(), titles.size(), "no song twice")
+	var count := 0
+	for side: String in ["doctors", "nurses"]:
+		var book: Array = songs.get(side, [])
+		expect(book.size() >= 20, "plenty of our own songs for the %s" % side)
+		var letters := {}
+		for song: Dictionary in book:
+			var song_title := str(song.get("title", ""))
+			var words := str(song.get("words", ""))
+			unique[song_title] = true
+			count += 1
+			letters[AntakshariGame.first_letter(song_title)] = true
+			expect(words.to_lower().begins_with(song_title.to_lower().split(" ")[0].replace(",", "")),
+				"%s is sung from its title" % song_title)
+			expect(words.split(" ").size() <= 26, "%s is short enough to sing in one go" % song_title)
+		expect(letters.size() >= 18, "the %s's book covers most letters" % side)
+	expect_equal(unique.size(), count, "no song twice")
+	var jibes: Dictionary = songs.get("lines", {})
+	for who: String in ["grace", "priya"]:
+		for event: String in ["wrong_letter", "repeat", "time", "doctors_sang"]:
+			expect(((jibes.get(who, {}) as Dictionary).get(event, []) as Array).size() >= 3, "%s has jibes for %s" % [who, event])
+	for who: String in ["khan", "zoya"]:
+		for event: String in ["nurses_blank", "nurses_sang"]:
+			expect(((jibes.get(who, {}) as Dictionary).get(event, []) as Array).size() >= 3, "%s has jibes for %s" % [who, event])
 	expect(StoryBook.cast().has("varun") and not StoryBook.cast()["varun"].has("trust"), "Varun is in the cast, with no trust meter")
 
 
@@ -333,24 +352,32 @@ func test_a_whole_game_of_carrom_plays_out_the_same_way_twice() -> void:
 
 func test_antakshari_offers_one_right_song_and_ties_go_to_the_nurses() -> void:
 	var data: Dictionary = Life.rule("antakshari", {})
-	var game := add_node(AntakshariGame.new("grace", 5, data)) as AntakshariGame
+	var game := add_node(AntakshariGame.new("grace", 5, data, ["iyer", "grace", "khan"])) as AntakshariGame
 	expect(game.my_turn() and game.state == "choose", "the doctors go first")
+	expect_equal(game.singers["doctors"], "khan", "Dr. Khan sings for the doctors at Diwali")
+	expect_equal(game.singers["nurses"], "grace", "and Grace for the nurses")
 	var right := 0
-	for song: String in game.options:
-		if AntakshariGame.first_letter(song) == game.letter and song not in game.sung:
+	for song: Dictionary in game.options:
+		var song_title := AntakshariGame.title_of(song)
+		if AntakshariGame.first_letter(song_title) == game.letter and song_title not in game.sung:
 			right += 1
 	expect_equal(right, 1, "one right answer among %s for %s" % [game.options, game.letter])
 	expect(game.options.size() >= 2, "and wrong ones beside it")
-	expect_equal(game.next_letter("Aankhon Mein Saline"), "E", "the next song starts with the last letter")
+	expect_equal(game.next_letter("Junior Doctor Panic", "doctors"), "C", "the next song starts with the last letter")
 	var said := []
+	var sang := []
 	game.finished.connect(func(result: String) -> void: said.append(result))
-	for frame in 3000:
+	game.singing.connect(func(who: String) -> void:
+		if not who.is_empty():
+			sang.append(who))
+	for frame in 6000:
 		game.auto_step(1.0)
 		game.tick(STEP)
 		if not said.is_empty():
 			break
 	expect_equal(said.size(), 1, "eight rounds and done")
 	expect_equal(game.scores[0], 4, "a perfect doctor sings every turn")
+	expect("khan" in sang, "somebody actually sings: %s" % [sang])
 	var mine: int = game.scores[0]
 	var theirs: int = game.scores[1]
 	expect_equal(game.result, "won" if mine > theirs else "lost", "and a tie is the nurses'")
@@ -358,7 +385,33 @@ func test_antakshari_offers_one_right_song_and_ties_go_to_the_nurses() -> void:
 	for frame in int((float(data.get("seconds", 8.0)) + 0.5) / STEP):
 		slow.tick(STEP)
 	expect_equal(slow.scores[0], 0, "too slow, no point")
-	expect(slow.state != "choose", "and the turn moves on")
+	expect_equal(slow.state, "react", "and the nurses say something about it")
+	expect(not str(slow.current.get("text", "")).is_empty(), "out loud")
+
+
+func test_antakshari_brings_back_the_songs_heard_longest_ago_last() -> void:
+	var data: Dictionary = Life.rule("antakshari", {})
+	var first := add_node(AntakshariGame.new("priya", 7, data, ["zoya", "priya"])) as AntakshariGame
+	expect_equal(first.singers["doctors"], "zoya", "Zoya sings for the doctors on Antakshari night")
+	expect_equal(first.singers["nurses"], "priya", "Priya for the nurses")
+	for frame in 6000:
+		first.auto_step(1.0)
+		first.tick(STEP)
+		if first.is_over():
+			break
+	expect(first.sung.size() >= 6, "most turns get a song")
+	var profile := PlayerProfile.new()
+	profile.note_heard("songs", first.sung)
+	var again := add_node(AntakshariGame.new("priya", 7, data, ["zoya", "priya"], profile.heard_list("songs"))) as AntakshariGame
+	for frame in 6000:
+		again.auto_step(1.0)
+		again.tick(STEP)
+		if again.is_over():
+			break
+	var repeated := again.sung.filter(func(song_title: String) -> bool: return song_title in first.sung)
+	expect(repeated.is_empty(), "the next party sings new songs, not %s" % [repeated])
+	var saved := PlayerProfile.from_dict(profile.to_dict())
+	expect_equal(saved.heard_list("songs"), first.sung, "and the career remembers what it heard")
 
 
 func test_the_dance_off_rewards_the_beat_and_not_drumming() -> void:
