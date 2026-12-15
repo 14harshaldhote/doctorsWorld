@@ -327,19 +327,27 @@ func props(things: Array, _delta: float) -> Array[LooseProp]:
 ## nothing once their lines run out). who: their cast id, or "" for someone
 ## the story has no name for.
 static func bump_line(profile: PlayerProfile, who: String) -> String:
+	return str(bump_told(profile, who)[0])
+
+
+## As bump_line(), with what to play: [toast, [line, who]] when the person
+## has a voice ("said": the named people's own lines), [toast, []] for
+## staff, patients and visitors (text only), ["", []] for nothing.
+static func bump_told(profile: PlayerProfile, who: String) -> Array:
 	if profile == null or profile.count("bump_line_day", -1) == profile.day:
-		return ""
+		return ["", []]
 	var book: Dictionary = StoryBook.chapter("physics").get("bumps", {})
 	var names: Dictionary = book.get("names", {})
-	var pool := who if book.has(who) and who not in ["names", "_about"] else bump_pool(who)
-	var line := profile.fresh_telling(who if not who.is_empty() else pool, book.get(pool, []))
+	var own := StoryBook.said_by(book.get("said", []), who) if not who.is_empty() else []
+	var pool := who if not own.is_empty() else bump_pool(who)
+	var line := profile.fresh_telling(who if not who.is_empty() else pool, own if not own.is_empty() else book.get(pool, []))
 	if line.is_empty():
-		return ""
+		return ["", []]
 	profile.set_count("bump_line_day", profile.day)
 	var name := str(names.get(pool, names.get("visitor", "")))
 	if pool == "staff":
 		name = str(StoryBook.cast().get(who, {}).get("name", name))
-	return "%s: \"%s\"" % [name, line]
+	return ["%s: \"%s\"" % [name, line], [line, who] if not own.is_empty() else []]
 
 
 ## Which lines someone bumped draws on, when they have none of their own:

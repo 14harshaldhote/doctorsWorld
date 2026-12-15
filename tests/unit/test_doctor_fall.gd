@@ -194,7 +194,7 @@ func test_what_is_said_once_each_and_only_by_who_is_there() -> void:
 	for kind: String in ["slip", "faint"]:
 		var doctor := _doctor(15)
 		var narrations: Array = book[kind]
-		var nurses: Dictionary = book[kind + "_said"]
+		var nurses: Array = book[kind + "_said"]
 		var heard := {}
 		var nurse_lines := 0
 		for index in narrations.size() + 2:
@@ -212,9 +212,13 @@ func test_what_is_said_once_each_and_only_by_who_is_there() -> void:
 				nurse_lines += 1
 				expect(text.contains("Sister Grace: ") or text.contains("Priya: "), "%s: said by the nurse: %s" % [kind, text])
 		expect(nurse_lines > 0, "%s: a nurse who's there has something to say" % kind)
-		for who: String in nurses:
-			for line: Variant in nurses[who]:
-				expect(not str(line).contains("—"), "no long dashes: %s" % line)
+		for entry: Dictionary in nurses:
+			expect(str(entry["say"]) in ["grace", "priya"], "a nurse says it: %s" % entry)
+			expect(not str(entry["text"]).contains("—"), "no long dashes: %s" % entry["text"])
+		var told := DoctorFall.told_with_voice(_doctor(15), kind, ["priya"])
+		expect_equal(str(told[1][1]), "priya", "%s: her line is played in her voice" % kind)
+		expect(str(told[0]).ends_with("Priya: \"%s\"" % told[1][0]), "%s: the words heard are the words shown" % kind)
+		expect((DoctorFall.told_with_voice(_doctor(15), kind, [])[1] as Array).is_empty(), "%s: the narration is text only" % kind)
 
 
 func test_fall_lines_suit_any_doctor() -> void:
@@ -224,11 +228,8 @@ func test_fall_lines_suit_any_doctor() -> void:
 		if pool.begins_with("_"):
 			continue
 		var lines: Array = []
-		if book[pool] is Array:
-			lines = book[pool]
-		else:
-			for who: String in book[pool]:
-				lines.append_array(book[pool][who])
+		for line: Variant in book[pool]:
+			lines.append(line["text"] if line is Dictionary else line)
 		for line: Variant in lines:
 			var text := str(line)
 			expect(not seen.has(text), "said once in the whole list: %s" % text)

@@ -92,12 +92,12 @@ func _process(delta: float) -> bool:
 			_phase = "door"
 			_clock = 0.0
 		"door":
-			_look(Ward.DOOR + Vector3(-0.9, 2.9, 2.3), Ward.DOOR + Vector3(0.45, 0.8, 0.35))
+			_look(Ward.DOOR + Vector3(0.1, 3.3, 2.6), Ward.DOOR + Vector3(0.8, 0.6, -0.1))
 			var push := _ward._door_push
 			# Most of the way out, before the door has swung far.
 			if push != null and push.share() > 0.7 and _ward.ward_door.open_share() < 0.3 and _hand() != null:
 				_gap = minf(_gap, (_hand() as Vector3).distance_to(push.target(_ward.player)))
-			if _ward.place == "ward" and _ward.ward_door.open_share() > 0.2:
+			if _ward.place == "ward" and _ward.ward_door.open_share() > 0.3:
 				_shot("11_door_push")
 			if _ward.place == "casualty":
 				_expect(_gap < 0.25, "a palm on the door's plate (%.2f m off)" % _gap)

@@ -906,8 +906,15 @@
 "Arre doctor saab, you've written it wrong. Ten milligrams, not ten grams. We knew all along.": {
 "style": "lively"
 },
+"Arre! You okay? Nod if yes. Blink twice if you want me to delete the video.": {
+"style": "lively",
+"say": "[gasp] Arre! You okay? Nod if yes. Blink twice if you want me to delete the video."
+},
 "Arre, Doctor, not like that! Bad news is given sitting down, in a private room, with a nurse.": {
 "style": "lively"
+},
+"Arre, careful. I bruise now. Age.": {
+"style": "dry"
 },
 "Arre, it's nothing, just a cut. Stitch it and let me go. Lunch rush is at twelve, and Babu can't make dal to save his life.": {
 "style": "mock"
@@ -1407,6 +1414,9 @@
 "style": "lively"
 },
 "Careful, {called}. Hope is a promise, to a mother.": {
+"style": "dry"
+},
+"Careful. I'm carrying three patients' medicines in my head and you nearly spilled them.": {
 "style": "dry"
 },
 "Carrom. Me against the Chief. If I win, I get Sunday off. If you win, I'll still ask for Sunday off.": {
@@ -2256,6 +2266,10 @@
 },
 "Dying. Right in front of me, and I was complaining about my lunch.": {
 "style": "soft"
+},
+"Easy, Doc. Save the shoulder charge for the canteen queue.": {
+"style": "lively",
+"say": "[chuckle] Easy, Doc. Save the shoulder charge for the canteen queue."
 },
 "Eat breakfast before theatre. Not optional. I fainted on a retractor once. The retractor was fine.": {
 "style": "dry"
@@ -3887,6 +3901,9 @@
 "I'll enjoy that.": {
 "style": "dry"
 },
+"I'll just go and stand somewhere else for the rest of my life.": {
+"style": "mock"
+},
 "I'll make the monitor as unkind as the real thing. Kinder would be useless.": {
 "style": "dry"
 },
@@ -4056,6 +4073,9 @@
 "I've brought the trolley myself. Nobody called. Pads on.": {
 "style": "dry"
 },
+"I've caught doctors before. Never one who skipped dinner and called it dedication.": {
+"style": "dry"
+},
 "I've filed it now. Nine days late. You told me to go home. I told myself the same thing. We were both wrong.": {
 "style": "soft"
 },
@@ -4128,6 +4148,9 @@
 "If you're on tomorrow night, eat before ten. After ten the canteen is shut and the vending machine is a liar.": {
 "style": "dry"
 },
+"If you're running, someone's dying. Is someone dying? No? Then walk.": {
+"style": "mock"
+},
 "Imran Ali, twenty-four. Fell two floors off the scaffold at the new mall site. His friends carried him in. He's very pale, Doctor.": {
 "style": "lively"
 },
@@ -4179,6 +4202,9 @@
 },
 "India lost. That's when the lump came out, I think. Coincidence?": {
 "style": "dry"
+},
+"Indicator dena, yaar. Left or right, just pick one.": {
+"style": "mock"
 },
 "Infection control found the same nurse going from the infected wound to the chemo patient. They've swabbed everybody. Twice.": {
 "style": "dry"
@@ -4407,6 +4433,9 @@
 "style": "lively"
 },
 "It's written.": {
+"style": "dry"
+},
+"Juice. Drink. No, I don't care that you're the doctor.": {
 "style": "dry"
 },
 "Junior Resident. Which means more nights. Welcome.": {
@@ -4728,6 +4757,9 @@
 "Mind the drip stand!": {
 "style": "lively"
 },
+"Mind the elbows. I need both of mine in theatre.": {
+"style": "dry"
+},
 "Mine to tell. I'll go before the tea round, while I still have the nerve.": {
 "style": "soft"
 },
@@ -4799,6 +4831,9 @@
 "style": "dry"
 },
 "Mostly Priya.": {
+"style": "dry"
+},
+"Move like that in theatre and we'll be stitching the anaesthetist.": {
 "style": "dry"
 },
 "Mr. Bansal was missed, and owned. Since then you've examined every kidney stone like it's a bomb, {called}.": {
@@ -5655,6 +5690,9 @@
 "style": "lively",
 "say": "[groan] Ohh. That's the place. That's where the knife is."
 },
+"Oho. Lane discipline, Doctor. Even autos have it.": {
+"style": "mock"
+},
 "Okay okay. Go. Save lives. Wear your sweater, the AC in hospitals is criminal.": {
 "style": "lively"
 },
@@ -5996,6 +6034,9 @@
 },
 "Pharmacy's put the antibiotic order on hold till Mr. Malhotra finds the money. He's checking under the sofa cushions.": {
 "style": "dry"
+},
+"Physio is on the second floor, Doctor. You don't have to audition here.": {
+"style": "mock"
 },
 "Pick a good vein, get the angle right, and keep your hand still. The arm's plastic. Pretend it isn't.": {
 "style": "dry"
@@ -6898,6 +6939,9 @@
 "Sixty-two kilos and a brick wall. Noted. I like a challenge. A wall is just a door that hasn't met me yet.": {
 "style": "dry"
 },
+"Slow down, Doctor. The patients aren't going anywhere, and neither am I.": {
+"style": "dry"
+},
 "Slow down. Okay. I'll pretend that didn't sting. It didn't sting.": {
 "style": "soft",
 "say": "[sigh] Slow down. Okay. I'll pretend that didn't sting. It didn't sting."
@@ -7130,6 +7174,9 @@
 "Sorry! So sorry! Doctor, people are not speed breakers.": {
 "style": "mock"
 },
+"Sorry, Doctor! I mean, you walked into me. But sorry.": {
+"style": "lively"
+},
 "Sorry, emergency! Talk later, please!": {
 "style": "lively"
 },
@@ -7139,6 +7186,9 @@
 "Sorry, sorry, one quick question. What's the Wi-Fi password? Not for me. For my mother. She's live on Facebook.": {
 "style": "dry"
 },
+"Sorry, sorry. My fault for existing in a corridor.": {
+"style": "mock"
+},
 "Sorry. Can I hide in here for one minute? My mother's calling. Fourth time tonight.": {
 "style": "lively"
 },
@@ -7147,6 +7197,10 @@
 },
 "Sorry. You didn't come up here for my problems. Why did you come up here? Don't say air. Nobody comes up here for the air. Look at it.": {
 "style": "dry"
+},
+"Spatial awareness. Add it to your list. It's a long list.": {
+"style": "dry",
+"say": "[sigh] Spatial awareness. Add it to your list. It's a long list."
 },
 "Speak normally, please. I'm not a doctor. I'm just family.": {
 "style": "dry"
@@ -7280,6 +7334,9 @@
 },
 "Sugar tablets. One in the morning. My sugar is good. Mostly. Except for the tea.": {
 "style": "dry"
+},
+"Sugar's sixty-two. You'll eat this biscuit, Doctor, and then you'll eat another one, and I will watch.": {
+"style": "soft"
 },
 "Sugar, yes. Insulin, morning and night. My wife does the injection. I can't look.": {
 "style": "dry"
@@ -7903,6 +7960,9 @@
 },
 "The corridor is boiling, Doctor. Security is 'on the way', the way the monsoon is on the way. No hints from me today.": {
 "style": "lively"
+},
+"The corridor is not a cricket pitch, Doctor. Even Mani knows that.": {
+"style": "dry"
 },
 "The corridor's full again, Doctor. One family, one loss, and a great many cousins. Security is 'nearby'. Go gently.": {
 "style": "dry"
@@ -8610,8 +8670,16 @@
 "Thirty-one years on Ward 4. The building got older, the doctors got younger, and the biscuits got smaller.": {
 "style": "dry"
 },
+"Thirty-one years on this ward and people still walk into me like I'm a pillar.": {
+"style": "dry",
+"say": "[sigh] Thirty-one years on this ward and people still walk into me like I'm a pillar."
+},
 "Thirty-one years, and nobody has ever seen him without that pen. Tonight he's put it down. It's unsettling.": {
 "style": "dry"
+},
+"Thirty-one years, and the monsoon still takes one doctor a season. This season it's you.": {
+"style": "dry",
+"say": "[sigh] Thirty-one years, and the monsoon still takes one doctor a season. This season it's you."
 },
 "Thirty-one years. Same corner. Three bus companies have gone bankrupt. My stall hasn't.": {
 "style": "dry"
@@ -9064,6 +9132,9 @@
 "Unpaid and unslept, but my parents are proud. They tell the whole colony. Loud. Very loud.": {
 "style": "lively"
 },
+"Up, Doctor. Slowly. If you break a hip on my ward, I'm the one who does the paperwork.": {
+"style": "dry"
+},
 "Vaccines. Like a child. Fine. You saved my life. I'll take the vaccines.": {
 "style": "dry"
 },
@@ -9126,6 +9197,9 @@
 "Waiting is all I do. I'm a professional now.": {
 "style": "dry"
 },
+"Walk like a surgeon, Doctor. Eyes up, elbows in, nothing hit.": {
+"style": "dry"
+},
 "Walking wounded to the gate. Everyone else, you check, you tag, you move on. Thirty seconds each.": {
 "style": "lively"
 },
@@ -9160,6 +9234,9 @@
 "style": "dry"
 },
 "Wasting your time is your job. ...Okay, that's going on my hand. Next to the other forty things.": {
+"style": "dry"
+},
+"Watch it. This coat was ironed. By someone.": {
 "style": "dry"
 },
 "Water with a rumour of dal. Not our fault.": {
@@ -9377,6 +9454,9 @@
 "Who's scrubbing? Not the new boy. The new boy holds scissors like a pen.": {
 "style": "mock"
 },
+"Whoa. Somebody had a second coffee.": {
+"style": "lively"
+},
 "Why did the surgeon take a ladder to work? Because the patient was in a critical condition. Upstairs. I'll see myself out.": {
 "style": "dry",
 "say": "Why did the surgeon take a ladder to work? Because the patient was in a critical condition. Upstairs. [chuckle] I'll see myself out."
@@ -9539,6 +9619,10 @@
 "You blamed a nine-day intern in front of the department. That's the one thing from this year I won't forget.": {
 "style": "dry"
 },
+"You bumped me and nothing fell. Honestly, that's progress.": {
+"style": "mock",
+"say": "[chuckle] You bumped me and nothing fell. Honestly, that's progress."
+},
 "You called your senior when it mattered. Kabir says that's rarer than it should be.": {
 "style": "plain"
 },
@@ -9576,6 +9660,9 @@
 "style": "lively"
 },
 "You explain it. I'll stand right here and pretend I'm not listening.": {
+"style": "dry"
+},
+"You fainted. On my ward. Eat something before you become one of my patients.": {
 "style": "dry"
 },
 "You got there, with a wobble in the middle. The interns loved the wobble. They had a theory you were a robot. Theory's dead.": {

@@ -225,16 +225,23 @@ func stop() -> void:
 ## there to say it: each narration and each line once in a career, then
 ## the falls go by without a word (and "" comes back).
 static func told(profile: PlayerProfile, fall_kind: String, who_here: Array) -> String:
+	return str(told_with_voice(profile, fall_kind, who_here)[0])
+
+
+## As told(), with what to play: [toast, [line, who]] when a nurse says
+## something (her lines are voiced; the narration is text), else
+## [toast, []].
+static func told_with_voice(profile: PlayerProfile, fall_kind: String, who_here: Array) -> Array:
 	if profile == null:
-		return ""
+		return ["", []]
 	var book: Dictionary = StoryBook.chapter("physics").get("falls", {})
 	var narration := profile.fresh_telling("fall_" + fall_kind, book.get(fall_kind, []))
 	if narration.is_empty():
-		return ""
-	var said: Dictionary = book.get(fall_kind + "_said", {})
+		return ["", []]
+	var said: Array = book.get(fall_kind + "_said", [])
 	var names: Dictionary = StoryBook.chapter("physics").get("names", {})
 	for who: String in who_here:
-		var line := profile.fresh_telling(who, said.get(who, []))
+		var line := profile.fresh_telling(who, StoryBook.said_by(said, who))
 		if not line.is_empty():
-			return "%s %s: \"%s\"" % [narration, str(names.get(who, who.capitalize())), line]
-	return narration
+			return ["%s %s: \"%s\"" % [narration, str(names.get(who, who.capitalize())), line], [line, who]]
+	return [narration, []]

@@ -250,7 +250,7 @@ func test_what_people_say_about_a_bump_once_each_and_one_a_day() -> void:
 		expect(not heard.has(line), "never the same line twice (%s)" % line)
 		heard[line] = true
 	var book: Dictionary = StoryBook.chapter("physics")["bumps"]
-	expect_equal(heard.size(), (book["grace"] as Array).size(), "every one of her lines, then quiet")
+	expect_equal(heard.size(), StoryBook.said_by(book["said"], "grace").size(), "every one of her lines, then quiet")
 	expect_equal(DoctorBody.bump_pool("salim"), "patient")
 	expect_equal(DoctorBody.bump_pool("khan"), "staff")
 	expect_equal(DoctorBody.bump_pool("sunita"), "visitor")
@@ -263,6 +263,39 @@ func test_what_people_say_about_a_bump_once_each_and_one_a_day() -> void:
 	expect(staff.begins_with("Dr. Fatima Khan: \""), "staff by name: %s" % staff)
 
 
+func test_named_people_say_their_bump_lines_aloud() -> void:
+	var doctor := _doctor(12)
+	var told := DoctorBody.bump_told(doctor, "priya")
+	expect(str(told[0]).begins_with("Priya: \""), "Priya says it (%s)" % told[0])
+	expect_equal((told[1] as Array).size(), 2, "and it's played in her voice")
+	expect_equal(str(told[1][1]), "priya")
+	expect(str(told[0]).contains(str(told[1][0])), "the words heard are the words shown")
+	doctor.day = 13
+	told = DoctorBody.bump_told(doctor, "khan")
+	expect(not str(told[0]).is_empty() and (told[1] as Array).is_empty(), "staff without lines of their own: text only")
+	doctor.day = 14
+	told = DoctorBody.bump_told(doctor, "salim")
+	expect(not str(told[0]).is_empty() and (told[1] as Array).is_empty(), "a patient: text only")
+	var book: Dictionary = StoryBook.chapter("physics")["bumps"]
+	for who: String in ["grace", "priya", "tom", "iyer", "zoya", "sethi"]:
+		expect(not StoryBook.said_by(book["said"], who).is_empty(), "%s has lines of their own" % who)
+		expect(book["names"].has(who), "and a name on the toast")
+
+
+func test_every_voiced_bump_and_fall_line_has_a_recording() -> void:
+	VoiceBank.reset()
+	GameSettings.current = GameSettings.new()
+	var physics := StoryBook.chapter("physics")
+	var lines := StoryBook.lines_in(physics["bumps"])
+	lines.append_array(StoryBook.lines_in(physics["falls"]))
+	var missing := []
+	for line: Dictionary in lines:
+		if VoiceBank.find(str(line["who"]), str(line["text"])).is_empty():
+			missing.append("%s: %s" % [line["who"], line["text"]])
+	expect(lines.size() >= 27, "the named people's lines are listed (%d)" % lines.size())
+	expect_equal(missing.size(), 0, "every one is recorded; missing e.g. %s" % [missing.slice(0, 3)])
+
+
 func test_bump_lines_suit_any_doctor_and_are_new_words() -> void:
 	var book: Dictionary = StoryBook.chapter("physics")["bumps"]
 	var seen := {}
@@ -270,7 +303,7 @@ func test_bump_lines_suit_any_doctor_and_are_new_words() -> void:
 		if pool.begins_with("_") or pool == "names":
 			continue
 		for line: Variant in book[pool]:
-			var text := str(line)
+			var text := str(line["text"]) if line is Dictionary else str(line)
 			expect(not seen.has(text), "said once in the whole list: %s" % text)
 			seen[text] = true
 			var lower := " " + text.to_lower() + " "

@@ -253,7 +253,7 @@
 		]
 	},
 	"bumps": {
-		"_about": "Physics for your doctor, step 1: shoulders touch when the doctor squeezes past someone on the ward or in casualty (DoctorBody). They step back, turn and look. Now and then (at most one a day) they say something: each line once in a career, then the bumps go by without a word. Text only, never voiced. Lines are said to a doctor who may be a man or a woman.",
+		"_about": "Physics for your doctor, step 1: shoulders touch when the doctor squeezes past someone on the ward or in casualty (DoctorBody). They step back, turn and look. Now and then (at most one a day) they say something: each line once in a career, then the bumps go by without a word. \"said\" holds the named people's own lines, voiced; staff, patients and visitors draw on their pools, text only. Lines are said to a doctor who may be a man or a woman.",
 		"names": {
 			"grace": "Sister Grace",
 			"priya": "Priya",
@@ -264,36 +264,83 @@
 			"patient": "A patient",
 			"visitor": "A visitor"
 		},
-		"grace": [
-			"Slow down, Doctor. The patients aren't going anywhere, and neither am I.",
-			"Thirty-one years on this ward and people still walk into me like I'm a pillar.",
-			"Arre, careful. I bruise now. Age.",
-			"If you're running, someone's dying. Is someone dying? No? Then walk.",
-			"The corridor is not a cricket pitch, Doctor. Even Mani knows that."
-		],
-		"priya": [
-			"Oho. Lane discipline, Doctor. Even autos have it.",
-			"Indicator dena, yaar. Left or right, just pick one.",
-			"Sorry, sorry. My fault for existing in a corridor.",
-			"Careful. I'm carrying three patients' medicines in my head and you nearly spilled them.",
-			"You bumped me and nothing fell. Honestly, that's progress."
-		],
-		"tom": [
-			"Easy, Doc. Save the shoulder charge for the canteen queue.",
-			"Mind the elbows. I need both of mine in theatre.",
-			"Whoa. Somebody had a second coffee."
-		],
-		"iyer": [
-			"Walk like a surgeon, Doctor. Eyes up, elbows in, nothing hit.",
-			"Move like that in theatre and we'll be stitching the anaesthetist.",
-			"Spatial awareness. Add it to your list. It's a long list."
-		],
-		"zoya": [
-			"Sorry, Doctor! I mean, you walked into me. But sorry.",
-			"I'll just go and stand somewhere else for the rest of my life."
-		],
-		"sethi": [
-			"Watch it. This coat was ironed. By someone."
+		"said": [
+			{
+				"say": "grace",
+				"text": "Slow down, Doctor. The patients aren't going anywhere, and neither am I."
+			},
+			{
+				"say": "grace",
+				"text": "Thirty-one years on this ward and people still walk into me like I'm a pillar."
+			},
+			{
+				"say": "grace",
+				"text": "Arre, careful. I bruise now. Age."
+			},
+			{
+				"say": "grace",
+				"text": "If you're running, someone's dying. Is someone dying? No? Then walk."
+			},
+			{
+				"say": "grace",
+				"text": "The corridor is not a cricket pitch, Doctor. Even Mani knows that."
+			},
+			{
+				"say": "priya",
+				"text": "Oho. Lane discipline, Doctor. Even autos have it."
+			},
+			{
+				"say": "priya",
+				"text": "Indicator dena, yaar. Left or right, just pick one."
+			},
+			{
+				"say": "priya",
+				"text": "Sorry, sorry. My fault for existing in a corridor."
+			},
+			{
+				"say": "priya",
+				"text": "Careful. I'm carrying three patients' medicines in my head and you nearly spilled them."
+			},
+			{
+				"say": "priya",
+				"text": "You bumped me and nothing fell. Honestly, that's progress."
+			},
+			{
+				"say": "tom",
+				"text": "Easy, Doc. Save the shoulder charge for the canteen queue."
+			},
+			{
+				"say": "tom",
+				"text": "Mind the elbows. I need both of mine in theatre."
+			},
+			{
+				"say": "tom",
+				"text": "Whoa. Somebody had a second coffee."
+			},
+			{
+				"say": "iyer",
+				"text": "Walk like a surgeon, Doctor. Eyes up, elbows in, nothing hit."
+			},
+			{
+				"say": "iyer",
+				"text": "Move like that in theatre and we'll be stitching the anaesthetist."
+			},
+			{
+				"say": "iyer",
+				"text": "Spatial awareness. Add it to your list. It's a long list."
+			},
+			{
+				"say": "zoya",
+				"text": "Sorry, Doctor! I mean, you walked into me. But sorry."
+			},
+			{
+				"say": "zoya",
+				"text": "I'll just go and stand somewhere else for the rest of my life."
+			},
+			{
+				"say": "sethi",
+				"text": "Watch it. This coat was ironed. By someone."
+			}
 		],
 		"staff": [
 			"Sorry, Doctor. The ward is narrower than it looks.",
@@ -315,7 +362,7 @@
 		]
 	},
 	"falls": {
-		"_about": "Physics for your doctor, step 3: the doctor goes down. A wet floor takes the feet of a doctor far too tired to catch it (slip), or, very rarely, a doctor who skipped dinner after a terrible night faints (faint). At most one fall a day. Each narration once in a career, then a nurse who is there may add a line (each once); when they run out the falls go by without a word. Text only, never voiced. Said to a doctor who may be a man or a woman.",
+		"_about": "Physics for your doctor, step 3: the doctor goes down. A wet floor takes the feet of a doctor far too tired to catch it (slip), or, very rarely, a doctor who skipped dinner after a terrible night faints (faint). At most one fall a day. Each narration once in a career (text), then a nurse who is there may add a line (each once, voiced); when they run out the falls go by without a word. Said to a doctor who may be a man or a woman.",
 		"slip": [
 			"The floor wins. You land flat on your back in the puddle, staring at the ceiling fan. It is also not working.",
 			"Feet up, everything else down. The wet floor sign watches you from where you didn't read it.",
@@ -323,32 +370,48 @@
 			"Flat on the wet floor. Somewhere a ward boy is already describing it on the staff group.",
 			"Down you go. Nothing broken. Your dignity is under observation."
 		],
-		"slip_said": {
-			"grace": [
-				"Up, Doctor. Slowly. If you break a hip on my ward, I'm the one who does the paperwork.",
-				"Thirty-one years, and the monsoon still takes one doctor a season. This season it's you."
-			],
-			"priya": [
-				"Arre! You okay? Nod if yes. Blink twice if you want me to delete the video.",
-				"Physio is on the second floor, Doctor. You don't have to audition here."
-			]
-		},
+		"slip_said": [
+			{
+				"say": "grace",
+				"text": "Up, Doctor. Slowly. If you break a hip on my ward, I'm the one who does the paperwork."
+			},
+			{
+				"say": "grace",
+				"text": "Thirty-one years, and the monsoon still takes one doctor a season. This season it's you."
+			},
+			{
+				"say": "priya",
+				"text": "Arre! You okay? Nod if yes. Blink twice if you want me to delete the video."
+			},
+			{
+				"say": "priya",
+				"text": "Physio is on the second floor, Doctor. You don't have to audition here."
+			}
+		],
 		"faint": [
 			"The ward tilts, goes grey, and leaves without you. You come round on the floor with your legs up on a chair.",
 			"One moment you're walking. The next, the ceiling is very interesting and someone is counting your pulse.",
 			"No dinner, no sleep, and now no floor under you. Your body has made its point.",
 			"Everything goes quiet and far away. Then the floor, cold and close, and a glucometer beeping at you."
 		],
-		"faint_said": {
-			"grace": [
-				"Sugar's sixty-two. You'll eat this biscuit, Doctor, and then you'll eat another one, and I will watch.",
-				"I've caught doctors before. Never one who skipped dinner and called it dedication."
-			],
-			"priya": [
-				"You fainted. On my ward. In front of a patient's family. Eat something before you become one of my patients.",
-				"Juice. Drink. No, I don't care that you're the doctor."
-			]
-		}
+		"faint_said": [
+			{
+				"say": "grace",
+				"text": "Sugar's sixty-two. You'll eat this biscuit, Doctor, and then you'll eat another one, and I will watch."
+			},
+			{
+				"say": "grace",
+				"text": "I've caught doctors before. Never one who skipped dinner and called it dedication."
+			},
+			{
+				"say": "priya",
+				"text": "You fainted. On my ward. Eat something before you become one of my patients."
+			},
+			{
+				"say": "priya",
+				"text": "Juice. Drink. No, I don't care that you're the doctor."
+			}
+		]
 	},
 	"hands": {
 		"_about": "Physics for your doctor, step 4: hands on things. When a wet floor takes the feet and a hand grabs a bed's frame or the nurses' station and that saves a fall, one of these is told (each once in a career, then the rains' own slip lines). Text only, never voiced. Said to a doctor who may be a man or a woman.",

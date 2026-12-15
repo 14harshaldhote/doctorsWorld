@@ -2743,9 +2743,9 @@ func _tick_body(delta: float) -> void:
 	if not bumped.is_empty():
 		profile.add_count("bumps", 1)
 	if not bumped.is_empty() and mode == "walk" and place in ["ward", "casualty"]:
-		var line := DoctorBody.bump_line(profile, _id_of(bumped[0]))
-		if not line.is_empty():
-			_queue_toast(line, 1, false)
+		var told := DoctorBody.bump_told(profile, _id_of(bumped[0]))
+		if not str(told[0]).is_empty():
+			_queue_toast(str(told[0]), 1, false, told[1])
 	var things: Array = (casualty.floor_props if below else floor_props).duplicate()
 	if door_crowd != null:
 		for thing in door_crowd.props:
@@ -3059,9 +3059,9 @@ func _fall_landed(kind: String) -> void:
 		for nurse: String in ["grace", "priya"]:
 			if present(nurse):
 				who_here.append(nurse)
-	var text := DoctorFall.told(profile, kind, who_here)
-	if not text.is_empty():
-		_queue_toast(text, 3, false)
+	var told := DoctorFall.told_with_voice(profile, kind, who_here)
+	if not str(told[0]).is_empty():
+		_queue_toast(str(told[0]), 3, false, told[1])
 		_toast_in = minf(_toast_in, 0.4)
 
 

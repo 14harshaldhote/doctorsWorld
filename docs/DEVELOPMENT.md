@@ -1518,7 +1518,9 @@ The player's doctor has a body of their own (1.25.0). Two layers:
 - **People and loose things.** `people()` bumps someone within `BUMP_GAP`
   at `BUMP_SPEED` or more (they step back, turn and look; the doctor's
   stride checks); at most one line a day from `story/physics.json` "bumps",
-  each once a career, text only. Floor props (`LooseProp`: the drip stands
+  each once a career. The named people's own lines ("said": Grace, Priya,
+  Tom, Dr. Iyer, Zoya, Dr. Sethi) are voiced (`bump_told()` hands the toast
+  its clip); staff, patients and visitors draw on text-only pools. Floor props (`LooseProp`: the drip stands
   by the nurses' station and casualty's middle curtain, the crowd's dustbin)
   are pushed every physics frame they're touched (`push()`, matching the
   doctor's speed at hip height, with drag). Still and leaning past
@@ -1570,8 +1572,8 @@ the fallen pose into a kneel on one knee (`KNEEL`) and then into standing.
 The joints' own scales are kept (the head is drawn bigger than life). The
 story's timers wait while a fall is under way. `stop()` hands the doctor
 back at once, standing (a new day calls it). Lines: `story/physics.json`
-"falls", a narration once a career, then a line from Grace or Priya if
-they're on the ward; text only.
+"falls", a narration once a career (text), then a line from Grace or
+Priya if they're on the ward (voiced; `told_with_voice()`).
 
 Checks: `tests/unit/test_doctor_fall.gd` and `tools/fall_look.gd OUT`
 (a slip, getting up, standing, then a faint the next day).

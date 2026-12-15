@@ -70,6 +70,24 @@ static func spoken_lines() -> Array[Dictionary]:
 	return lines
 
 
+## Every {"say", "text"} line in some piece of a rule book, as {who, text}
+## (for the voices; e.g. lines_in(chapter("physics")["bumps"])).
+static func lines_in(item: Variant) -> Array[Dictionary]:
+	var lines: Array[Dictionary] = []
+	_collect_lines(item, lines)
+	return lines
+
+
+## The words of the lines one person says in a list of {"say", "text"}
+## entries.
+static func said_by(entries: Array, who: String) -> Array:
+	var found := []
+	for entry: Variant in entries:
+		if entry is Dictionary and str((entry as Dictionary).get("say", "")) == who:
+			found.append(str(entry.get("text", "")))
+	return found
+
+
 static func _collect_lines(item: Variant, lines: Array[Dictionary]) -> void:
 	if item is Array:
 		for step: Variant in item:
