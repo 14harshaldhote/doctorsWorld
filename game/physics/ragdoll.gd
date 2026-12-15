@@ -63,6 +63,9 @@ var still_for := 0.0
 ## How far the chest is pushed in, 0 to 1 (CPR shows it on the torso).
 var squash := 0.0
 var _offsets := {}
+## Each joint's own scale in its parent (the head is drawn bigger than
+## life), kept while the bodies move it.
+var _own_scale := {}
 var _scale := 1.0
 var _frozen := false
 
@@ -104,6 +107,20 @@ func shove(impulse: Vector3) -> void:
 	for part: String in bodies:
 		var body: RigidBody3D = bodies[part]
 		body.apply_central_impulse(impulse * body.mass / total)
+	still_for = 0.0
+
+
+## The feet go out from under: the legs are kicked along way (newtons
+## times seconds) and the chest tips back the other way, so the body goes
+## down on its back, the way a slip on a wet floor ends.
+func trip(way: Vector3, strength: float) -> void:
+	freeze(false)
+	var flat := Vector3(way.x, 0.0, way.z).normalized() if Vector2(way.x, way.z).length() > 0.001 else Vector3.FORWARD
+	for part in ["shin_l", "shin_r"]:
+		(bodies[part] as RigidBody3D).apply_central_impulse(flat * strength * 0.22 + Vector3.UP * strength * 0.06)
+	for part in ["thigh_l", "thigh_r"]:
+		(bodies[part] as RigidBody3D).apply_central_impulse(flat * strength * 0.12)
+	(bodies["torso"] as RigidBody3D).apply_central_impulse(-flat * strength * 0.2)
 	still_for = 0.0
 
 
@@ -231,7 +248,7 @@ func _sync_rig() -> void:
 		var node := rig.joint(str(PARTS[part]["joint"]))
 		var basis := body.global_transform.basis.orthonormalized()
 		var offset: Vector3 = _offsets[part]
-		node.global_transform = Transform3D(basis * Basis.from_scale(Vector3.ONE * _scale),
+		node.global_transform = Transform3D(basis * Basis.from_scale(Vector3.ONE * _scale * float(_own_scale[part])),
 			body.global_position + basis * offset)
 		if part == "torso":
 			rig.joint("Torso").transform = Transform3D(
@@ -275,6 +292,7 @@ func _make_body(part: String) -> void:
 	add_child(body)
 	body.global_transform = Transform3D(basis, centre)
 	_offsets[part] = basis.inverse() * (joint_global.origin - centre)
+	_own_scale[part] = node.scale.x
 	bodies[part] = body
 
 

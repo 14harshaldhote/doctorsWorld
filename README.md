@@ -496,6 +496,11 @@ much of your life to give it.
   hurry, your stethoscope swings when you stop, and after three hours'
   sleep you sway on the spot like a ceiling fan on its last screw, and the
   hand you put out to steady yourself sends the files flying.
+- And sometimes you go down. Wet floor, no sleep, feet gone: flat on your
+  back, staring at a ceiling fan that also doesn't work, then up onto one
+  knee and back on your feet before anyone can find their phone. Skip
+  dinner after a night like that and, once in a long while, you faint.
+  Sister Grace will feed you biscuits and watch you eat them.
 
 ### The phone
 

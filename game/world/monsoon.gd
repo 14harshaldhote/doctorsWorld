@@ -321,6 +321,11 @@ func _knock_sign(rig: Node3D) -> void:
 		sign_knocked = true
 
 
+## Which way a slip is sliding the doctor (world, flat), for a fall.
+func slide_way() -> Vector3:
+	return Vector3(_slide.x, 0.0, _slide.y).normalized() if _slide.length() > 0.01 else Vector3.ZERO
+
+
 ## The sign went over this frame (the ward says something, once).
 func take_sign_knock() -> bool:
 	var was := sign_knocked

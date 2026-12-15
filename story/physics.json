@@ -313,5 +313,41 @@
 			"Doctor, at least say sorry. My mother is watching.",
 			"This is a hospital, Doctor, not a railway platform at rush hour."
 		]
+	},
+	"falls": {
+		"_about": "Physics for your doctor, step 3: the doctor goes down. A wet floor takes the feet of a doctor far too tired to catch it (slip), or, very rarely, a doctor who skipped dinner after a terrible night faints (faint). At most one fall a day. Each narration once in a career, then a nurse who is there may add a line (each once); when they run out the falls go by without a word. Text only, never voiced. Said to a doctor who may be a man or a woman.",
+		"slip": [
+			"The floor wins. You land flat on your back in the puddle, staring at the ceiling fan. It is also not working.",
+			"Feet up, everything else down. The wet floor sign watches you from where you didn't read it.",
+			"You go down like a wicket in the last over. Slowly, then all at once.",
+			"Flat on the wet floor. Somewhere a ward boy is already describing it on the staff group.",
+			"Down you go. Nothing broken. Your dignity is under observation."
+		],
+		"slip_said": {
+			"grace": [
+				"Up, Doctor. Slowly. If you break a hip on my ward, I'm the one who does the paperwork.",
+				"Thirty-one years, and the monsoon still takes one doctor a season. This season it's you."
+			],
+			"priya": [
+				"Arre! You okay? Nod if yes. Blink twice if you want me to delete the video.",
+				"Physio is on the second floor, Doctor. You don't have to audition here."
+			]
+		},
+		"faint": [
+			"The ward tilts, goes grey, and leaves without you. You come round on the floor with your legs up on a chair.",
+			"One moment you're walking. The next, the ceiling is very interesting and someone is counting your pulse.",
+			"No dinner, no sleep, and now no floor under you. Your body has made its point.",
+			"Everything goes quiet and far away. Then the floor, cold and close, and a glucometer beeping at you."
+		],
+		"faint_said": {
+			"grace": [
+				"Sugar's sixty-two. You'll eat this biscuit, Doctor, and then you'll eat another one, and I will watch.",
+				"I've caught doctors before. Never one who skipped dinner and called it dedication."
+			],
+			"priya": [
+				"You fainted. On my ward. In front of a patient's family. Eat something before you become one of my patients.",
+				"Juice. Drink. No, I don't care that you're the doctor."
+			]
+		}
 	}
 }

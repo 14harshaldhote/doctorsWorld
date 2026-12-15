@@ -171,6 +171,19 @@ func _arms_out() -> void:
 		elbow.rotation.x = lerpf(elbow.rotation.x, -0.35, amount)
 
 
+## Starts afresh after something else held the body (a fall, getting up):
+## the next frame puts both feet down where the doctor stands.
+func restart() -> void:
+	_last = Vector3.INF
+	feet.ready = false
+	_was_active = false
+	_reach.clear()
+	velocity = Vector3.ZERO
+	accel = Vector3.ZERO
+	balance.reset()
+	swing.reset()
+
+
 ## Every part at rest and both feet down (a jump to a new place).
 func _settle_all() -> void:
 	velocity = Vector3.ZERO

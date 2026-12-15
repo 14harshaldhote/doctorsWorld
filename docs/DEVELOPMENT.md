@@ -1544,6 +1544,38 @@ About 0.05 ms a frame on the cloud runner. Checks:
 walk close up, a tired stumble). The weight tests pose by calling
 `rig._process()` by hand, since the test runner never draws a frame.
 
+### Falls (stage 36)
+
+The doctor can go down for real (1.26.0), at most once a day (`fall_day`),
+and only with nothing on screen: `Ward._fall()` refuses during a card, a
+talk, a task, a patient panel, the phone or the menu, and away from the
+ward and casualty. Two ways down:
+
+- **A slip.** A wet-floor slip (`Monsoon`) from a doctor at `FALL_FROM`
+  tiredness or worse is a fall `FALL_CHANCE` of the time (`_fall_rng`,
+  seeded per hospital and day), pushed along `Monsoon.slide_way()`.
+  `DoctorFall` starts a ragdoll and trips it (`Ragdoll.trip()`: legs
+  forward, chest back), eyes open.
+- **A faint.** Planned each morning (`_plan_falls()`): only after a night
+  at `FAINT_FROM` tiredness with no dinner (`Life.ATE`), at least
+  `FAINT_GAP` days since the last, on `FAINT_CHANCE` of those days, after
+  `FAINT_AFTER` seconds of walking. Knees go, body folds forward, eyes
+  shut.
+
+`DoctorFall` runs on the ward's clock (`tick()`): falling (until the body
+settles, `LEAST_DOWN` to `MOST_DOWN`), lying (`LIE` per kind), then getting
+up. Getting up moves the doctor's place to where the hips lie, facing the
+feet (on the back) or the head (face down), lets the ragdoll go, and blends
+the fallen pose into a kneel on one knee (`KNEEL`) and then into standing.
+The joints' own scales are kept (the head is drawn bigger than life). The
+story's timers wait while a fall is under way. `stop()` hands the doctor
+back at once, standing (a new day calls it). Lines: `story/physics.json`
+"falls", a narration once a career, then a line from Grace or Priya if
+they're on the ward; text only.
+
+Checks: `tests/unit/test_doctor_fall.gd` and `tools/fall_look.gd OUT`
+(a slip, getting up, standing, then a faint the next day).
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

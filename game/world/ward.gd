@@ -992,6 +992,7 @@ func _begin_day() -> void:
 	_set_night(night)
 	_start_shift()
 	spills.new_day(profile.day, ShiftDay.hospital_seed(profile))
+	_plan_falls()
 	for thing in floor_props + casualty.floor_props:
 		if is_instance_valid(thing) and thing.is_inside_tree():
 			thing.put_back()
@@ -2149,15 +2150,17 @@ func update(delta: float) -> void:
 		_clear_in -= delta
 		if _clear_in <= 0.0:
 			overlay.fade("clear", 0.8)
-	if _intro_in > 0.0:
+	# The story waits while the doctor picks themselves up off the floor.
+	var falling := fall != null
+	if _intro_in > 0.0 and not falling:
 		_intro_in -= delta
 		if _intro_in <= 0.0:
 			_next_beat()
-	if _day_card_in > 0.0:
+	if _day_card_in > 0.0 and not falling:
 		_day_card_in -= delta
 		if _day_card_in <= 0.0:
 			_show_day_card()
-	if _beat_in > 0.0:
+	if _beat_in > 0.0 and not falling:
 		_beat_in -= delta
 		if _beat_in <= 0.0:
 			var current := beat()
@@ -2191,6 +2194,7 @@ func update(delta: float) -> void:
 	_update_routes(delta)
 	_settle_crowd()
 	_tick_body(delta)
+	_tick_fall(delta)
 	if mode == "code" and view == null:
 		_tick_code(delta)
 	if mode == "walk" and player.moving > 0.05:
@@ -2651,8 +2655,12 @@ func _start_rains() -> void:
 
 func _tick_rains(delta: float) -> void:
 	var walking := _routes.has("you")
-	if monsoon.tick(delta, player if place == "ward" else null, walking):
+	if monsoon.tick(delta, player if place == "ward" and fall == null else null, walking):
 		profile.add_count("monsoon_slips", 1)
+		# Far too tired to catch it: the slip is a fall (it has its own line).
+		if Life.tremor(profile) >= FALL_FROM and _fall_rng.chance(FALL_CHANCE) \
+				and _fall("slip", monsoon.slide_way() * SLIP_FALL):
+			return
 		var line := monsoon.slip_line()
 		if not line.is_empty():
 			_queue_toast(line, 3, false)
@@ -2763,6 +2771,94 @@ func _spilled(prop: LooseProp) -> void:
 	profile.add_count("spills", 1)
 	_queue_toast(str(told[0]), 3, false, told[1])
 	_toast_in = minf(_toast_in, 0.4)
+
+
+# --- The doctor goes down (physics for your doctor, step 3) -----------------------
+
+## A wet-floor slip is a fall from this tiredness (Life.tremor) on, this
+## often, with this push on the legs (newtons times seconds).
+const FALL_FROM := 0.8
+const FALL_CHANCE := 0.5
+const SLIP_FALL := 60.0
+## A faint: only after a night this bad and no dinner, at most once in
+## FAINT_GAP days, on this share of such days, after this many seconds of
+## walking (between the two), knees first with this push.
+const FAINT_FROM := 0.9
+const FAINT_GAP := 10
+const FAINT_CHANCE := 0.5
+const FAINT_AFTER := Vector2(25.0, 90.0)
+const FAINT_PUSH := 25.0
+
+## The fall under way, or null.
+var fall: DoctorFall
+## Seconds of walking left before today's faint, or -1 for none today.
+var faint_in := -1.0
+var _fall_rng := SeededRandom.new(1)
+
+
+## A new day's luck: whether the doctor faints today, and when.
+func _plan_falls() -> void:
+	if fall != null:
+		fall.stop()
+		fall.queue_free()
+		fall = null
+	_fall_rng = SeededRandom.new(absi(hash("fall|%d|%d" % [ShiftDay.hospital_seed(profile), profile.day])) % 1000003 + 1)
+	faint_in = -1.0
+	var since := profile.day - profile.count("faint_day", -FAINT_GAP)
+	if Life.tremor(profile) >= FAINT_FROM and profile.count(Life.ATE) != 1 and since >= FAINT_GAP \
+			and _fall_rng.chance(FAINT_CHANCE):
+		faint_in = _fall_rng.range_float(FAINT_AFTER.x, FAINT_AFTER.y)
+
+
+## Moves a fall on, and counts down to a faint while the doctor walks.
+func _tick_fall(delta: float) -> void:
+	if fall != null:
+		fall.tick(delta)
+		if fall.done():
+			fall.queue_free()
+			fall = null
+			if mode == "fall":
+				mode = "walk"
+		return
+	if faint_in > 0.0 and mode == "walk" and _routes.has("you") and place in ["ward", "casualty"]:
+		faint_in -= delta
+		if faint_in <= 0.0:
+			faint_in = -1.0
+			_fall("faint", player.global_transform.basis.z * FAINT_PUSH)
+
+
+## The doctor goes down, if nothing on screen needs them: never with a
+## card, a talk, a task or the phone up, and at most once a day. True if
+## the fall started.
+func _fall(kind: String, push: Vector3) -> bool:
+	if fall != null or mode != "walk" or view != null or panel != null or place not in ["ward", "casualty"]:
+		return false
+	if hud != null and (hud.menu_open() or hud.phone_open()):
+		return false
+	if profile.count("fall_day", -1) == profile.day:
+		return false
+	profile.set_count("fall_day", profile.day)
+	profile.add_count("falls", 1)
+	if kind == "faint":
+		profile.set_count("faint_day", profile.day)
+	_routes.erase("you")
+	heading = ""
+	mode = "fall"
+	fall = DoctorFall.start(player, self, kind, push)
+	fall.landed.connect(_fall_landed.bind(kind))
+	return true
+
+
+func _fall_landed(kind: String) -> void:
+	var who_here: Array = []
+	if place == "ward":
+		for nurse: String in ["grace", "priya"]:
+			if present(nurse):
+				who_here.append(nurse)
+	var text := DoctorFall.told(profile, kind, who_here)
+	if not text.is_empty():
+		_queue_toast(text, 3, false)
+		_toast_in = minf(_toast_in, 0.4)
 
 
 # --- Code blue (stage 29, physics) ------------------------------------------------
