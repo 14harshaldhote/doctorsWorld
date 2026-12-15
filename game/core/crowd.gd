@@ -248,10 +248,16 @@ static func advance(rig: AvatarRig, route: Dictionary, delta: float, everyone: A
 				route["path"] = again
 		return false
 	route["blocked"] = 0.0
+	if rig.body != null:
+		# The doctor's own body takes the step (DoctorBody): it may slide
+		# along something solid instead of going straight through.
+		var went: Vector3 = rig.body.move(Vector3(moved.x, 0.0, moved.y), delta)
+		moved = Vector2(went.x, went.z)
 	route["moved"] = moved
 	var after := me + moved
 	rig.global_position = Vector3(after.x, rig.global_position.y, after.y)
-	rig.rotation.y = lerp_angle(rig.rotation.y, atan2(moved.x, moved.y), minf(1.0, delta * 10.0))
+	if moved.length() > 0.00001:
+		rig.rotation.y = lerp_angle(rig.rotation.y, atan2(moved.x, moved.y), minf(1.0, delta * 10.0))
 	rig.moving = 1.0
 	if after.distance_to(path[0]) <= maxf(0.03, step * 0.5):
 		path.remove_at(0)

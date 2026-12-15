@@ -168,12 +168,17 @@ func _process(delta: float) -> bool:
 				_clock = 0.0
 		"tired_walks":
 			var rains := _rains()
-			if rains._slip_left > 0.0 and rains._slip_left < SLIP_LEFT_FOR_SHOT:
-				_shot("04_tired_slip")
-			if rains.slips > 0 and rains._slip_left <= 0.0:
+			var weight := _ward.body.weight
+			if rains.slips > 0:
+				_lurch = maxf(_lurch, absf(weight.balance.lean.y))
+				_arms = maxf(_arms, weight.balance.reflex)
+				if weight.slipping() and weight.balance.reflex > 0.8 and absf(weight.balance.lean.y) > 0.1:
+					_shot("04_tired_slip")
+			if rains.slips > 0 and not weight.slipping() and weight.balance.lean.length() < 0.03:
 				_expect(rains.slips == 1, "one slip")
 				_expect(_doctor.count("monsoon_slips") == 1, "counted once")
-				_expect(is_zero_approx(_ward.player.rotation.z), "steady again")
+				_expect(_lurch > 0.12 and _arms > 0.9, "the body lurches (%.0f degrees) and the arms go out" % rad_to_deg(_lurch))
+				_expect(is_zero_approx(_ward.player.rotation.z), "steady again, on the doctor's own feet")
 				_phase = "to_sign"
 				_clock = 0.0
 				var sign_at := Vector2(rains.sign.position.x, rains.sign.position.z)
@@ -214,7 +219,8 @@ func _process(delta: float) -> bool:
 	return false
 
 
-const SLIP_LEFT_FOR_SHOT := 0.45
+var _lurch := 0.0
+var _arms := 0.0
 
 
 func _finish() -> bool:

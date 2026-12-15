@@ -158,6 +158,32 @@ static func cylinder(top_radius: float, bottom_radius: float, height: float, sid
 	return _instance(mesh, colour, part_name)
 
 
+## An open band hanging down from y = 0, part of the way round (the tails of
+## a coat): from from_angle to to_angle round Y (0 is +Z, the front), both
+## sides shown, faceted like everything else.
+static func band(top_radius: float, bottom_radius: float, height: float, from_angle: float, to_angle: float,
+		sides: int, colour: Color, part_name: String = "") -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for index in sides:
+		var a := lerpf(from_angle, to_angle, float(index) / sides)
+		var b := lerpf(from_angle, to_angle, float(index + 1) / sides)
+		var top_a := Vector3(sin(a) * top_radius, 0.0, cos(a) * top_radius)
+		var top_b := Vector3(sin(b) * top_radius, 0.0, cos(b) * top_radius)
+		var low_a := Vector3(sin(a) * bottom_radius, -height, cos(a) * bottom_radius)
+		var low_b := Vector3(sin(b) * bottom_radius, -height, cos(b) * bottom_radius)
+		var normal := (low_b - top_a).cross(top_b - top_a).normalized()
+		for corner: Vector3 in [top_a, top_b, low_b, top_a, low_b, low_a]:
+			tool.set_normal(normal)
+			tool.add_vertex(corner)
+	var node := MeshInstance3D.new()
+	node.mesh = tool.commit()
+	node.material_override = material(colour, 0.9, true)
+	if not part_name.is_empty():
+		node.name = part_name
+	return node
+
+
 static func sphere(radius: float, colour: Color, sides: int = 8, rings: int = 5, hemisphere: bool = false,
 		part_name: String = "") -> MeshInstance3D:
 	var mesh := SphereMesh.new()

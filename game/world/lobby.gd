@@ -55,6 +55,8 @@ const WOOD := Color("#C9A27A")
 var profile: PlayerProfile
 var walk_area: WalkArea
 var player: AvatarRig
+## The player's body in the physics (DoctorBody): walks go through it.
+var body: DoctorBody
 var camera: FitCamera
 var hud: LobbyHud
 var talk_ui: ConversationUi
@@ -109,6 +111,15 @@ func _ready() -> void:
 	player.position = Vector3(0, 0, 4.6)
 	player.rotation.y = _facing
 	add_child(player)
+	# The furniture as solids for the doctor's body (it walks round them
+	# anyway; this is what it would bump into if pushed).
+	var solids := Node3D.new()
+	solids.name = "Solids"
+	add_child(solids)
+	PhysicsWorld.from_walk_area(solids, walk_area)
+	body = DoctorBody.make(player)
+	body.weight.tired = Life.tremor(profile)
+	add_child(body)
 	_marker = _build_marker()
 	camera = FitCamera.new()
 	camera.name = "Camera"
@@ -706,7 +717,7 @@ func _physics_process(delta: float) -> void:
 	if keys != Vector2.ZERO and not hud.menu_open():
 		_path = PackedVector2Array()
 		_talk_target = ""
-		moved = _step(keys.normalized() * WALK_SPEED * delta)
+		moved = _step(keys.normalized() * WALK_SPEED * delta, delta)
 	elif not _path.is_empty():
 		var route := {"path": _path, "speed": WALK_SPEED, "blocked": _blocked}
 		var done := Crowd.advance(player, route, delta, _actors().values(), walk_area)
@@ -720,18 +731,22 @@ func _physics_process(delta: float) -> void:
 				return
 	if moved.length() > 0.0001:
 		_facing = atan2(moved.x, moved.y)
+	else:
+		body.rest(delta)
 	player.moving = 1.0 if moved.length() > 0.0001 else 0.0
 	player.rotation.y = lerp_angle(player.rotation.y, _facing, minf(1.0, delta * 10.0))
+	# Squeezing past someone: shoulders touch, they turn and look.
+	body.people(_actors().values(), delta, walk_area)
 
 
 ## Moves by a step if the floor allows it, sliding along walls otherwise.
-func _step(step: Vector2) -> Vector2:
+func _step(step: Vector2, delta: float = 1.0 / 60.0) -> Vector2:
 	var me := Vector2(player.position.x, player.position.z)
 	var near := Crowd.others(player, _actors().values())
 	for attempt: Vector2 in [step, Vector2(step.x, 0), Vector2(0, step.y)]:
 		if attempt != Vector2.ZERO and walk_area.is_walkable(me + attempt) and Crowd._clear(me, me + attempt, near):
-			player.position += Vector3(attempt.x, 0, attempt.y)
-			return attempt
+			var went := body.move(Vector3(attempt.x, 0, attempt.y), delta)
+			return Vector2(went.x, went.z)
 	return Vector2.ZERO
 
 

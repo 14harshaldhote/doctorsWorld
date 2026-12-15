@@ -1501,6 +1501,49 @@ The dustbin now tips over when knocked (hit high on its side), here and in
 car-park cricket. Checks: `tests/unit/test_door_crowd.gd` and
 `tools/crowd_look.gd OUT calm|burst`.
 
+### The doctor's body (stage 35)
+
+The player's doctor has a body of their own (1.25.0). Two layers:
+
+- **A capsule in the physics (`DoctorBody`).** The path finder (`WalkArea`,
+  `Crowd`) still picks every walk; the last step goes through the body
+  (`move()`), which slides along anything solid. Every blocker of a floor's
+  walk area is a solid box (`PhysicsWorld.from_walk_area`, a blocker's
+  `height`; 0 for a loose thing's own space). The capsule (r 0.22) is
+  slimmer than the walking radius (0.28), so ordinary walks never touch a
+  wall. A stuck guard lets the walk through after `STUCK_AFTER` of getting
+  nowhere (`ghosted` counts those; the soak reports it and wants 0). Ward,
+  casualty, lobby and skills lab all have one; scenes that put the doctor
+  somewhere are jumps the body follows (`sync()`).
+- **People and loose things.** `people()` bumps someone within `BUMP_GAP`
+  at `BUMP_SPEED` or more (they step back, turn and look; the doctor's
+  stride checks); at most one line a day from `story/physics.json` "bumps",
+  each once a career, text only. Floor props (`LooseProp`: the drip stands
+  by the nurses' station and casualty's middle curtain, the crowd's dustbin)
+  are pushed every physics frame they're touched (`push()`, matching the
+  doctor's speed at hip height, with drag). Still and leaning past
+  `PROPPED` counts as knocked (lying down or propped on a bed).
+- **Weight (`DoctorWeight`, `rig.poser`).** Runs on top of the character's
+  own posing: `before()` measures the motion and moves the feet on,
+  `after()` leans the body from the ankles (`Balance`: into a start, back
+  on a stop, into corners, a tired sway from `Life.tremor`, shoves from
+  bumps and slips, arms out past `REFLEX_FROM`), bends the legs onto planted
+  feet (`FootPlant` + `TwoBone`: the stride follows distance, not time),
+  and swings the coat's tails, stethoscope, ID card and long hair
+  (`SpringChain` on rig joints `CoatTail`, `StethoSwing`, `BadgeSwing`,
+  `HairSwing`, `HairTip`, built for everyone, swung only for the player).
+  Sitting, lying, out cold or in a ragdoll it hands the body back.
+- **Tired spills by hand.** `Spills.check` still rolls; on a spill the doctor
+  stumbles (`stumble_into`) and the touch lands `REACH_TIME` later on the
+  ward's clock (`tick()`), knocking the prop away from the doctor. A wet
+  floor slip kicks the balance (`slip()`) instead of the old rock.
+
+About 0.05 ms a frame on the cloud runner. Checks:
+`tests/unit/test_doctor_body.gd`, `tests/unit/test_doctor_weight.gd`, and
+`tools/doctor_look.gd OUT` (a bump, a drip stand rocked and run over, a
+walk close up, a tired stumble). The weight tests pose by calling
+`rig._process()` by hand, since the test runner never draws a frame.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

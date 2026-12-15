@@ -489,6 +489,13 @@ much of your life to give it.
 - And when a family crowds the ward door, the crowd pushes. Say the right
   things and they go home quietly. Say the wrong one and the drip stand
   goes over, followed by the dustbin, followed by your afternoon.
+- You finally have a body of your own, which is more than the hospital
+  gives most people. Squeeze past Priya in the aisle and your shoulders
+  touch, and she will have views on your lane discipline. Clip the drip
+  stand and it wobbles; run into it and it doesn't. Your coat flaps when you
+  hurry, your stethoscope swings when you stop, and after three hours'
+  sleep you sway on the spot like a ceiling fan on its last screw, and the
+  hand you put out to steady yourself sends the files flying.
 
 ### The phone
 

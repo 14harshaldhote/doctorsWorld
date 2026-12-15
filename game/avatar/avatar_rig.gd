@@ -36,6 +36,10 @@ const METAL := Color("#A9B8BB")
 const TUBE := Color("#33454A")
 const FRAME := Color("#1F2A2E")
 const BADGE_TEAL := Color("#127C80")
+## The white coat's tails: how far they hang below the coat, and how wide the
+## open front is (radians either side of straight ahead).
+const COAT_TAIL := 0.2
+const COAT_OPEN := 1.0
 
 ## Head shape: x, y, z scale of the head sphere.
 const FACE_SCALES := [
@@ -169,6 +173,14 @@ var _blinking := false
 ## A limp body holding this character (Ragdoll, stage 29): while it does,
 ## the rig doesn't pose itself; the ragdoll places every joint.
 var ragdoll: Node = null
+## The physics body that walks this character, when it has one (the
+## player's doctor: DoctorBody). Walks go through it instead of setting the
+## position straight.
+var body: Node = null
+## Something that poses this character on top of its own posing (the
+## player's doctor: DoctorWeight, its lean, feet and swinging coat):
+## before(delta) runs before the walk pose, after(delta) after everything.
+var poser: Object = null
 ## Out cold: eyes shut, mouth slack.
 var unconscious := false
 
@@ -222,6 +234,11 @@ func set_head_gesture(new_head: String) -> void:
 ## Turns the head towards a point in the world, or straight ahead with null.
 func look_at_point(point: Variant) -> void:
 	_look_target = point
+
+
+## Where the head is turned: a point, or null for straight ahead.
+func look_target() -> Variant:
+	return _look_target
 
 
 ## Turns the head towards another character's face.
@@ -287,6 +304,15 @@ func drop(side: String = "R") -> void:
 ## The prop in a hand, or "".
 func held(side: String = "R") -> String:
 	return str(_props.get(side, ""))
+
+
+## Where in the walk cycle the legs and arms are (radians): a poser that
+## places the feet itself sets it so the arms swing in time with them.
+var walk_phase: float:
+	get:
+		return _walk_phase
+	set(value):
+		_walk_phase = value
 
 
 ## Jumps straight to the end of any gesture or head turn, for screenshots.
@@ -488,9 +514,17 @@ func _build_coat(torso: Node3D, width: float, scrubs: Color) -> void:
 	for side: int in [-1, 1]:
 		LowPoly.put(coat, LowPoly.box(Vector3(0.05, 0.2, 0.012), COAT_SHADE), Vector3(0.05 * side * width, 0.4, front),
 			Vector3(0, 0, 0.35 * side))
+	# The ID card hangs from a clip, and swings (BadgeSwing).
+	var clip := _add_joint(coat, "BadgeSwing", Vector3(0.1 * width, 0.382, front + 0.004))
+	LowPoly.put(coat, LowPoly.box(Vector3(0.018, 0.012, 0.012), METAL), Vector3(0.1 * width, 0.384, front + 0.003))
 	var badge := LowPoly.box(Vector3(0.065, 0.04, 0.01), Color.WHITE, "Badge")
-	LowPoly.put(coat, badge, Vector3(0.1 * width, 0.36, front + 0.002))
+	LowPoly.put(clip, badge, Vector3(0, -0.022, 0.0))
 	LowPoly.put(badge, LowPoly.box(Vector3(0.065, 0.01, 0.012), BADGE_TEAL), Vector3(0, 0.015, 0.001))
+	# The tails: open at the front, hanging to mid-thigh, and they swing
+	# (CoatTail).
+	var tails := _add_joint(coat, "CoatTail", Vector3(0, -0.09, 0))
+	LowPoly.put(tails, LowPoly.band(0.219, 0.236, COAT_TAIL, COAT_OPEN, TAU - COAT_OPEN, 7, COAT), Vector3.ZERO,
+		Vector3.ZERO, Vector3(width, 1.0, 0.68))
 
 
 func _build_stethoscope(torso: Node3D) -> void:
@@ -499,8 +533,10 @@ func _build_stethoscope(torso: Node3D) -> void:
 	torso.add_child(tool)
 	_joints["Stethoscope"] = tool
 	LowPoly.put(tool, LowPoly.torus(0.1, 0.116, TUBE, 10, 4), Vector3(0, 0.49, 0.025), Vector3(0.5, 0, 0))
-	LowPoly.put(tool, LowPoly.box(Vector3(0.012, 0.12, 0.012), TUBE), Vector3(0.03, 0.38, 0.15), Vector3(0, 0, 0.1))
-	LowPoly.put(tool, LowPoly.cylinder(0.024, 0.024, 0.014, 8, METAL), Vector3(0.036, 0.31, 0.152), Vector3(PI / 2, 0, 0))
+	# The tube and the chest piece hang from the loop, and swing.
+	var hang := _add_joint(tool, "StethoSwing", Vector3(0.03, 0.44, 0.15))
+	LowPoly.put(hang, LowPoly.box(Vector3(0.012, 0.12, 0.012), TUBE), Vector3(0, -0.06, 0), Vector3(0, 0, 0.1))
+	LowPoly.put(hang, LowPoly.cylinder(0.024, 0.024, 0.014, 8, METAL), Vector3(0.006, -0.13, 0.002), Vector3(PI / 2, 0, 0))
 
 
 func _build_head(head: Node3D) -> void:
@@ -630,23 +666,30 @@ func _build_hair(head: Node3D) -> void:
 				Vector3(1.0, 0.9, 0.85))
 		"Long":
 			_cap(hair, colour, cap_scale, -0.36)
-			LowPoly.put(hair, LowPoly.box(Vector3(0.32, 0.4, 0.07), colour), centre + Vector3(0, -0.14, -0.12))
+			var sheet := _add_joint(hair, "HairSwing", centre + Vector3(0, 0.04, -0.12))
+			LowPoly.put(sheet, LowPoly.box(Vector3(0.32, 0.4, 0.07), colour), Vector3(0, -0.18, 0))
 			for side: int in [-1, 1]:
 				LowPoly.put(hair, LowPoly.box(Vector3(0.05, 0.3, 0.09), colour),
 					centre + Vector3(0.155 * side * shape.x, -0.1, -0.02))
 		"Ponytail":
 			_cap(hair, colour, cap_scale, -0.42)
 			LowPoly.put(hair, LowPoly.sphere(0.045, colour, 6, 4), centre + Vector3(0, 0.06, -0.185))
-			LowPoly.put(hair, LowPoly.cylinder(0.045, 0.02, 0.26, 6, colour), centre + Vector3(0, -0.07, -0.21),
+			var tail := _add_joint(hair, "HairSwing", centre + Vector3(0, 0.05, -0.2))
+			LowPoly.put(tail, LowPoly.cylinder(0.045, 0.02, 0.26, 6, colour), Vector3(0, -0.12, -0.01),
 				Vector3(-0.25, 0, 0))
 		"Bun":
 			_cap(hair, colour, cap_scale, -0.42)
 			LowPoly.put(hair, LowPoly.sphere(0.075, colour, 7, 5), centre + Vector3(0, 0.17, -0.07))
 		"Braid":
 			_cap(hair, colour, cap_scale, -0.42)
+			# Two links: the top of the braid and its end swing on their own.
+			var top := _add_joint(hair, "HairSwing", centre + Vector3(0, 0.02, -0.19))
+			var end := _add_joint(top, "HairTip", Vector3(0, -0.195, -0.03))
 			for index in 5:
-				LowPoly.put(hair, LowPoly.sphere(0.042 - index * 0.004, colour, 6, 4),
-					centre + Vector3(0, 0.0 - index * 0.07, -0.19 - index * 0.012))
+				var bead := centre + Vector3(0, 0.0 - index * 0.07, -0.19 - index * 0.012)
+				var link := top if index < 3 else end
+				LowPoly.put(link, LowPoly.sphere(0.042 - index * 0.004, colour, 6, 4),
+					bead - (top.position if index < 3 else top.position + end.position))
 		"Bob":
 			_cap(hair, colour, cap_scale, -0.36)
 			LowPoly.put(hair, LowPoly.box(Vector3(0.36 * shape.x, 0.22, 0.13), colour), centre + Vector3(0, -0.04, -0.09))
@@ -936,8 +979,12 @@ func _process(delta: float) -> void:
 		_show_unconscious()
 	if ragdoll != null:
 		return
+	if poser != null:
+		poser.before(delta)
 	set_pose(_walk_phase, _shown_moving, sin(_clock * 1.9) * (1.0 - _shown_moving))
 	_update_upper(delta)
+	if poser != null:
+		poser.after(delta)
 	var blink := unconscious or (blink_every > 0.0 and fmod(_clock, blink_every) < 0.12)
 	if blink != _blinking:
 		_blinking = blink

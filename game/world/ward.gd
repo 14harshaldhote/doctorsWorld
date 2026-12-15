@@ -287,6 +287,12 @@ var _code_survived := false
 ## Things a tired doctor knocks over (stage 29): the chai and the files at
 ## the nurses' station, the tray and the files at casualty's triage desk.
 var spills := Spills.new()
+## The doctor's body in the physics (DoctorBody, physics for your doctor):
+## walks go through it.
+var body: DoctorBody
+## Loose things standing on the ward's floor that the body can walk into
+## (the drip stand parked by the nurses' station).
+var floor_props: Array[LooseProp] = []
 ## The rains, on a monsoon day (physics part 3), else null.
 var monsoon: Monsoon
 ## The family at the door, in the flesh (physics part 3), on the crowd crisis.
@@ -332,11 +338,16 @@ func _ready() -> void:
 	walk_area = WalkArea.new(Rect2(-8.55, -3.75, 17.6, 7.3), 0.28)
 	_build_room()
 	_build_stations()
+	# The beds, the side room's walls and the family corner, solid now that
+	# the doctor has a body to bump them with.
+	PhysicsWorld.from_walk_area(get_node("Solids") as Node3D, walk_area)
 	_build_people()
 	player = AvatarRig.new(profile.avatar)
 	player.name = "Player"
 	player.voice_pitch = 1.08 - 0.04 * profile.avatar.height
 	add_child(player)
+	body = DoctorBody.make(player)
+	add_child(body)
 	camera = FitCamera.new()
 	camera.name = "Camera"
 	camera.designed_fov = 42
@@ -432,9 +443,9 @@ func _build_side_room() -> void:
 	label.position = Vector3(8.4, 2.2, -0.93)
 	add_child(label)
 	_side_front = [left, right, label]
-	walk_area.add_blocker(Rect2(5.75, -4.0, 0.2, 3.05))
-	walk_area.add_blocker(Rect2(5.75, -1.1, 0.6, 0.2))
-	walk_area.add_blocker(Rect2(7.35, -1.1, 2.2, 0.2))
+	walk_area.add_blocker(Rect2(5.75, -4.0, 0.2, 3.05), 2.6)
+	walk_area.add_blocker(Rect2(5.75, -1.1, 0.6, 0.2), 2.6)
+	walk_area.add_blocker(Rect2(7.35, -1.1, 2.2, 0.2), 2.6)
 
 
 func _build_desk() -> void:
@@ -463,6 +474,14 @@ func _build_desk() -> void:
 		prop.position = DESK + (entry[1] as Vector3)
 		add_child(prop)
 		spills.track(prop, "ward")
+	# A drip stand parked by the end of the counter (physics for your
+	# doctor). Everyone's path goes round its pole, over its spread feet;
+	# cut the corner and it rocks.
+	var stand := LooseProp.make("drip")
+	stand.position = DESK + Vector3(1.85, stand.size.y / 2.0 + 0.002, -0.5)
+	add_child(stand)
+	floor_props.append(stand)
+	walk_area.add_blocker(Rect2(stand.position.x - 0.06, stand.position.z - 0.06, 0.12, 0.12), 0.0)
 
 
 func _build_family_corner() -> void:
@@ -479,7 +498,7 @@ func _build_family_corner() -> void:
 	LowPoly.put(plant, LowPoly.cylinder(0.2, 0.15, 0.36, 7, Color("#E2E8E8")), Vector3(0, 0.18, 0))
 	LowPoly.put(plant, LowPoly.sphere(0.3, Color("#3E8E5A"), 6, 4), Vector3(0, 0.55, 0))
 	LowPoly.put(plant, LowPoly.sphere(0.22, Color("#4FA56B"), 6, 4), Vector3(0.12, 0.78, 0.05))
-	walk_area.add_blocker(Rect2(FAMILY.x - 1.6, FAMILY.z + 0.05, 3.2, 0.6))
+	walk_area.add_blocker(Rect2(FAMILY.x - 1.6, FAMILY.z + 0.05, 3.2, 0.6), 0.95)
 
 
 func _build_door() -> void:
@@ -501,7 +520,7 @@ func _build_stations() -> void:
 		add_child(bed)
 		stations[bed_id] = bed
 		for rect in bed.blockers():
-			walk_area.add_blocker(rect)
+			walk_area.add_blocker(rect, WardBed.MATTRESS_TOP)
 	var box := Lightbox.new()
 	box.position = LIGHTBOX
 	box.rotation.y = PI / 2
@@ -973,6 +992,9 @@ func _begin_day() -> void:
 	_set_night(night)
 	_start_shift()
 	spills.new_day(profile.day, ShiftDay.hospital_seed(profile))
+	for thing in floor_props + casualty.floor_props:
+		if is_instance_valid(thing) and thing.is_inside_tree():
+			thing.put_back()
 	_start_rains()
 	beats = _beats_for(profile.day)
 	beat_index = -1
@@ -2168,6 +2190,7 @@ func update(delta: float) -> void:
 	story.update(delta)
 	_update_routes(delta)
 	_settle_crowd()
+	_tick_body(delta)
 	if mode == "code" and view == null:
 		_tick_code(delta)
 	if mode == "walk" and player.moving > 0.05:
@@ -2677,6 +2700,37 @@ func _tick_door_crowd(delta: float) -> void:
 			_run_tasks()
 
 
+## The doctor's body (physics for your doctor): shoulders that touch when
+## the doctor squeezes past someone, a drip stand rocked on the way by.
+func _tick_body(delta: float) -> void:
+	if not _routes.has("you"):
+		body.rest(delta)
+	body.weight.tired = Life.tremor(profile)
+	body.weight.tick(delta)
+	var below := _in_casualty(player)
+	var bumped := body.people(_everyone(), delta, casualty.walk_area if below else walk_area)
+	if not bumped.is_empty():
+		profile.add_count("bumps", 1)
+	if not bumped.is_empty() and mode == "walk" and place in ["ward", "casualty"]:
+		var line := DoctorBody.bump_line(profile, _id_of(bumped[0]))
+		if not line.is_empty():
+			_queue_toast(line, 1, false)
+	var things: Array = (casualty.floor_props if below else floor_props).duplicate()
+	if door_crowd != null:
+		for thing in door_crowd.props:
+			if monsoon == null or thing != monsoon.sign:
+				things.append(thing)
+	body.watch = things
+
+
+## The cast id of someone on the ward, or "" (someone in casualty's queue).
+func _id_of(rig: AvatarRig) -> String:
+	for id: String in people:
+		if people[id]["rig"] == rig:
+			return id
+	return ""
+
+
 ## A tired doctor walking past the chai or the files (stage 29): over it
 ## goes, and a nurse has something to say about it.
 func _check_spill() -> void:
@@ -2685,8 +2739,22 @@ func _check_spill() -> void:
 	var prop := spills.check(Life.tremor(profile), player.global_position, place)
 	if prop == null:
 		return
-	var away := prop.global_position - player.global_position
-	prop.knock(away if away.length() > 0.05 else player.global_transform.basis.z, 1.0)
+	# The doctor lurches and a hand goes out to steady itself; whatever the
+	# hand hits goes over.
+	body.weight.stumble_into(prop.global_position, _spilled.bind(prop))
+
+
+func _spilled(prop: LooseProp) -> void:
+	if not is_instance_valid(prop) or not prop.is_inside_tree():
+		return
+	var hand: Variant = body.weight.hand()
+	var from: Vector3 = hand if hand != null else player.global_position
+	var away := prop.global_position - from
+	away.y = 0.0
+	if away.length() < 0.02:
+		away = prop.global_position - player.global_position
+		away.y = 0.0
+	prop.knock(away if away.length() > 0.02 else player.global_transform.basis.z, 1.0)
 	var who_here: Array = []
 	for nurse: String in ["grace", "priya"]:
 		if present(nurse):

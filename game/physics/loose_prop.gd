@@ -16,6 +16,12 @@ const STILL_SPEED := 0.04
 var kind := "tray"
 ## Knocked and not yet put back.
 var knocked := false
+## Walked into and moving (push()): it may rock back onto its feet, then
+## it's held still where it stopped; still and leaning past PROPPED
+## (lying down, or resting against a bed or a counter) it counts as knocked.
+var rocking := false
+## The size of its box.
+var size := Vector3.ZERO
 ## Has hit something since it was knocked.
 var hit := false
 var _home := Transform3D.IDENTITY
@@ -104,6 +110,7 @@ func _build() -> void:
 			LowPoly.put(self, LowPoly.box(Vector3(0.23, 0.035, 0.31), Color("#7FB3D5")), Vector3(0.006, 0.018, 0.004),
 				Vector3(0, 0.06, 0))
 	physics_material_override = material
+	size = box.size
 	shape.shape = box
 	add_child(shape)
 	body_entered.connect(_on_hit)
@@ -111,16 +118,21 @@ func _build() -> void:
 
 func _ready() -> void:
 	_home = global_transform
+	set_physics_process(false)
 
 
 ## Puts it back where it started, held still.
 func put_back() -> void:
 	freeze = true
 	knocked = false
+	rocking = false
+	_still_for = 0.0
+	set_physics_process(false)
 	hit = false
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	global_transform = _home
+	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_AUTO
 	if _puddle != null and is_instance_valid(_puddle):
 		_puddle.queue_free()
 	_puddle = null
@@ -136,9 +148,11 @@ func knock(direction: Vector3, strength: float = 1.0) -> void:
 	if knocked:
 		return
 	knocked = true
+	rocking = false
 	hit = false
 	freeze = false
 	sleeping = false
+	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_AUTO
 	var flat := Vector3(direction.x, 0.0, direction.z)
 	flat = flat.normalized() if flat.length() > 0.01 else Vector3.FORWARD
 	var impulse := (flat * 1.9 + Vector3.UP * 0.8) * mass * strength
@@ -148,6 +162,110 @@ func knock(direction: Vector3, strength: float = 1.0) -> void:
 	else:
 		apply_central_impulse(impulse)
 	apply_torque_impulse(flat.cross(Vector3.UP) * -0.04 * mass * strength)
+
+
+## Still for this long after a push: held where it stands. Leaning more
+## than UPRIGHT, it isn't settled yet.
+const SETTLE := 0.4
+const UPRIGHT := 0.12
+## Still and leaning more than this, it's resting on something, knocked.
+const PROPPED := 0.35
+
+var _still_for := 0.0
+var _pushed_frame := -1
+## How fast a brushing body drags a thing along with it (a share a second).
+const DRAG := 4.0
+
+
+## Walked into (DoctorBody), once a physics frame while the doctor's body
+## touches it: pushed along normal (on the floor's plane) at a height (world
+## y), as hard as it takes to move that point at the doctor's speed along
+## normal (share: how deep the touch is, 0 to 1). The physics decides what
+## happens: a drip stand rocks and stands, run into it and it goes over.
+## It isn't knocked unless it ends up on its side. True on the first touch.
+func push(normal: Vector3, pusher_velocity: Vector3, share: float, at_y: float) -> bool:
+	if knocked or Engine.get_physics_frames() == _pushed_frame:
+		return false
+	_pushed_frame = Engine.get_physics_frames()
+	var first := not rocking
+	if first:
+		rocking = true
+		_still_for = 0.0
+		freeze = false
+		sleeping = false
+		if kind == "drip":
+			# A drip stand's weight is in its five-legged base: it rocks.
+			center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+			center_of_mass = Vector3(0, -size.y * 0.335, 0)
+		set_physics_process(true)
+		Sfx.play(self, "bin" if kind == "dustbin" else "knock", -16.0)
+	var flat := Vector3(normal.x, 0.0, normal.z)
+	flat = flat.normalized() if flat.length() > 0.01 else Vector3.FORWARD
+	var height := clampf(at_y, global_position.y - size.y / 2.0, global_position.y + size.y / 2.0) - global_position.y
+	var arm := Vector3(0, height, 0)
+	var there := linear_velocity + angular_velocity.cross(arm)
+	var faster := pusher_velocity.dot(flat) - there.dot(flat)
+	var depth := clampf(share, 0.0, 1.0)
+	if faster > 0.0:
+		apply_impulse(flat * mass * faster * depth, arm)
+	# A coat brushing past drags the pole along with it a little.
+	var along := pusher_velocity - flat * pusher_velocity.dot(flat)
+	var slips := along - (there - flat * there.dot(flat))
+	slips.y = 0.0
+	apply_impulse(slips * mass * depth * minf(1.0, DRAG * get_physics_process_delta_time()), arm)
+	return first
+
+
+## How far it leans from upright, in radians.
+func lean() -> float:
+	return global_transform.basis.y.normalized().angle_to(Vector3.UP)
+
+
+## Stands on the floor at floor_y (not on a desk or a counter).
+func on_floor_near(floor_y: float) -> bool:
+	return absf(global_position.y - size.y / 2.0 - floor_y) < 0.25
+
+
+## How far a point on the floor (x and z) is from the edge of its footprint.
+func reach_gap(point: Vector2) -> float:
+	var local := global_transform.affine_inverse() * Vector3(point.x, global_position.y, point.y)
+	var inside := Vector2(clampf(local.x, -size.x / 2.0, size.x / 2.0), clampf(local.z, -size.z / 2.0, size.z / 2.0))
+	return Vector2(local.x, local.z).distance_to(inside)
+
+
+func _physics_process(delta: float) -> void:
+	if not rocking:
+		set_physics_process(false)
+		return
+	if lean() > 1.3:
+		# Over it went and it's down: from here on it's a knock like any
+		# other (it never left the floor, so the landing is heard here).
+		_fell()
+		return
+	if linear_velocity.length() < STILL_SPEED and angular_velocity.length() < STILL_SPEED * 4.0:
+		_still_for += delta
+		# Upright and still: settled. Leaning and still is the slow moment
+		# at the top of a fall (or it's propped on something): give it longer.
+		if _still_for >= (SETTLE if lean() < UPRIGHT else SETTLE * 4.0):
+			# Still and leaning this far, it's propped on something (a bed, the
+			# counter): it can't have stood up by itself, so it's down.
+			if lean() > PROPPED:
+				_fell()
+				return
+			rocking = false
+			freeze = true
+			set_physics_process(false)
+	else:
+		_still_for = 0.0
+
+
+func _fell() -> void:
+	rocking = false
+	knocked = true
+	hit = true
+	set_physics_process(false)
+	Sfx.play(self, str(SOUNDS.get(kind, "thud")), -4.0)
+	landed.emit(self)
 
 
 ## Knocked and come to rest (or never knocked).

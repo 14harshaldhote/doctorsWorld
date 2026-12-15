@@ -40,6 +40,9 @@ const WALK_SPEED := 1.3
 
 var walk_area: WalkArea
 var trolleys: Array[WardBed] = []
+## Loose things standing on the floor that the doctor's body can walk into
+## (a drip stand parked between the middle cubicles).
+var floor_props: Array[LooseProp] = []
 var nurse: AvatarRig
 ## Patient id -> {"rig", "patient", "seat", "route", "state"}: the bodies on
 ## show. state is how the body was last placed ("seat", "walk_seat" (on
@@ -115,6 +118,14 @@ func _build_cubicles() -> void:
 		LowPoly.put(self, LowPoly.box(Vector3(0.04, 2.2, 2.2), CURTAIN), Vector3(edge, 1.2, -2.9))
 		LowPoly.put(self, LowPoly.box(Vector3(0.05, 0.05, 3.0), LabStation.STEEL_DARK), Vector3(edge, 2.35, -2.5))
 		walk_area.add_blocker(Rect2(edge - 0.1, -4.0, 0.2, 2.25))
+	# A drip stand parked at the end of the middle curtain (physics for your
+	# doctor): paths go round its pole; a doctor running to a code blue who
+	# cuts it fine sets it swinging.
+	var stand := LooseProp.make("drip")
+	stand.position = Vector3(0.0, stand.size.y / 2.0 + 0.002, -1.42)
+	add_child(stand)
+	floor_props.append(stand)
+	walk_area.add_blocker(Rect2(stand.position.x - 0.06, stand.position.z - 0.06, 0.12, 0.12), 0.0)
 
 
 func _build_benches() -> void:

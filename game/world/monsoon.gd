@@ -254,6 +254,12 @@ func _feet(delta: float, rig: Node3D, walking: bool) -> bool:
 	var on_wet := wet(here)
 	if walking and on_wet and not _in_puddle:
 		slipped_now = _maybe_slip()
+		# A doctor with a body of their own (DoctorWeight) wobbles for real:
+		# a kick to the balance and arms out, instead of the old rock.
+		var weight: Variant = _weight_of(rig)
+		if slipped_now and weight != null:
+			(weight as DoctorWeight).slip(Vector3(_slide.x, 0.0, _slide.y))
+			_slip_left = 0.0
 	_in_puddle = on_wet
 	# Stopping on a wet floor: the feet carry on a little.
 	if _was_walking and not walking and on_wet and _speed.length() > 0.4:
@@ -280,6 +286,13 @@ func _feet(delta: float, rig: Node3D, walking: bool) -> bool:
 	_last = Vector2(rig.position.x, rig.position.z)
 	_knock_sign(rig)
 	return slipped_now
+
+
+static func _weight_of(rig: Node3D) -> Variant:
+	var rig_body: Variant = rig.get("body") if rig is AvatarRig else null
+	if rig_body is DoctorBody and (rig_body as DoctorBody).weight != null:
+		return (rig_body as DoctorBody).weight
+	return null
 
 
 func _maybe_slip() -> bool:

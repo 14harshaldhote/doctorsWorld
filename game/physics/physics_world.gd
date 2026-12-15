@@ -7,11 +7,13 @@ extends RefCounted
 ##
 ## Collision layers: the room is 1; limp bodies (Ragdoll) are 2 and only
 ## hit the room; loose things (LooseProp) are 3 and hit the room, bodies
-## and each other.
+## and each other; the doctor's own body (DoctorBody) is 4 and only hits
+## the room: what it brushes past, it pushes on purpose.
 
 const ROOM := 1
 const BODIES := 2
 const PROPS := 4
+const DOCTOR := 8
 
 
 ## A solid box: centre and size in the parent's space.
@@ -48,3 +50,18 @@ static func walls(parent: Node3D, y: float, rect: Rect2, height: float = 3.0) ->
 		Vector3(rect.size.x + thick * 2.0, height, thick), "WallBack")
 	box(parent, Vector3(middle.x, y + height / 2.0, rect.end.y + thick / 2.0),
 		Vector3(rect.size.x + thick * 2.0, height, thick), "WallFront")
+
+
+## Every blocker of a walk area as a solid box, as tall as it was said to
+## be: the furniture the path finder walks round is the furniture the
+## doctor's body (and anything knocked over) bumps into. from_index skips
+## blockers already built as solids some other way; a blocker with no
+## height is a loose thing's own space (a parked drip stand), not a solid.
+static func from_walk_area(parent: Node3D, area: WalkArea, floor_y: float = 0.0, from_index: int = 0) -> void:
+	for index in range(from_index, area.blockers.size()):
+		var rect := area.blockers[index]
+		var height := area.heights[index] if index < area.heights.size() else 1.0
+		if height <= 0.0:
+			continue
+		box(parent, Vector3(rect.get_center().x, floor_y + height / 2.0, rect.get_center().y),
+			Vector3(rect.size.x, height, rect.size.y), "Blocker%d" % index)

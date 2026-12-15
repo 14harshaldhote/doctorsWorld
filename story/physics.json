@@ -251,5 +251,67 @@
 			"Somebody lost a slipper in the shove. Nobody claims it. Grace puts it in lost property with a face that could stop a clock.",
 			"The police take statements in the corridor. Grace's is the longest. It has headings."
 		]
+	},
+	"bumps": {
+		"_about": "Physics for your doctor, step 1: shoulders touch when the doctor squeezes past someone on the ward or in casualty (DoctorBody). They step back, turn and look. Now and then (at most one a day) they say something: each line once in a career, then the bumps go by without a word. Text only, never voiced. Lines are said to a doctor who may be a man or a woman.",
+		"names": {
+			"grace": "Sister Grace",
+			"priya": "Priya",
+			"tom": "Tom",
+			"iyer": "Dr. Iyer",
+			"zoya": "Zoya",
+			"sethi": "Dr. Sethi",
+			"patient": "A patient",
+			"visitor": "A visitor"
+		},
+		"grace": [
+			"Slow down, Doctor. The patients aren't going anywhere, and neither am I.",
+			"Thirty-one years on this ward and people still walk into me like I'm a pillar.",
+			"Arre, careful. I bruise now. Age.",
+			"If you're running, someone's dying. Is someone dying? No? Then walk.",
+			"The corridor is not a cricket pitch, Doctor. Even Mani knows that."
+		],
+		"priya": [
+			"Oho. Lane discipline, Doctor. Even autos have it.",
+			"Indicator dena, yaar. Left or right, just pick one.",
+			"Sorry, sorry. My fault for existing in a corridor.",
+			"Careful. I'm carrying three patients' medicines in my head and you nearly spilled them.",
+			"You bumped me and nothing fell. Honestly, that's progress."
+		],
+		"tom": [
+			"Easy, Doc. Save the shoulder charge for the canteen queue.",
+			"Mind the elbows. I need both of mine in theatre.",
+			"Whoa. Somebody had a second coffee."
+		],
+		"iyer": [
+			"Walk like a surgeon, Doctor. Eyes up, elbows in, nothing hit.",
+			"Move like that in theatre and we'll be stitching the anaesthetist.",
+			"Spatial awareness. Add it to your list. It's a long list."
+		],
+		"zoya": [
+			"Sorry, Doctor! I mean, you walked into me. But sorry.",
+			"I'll just go and stand somewhere else for the rest of my life."
+		],
+		"sethi": [
+			"Watch it. This coat was ironed. By someone."
+		],
+		"staff": [
+			"Sorry, Doctor. The ward is narrower than it looks.",
+			"Arre, Doctor, at least honk.",
+			"We have enough patients, Doctor. Don't make me one.",
+			"Careful. One more bump and I'm filing an incident form. In triplicate."
+		],
+		"patient": [
+			"Gently, Doctor. They only stitched me yesterday.",
+			"Careful, beta. I'm held together with tape and hope.",
+			"Oof. Is this the physiotherapy they promised?",
+			"I came here to get better, Doctor, not to get bowled."
+		],
+		"visitor": [
+			"Sorry, sorry. We'll stand in the corner, like they told us.",
+			"Arre, careful! I'm holding the tiffin.",
+			"Doctor, at least say sorry. My mother is watching.",
+			"This is a hospital, Doctor, not a railway platform at rush hour."
+		]
 	}
 }

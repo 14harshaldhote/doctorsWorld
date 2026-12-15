@@ -11,12 +11,13 @@ extends RefCounted
 ## a taped tennis ball, a plastic dustbin going over and a car alarm. For
 ## the operating table (physics part 3): a suture snapping through skin and
 ## the suction's wet gurgle. For the monsoon: rain on the windows (a loop)
-## and a drip landing in a bucket. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
+## and a drip landing in a bucket. For the doctor's own body: the soft
+## brush of two shoulders in a corridor. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
 	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge",
-	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "murmur"]
+	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "murmur", "cloth"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -287,6 +288,14 @@ static func _samples(sound: String) -> PackedFloat32Array:
 					var phase := TAU * pitch * time
 					var say := maxf(0.0, sin(TAU * syllables * time + offset))
 					out[index] += (sin(phase) + 0.5 * sin(2.0 * phase + offset)) * say * say * level
+		"cloth":
+			# Two shoulders brushing: a short, soft rush of cloth, no thump.
+			out.resize(int(rate * 0.22))
+			var soft := 0.0
+			for index in out.size():
+				var time := index / rate
+				soft = soft * 0.7 + rng.randf_range(-1.0, 1.0) * 0.3
+				out[index] = soft * 0.5 * sin(PI * time / 0.22) * exp(-time * 6.0)
 		"plink":
 			# A drip landing in a steel bucket of water.
 			out.resize(int(rate * 0.25))

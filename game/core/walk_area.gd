@@ -10,6 +10,9 @@ var bounds: Rect2
 var radius: float
 var cell: float
 var blockers: Array[Rect2] = []
+## How tall each blocker stands (metres), for the solid boxes the physics
+## builds from them (PhysicsWorld.from_walk_area).
+var heights: Array[float] = []
 var _grid: AStarGrid2D
 var _dirty := true
 ## Where others stand, while find_path() works out a way round them.
@@ -22,8 +25,9 @@ func _init(area_bounds: Rect2, character_radius: float = 0.3, cell_size: float =
 	cell = cell_size
 
 
-func add_blocker(rect: Rect2) -> void:
+func add_blocker(rect: Rect2, height: float = 1.0) -> void:
 	blockers.append(rect)
+	heights.append(height)
 	_dirty = true
 
 

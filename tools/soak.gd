@@ -45,6 +45,8 @@ var _started := 0
 var _rows: Array[Dictionary] = []
 var _problems: PackedStringArray = []
 var _evenings := 0
+## Walks the doctor's body let through (DoctorBody.ghosted), over all ward days.
+var _ghosted := 0
 var _done := {}
 var _errors: Runner.ErrorCatcher
 var _lines_out := ""
@@ -160,6 +162,8 @@ func _play(screen: Node) -> void:
 		await _real_frames(ward)
 		var tones: Array = TONES.get(_main.profile.rank(), TONES[Rank.HEAD_OF_DEPARTMENT])
 		ward.play_until(func() -> bool: return _main.screen != ward, Ward.pick_tones(tones), AutoPlayer.new(), 1800.0)
+		if ward.body != null:
+			_ghosted += ward.body.ghosted
 	else:
 		for frame in 30:
 			await process_frame
@@ -324,6 +328,12 @@ func _report() -> void:
 	if not errors.is_empty():
 		_problems.append("%d errors, the first: %s" % [errors.size(), errors[0]])
 	print("%d days in %.1f minutes (%d evenings: %s)" % [_rows.size(), _elapsed(), _evenings, _done])
+	# The doctor's body (physics for your doctor): shoulders that touched,
+	# and walks the stuck guard had to let through (there should be none:
+	# every path the path finder picks is clear of the room's solids).
+	print("the doctor's body: %d bumps, %d walks let through" % [_main.profile.count("bumps"), _ghosted])
+	if _ghosted > 0:
+		_problems.append("the doctor's body got stuck %d times" % _ghosted)
 	if _problems.is_empty():
 		print("PASS")
 	else:

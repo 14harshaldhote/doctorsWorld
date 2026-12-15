@@ -57,6 +57,8 @@ const TEAL := Color("#127C80")
 var profile: PlayerProfile
 var walk_area: WalkArea
 var player: AvatarRig
+## The player's body in the physics (DoctorBody): walks go through it.
+var body: DoctorBody
 var camera: FitCamera
 var hud: LobbyHud
 var talk_ui: ConversationUi
@@ -118,6 +120,13 @@ func _ready() -> void:
 	player.position = START
 	player.rotation.y = _facing
 	add_child(player)
+	var solids := Node3D.new()
+	solids.name = "Solids"
+	add_child(solids)
+	PhysicsWorld.from_walk_area(solids, walk_area)
+	body = DoctorBody.make(player)
+	body.weight.tired = Life.tremor(profile)
+	add_child(body)
 	_marker = _build_marker()
 	camera = FitCamera.new()
 	camera.name = "Camera"
@@ -949,7 +958,7 @@ func _walk_with_keys(delta: float) -> void:
 	var near := Crowd.others(player, _actors().values())
 	for attempt: Vector2 in [step, Vector2(step.x, 0), Vector2(0, step.y)]:
 		if attempt != Vector2.ZERO and walk_area.is_walkable(me + attempt) and Crowd._clear(me, me + attempt, near):
-			player.position += Vector3(attempt.x, 0, attempt.y)
+			body.move(Vector3(attempt.x, 0, attempt.y), delta)
 			_facing = atan2(attempt.x, attempt.y)
 			player.rotation.y = _facing
 			player.moving = 1.0
@@ -986,6 +995,9 @@ func update(delta: float) -> void:
 		_walk_with_keys(delta)
 	story.update(delta)
 	_update_routes(delta)
+	if player.moving < 0.05:
+		body.rest(delta)
+	body.people(_actors().values(), delta, walk_area)
 	if not _gather.is_empty():
 		_gather_wait -= delta
 		if (not is_walking("iyer") and not is_walking("grace")) or _gather_wait <= 0.0:
