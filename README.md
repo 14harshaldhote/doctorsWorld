@@ -501,6 +501,12 @@ much of your life to give it.
   knee and back on your feet before anyone can find their phone. Skip
   dinner after a night like that and, once in a long while, you faint.
   Sister Grace will feed you biscuits and watch you eat them.
+- Your hands have jobs now too. You push the ward doors open with a palm on
+  the plate and wait the half second for them, because the hinges are older
+  than the Dean. At the nurses' desk you lean a hand on the counter like
+  you own the place, which you don't. And when the wet floor takes your
+  feet, you grab the nearest bed or the counter. Half the time that saves
+  you. The other half, gravity wins anyway.
 
 ### The phone
 

@@ -349,5 +349,19 @@
 				"Juice. Drink. No, I don't care that you're the doctor."
 			]
 		}
+	},
+	"hands": {
+		"_about": "Physics for your doctor, step 4: hands on things. When a wet floor takes the feet and a hand grabs a bed's frame or the nurses' station and that saves a fall, one of these is told (each once in a career, then the rains' own slip lines). Text only, never voiced. Said to a doctor who may be a man or a woman.",
+		"saved_bed": [
+			"Your feet go. Your hand finds a bed frame. The bed holds. Beds on this ward are tougher than the doctors.",
+			"You catch the bed frame just in time. Bed frame one, monsoon nil.",
+			"Half a skid, one hand on a bed, most of your dignity. Mostly.",
+			"Saved by a hospital bed. Arre, it's done more for you this week than the canteen has."
+		],
+		"saved_counter": [
+			"One hand on the nurses' station and you're still standing. The nurses' station has held up worse.",
+			"You catch the counter. The phone on it rings, as if to ask what that was.",
+			"Saved by the nurses' station. First time it's done anything for you without a form."
+		]
 	}
 }

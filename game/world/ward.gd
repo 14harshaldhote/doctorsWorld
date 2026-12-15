@@ -396,8 +396,9 @@ func _build_room() -> void:
 	# The back wall, the end walls and a teal skirting.
 	LowPoly.put(self, LowPoly.box(Vector3(18.8, 3.2, 0.2), WALL), Vector3(0.3, 1.6, -4.1))
 	LowPoly.put(self, LowPoly.box(Vector3(18.8, 0.16, 0.24), TEAL), Vector3(0.3, 0.08, -3.98))
-	for x: float in [-9.1, 9.5]:
-		LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, 8.2), WALL.darkened(0.04)), Vector3(x, 1.6, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, 8.2), WALL.darkened(0.04)), Vector3(-9.1, 1.6, 0))
+	# The far end has the door to casualty in it, and a corridor beyond.
+	SwingDoor.doorway(self, 9.5, -4.1, 4.1, DOOR.z, WALL.darkened(0.04))
 	var sign := LabStation.label3d("WARD 4 · SURGERY", 60, TEAL)
 	sign.position = Vector3(-2.0, 2.75, -3.98)
 	add_child(sign)
@@ -416,6 +417,7 @@ func _build_room() -> void:
 	_build_desk()
 	_build_family_corner()
 	_build_door()
+	ward_door = SwingDoor.new(get_node("Door") as Node3D)
 	# What things knocked over land on (stage 29): the floor, the walls (an
 	# unseen one along the front) and the nurses' station.
 	var solids := Node3D.new()
@@ -544,6 +546,7 @@ func _build_stations() -> void:
 	casualty.visible = false
 	casualty.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child(casualty)
+	casualty_door = SwingDoor.new(casualty.get_node_or_null("Door") as Node3D)
 	for prop in casualty.props:
 		spills.track(prop, "casualty")
 	# Placed at the chest of whoever goes down, when they do.
@@ -993,6 +996,7 @@ func _begin_day() -> void:
 	_start_shift()
 	spills.new_day(profile.day, ShiftDay.hospital_seed(profile))
 	_plan_falls()
+	_reset_hands()
 	for thing in floor_props + casualty.floor_props:
 		if is_instance_valid(thing) and thing.is_inside_tree():
 			thing.put_back()
@@ -1558,6 +1562,8 @@ func _arrive() -> void:
 		if facing != null:
 			_face(player, facing as Vector3)
 	active_bed = place if BEDS.has(place) else active_bed
+	if place == "desk":
+		_hand_on_counter()
 	var current := beat()
 	var partner := rig_for(str(current.get("with", "")))
 	if place == "lightbox" and current.has("talk") and partner != null and partner.visible:
@@ -2195,6 +2201,7 @@ func update(delta: float) -> void:
 	_settle_crowd()
 	_tick_body(delta)
 	_tick_fall(delta)
+	_tick_hands(delta)
 	if mode == "code" and view == null:
 		_tick_code(delta)
 	if mode == "walk" and player.moving > 0.05:
@@ -2656,19 +2663,33 @@ func _start_rains() -> void:
 func _tick_rains(delta: float) -> void:
 	var walking := _routes.has("you")
 	if monsoon.tick(delta, player if place == "ward" and fall == null else null, walking):
-		profile.add_count("monsoon_slips", 1)
-		# Far too tired to catch it: the slip is a fall (it has its own line).
-		if Life.tremor(profile) >= FALL_FROM and _fall_rng.chance(FALL_CHANCE) \
-				and _fall("slip", monsoon.slide_way() * SLIP_FALL):
-			return
-		var line := monsoon.slip_line()
-		if not line.is_empty():
-			_queue_toast(line, 3, false)
-			_toast_in = minf(_toast_in, 0.4)
+		_slipped()
 	if monsoon.take_sign_knock():
 		var line := monsoon.sign_line()
 		if not line.is_empty():
 			_queue_toast(line, 2, false)
+
+
+## A wet floor took the doctor's feet (Monsoon): a hand goes out to the
+## nearest bed or the counter, if one is in reach; far too tired to catch
+## it, the slip is a fall (it has its own line), unless that hand held on.
+func _slipped() -> void:
+	profile.add_count("monsoon_slips", 1)
+	var grab := grab_spot(player.global_position)
+	if not grab.is_empty():
+		_grab(grab["at"])
+	var falls := Life.tremor(profile) >= FALL_FROM and _fall_rng.chance(FALL_CHANCE)
+	var saved := falls and not grab.is_empty() and _fall_rng.chance(GRAB_SAVES)
+	if saved:
+		profile.add_count("grab_saves", 1)
+	elif falls and _fall("slip", monsoon.slide_way() * SLIP_FALL):
+		return
+	var line := saved_line(profile, str(grab.get("what", ""))) if saved else ""
+	if line.is_empty():
+		line = monsoon.slip_line()
+	if not line.is_empty():
+		_queue_toast(line, 3, false)
+		_toast_in = minf(_toast_in, 0.4)
 
 
 ## The crowd crisis (physics part 3): half the colony at the ward door,
@@ -2678,6 +2699,8 @@ func _tick_rains(delta: float) -> void:
 func _start_door_crowd() -> void:
 	if door_crowd != null:
 		door_crowd.queue_free()
+	if ward_door != null:
+		ward_door.close()
 	door_crowd = DoorCrowd.new(profile, walk_area, _case_seed("crowd_push"))
 	add_child(door_crowd)
 	var seated: Array = []
@@ -2771,6 +2794,187 @@ func _spilled(prop: LooseProp) -> void:
 	profile.add_count("spills", 1)
 	_queue_toast(str(told[0]), 3, false, told[1])
 	_toast_in = minf(_toast_in, 0.4)
+
+
+# --- Hands on things (physics for your doctor, step 4) ----------------------------
+
+## A palm goes out to a door's plate this far from the spot in front of the
+## door (about the hand's rise at walking pace, so it lands as the doctor
+## gets there); the doctor goes through once it's this open (0 to 1), or
+## after this long whatever happens.
+const DOOR_REACH := 0.55
+const DOOR_THROUGH := 0.45
+const DOOR_WAIT_MOST := 0.8
+## _door_wait once the door's open: go through.
+const DOOR_OPENED := -2.0
+## A hand grabs a bed's frame or the counter as a slip starts if one is this
+## near (flat, from the doctor's middle), the body lurching towards it this
+## hard, and that saves a fall this often.
+const GRAB_REACH := 0.65
+const GRAB_LURCH := 1.2
+const GRAB_SAVES := 0.5
+## A hand on the counter at the nurses' station: how far in front of the
+## doctor, at the counter's top.
+const COUNTER_TOP := 1.02
+
+## The ward's glass door and casualty's, pushed open by a palm.
+var ward_door: SwingDoor
+var casualty_door: SwingDoor
+## The palm on a door's plate, a hand resting on the counter, or null.
+var _door_push: ArmReach
+var _counter_hand: ArmReach
+## Seconds waited at a door for it to open, or -1.
+var _door_wait := -1.0
+
+
+func _reset_hands() -> void:
+	if ward_door != null and door_crowd == null:
+		ward_door.close()
+	if casualty_door != null:
+		casualty_door.close()
+	_door_wait = -1.0
+	_door_push = null
+	_counter_hand = null
+
+
+func _tick_hands(delta: float) -> void:
+	if ward_door != null:
+		ward_door.tick(delta)
+	if casualty_door != null:
+		casualty_door.tick(delta)
+	var arms := body.weight.arms
+	if _door_push != null and not arms.has(_door_push):
+		_door_push = null
+	if _counter_hand != null and not arms.has(_counter_hand):
+		_counter_hand = null
+	if _counter_hand != null and (_routes.has("you") or mode not in ["approach", "walk", "story"]):
+		# Off again: the hand comes back as the doctor moves on.
+		_counter_hand.let_go()
+		_counter_hand = null
+	var door := _door_ahead()
+	if door != null and _door_push == null and _routes.has("you") and not door.swinging():
+		var spot := _door_spot()
+		if Vector2(player.position.x - spot.x, player.position.z - spot.z).length() < DOOR_REACH:
+			_push_door(door)
+	if _door_wait >= 0.0:
+		_door_wait += delta
+		if door == null:
+			_door_wait = -1.0
+		elif door.open_share() >= DOOR_THROUGH or _door_wait >= DOOR_WAIT_MOST:
+			_door_wait = DOOR_OPENED
+			_arrive_heading()
+
+
+## The door the doctor is walking out through (pushing it open), or null.
+func _door_ahead() -> SwingDoor:
+	if mode != "walk" or fall != null:
+		return null
+	if place == "ward" and heading == "casualty" and door_crowd == null:
+		return ward_door
+	if place == "casualty" and heading == "ward":
+		return casualty_door
+	return null
+
+
+## Where the doctor stands to go through the door ahead.
+func _door_spot() -> Vector3:
+	return casualty.door_spot() if place == "casualty" else DOOR
+
+
+func _push_door(door: SwingDoor) -> void:
+	if door == null or door.door == null or not door.door.is_inside_tree():
+		return
+	var arm := body.weight.reach(door.plate(), "", door.push, 0.2)
+	# The plate goes with the door as it swings away.
+	arm.on = door.door
+	arm.to = SwingDoor.PLATE
+	arm.rise = 0.26
+	_door_push = arm
+
+
+## At the door before it's open: push it (if the hand isn't already on its
+## way) and wait for it. True if waiting.
+func _wait_for_door() -> bool:
+	if _door_wait >= 0.0:
+		return true
+	var door := _door_ahead()
+	if door == null or door.open_share() >= DOOR_THROUGH:
+		return false
+	if _door_push == null:
+		_push_door(door)
+	_door_wait = 0.0
+	player.moving = 0.0
+	return true
+
+
+## Gone through a door: it swings shut behind, and any hand that was out
+## stays on the other side of it.
+func _through_door(door: SwingDoor) -> void:
+	_door_wait = -1.0
+	body.weight.arms.clear()
+	_door_push = null
+	_counter_hand = null
+	if door != null:
+		door.just_through()
+
+
+## The nearest bed frame or counter edge to grab, within GRAB_REACH of
+## where the doctor is: {"at": a point at the top of it, "what": "bed" or
+## "counter"}, or empty.
+func grab_spot(at: Vector3) -> Dictionary:
+	var best := {}
+	var best_gap := GRAB_REACH
+	var flat := Vector2(at.x, at.z)
+	for bed_id: String in BEDS:
+		var each := bed(bed_id)
+		if each == null or not each.visible:
+			continue
+		var half := Vector2(0.475, 1.0) if not each.trolley else Vector2(0.36, 1.0)
+		var top := WardBed.MATTRESS_TOP - 0.02
+		var local := each.global_transform.affine_inverse() * Vector3(at.x, top, at.z)
+		var edge := Vector3(clampf(local.x, -half.x, half.x), top, clampf(local.z, -half.y, half.y))
+		if absf(local.x) <= half.x and absf(local.z) <= half.y:
+			continue
+		var point := each.global_transform * edge
+		var gap := flat.distance_to(Vector2(point.x, point.z))
+		if gap < best_gap:
+			best_gap = gap
+			best = {"at": point, "what": "bed"}
+	var counter := Vector3(clampf(at.x, DESK.x - 1.4, DESK.x + 1.4), COUNTER_TOP, clampf(at.z, DESK.z - 0.33, DESK.z + 0.33))
+	var gap := flat.distance_to(Vector2(counter.x, counter.z))
+	if gap < best_gap:
+		best = {"at": counter, "what": "counter"}
+	return best
+
+
+## What's said when a grab saves a fall (what: "bed" or "counter"): each
+## once in a career, then "".
+static func saved_line(doctor: PlayerProfile, what: String) -> String:
+	var book: Dictionary = StoryBook.chapter("physics").get("hands", {})
+	return doctor.fresh_telling("hands_saved", book.get("saved_" + what, [])) if doctor != null else ""
+
+
+func _grab(point: Vector3) -> void:
+	var arm := body.weight.reach(point, "", Callable(), 0.5)
+	arm.rise = 0.16
+	arm.back = 0.4
+	body.weight.shove(point - player.global_position, GRAB_LURCH)
+	Sfx.play(player, "tap", -12.0)
+
+
+## At the nurses' station: a hand on the counter in front, until the doctor
+## moves on.
+func _hand_on_counter() -> void:
+	if body == null or fall != null:
+		return
+	# In front of the right shoulder, on the counter's near edge.
+	var ahead := player.global_transform * Vector3(0.18, 0.0, 0.5)
+	var front := Vector3(clampf(ahead.x, DESK.x - 1.3, DESK.x + 1.3), COUNTER_TOP, DESK.z + 0.27)
+	var at := player.global_position
+	if Vector2(at.x - front.x, at.z - front.z).length() > 0.75:
+		return
+	_counter_hand = body.weight.reach(front, "R", Callable(), -1.0)
+	_counter_hand.rise = 0.4
 
 
 # --- The doctor goes down (physics for your doctor, step 3) -----------------------
@@ -3117,6 +3321,10 @@ func _walk_to_door() -> void:
 
 
 func _arrive_heading() -> void:
+	if _door_wait == DOOR_OPENED:
+		_door_wait = -1.0
+	elif _wait_for_door():
+		return
 	var going := heading
 	heading = ""
 	player.moving = 0.0
@@ -3138,6 +3346,7 @@ func enter_casualty() -> void:
 	player.position = casualty.world(CasualtyRoom.DOOR + Vector3(-0.5, 0, 0))
 	player.rotation = Vector3(0, -PI / 2, 0)
 	player.moving = 0.0
+	_through_door(casualty_door)
 	_board_text = ""
 	_go_to_place("casualty")
 	casualty.fresh_view()
@@ -3163,6 +3372,7 @@ func leave_casualty() -> void:
 	player.position = DOOR + Vector3(-0.6, 0, 0)
 	player.rotation = Vector3(0, -PI / 2, 0)
 	player.moving = 0.0
+	_through_door(ward_door if door_crowd == null else null)
 	_board_text = ""
 	_go_to_place("ward")
 	if mode == "patient":

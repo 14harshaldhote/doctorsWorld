@@ -83,8 +83,11 @@ func _build() -> void:
 	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x - 0.4, 0.012, 0.08), TEAL), Vector3(0, 0.006, -0.95))
 	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x + 0.4, 3.2, 0.2), WALL), Vector3(centre.x, 1.6, ROOM.position.y - 0.1))
 	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.16, 0.24), TEAL), Vector3(centre.x, 0.08, ROOM.position.y + 0.02))
-	for x: float in [ROOM.position.x - 0.1, ROOM.end.x + 0.1]:
-		LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, ROOM.size.y + 0.2), WALL.darkened(0.04)), Vector3(x, 1.6, centre.z))
+	LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, ROOM.size.y + 0.2), WALL.darkened(0.04)),
+		Vector3(ROOM.position.x - 0.1, 1.6, centre.z))
+	# The door back up to the ward, in the far end, and a corridor beyond.
+	SwingDoor.doorway(self, ROOM.end.x + 0.1, centre.z - (ROOM.size.y + 0.2) * 0.5, centre.z + (ROOM.size.y + 0.2) * 0.5,
+		DOOR.z, WALL.darkened(0.04))
 	var sign := LabStation.label3d("CASUALTY", 64, Color("#C0392B"))
 	sign.position = Vector3(0, 2.8, ROOM.position.y + 0.02)
 	add_child(sign)

@@ -3,8 +3,10 @@ extends RefCounted
 ## The weight of the doctor's body (physics for your doctor, step 2): the
 ## lean from the ankles (Balance), feet that stay put on the floor
 ## (FootPlant), the coat, stethoscope, ID card and hair that swing
-## (SpringChain), arms that go out to catch a wobble, and a tired hand that
-## goes out to steady itself and sends whatever it hits flying.
+## (SpringChain), arms that go out to catch a wobble, a tired hand that goes
+## out to steady itself and sends whatever it hits flying, and hands that
+## go out to things (ArmReach: a door's plate, the files, a bed grabbed in a
+## slip).
 ##
 ## The character (AvatarRig) poses itself as before; this runs on top of it
 ## (rig.poser): before(), to time the arms' swing to the feet, and after(),
@@ -24,9 +26,6 @@ const REACH_TIME := 0.24
 const REACH_HOLD := 0.18
 const REACH_BACK := 0.35
 const STUMBLE_KICK := 1.5
-## Arm lengths for the reach (shoulder to elbow, elbow to the palm).
-const UPPER_ARM := 0.3
-const FOREARM := 0.31
 
 var rig: AvatarRig
 var balance := Balance.new()
@@ -39,9 +38,8 @@ var accel := Vector3.ZERO
 var posed := 0
 var _last := Vector3.INF
 var _built := false
-## The stumble under way: {"to": Vector3, "side": "L"|"R", "time": float,
-## "touch": Callable, "touched": bool}, or empty.
-var _reach := {}
+## The hands that are out (ArmReach), one a side at most.
+var arms: Array[ArmReach] = []
 var _was_active := false
 ## How tired the doctor is today: Life.tremor, 0 to 1.
 var tired := 0.0:
@@ -177,7 +175,7 @@ func restart() -> void:
 	_last = Vector3.INF
 	feet.ready = false
 	_was_active = false
-	_reach.clear()
+	arms.clear()
 	velocity = Vector3.ZERO
 	accel = Vector3.ZERO
 	balance.reset()
@@ -219,7 +217,27 @@ func slipping() -> bool:
 	return balance.slip_left > 0.0
 
 
-# --- A stumble into something ---------------------------------------------------
+# --- Hands ------------------------------------------------------------------
+
+## A hand out to a point in the room (ArmReach): the nearer hand unless a
+## side is given. A new reach with a hand that's already out takes it over.
+func reach(point: Vector3, which: String = "", on_touch: Callable = Callable(), hold: float = 0.18) -> ArmReach:
+	var arm := ArmReach.towards(rig, point, which, on_touch)
+	arm.hold = hold
+	for other in arms.duplicate():
+		if other.side == arm.side:
+			arms.erase(other)
+	arms.append(arm)
+	return arm
+
+
+## The hand on this side that's out, or null.
+func arm(side: String) -> ArmReach:
+	for each in arms:
+		if each.side == side:
+			return each
+	return null
+
 
 ## A tired stumble: the body lurches towards point and the nearer hand goes
 ## out to it; touch is called once, when the hand gets there (from tick(),
@@ -228,71 +246,37 @@ func stumble_into(point: Vector3, touch: Callable) -> void:
 	if rig == null:
 		touch.call()
 		return
-	var local := rig.global_transform.affine_inverse() * point
-	_reach = {"to": point, "side": "L" if local.x < 0.0 else "R", "time": 0.0, "touch": touch, "touched": false}
+	var arm := reach(point, "", touch, REACH_HOLD)
+	arm.rise = REACH_TIME
+	arm.back = REACH_BACK
+	# The hand comes back with the doctor as they walk on.
+	arm.stays = "body"
 	shove(point - rig.global_position, STUMBLE_KICK)
 	# The stride checks while the hand is out.
 	if rig.body is DoctorBody:
 		(rig.body as DoctorBody).check(REACH_TIME + REACH_HOLD)
 
 
-## Whether a stumble's hand is still out.
+## Whether a hand is still out.
 func reaching() -> bool:
-	return not _reach.is_empty()
+	return not arms.is_empty()
 
 
-## The game's clock: moves a stumble on, and lands its touch.
+## The game's clock: moves each reach on, and lands its touch.
 func tick(delta: float) -> void:
-	if _reach.is_empty():
-		return
-	_reach["time"] = float(_reach["time"]) + delta
-	var time := float(_reach["time"])
-	if not bool(_reach["touched"]) and time >= REACH_TIME:
-		_reach["touched"] = true
-		# From now on the hand stays where it got to on the body, and comes
-		# back with it, rather than clinging to the spot as the doctor walks on.
-		_reach["held"] = rig.global_transform.affine_inverse() * (_reach["to"] as Vector3)
-		(_reach["touch"] as Callable).call()
-	if time >= REACH_TIME + REACH_HOLD + REACH_BACK:
-		_reach.clear()
+	for each in arms.duplicate():
+		if not each.tick(rig, delta):
+			arms.erase(each)
 
 
-## How far out the stumbling hand is, 0 to 1.
-func _reach_share() -> float:
-	var time := float(_reach.get("time", 0.0))
-	if time < REACH_TIME:
-		var rise := time / REACH_TIME
-		return rise * rise * (3.0 - 2.0 * rise)
-	if time < REACH_TIME + REACH_HOLD:
-		return 1.0
-	var fall := clampf((time - REACH_TIME - REACH_HOLD) / REACH_BACK, 0.0, 1.0)
-	return 1.0 - fall * fall * (3.0 - 2.0 * fall)
-
-
-## The hand reaching for the stumble's point (straight at it, elbow nearly
-## straight: this is a grab, not a careful reach).
+## Every hand that's out, posed onto what it's reaching for.
 func _reach_pose() -> void:
-	if _reach.is_empty():
-		return
-	var side := str(_reach["side"])
-	var shoulder := rig.joint("Shoulder" + side)
-	var elbow := rig.joint("Elbow" + side)
-	if shoulder == null or elbow == null or not shoulder.is_inside_tree():
-		return
-	var parent := shoulder.get_parent() as Node3D
-	var point: Vector3 = _reach["to"]
-	if _reach.has("held"):
-		point = rig.global_transform * (_reach["held"] as Vector3)
-	var to := parent.global_transform.affine_inverse() * point - shoulder.position
-	var turns := TwoBone.solve(to, UPPER_ARM, FOREARM, -1.0)
-	var share := _reach_share()
-	shoulder.rotation = shoulder.rotation.lerp(Vector3(turns.x, 0.0, turns.y), share)
-	elbow.rotation = elbow.rotation.lerp(Vector3(turns.z, 0.0, 0.0), share)
+	for each in arms:
+		each.pose(rig)
 
 
-## Where the stumbling hand is now (world), or null.
+## Where the last hand to go out is now (world), or null.
 func hand() -> Variant:
-	if _reach.is_empty() or rig == null:
+	if arms.is_empty() or rig == null:
 		return null
-	var elbow := rig.joint("Elbow" + str(_reach["side"]))
-	return elbow.global_transform * Vector3(0, -FOREARM, 0) if elbow != null and elbow.is_inside_tree() else null
+	return arms[-1].hand(rig)

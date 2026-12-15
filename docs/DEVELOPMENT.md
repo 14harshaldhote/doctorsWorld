@@ -1576,6 +1576,41 @@ they're on the ward; text only.
 Checks: `tests/unit/test_doctor_fall.gd` and `tools/fall_look.gd OUT`
 (a slip, getting up, standing, then a faint the next day).
 
+### Hands (stage 37)
+
+The doctor's arms can reach for things (1.26.0). `ArmReach`
+(`game/physics/arm_reach.gd`) is one arm going to one point: it rises
+(`rise`), holds (`hold`, or until `let_go()` when below zero), and goes
+back (`back`). The point stays put in the room, or rides along with a
+node (`on`, e.g. a swinging door) or with the body (`stays = "body"`).
+`DoctorWeight.reach(point, side, on_touch, hold)` starts one (a new reach
+replaces the same arm's) and poses it with `TwoBone` after the walk pose;
+`on_touch` is called once when the hand gets there. The tired stumble's
+steadying hand is now a reach too.
+
+Three things use it, all in `Ward` (`_tick_hands()`):
+
+- **Doors.** `SwingDoor` (`game/physics/swing_door.gd`) is a spring on the
+  door's hinge: `push()` kicks it open, it swings out, holds `STAY`
+  seconds, swings back and knocks against the frame. The east end walls of
+  the ward and casualty are now `SwingDoor.doorway()`: a wall with a gap,
+  a lintel and a short dim corridor behind, so the door has room to swing.
+  Walking to casualty and back, the doctor reaches for the door's push
+  plate once within `DOOR_REACH` of it, and waits (at most
+  `DOOR_WAIT_MOST`) until it is `DOOR_THROUGH` open. A tap elsewhere
+  cancels the walk as before. The crowd at the door keeps it shut.
+- **The counter.** Arriving at the nurses' desk, the right hand rests on
+  the counter top (`COUNTER_TOP`) until the doctor walks off.
+- **A grab.** A wet-floor slip (`_slipped()`) reaches for the nearest bed
+  or the counter within `GRAB_REACH` (`grab_spot()`) with a short lurch
+  towards it. If the slip would have been a fall, a grab saves it
+  `GRAB_SAVES` of the time, with a line from `story/physics.json` "hands"
+  (`saved_bed`, `saved_counter`; each once a career, text only).
+
+Checks: `tests/unit/test_hands.gd` and `tools/hands_look.gd OUT` (door push,
+hand on the counter, a grab at a bed; render with `--fixed-fps 60` on a
+busy machine).
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.
