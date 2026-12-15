@@ -20,6 +20,11 @@ var _bar: ColorRect
 var _bar_back: ColorRect
 var _shown_line := -2
 var _shown_phase := ""
+## How far below its place the strip still is while it slides up (part of
+## the layout, so the strip never heads for a place worked out before its
+## words had a width).
+var _lift := 0.0
+var _layout_due := false
 
 
 func _init(for_player: SongPlayer = null) -> void:
@@ -52,10 +57,14 @@ func _ready() -> void:
 	_now = UiKit.label("", 17, UiKit.TEXT, UiKit.heading_medium_font())
 	_now.name = "Now"
 	_now.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# Wrapped words are measured at their width: without one at first, every
+	# word would be a line of its own and the strip as tall as the screen.
+	_now.custom_minimum_size.x = UiKit.px(200)
 	words.add_child(_now)
 	_next = UiKit.label("", 13, UiKit.TEXT_SOFT)
 	_next.name = "Next"
 	_next.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_next.custom_minimum_size.x = UiKit.px(200)
 	words.add_child(_next)
 	_bar_back = ColorRect.new()
 	_bar_back.color = Color(1, 1, 1, 0.12)
@@ -75,16 +84,35 @@ func _ready() -> void:
 	UiKit.respond_to_press(stop)
 	row.add_child(stop)
 	resized.connect(_layout)
+	# The words wrap to the strip's width, so the strip's height is known
+	# only once they've been laid out: it's placed again whenever it changes.
+	_strip.minimum_size_changed.connect(_layout_soon)
 	_layout()
 	refresh()
 	if not GameSettings.current.reduce_motion:
-		UiKit.slide_in(_strip, Vector2(0, UiKit.px(40)), 0.25)
+		_lift = UiKit.px(40)
+		_strip.modulate.a = 0.0
+		var motion := create_tween().set_parallel(true)
+		motion.tween_property(_strip, "modulate:a", 1.0, 0.25)
+		motion.tween_method(_set_lift, _lift, 0.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _set_lift(lift: float) -> void:
+	_lift = lift
+	_layout()
+
+
+func _layout_soon() -> void:
+	if not _layout_due:
+		_layout_due = true
+		_layout.call_deferred()
 
 
 ## A strip along the bottom, clear of the screen's rounded corners and the
 ## home bar, no wider than reads comfortably. Beside the corner buttons when
 ## there's room (bottom left, where the hint sits), otherwise just above them.
 func _layout() -> void:
+	_layout_due = false
 	if _strip == null:
 		return
 	var view := get_viewport_rect().size if is_inside_tree() else size
@@ -111,7 +139,9 @@ func _layout() -> void:
 		_strip.offset_right = wide / 2.0
 		if buttons.has_area():
 			bottom = buttons.position.y - view.y - UiKit.px(8)
-	_strip.offset_bottom = bottom
+	# Never below the safe area, sliding in or whatever the corner buttons
+	# are doing.
+	_strip.offset_bottom = minf(bottom + _lift, -room.z)
 	_strip.offset_top = _strip.offset_bottom - _strip.get_combined_minimum_size().y
 	_strip.grow_vertical = Control.GROW_DIRECTION_BEGIN
 

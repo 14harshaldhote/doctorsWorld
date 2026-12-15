@@ -385,7 +385,8 @@ func _on_cricket_finished(result: String) -> void:
 		you.twist = 0.0
 	minutes += int(_activity("cricket").get("minutes", 45))
 	done["cricket"] = true
-	ui.visible = true
+	# No talk after the match: the talk box stays shut (open and empty, it
+	# would sit over the menu and take every tap meant for it).
 	var title := ""
 	if result == "won":
 		var spare := CricketMatch.BALLS - innings.balls

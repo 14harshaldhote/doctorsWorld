@@ -477,6 +477,7 @@ func test_cricket_on_the_canteens_list_and_a_whole_match() -> void:
 	expect(evening.play_until(func() -> bool: return evening.game == null, 0, 0.8, 400.0), "it's played out")
 	expect(evening.play_until(func() -> bool: return evening.phase == "menu", 0, 0.8, 60.0), "back to the menu")
 	expect_equal(evening.where, "canteen", "back in the canteen")
+	expect(evening.panel.visible and not evening.ui.visible, "with the menu to tap, not an empty talk box over it")
 	expect_equal(evening.minutes, minutes + 45, "forty-five minutes")
 	expect(not evening.available("cricket"), "once a night")
 	expect_equal(evening.profile.count(CricketNights.PLAYED), 1, "counted")
