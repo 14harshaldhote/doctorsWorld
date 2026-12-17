@@ -73,6 +73,7 @@ static func make(profile: PlayerProfile, day: int, start_minute: int) -> ShiftSi
 	sim.director = Director.new(seed_for(profile, day))
 	sim.director.flags = profile.flags
 	sim.director.seen = Feelings.seen_moments(profile)
+	sim.director.used = Feelings.seen_extras(profile, day)
 	sim.plan_fates()
 	return sim
 

@@ -73,6 +73,13 @@
 	},
 	"forgotten": {
 		"handover": "Night team's handover: \"Casualty's quiet.\" The board disagrees.",
+		"handovers": [
+			"Night team's handover: \"Casualty's quiet.\" The board disagrees.",
+			"The night team left in a hurry. Somebody on the board has no notes at all.",
+			"Handover from nights: two lines and a coffee ring. One patient got missed.",
+			"Nights swear everyone was seen. The board has a name with nothing next to it.",
+			"The night registrar's handover ends mid-sentence. So does one patient's notes."
+		],
 		"board": "No notes"
 	},
 	"family": {

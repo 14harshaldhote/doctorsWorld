@@ -8,7 +8,9 @@ extends RefCounted
 ## It all comes back to the hospital:
 ##   sleep    when the doctor goes to bed (and whether they ate) decides how
 ##            much they slept; too little and their hands shake in theatre
-##            the next day (tremor(), read by the operation)
+##            the next day (tremor(), read by the operation). Short nights
+##            add up: what is owed carries over (DEBT), so a week of late
+##            nights brings the spills, the blur and in the end a faint
 ##   home     nobody calling home for a few days brings Mum's messages, then
 ##            Mum herself, up to Ward 4 with rajma (mum_due())
 ##   chai     a colleague's tip for tomorrow, said over chai and shown again
@@ -26,6 +28,10 @@ const BED := "life_bed"
 const BED_DAY := "life_bed_day"
 ## 1 if the doctor ate that evening.
 const ATE := "life_ate"
+## Sleep owed, in tenths of an hour: after the last night (DEBT), and as it
+## stood going into that night (DEBT_IN, which today's tiredness reads).
+const DEBT := "life_debt"
+const DEBT_IN := "life_debt_in"
 ## The last day the doctor called home, and the day Mum came to the ward.
 const CALLED := "life_called"
 const MUM := "life_mum"
@@ -45,6 +51,8 @@ const LEFT := "life_left"
 ## (TIPPERS index * 10 + the tip's index).
 const TIP_DAY := "life_tip_day"
 const TIP := "life_tip"
+## The morning each tip was first put up: "life_tipped_<code>".
+const TIPPED := "life_tipped_"
 ## Chats over chai with each colleague so far: "life_chai_<id>".
 const CHAI := "life_chai_"
 ## A party's outcome: "life_party_<id>" is the day it was had (negative:
@@ -96,9 +104,15 @@ static func evening_due(profile: PlayerProfile, finished: int) -> bool:
 ## The evening after a finished day is over: bed at that time, having eaten
 ## or not. Sleep counts for the next morning.
 static func go_to_bed(profile: PlayerProfile, finished: int, bed: int, ate: bool) -> void:
+	# The same night again (played over) starts from what was owed going
+	# into it, not from what it already added.
+	var again := profile.count(BED_DAY) == finished + 1
 	profile.set_count(BED, bed)
 	profile.set_count(BED_DAY, finished + 1)
 	profile.set_count(ATE, 1 if ate else 0)
+	var owed := float(profile.count(DEBT_IN if again else DEBT)) / 10.0
+	profile.set_count(DEBT_IN, int(round(owed * 10.0)))
+	profile.set_count(DEBT, int(round(owe_after(owed, sleep_hours(bed, ate)) * 10.0)))
 	profile.set_count(DONE, maxi(profile.count(DONE), finished))
 	if profile.count(FIRST) <= 0:
 		profile.set_count(FIRST, finished)
@@ -145,10 +159,36 @@ static func slept(profile: PlayerProfile) -> float:
 	return sleep_hours(profile.count(BED), profile.count(ATE) == 1)
 
 
-## How much the doctor's hands shake today, 0 (steady) to 1 (a bad night):
-## nothing above good_sleep hours, everything at worst_sleep or less.
-static func tremor(profile: PlayerProfile) -> float:
+## Sleep owed after a night of so many hours, from what was owed going in:
+## part of the old debt carries over (debt_carry), plus tonight's shortfall
+## below need_sleep; a long night pays some back.
+static func owe_after(owed: float, hours: float) -> float:
+	var carried := owed * float(rule("debt_carry", 0.6))
+	return clampf(carried + float(rule("need_sleep", 8.0)) - hours, 0.0, float(rule("debt_most", 6.0)))
+
+
+## Sleep owed going into last night, in hours (0 when today didn't follow an
+## evening).
+static func owed(profile: PlayerProfile) -> float:
+	if slept(profile) < 0.0:
+		return 0.0
+	return float(profile.count(DEBT_IN)) / 10.0
+
+
+## How rested the doctor is this morning, as hours of sleep: last night's,
+## less part of what the nights before still owe (-1 with no evening).
+static func rested(profile: PlayerProfile) -> float:
 	var hours := slept(profile)
+	if hours < 0.0:
+		return -1.0
+	return maxf(0.0, hours - owed(profile) * float(rule("debt_weight", 0.5)))
+
+
+## How much the doctor's hands shake today, 0 (steady) to 1 (a bad night):
+## nothing above good_sleep hours of rest, everything at worst_sleep or
+## less (rested(): a run of short nights counts against the last one).
+static func tremor(profile: PlayerProfile) -> float:
+	var hours := rested(profile)
 	if hours < 0.0:
 		return 0.0
 	var good := float(rule("good_sleep", 6.5))
@@ -156,12 +196,31 @@ static func tremor(profile: PlayerProfile) -> float:
 	return clampf((good - hours) / maxf(0.1, good - worst), 0.0, 1.0)
 
 
-## A line about the night, for the morning.
-static func sleep_line(hours: float) -> String:
+## A line about the night, for the morning. A band may hold several, told
+## by roll so the same one doesn't come every morning.
+static func sleep_line(hours: float, roll: int = 0) -> String:
 	for entry: Array in rule("sleep_lines", []):
 		if hours >= float(entry[0]):
-			return str(entry[1])
+			var said: Variant = entry[1]
+			if typeof(said) == TYPE_ARRAY:
+				return str(said[absi(roll) % (said as Array).size()]) if not (said as Array).is_empty() else ""
+			return str(said)
 	return ""
+
+
+## The morning's word on the night: the hours, and how the doctor feels
+## (by how rested they are, so a run of short nights shows).
+static func morning_sleep(profile: PlayerProfile) -> String:
+	var hours := slept(profile)
+	var text := "Slept %s. %s" % [hours_text(hours), sleep_line(rested(profile), _roll(profile, "sleep|%d" % profile.day))]
+	var owing := owed(profile)
+	for entry: Array in rule("debt_lines", []):
+		if owing >= float(entry[0]):
+			var pool: Array = entry[1]
+			if not pool.is_empty():
+				text += " " + str(pool[_roll(profile, "debt|%d" % profile.day) % pool.size()])
+			break
+	return text
 
 
 ## "7 h 20 min" of sleep.
@@ -222,7 +281,7 @@ static func morning(profile: PlayerProfile) -> Array[String]:
 		PhoneBook.forget()
 	var hours := slept(profile)
 	if hours >= 0.0:
-		lines.append("Slept %s. %s" % [hours_text(hours), sleep_line(hours)])
+		lines.append(morning_sleep(profile))
 	var tip := morning_tip(profile)
 	if not tip.is_empty():
 		lines.append(tip)
@@ -267,7 +326,7 @@ static func call_for(profile: PlayerProfile, day: int) -> Dictionary:
 		if reason.is_empty():
 			ordinary.append(entry)
 		elif _reason(profile, reason, day) \
-				and StoryRunner.has_news(profile, StoryBook.conversation("evenings", str(entry.get("id", "")))):
+				and StoryRunner.opens_with_news(profile, StoryBook.conversation("evenings", str(entry.get("id", "")))):
 			return entry
 	if ordinary.is_empty():
 		return {}
@@ -276,7 +335,7 @@ static func call_for(profile: PlayerProfile, day: int) -> Dictionary:
 	var start := profile.count(CALLS) + _roll(profile, "calls") % 3
 	for step in ordinary.size():
 		var entry: Dictionary = ordinary[(start + step) % ordinary.size()]
-		if StoryRunner.has_news(profile, StoryBook.conversation("evenings", str(entry.get("id", "")))):
+		if StoryRunner.opens_with_news(profile, StoryBook.conversation("evenings", str(entry.get("id", "")))):
 			return entry
 	return {}
 
@@ -348,7 +407,7 @@ static func chai_talk(profile: PlayerProfile, who: String) -> String:
 	# of them have been, there's nothing new to sit down for ("").
 	for step in talks.size():
 		var id := str(talks[(profile.count(CHAI + who) + step) % talks.size()])
-		if StoryRunner.has_news(profile, StoryBook.conversation("evenings", id)):
+		if StoryRunner.opens_with_news(profile, StoryBook.conversation("evenings", id)):
 			return id
 	return ""
 
@@ -383,8 +442,14 @@ static func had_chai(profile: PlayerProfile, who: String, finished: int) -> void
 	var tip := tip_for(who, finished + 1)
 	if tip.is_empty() or who not in TIPPERS:
 		return
+	# A tip heard before isn't put up again in the morning.
+	var code := TIPPERS.find(who) * 10 + int(tip["index"])
+	var heard := profile.count(TIPPED + str(code))
+	if heard > 0 and heard != finished + 1:
+		return
+	profile.set_count(TIPPED + str(code), finished + 1)
 	profile.set_count(TIP_DAY, finished + 1)
-	profile.set_count(TIP, TIPPERS.find(who) * 10 + int(tip["index"]))
+	profile.set_count(TIP, code)
 
 
 ## This morning's tip from last night's chai, or "".

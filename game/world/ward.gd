@@ -276,7 +276,8 @@ var _toast_in := 0.0
 var _shown_minute := -1
 var _board_text := ""
 var _shift_over_said := false
-var _diverted_hour := -1
+## The day casualty's diverting ambulances was last mentioned.
+var _diverted_day := -1
 ## Stage 29 (physics): the patient whose arrest the doctor is running (null
 ## for none), where the doctor kneels, and the seconds left for the fall to
 ## settle before the CPR screen opens.
@@ -2432,13 +2433,13 @@ func _start_shift() -> void:
 	_toast_in = 0.0
 	_board_text = ""
 	_shift_over_said = false
-	_diverted_hour = -1
+	_diverted_day = -1
 	_deaths.clear()
 	_close_family()
 	if feelings != null:
 		feelings.reset()
 	if shift != null and shift.forgotten_patient() != null:
-		_queue_toast(Fates.forgotten_line("handover"), 2, false)
+		_queue_toast(Fates.handover_line(profile.day), 2, false)
 
 
 ## The free clock, casualty catching up with it, its bodies and messages.
@@ -2571,13 +2572,19 @@ func _on_shift_event(event: Dictionary) -> void:
 			if patient != null and not patient.known_id.is_empty():
 				ShiftDay.note_return(profile, patient.known_id)
 			var red := patient != null and patient.triage() == "red"
-			if here or red:
-				_queue_toast(text, 2 if red else 1, red)
+			if red:
+				_queue_toast(text, 2, true)
+			elif here:
+				_queue_notice("arrived", patient, text, 1, false)
 		"result":
-			if patient != null and patient.state == "seeing":
-				_queue_toast(text, 2, false)
+			# Not for the patient whose card is open: the card shows it. In
+			# casualty the cubicle's name tag says so; away, a pop-up does.
+			if patient != null and patient.state == "seeing" and not (seeing == patient and panel != null):
+				patient.unread += 1
+				if not here:
+					_queue_notice("result", patient, text, 2, false)
 		"worse":
-			_queue_toast(text, 3, true)
+			_queue_notice("worse", patient, text, 3, true)
 		"crashed":
 			_queue_toast(text, 4, true)
 		"arrest":
@@ -2618,10 +2625,12 @@ func _on_shift_event(event: Dictionary) -> void:
 			ShiftDay.note_return(profile, str((event.get("entry", {}) as Dictionary).get("id", "")))
 			_queue_toast("%s +%d XP." % [text, gift], 1, false)
 		"diverted":
-			var hour := shift.minute / 60
-			if here and hour != _diverted_hour:
-				_diverted_hour = hour
-				_queue_toast(text, 1, false)
+			# Once a day is enough to know casualty is full, and it isn't
+			# put the same way every time.
+			if here and _diverted_day != profile.day:
+				_diverted_day = profile.day
+				var said: Array = Feelings.rule("diverted_lines", [])
+				_queue_toast(str(said[absi(hash("diverted|%d" % profile.day)) % said.size()]) if not said.is_empty() else text, 1, false)
 		"moment", "silly", "lift":
 			if feelings != null:
 				feelings.on_event(event)
@@ -3720,6 +3729,56 @@ func _end_run() -> void:
 ## say is [line, voice] to speak as it shows (a breather's chai, a goat).
 func _queue_toast(text: String, weight: int, page: bool, say: Array = []) -> void:
 	_toasts.append({"text": text, "weight": weight, "page": page, "say": say})
+	_trim_toasts()
+
+
+## Casualty's routine news (results back, someone looking worse, a new
+## arrival) folds into one message while one of its kind is still waiting:
+## "Results back for Mr. Baig and Ms. Rao." rather than a message each.
+func _queue_notice(kind: String, patient: ShiftPatient, text: String, weight: int, page: bool) -> void:
+	for entry: Dictionary in _toasts:
+		if str(entry.get("kind", "")) != kind:
+			continue
+		var names: Array = entry["names"]
+		if patient != null and not names.has(patient.called()):
+			names.append(patient.called())
+		entry["text"] = notice_text(kind, names, str(entry["first"]))
+		entry["weight"] = maxi(int(entry["weight"]), weight)
+		entry["page"] = bool(entry["page"]) or page
+		return
+	_toasts.append({"text": text, "weight": weight, "page": page, "say": [], "kind": kind,
+		"names": [patient.called()] if patient != null else [], "first": text})
+	_trim_toasts()
+
+
+## A cubicle's name tag in casualty: "2 · Mr. Baig", and "· results back"
+## once a result has come in that the doctor hasn't looked at.
+static func cubicle_tag(cubicle: int, patient: ShiftPatient) -> String:
+	if patient == null:
+		return ""
+	var text := "%d · %s" % [cubicle + 1, patient.called()]
+	if patient.unread > 0:
+		text += " · results back"
+	return text
+
+
+## The words for casualty's news about several patients at once (one name:
+## the message as it came).
+static func notice_text(kind: String, names: Array, first: String) -> String:
+	if names.size() <= 1:
+		return first
+	var listed := ", ".join(names.slice(0, names.size() - 1)) + " and " + str(names[names.size() - 1])
+	match kind:
+		"result":
+			return "Results back for %s." % listed
+		"worse":
+			return "%s look worse." % listed
+		"arrived":
+			return "New in casualty: %s." % listed
+	return first
+
+
+func _trim_toasts() -> void:
 	while _toasts.size() > TOAST_QUEUE:
 		var lightest := 0
 		for index in _toasts.size():
@@ -3909,6 +3968,7 @@ func _open_panel() -> void:
 	casualty.settle(seeing)
 	_face(player, casualty.pillow_point(seeing.cubicle))
 	_card_cubicle = seeing.cubicle
+	seeing.unread = 0
 	mode = "patient"
 	hud.set_talking(true)
 	panel = PatientPanel.new(seeing, profile.minutes)
@@ -4086,7 +4146,7 @@ func _update_casualty_tags(walking: bool) -> void:
 	for cubicle in CasualtyRoom.CUBICLE_X.size():
 		var patient := shift.in_cubicle(cubicle) if in_casualty else null
 		var shown := patient != null and walking
-		var text := "%d · %s" % [cubicle + 1, patient.called()] if patient != null else ""
+		var text := cubicle_tag(cubicle, patient)
 		hud.set_tag("cas_c%d" % cubicle, text, _screen_of(casualty.cubicle_tag_point(cubicle)), shown,
 			patient != null and patient.triage() == "red", false, true)
 	var tagged := {}

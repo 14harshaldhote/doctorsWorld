@@ -6283,39 +6283,34 @@
 	],
 	"hc_budget_month": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "The monthly budget, Chief. Three columns and money for one. Column one, nurses. Two, the scanner that reboots in the middle of scans. Three, the Saturday clinic.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "The budget again, Chief. Column one, nurses. Two, new monitors for recovery, the old ones beep at nothing. Three, the Saturday clinic.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "Budget, Chief. Column one, nurses. Two, a second ultrasound, so nobody waits a day for a scan. Three, the Saturday clinic.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "malhotra",
+						"text": "The monthly budget, Chief. Three columns and money for one. Column one, nurses. Two, the scanner that reboots in the middle of scans. Three, the Saturday clinic.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "The budget again, Chief. Column one, nurses. Two, new monitors for recovery, the old ones beep at nothing. Three, the Saturday clinic.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "Budget, Chief. Column one, nurses. Two, a second ultrasound, so nobody waits a day for a scan. Three, the Saturday clinic.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -6324,6 +6319,18 @@
 			"mood": "tired",
 			"gesture": "offer",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "malhotra",
+					"text": "Budget day again, Chief. Same three columns, same one pen. The pen is also over budget.",
+					"mood": "tired",
+					"gesture": "offer",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -6401,6 +6408,18 @@
 					"to": "you"
 				},
 				{
+					"quiet": [
+						{
+							"say": "priya",
+							"text": "Another family at the desk, Chief. Another complaint, another lawyer's card. They want you, not me.",
+							"mood": "worried",
+							"gesture": "explain",
+							"to": "you",
+							"again": true
+						}
+					]
+				},
+				{
 					"choose": [
 						{
 							"tone": "Sorry",
@@ -6473,6 +6492,18 @@
 					"mood": "calm",
 					"gesture": "fold_arms",
 					"to": "you"
+				},
+				{
+					"quiet": [
+						{
+							"say": "priya",
+							"text": "Another family at the desk, Chief. Another complaint, another lawyer's card. They want you, not me.",
+							"mood": "worried",
+							"gesture": "explain",
+							"to": "you",
+							"again": true
+						}
+					]
 				},
 				{
 					"choose": [
@@ -6549,6 +6580,18 @@
 					"to": "you"
 				},
 				{
+					"quiet": [
+						{
+							"say": "priya",
+							"text": "Another family at the desk, Chief. Another complaint, another lawyer's card. They want you, not me.",
+							"mood": "worried",
+							"gesture": "explain",
+							"to": "you",
+							"again": true
+						}
+					]
+				},
+				{
 					"choose": [
 						{
 							"tone": "Sorry",
@@ -6608,38 +6651,45 @@
 	],
 	"hc_staff_poach": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "CarePlus sent me a letter. Head of nursing at their new hospital. Double what I earn here.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "CarePlus sent me a letter. Head of nursing at their new hospital. Double what I earn here.",
+						"mood": "worried",
+						"gesture": "hold",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "CarePlus has offered Neha a job. Theatre lead, double the money. She hasn't said no. She hasn't said yes.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "Three of the night nurses have letters from CarePlus. Same letter. Same smile on the envelope.",
+						"mood": "angry",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
-			"if": "rounds_b",
-			"then": [
+			"quiet": [
 				{
 					"say": "priya",
-					"text": "CarePlus has offered Neha a job. Theatre lead, double the money. She hasn't said no. She hasn't said yes.",
+					"text": "CarePlus has sent another letter, Chief. They've stopped hiding the logo.",
 					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "Three of the night nurses have letters from CarePlus. Same letter. Same smile on the envelope.",
-					"mood": "angry",
-					"gesture": "fold_arms",
-					"to": "you"
+					"gesture": "explain",
+					"to": "you",
+					"again": true
 				}
 			]
 		},
@@ -6701,39 +6751,34 @@
 	],
 	"hc_inspection": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The health inspectors want the sluice, the drug cupboard and the night records. In that order.",
-					"mood": "worried",
-					"gesture": "point",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The fire inspector's already found a fire door wedged open with a chair. It was Tom's chair.",
-					"mood": "worried",
-					"gesture": "shrug",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "A records inspection. Fifty sets of notes, picked at random. Mr. Malhotra's gone pale.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "The health inspectors want the sluice, the drug cupboard and the night records. In that order.",
+						"mood": "worried",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The fire inspector's already found a fire door wedged open with a chair. It was Tom's chair.",
+						"mood": "worried",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "A records inspection. Fifty sets of notes, picked at random. Mr. Malhotra's gone pale.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -6742,6 +6787,18 @@
 			"mood": "calm",
 			"gesture": "explain",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "priya",
+					"text": "Inspectors again, Chief. Unannounced, as usual. They rang at seven, as usual.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -6801,39 +6858,34 @@
 	],
 	"hc_vip_queue": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "Chief, the minister's office rang. His nephew needs a hernia repair. Today. There are eleven people ahead of him, and one of them is a farmer who's waited since March.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "A cricketer's mother has arrived with a sore gallbladder and a photographer. She'd like this afternoon's list. All of it.",
-					"mood": "worried",
-					"gesture": "point",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "A film producer wants his knee looked at before his flight tonight. He's offered to pay for a new waiting room. A very nice one.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "malhotra",
+						"text": "Chief, the minister's office rang. His nephew needs a hernia repair. Today. There are eleven people ahead of him, and one of them is a farmer who's waited since March.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "A cricketer's mother has arrived with a sore gallbladder and a photographer. She'd like this afternoon's list. All of it.",
+						"mood": "worried",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "A film producer wants his knee looked at before his flight tonight. He's offered to pay for a new waiting room. A very nice one.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -6842,6 +6894,18 @@
 			"mood": "tired",
 			"gesture": "shrug",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "malhotra",
+					"text": "Another very important person, Chief, and another queue they'd like to skip.",
+					"mood": "worried",
+					"gesture": "shrug",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -6903,39 +6967,34 @@
 	],
 	"hc_drug_shortage": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "Chief, the strong antibiotic's run short. Four vials left, and six patients written up for it. The next delivery's Thursday.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "priya",
-					"text": "We're out of anti-venom except for two vials. It's snake season in the villages, and the ambulance is bringing in a third bite.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The insulin pump supplies are stuck at the port. Three diabetic patients, and supplies for one.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "Chief, the strong antibiotic's run short. Four vials left, and six patients written up for it. The next delivery's Thursday.",
+						"mood": "worried",
+						"gesture": "hold",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "We're out of anti-venom except for two vials. It's snake season in the villages, and the ambulance is bringing in a third bite.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The insulin pump supplies are stuck at the port. Three diabetic patients, and supplies for one.",
+						"mood": "worried",
+						"gesture": "hold",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -6944,6 +7003,18 @@
 			"mood": "tired",
 			"gesture": "fold_arms",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "priya",
+					"text": "Short again, Chief. More patients than vials, and pharmacy wants a name by six.",
+					"mood": "worried",
+					"gesture": "explain",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7004,39 +7075,34 @@
 	],
 	"hc_resident_tired": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "saxena",
-					"text": "Chief. Dr. Kunte fell asleep at a red light driving home. Thirty-six hours on. He's fine. The scooter in front of him isn't.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "saxena",
-					"text": "One of the residents wrote the wrong dose at hour thirty. The pharmacist caught it. She cried in the sluice, and then she went back to work.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "saxena",
-					"text": "Three residents asked me to ask you, because they're scared to. Can the shifts please stop being thirty-six hours?",
-					"mood": "worried",
-					"gesture": "chest",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "saxena",
+						"text": "Chief. Dr. Kunte fell asleep at a red light driving home. Thirty-six hours on. He's fine. The scooter in front of him isn't.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "One of the residents wrote the wrong dose at hour thirty. The pharmacist caught it. She cried in the sluice, and then she went back to work.",
+						"mood": "worried",
+						"gesture": "hold",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "saxena",
+						"text": "Three residents asked me to ask you, because they're scared to. Can the shifts please stop being thirty-six hours?",
+						"mood": "worried",
+						"gesture": "chest",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7045,6 +7111,18 @@
 			"mood": "tired",
 			"gesture": "shrug",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "saxena",
+					"text": "The residents again, Chief. Thirty-six hours, and the coffee machine gave up first.",
+					"mood": "tired",
+					"gesture": "explain",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7104,39 +7182,34 @@
 	],
 	"hc_scanner_down": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "The CT scanner's died. Smoke, a smell, and an engineer who says next week in a voice that means next month.",
-					"mood": "worried",
-					"gesture": "explain",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "The scanner's down again. The engineer can fix it tonight, at triple his normal rate, because he knows we're desperate.",
-					"mood": "tired",
-					"gesture": "shrug",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "Half the X-ray department's gone off with a burnt-out cable. We can scan the urgent ones, slowly, or not at all.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "iyer",
+						"text": "The CT scanner's died. Smoke, a smell, and an engineer who says next week in a voice that means next month.",
+						"mood": "worried",
+						"gesture": "explain",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "The scanner's down again. The engineer can fix it tonight, at triple his normal rate, because he knows we're desperate.",
+						"mood": "tired",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "Half the X-ray department's gone off with a burnt-out cable. We can scan the urgent ones, slowly, or not at all.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7145,6 +7218,18 @@
 			"mood": "focused",
 			"gesture": "wag",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "iyer",
+					"text": "The scanner's sulking again. Divert, pay the man, or go slow. Your call, Chief.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7204,39 +7289,34 @@
 	],
 	"hc_blood_bank": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The blood bank's down to a day's stock, Chief. O negative is down to four units, and it's a Friday.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The crash yesterday used a week's blood in an afternoon. The blood bank is begging. Politely.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "A fridge failed overnight. We lost thirty units. Nobody's fault. Everybody's problem.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "The blood bank's down to a day's stock, Chief. O negative is down to four units, and it's a Friday.",
+						"mood": "worried",
+						"gesture": "hold",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The crash yesterday used a week's blood in an afternoon. The blood bank is begging. Politely.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "A fridge failed overnight. We lost thirty units. Nobody's fault. Everybody's problem.",
+						"mood": "worried",
+						"gesture": "hold",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7245,6 +7325,18 @@
 			"mood": "focused",
 			"gesture": "point",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "priya",
+					"text": "Blood's low again, Chief. The fridge looks emptier than the canteen at four.",
+					"mood": "worried",
+					"gesture": "explain",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7305,39 +7397,34 @@
 	],
 	"hc_tv_hero": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "Chief, a television channel wants a hero doctor story. Ten minutes, prime time. They asked for you, by name. And by face.",
-					"mood": "happy",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "The news channel wants to film the night shift. A night in the life. They've promised not to film anyone being sick. They always film someone being sick.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "malhotra",
-					"text": "A magazine wants you on the cover. The Chief Who Never Sleeps. I said you do sleep. They said that's not a cover.",
-					"mood": "happy",
-					"gesture": "shrug",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "malhotra",
+						"text": "Chief, a television channel wants a hero doctor story. Ten minutes, prime time. They asked for you, by name. And by face.",
+						"mood": "happy",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "The news channel wants to film the night shift. A night in the life. They've promised not to film anyone being sick. They always film someone being sick.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "malhotra",
+						"text": "A magazine wants you on the cover. The Chief Who Never Sleeps. I said you do sleep. They said that's not a cover.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7346,6 +7433,18 @@
 			"mood": "happy",
 			"gesture": "point",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "malhotra",
+					"text": "The cameras are back, Chief. I told them you're shy. They said shy sells.",
+					"mood": "happy",
+					"gesture": "point",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7405,39 +7504,34 @@
 	],
 	"hc_drug_trial": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "A drug company wants to run a trial here. A new blood thinner. Good money, a research nurse, and a lot of forms.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "The trial people are back. They'd like to start next week, with simplified consent. I don't like the word simplified.",
-					"mood": "focused",
-					"gesture": "fold_arms",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "iyer",
-					"text": "A university wants our patients for a study on wound healing. Less money, more paperwork, and they'd train two of our nurses.",
-					"mood": "calm",
-					"gesture": "open_hands",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "iyer",
+						"text": "A drug company wants to run a trial here. A new blood thinner. Good money, a research nurse, and a lot of forms.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "The trial people are back. They'd like to start next week, with simplified consent. I don't like the word simplified.",
+						"mood": "focused",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "iyer",
+						"text": "A university wants our patients for a study on wound healing. Less money, more paperwork, and they'd train two of our nurses.",
+						"mood": "calm",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7446,6 +7540,18 @@
 			"mood": "calm",
 			"gesture": "wag",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "iyer",
+					"text": "The research people are back with their forms. Properly, quickly, or not at all?",
+					"mood": "calm",
+					"gesture": "explain",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7506,39 +7612,34 @@
 	],
 	"hc_night_allowance": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The nurses' committee would like a word. Night allowance. It hasn't gone up in six years. Onions have.",
-					"mood": "focused",
-					"gesture": "fold_arms",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "priya",
-					"text": "Chief, the night nurses want their allowance raised. CarePlus pays double for nights. They have a spreadsheet. With colours.",
-					"mood": "focused",
-					"gesture": "point",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The committee's back about nights. They've been very patient. They've asked me to tell you they're running out of patience.",
-					"mood": "tired",
-					"gesture": "fold_arms",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "The nurses' committee would like a word. Night allowance. It hasn't gone up in six years. Onions have.",
+						"mood": "focused",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "Chief, the night nurses want their allowance raised. CarePlus pays double for nights. They have a spreadsheet. With colours.",
+						"mood": "focused",
+						"gesture": "point",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The committee's back about nights. They've been very patient. They've asked me to tell you they're running out of patience.",
+						"mood": "tired",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7547,6 +7648,18 @@
 			"mood": "focused",
 			"gesture": "wag",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "priya",
+					"text": "Night allowance again, Chief. Their spreadsheet has grown a second page.",
+					"mood": "tired",
+					"gesture": "explain",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7606,39 +7719,34 @@
 	],
 	"hc_corridor_beds": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "priya",
-					"text": "No beds, Chief. Four patients on trolleys in the corridor and two more in the lift lobby. One of them is eating lunch on a fire extinguisher.",
-					"mood": "worried",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "priya",
-					"text": "The emergency department's full, and the afternoon list hasn't even started. Every bed's taken, and three patients are waiting on chairs.",
-					"mood": "worried",
-					"gesture": "hold",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "priya",
-					"text": "We've run out of beds again. Bed six has been cleaned three times today. It hasn't been empty for a minute.",
-					"mood": "tired",
-					"gesture": "shrug",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "priya",
+						"text": "No beds, Chief. Four patients on trolleys in the corridor and two more in the lift lobby. One of them is eating lunch on a fire extinguisher.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "The emergency department's full, and the afternoon list hasn't even started. Every bed's taken, and three patients are waiting on chairs.",
+						"mood": "worried",
+						"gesture": "hold",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "priya",
+						"text": "We've run out of beds again. Bed six has been cleaned three times today. It hasn't been empty for a minute.",
+						"mood": "tired",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7647,6 +7755,18 @@
 			"mood": "focused",
 			"gesture": "point",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "priya",
+					"text": "Corridor's full again, Chief. Somebody asked if the trolleys come with pillows.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -7707,39 +7827,34 @@
 	],
 	"hc_careplus_offer": [
 		{
-			"if": "rounds_a",
-			"then": [
-				{
-					"say": "kapoor",
-					"text": "Chief. A proposal. We share a scanner. Your patients, our machine, my staff. Sensible, isn't it?",
-					"mood": "happy",
-					"gesture": "open_hands",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_b",
-			"then": [
-				{
-					"say": "kapoor",
-					"text": "CarePlus would like to take your night emergencies. You'd sleep. We'd... grow.",
-					"mood": "happy",
-					"gesture": "chest",
-					"to": "you"
-				}
-			]
-		},
-		{
-			"if": "rounds_c",
-			"then": [
-				{
-					"say": "kapoor",
-					"text": "We'd like to buy your Saturday clinic. A fair price. We'd keep the name. We'd change everything else.",
-					"mood": "calm",
-					"gesture": "explain",
-					"to": "you"
-				}
+			"one_of": [
+				[
+					{
+						"say": "kapoor",
+						"text": "Chief. A proposal. We share a scanner. Your patients, our machine, my staff. Sensible, isn't it?",
+						"mood": "happy",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "kapoor",
+						"text": "CarePlus would like to take your night emergencies. You'd sleep. We'd... grow.",
+						"mood": "happy",
+						"gesture": "chest",
+						"to": "you"
+					}
+				],
+				[
+					{
+						"say": "kapoor",
+						"text": "We'd like to buy your Saturday clinic. A fair price. We'd keep the name. We'd change everything else.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				]
 			]
 		},
 		{
@@ -7748,6 +7863,18 @@
 			"mood": "happy",
 			"gesture": "shrug",
 			"to": "you"
+		},
+		{
+			"quiet": [
+				{
+					"say": "kapoor",
+					"text": "Me again, Chief. New offer, same smile. You know how this goes.",
+					"mood": "happy",
+					"gesture": "open_hands",
+					"to": "you",
+					"again": true
+				}
+			]
 		},
 		{
 			"choose": [
@@ -10072,6 +10199,16 @@
 						"to": "you"
 					}
 				]
+			],
+			"else": [
+				{
+					"say": "rajan",
+					"text": "Report day, Chief. You know the drill by now. Sit, and let's see the numbers.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you",
+					"again": true
+				}
 			]
 		},
 		{
@@ -10533,6 +10670,16 @@
 						"to": "you"
 					}
 				]
+			],
+			"else": [
+				{
+					"say": "rajan",
+					"text": "The usual question, Chief. What comes first before we meet again?",
+					"mood": "calm",
+					"head": "tilt",
+					"to": "you",
+					"again": true
+				}
 			]
 		},
 		{

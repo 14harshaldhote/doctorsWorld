@@ -36,6 +36,9 @@ var examined := false
 var ordered := {}
 ## test -> result text, once it's back
 var results := {}
+## Results back since the doctor last had this patient's card open (shown
+## on the cubicle's name tag in casualty instead of a pop-up).
+var unread := 0
 ## The order the four plans are shown in (indexes into the condition's plans).
 var plan_order: Array = []
 var plan := -1

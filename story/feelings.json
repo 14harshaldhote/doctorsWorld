@@ -38,7 +38,15 @@
 			80,
 			560
 		],
-		"moment_calm": 35
+		"moment_calm": 35,
+		"diverted_lines": [
+			"Casualty's full. An ambulance went to CarePlus.",
+			"Another ambulance diverted to CarePlus. Dr. Kapoor will send a thank-you card.",
+			"No beds, so the ambulance turns round. CarePlus gets the patient and the bill.",
+			"Casualty is full. The ambulance driver sighs and heads for CarePlus.",
+			"An ambulance tried our door, saw the queue, and went to CarePlus.",
+			"Full house. The next ambulance goes to CarePlus, with our apologies."
+		]
 	},
 	"moments": {
 		"photo": {

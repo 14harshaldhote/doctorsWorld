@@ -92,6 +92,24 @@ static func pick_lift(rng: SeededRandom, flags: Dictionary, day: int, used: Dict
 
 
 ## Something silly for a serious scene today, or "".
+## A breather or a silly moment was seen today: kept in the career, so it
+## isn't seen again on a later day (the same day played over may).
+static func mark_extra(profile: PlayerProfile, id: String) -> void:
+	if not id.is_empty():
+		profile.set_count("extra_" + id, profile.day)
+
+
+## Breathers and silly moments seen on days before this one, by id (so the
+## director treats them as used).
+static func seen_extras(profile: PlayerProfile, day: int) -> Dictionary:
+	var found := {}
+	for id: String in sillies().keys() + lifts().keys():
+		var when := profile.count("extra_" + id)
+		if when > 0 and when < day:
+			found[id] = true
+	return found
+
+
 static func pick_silly(rng: SeededRandom, day: int, used: Dictionary) -> String:
 	var options := []
 	var ids := sillies().keys()

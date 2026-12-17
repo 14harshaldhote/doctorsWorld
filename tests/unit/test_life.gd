@@ -691,3 +691,63 @@ func test_mum_walks_onto_the_ward_and_grace_has_a_word() -> void:
 	expect(profile.has_flag("lf_mum_hugged"), "a hug")
 	expect_equal(profile.count(Life.MUM), 10, "Mum's been")
 	expect(not Life.mum_due(profile), "so she isn't due again")
+
+
+## A run of short nights adds up: one late night only shakes the hands a
+## little, a week of them brings the spills and the blur, and good nights
+## pay it back.
+func test_short_nights_add_up_and_good_nights_pay_them_back() -> void:
+	var profile := _profile(10)
+	var shakes := []
+	for night in 7:
+		Life.go_to_bed(profile, profile.day - 1, 24 * 60 + 30, true)  # 00:30: six hours
+		shakes.append(Life.tremor(profile))
+		profile.day += 1
+	expect_near(float(shakes[0]), 0.2, 0.01, "one six-hour night: a little shaky")
+	for night in range(1, 7):
+		expect(float(shakes[night]) > float(shakes[night - 1]) or float(shakes[night]) >= 1.0,
+			"night %d is worse than the one before" % (night + 1))
+	expect(float(shakes[2]) >= Spills.TIRED_FROM, "by the third short night the chai goes over")
+	expect(float(shakes[6]) >= 0.85, "a week of them: barely standing")
+	profile.day -= 1
+	var said := Life.morning_sleep(profile)
+	var warned := false
+	for line: String in ((Life.rule("debt_lines", []) as Array)[0] as Array)[1]:
+		warned = warned or said.ends_with(line)
+	expect(said.begins_with("Slept 6 h 00 min.") and warned, "the morning says the nights are adding up: %s" % said)
+	profile.day += 1
+	for night in 3:
+		Life.go_to_bed(profile, profile.day - 1, 22 * 60, true)  # 22:00: eight and a half
+		profile.day += 1
+	profile.day -= 1
+	expect_near(Life.tremor(profile), 0.0, 0.001, "three good nights and the hands are steady")
+	expect(Life.owed(profile) < 1.5, "most of it paid back: %.1f" % Life.owed(profile))
+
+
+func test_a_careful_doctor_owes_nothing() -> void:
+	var profile := _profile(10)
+	for night in 20:
+		Life.go_to_bed(profile, profile.day - 1, 22 * 60 + 30, true)  # 22:30: eight hours
+		expect_near(Life.tremor(profile), 0.0, 0.001, "eight hours a night: always steady")
+		profile.day += 1
+	expect_near(float(profile.count(Life.DEBT)), 0.0, 0.01, "and nothing owed")
+
+
+func test_the_same_night_played_again_does_not_add_up_twice() -> void:
+	var profile := _profile(10)
+	Life.go_to_bed(profile, 9, 24 * 60 + 90, true)
+	var first := Life.tremor(profile)
+	for again in 5:
+		Life.go_to_bed(profile, 9, 24 * 60 + 90, true)
+	expect_near(Life.tremor(profile), first, 0.001, "played over, the same night")
+	expect_near(float(profile.count(Life.DEBT)), 30.0, 0.01, "three hours owed, once")
+
+
+func test_morning_sleep_lines_vary() -> void:
+	var seen := {}
+	var profile := _profile(10)
+	for night in 20:
+		Life.go_to_bed(profile, profile.day - 1, 22 * 60, true)
+		seen[Life.morning_sleep(profile)] = true
+		profile.day += 1
+	expect(seen.size() >= 3, "a good night isn't described the same way every morning: %d ways" % seen.size())

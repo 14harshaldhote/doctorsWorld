@@ -27,7 +27,7 @@ voice is recorded and checked before it ships.
    hands shake in theatre, taps feel heavy, a heartbeat rises during a
    crash. Chai, food and sleep fix it. The game already makes tiredness hurt
    your surgery; this makes you feel it instead of reading it.
-   - [ ] Blur, shake and heartbeat tied to sleep, hunger and stress
+   - [x] Blur, shake and heartbeat tied to sleep, hunger and stress (1.27.0; short nights add up since 1.27.1)
    - [ ] Chai, food and sleep clear them; always fair and readable
 
 4. **More scenes through your own eyes.** Surgery already is first person.
@@ -88,9 +88,9 @@ voice is recorded and checked before it ships.
     goes a bit blurry, a headache pulses at the edges of the screen, and
     sound goes dull and far away, so you hear people less clearly until you
     recover. The calmer you are, the sharper everything gets.
-    - [ ] A stress level fed by what just happened to you
-    - [ ] Blur, headache pulse and muffled sound that follow it
-    - [ ] Never hides what you must read or tap; works the same on every
+    - [x] A stress level fed by what just happened to you
+    - [x] Blur, headache pulse and muffled sound that follow it
+    - [x] Never hides what you must read or tap; works the same on every
       device
 
 ## Physics (asked for "as soon as possible", 9 Dec)

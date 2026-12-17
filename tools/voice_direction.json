@@ -10065,6 +10065,56 @@
 },
 "{called}... she has a fever.": {
 "style": "dry"
+},
+"Another family at the desk, Chief. Another complaint, another lawyer's card. They want you, not me.": {
+"style": "plain"
+},
+"Another very important person, Chief, and another queue they'd like to skip.": {
+"style": "dry"
+},
+"Blood's low again, Chief. The fridge looks emptier than the canteen at four.": {
+"style": "dry"
+},
+"Budget day again, Chief. Same three columns, same one pen. The pen is also over budget.": {
+"say": "[sigh] Budget day again, Chief. Same three columns, same one pen. The pen is also over budget.",
+"style": "dry"
+},
+"CarePlus has sent another letter, Chief. They've stopped hiding the logo.": {
+"style": "dry"
+},
+"Corridor's full again, Chief. Somebody asked if the trolleys come with pillows.": {
+"style": "tired"
+},
+"Inspectors again, Chief. Unannounced, as usual. They rang at seven, as usual.": {
+"say": "[sigh] Inspectors again, Chief. Unannounced, as usual. They rang at seven, as usual.",
+"style": "dry"
+},
+"Me again, Chief. New offer, same smile. You know how this goes.": {
+"style": "mock"
+},
+"Night allowance again, Chief. Their spreadsheet has grown a second page.": {
+"style": "dry"
+},
+"Report day, Chief. You know the drill by now. Sit, and let's see the numbers.": {
+"style": "plain"
+},
+"Short again, Chief. More patients than vials, and pharmacy wants a name by six.": {
+"style": "plain"
+},
+"The cameras are back, Chief. I told them you're shy. They said shy sells.": {
+"style": "lively"
+},
+"The research people are back with their forms. Properly, quickly, or not at all?": {
+"style": "dry"
+},
+"The residents again, Chief. Thirty-six hours, and the coffee machine gave up first.": {
+"style": "tired"
+},
+"The scanner's sulking again. Divert, pay the man, or go slow. Your call, Chief.": {
+"style": "dry"
+},
+"The usual question, Chief. What comes first before we meet again?": {
+"style": "plain"
 }
 }
 }

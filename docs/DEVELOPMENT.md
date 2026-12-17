@@ -217,11 +217,23 @@ the simulator, rotas, crashes, the board report) use pools:
 ```
 
 plays the first variant whose opening line hasn't been heard, and nothing
-once all of them have. `StoryRunner.has_news(profile, steps)` says whether a
-talk would say anything new: the evening uses it so a colleague with no new
-chat isn't offered over chai, a call home that has been had isn't had again
-(the last resort is a text card, `quiet_call` in `story/life.json`), and
-Mani waves instead of repeating a hello. The Chief's generated hard calls
+once all of them have, or its `"else"` steps if it has them. A choice must
+never come on screen with nothing said before it, so a talk that comes round
+for ever (a hard call, the board's report) ends its pools with a short
+call-out that may repeat, like an instruction: a pool's `"else"`, or a
+`{"quiet": [...]}` step just before the choice, which plays only when
+nobody has said anything yet in this talk. Their lines carry `"again": true`
+(the validator insists), and neither counts as news.
+`StoryRunner.has_news(profile, steps)` says whether a talk would say anything
+new anywhere, and `StoryRunner.opens_with_news` whether it says something
+new before its first choice (a reply branch the player may never pick
+doesn't count): the evening uses the second so a colleague with no new chat
+to open on isn't offered over chai, a call home that has been had isn't had
+again (the last resort is a text card, `quiet_call` in `story/life.json`),
+Mum only walks onto the ward while her visit is new, and Mani waves instead
+of repeating a hello. `tests/unit/test_no_bare_choice.gd` plays every hard
+call six times and the board report ten times and checks a line comes
+before each choice. The Chief's generated hard calls
 each come once before any comes back. Outside the runner the same rule
 holds: a replayed hospital crisis (`story/crisis_lines.json`) tells its
 brief, right answers and endings afresh (`key~2`, `key~3`, then the
@@ -1078,7 +1090,9 @@ a death) and it settles by `decay` a minute, more slowly while people wait
   apart, and the `silly` event follows a few minutes later. The ward shows it
   only to a doctor in casualty: a toast, a line in someone's voice, a sound,
   or the goat (`Goat`, which walks itself across the walkway and frees
-  itself).
+  itself). Each silly moment and each breather is seen once in a career
+  (`Feelings.mark_extra` keeps the day in the counters, and
+  `Feelings.seen_extras` fills the director's `used` each morning).
 - A **moment**: `Director.plan` gives `moment_chance` of days from
   `moment_from_day` a minute in `moment_window`. When it comes and the shift
   is calm (`moment_calm`), `Feelings.pick_moment` picks one not had in the
@@ -1172,11 +1186,34 @@ lights-out card. Tests drive it with `update(delta)` and
 `play_until(condition, reply, skill, seconds)`.
 
 **Sleep.** `Life.sleep_hours(bed, ate)` counts to the alarm (`wake`), less
-`hungry_sleep` on an empty stomach. The next morning `Life.morning` gives a
-toast with the hours and the tip, and `Life.tremor` (0 at `good_sleep` hours
+`hungry_sleep` on an empty stomach. Short nights add up: `go_to_bed` keeps
+the sleep owed (`life_debt`, tenths of an hour: `debt_carry` of what was
+owed, plus the night's shortfall below `need_sleep`, at most `debt_most`; a
+long night pays some back) and what was owed going into the night
+(`life_debt_in`; the same night played over starts from that again).
+`Life.rested` is last night's hours less `debt_weight` of what was owed
+going in. The next morning `Life.morning` gives a toast with the hours, a
+line for how rested the doctor is (`sleep_lines`, a few per band, picked by
+the day) and, once a run of short nights is owed, a word about it
+(`debt_lines`), and the tip. `Life.tremor` (0 at `good_sleep` hours of rest
 or more, 1 at `worst_sleep` or less) is handed to `OperationTask.tremor`,
 which wobbles the scalpel and the needle by up to `TREMOR_REACH`;
-`OperationView` says so in its kicker from `OperationTask.SHAKY`.
+`OperationView` says so in its kicker from `OperationTask.SHAKY`. The same
+number drives spills, tired lapses, slips and faints, so one late night only
+shakes the hands a little and a week of them brings the rest. Run over the
+sleep of recorded careers, a careful player never owes enough to notice, and a
+player at every party and cricket night gets about one tired day in five.
+
+**Pop-ups.** Casualty's routine news folds while one of its kind is still
+waiting to be shown (`Ward._queue_notice`, `Ward.notice_text`: "Results back
+for Mr. Baig and Ms. Rao."), a result for the patient whose card is open
+isn't shown at all, a result that comes in while the doctor is in casualty
+goes on the cubicle's name tag ("2 · Mr. Baig · results back",
+`Ward.cubicle_tag`, cleared when the card opens) instead of a pop-up, a full casualty is mentioned once a day in one of
+`diverted_lines` (`story/feelings.json`), the missed-patient handover is put
+a different way on different days (`Fates.handover_line`), and a colleague's
+tip is put up in the morning only the first time it is given
+(`life_tipped_<code>`).
 
 **Home.** `Life.days_without_home` counts from the first evening, so a career
 from before evenings isn't owed calls. From two days, each morning keeps a
@@ -1725,6 +1762,19 @@ notes objects, nodes, nodes left out of the tree and memory, and fails if
 they climb past the baseline (`DRIFT`, `MEMORY_DRIFT_MB`):
 
     godot --headless --path . -s res://tools/soak.gd -- 30
+
+`tools/playthrough.gd` plays a whole career the way one kind of player
+would and writes a record of every day to a JSON file: the time spent
+talking, walking and on tasks, every choice offered and the one picked,
+every pop-up, everything that reached the phone, the evening, casualty's
+patients and what changed in the save. PERSONA is "good" (the tests' careful
+doctor), "first" (always the first reply, quiet evenings), "last" (always the
+last reply, every party), "random" or "owl" (every evening row, no dinner, bed
+as late as allowed). It is how the whole-game playthrough report was made,
+and how a change is checked against whole careers (a choice with nothing said
+before it, how often the doctor is tired, pop-ups a day):
+
+    godot --headless --path . -s res://tools/playthrough.gd -- last 61 /tmp/last.json
 
 `tools/name_audit.gd` is the soak with eyes on the player's name: it plays a
 career as a doctor called just "Neha" (one name, as players type it) and

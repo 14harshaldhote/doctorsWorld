@@ -19,8 +19,12 @@ extends RefCounted
 ##       Silent changes to the career.
 ##   {"if": "flag_name", "then": [...], "else": [...]}   ("!flag" means not set;
 ##   "a&b" both, "a|b" either)
-##   {"one_of": [[...], [...]]}   one of these, the first whose opening line
-##       this career hasn't heard yet; nothing once every one has been heard
+##   {"one_of": [[...], [...]], "else": [...]}   one of these, the first whose
+##       opening line this career hasn't heard yet; once every one has been
+##       heard, the "else" steps (a short call-out, "again": true) or nothing
+##   {"quiet": [...]}   only when nobody has said anything yet in this talk:
+##       the short call-out (lines with "again": true) that keeps a choice
+##       from coming with no question once its story lines are all heard
 ##   {"end": true}
 ##
 ## Nobody says the same thing twice: a line heard on an earlier day of the
@@ -46,6 +50,8 @@ var _pending: Array = []
 var _pending_step := {}
 var _about := ""
 var _finished := true
+## Lines said since start() (the player's own replies not counted), for "quiet".
+var _said_here := 0
 ## What the last step or reply did to the hospital's standing (see
 ## Standing.change), for the line under a reply.
 var _standing_moved := {}
@@ -61,6 +67,7 @@ func start(steps: Array) -> void:
 	_pending = []
 	_about = ""
 	_finished = false
+	_said_here = 0
 
 
 func is_finished() -> bool:
@@ -100,8 +107,15 @@ func next() -> Dictionary:
 			return _line_event(step)
 		if step.has("one_of"):
 			var variant := _fresh_variant(step["one_of"])
+			if variant.is_empty() and typeof(step.get("else")) == TYPE_ARRAY:
+				variant = step["else"]
 			if not variant.is_empty():
 				_stack.append([variant, 0])
+			continue
+		if step.has("quiet"):
+			var quiet: Variant = step["quiet"]
+			if _said_here == 0 and typeof(quiet) == TYPE_ARRAY and not (quiet as Array).is_empty():
+				_stack.append([quiet, 0])
 			continue
 		if step.has("choose"):
 			_pending = _offered(step["choose"])
@@ -227,8 +241,29 @@ static func has_news(for_profile: PlayerProfile, steps: Variant) -> bool:
 				and (bool(step.get("again", false)) or not for_profile.said_before(str(step["say"]), words)):
 			return true
 		for key: String in step:
+			if _repeatable(step, key):
+				continue
 			if typeof(step[key]) in [TYPE_ARRAY, TYPE_DICTIONARY] and has_news(for_profile, step[key]):
 				return true
+	return false
+
+
+## A quiet call-out, or a pool's "else", is said again and again: never news.
+static func _repeatable(step: Dictionary, key: String) -> bool:
+	return key == "quiet" or (key == "else" and step.has("one_of"))
+
+
+## True when a talk says something new before its first choice: the way the
+## talk opens, not a reply branch the player may never pick. A talk that
+## opens with nothing new would put a choice on screen with no question.
+static func opens_with_news(for_profile: PlayerProfile, steps: Variant) -> bool:
+	if typeof(steps) != TYPE_ARRAY:
+		return has_news(for_profile, steps)
+	for step: Variant in steps:
+		if typeof(step) == TYPE_DICTIONARY and (step as Dictionary).has("choose"):
+			return false
+		if has_news(for_profile, step):
+			return true
 	return false
 
 
@@ -256,6 +291,7 @@ func _line_event(step: Dictionary) -> Dictionary:
 	history.append([speaker, text])
 	if speaker != "you":
 		profile.note_said(speaker, str(step.get("text", "")))
+		_said_here += 1
 	if speaker != "you" and start_trust(speaker) >= 0:
 		_about = speaker
 	return {
@@ -401,6 +437,8 @@ static func _validate_step(step: Dictionary, known_cast: Dictionary, actions: Ar
 		for key: String in ["then", "else"]:
 			if step.has(key):
 				problems.append_array(validate(step[key], known_cast, actions, "%s.%s" % [at, key]))
+	elif step.has("quiet"):
+		problems.append_array(_validate_repeatable(step["quiet"], known_cast, actions, at + ".quiet"))
 	elif step.has("one_of"):
 		var variants: Variant = step["one_of"]
 		if typeof(variants) != TYPE_ARRAY or (variants as Array).size() < 2:
@@ -408,6 +446,8 @@ static func _validate_step(step: Dictionary, known_cast: Dictionary, actions: Ar
 			return problems
 		for number in (variants as Array).size():
 			problems.append_array(validate(variants[number], known_cast, actions, "%s.one_of[%d]" % [at, number]))
+		if step.has("else"):
+			problems.append_array(_validate_repeatable(step["else"], known_cast, actions, at + ".else"))
 	elif not step.get("end", false):
 		var silent := false
 		for key: String in step:
@@ -419,6 +459,22 @@ static func _validate_step(step: Dictionary, known_cast: Dictionary, actions: Ar
 			problems.append("%s: the step does nothing" % at)
 		problems.append_array(_validate_trust(step, known_cast, at))
 		problems.append_array(_validate_standing(step, at))
+	return problems
+
+
+## Steps said every time they come round (quiet, a pool's else): short
+## call-outs, each line marked "again".
+static func _validate_repeatable(steps: Variant, known_cast: Dictionary, actions: Array, at: String) -> PackedStringArray:
+	var problems := PackedStringArray()
+	if typeof(steps) != TYPE_ARRAY or (steps as Array).is_empty():
+		problems.append("%s: needs steps" % at)
+		return problems
+	for number in (steps as Array).size():
+		var line: Variant = steps[number]
+		if typeof(line) == TYPE_DICTIONARY and (line as Dictionary).has("say") \
+				and not bool((line as Dictionary).get("again", false)):
+			problems.append("%s[%d]: said every time it comes round: it needs \"again\": true" % [at, number])
+	problems.append_array(validate(steps, known_cast, actions, at))
 	return problems
 
 

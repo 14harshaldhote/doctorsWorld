@@ -188,6 +188,7 @@ func _silly(event: Dictionary) -> void:
 		return
 	var id := str(event.get("silly", ""))
 	var entry: Dictionary = Feelings.sillies().get(id, {})
+	Feelings.mark_extra(ward.profile, id)
 	var patient: ShiftPatient = event.get("patient")
 	var line: Dictionary = entry.get("line", {})
 	ward._queue_toast(str(entry.get("text", "")), 3, false,
@@ -212,6 +213,7 @@ func _bring_goat() -> void:
 func _lift(event: Dictionary) -> void:
 	var id := str(event.get("lift", ""))
 	var entry: Dictionary = Feelings.lifts().get(id, {})
+	Feelings.mark_extra(ward.profile, id)
 	var line: Dictionary = entry.get("line", {})
 	if entry.has("song") and _free_for_song(false) and not line.is_empty():
 		ward._queue_toast(str(entry.get("text", "")), 2, false)
@@ -304,7 +306,10 @@ func _maybe_side() -> void:
 	if ward.shift != null and ward.shift.director != null and ward.shift.director.tension >= float(Feelings.rule("hard", 55)):
 		return
 	# Nobody has called home for days (stage 27, Life): Mum comes herself.
-	if not ward.night and Life.mum_due(profile) and profile.count(Life.MUM) != profile.day:
+	# (Only while her visit has something new to say: a visit she has
+	# already made would be a choice with no lines.)
+	if not ward.night and Life.mum_due(profile) and profile.count(Life.MUM) != profile.day \
+			and StoryRunner.opens_with_news(profile, StoryBook.conversation("evenings", str(Life.rule("visit_talk", "lf_mum_visit")))):
 		start_mum()
 		return
 	var arc := Lives.today(profile)

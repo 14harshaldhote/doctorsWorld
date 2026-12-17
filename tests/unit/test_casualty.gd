@@ -257,7 +257,10 @@ func test_casualty_news_reaches_the_doctor_on_the_ward_only_when_it_matters() ->
 	ward._on_shift_event({"kind": "arrived", "patient": red, "text": "Red in casualty: someone."})
 	ward._on_shift_event({"kind": "worse", "patient": red, "text": "Someone looks worse."})
 	ward._on_shift_event({"kind": "crashed", "patient": red, "text": "Someone crashed."})
-	ward._on_shift_event({"kind": "worse", "patient": red, "text": "Another looks worse."})
+	ward._on_shift_event({"kind": "worse", "patient": red, "text": "Someone looks worse again."})
+	expect_equal(ward.toasts_waiting().size(), 3, "the same news about the same patient is told once")
+	var red_too := ward.shift.make_patient("heart_attack")
+	ward._on_shift_event({"kind": "arrived", "patient": red_too, "text": "Red in casualty: another."})
 	expect_equal(ward.toasts_waiting().size(), Ward.TOAST_QUEUE, "a few at a time")
 	expect(not ward.toasts_waiting().has("Red in casualty: someone."), "the least important goes first")
 	expect(ward.toasts_waiting().has("Someone crashed."), "a crash is always told")
@@ -469,3 +472,23 @@ func _only_these(ward: Ward) -> void:
 	ward.shift.patients.clear()
 	ward.shift.load = 0.0
 
+
+
+func test_a_result_in_casualty_goes_on_the_cubicle_tag_not_a_pop_up() -> void:
+	var ward := _ward(12)
+	_to_first_walk(ward)
+	var patient := ward.shift.make_patient("gastro")
+	patient.state = "seeing"
+	patient.cubicle = 1
+	expect_equal(Ward.cubicle_tag(1, patient), "2 · %s" % patient.called(), "a plain tag before any result")
+	ward.enter_casualty()
+	ward._toasts.clear()
+	ward._on_shift_event({"kind": "result", "patient": patient, "text": "%s's x-ray is back." % patient.called()})
+	expect(ward.toasts_waiting().is_empty(), "no pop-up while the doctor is in casualty")
+	expect(Ward.cubicle_tag(1, patient).ends_with("· results back"), "the tag says so instead")
+	ward.leave_casualty()
+	ward._toasts.clear()
+	ward._on_shift_event({"kind": "result", "patient": patient, "text": "%s's ecg is back." % patient.called()})
+	expect_equal(ward.toasts_waiting().size(), 1, "away from casualty it is still told")
+	patient.unread = 0
+	expect(not Ward.cubicle_tag(1, patient).contains("results"), "looked at, the tag is plain again")

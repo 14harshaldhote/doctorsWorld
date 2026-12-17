@@ -113,11 +113,39 @@
 		{"title": "Bread and an optimistic banana", "text": "The banana has opinions. You eat it anyway. Dinner is a state of mind."},
 		{"title": "Leftover biryani", "text": "From somebody's party, in a box with three names on it, none of them yours. Medicine is about tough decisions."}
 	],
+	"need_sleep": 8.0,
+	"debt_carry": 0.6,
+	"debt_weight": 0.5,
+	"debt_most": 6.0,
 	"sleep_lines": [
-		[7.5, "Slept like a patient after morphine. Hands steady."],
-		[6.5, "A decent night. Hands steady enough."],
-		[5.0, "Not much sleep. Your hands will shake a little in theatre today."],
-		[0.0, "Barely slept. Your hands are shaking. Theatre will notice."]
+		[7.5, ["Slept like a patient after morphine. Hands steady.",
+			"Proper sleep, for once. Hands steady.",
+			"Woke up before the alarm. Suspicious, but the hands are steady.",
+			"A full night. The mattress is still terrible. Hands steady.",
+			"Slept like the dead. The good kind. Hands steady."]],
+		[6.5, ["A decent night. Hands steady enough.",
+			"Not bad, not great. Hands steady enough.",
+			"Enough sleep to function. Just. Hands steady enough.",
+			"The hostel fan rattled all night. You slept anyway. Hands steady enough.",
+			"An okay-ish night. Chai will do the rest."]],
+		[5.0, ["Not much sleep. Your hands will shake a little in theatre today.",
+			"A short night. Your hands may shake a little in theatre.",
+			"Your eyes feel full of sand. Hands a bit shaky today.",
+			"The alarm came far too soon. Expect a little shake in theatre.",
+			"Running on chai and stubbornness. Hands a little shaky."]],
+		[0.0, ["Barely slept. Your hands are shaking. Theatre will notice.",
+			"Barely slept. The corridor looks longer than it should. Hands shaking.",
+			"Your body filed a complaint overnight. Hands shaking. Theatre will notice.",
+			"Hardly any sleep. Everything is a little too bright. Hands shaking.",
+			"Something that wasn't really sleep. Hands shaking. Go easy today."]]
+	],
+	"debt_lines": [
+		[3.0, ["The last few nights are catching up with you. Eat tonight, and sleep early.",
+			"Too many short nights in a row. Your body is keeping score.",
+			"You're running on borrowed sleep, and the loan is due."]],
+		[1.5, ["A few short nights are adding up.",
+			"The late nights are starting to add up.",
+			"Your body remembers last night. And the night before."]]
 	],
 	"mum_texts": [
 		[2, "Beta, call when you're free. Not urgent. Just call."],

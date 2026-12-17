@@ -82,6 +82,15 @@ static func forgotten_line(part: String) -> String:
 	return str((data().get("forgotten", {}) as Dictionary).get(part, ""))
 
 
+## The handover that left a patient behind, put a different way on
+## different days.
+static func handover_line(day: int) -> String:
+	var lines: Array = (data().get("forgotten", {}) as Dictionary).get("handovers", [])
+	if lines.is_empty():
+		return forgotten_line("handover")
+	return str(lines[absi(hash("handover|%d" % day)) % lines.size()])
+
+
 static func family() -> Dictionary:
 	return data().get("family", {})
 
