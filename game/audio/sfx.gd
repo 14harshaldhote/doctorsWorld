@@ -12,12 +12,14 @@ extends RefCounted
 ## the operating table (physics part 3): a suture snapping through skin and
 ## the suction's wet gurgle. For the monsoon: rain on the windows (a loop)
 ## and a drip landing in a bucket. For the doctor's own body: the soft
-## brush of two shoulders in a corridor. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
+## brush of two shoulders in a corridor. For what the doctor's own body
+## hears (1.27.0): a heartbeat in the ears and the high ring of a faint
+## coming on. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
 	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge",
-	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "murmur", "cloth"]
+	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "murmur", "cloth", "heartbeat", "ringing"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -296,6 +298,28 @@ static func _samples(sound: String) -> PackedFloat32Array:
 				var time := index / rate
 				soft = soft * 0.7 + rng.randf_range(-1.0, 1.0) * 0.3
 				out[index] = soft * 0.5 * sin(PI * time / 0.22) * exp(-time * 6.0)
+		"heartbeat":
+			# Your own heart, heard from inside: lub, then a softer dub, both
+			# low and dull (felt more than heard), no click at the start.
+			out.resize(int(rate * 0.5))
+			for beat: Array in [[0.0, 52.0, 1.0], [0.26, 64.0, 0.6]]:
+				var at := int(rate * float(beat[0]))
+				var soft := 0.0
+				for index in int(rate * 0.2):
+					var time := index / rate
+					soft = soft * 0.9 + rng.randf_range(-1.0, 1.0) * 0.1
+					var shape := minf(1.0, time * 90.0) * exp(-time * 22.0)
+					out[at + index] += (sin(TAU * float(beat[1]) * time) + soft * 0.8) * shape * float(beat[2])
+		"ringing":
+			# The high, thin ring in the ears as a faint comes on: two close
+			# tones that beat slowly against each other, and a fainter one
+			# above. Two seconds that loop: every tone fits a whole number of
+			# times into them, so it joins up without a click.
+			out.resize(int(rate * 2.0))
+			for index in out.size():
+				var time := index / rate
+				out[index] = sin(TAU * 4600.0 * time) * 0.5 + sin(TAU * 4603.5 * time) * 0.4 \
+					+ sin(TAU * 6900.0 * time) * 0.12
 		"plink":
 			# A drip landing in a steel bucket of water.
 			out.resize(int(rate * 0.25))

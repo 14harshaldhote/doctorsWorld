@@ -352,6 +352,9 @@ func _ready() -> void:
 	camera.name = "Camera"
 	camera.designed_fov = 42
 	add_child(camera)
+	# What the doctor's own eyes and ears are doing, under every panel.
+	senses_view = SensesView.new()
+	add_child(senses_view)
 	_layer = CanvasLayer.new()
 	_layer.name = "HudLayer"
 	add_child(_layer)
@@ -995,6 +998,7 @@ func _begin_day() -> void:
 	_set_night(night)
 	_start_shift()
 	spills.new_day(profile.day, ShiftDay.hospital_seed(profile))
+	senses.new_day(hash("senses|%d|%d" % [ShiftDay.hospital_seed(profile), profile.day]), Life.tremor(profile))
 	_plan_falls()
 	_reset_hands()
 	for thing in floor_props + casualty.floor_props:
@@ -1152,6 +1156,7 @@ func _note_story_death(beat_id: String) -> void:
 	var entry := STORY_DEATH.duplicate()
 	entry["day"] = profile.day
 	Fates.add_to_wall(profile.wall, entry)
+	senses.shock(SHOCK["story_death"])
 	profile.add_count("deaths", 1)
 	profile.add_count("deaths_nobody", 1)
 
@@ -1328,6 +1333,7 @@ func _run_tasks() -> void:
 		# broken and things on the floor.
 		door_crowd.moment_done = true
 		door_crowd.settle()
+		senses.shock(float(SHOCK.get("crowd_" + door_crowd.outcome, 0.0)))
 		_camera_mode = "crowd"
 		_door_crowd_in = CROWD_MOMENT
 		return
@@ -1429,6 +1435,11 @@ func _end_line() -> String:
 func tap(screen_point: Vector2) -> void:
 	if mode == "end":
 		overlay.skip_end_card()
+		return
+	if faint != null and faint.tap():
+		# In time: sit down on the floor before the floor comes up.
+		if faint.stage == "sit":
+			_sit_down()
 		return
 	if view != null:
 		if not view.result_open():
@@ -1618,7 +1629,8 @@ func _update_routes(delta: float) -> void:
 		var below := _in_casualty(rig)
 		var area := casualty.walk_area if below else walk_area
 		var floor_y := CASUALTY_AT.y if below else 0.0
-		if Crowd.advance(rig, route, delta, _everyone(), area, floor_y):
+		var step := delta * faint.walk_share() if id == "you" and faint != null else delta
+		if Crowd.advance(rig, route, step, _everyone(), area, floor_y):
 			rig.moving = 0.0
 			_routes.erase(id)
 			Crowd.make_room(rig, _everyone(), Crowd.area_for(rig, area, floor_y))
@@ -2021,6 +2033,8 @@ func _on_operation_finished(op: OperationTask) -> void:
 		profile.change_trust(patient, {"won": 5, "struggled": 1, "failed": -2}[op.outcome], story.runner.start_trust(patient))
 	results.append({"id": op.id, "case": patient, "score": op.score(), "right": op.outcome == "won"})
 	DayHooks.record_operation(profile, op.outcome)
+	if op.outcome == "failed":
+		senses.shock(SHOCK["op_failed"])
 	if ChiefDays.is_chief_day(profile.day):
 		ChiefDays.after_operation(profile, op.outcome, bool(beat().get("sim", false)))
 	profile.pass_minutes(55 if op.outcome == "won" else 80)
@@ -2156,8 +2170,9 @@ func update(delta: float) -> void:
 		_clear_in -= delta
 		if _clear_in <= 0.0:
 			overlay.fade("clear", 0.8)
-	# The story waits while the doctor picks themselves up off the floor.
-	var falling := fall != null
+	# The story waits while the doctor picks themselves up off the floor (or
+	# is about to go down).
+	var falling := fall != null or (faint != null and (faint.holding() or faint.stage == "warn"))
 	if _intro_in > 0.0 and not falling:
 		_intro_in -= delta
 		if _intro_in <= 0.0:
@@ -2201,6 +2216,7 @@ func update(delta: float) -> void:
 	_settle_crowd()
 	_tick_body(delta)
 	_tick_fall(delta)
+	_tick_senses(delta)
 	_tick_hands(delta)
 	if mode == "code" and view == null:
 		_tick_code(delta)
@@ -2227,6 +2243,9 @@ func settle_camera() -> void:
 
 
 func _place_camera(weight: float) -> void:
+	if faint != null and faint.eyes() and fall != null and fall.doll != null and is_instance_valid(fall.doll):
+		_place_eyes()
+		return
 	if active == "run" and _camera_mode == "close":
 		# Riding with the trolley: no easing, or the corridor swims.
 		weight = 1.0
@@ -2323,11 +2342,18 @@ func _place_camera(weight: float) -> void:
 		focus.z = clampf(focus.z, -1.2, 1.4)
 		goal = focus + Vector3(0, 5.6, 6.6)
 		target = focus + Vector3(0, 0.3, -1.6)
+		if mode == "fall":
+			# On the floor, with a long line on the toast: look a little past
+			# the doctor, so they sit lower on the screen, clear of it.
+			target.z -= 0.8
 	_camera_target = _camera_target.lerp(target, weight) if weight < 1.0 else target
 	camera.position = camera.position.lerp(goal, weight) if weight < 1.0 else goal
 	camera.h_offset = lerpf(camera.h_offset, offset, weight)
 	camera.designed_fov = lerpf(camera.designed_fov, fov, weight)
 	camera.look_at(_camera_target)
+	if faint != null and not GameSettings.current.reduce_motion:
+		# The room tipping as the floor goes soft.
+		camera.rotate_object_local(Vector3(0, 0, 1), faint.roll())
 	_cut_away_side(place == "ward" and (in_side_room(target) or in_side_room(player.position)), weight)
 
 
@@ -2471,6 +2497,8 @@ func _open_family() -> void:
 
 func _on_family_done(telling: String) -> void:
 	profile.add_count("told_" + telling, 1)
+	# Telling a family stays with the doctor for a while.
+	senses.shock(SHOCK["family"])
 	if telling == "plain":
 		profile.change_trust("priya", 2)
 	elif telling == "nurse":
@@ -2515,7 +2543,7 @@ func _catch_up() -> void:
 	# Only a doctor who is here and free runs an arrest; anyone else's goes
 	# to the crash team, as it always did.
 	shift.responders = place == "casualty" and mode in ["walk", "approach", "patient"] and view == null \
-		and family == null and code_patient == null and not story.is_playing()
+		and family == null and code_patient == null and not story.is_playing() and faint == null
 	for event in shift.advance_to(profile.minutes):
 		_on_shift_event(event)
 	if seeing != null and not seeing.is_here():
@@ -2572,6 +2600,7 @@ func _on_shift_event(event: Dictionary) -> void:
 					_deaths.append({"patient": patient, "text": text})
 				else:
 					_queue_toast(text, 4, true)
+					senses.shock(SHOCK["paged_death"])
 		"critical":
 			_queue_toast(text, 3, true)
 		"back":
@@ -2662,7 +2691,7 @@ func _start_rains() -> void:
 
 func _tick_rains(delta: float) -> void:
 	var walking := _routes.has("you")
-	if monsoon.tick(delta, player if place == "ward" and fall == null else null, walking):
+	if monsoon.tick(delta, player if place == "ward" and fall == null and faint == null else null, walking):
 		_slipped()
 	if monsoon.take_sign_knock():
 		var line := monsoon.sign_line()
@@ -3002,6 +3031,7 @@ var _fall_rng := SeededRandom.new(1)
 
 ## A new day's luck: whether the doctor faints today, and when.
 func _plan_falls() -> void:
+	_end_faint()
 	if fall != null:
 		fall.stop()
 		fall.queue_free()
@@ -3021,21 +3051,24 @@ func _tick_fall(delta: float) -> void:
 		if fall.done():
 			fall.queue_free()
 			fall = null
+			if faint != null:
+				faint.stood()
 			if mode == "fall":
 				mode = "walk"
 		return
-	if faint_in > 0.0 and mode == "walk" and _routes.has("you") and place in ["ward", "casualty"]:
+	if faint_in > 0.0 and faint == null and mode == "walk" and _routes.has("you") and place in ["ward", "casualty"]:
 		faint_in -= delta
 		if faint_in <= 0.0:
 			faint_in = -1.0
-			_fall("faint", player.global_transform.basis.z * FAINT_PUSH)
+			start_faint()
 
 
 ## The doctor goes down, if nothing on screen needs them: never with a
 ## card, a talk, a task or the phone up, and at most once a day. True if
 ## the fall started.
 func _fall(kind: String, push: Vector3) -> bool:
-	if fall != null or mode != "walk" or view != null or panel != null or place not in ["ward", "casualty"]:
+	if fall != null or faint != null or mode != "walk" or view != null or panel != null \
+			or place not in ["ward", "casualty"]:
 		return false
 	if hud != null and (hud.menu_open() or hud.phone_open()):
 		return false
@@ -3054,6 +3087,9 @@ func _fall(kind: String, push: Vector3) -> bool:
 
 
 func _fall_landed(kind: String) -> void:
+	if kind == "slip":
+		# The back of the head meets the floor: stars, for a moment.
+		_stars = STARS_TIME
 	var who_here: Array = []
 	if place == "ward":
 		for nurse: String in ["grace", "priya"]:
@@ -3063,6 +3099,429 @@ func _fall_landed(kind: String) -> void:
 	if not str(told[0]).is_empty():
 		_queue_toast(str(told[0]), 3, false, told[1])
 		_toast_in = minf(_toast_in, 0.4)
+
+
+# --- A faint that feels like one (1.27.0) ----------------------------------------
+
+## A slip's knock on the head: stars for this long.
+const STARS_TIME := 1.2
+## How shaken the doctor is after each tough moment (Senses.shock): the
+## edges blur and lose colour, a headache throbs, sound goes dull, and it
+## eases off over a minute or two.
+const SHOCK := {"family": 0.85, "story_death": 0.9, "code_lost": 0.7, "paged_death": 0.4, "crowd_burst": 0.6,
+	"crowd_rough": 0.35, "op_failed": 0.5}
+## What the player is told as the world goes grey (an instruction, so it
+## may come again on another faint).
+const SIT_HINT := "Everything's going grey. Tap anywhere to sit down. Now."
+## Where the nurse kneels: beside the shoulders, this far out from the
+## middle of the body, this far down from the head.
+const HELP_OUT := 0.7
+const HELP_DOWN := 0.05
+## The view through the doctor's eyes, flat on the floor.
+const EYES_FOV := 64.0
+
+## The faint under way (from the first grey to the haze lifting), or null.
+var faint: Faint
+## What the doctor's body does to what they see and hear (tired moments,
+## tough moments, a racing heart), and the view that shows it.
+var senses := Senses.new()
+var senses_view: SensesView
+## Seconds of stars left after a knock on the head.
+var _stars := 0.0
+## The nurse who kneels beside the doctor after a faint: {"rig", "id" (""
+## for one who came in from the next ward), "home", "turn", "sitting",
+## "made", "kneel", "route"}.
+var _helper := {}
+var _ceilings := {}
+
+
+## Today's faint begins (the warning): true if it could. Never with
+## anything on screen that needs the doctor, and at most one fall a day.
+func start_faint() -> bool:
+	if fall != null or faint != null or mode != "walk" or view != null or panel != null \
+			or place not in ["ward", "casualty"]:
+		return false
+	if hud != null and (hud.menu_open() or hud.phone_open()):
+		return false
+	if profile.count("fall_day", -1) == profile.day:
+		return false
+	profile.set_count("fall_day", profile.day)
+	profile.set_count("faint_day", profile.day)
+	faint = Faint.new()
+	return true
+
+
+## Every frame: the faint, then what the doctor's eyes and ears get.
+func _tick_senses(delta: float) -> void:
+	if faint != null:
+		_tick_faint(delta)
+	_tick_helper(delta)
+	var extra := faint.levels() if faint != null else {}
+	if _stars > 0.0:
+		_stars = maxf(0.0, _stars - delta)
+		var knock := _stars / STARS_TIME
+		Senses.most(extra, {"sparkle": 0.8 * knock, "blur": 0.3 * knock, "ghost": 0.25 * knock, "ringing": 0.35 * knock})
+	senses.extra = extra
+	# Running to a crash, the heart pounds; kneeling at the chest it's still
+	# there, quieter.
+	var racing := 0.0
+	if mode == "code":
+		racing = 1.0 if view == null else 0.4
+	senses.racing = move_toward(senses.racing, racing, delta * (0.5 if racing > senses.racing else 0.12))
+	var free := mode == "walk" and view == null and panel == null and family == null and place in ["ward", "casualty"]
+	senses.tick(delta, free and fall == null and faint == null)
+	if body != null and body.weight != null:
+		body.weight.balance.woozy = faint.woozy() if faint != null else 0.0
+	var levels := senses.levels()
+	if view != null or panel != null or mode in ["task", "code"]:
+		levels = for_work(levels)
+	senses_view.heart_rate = senses.heart_rate
+	senses_view.apply(levels, delta)
+
+
+## A task or a card is up: whatever the doctor must look at and tap stays
+## clear; only the heart and the dull ears are left.
+static func for_work(levels: Dictionary) -> Dictionary:
+	return {"heart": float(levels.get("heart", 0.0)), "muffle": float(levels.get("muffle", 0.0)) * 0.5}
+
+
+## The faint's own clock, and what the ward does at each turn of it.
+func _tick_faint(delta: float) -> void:
+	if faint.stage == "warn" and (mode not in ["walk", "approach"] or view != null or panel != null \
+			or (hud != null and hud.phone_open())):
+		# Something else took over the screen: the moment passes.
+		faint.cancel()
+	for event: String in faint.tick(delta):
+		match event:
+			"hint":
+				hud.toast(SIT_HINT, Faint.SIT_UNTIL - 0.8)
+			"black":
+				hud.hide_toast()
+				hud.set_talking(true)
+				_routes.erase("you")
+				heading = ""
+				mode = "fall"
+				player.moving = 0.0
+			"down":
+				profile.add_count("falls", 1)
+				profile.add_count("faints", 1)
+				fall = DoctorFall.start(player, self, "faint", player.global_transform.basis.z * FAINT_PUSH)
+				fall.hold = true
+			"lay":
+				_lay_doctor_flat()
+			"helper":
+				_bring_helper()
+			"eyes":
+				var ceiling := _ceiling()
+				ceiling.visible = true
+				_fan_in_view(ceiling)
+				player.visible = false
+				_place_camera(1.0)
+			"line":
+				_helper_speaks()
+			"lying":
+				_ceiling().visible = false
+				player.visible = true
+				_place_camera(1.0)
+			"rise":
+				if fall != null:
+					fall.hold = false
+					fall.slow = Faint.GET_UP_SLOW
+				hud.set_talking(false)
+			"get_up":
+				if fall != null:
+					fall.get_up(Faint.SIT_UP_SLOW)
+			"done":
+				faint = null
+				return
+
+
+## Tapped in time: down onto the floor on purpose, head down, and it
+## passes. A nurse who sees it calls across (once each, voiced).
+func _sit_down() -> void:
+	_routes.erase("you")
+	heading = ""
+	mode = "fall"
+	player.moving = 0.0
+	if fall == null:
+		fall = DoctorFall.sit(player, self)
+	profile.add_count("faints_sat", 1)
+	hud.hide_toast()
+	var who_here: Array = []
+	if place == "ward":
+		for nurse: String in ["grace", "priya"]:
+			if present(nurse):
+				who_here.append(nurse)
+	_tell_with_voice(DoctorFall.told_with_voice(profile, "sit", who_here), null)
+
+
+## A narration on the toast, long enough to read, and the line in it said
+## aloud (the speaker's lips moving with it, if they're here).
+func _tell_with_voice(told: Array, speaker: AvatarRig) -> void:
+	var text := str(told[0])
+	if text.is_empty():
+		return
+	hud.toast(text, LobbyHud.reading_time(text))
+	var say: Array = told[1]
+	if say.size() != 2 or _answer_line != 0 or (SongPlayer.active != null and is_instance_valid(SongPlayer.active)):
+		return
+	var lips := Callable()
+	if speaker != null:
+		lips = func(_end: int) -> void:
+			if is_instance_valid(speaker):
+				speaker.say_syllable("a", false)
+	Speech.say(str(say[0]), str(say[1]), Callable(), lips)
+
+
+## Out cold on the floor: someone rolls the doctor onto their back, lying
+## straight, with room beside them to kneel.
+func _lay_doctor_flat() -> void:
+	if fall == null or fall.doll == null or not is_instance_valid(fall.doll):
+		return
+	var below := _in_casualty(player)
+	var area: WalkArea = casualty.walk_area if below else walk_area
+	var at := fall.doll.torso_spot()
+	var spot := area.closest_walkable(Vector2(at.x, at.z))
+	var along := fall.doll.lying_along()
+	fall.doll.lay_flat(CASUALTY_AT.y if below else 0.0, spot, lying_way(area, spot, Vector2(along.x, along.z)))
+
+
+## Which way to lay someone at spot so their head, feet and someone kneeling
+## beside them all fit on the floor: the way they lay if that fits, else the
+## nearest way round that does.
+static func lying_way(area: WalkArea, spot: Vector2, along: Vector2) -> Vector2:
+	var first := along.normalized() if along.length() > 0.01 else Vector2(0, -1)
+	for turn in 16:
+		var angle := floorf((turn + 1) / 2.0) * (TAU / 16.0) * (1.0 if turn % 2 == 0 else -1.0)
+		var way := first.rotated(angle)
+		var side := Vector2(-way.y, way.x)
+		if area.is_walkable(spot + way * 0.5) and area.is_walkable(spot - way * 0.9) \
+				and (area.is_walkable(spot + way * 0.2 + side * HELP_OUT) or area.is_walkable(spot + way * 0.2 - side * HELP_OUT)):
+			return way
+	return first
+
+
+## Someone kneels beside the doctor: Grace or Priya if she's on the ward,
+## the triage nurse in casualty, else a nurse from the next ward.
+func _bring_helper() -> void:
+	_release_helper()
+	if fall == null or fall.doll == null or not is_instance_valid(fall.doll):
+		return
+	var below := _in_casualty(player)
+	var area: WalkArea = casualty.walk_area if below else walk_area
+	var floor_y := CASUALTY_AT.y if below else 0.0
+	var rig: AvatarRig = null
+	var id := ""
+	if below:
+		rig = casualty.nurse
+		id = "triage"
+	else:
+		for nurse: String in ["grace", "priya"]:
+			if present(nurse) and not _leaving.has(nurse) and not _routes.has(nurse) and not _in_casualty(rig_for(nurse)):
+				rig = rig_for(nurse)
+				id = nurse
+				break
+	var made := rig == null
+	if made:
+		rig = AvatarRig.new(staff_nurse_look())
+		rig.name = "StaffNurse"
+		rig.mood = AvatarConfig.Mood.FOCUSED
+		add_child(rig)
+	_helper = {"rig": rig, "id": id, "home": rig.global_position, "turn": rig.global_rotation.y,
+		"sitting": rig.sitting, "made": made, "kneel": null, "route": {}, "mood": rig.mood}
+	# Nobody smiles down at a doctor who just hit the floor.
+	rig.set_mood(AvatarConfig.Mood.WORRIED)
+	var head := fall.doll.head_point()
+	var along := fall.doll.lying_along()
+	var side := along.cross(Vector3.UP).normalized()
+	var chest := head - along * HELP_DOWN
+	if not area.is_walkable(Vector2((chest + side * HELP_OUT).x, (chest + side * HELP_OUT).z)) \
+			and area.is_walkable(Vector2((chest - side * HELP_OUT).x, (chest - side * HELP_OUT).z)):
+		side = -side
+	var spot := chest + side * HELP_OUT
+	rig.visible = true
+	rig.global_position = Vector3(spot.x, floor_y, spot.z)
+	rig.global_rotation = Vector3(0.0, atan2(-side.x, -side.z), 0.0)
+	rig.look_at_point(head)
+	var kneel := KneelBeside.on(rig)
+	kneel.look_point = _eye_point()
+	_helper["kneel"] = kneel
+
+
+## A nurse from the next ward, for when nobody from this one is about.
+static func staff_nurse_look() -> AvatarConfig:
+	var look := AvatarConfig.random(SeededRandom.new(57))
+	look.coat = false
+	look.stethoscope = false
+	look.scrubs = 3
+	look.facial_hair = 0
+	look.hair_style = 7
+	look.hair_colour = 1
+	return look
+
+
+## The nurse beside the doctor says something as the doctor comes round
+## (each narration and line once in a career).
+func _helper_speaks() -> void:
+	var who: Array = []
+	var id := str(_helper.get("id", ""))
+	if id in ["grace", "priya"]:
+		who.append(id)
+	_tell_with_voice(DoctorFall.told_with_voice(profile, "faint", who), _helper.get("rig") as AvatarRig)
+
+
+## The nurse gets up once the doctor is up, and goes back to what she was
+## doing (or back out of the door, if she came from the next ward). If the
+## story needs her before she's there, it has her.
+func _tick_helper(delta: float) -> void:
+	if _helper.is_empty():
+		return
+	var rig := _helper.get("rig") as AvatarRig
+	if rig == null or not is_instance_valid(rig):
+		_helper = {}
+		return
+	var kneel := _helper["kneel"] as KneelBeside
+	if kneel != null:
+		if faint == null or faint.stage in ["after", "fading"]:
+			kneel.let_go()
+		kneel.tick(delta)
+		if kneel.done():
+			kneel.off()
+			_helper["kneel"] = null
+			_walk_helper_back()
+		return
+	var id := str(_helper["id"])
+	if people.has(id) and (_routes.has(id) or not rig.visible):
+		rig.moving = 0.0
+		_helper = {}
+		return
+	var route: Dictionary = _helper["route"]
+	var below := _in_casualty(rig)
+	var area: WalkArea = casualty.walk_area if below else walk_area
+	var floor_y := CASUALTY_AT.y if below else 0.0
+	if route.is_empty() or Crowd.advance(rig, route, delta, _everyone(), area, floor_y):
+		_settle_helper(rig)
+
+
+func _walk_helper_back() -> void:
+	var rig := _helper["rig"] as AvatarRig
+	var below := _in_casualty(rig)
+	var area: WalkArea = casualty.walk_area if below else walk_area
+	var to: Vector3 = DOOR if bool(_helper["made"]) else _helper["home"]
+	var path := Crowd.plan(rig, to, _everyone(), area, CASUALTY_AT.y if below else 0.0)
+	_helper["route"] = {"path": path, "speed": WALK_SPEED * 0.85} if not path.is_empty() else {}
+	if path.is_empty():
+		rig.global_position = _helper["home"]
+
+
+## Back where she was (or gone, if she came from the next ward).
+func _settle_helper(rig: AvatarRig) -> void:
+	rig.moving = 0.0
+	rig.look_at_point(null)
+	if bool(_helper["made"]):
+		rig.queue_free()
+	else:
+		rig.global_rotation = Vector3(0.0, float(_helper["turn"]), 0.0)
+		rig.sitting = bool(_helper["sitting"])
+		rig.set_mood(int(_helper["mood"]))
+	_helper = {}
+
+
+## At once (a new day, a jump elsewhere): the nurse back where she was.
+func _release_helper() -> void:
+	if _helper.is_empty():
+		return
+	var rig := _helper.get("rig") as AvatarRig
+	if rig != null and is_instance_valid(rig):
+		if _helper["kneel"] != null:
+			(_helper["kneel"] as KneelBeside).off()
+		if not bool(_helper["made"]):
+			rig.global_position = _helper["home"]
+		_settle_helper(rig)
+	_helper = {}
+
+
+## The faint is over, whatever stage it was at (the day ends).
+func _end_faint() -> void:
+	_release_helper()
+	for ceiling: Ceiling in _ceilings.values():
+		ceiling.visible = false
+	if player != null:
+		player.visible = true
+	if faint != null and faint.holding() and hud != null:
+		hud.set_talking(false)
+	faint = null
+	_stars = 0.0
+	if body != null and body.weight != null:
+		body.weight.balance.woozy = 0.0
+
+
+## Where the doctor's eyes are, flat on the floor.
+func _eye_point() -> Vector3:
+	return fall.doll.head_point() + Vector3.UP * 0.17 + fall.doll.lying_along() * 0.03
+
+
+## Which way the doctor looks, coming round: up at the ceiling, turned a
+## little towards whoever is kneeling there.
+func _eyes_look() -> Vector3:
+	var look := (Vector3.UP + fall.doll.lying_along() * 0.12).normalized()
+	var helper := _helper.get("rig") as AvatarRig
+	if helper != null and is_instance_valid(helper):
+		var face := helper.joint("Head").global_position + Vector3.UP * 0.1
+		look = (look * 0.6 + (face - _eye_point()).normalized() * 0.4).normalized()
+	return look
+
+
+## A fan where the eyes land, across from the nurse, so the first thing
+## that swims into shape is a ceiling fan.
+func _fan_in_view(ceiling: Ceiling) -> void:
+	if fall == null or fall.doll == null or not is_instance_valid(fall.doll):
+		return
+	var eye := _eye_point()
+	var look := _eyes_look()
+	var hit := eye + look * ((ceiling.global_position.y + Ceiling.HEIGHT - eye.y) / maxf(0.2, look.y))
+	var away := Vector3.ZERO
+	var helper := _helper.get("rig") as AvatarRig
+	if helper != null and is_instance_valid(helper):
+		away = eye - helper.global_position
+		away.y = 0.0
+		away = away.normalized()
+	ceiling.fan_over(ceiling.to_local(hit + away * 0.9))
+
+
+## The ceiling over wherever the doctor lies, built the first time.
+func _ceiling() -> Ceiling:
+	var key := "casualty" if _in_casualty(player) else "ward"
+	if not _ceilings.has(key):
+		if key == "ward":
+			_ceilings[key] = Ceiling.make(self, Rect2(-9.0, -4.0, 18.4, 8.1), 0.0, WALL, 4)
+		else:
+			_ceilings[key] = Ceiling.make(casualty, CasualtyRoom.ROOM, 0.0, CasualtyRoom.WALL, 9)
+	return _ceilings[key]
+
+
+## Through the doctor's own eyes, flat on the floor: up at the ceiling, the
+## head turned a little towards whoever is kneeling there.
+func _place_eyes() -> void:
+	var along := fall.doll.lying_along()
+	var eye := _eye_point()
+	var look := _eyes_look()
+	# The head lolls against the floor, away from whoever is there, so her
+	# face leans in the right way up (crown at the top, the fan above her)
+	# rather than upside down.
+	var up := along
+	var helper := _helper.get("rig") as AvatarRig
+	if helper != null and is_instance_valid(helper):
+		var towards := helper.global_position - eye
+		towards.y = 0.0
+		up = (along - towards.normalized() * 1.6).normalized()
+	camera.h_offset = 0.0
+	camera.designed_fov = EYES_FOV
+	camera.position = eye
+	_camera_target = eye + look
+	camera.look_at(_camera_target, up)
+	if not GameSettings.current.reduce_motion:
+		camera.rotate_object_local(Vector3(0, 0, 1), faint.roll())
 
 
 # --- Code blue (stage 29, physics) ------------------------------------------------
@@ -3175,6 +3634,8 @@ func _end_code() -> void:
 		for event in shift.resolve_arrest(patient, _code_survived):
 			_on_shift_event(event)
 		casualty.sync(shift, 0.0, [player])
+	if not _code_survived:
+		senses.shock(SHOCK["code_lost"])
 	Music.cue(_place_music())
 	_back_to_walking()
 	save_requested.emit()
@@ -3270,6 +3731,9 @@ func _queue_toast(text: String, weight: int, page: bool, say: Array = []) -> voi
 func _tick_toasts(delta: float) -> void:
 	_toast_in = maxf(0.0, _toast_in - delta)
 	if _toast_in > 0.0 or _toasts.is_empty() or mode not in ["walk", "approach", "patient"]:
+		return
+	if faint != null and faint.stage == "warn":
+		# Nothing else gets said over the world going grey (and the way out).
 		return
 	var next: Dictionary = _toasts.pop_front()
 	hud.toast(str(next["text"]))

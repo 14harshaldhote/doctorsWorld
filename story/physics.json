@@ -362,7 +362,7 @@
 		]
 	},
 	"falls": {
-		"_about": "Physics for your doctor, step 3: the doctor goes down. A wet floor takes the feet of a doctor far too tired to catch it (slip), or, very rarely, a doctor who skipped dinner after a terrible night faints (faint). At most one fall a day. Each narration once in a career (text), then a nurse who is there may add a line (each once, voiced); when they run out the falls go by without a word. Said to a doctor who may be a man or a woman.",
+		"_about": "Physics for your doctor, step 3: the doctor goes down. A wet floor takes the feet of a doctor far too tired to catch it (slip), or, very rarely, a doctor who skipped dinner after a terrible night faints (faint). At most one fall a day. Each narration once in a career (text), then a nurse who is there may add a line (each once, voiced); when they run out the falls go by without a word. Said to a doctor who may be a man or a woman. Since 1.27.0 a faint has a warning first (the world going grey and closing in); a tap in time sits the doctor down on the floor instead (sit, each narration once, text; sit_said, each once, voiced, called across the ward). The faint lines are told as the doctor comes round on the floor, the nurse kneeling beside them.",
 		"slip": [
 			"The floor wins. You land flat on your back in the puddle, staring at the ceiling fan. It is also not working.",
 			"Feet up, everything else down. The wet floor sign watches you from where you didn't read it.",
@@ -389,7 +389,7 @@
 			}
 		],
 		"faint": [
-			"The ward tilts, goes grey, and leaves without you. You come round on the floor with your legs up on a chair.",
+			"The room tilts, goes grey, and leaves without you. You come round on the cold floor with someone's fingers on your pulse.",
 			"One moment you're walking. The next, the ceiling is very interesting and someone is counting your pulse.",
 			"No dinner, no sleep, and now no floor under you. Your body has made its point.",
 			"Everything goes quiet and far away. Then the floor, cold and close, and a glucometer beeping at you."
@@ -410,6 +410,29 @@
 			{
 				"say": "priya",
 				"text": "Juice. Drink. No, I don't care that you're the doctor."
+			}
+		],
+		"sit": [
+			"The floor comes up to meet you, so you meet it halfway. Sitting down, head between your knees, you wait for the grey to let go.",
+			"You sit down right there on the floor before your legs decide for you. One useful thing medical college taught you: get low before you go down.",
+			"Down on the floor, head down, breathing slow. The room comes back in pieces: the fan, the monitors, a relative asking if this is also included in the bill."
+		],
+		"sit_said": [
+			{
+				"say": "grace",
+				"text": "Stay down, Doctor. Head between your knees. I'm bringing glucose, and then you'll tell me when you last ate."
+			},
+			{
+				"say": "grace",
+				"text": "Good. You sat before you fell. That's more sense than most of the interns I've had to pick up off this floor."
+			},
+			{
+				"say": "priya",
+				"text": "Don't get up! Sit, sit. I'm bringing juice. And no, Doctor, you can't skip it."
+			},
+			{
+				"say": "priya",
+				"text": "Arre, you've gone white like the bedsheets. Stay right there, I'm getting sugar."
 			}
 		]
 	},

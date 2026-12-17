@@ -108,7 +108,7 @@ static func _bus_gain() -> AudioEffectAmplify:
 		return null
 	for index in AudioServer.get_bus_effect_count(bus):
 		var effect := AudioServer.get_bus_effect(bus, index)
-		if effect is AudioEffectAmplify:
+		if effect is AudioEffectAmplify and effect.resource_name != SensesView.MARK:
 			return effect
 	var made := AudioEffectAmplify.new()
 	AudioServer.add_bus_effect(bus, made)

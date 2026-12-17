@@ -7,6 +7,9 @@ extends SceneTree
 ##   xvfb-run -a godot --path . --resolution 1334x750 -s res://tools/profile.gd
 ##   godot --headless --path . -s res://tools/profile.gd -- casualty,party
 ##
+## Scenes: lobby, ward, senses (the eyes effect on), faint, casualty, phone,
+## theatre, evening, party.
+##
 ## Prints one line per scene: the game code in each frame's process step
 ## (mean, 95th percentile and worst, in ms), the physics step's mean, draw
 ## calls, objects, nodes and memory. Draw calls are 0 when headless.
@@ -62,6 +65,23 @@ func _run() -> void:
 		ward.profile.set_count("hospital_seed", 2026)
 		await _measure("ward", ward, func() -> void:
 			ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"])))
+	if _wanted("senses"):
+		# 1.27.0: shaken and tired on the ward, the eyes effect on screen.
+		var shaken := Ward.new(Shots.sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
+		shaken.profile.set_count("hospital_seed", 2026)
+		await _measure("senses", shaken, func() -> void:
+			shaken.play_until(func() -> bool: return shaken.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+			shaken.senses.shock(0.9)
+			shaken.senses.tired = 0.9
+			shaken.senses.start_lapse())
+	if _wanted("faint"):
+		# 1.27.0: a faint from the first grey through coming round.
+		var fainting := Ward.new(Shots.sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
+		fainting.profile.set_count("hospital_seed", 2026)
+		await _measure("faint", fainting, func() -> void:
+			fainting.play_until(func() -> bool: return fainting.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+			fainting._send("you", fainting.player.position + Vector3(3, 0, 0), Ward.WALK_SPEED)
+			fainting.start_faint())
 	if _wanted("casualty"):
 		var busy := Ward.new(Shots.sample_profile_on_ward(20, ["beds_checked", "casualty_intro"]))
 		busy.profile.set_count("hospital_seed", 2026)

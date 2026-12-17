@@ -1562,7 +1562,8 @@ ward and casualty. Two ways down:
   at `FAINT_FROM` tiredness with no dinner (`Life.ATE`), at least
   `FAINT_GAP` days since the last, on `FAINT_CHANCE` of those days, after
   `FAINT_AFTER` seconds of walking. Knees go, body folds forward, eyes
-  shut.
+  shut. Since 1.27.0 a faint starts with a warning and has its own scene
+  (`Faint`, see "Senses and fainting" below); `_fall()` is left for slips.
 
 `DoctorFall` runs on the ward's clock (`tick()`): falling (until the body
 settles, `LEAST_DOWN` to `MOST_DOWN`), lying (`LIE` per kind), then getting
@@ -1612,6 +1613,66 @@ Three things use it, all in `Ward` (`_tick_hands()`):
 Checks: `tests/unit/test_hands.gd` and `tools/hands_look.gd OUT` (door push,
 hand on the counter, a grab at a bed; render with `--fixed-fps 60` on a
 busy machine).
+
+### Senses and fainting (stage 38)
+
+What the doctor's own body does to what the player sees and hears
+(1.27.0). Three parts:
+
+- **`SensesView`** (`game/ui/senses_view.gd`, a CanvasLayer at layer 0,
+  added by `Ward`) shows levels from 0 to 1. The picture goes through
+  `game/ui/senses.gdshader`, which reads the screen with
+  `hint_screen_texture, filter_linear_mipmap` (works in the Compatibility
+  renderer): `blur`, `edge_blur`, `ghost` (doubled), `grey` (edges first),
+  `wash`, `dim`, `tunnel` (with a dark grey murk outside it), `sparkle`
+  (specks at the tunnel's rim), `pulse` (a headache's throb), `lids` and
+  `lid_glow` (eyelids, dark red when shut) and `black`. The HUD's layer is
+  1, so every panel, button and line of text is drawn after it and stays
+  sharp. With nothing to show the rect is hidden and costs nothing. Sound:
+  `muffle` puts a low-pass filter on the Music, Effects and Voices buses,
+  `deaf` (or `black`) also turns them down; both are found or made on
+  each bus, marked `SensesView.MARK` (`Music._bus_gain` skips them). The
+  body's own `heart` (thumps at `heart_rate`) and `ringing` (a two-second
+  loop) are made in `Sfx` and play on Master, so they stay clear.
+- **`Senses`** (`game/core/senses.gd`) decides the everyday levels: tired
+  lapses (from `LAPSE_FROM` tiredness, every `LAPSE_EVERY` seconds while
+  walking free), `shock()` after a tough moment (halves every
+  `STRESS_HALF` seconds; `Ward.SHOCK` sets how hard: telling a family, a
+  story death, a code blue lost, a death paged in, the crowd at the door,
+  a failed operation), and `racing` (the ward sets it while a code blue
+  runs). `extra` (a faint, stars after a slip) is merged by taking the
+  most of each. While a task, a card or a code is up the ward passes only
+  the heart and a little of the dull ears (`Ward.for_work()`), so nothing
+  covers what must be tapped.
+- **`Faint`** (`game/physics/faint.gd`) replaces the old instant faint
+  (the plan in `_plan_falls()` is the same): a `WARN` second warning (the
+  walk slows, `Balance.woozy` sways, levels ramp), a tap between
+  `SIT_FROM` and `SIT_UNTIL` sits the doctor down (`DoctorFall.sit()`,
+  pose `SIT`, `get_up()` after `SIT_STAY`), else out for `BLACK` seconds
+  (`DoctorFall` with `hold`, laid on the back with room beside it,
+  `Ward.lying_way()`), then `EYES` seconds through the doctor's own eyes
+  (`Ward._place_eyes()`; a `Ceiling` with fans, tubes and a stain is built
+  over the ward or casualty the first time and shown only then, a fan
+  moved into view), then up slowly (`slow`) and an `AFTER` second haze.
+  Someone kneels beside the doctor (`KneelBeside`, a rig poser that turns
+  the head to look at the doctor's face; worried while there, their own
+  mood back after). The eyes view's up points away from them, so their
+  face leans in the right way up (it is upside down the other way).
+  Grace or Priya if on the ward,
+  casualty's triage nurse, else a nurse from the next ward who leaves by
+  the door. They walk back once the doctor is up, unless the story sends
+  for them first. A new day (`_end_faint()`) hands everyone back at once.
+  Lines: `story/physics.json` "falls": `faint` and `faint_said` while
+  coming round, `sit` and `sit_said` after sitting down.
+
+Theatre: `OperatingTable._tremble()` shakes the first-person hands about
+nine times a second from `OperationTask.SHAKY` tiredness (gentler with
+Reduce motion); where the work lands was already shaken by the task.
+
+Checks: `tests/unit/test_senses.gd`, `tests/unit/test_faint.gd`, and
+`tools/faint_look.gd OUT` (render with `--fixed-fps 60`): the warning, out,
+coming round, getting up, sitting it out, a tired moment, a tough moment,
+stars, and a faint in casualty.
 
 ## Performance
 

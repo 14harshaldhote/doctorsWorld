@@ -928,6 +928,9 @@
 "Arre, the lights! Don't worry, the generator kicks in within a minute. Usually. Tell me what you need, Doctor.": {
 "style": "lively"
 },
+"Arre, you've gone white like the bedsheets. Stay right there, I'm getting sugar.": {
+"style": "lively"
+},
 "Ask away, Doctor. I make my students show their working. You can show yours.": {
 "style": "dry"
 },
@@ -2016,6 +2019,10 @@
 "Don't call. They'll check my phone. Just, thank you for being kind. You were the only one who knew and stayed.": {
 "style": "soft"
 },
+"Don't get up! Sit, sit. I'm bringing juice. And no, Doctor, you can't skip it.": {
+"style": "lively",
+"say": "[gasp] Don't get up! Sit, sit. I'm bringing juice. And no, Doctor, you can't skip it."
+},
 "Don't help. Last time you helped, bed six's notes ended up in bed nine's file.": {
 "style": "mock"
 },
@@ -3080,6 +3087,9 @@
 "style": "lively"
 },
 "Good. Wear something that isn't scrubs. I've seen your other clothes. I'm worried.": {
+"style": "dry"
+},
+"Good. You sat before you fell. That's more sense than most of the interns I've had to pick up off this floor.": {
 "style": "dry"
 },
 "Good. You talked first, so the patient stayed still. Being awake in the dark is scary. Now, light.": {
@@ -7228,6 +7238,9 @@
 },
 "Stable. The family's still arguing about the snake, but now they're arguing quietly.": {
 "style": "dry"
+},
+"Stay down, Doctor. Head between your knees. I'm bringing glucose, and then you'll tell me when you last ate.": {
+"style": "soft"
 },
 "Steady tempo, steady hands. You'd have made a pianist. A poor one, but a pianist.": {
 "style": "dry"

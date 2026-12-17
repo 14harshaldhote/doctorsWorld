@@ -12,9 +12,12 @@ extends SceneTree
 ## comma-separated list of ops (all eight operations at every difficulty),
 ## lab (the skills lab's stations), codes (a code blue in casualty, from
 ## the bench and from a trolley), runs (pushing a trolley to the lift with
-## no porter, an easy corridor and a busy one) and days (a career played from the title
-## to day DAYS, 30 if left out, evenings and parties included). Ends with
-## PASS, or FAIL and every problem with where it happened.
+## no porter, an easy corridor and a busy one), cricket (car-park cricket
+## nights), faints (fainting on the ward: a real tap in time sits the doctor
+## down, then one all the way through with a tap that skips the waking, and
+## one in casualty) and days (a career played from the title to day DAYS,
+## 30 if left out, evenings and parties included). Ends with PASS, or FAIL
+## and every problem with where it happened.
 
 const Runner := preload("res://tests/run_tests.gd")
 const DIR := "user://device_audit/"
@@ -72,7 +75,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -102,6 +105,8 @@ func _run() -> void:
 		if "cricket" in parts:
 			for day: int in [10, 30]:
 				await _cricket(day)
+		if "faints" in parts:
+			await _faints()
 		if "days" in parts:
 			await _days(days)
 		for error: String in _errors.take():
@@ -627,6 +632,125 @@ func _tap_card(evening: Evening, what: String) -> bool:
 			break
 		evening.update(1.0 / 60.0)
 	return evening.phase != "card"
+
+
+# --- Faints (1.27.0) ---------------------------------------------------------------
+
+## A tired doctor faints on Ward 4 three ways, every tap a real one in the
+## middle of the screen: tapped in time it sits down and passes; left alone
+## it goes all the way, and a tap while coming round skips the waking; and
+## once in casualty. The screen is checked through each stage: while the
+## eyes go every button still works, and when the doctor is down the
+## buttons step aside and come back after.
+func _faints() -> void:
+	var doctor := PlayerProfile.new()
+	doctor.name = "Kiran Rao"
+	doctor.day = 12
+	doctor.created = true
+	doctor.opening_seen = true
+	doctor.total_xp = 800
+	doctor.set_count("hospital_seed", 4242)
+	doctor.set_count(Life.BED_DAY, doctor.day)
+	doctor.set_count(Life.BED, 24 * 60 + int(Life.rule("wake", 390)) - 120)
+	doctor.set_count(Life.ATE, 0)
+	for flag: String in ["op_rohit_done", "op_rohit_won"]:
+		doctor.set_flag(flag)
+	var ward := Ward.new(doctor)
+	root.add_child(ward)
+	await process_frame
+	var step := 1.0 / 30.0
+	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+	var middle := Vector2(root.size) / 2.0
+	for way: String in ["sat", "all the way"]:
+		_where = "a faint on the ward, " + way
+		ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+		doctor.set_count("fall_day", -1)
+		# Down the aisle, clear of the desk.
+		ward.player.global_position = Vector3(-6.4, 0, 0.3)
+		ward.settle_camera()
+		ward._send("you", Vector3(-0.8, 0, 0.3), Ward.WALK_SPEED)
+		if not ward.start_faint():
+			_note(_where, "the faint never started (mode %s)" % ward.mode)
+			continue
+		var tapped := false
+		var skipped := false
+		var seen := {}
+		for frame in int(90.0 / step):
+			if ward.faint == null:
+				break
+			var stage := ward.faint.stage
+			if way == "sat" and not tapped and stage == "warn" and ward.faint.clock >= 2.4:
+				tapped = true
+				await _real_tap(middle)
+				if ward.faint == null or ward.faint.stage != "sit":
+					_note(_where, "a tap in the middle of the screen didn't sit the doctor down")
+			if way != "sat" and not skipped and stage == "eyes" and ward.faint.clock >= 2.0:
+				skipped = true
+				var before := ward.faint.clock
+				await _real_tap(middle)
+				if ward.faint == null or ward.faint.clock < Faint.EYES_SKIP - 0.01 or ward.faint.clock <= before:
+					_note(_where, "a tap while coming round didn't skip the waking")
+			if not seen.has(stage) or frame % 30 == 29:
+				var first := not seen.has(stage)
+				seen[stage] = true
+				await _settle()
+				_audit()
+				if first and stage in ["out", "eyes", "lying"] and not ward.hud.is_talking():
+					_note(_where, "the walking buttons stayed out while the doctor was down (%s)" % stage)
+				if first and stage == "warn" and ward.hud.is_talking():
+					_note(_where, "the buttons stepped aside before the doctor went down")
+			ward.update(step)
+		if ward.faint != null:
+			_note(_where, "the faint never ended (stuck at %s)" % ward.faint.stage)
+			continue
+		await _settle()
+		_audit()
+		var wanted: Array = ["warn", "sit"] if way == "sat" else ["warn", "out", "eyes", "lying", "rising", "after"]
+		for stage: String in wanted:
+			if not seen.has(stage):
+				_note(_where, "never saw the %s stage" % stage)
+		if ward.mode != "walk" or ward.hud.is_talking():
+			_note(_where, "not back walking with the buttons back (%s)" % ward.mode)
+	# And in casualty, where the triage nurse comes over.
+	_where = "a faint in casualty"
+	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+	ward._walk_to_door()
+	for frame in 900:
+		if ward.place == "casualty" and ward.mode == "walk":
+			break
+		ward.update(step)
+	ward.shift.collapse_at = -1
+	ward._send("you", ward.player.global_position + Vector3(0, 0, -1.2), Ward.WALK_SPEED)
+	doctor.set_count("fall_day", -1)
+	if ward.place != "casualty" or not ward.start_faint():
+		_note(_where, "never fainted in casualty (%s, %s)" % [ward.place, ward.mode])
+	else:
+		var seen := {}
+		for frame in int(90.0 / step):
+			if ward.faint == null:
+				break
+			var stage := ward.faint.stage
+			if not seen.has(stage) or frame % 30 == 29:
+				seen[stage] = true
+				await _settle()
+				_audit()
+			if stage == "eyes" and str(ward._helper.get("id", "")) != "triage":
+				_note(_where, "the triage nurse wasn't the one beside the doctor")
+			ward.update(step)
+		await _settle()
+		_audit()
+		if ward.faint != null or ward.mode != "walk":
+			_note(_where, "not back walking in casualty (%s)" % ward.mode)
+	await _drop(ward)
+
+
+## A finger down and up at a point on the screen, with a frame for the
+## screen to answer.
+func _real_tap(at: Vector2) -> void:
+	AutoPlayer.push_mouse(root, at, true)
+	AutoPlayer.push_mouse(root, at, false)
+	_bot.touches += 1
+	await process_frame
 
 
 ## Frees a screen, then gives the audio thread a moment to let go of any

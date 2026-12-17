@@ -39,6 +39,11 @@ const SUTURE := Color("#22337A")
 const GLOVE := Color("#E7D3A2")
 ## The hands are drawn smaller than life so they never hide the wound.
 const HAND_SCALE := 0.6
+## How each hand is turned, at rest (the shake goes on top).
+const HAND_TURN := {"L": Vector3(-0.35, -0.25, 0), "R": Vector3(-0.35, 0.25, 0)}
+## A tired doctor's shake at its worst: metres, and radians.
+const TREMBLE := 0.0035
+const TREMBLE_TURN := 0.035
 ## Where the hands rest when they are not working, in skin centimetres.
 const LEFT_REST := Vector2(9.6, 12.8)
 const RIGHT_REST := Vector2(17.4, 12.4)
@@ -80,6 +85,7 @@ var _stitches: Node3D
 var _trace_marks: Node3D
 var _hands: Node3D
 var _hand := {}
+var _tremble_clock := 0.0
 var _held: Node3D
 var _held_name := ""
 var _monitor_light: MeshInstance3D
@@ -305,7 +311,7 @@ func _build_hands() -> void:
 			Vector3(0, 0.5 * (1 if side == "L" else -1), 0))
 		var arm := LowPoly.cylinder(0.034, 0.042, 0.3, 7, Color("#6E9FD1"))
 		LowPoly.put(hand, arm, Vector3(0, 0.02, 0.18), Vector3(PI / 2 - 0.25, 0, 0))
-		hand.rotation = Vector3(-0.35, 0.25 if side == "R" else -0.25, 0)
+		hand.rotation = HAND_TURN[side]
 	_set_hand("L", LEFT_REST, 0.03)
 	_set_hand("R", RIGHT_REST, 0.03)
 
@@ -588,6 +594,29 @@ func _show_hands(op: OperationTask, delta: float) -> void:
 			lift = 0.008
 	_move_hand("R", goal, lift, delta)
 	_move_hand("L", steady, 0.02, delta)
+	_tremble(op.tremor, delta)
+
+
+## A short night shows in the hands (1.27.0): from OperationTask.SHAKY on,
+## a fine shake, quicker than a hand can mean to move (about nine times a
+## second), on top of wherever each hand is going. Where the work lands is
+## already shaken by the task (OperationTask.shaken); this is what it looks
+## like. Gentler with Reduce motion.
+func _tremble(tremor: float, delta: float) -> void:
+	var amount := 0.0
+	if tremor >= OperationTask.SHAKY:
+		amount = lerpf(0.35, 1.0, clampf((tremor - OperationTask.SHAKY) / (1.0 - OperationTask.SHAKY), 0.0, 1.0))
+	if GameSettings.current != null and GameSettings.current.reduce_motion:
+		amount *= 0.3
+	_tremble_clock += delta
+	var t := _tremble_clock
+	for side: String in ["L", "R"]:
+		var hand: Node3D = _hand[side]
+		var k := 0.0 if side == "R" else 1.7
+		var shake := Vector3(sin(t * 57.0 + k) + 0.5 * sin(t * 83.0 + k * 2.0), 0.6 * sin(t * 61.0 + k * 0.5),
+			sin(t * 71.0 + k) + 0.4 * sin(t * 97.0 + k))
+		hand.rotation = HAND_TURN[side] + shake * TREMBLE_TURN * amount
+	_hands.position = Vector3(sin(t * 53.0) + 0.4 * sin(t * 89.0), sin(t * 59.0 + 1.0), 0.3 * sin(t * 67.0)) * TREMBLE * amount
 
 
 func _move_hand(side: String, spot: Vector2, lift: float, delta: float) -> void:

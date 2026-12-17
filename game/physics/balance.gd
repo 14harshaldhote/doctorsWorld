@@ -25,6 +25,8 @@ const SPEED_LEAN := 0.016
 ## side wobble of a tired walk.
 const SWAY := 0.045
 const WOBBLE := 0.03
+## About to faint (woozy 1): a slow, wide sway, walking or not (radians).
+const WOOZY_SWAY := 0.11
 ## Never further than this, forward or back and to the side.
 const MOST := Vector2(0.24, 0.34)
 ## From this lean the arms start to go out, all the way out by REFLEX_FULL.
@@ -39,6 +41,8 @@ var lean := Vector2.ZERO
 var rate := Vector2.ZERO
 ## 0 (slept well) to 1 (a terrible night): Life.tremor.
 var tired := 0.0
+## 0 to 1: the floor going soft before a faint (Faint).
+var woozy := 0.0
 ## 0 to 1: how far out the arms are, catching the balance.
 var reflex := 0.0
 var slip_left := 0.0
@@ -59,6 +63,8 @@ func step(delta: float, accel: Vector2, speed: float, step_side: float = 0.0) ->
 		var still := 1.0 - walking
 		goal += Vector2(sin(_clock * 0.83) * 0.45, sin(_clock * 0.61 + 1.3)) * SWAY * tired * still
 		goal.y += step_side * WOBBLE * tired * walking
+	if woozy > 0.0:
+		goal += Vector2(sin(_clock * 1.15) * 0.5, sin(_clock * 0.72 + 0.4)) * WOOZY_SWAY * woozy
 	var drive := Vector2(accel.y, accel.x) * PUSH * STIFF
 	var damp := DAMP * (0.35 if slip_left > 0.0 else 1.0)
 	# Small steps, so a slow frame can't throw the spring.
@@ -98,3 +104,4 @@ func reset() -> void:
 	rate = Vector2.ZERO
 	reflex = 0.0
 	slip_left = 0.0
+	woozy = 0.0

@@ -175,23 +175,52 @@ func test_the_faint_comes_while_walking() -> void:
 	var ward := _ward(false)
 	ward.faint_in = 0.3
 	ward.update(STEP * 15)
-	expect(ward.fall == null, "standing still, the clock waits")
+	expect(ward.faint == null and ward.fall == null, "standing still, the clock waits")
 	ward._send("you", Vector3(3.0, 0, 0.3), Ward.WALK_SPEED)
 	var frames := 0
-	while ward.fall == null and frames < 60:
+	while ward.faint == null and frames < 60:
 		ward.update(STEP)
 		frames += 1
-	expect(ward.fall != null and ward.fall.kind == "faint", "down while walking")
+	expect(ward.faint != null and ward.faint.stage == "warn", "first the world goes grey, while walking (1.27.0)")
+	while ward.fall == null and frames < 400:
+		ward.update(STEP)
+		frames += 1
+	expect(ward.fall != null and ward.fall.kind == "faint", "then down")
 	expect(ward.player.unconscious, "eyes shut")
 	expect(not ward.is_walking("you"), "the walk is called off")
 	var took := _until_up(ward)
-	expect(took <= DoctorFall.longest("faint") + STEP * 1.5, "out for a moment, then up (%.1f s)" % took)
+	var most := Faint.BLACK + Faint.EYES + Faint.LYING + DoctorFall.KNEEL_TIME * Faint.GET_UP_SLOW \
+		+ DoctorFall.STAND_TIME * Faint.GET_UP_SLOW
+	expect(took <= most + STEP * 2.0, "out, coming round, then slowly up (%.1f s)" % took)
 	expect(not ward.player.unconscious and ward.mode == "walk", "awake and walking")
+
+
+func test_sitting_down_and_getting_up() -> void:
+	var ward := _ward()
+	ward._routes.erase("you")
+	ward.mode = "fall"
+	ward.fall = DoctorFall.sit(ward.player, ward)
+	expect_equal(ward.fall.stage, "sitting", "going down on purpose")
+	expect(ward.player.ragdoll == ward.fall, "posed by the sitting")
+	for frame in int((DoctorFall.SIT_TIME + 0.1) / STEP):
+		ward.fall.tick(STEP)
+	expect_equal(ward.fall.stage, "sat", "sat")
+	var hips := ward.player.joint("Hips").position.y
+	expect(hips < 0.2, "on the floor (%.2f m)" % hips)
+	for frame in 30:
+		ward.fall.tick(STEP)
+	expect_equal(ward.fall.stage, "sat", "and stays sat until told")
+	ward.fall.get_up(1.5)
+	var took := _until_up(ward)
+	expect(took <= (DoctorFall.KNEEL_TIME + DoctorFall.STAND_TIME) * 1.5 + STEP * 2.0, "up slowly (%.2f s)" % took)
+	expect_near(ward.player.joint("Hips").position.y, AvatarRig.HIP_HEIGHT, 0.01, "standing")
+	expect(ward.player.joint("Model").rotation.length() < 0.01, "not leaning over")
+	expect_equal(ward.mode, "walk", "walking again")
 
 
 func test_what_is_said_once_each_and_only_by_who_is_there() -> void:
 	var book: Dictionary = StoryBook.chapter("physics")["falls"]
-	for kind: String in ["slip", "faint"]:
+	for kind: String in ["slip", "faint", "sit"]:
 		var doctor := _doctor(15)
 		var narrations: Array = book[kind]
 		var nurses: Array = book[kind + "_said"]

@@ -451,13 +451,18 @@ func today_dot() -> bool:
 
 
 ## Shows a short message under the clock for a few seconds.
-func toast(text: String) -> void:
+func toast(text: String, seconds: float = 3.0) -> void:
 	_toast_label.text = text
 	_fit_toast()
 	if not _toast.visible:
 		_toast.visible = true
 		UiKit.pop_in(_toast, 0.22)
-	_toast_time = 3.0
+	_toast_time = seconds
+
+
+## Long enough to read text this long (a narration with a line in it).
+static func reading_time(text: String) -> float:
+	return clampf(text.length() / 17.0, 3.0, 10.0)
 
 
 ## Keeps toasts within part of the screen (shares of its width), so nothing
@@ -820,6 +825,10 @@ func set_talking(talking: bool) -> void:
 			tag.visible = false
 		for bubble: Control in _bubbles.values():
 			bubble.visible = false
+	if _toast != null and _toast.visible:
+		# A message already up makes room for the badge and the pager again
+		# (or spreads out now they've gone).
+		_fit_toast()
 
 
 func is_talking() -> bool:

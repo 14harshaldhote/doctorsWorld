@@ -507,6 +507,22 @@ much of your life to give it.
   you own the place, which you don't. And when the wet floor takes your
   feet, you grab the nearest bed or the counter. Half the time that saves
   you. The other half, gravity wins anyway.
+- Your body talks back. After three hours' sleep the edges of the world go
+  soft every so often, like a phone camera that gave up. Lose a patient,
+  tell a family, lose a code, and for a minute or two the room loses its
+  colour, a headache throbs at the edges in time with your heart, and
+  everyone sounds like they're talking from the next ward. Running to a
+  crash, you can hear your own heart. In theatre after a bad night, your
+  hands shake, and you can see them doing it. Every button and line of text
+  stays perfectly sharp, because you still have work to do. Obviously.
+- And the faint is now the real thing. The colour drains from the edges in,
+  the ward closes down to a tunnel with stars round the rim, sounds go far
+  away, your ears ring and your heart slows right down. Tap in time and you
+  sit on the floor with your head between your knees like a sensible
+  person, which you are not, or it goes black. Then you come round flat on
+  your back: dark red behind your eyelids, a slit of blurred light, a
+  ceiling fan that still doesn't work, and Grace's face leaning in, her
+  voice underwater at first, then much too clear.
 
 ### The phone
 

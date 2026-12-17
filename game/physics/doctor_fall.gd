@@ -12,6 +12,11 @@ extends Node3D
 ## card, a talk or a task on screen) and moves this on with its own clock
 ## (tick()), so the timing is the game's, not the screen's. If the body
 ## hasn't come to rest by MOST_DOWN, the doctor gets up anyway.
+##
+## A faint (1.27.0, Faint) keeps the doctor lying (hold) until they come
+## round, and gets them up slowly (slow). A doctor who sits down in time
+## (sit()) goes down to the floor on purpose instead, head down, and gets
+## up when get_up() says so.
 
 signal landed
 signal stood_up
@@ -25,6 +30,8 @@ const LIE := {"slip": 0.25, "faint": 2.4}
 ## Getting up: onto one knee, then standing.
 const KNEEL_TIME := 0.6
 const STAND_TIME := 0.7
+## Sitting down on purpose, before the legs go.
+const SIT_TIME := 1.1
 ## The joints the getting up moves, parents first.
 const JOINTS := ["Hips", "Torso", "Head", "ShoulderL", "ElbowL", "ShoulderR", "ElbowR", "HipL", "KneeL", "HipR",
 	"KneeR"]
@@ -43,17 +50,40 @@ const KNEEL := {
 	"HipR": [Vector3.ZERO, Vector3(-0.15, 0, 0)],
 	"KneeR": [Vector3.ZERO, Vector3(1.6, 0, 0)],
 }
+## Sat on the floor, knees up, forearms on the knees, head hanging down
+## between them: what to do when the world starts going grey.
+const SIT := {
+	"Hips": [Vector3(0, 0.13, -0.12), Vector3(-0.1, 0, 0)],
+	"Torso": [Vector3.ZERO, Vector3(0.62, 0, 0)],
+	"Head": [Vector3(0, 0.565, 0), Vector3(0.62, 0, 0)],
+	"ShoulderL": [Vector3.ZERO, Vector3(-0.55, 0, -0.18)],
+	"ElbowL": [Vector3.ZERO, Vector3(-1.2, 0, 0)],
+	"ShoulderR": [Vector3.ZERO, Vector3(-0.55, 0, 0.18)],
+	"ElbowR": [Vector3.ZERO, Vector3(-1.2, 0, 0)],
+	"HipL": [Vector3.ZERO, Vector3(-2.05, 0, -0.14)],
+	"KneeL": [Vector3.ZERO, Vector3(1.75, 0, 0)],
+	"HipR": [Vector3.ZERO, Vector3(-2.05, 0, 0.14)],
+	"KneeR": [Vector3.ZERO, Vector3(1.75, 0, 0)],
+}
 
 var rig: AvatarRig
 var kind := "slip"
 var doll: Ragdoll
-## "falling", "lying", "kneeling", "standing", then "up".
+## "falling", "lying", "kneeling", "standing", then "up"; or, sitting down
+## on purpose, "sitting", "sat", then "kneeling" and on.
 var stage := "falling"
 var clock := 0.0
+## Keep lying there (out cold) until this is cleared.
+var hold := false
+## Getting up takes this many times as long (after a faint, slowly).
+var slow := 1.0
 var _world: Node3D
 var _from := {}
 var _kneel := {}
 var _stand := {}
+var _sit := {}
+## The body's lean as the doctor began to sit, taken off as they go down.
+var _lean := Vector3.ZERO
 ## Each joint's own scale (the head is drawn bigger than life).
 var _scales := {}
 
@@ -79,6 +109,31 @@ static func start(target: AvatarRig, world: Node3D, fall_kind: String, push: Vec
 	return made
 
 
+## The doctor sits down on the floor where they stand, on purpose, and
+## stays there until get_up().
+static func sit(target: AvatarRig, world: Node3D) -> DoctorFall:
+	var made := DoctorFall.new()
+	made.name = "DoctorFall"
+	made.rig = target
+	made.kind = "sit"
+	made._world = world
+	made.stage = "sitting"
+	world.add_child(made)
+	made._from_standing()
+	Sfx.play(target, "cloth", -12.0)
+	return made
+
+
+## Up off the floor after sitting (slow: how much slower than a slip).
+func get_up(slower: float = 1.0) -> void:
+	if stage != "sat" and stage != "sitting":
+		return
+	slow = maxf(1.0, slower)
+	_from = _sit.duplicate()
+	stage = "kneeling"
+	clock = 0.0
+
+
 ## Whether the doctor is back on their feet (the fall can be freed).
 func done() -> bool:
 	return stage == "up"
@@ -99,24 +154,85 @@ func tick(delta: float) -> void:
 				Sfx.play(rig, "thud", -8.0)
 				landed.emit()
 		"lying":
-			if clock >= float(LIE.get(kind, 0.3)):
+			var lie := float(LIE.get(kind, 0.3))
+			if hold:
+				clock = minf(clock, lie)
+			elif clock >= lie:
 				_start_rising()
 				stage = "kneeling"
-				clock -= float(LIE.get(kind, 0.3))
+				clock -= lie
+		"sitting":
+			_blend(_from, _sit, _ease(clock / SIT_TIME))
+			var model := rig.joint("Model")
+			if model != null:
+				model.rotation = _lean.lerp(Vector3.ZERO, _ease(clock / SIT_TIME))
+			if clock >= SIT_TIME:
+				stage = "sat"
+				clock = 0.0
+				Sfx.play(rig, "thud", -18.0)
+		"sat":
+			_blend(_sit, _sit, 1.0)
 		"kneeling":
-			_blend(_from, _kneel, _ease(clock / KNEEL_TIME))
-			if clock >= KNEEL_TIME:
+			_blend(_from, _kneel, _ease(clock / (KNEEL_TIME * slow)))
+			if clock >= KNEEL_TIME * slow:
 				stage = "standing"
-				clock -= KNEEL_TIME
+				clock -= KNEEL_TIME * slow
 		"standing":
-			_blend(_kneel, _stand, _ease(clock / STAND_TIME))
-			if clock >= STAND_TIME:
+			_blend(_kneel, _stand, _ease(clock / (STAND_TIME * slow)))
+			if clock >= STAND_TIME * slow:
 				_finish()
 
 
 ## How long a fall takes from going down to standing, at most.
 static func longest(fall_kind: String) -> float:
 	return MOST_DOWN + float(LIE.get(fall_kind, 0.3)) + KNEEL_TIME + STAND_TIME
+
+
+## The doctor's standing pose as it is now, to blend into sitting from:
+## the rig stops posing itself, the lean is taken off.
+func _from_standing() -> void:
+	var model := rig.joint("Model")
+	if model != null:
+		_lean = model.rotation
+	rig.ragdoll = self
+	rig.unconscious = false
+	for name: String in JOINTS:
+		var node := rig.joint(name)
+		if node == null:
+			continue
+		_scales[name] = node.scale
+		_from[name] = Transform3D(node.basis.orthonormalized(), node.position)
+	_sit = _pose_of(SIT)
+	_targets()
+
+
+## A pose dictionary (KNEEL, SIT) as each joint's place in its parent.
+func _pose_of(pose: Dictionary) -> Dictionary:
+	var found := {}
+	for name: String in JOINTS:
+		var node := rig.joint(name)
+		if node == null:
+			continue
+		var entry: Array = pose[name]
+		var at: Vector3 = entry[0] if name == "Hips" else node.position
+		found[name] = Transform3D(Basis.from_euler(entry[1] as Vector3), at)
+	return found
+
+
+## The kneel and the standing pose to get up through, for this rig.
+func _targets() -> void:
+	_kneel = _pose_of(KNEEL)
+	for name: String in JOINTS:
+		var node := rig.joint(name)
+		if node == null:
+			continue
+		var rest_at := Vector3(0, AvatarRig.HIP_HEIGHT, 0) if name == "Hips" else node.position
+		var rest := Vector3.ZERO
+		if name.begins_with("Shoulder"):
+			rest = Vector3(0, 0, AvatarRig.ARM_REST[2] * (-1.0 if name.ends_with("L") else 1.0))
+		elif name.begins_with("Elbow"):
+			rest = Vector3(AvatarRig.ARM_REST[3], 0, 0)
+		_stand[name] = Transform3D(Basis.from_euler(rest), rest_at)
 
 
 static func _ease(share: float) -> float:
@@ -161,20 +277,7 @@ func _start_rising() -> void:
 		node.global_transform = globals[name]
 		_scales[name] = node.scale
 		_from[name] = Transform3D(node.basis.orthonormalized(), node.position)
-	for name: String in JOINTS:
-		var node := rig.joint(name)
-		if node == null:
-			continue
-		var pose: Array = KNEEL[name]
-		var at: Vector3 = pose[0] if name == "Hips" else node.position
-		_kneel[name] = Transform3D(Basis.from_euler(pose[1] as Vector3), at)
-		var rest_at := Vector3(0, AvatarRig.HIP_HEIGHT, 0) if name == "Hips" else node.position
-		var rest := Vector3.ZERO
-		if name.begins_with("Shoulder"):
-			rest = Vector3(0, 0, AvatarRig.ARM_REST[2] * (-1.0 if name.ends_with("L") else 1.0))
-		elif name.begins_with("Elbow"):
-			rest = Vector3(AvatarRig.ARM_REST[3], 0, 0)
-		_stand[name] = Transform3D(Basis.from_euler(rest), rest_at)
+	_targets()
 
 
 func _blend(from: Dictionary, to: Dictionary, share: float) -> void:
