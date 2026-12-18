@@ -110,7 +110,10 @@ static func pick_level(levels: Array, weights: Dictionary, roll: float) -> Strin
 
 ## Counts an operation towards the run of wins. Losing the patient to the
 ## senior surgeon ends the run; struggling through keeps it but adds nothing.
-static func record_operation(profile: PlayerProfile, outcome: String) -> void:
+## The career's record keeps the operation, its patient and how it went.
+static func record_operation(profile: PlayerProfile, outcome: String, title: String = "", patient: String = "") -> void:
+	if not title.is_empty():
+		Record.note(profile, "op", {"n": title, "w": outcome, "p": patient})
 	match outcome:
 		"won":
 			var run := profile.add_count("op_streak", 1)

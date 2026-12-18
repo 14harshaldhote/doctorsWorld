@@ -705,7 +705,7 @@ func _on_task_finished(task: TrainingTask) -> void:
 	profile.record_score("appendix", op.score())
 	profile.set_flag("op_rohit_done")
 	profile.set_flag("op_rohit_" + op.outcome)
-	DayHooks.record_operation(profile, op.outcome)
+	DayHooks.record_operation(profile, op.outcome, op.title(), op.patient_name())
 	for which: String in ["bleeding", "pressure", "reaction", "burst", "wrong_side"]:
 		profile.set_flag("op_" + which, which in op.happened)
 	var trust := {"won": 5, "struggled": 1, "failed": -3}

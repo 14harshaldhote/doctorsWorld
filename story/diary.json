@@ -1,0 +1,937 @@
+{
+	"_about": "1.28.0, the doctor's diary (game/core/diary.gd). A page for every finished day, written from the career's record in the doctor's own dry voice: never the same sentence twice in a career. pools: sentences by what happened ({name} full name, {first}, {age}, {what} the illness, {count}, {op}, {patient}, {who}, {party}, {clock}, {days}, {seen}, {right}, {tests}, {rank}). Death sentences always name the person in full ({name}): the wall finds them by it. flags: a sentence for a story answer, written on the day it was given. fixed: the pages of Days 1 to 3. grief_bands: the closing pool by grief. locker: the pages left in the locker by the doctor who had it before (found on or after their day, one a morning, in order). wall_none: what the wall says about a name from before the diary.",
+	"fixed": {
+		"1": "First day at Riverside. Found the ward, the canteen and the toilet, in that order of urgency. Dr. Iyer looked at me like an instrument nobody had sterilised yet. My locker door sticks. Grace says it always has, and she said it like she knew whose it was before.",
+		"2": "Day two, in the skills lab. Practised on a plastic arm that has had more needles than any living person. It didn't complain. Real patients will.",
+		"3": "Day three. First time in a real theatre. Under those lights everything is either sterile or your fault."
+	},
+	"grief_bands": [
+		[
+			35,
+			"grief_heavy"
+		],
+		[
+			12,
+			"grief_some"
+		]
+	],
+	"pools": {
+		"death_ran": [
+			"{name} died under my hands today. {age}. I did compressions until Priya touched my shoulder, and I still don't know how long that was.",
+			"Lost {name} in the code. {What}. I keep counting to thirty in my head, like it might still help.",
+			"{name}, {age}. We worked on {first} for a long time. Not long enough, apparently. That's how this job keeps score.",
+			"I called the time on {name} myself today. My voice sounded very normal. I didn't like that.",
+			"{name} didn't come back. I felt a rib go under my hands during the CPR and it didn't matter. Both of those sentences are true.",
+			"{name} was {age}. I had both hands on that chest when it stopped mattering. I washed them twice after. They still feel busy.",
+			"Ran the code on {name}. Lost. Wrote 'resuscitation unsuccessful' in the notes, which is the hospital's way of saying sorry without saying it.",
+			"{name}. {What}. I pressed down a few hundred times and the monitor drew a flat line anyway. The monitor doesn't grade effort.",
+			"The code on {name} went on for twenty minutes. The family waited outside for every one of them. So did I, in a way.",
+			"Today I learnt exactly how ribs feel under my palms. {name}, {age}. Didn't need to learn that.",
+			"{name} died while I was counting. I finished the count anyway. Habit or hope. Hard to tell at this point.",
+			"Somebody brought me water after the code on {name}. I held it for ten minutes and didn't drink it.",
+			"I keep replaying {name}'s code like a match highlight. Different angle every time. Same ending.",
+			"{name}, {age}, {what}. I did everything the algorithm says. The algorithm never promised anything. I should frame that.",
+			"Lost {name} on the floor of casualty today. Cubicle cleaned and ready for the next patient in nine minutes. The efficiency is the worst part.",
+			"{name} went while my hands were still on that chest. I've read about that feeling in books. The books were too polite.",
+			"There's a dent in my knee from kneeling beside {name}. It'll be gone by tomorrow. {first} won't.",
+			"We shocked {name} three times. The third time I believed it. I need to stop believing the third time.",
+			"My first thought after {name}'s code was whether I'd done it right. My second was lunch. I'm not proud of the order.",
+			"{name}'s monitor alarm is still going off in my head. The real one was switched off hours ago."
+		],
+		"death_told_plain": [
+			"{name} died today. {age}. I told the family myself, sitting down, in plain words. They thanked me. Nobody should have to thank you for that.",
+			"I said it straight to {name}'s family. Then I stayed. That was the whole skill, it turns out. Staying.",
+			"Someone in {name}'s family asked if there was pain at the end. I said no. I hope I was right. I think I was.",
+			"Told {name}'s family. One sentence, no medical words. It took four seconds to say and it will take them years to hear.",
+			"{name}, {age}. I sat with the family until the rest of them came. Ten minutes. The longest ten of the shift, and the right ones.",
+			"The family of {name} didn't shout. I almost wish they had. The quiet ones stay with you longer.",
+			"I told a room full of people who loved {name} that {first} had died. My voice held. My hands didn't.",
+			"Someone in {name}'s family asked me what to tell the children at home. I didn't have an answer. I gave them a glass of water. It's what I had.",
+			"Told {name}'s family the truth today, plainly, and watched it land. You don't get used to that. You just get quicker at pulling up a chair.",
+			"I learnt the name of everyone in {name}'s family today. I wish I'd learnt them for any other reason.",
+			"Someone in {name}'s family held my hand while I told them. I was supposed to be holding theirs. We managed it between us.",
+			"After I told {name}'s family, somebody's phone rang with a Bollywood ringtone. Nobody answered it. Nobody laughed. I nearly laughed and nearly cried. Same thing, today."
+		],
+		"death_told_jargon": [
+			"{name} died. I explained it to the family with words like 'refractory' and 'cardiogenic'. They nodded at every one. I hid behind those words, and Priya watched me do it.",
+			"I told {name}'s family it was 'multi-organ failure'. It sounded like a report. To them it was a person who ate breakfast this morning. I need to fix my mouth.",
+			"{name}, {age}. I gave the family a lecture when they needed one sentence. Priya had to translate me into human.",
+			"{name}'s family asked me if {first} was alive or not. I'd said a whole paragraph and somehow not that. Brilliant work, doctor.",
+			"I said 'arrest' to {name}'s family. One of them thought the police were involved. I'll be thinking about that for a while.",
+			"I talked like a textbook to {name}'s family because a textbook can't cry. Coward's move. Noted.",
+			"Someone in {name}'s family said 'speak normally, please'. Fair. I'll practise saying 'died' in the mirror. Sounds deranged. Probably necessary.",
+			"Explained {name}'s death in medical terms. The family got the facts and none of the meaning. Priya gave me a look I'll be getting for free all week."
+		],
+		"death_told_nurse": [
+			"{name} died, and I asked Priya to tell the family. She did it well. It should have been me.",
+			"{name}'s family heard it from Priya while I was 'busy'. I wasn't that busy. I was scared. Same face, different word.",
+			"{name}, {age}. Priya held the family's hands. I held the notes, at a safe distance. Very brave of me.",
+			"Sent Priya to tell {name}'s family. She came back with somebody else's mascara on her uniform. She didn't say anything. She didn't have to.",
+			"The family of {name} asked Priya where the doctor was. The doctor was at the desk pretending to write. Noted, doctor.",
+			"Someone in {name}'s family said to me, 'She sat with me. You were busy, I suppose.' I suppose.",
+			"I let Priya carry {name}'s family today. She carries plenty already. I'll owe her this one for a long time."
+		],
+		"death_seen": [
+			"{name}, {age}, {what}. I saw {first} this morning. Wrote a plan. The plan was fine. {first} isn't here.",
+			"{name} died this afternoon. I'd examined {first} at eleven. I keep going back to eleven.",
+			"I'd sent {name}'s tests and the results came back after {first} didn't. Timing. This job is mostly timing.",
+			"{name}. I remember the hands, mostly. Cold. I said the fluids would help. They didn't.",
+			"Saw {name} in a cubicle, sent the bloods, went to see someone else. When I came back the cubicle was empty and so was the reason.",
+			"{name}, {age}. On my list in the morning, on the wall by night. Same handwriting both times.",
+			"I told {name}'s family the water could wait till after the scan. There wasn't an after.",
+			"I was {name}'s doctor for three hours today. It feels like much longer and it feels like nothing."
+		],
+		"death_fault": [
+			"{name} died, and the notes say it was me. I read them twice. They said the same thing both times.",
+			"{name}, {age}. My call, my mistake. The wall doesn't write 'because of'. It doesn't need to. I know.",
+			"I got {name} wrong today. {What}. I treated the wrong thing, confidently. Confidence is not a treatment.",
+			"{name} is on the wall because I was slow. Not unlucky. Slow. Writing it down so I can't pretend later.",
+			"If I'd gone back to {name}, {first} might be home tonight. 'Might' is going to keep me company for a while.",
+			"Tonight I'm the doctor in somebody else's worst story. {name}'s family's. I'd like to stop being that doctor.",
+			"{name} died of my mistake. I'm writing that sentence once, here, plainly. Then the hard part: not doing it again.",
+			"Read up on what killed {name} tonight. The whole chapter. Two hours too late. The chapter is very clear. I wasn't."
+		],
+		"death_heard": [
+			"{name} died today. {age}. {What}. I never met {first}. I read the name on the wall at six and said it once out loud, in the empty doctors' room.",
+			"A name came over the pager today: {name}. I never saw the patient. The pager made it sound like a weather report.",
+			"{name}, {age}, went on the wall today. Not my patient. Still my hospital. That counts for something, or it should.",
+			"{name} died while I was on the other side of the building. The building is big. It doesn't feel big enough.",
+			"{name}. {What}. Someone else's patient, someone else's family, my wall. I looked at it for a while.",
+			"Heard about {name} at the nurses' station, between a joke about the canteen and a complaint about the AC. That's how it comes, mostly.",
+			"{name} went on the wall in green marker. Somebody spelt it right, at least. Small mercies.",
+			"{name}, {age}. Nobody got there in time. 'Nobody' includes me. It's a very crowded word, nobody.",
+			"I didn't know {name}. I wrote the name in here anyway, so somebody did.",
+			"{name} died upstairs while I was downstairs fighting a printer. The printer won too.",
+			"The wall got a new name today: {name}. The marker is running out. Nobody's ordered a new one. Nobody wants to be the one.",
+			"{name}, {age}, {what}. I read the notes after. Nothing I'd have done differently. That doesn't help either. I checked.",
+			"{name}'s name was on the wall before I'd finished my chai. That's the speed of this place.",
+			"At handover somebody said 'bed nine' and then corrected it to '{name}, deceased'. Handover is a cruel little ritual.",
+			"{name} died and the ward carried on, because it had to. Bed cleaned, new sheet, new patient. I watched the sheet go on.",
+			"{name}. Never met. Saw the family in the corridor, though. I took the stairs so I wouldn't have to walk past them. Not proud.",
+			"{name}, {age}. I keep a list of names in here now. It's getting long. Lists are supposed to get shorter.",
+			"{name} died today. I found out from Bablu. The porter always knows first. He shouldn't have to.",
+			"A woman in the corridor kept saying '{name}' over and over, like a question. I knew the answer. I kept walking.",
+			"{name}, {what}. The ward went quiet for about a minute. Then a phone rang and we were all doctors again.",
+			"{name} died today, {age}. I heard it in the lift. Lifts are where this hospital tells its secrets.",
+			"Added {name} to this page because the wall only has room for names and {first} was more than a name."
+		],
+		"deaths_many": [
+			"The wall took {count} names today. The marker ran out halfway through the third. Somebody found another one. Of course they did.",
+			"There were {count} deaths in one shift. I stopped counting in my head and started counting on paper, which is worse.",
+			"A {count}-name day. Grace took the marker from me after the second and wrote the rest herself. She didn't say why. I know why.",
+			"Today {count} people died while I was on. I'm told that's 'a heavy day'. Weather words again.",
+			"So many names today: {count}. I'll write two of them properly. I haven't got the hands for the rest tonight.",
+			"The wall has room for more than today's {count}. That's the scariest thing about it.",
+			"Today {count} families got a phone call because of this building. I'm part of this building.",
+			"Somebody said 'bad luck' about today's {count}. Luck had very little to do with it, everybody knows that, and we say it anyway."
+		],
+		"code_saved": [
+			"{name} came back today. Heart stopped in casualty and I pushed until it started again. {age}. I said 'welcome back' out loud like an idiot. Nobody laughed. Everybody smiled.",
+			"Got {name} back after a code. Pulse, then a breath, then some very rude words aimed at me. Best words I've heard all year.",
+			"{name}, {age}: dead for four minutes, and then not. Writing it down so I believe it tomorrow.",
+			"Priya called 'pulse' on {name} and I had to sit on the floor for a second. Nobody needs to know that. Except this diary.",
+			"Brought {name} back. Went up to ICU looking almost annoyed about it. I'll take annoyed.",
+			"{name}'s heart decided to restart under my hands today. I'd like full credit. The adrenaline would like a word.",
+			"Code on {name}. We won. I keep saying 'we won' like it's cricket. It felt bigger than cricket. Don't tell Varun.",
+			"{name} lived. Both my palms are bruised. I'm wearing the bruises like medals, which is weird, but fine.",
+			"Today I ran a code and the person at the end of it was still a person. {name}, {age}. Remember this one on the bad days.",
+			"{name} came back, and the first question was whether the family had eaten. People are ridiculous. I love them.",
+			"Shocked {name} once and the line jumped. I didn't trust it for a whole minute. Then I did.",
+			"{name}'s family hugged me in the corridor while I was still covered in gel. They didn't mind. I minded a bit. Doctor, not monster.",
+			"Saved {name}. I'm told it was 'textbook'. It didn't feel like a textbook. It felt like pushing a bus uphill.",
+			"{name}, {age}, alive. One for the good column. The good column needs every one it can get."
+		],
+		"op_won": [
+			"Did the {op} on {patient} today. It went right. Even the anaesthetist looked up from the crossword.",
+			"The {op} on {patient} went clean. My hands were steady. I kept looking at them afterwards, like they were someone else's.",
+			"{patient}: {op}, done, no drama. In theatre, no drama is the whole dream.",
+			"The {op} went the way the book says. The book is rarely right. I'll enjoy this one.",
+			"Closed {patient} up after the {op} and the scrub nurse didn't make a single face. Scrub nurses always make a face. Personal best.",
+			"The {op} on {patient} went so well I'm suspicious. Something will go wrong tomorrow to balance it out.",
+			"{patient}'s {op}: done, clean, home by the weekend. Writing it down because good theatre days fade and bad ones don't.",
+			"Today in theatre nobody had to save me. Small sentence. Big day. {patient}'s {op}.",
+			"The {op} went well. I thanked everyone at the end, including the suction machine. Long day.",
+			"{patient}'s {op} went like a song. A boring song. The best kind, in theatre."
+		],
+		"op_struggled": [
+			"The {op} on {patient} got done, but not prettily. A few wobbles. The patient doesn't know. I know.",
+			"{op} today. We got there. 'We got there' is doing a lot of work in that sentence.",
+			"Struggled through {patient}'s {op}. Somebody had to say my name twice. Nobody should have to say it twice.",
+			"The {op} went from plan A to plan C. There is no plan D. We didn't need one, this time.",
+			"Got {patient} through the {op} with sweat in my eyes. Nobody tells you surgery is mostly sweat.",
+			"{patient}'s {op} was the kind you describe later with your hands, to make it sound better than it was.",
+			"Finished the {op}. Not my finest. {patient} will be fine, which matters more than my finest.",
+			"A messy {op} today. I learnt three things. I'd have preferred a book."
+		],
+		"op_failed": [
+			"The {op} on {patient} went wrong and someone senior took over. Calm voice, quick hands. I was furniture.",
+			"Lost control of the {op} today. Someone else finished it. My hands are still trying to finish it.",
+			"{patient}'s {op} went bad and I had to step back. Stepping back was the right call. It was also the worst one.",
+			"The {op} didn't go to plan, and the plan was all I had. Rethinking everything. Again.",
+			"I'll be seeing {patient}'s {op} in my sleep. The version where I don't freeze.",
+			"Got taken off the {op} today. 'Hands off. Watch.' I watched. I wish I'd learnt it the easy way.",
+			"The {op} on {patient} failed, my part of it. The scrub nurse squeezed my shoulder on the way out. They never do that. That's how I know.",
+			"{patient} is fine because someone better was standing next to me. Tonight that's the whole sentence."
+		],
+		"rank": [
+			"Became {rank} today. Same coat, longer list, bigger blame. Mum will tell the whole colony.",
+			"{rank}. New badge. The badge is lighter than it looks. The job isn't.",
+			"They made me {rank} today. First thing I did was check the rota. That's how you know it's real.",
+			"Promoted to {rank}. Varun congratulated me with his face doing something complicated.",
+			"{rank} now. Celebrated with vending machine chips and a twelve-hour shift.",
+			"Made {rank}. Grace said 'about time' and gave me three new jobs. That's her version of a cake."
+		],
+		"tests_many": [
+			"Sent {tests} tests for {seen} patients today. The lab knows my name now, and not in a nice way.",
+			"Sent {tests} tests out of casualty today. Somewhere in the basement a lab tech is cursing me by name.",
+			"I ordered {tests} tests today. Not because I needed them. Because I was scared. The tests can't tell the difference.",
+			"Sent {tests} tests for {seen} patients. The lab sent up a sticky note: 'are you okay?' Not sure it was a joke.",
+			"Ordered everything on everyone today. {tests} tests. The bill would make Malhotra faint.",
+			"Mani says my name comes up at the lab's tea break. {tests} tests today. That's why.",
+			"Ordered {tests} tests for {seen} patients. When you don't know, you order. When you order everything, you still don't know.",
+			"Grace asked if I'm collecting blood or treating people. {tests} tests today. Fair question."
+		],
+		"casualty_sharp": [
+			"Casualty: {seen} patients, {right} called right. Felt like a doctor today, not a doctor costume.",
+			"Got {right} out of {seen} right in casualty. I'd like to say it was skill. Some of it was. The rest was chai.",
+			"Casualty went well. {seen} through the door, {right} sent the right way. Writing it down before it goes to my head.",
+			"Called {right} of {seen} right today. Priya said 'not bad', which from Priya is a standing ovation.",
+			"Good day in casualty: {right} out of {seen}. The universe will invoice me for this, probably on Monday.",
+			"Got {right} of {seen} right in casualty. My brain worked in the right order for once. Celebrating with Parle-G.",
+			"Casualty felt like a game I know the rules of now. {right} of {seen}. Dangerous feeling. Enjoying it anyway.",
+			"Saw {seen} patients and got {right} right. Even the gastro one, and gastro always lies.",
+			"Today I was the doctor my Instagram pretends I am. {right} of {seen} right.",
+			"Casualty today: {right} good calls out of {seen}. Zoya asked how I knew. I said experience. I meant luck and three weeks of panic."
+		],
+		"casualty_rough": [
+			"Casualty beat me today. {right} right out of {seen}. Somewhere, a textbook is shaking its head.",
+			"Saw {seen} patients and called only {right} right. I'll be re-reading my own notes like a crime novel tonight.",
+			"Bad day in casualty: {right} of {seen}. I was fast. Fast and wrong is just wrong, with cardio.",
+			"Got {right} out of {seen} right today. Grace didn't say anything. Grace not saying anything is a whole paragraph.",
+			"Only {right} of {seen} right. I kept treating the patient I expected instead of the one in front of me.",
+			"Casualty: {seen} in, {right} right. Tomorrow I'll slow down. I say that a lot. Writing it so I can check.",
+			"Just {right} right from {seen}. Hope nobody I got wrong gets worse. 'Hope is not a plan,' Dr. Iyer says. She's annoying when she's right."
+		],
+		"spill": [
+			"Knocked a tray over today. Saline everywhere. Priya didn't even look up. That's how tired I looked.",
+			"Spilled something today because my hands were running on no sleep. Nobody got hurt. My dignity did.",
+			"Dropped a whole tray today. In a quiet ward that sound is enormous. Every head turned. Every head knew why.",
+			"My hands spilled a drug tray today. The tray survived. Grace's eyebrows did not.",
+			"Spilled the trolley today. Zoya helped me pick it up and very kindly said nothing about the bags under my eyes."
+		],
+		"fall": [
+			"I fell today. On the ward. Full length, in front of a patient's family. Wet floor, short sleep, and gravity was on time.",
+			"Hit the floor today. I'm fine. The bruise is the size of a chapati and already making plans.",
+			"Fell on the ward. Priya helped me up and said 'sleep, please', like a prescription.",
+			"I went down today. The ceiling of Ward 4 has a stain shaped like Gujarat. Now I know.",
+			"Fell today. A patient asked if I was okay. A patient. Asked me."
+		],
+		"party": [
+			"{Party} tonight. Danced badly, ate well, laughed for real for the first time this week.",
+			"Went to {party}. For two hours nobody was a doctor. Then the pager remembered.",
+			"{Party}. Grace danced. I have witnesses. Nobody will believe them.",
+			"{Party} tonight. Worst at the game, best at the samosas.",
+			"Went to {party} and talked about something other than patients for nineteen whole minutes. A record.",
+			"{Party}. I sang. Nobody asked me to. Everybody survived.",
+			"Made it to {party}. Somebody's uncle asked me about his knee. I said come to OPD. He showed me the knee anyway.",
+			"{Party} was loud and silly and I needed it more than sleep. Probably. My body will argue tomorrow.",
+			"At {party}, Tom told the swab joke again. I laughed again. We both needed it.",
+			"{Party}. Ate too much. Stayed too late. Regret nothing. Will regret it at 6:30."
+		],
+		"chai": [
+			"Chai with {who} after the shift. We complained about everything for forty minutes. Best forty minutes of the day.",
+			"{who} and I had chai in the canteen. Mani gave us extra sugar without asking. He can tell.",
+			"Sat with {who} over chai. Didn't talk about patients. Talked about everything else. It helped.",
+			"Chai with {who} tonight. Found out something I didn't know. Hospital people are full of surprises if you sit still long enough.",
+			"Had chai with {who}. We laughed about something stupid and I realised I hadn't laughed since Tuesday.",
+			"{who} at the canteen tonight. Two cups each. Talked like people, not staff.",
+			"Mani's chai and {who}'s gossip. Better than any debrief this hospital has ever run.",
+			"Chai with {who}, who said the day was bad for {them} too. I'd assumed I was the only one. I'm always assuming that.",
+			"{who} and I split a samosa and a complaint about the rota. Equal shares.",
+			"Ended the day with chai and {who}. The chai was too sweet. The company was just right.",
+			"Chai with {who}, who said one kind thing without making a big deal of it. I'll keep that one.",
+			"{who} told me a story about {their} first year that I won't repeat. Made mine feel less lonely.",
+			"Sat in the canteen with {who} till Mani started stacking chairs around us. Subtle man, Mani.",
+			"Chai with {who}, who asked how I was and actually waited for the answer. Rare.",
+			"{who} and I agreed this hospital runs on chai and spite. Then we had more chai.",
+			"Shared the last table in the canteen with {who}. We talked about home. {Theirs} sounded nicer.",
+			"Chai with {who}. We watched the rain and said nothing for a while. Good nothing.",
+			"{who} came for chai and stayed an hour. I didn't notice the time. That's the point.",
+			"Chai with {who}. Gossip, biscuits, one serious minute, then back to gossip. Correct order.",
+			"Had my chai with {who} tonight. Felt like a colleague. Felt like a friend, almost."
+		],
+		"cricket": [
+			"Car-park cricket after the shift. Got out to a nurse. I'll be calling it a no-ball for the rest of my life.",
+			"Played cricket in the car park with a tennis ball and a dustbin for stumps. Hit a four into Malhotra's parking space. Didn't apologise.",
+			"Cricket in the car park. For one over, nothing mattered except the ball. Then the security guard.",
+			"Car-park cricket again. Bablu bowls like his salary depends on it. It doesn't. That's what's scary.",
+			"Played cricket under the car-park light. Ran between the dustbins like I was running to a code. Same face.",
+			"Cricket tonight. We lost the ball under an ambulance. Nobody wanted to tell the driver.",
+			"Car-park cricket. Out first ball. Stayed to field anyway. Fielding is basically therapy with dust.",
+			"Batted tonight. Scored eleven. Told myself it was fifty."
+		],
+		"call": [
+			"Called home. Mum asked what I ate three times and believed me once.",
+			"Video call home. Anu showed me her new phone case for eight minutes. I loved every minute and I'll deny it.",
+			"Called home. Dad asked about money, Mum asked about food, Anu asked about the cute doctors. Nobody asked about the day. Perfect.",
+			"Spoke to Mum. She heard something in my voice and didn't ask. She'll ask next time.",
+			"Called home and listened to everyone talk over each other. It sounded like the old house. Needed that.",
+			"Mum asked if I'm sleeping. I said yes. She said 'liar', very warmly.",
+			"Called home. Dad pointed the phone at the TV so I could 'join' the cricket. I watched three overs of the ceiling.",
+			"Video call home. The connection kept freezing on Mum's disappointed face. Very on brand.",
+			"Called home and didn't mention the wall. Mum mentioned the neighbours' son's wedding instead. Equal tragedy, according to her.",
+			"Called Mum. She went quiet when I said I was fine. Mothers know the 'fine' voice.",
+			"Called home. Anu is failing physics and is very calm about it. I envy her.",
+			"Home on the laptop for half an hour. Dad asked about 'hospital politics' like it's a TV serial. It is.",
+			"Called home. Mum has started cooking for me in advance, in case I visit. The freezer is now mostly hope.",
+			"Called home and laughed properly. Dad's new hobby is complaining about the family WhatsApp group inside the family WhatsApp group.",
+			"Spoke to Mum. She told me to eat. I told her I had. We both knew. It was nice anyway."
+		],
+		"no_call": [
+			"It's been {days} days since I called home. Mum's texts are getting shorter. That's the danger sign.",
+			"Haven't called home in {days} days. I keep meaning to. Meaning to is not a phone call.",
+			"Day {days} without calling home. Anu sent a meme about missing siblings. Subtle as a brick.",
+			"No call home tonight either. That's {days} days. Mum will be packing rajma by now.",
+			"Still haven't called home, {days} days now. I'll call tomorrow. I wrote that yesterday too.",
+			"It's {days} days since I heard Mum's voice. I can still hear her telling me to call. Different thing.",
+			"Didn't call home again, {days} days running. Dad forwarded a message about busy children. Dad doesn't forward messages."
+		],
+		"no_food": [
+			"Went to bed without dinner. Dinner was a biscuit at four and spite.",
+			"Skipped dinner. My stomach made a noise the room next door heard.",
+			"No dinner tonight. Mum would be so upset she'd skip dinner herself in protest.",
+			"Forgot to eat. A doctor forgetting to eat is the oldest joke in medicine and it's still not funny.",
+			"Bed on an empty stomach. Breakfast will have to be heroic.",
+			"Dinner was the smell of the canteen through the window. Very filling, spiritually.",
+			"Didn't eat. My hands will tell me about it in the morning."
+		],
+		"scroll": [
+			"Scrolled in bed for an hour. Saw other people's holidays. Felt worse. Scrolled more. Science.",
+			"Scrolled till late. The algorithm thinks I'm a sad person who likes dogs. Half right.",
+			"Watched reels in bed instead of sleeping. Learnt nothing. Lost forty-five minutes of sleep. Great trade.",
+			"Riverside Confessions had a new post. Read it twice. Everybody here knows everything.",
+			"Scrolled. Saw Varun's gym reel. Put the phone down. Picked it up again. Healthy.",
+			"Doom-scrolled in bed. Most of the doom was my own feed."
+		],
+		"study": [
+			"Read up on tomorrow. Highlighted half the page. Highlighted pages make me feel ready. They don't make me ready.",
+			"Studied for an hour and fell asleep on the book. Woke up with a drug interaction printed on my cheek.",
+			"Read the chapter for tomorrow, twice. The second time it made sense. The first time it made me sad.",
+			"Studied in the hostel. The fan rattled like it was testing me.",
+			"An hour with the book. I'll be slightly less useless tomorrow. That's growth."
+		],
+		"bed_late": [
+			"Bed at {clock}. The alarm is at 6:30. My body has been informed and has filed a complaint.",
+			"Lights out at {clock}. I'll pay for this tomorrow. With interest.",
+			"{clock} and still awake. Writing this instead of sleeping, which is a very doctor thing to do.",
+			"Bed at {clock}. Tomorrow's me will hate tonight's me. Tonight's me is fine with that.",
+			"It's {clock}. Every bit of sleep advice I've ever given a patient is hanging over my bed like a bad poster.",
+			"Bed at {clock}. Somebody in the hostel is practising the guitar. Badly. We're both failing tonight.",
+			"{clock}. Hands will shake tomorrow. Writing it down so I can't blame the coffee.",
+			"Bed at {clock}. Grace would say something short and true about this. Grace is not reading this."
+		],
+		"grief_heavy": [
+			"Can't sleep. Every time I close my eyes the day plays again, with better choices.",
+			"It's heavy tonight. Not sad, exactly. Heavy. Like the coat weighs more.",
+			"Tonight I'm thinking about the names more than the patients. I don't know what that means. Probably nothing good.",
+			"I keep checking my phone for a message that would make today different. There isn't one.",
+			"Nobody tells you the hardest part is going back in tomorrow like it's a normal day. It is a normal day. That's the whole problem.",
+			"Lying in the dark doing the maths on what I could have done. The maths never comes out in my favour.",
+			"Too tired to cry, too wired to sleep. The hostel fan is the only thing in this room doing its job.",
+			"I almost called Mum. Then I didn't, because I'd have to explain, and I can't yet.",
+			"My chest feels like a monitor showing a rhythm I can't name.",
+			"This job is going to cost me something. Tonight I can feel the bill.",
+			"Somebody else is grieving the same person tonight, in a house I'll never see. I feel strangely close to them.",
+			"I washed my hands four times tonight. They were clean after the first.",
+			"The wall is in my head tonight. All of it. In green marker.",
+			"Not okay. Writing it here because nobody on the ward should have to hear it."
+		],
+		"grief_some": [
+			"Still carrying a bit of the last few days. Lighter than yesterday. Not light.",
+			"Better today. Not fine. Better.",
+			"The ache is smaller tonight. I noticed it, so it's not gone.",
+			"I laughed at something today, then felt guilty for laughing. Then I laughed again. Progress, apparently.",
+			"The names are quieter tonight. They're still in the room.",
+			"Grief is a slow patient. Doesn't want visitors, doesn't want to leave.",
+			"Slept on it, worked through it, still a bit left. Like a stain on a coat I keep wearing.",
+			"I thought about the wall only twice today. Writing that down feels like cheating.",
+			"Feeling about seventy percent human. The other thirty is still on the ward.",
+			"Lighter tonight. Chai helped. People helped. Who knew.",
+			"Some days the job sits on your chest. Today it just leaned on me.",
+			"The heavy feeling is wearing off. I miss it a little, which is very strange."
+		],
+		"close": [
+			"That's the day. Nobody died on my watch. I'll take that and nothing else.",
+			"Ordinary day. I want more of those. I'll never say that out loud.",
+			"Survived another one. The bar is low. I cleared it.",
+			"End of the day. My feet hurt in a new place. Growth.",
+			"Today was fine. Fine is underrated in this job.",
+			"Nothing broke today, including me. Gold star.",
+			"Day done. The coat smells of Dettol and somebody's lunch.",
+			"Another shift, another set of names I'll forget and faces I won't.",
+			"That's all for today. Brain off. Brain refusing to switch off. Writing instead.",
+			"Long day. Good day, mostly. The 'mostly' is the job.",
+			"I did my job today. That's all. That's a lot, actually.",
+			"Tired in the honest way. The kind you get from work, not from worry.",
+			"The ward was kind to me today. I don't trust it. I'll enjoy it anyway.",
+			"Somebody thanked me today and I said 'just doing my job', like a film. Cringe. True.",
+			"Today I was mostly a doctor and only slightly a fraud.",
+			"Day over. I'd like a refund on the last two hours. Can't have one. Moving on.",
+			"Nothing to report. Writing it anyway, because one day I'll want proof there were quiet days.",
+			"Today was boring the way hospital days should be and almost never are.",
+			"The day ended. I'm still here. Both of those are wins.",
+			"Learnt something today. Forgot two other things to make room.",
+			"Good shift. I'll remember it for about a day. That's how good shifts work.",
+			"Small day. Small wins. Small samosa, unfortunately.",
+			"My handwriting is getting worse. Real doctor now.",
+			"Didn't cry, didn't shout, didn't faint. Low bar. Cleared.",
+			"I miss home a bit. Not enough to stop. Just enough to notice.",
+			"The ward smells like a ward. I'm starting to find that comforting. That's worrying.",
+			"Did the round, did the notes, did the job. Didn't do the laundry. Priorities.",
+			"Tomorrow I'll be better. Tonight I'm just done.",
+			"Somewhere today someone got better because I was there. I'll never know who. That's okay.",
+			"Day finished. My feet and I are not on speaking terms.",
+			"Ate lunch sitting down today. Treating that as a personal milestone.",
+			"Nothing heroic today. Heroes are a staffing problem anyway.",
+			"I said 'I don't know, let me check' three times today. Dr. Iyer would be proud. Or less disappointed.",
+			"Not the worst day. Not the best day. A day. I'll take a day.",
+			"Watched the sunset through the ward window for six seconds. Then a drip alarm went off. Six good seconds.",
+			"Felt useful today. Writing it here so I can find it on the other days.",
+			"Done. If anybody needs me, I'm in bed pretending to be asleep.",
+			"Grace nodded at me once today. Not at my work. At me. I'm choosing to count it.",
+			"Today I remembered every patient's name without the list. Tomorrow I'll forget my own. Balance.",
+			"Wrote my notes on time today. Somewhere, a records clerk is weeping with joy."
+		],
+		"quiet_day": [
+			"Nothing much happened today. In a hospital, that's the best thing that can happen.",
+			"A quiet day. I kept waiting for the catch. There wasn't one. There's always one tomorrow.",
+			"Nothing went wrong today. I don't know what to do with my hands.",
+			"Quiet shift. Read notes, drank chai, signed things. The glamour of medicine.",
+			"Nothing to write. Writing that, so the page isn't empty.",
+			"Quiet. Too quiet. Every doctor says that, and every doctor is right.",
+			"A day with no story in it. I'll need a few of these to survive the other kind.",
+			"Very little happened today. I'll pretend it was on purpose."
+		]
+	},
+	"wall_none": [
+		"You don't remember much about {first}. That's the part that keeps you up.",
+		"{first}. You remember the name. You've lost the face. You feel bad about which one stayed.",
+		"You weren't keeping a diary yet. {first} deserved a page. Too late for that now.",
+		"{first}: a name in green marker from before the diary. The marker remembers better than you do."
+	],
+	"locker": [
+		{
+			"found": 5,
+			"title": "A page from the locker",
+			"morning": "Your locker door sticks again. You lift it, then pull, and a folded page drops from behind the back panel. Someone else's handwriting, signed 'M.K.' It's in your Diary app now.",
+			"text": "Day 3. My locker door sticks. Grace showed me the trick: lift, then pull, like you're apologising to it. Dr. Iyer said my stitches look like a nervous person's handwriting. I am a nervous person. Mum said a diary keeps you sane. So far it's just keeping me awake. M.K."
+		},
+		{
+			"found": 12,
+			"title": "Another page",
+			"morning": "Another page, this time wedged under the paper lining the locker shelf. Same handwriting. Same initials: M.K. The Diary app has it.",
+			"text": "Day 19. Lost my first patient today. Mr. D'Mello, bed two. 'Nobody's fault,' everyone says, which somehow makes it everyone's. Grace found me in the linen room and handed me a samosa without a word. I ate it crying. Best samosa of my life. Keeping this page in the locker. The hostel walls are thin. M.K."
+		},
+		{
+			"found": 19,
+			"title": "A page, folded small",
+			"morning": "A page folded into a tiny square, pushed into the locker's door hinge. Whoever M.K. was, she didn't want these found quickly. Into the Diary app it goes.",
+			"text": "Day 30. Dr. G. stands too close at the lightbox. Every time. He laughs when I step back, like it's a game we're both playing. I'm not playing. One of the night sisters told me never to be alone in his office. She said it like a weather report. Everybody here knows. Nobody here says. M.K."
+		},
+		{
+			"found": 26,
+			"title": "A page on your shelf",
+			"morning": "A folded page sits on your locker shelf, under a pen you don't own. Someone found it and left it for you. M.K. again. It's with the others in your Diary app.",
+			"text": "Day 38. Bed 6 died last night. Mr. Shetty, fifty-two, walked in on his own feet. Dr. G. was on call and didn't come when I phoned him. Twice. This morning the chart says he came at once. It's in his writing, with times I know are wrong. I was there. The chart doesn't mention me at all. M.K."
+		},
+		{
+			"found": 33,
+			"title": "A page behind the mirror",
+			"morning": "Behind the little locker mirror, taped flat: another page. The tape is old. The handwriting is shakier than before. Filed in your Diary app.",
+			"text": "Day 41. They want me to countersign the bed 6 notes. 'Just a formality.' Grace said not to sign it. She said it twice, and Grace never says anything twice. I signed it. I told myself an intern doesn't get to fight a consultant. If you're reading this, check bed 6's old file before they move it. M.K."
+		},
+		{
+			"found": 40,
+			"title": "A page in the empty drawer",
+			"morning": "A page in the locker's bottom drawer, which you'd have sworn was empty yesterday. Somebody put it there. Recently. You put it in the Diary app with the rest.",
+			"text": "Day 44. The bed 6 file is gone from Records. The clerk said it went 'downstairs'. Downstairs is the basement: car park, generator, and the rain every July. I went down and looked. No records, no room, no clerk. So where is downstairs? Grace knows. Grace just looks at me. M.K."
+		},
+		{
+			"found": 47,
+			"title": "The last page",
+			"morning": "A page clipped to your stethoscope hook inside the locker. The last one, by the feel of it. Signed with more than initials this time. In the Diary app, last of all.",
+			"text": "Day 52. Leaving tomorrow. A hospital in Pune took me without asking many questions, and I didn't offer any answers. Grace hugged me in the canteen and said one thing: 'Room zero. Not yet. When you're somebody.' I don't know what it means. I think she meant it for whoever came next. Hello. Lift the door, then pull. Meenal K."
+		}
+	],
+	"flags": {
+		"cb_verghese_grace_warned": "Told Grace I'd examine her myself if that indigestion was still there at noon. She rolled her eyes. She also stayed where I could see her.",
+		"cb_verghese_promised": "Promised Mrs. Verghese the plain truth about whatever we find, the moment she wakes. Now I have to find the words.",
+		"corrected_iyer": "Told Dr. Iyer it was 6:58, so technically I was early. She'll remember that. I mean that as a warning to myself.",
+		"honest_with_iyer": "Admitted to Dr. Iyer that I walked round the block twice before I could come in. She didn't laugh. I think that was kindness.",
+		"asked_nair_wait": "Mr. Nair said I look about twelve. I asked how long he'd been waiting instead of arguing. Good first save.",
+		"asked_leela_symptoms": "A little boy swallowed a coin and was very proud of how shiny it was. I asked his mother the right questions. Small win, shiny problem.",
+		"lf_mum_hugged": "Mum came to the ward with rajma in the steel dabba. I hugged her in front of everybody. Zero regrets. Several witnesses.",
+		"lf_mum_mortified": "Mum came to the ward with rajma and I told her I was working. Her face did a thing. I'll be eating that rajma with a side of guilt.",
+		"pt_diwali_left": "Left the Diwali party for a burn in casualty and asked them to save me a kaju katli. Nobody did. Of course nobody did.",
+		"pt_diwali_stayed": "Stayed at the Diwali party and let casualty manage the burn. Watched the sky more than my phone. Felt guilty, then happy, then guilty about being happy.",
+		"pt_grace_left": "Gave the speech at Grace's birthday, then left for the ward. Asked Tom to keep my slice safe. Tom ate my slice.",
+		"pt_grace_stayed": "Stayed at Grace's birthday and bed three waited ten minutes. Grace pretended not to notice I'd stayed. She noticed.",
+		"pt_khan_left": "Left Dr. Khan's reception in the middle of the dance-off. Varun will tell that story for years and win it every time.",
+		"pt_khan_stayed": "Stayed at Dr. Khan's reception as a guest, not a doctor. Danced against Varun. Results disputed.",
+		"pt_rao_varun_stayed": "Told Varun to stay and have a samosa at Dr. Rao's farewell. He looked suspicious. Kindness confuses him.",
+		"pt_rao_varun_out": "Pointed Varun at the door at Dr. Rao's farewell. Petty. Satisfying. Mostly petty.",
+		"pt_sangeet_left": "Left the sangeet for casualty. The dhol carried on without me. The fish bone did not wait.",
+		"pt_sangeet_stayed": "Stayed at the sangeet and let the registrar handle the fish bone. Danced like a Chief. A tired Chief.",
+		"strike_backed": "Told Grace I'm with the nurses and I'll put my name on the letter to the board. Names on letters get remembered. That's the point.",
+		"strike_talks": "Asked Grace for till Wednesday night to take the nurses' numbers to the board myself. No idea if I can deliver. Grace knows that too.",
+		"strike_opposed": "Told Grace to call the strike off because patients would get hurt. She looked at me like I'd forgotten who looks after them.",
+		"kapoor_asked": "Asked how many of the day-case patients come back. Nobody had counted. That's usually the answer to everything.",
+		"sinha_together": "Told Kabir he tells Mrs. Sinha today and I'll stand beside him. Then we both write it up. Standing beside people is half this job.",
+		"sinha_told": "Told Kabir Mrs. Sinha hears it today, from him or from me, and it goes on the list too. He went pale. Good.",
+		"sinha_waited": "Let Kabir wait till Monday to tell Mrs. Sinha, after the vote. I keep telling myself Monday isn't that far.",
+		"sinha_covered": "Told Kabir to write Mrs. Sinha up as a known complication. 'It happens,' I said. It does happen. That isn't why I said it.",
+		"pilot_paused": "Signed off that the day-case pilot stops until every patient gets a phone call the next morning. Malhotra will hate me. The patients will never know me. Correct balance.",
+		"strike_no_agency": "Refused to bring agency nurses through the picket line. We'll cover it ourselves. I'll be very tired and very sure.",
+		"strike_agency": "Signed for agency nurses through the picket line. Patients before principles, I said. The picket line watched me sign.",
+		"picket_tea": "Took eleven cups of tea out to the picket line. I'd counted the placards. The nurses counted me.",
+		"sinha_told_late": "Told Mrs. Sinha the truth about her first operation, whole sentences, like she asked. She went quiet. Then she said thank you, which was worse.",
+		"board_owned": "Told the board yes, I'd agreed to keep Mrs. Sinha's mistake quiet, and it was wrong. My voice shook. The truth doesn't need a steady voice.",
+		"hos_iyer": "Put Dr. Iyer forward for Head of Surgery. She's been running the department from the lightbox for years. Somebody should write that down. I just did.",
+		"hos_sethi": "Put Kabir forward for Head of Surgery because he told Mrs. Sinha the truth himself. Some things you can't learn on a course.",
+		"hos_open": "Said Head of Surgery should be advertised properly and everyone should apply. Fair. Also a way of not choosing. I know.",
+		"lesson_ask": "Told Dr. Saxena to ask whenever she doesn't know, every single time. The ones who don't ask are the ones we worry about.",
+		"lesson_families": "Told Dr. Saxena to be more scared of the families than the surgery, and to talk to them anyway. Best advice I've given. Haven't followed it once this week.",
+		"lesson_count": "Told Dr. Saxena: read the notes, wash your hands, never sign a count you didn't finish. Sounded wise. Felt old.",
+		"deepa_rushed": "Rushed Deepa's hand with a line about getting her back for the lunch rush. She laughed. Then she asked if it would scar, and I'd already moved on.",
+		"bansal_sethi_told": "Told Dr. Sethi plainly that a leaking aneurysm can look like a kidney stone. His face went through four stages of grief in one second.",
+		"bansal_sethi_skipped": "Told Dr. Sethi it's easy to miss at two in the morning. It is. It's also exactly how it got missed.",
+		"farida_reassured": "Farida asked if she could die tomorrow. I said: small risk, common operation, and I'll be there all the way. She held my sleeve like it was a promise.",
+		"farida_scared": "Promised Farida nothing would go wrong. Doctors aren't allowed to promise that. I did it anyway, because she was scared. So was I.",
+		"farida_consented_honest": "Went through every risk on Farida's consent form with her, including the scary word on page two. She signed slower, and surer.",
+		"farida_consented_quick": "Told Farida the form is standard and to sign at the bottom. She signed. I don't think she read page two. I didn't help.",
+		"credit_called_out": "Dr. Sethi presented my aneurysm catch as his own. I said that's not quite how it happened. The whole room got very interested in the floor.",
+		"credit_proof": "Asked Dr. Sethi, in front of everyone, what the blood pressure was when he admitted the man. He didn't know. Everyone noticed.",
+		"credit_let_go": "Let Dr. Sethi tell my aneurysm story as his. Said nothing. Swallowed it. It tastes like printer toner.",
+		"raju_first": "Saw Raju first because he was the emergency, and made Mrs. Mehra wait. Her son will hear about this. Fine. Let him.",
+		"mehra_first": "Saw Mrs. Mehra first because she was important, and made Raju wait. Raju's bowel didn't know she was important.",
+		"mehra_charmed": "Explained to Mrs. Mehra why Raju went first: his bowel was dying, her tracing was normal. She calmed down. Malhotra breathed for the first time in an hour.",
+		"mehra_complaint": "Told Mrs. Mehra she wasn't an emergency. True. Also a complaint with my name on it by tomorrow.",
+		"lv_priya_grace": "Promised Priya I'd talk to Grace about her nights. Talking to Grace about anything is a contact sport.",
+		"lv_priya_cover": "Told Priya to take Thursday and I'll do her drug round myself. I have never done a drug round myself. How hard can it be. Very, probably.",
+		"lv_priya_no": "Told Priya the rota's the rota. She said okay. People who say okay like that remember it.",
+		"lv_tom_glowing": "Promised Tom a glowing reference so his daughter's fees get paid. Glowing is easy. Tom earned it anyway.",
+		"lv_tom_honest": "Told Tom I'd write him an honest reference. Honest and good aren't opposites. Hope he knows that.",
+		"lv_tom_stay": "Begged Tom not to leave. Who scrubs for Dr. Iyer otherwise? Selfish. Also true.",
+		"lv_zoya_fed": "Sent Zoya to eat and held her bleep. She came back with half a samosa for me. Fair trade.",
+		"lv_zoya_push": "Told Zoya to push through on a biscuit, like we all did. Heard myself say it. Sounded like every bad senior I ever had.",
+		"lv_zoya_iyer": "Told Zoya I'm telling Dr. Iyer she needs a day off. She looked betrayed and relieved at the same time.",
+		"lv_khan_yes": "Promised Dr. Khan I'll be at the nikah. Now I actually have to be there. Promises are just guilt with a date on.",
+		"lv_khan_call": "Told Dr. Khan I'll try to make the nikah. 'Try' is doing a lot of work there. She knows.",
+		"lv_iyer_clinic": "Took Dr. Iyer's clinic so she could see her mother. She said thank you in one word and meant all of it.",
+		"lv_iyer_no": "Told Dr. Iyer I couldn't take her clinic because casualty was full. It was full. She still had to choose between her mother and her patients, and I didn't help.",
+		"lv_sethi_quiz": "Quizzed Kabir on the coeliac trunk before his exam. He sweated through it and got it right. The third attempt might be the one.",
+		"lv_sethi_cheer": "Told Kabir third time's the charm. He looked at me like I'd told him nothing. Fair.",
+		"lv_sethi_break": "Suggested Kabir take a break from the exam. He laughed for a long time. Not in a good way.",
+		"promised_family": "Promised Mum three meals a day and eight hours' sleep. Two promises I'm already breaking. Mum knew when I made them.",
+		"joked_with_family": "Told Mum doctors don't sleep, it's a tradition. She didn't laugh. Dad did. Anu screenshotted it.",
+		"admitted_fear": "Told Mum I'm scared about Riverside. First honest thing I've said out loud about it. She said scared people are careful.",
+		"zoya_ask": "Told Zoya to ask me anything, any time, no stupid questions at three in the morning. Now I have to answer at three in the morning.",
+		"zoya_watch": "Told Zoya to watch me for a week, then do it while I watch her. Felt like a real teacher. Didn't know I'd become one.",
+		"zoya_lead": "Threw Zoya in to lead from the first day and said I'd catch her before she fell. I need to be right about that.",
+		"gomes_faced": "Pulled up a chair, faced Mrs. Gomes and spoke slowly. She wasn't confused. Nobody had looked at her.",
+		"gomes_rushed": "Got Mrs. Gomes's details from Priya, over her head. Faster. She noticed. Old people always notice.",
+		"gomes_own_consent": "Mrs. Gomes isn't confused, she's deaf. With her hearing aid in, she answered everything and signed her own consent. Her son was not pleased. She was.",
+		"gomes_son_signed": "Let Mrs. Gomes's son sign her consent because it was easier. Her hearing aid was in her handbag the whole time.",
+		"gomes_aid_found_late": "Took five minutes with Mrs. Gomes before anyone signed anything. Five minutes was all it took to find out she could decide for herself.",
+		"francis_explained": "Explained to Francis why his mother's hip won't heal in bed: pneumonia, clots, sores. He thought the operation was the danger. The bed is the danger.",
+		"chart_kind": "Told Zoya everyone makes chart mistakes at three in the morning, and she did right to ask. She'd been holding her breath since midnight.",
+		"chart_firm": "Told Zoya these are the mistakes that kill people: slow down, or call me. She nodded. She also didn't speak for an hour.",
+		"chart_reported": "Filled in an incident form with Zoya about her chart. Not to blame her, so the hospital learns. She didn't believe that part. Neither, quite, did I.",
+		"gomes_reconsented": "Mrs. Gomes told us her hearing aid had been in her handbag all along. I said she was right, explained it again, and she signed it herself.",
+		"lean_night": "Told Malhotra I'd back a second doctor at night. One doctor for forty patients is how people get missed. I've been that one doctor.",
+		"lean_robot": "Told Malhotra I'd back the robot. Patients bring money, money brings everything else. I sounded like a brochure.",
+		"night_round_together": "Did the ten o'clock round with Priya, bed by bed. Learnt what she looks for. Mostly she looks for what nobody's saying.",
+		"nanda_called": "Phoned Dr. Sethi about Mr. Nanda straight away. Better to look nervous than to look at a wall.",
+		"nanda_waited": "Gave Mr. Nanda fluids, sent bloods, and decided to see him again in an hour. An hour is a long time in a belly.",
+		"nanda_pain": "Gave Mr. Nanda morphine and let him sleep. It looked like pain. I wanted it to be pain.",
+		"imran_allergy_asked": "Sent Zoya to ask Imran's friends about allergies while one cried and the other filmed. Got the answers. Hopefully not on Instagram.",
+		"imran_ct": "Sent Imran for a CT first. Wanted to know exactly what was broken before anybody touched him.",
+		"ward_zoya": "Left Zoya to hold the ward with Priya while I went to theatre, and told her to call Dr. Sethi herself if worried. Proud of her for not throwing up.",
+		"ward_priya": "Took Zoya into theatre to see a belly opened in a hurry. Priya held the ward. Priya always holds the ward.",
+		"sethi_thanked": "Thanked Dr. Sethi for coming in. He looked surprised. People here don't say thank you enough.",
+		"imran_truth": "Wrote what happened to Imran in his notes: a fall from scaffolding, at work, no harness. What he signs is his choice. What I write isn't.",
+		"imran_vague": "Told Imran his contract was between him and the contractor. Washed my hands of it. Didn't feel clean.",
+		"mm_credit_zoya": "At the meeting I gave Zoya the credit for the catch. She saw his pulse climbing and called me. All I did was pick up the phone.",
+		"mm_took_credit": "At the meeting I said I caught it on my round. Zoya was sitting right there. She caught it. She knows I know.",
+		"mm_culture": "Told Dr. Rao why it took so long: we'd been told not to call for 'sore'. An intern believed a consultant. That isn't her fault.",
+		"mm_own": "Told Dr. Rao the delay was mine. I didn't go and look at him myself, and I was in charge of the floor. Saying it felt like putting down a heavy bag.",
+		"mm_blame_zoya": "Told the meeting the intern should have called earlier. Zoya didn't look at me after. I wouldn't have either.",
+		"vote_night_doctor": "Voted for a second doctor at night. Told them about Tuesday: a leaking bowel and a burst spleen at the same time. The robot can wait.",
+		"vote_robot": "Voted for the robot. The money will help nights too, I said. Not sure I believed it.",
+		"zoya_thanked": "Told Zoya she'll be better at this than me. She cried. I pretended something was in my eye. Something was in both our eyes.",
+		"team_neha": "Sent Tom home to sleep and let Neha scrub. She counts like a bank cashier. The theatre has never felt so audited.",
+		"team_bose": "Started the case with Dr. Bose instead of waiting for Dr. Khan. The patient had been vomiting for two days. Waiting was the bigger risk.",
+		"kurup_consent_plain": "Told Mrs. Kurup plainly: blocked bowel, probably scar from the old operation, I'll open it and free it. She said the last surgeon left her a railway line. I'll aim for a footpath.",
+		"kurup_consent_quick": "Told Mrs. Kurup it was routine and to sign. She'd been cut open before. She knew it isn't routine. So did I.",
+		"kurup_told_now": "Told Mr. Kurup straight away: an old swab, left inside her since her first operation, caused the blockage. He stared at the pot for a long time.",
+		"kurup_told_later": "Told Mr. Kurup it was 'something from her first operation' and I'd explain tomorrow. Bought myself a night. It didn't feel bought. It felt borrowed.",
+		"candour_together": "Agreed to stand beside Dr. Rao when he tells Mrs. Kurup. His mistake, my patient, side by side. That's the deal.",
+		"candour_rao": "Told Dr. Rao it's his to tell Mrs. Kurup. I'll write exactly what I found and answer anything she asks. The truth, but not mine to carry.",
+		"candour_hidden": "Wrote 'adhesions' in Mrs. Kurup's notes. It's true. It isn't the whole truth. Dr. Rao is two years from his pension. I am not proud.",
+		"candour_late": "Told Mrs. Kurup it was a swab, left inside her since 2004, and that I should have said so sooner. She said, 'Yes. You should have.' Fair.",
+		"candour_lied": "Told Mrs. Kurup it was adhesions. Scar tissue. Looked her in the eye and said it. I can still see her eyes.",
+		"kurup_promise": "Promised Mrs. Kurup nobody signs a count correct unless they finished it themselves. Now I have to make the department keep my promise.",
+		"sethi_fair": "Wished Kabir good luck for Friday and meant it. May the better surgeon win. Or the better talker. Hopefully the surgeon.",
+		"sethi_dig": "Asked Kabir if he'd mention the parking space in his talk. Cheap shot. Landed, though.",
+		"crash_beds": "Told Grace to send home everyone who could go before the ambulances came. We needed every bed. We used every bed.",
+		"crash_called": "Told Grace to ring everyone who was off. Half of them were here in pyjamas inside twenty minutes. Heroes in pyjamas.",
+		"crash_no_photo": "Refused the newspaper photograph after the crash. Twenty-three people had the worst day of their lives. Nobody smiles on top of that.",
+		"crash_credit_priya": "Told the newspaper to photograph the nurses who ran the bay, Priya first. She hid behind Grace. Grace let her, for once.",
+		"crash_photo": "Did one photograph for the newspaper. Good for the hospital. I'll see my own smile in tomorrow's paper and not like it.",
+		"hod_owned": "Told the board I wrote 'adhesions' because Dr. Rao asked, and that it was wrong. Every face at that table changed. Mine stopped burning.",
+		"hod_blamed": "Told the board Dr. Rao asked me to write 'adhesions'. True. Also a way of hiding behind an old man. I know which part they'll remember.",
+		"hod_nurses": "Gave the money to the nurses. Priya ran an ambulance bay and sat with the dying. We can afford two more of her.",
+		"hod_talk": "Told Malhotra neither the nurses nor the board, yet: I'll find the money we're pretending we don't have. Now I have to find it.",
+		"hod_board": "Told Malhotra a department lives within its budget. Sounded responsible. The nurses heard it as 'no'.",
+		"rohit_asked_pain": "Asked Rohit how long it had really been hurting. Longer than he'd told his mother. Teenagers.",
+		"rohit_asked_allergy": "Asked about Rohit's allergies before anything else. Dr. Iyer looked almost pleased. Almost.",
+		"rohit_asked_exam": "Asked Rohit exactly when his exam is. He laughed, which hurt his appendix. Priorities, his and mine.",
+		"nervous_before_theatre": "Told Dr. Iyer I'm nervous about theatre tomorrow. She said 'good'. Everybody here keeps saying that. I'm starting to believe them.",
+		"rohit_honest": "Told Rohit's mother he can't sit his exam on Thursday, the wound needs a week. She cried. He didn't. He will later.",
+		"lakshmi_asked": "Asked Mrs. Pillai if I could tell her son about her diabetes. Her body, her secret, her choice. She said yes. Then she cried.",
+		"lakshmi_privacy": "Told Arjun his mother can tell him what she wants him to know: gallstones, not cancer. Her diabetes stays hers.",
+		"lakshmi_told": "Told Arjun his mother is diabetic, on tablets, and should have told him. She looked at me like I'd stolen something. I had.",
+		"beds_checked": "Told Malhotra I'd check each patient properly before anyone goes home. Bed managers hate the word 'properly'.",
+		"beds_refused": "Refused to send two patients home for Malhotra's beds. Neither was safe. Malhotra wrote my name down somewhere.",
+		"beds_agreed": "Agreed to send two patients home to free Malhotra's beds. Easy yes. I'm hoping it stays easy.",
+		"kunal_home": "Sent Kunal home with a splint and a taxi. A sprain needs a splint, not a bed. Mrs. Banerjee got the side room.",
+		"banerjee_room": "Gave Mrs. Banerjee the side room and let Kunal have her bed overnight. Everybody a bit unhappy. That's what fair looks like here.",
+		"kunal_room": "Gave Kunal the side room because his uncle is a minister. Mrs. Banerjee kept coughing on the ward. Shameful afternoon.",
+		"banerjee_sat": "Sat with Mrs. Banerjee for a minute. Her husband was a ship's radio officer who listened to the sea at night. Now she listens to the ward.",
+		"rider_treated": "Took the bike rider straight to theatre. No ID, no insurance, bleeding from an artery. We can argue about money when he's alive.",
+		"rider_called_sethi": "Called Dr. Sethi about the bike rider instead of deciding alone. Policy said transfer. My hands said theatre.",
+		"rider_waited": "Kept pressure on the bike rider and arranged the transfer, because the policy is clear. The policy doesn't bleed.",
+		"pooja_answered": "Answered Salim's phone. It said Pooja, his daughter. She'd been calling for an hour. Worst call of my week. Probably of hers.",
+		"joseph_asked": "Asked Mr. Fernandes what he wanted while his children argued over him. Everybody went quiet. Nobody had asked.",
+		"joseph_surgery": "Sided with Maria: operate today. Mr. Fernandes didn't get a vote. I noticed that afterwards.",
+		"joseph_home": "Sided with Peter: home to rest. Mr. Fernandes didn't get a vote. I noticed that later than I should have.",
+		"beds_saved": "Told Dr. Rao the facts: I've seen what going home sooner costs. Malhotra's spreadsheet doesn't have a column for that.",
+		"rao_neutral": "Told Dr. Rao I'm an intern and the beds are above me. Safe. Spineless. Both.",
+		"rao_malhotra": "Told Dr. Rao the hospital has to pay its bills and private rooms keep the lights on. I said it like it was obvious. It isn't.",
+		"ah_spark": "{flirt} from anaesthesia asked Grace about me 'for professional reasons'. I said my number's on the roster. Grace's eyebrows nearly left her face.",
+		"ah_cool": "{flirt} asked Grace about me 'for professional reasons'. I gave my weight in kilos and nothing else. Professional. Boring. Safe.",
+		"ah_mate_warm": "Met {mate}, the night nurse who gets lines in first time and doesn't do gossip. Said I pick up at three in the morning. Might have made a friend.",
+		"ah_prank_asked": "{flirt} asked me out, straight, in the corridor. I asked if Tom was filming. I still don't know if Tom was filming.",
+		"ah_fling": "Said yes to {flirt}. No strings. Strings are for sutures, and I was off duty.",
+		"ah_date": "Told {flirt} dinner first, I'm old-fashioned. Got called adorable. I think it was an insult. I'll take it.",
+		"ah_no": "Told {flirt} I don't mix work with that. Anaesthetists survive everything, apparently. Including me.",
+		"ah_fling_on": "Same time next week with {flirt}. Scrubs the right way out this time. Grace notices everything.",
+		"ah_fling_pause": "Told {flirt} to slow down a bit. The 'okay' came back a little too fast.",
+		"ah_date_on": "{flirt} said it was fun and not to tell anyone. Next time, a real restaurant. My bank balance has already started worrying.",
+		"ah_ended": "{flirt} is getting married in December, and told me in person. I said it ends tonight. It ended tonight. Mostly.",
+		"ah_affair": "{flirt} is getting married in December. I said December's a long way off. It isn't. I'm a doctor. I know how calendars work.",
+		"ah_threat_tell": "Told {flirt}: tell {fiance_him}, or I will. Said it like a hero. Felt like a villain.",
+		"ah_friends": "{flirt} said that if I'd said yes a year ago, none of this would be happening. I said congratulations. I meant it about seventy percent.",
+		"ah_mate_kiss": "{mate} has liked me for a year and hid it in the linen room. I said {mate_he} doesn't have to hide from me. The linen room will never be just a linen room again.",
+		"ah_mate_friend": "{mate} told me {mate_he}'s liked me for a year. I said I don't feel that way, but I'm with {mate_him}, always. Both true. Only one of them helped.",
+		"ah_mate_away": "{mate} told me how {mate_he} feels about me and I suggested a counsellor. In my head it sounded kind. Out loud it sounded like a referral.",
+		"ah_mate_together": "{mate} has never lied at home, just never told them the truth. We'll take it slowly. Christmas is a long way off.",
+		"ah_grover_yes": "Grace warned me nine o'clock is when the cleaners leave the fourth floor. I said I'd meet Dr. Grover anyway. For a paper. I keep saying 'for a paper'.",
+		"ah_grover_day": "Asked Dr. Grover if we could meet in the day, in the seminar room. Grace's warning was in my ear the whole time.",
+		"ah_grover_no": "Told Dr. Grover I'm not looking for a paper right now. Grace almost smiled. Grace never almost smiles.",
+		"ah_grover_left": "Dr. Grover put his hand where it shouldn't be. I moved it, stood up and walked out. My legs only shook in the lift.",
+		"ah_grover_recorded": "Dr. Grover started his speech about who listens to him. I pressed record on the phone in my pocket and let him talk. He talked a lot.",
+		"ah_grover_whisky": "Threw Dr. Grover's whisky in his face. Very satisfying for four seconds. He'll make me pay for all the seconds after.",
+		"ah_help_complaint": "{mate} can't go to the committee, because Grover is the committee. We're filing a complaint anyway, in writing, with dates. Paper is slow. Paper also stays.",
+		"ah_help_rao": "Took {mate} to Dr. Rao today about Grover. Rao listened. Whether he heard is a different question.",
+		"ah_help_tape": "Told {mate} I have Grover on tape saying worse. The look on {mate_his} face: hope, maybe. Or fear. Probably both.",
+		"ah_help_wait": "Told {mate} not to do anything about Grover yet. Give it a week. A week is long when you're the one he's watching.",
+		"ah_asked_stay": "{mate}'s father booked the night bus home. I said don't get on it, stay. {Mate_he} stayed. Now it's on me.",
+		"ah_asked_call": "{mate} got on the night bus home. I said call me the second you can, any hour. My phone's been face up on the pillow all night.",
+		"ah_od_treated": "{mate} came into casualty with an overdose. Antidote, full dose, bloods, a level at four hours. Did it all by the book because I couldn't do it by heart.",
+		"ah_od_stayed": "{mate} came in with an overdose. I took {mate_his} hand first, then started the antidote. The order mattered. I know it did.",
+		"ah_stopped": "{flirt} asked me for one sentence to call off the wedding. I said don't marry {fiance_him}. I'll be finding out for years what that sentence costs.",
+		"ah_let_go": "{flirt} asked me for one sentence. I said marry {fiance_him}, be happy, or at least try. The right thing tastes awful sometimes.",
+		"ah_grover_out": "Grover suspended today, and the recording goes to the police. Twenty-two years he gave this hospital, he says. He took more than he gave.",
+		"ah_grover_moved": "Grover suspended while we investigate properly. Properly is slow. He's still in the building somewhere. I can feel it.",
+		"ah_grover_cleared": "Closed the Grover case. No proof that will hold, I said. Grace heard me say it. She didn't say anything. She keeps a file.",
+		"ah_f_mother": "{flirt}'s mother wants to meet me on Sunday. I said I'll bring sweets and my payslip. One of them will impress her.",
+		"ah_f_notyet": "{flirt}'s mother asked about me. I asked if we could wait till she's angry at someone else. Cowardice, with comic timing.",
+		"ah_f_again": "{flirt}'s marriage has call nights in it, eight hours long. I said 'your next call night, then'. I know exactly what I'm doing. That's the problem.",
+		"ah_f_done": "Told {flirt}: you chose this, live in it, not with me. Hardest true thing I've said this month.",
+		"ah_f_listen": "Went up to the roof and listened to {flirt} talk about {fiance_him} for an hour. Said I came up for the view. The view was fine.",
+		"ah_f_home": "Told {flirt} to go home and talk to {fiance_him}. Felt like a marriage counsellor. One with a conflict of interest.",
+		"ah_f_london": "{flirt} got London, two years. I said go, I'll visit and complain about the weather. I'll be complaining about more than the weather.",
+		"ah_f_stays": "Told {flirt} to stay, there's a fellowship in Mumbai next year. Selfish advice. It was taken.",
+		"ah_f_named": "Told {flirt} to give {fiance_him} my name. I won't hide behind anyone. Brave, I think. Stupid, I'll find out.",
+		"ah_f_denied": "Told {flirt} to delete everything and deny it. Deleted my own messages too. The phone is lighter. I'm not.",
+		"ah_f_over": "Ended it with {flirt}. Tonight, for real this time. Nobody believes 'for real this time', including me.",
+		"ah_f_once": "One night, for old times, {flirt} said. I said yes. Nobody would know. I'd know. I already know.",
+		"ah_f_refused": "Said no to one more night with {flirt}. Hate by Thursday, self-hate by Wednesday. Did the maths for both of us.",
+		"ah_f_married": "Court marriage with {flirt}. Grace as witness, glaring at the judge in a sari. Mani doing the food. Mum doesn't know yet. Mum will know by lunchtime.",
+		"ah_f_wait": "Told {flirt} not yet on the court marriage. We're not doing it on a mother's timetable. Anybody's mother's.",
+		"ah_f_admitted": "{fiance} came to the hospital, and I admitted it: it started before the wedding. No scene. That was worse.",
+		"ah_f_lied": "Told {fiance} I didn't know what this was about. {Fiance_he} knew exactly what it was about.",
+		"ah_m_warned": "{mate} is seeing {mate_match_name}, who is kind and likes walks. I said don't do this, not to yourself, not to {mate_match_name}. {Mate_he} went for a walk.",
+		"ah_m_asked": "Asked {mate} if {mate_match_name} is really what {mate_he} wants. No answer. That was the answer.",
+		"ah_m_congrats": "Congratulated {mate} on {mate_match_name}. The smile {mate_he} gave back looked borrowed.",
+		"ah_m_christmas": "Said I'll go to Margao for Christmas with {mate}. The invitation said 'bring your friend'. Friend. We'll see.",
+		"ah_m_alone": "Told {mate} to go home alone this Christmas and say it when ready. Ready takes a long time in some houses.",
+		"ah_m_truth": "{mate} called late, just to hear a voice. I asked if {mate_match_name} knows. A long silence on a phone is louder than shouting.",
+		"ah_m_advised": "Told {mate} what to ask the ICU: is it the left main, and is a heart surgeon standing by. Eleven hours in the car with {mate_new}. Hope {mate_new} drives well.",
+		"ah_m_called": "Got the ICU number from {mate} and spoke to the doctor there myself. Doctor to doctor. Sometimes the title is useful.",
+		"ah_m_back": "Told {mate} to come back to Riverside. Same ward, same leaking roof. Let the whole ward know. Let the gossip page know.",
+		"ah_m_stays_blr": "Told {mate} to stay in Bengaluru, where {mate_he}'s happy. I'll take the bus. A lot of buses.",
+		"ah_g_reopen": "Grace asked what I'd do about the Grover case I closed. I said reopen it, I'll take it to the board myself. She nodded once. I'd been waiting months for that nod.",
+		"ah_g_diya": "Told Grace I'd speak to Diya first, before anything about Grover. Grace said 'good'. Diya has carried this alone long enough.",
+		"ah_g_quiet": "Told Grace to move Diya to nights, quietly. Grace looked at me like I'd become Grover's lawyer.",
+		"ah_g_spoke": "Malhotra wanted 'no comment' for the journalist. I said I'll talk, on the record. Malhotra had to sit down.",
+		"ah_g_letters": "Told Malhotra to give the police every letter Grace kept about Grover. Eleven of them, kept for years. Waiting for somebody to ask.",
+		"ah_g_silent": "No comment to the journalist, for now. Malhotra is very good at no comment. Apparently so am I.",
+		"ah_g_fight": "The nurse from Pune has agreed to testify against Grover. Scared, and coming anyway. Told Dr. Iyer we fight it, every page.",
+		"ah_g_settle": "Asked Dr. Iyer if the Grover case could go away quietly. She looked at me for a long time. The nurse from Pune is coming anyway.",
+		"ah_l_curious": "Mr. Lobo says people say amazing things in front of a man with a needle in his arm. I asked what. Big mistake. Great stories.",
+		"ah_l_strict": "Told Mr. Lobo to put the samosa down. Potassium. He looked at me like I'd cancelled Diwali.",
+		"ah_l_shut": "Mr. Lobo runs Riverside Confessions. From a hospital bed. Told him to delete the page tonight.",
+		"ah_l_proof": "Mr. Lobo runs Riverside Confessions and has a message from a phone in Orthopaedics. Told him keep the page, and send me the message.",
+		"ah_l_left": "Mr. Lobo runs the gossip page. Told him it's his page and his conscience. He's had both for years and used one of them.",
+		"ah_r_dinner": "{rep} offered Bangkok, business class. I said Bangkok no, dinner maybe. 'Maybe' is a dangerous word around reps.",
+		"ah_r_no": "Told {rep} to leave the samples with pharmacy, goodnight. Business class to Bangkok, declined. Economy class to the hostel, accepted.",
+		"ah_r_scold": "{rep}'s new antibiotic costs four times the old one. I said my patients sell goats for a scan. There was no goat-based answer.",
+		"ah_r_deal": "{rep} offered a room upstairs if the ward switched to Velocef. I said yes to both. Writing it down because I can't say it out loud.",
+		"ah_r_room": "Went upstairs with {rep}. The antibiotic stays the same. Keeping those two things apart felt important at the time.",
+		"ah_r_refused": "Told {rep} no, and to put what was just offered in writing to the manager. Very pale, very quiet. Good.",
+		"ah_r_reported": "Reported {rep}'s offer to the drug committee. The committee was very interested. {rep} was very quiet.",
+		"ah_r_audit": "Grace noticed Dr. Bhatt's new gold watch. Grace notices watches. Ordered an audit of every Velocef prescription tonight.",
+		"ah_r_talk": "Told Grace I'll talk to Bhatt about the gold watch, doctor to doctor. Grace said nothing, which from Grace means good luck.",
+		"ah_r_shrug": "Told Grace it's a legal drug. Bhatt's watch is legal too. Grace's look was not.",
+		"ah_r_back": "{rep} said it straight: I sold it, you signed it. We switch back to the old antibiotic tomorrow.",
+		"ah_r_kept": "Kept Velocef on the ward. It works. It's a good drug. It's also expensive, and I know why I signed for it.",
+		"ah_r_affair": "Told {rep} to call me when in town. Some things don't end so much as go on tour.",
+		"ah_r_hired": "{rep} quit and teaches pharmacology at a nursing college now. Told {rep} Riverside needs a pharmacist with a spine. Hired, more or less.",
+		"ah_j_warm": "{junior} promised to be very good at the job and very annoying until I noticed. Asked the question again, and this time I answered it.",
+		"ah_j_cold": "Told {junior} to go home and sleep, tired doctors kill people. True. Also a way of not answering.",
+		"ah_j_no": "Said no to {junior}, and said the seat won't depend on that, not while I sign the letters. Some offers you refuse for both people.",
+		"ah_j_yes": "Said yes to {junior}. Sunday, my place. Writing it down so I can't pretend later that I didn't know what it was.",
+		"ah_j_bhatt": "Asked {junior} exactly what Dr. Sood said. Dates, times, messages. {junior} had kept everything. Men like Sood forget that people keep everything.",
+		"ah_j_owned": "Grace sat across the table and asked. I said it happened, the letter was mine, and I'll step away from the seat decision. Grace wrote it all down. Correct.",
+		"ah_j_denied": "Told Grace it was consensual and the seat was on merit. Grace wrote that down too. Grace writes everything down.",
+		"ah_j_late": "Dr. Sood still makes his Sunday offers, to the new juniors now. Told {junior}: help me stop him. Messages, dates.",
+		"ah_a_yes": "{rad} asked for one night in Lonavala, where nobody knows the face. I said yes. Nobody will know. I will.",
+		"ah_a_no": "Told {rad} no to Lonavala. But the secret's safe with me, and {rad} isn't alone. The second part mattered more.",
+		"ah_a_family": "{rad} suggested Lonavala. I asked about {rad_spouse_name}, and Myra. No answer. Nobody ever has one to that question.",
+		"ah_a_police": "{rad} is being blackmailed. Told {rad} we go to the cyber cell tonight, and I'm coming too.",
+		"ah_a_paid": "Told {rad} to pay the blackmailers and make it go away. It won't go away. They never go away. I knew that when I said it.",
+		"ah_a_told": "Told {rad} to tell {rad_spouse_name} first, before the blackmailers do. The worst conversation of {rad}'s life, on my advice.",
+		"ah_a_shelter": "{rad} came in hurt, from home. Told {rad} to stay at my place tonight and decide in the morning. The sofa is terrible. It's safer.",
+		"ah_a_home": "Sent {rad} home to talk when things are calm. Calm is a strange word for that house. I'll be checking my phone all night.",
+		"ah_a_again": "Lonavala again, some Saturday, I said to {rad}. The second time is never an accident.",
+		"ah_t_go": "Tom likes someone on Ward 4 and begged me not to tell Grace. Told him to ask. Worst case, a no, and handovers go on as usual.",
+		"ah_t_warn": "Told Tom she'll say no, in red ink, on a drug chart. Tom looked like I'd run over his dog. I was trying to save him time.",
+		"ah_gr_file": "Grace showed me her file. Years of it. One day she'll retire and somebody has to have it. Told her I'll keep it. And open it.",
+		"ah_gr_system": "Grace showed me her file. Told her let's build a system so nobody ever needs a file again. She said, 'Chief, everybody needs a file.'",
+		"ah_v_go": "Varun asked his oldest friend if eleven days is too soon to ask her out. I said life's short, ask her. I'm going to be best man at a disaster."
+	},
+	"nicknames": [
+		{
+			"id": "new_kid",
+			"name": "the New Kid",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Everyone's still calling you the New Kid. It stops when they find something worse. They always find something worse."
+				},
+				{
+					"say": "tom",
+					"text": "Still the New Kid, I'm afraid. Give it a week. This ward hands out names like Grace hands out night shifts."
+				}
+			]
+		},
+		{
+			"id": "lazarus",
+			"name": "Dr. Lazarus",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "The porters have a new name for you. Dr. Lazarus. Bablu wants to know if you do weddings also."
+				},
+				{
+					"say": "tom",
+					"text": "Morning, Dr. Lazarus. Two people walked out of codes this week. The morgue is complaining about lost business."
+				}
+			]
+		},
+		{
+			"id": "green_marker",
+			"name": "Dr. Green Marker",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Someone's calling you Dr. Green Marker. After the pen for the wall. I told them to shut up. I'm telling you so you hear it from me."
+				},
+				{
+					"say": "tom",
+					"text": "They're calling you Dr. Green Marker in the canteen. It isn't fair. This place isn't fair. Eat something today, okay?"
+				}
+			]
+		},
+		{
+			"id": "butterfingers",
+			"name": "Dr. Butterfingers",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "The cleaning staff call you Dr. Butterfingers now. They also call you job security."
+				},
+				{
+					"say": "tom",
+					"text": "Dr. Butterfingers, good morning. In theatre, please drop things on the floor side. Not the patient side."
+				}
+			]
+		},
+		{
+			"id": "six_tests",
+			"name": "Dr. Six Tests",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Morning, Dr. Six Tests. The lab sent flowers. Joking. They sent a complaint."
+				},
+				{
+					"say": "tom",
+					"text": "The lab boys call you Dr. Six Tests. Don't worry. They called the last one Dr. Nine."
+				}
+			]
+		},
+		{
+			"id": "coin_toss",
+			"name": "Dr. Coin Toss",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Someone's calling you Dr. Coin Toss. Fifty-fifty in casualty this week. Slow down. Please."
+				},
+				{
+					"say": "tom",
+					"text": "Dr. Coin Toss, the juniors say. Heads, you're right. Tails, Grace finds out."
+				}
+			]
+		},
+		{
+			"id": "owl",
+			"name": "Dr. Owl",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Good morning, Dr. Owl. The hostel watchman says your light was on past one, three nights running. He sees everything, that man."
+				},
+				{
+					"say": "tom",
+					"text": "The night staff call you Dr. Owl now. They think you're one of them. Sleep, before you actually become one."
+				}
+			]
+		},
+		{
+			"id": "empty_tiffin",
+			"name": "Dr. Empty Tiffin",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Mani calls you Dr. Empty Tiffin. Three nights, no dinner. He's taking it very personally."
+				},
+				{
+					"say": "tom",
+					"text": "Canteen gossip says you're Dr. Empty Tiffin. Mani has started keeping a plate for you. Out of spite."
+				}
+			]
+		},
+		{
+			"id": "dhol",
+			"name": "Dr. Dhol",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "They're calling you Dr. Dhol. Two parties in one week. Nobody knows how you're still standing."
+				},
+				{
+					"say": "tom",
+					"text": "Morning, Dr. Dhol. Somebody has a video from the party. I've seen it. We need to talk."
+				}
+			]
+		},
+		{
+			"id": "no_show",
+			"name": "Dr. No-Show",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "The party people call you Dr. No-Show. Two invitations, zero you. Grace noticed. Grace always notices."
+				},
+				{
+					"say": "tom",
+					"text": "You're Dr. No-Show now. Skipped two parties. The samosas ate themselves, apparently."
+				}
+			]
+		},
+		{
+			"id": "topper",
+			"name": "Dr. Topper",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "The juniors call you Dr. Topper now. They're annoyed. In this hospital, that's a compliment."
+				},
+				{
+					"say": "tom",
+					"text": "Dr. Topper, apparently. Right every time in casualty. Bit irritating, honestly. Keep it up."
+				}
+			]
+		},
+		{
+			"id": "speedrun",
+			"name": "Dr. Speedrun",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "The triage desk calls you Dr. Speedrun. In, out, next. Like a dosa counter."
+				},
+				{
+					"say": "tom",
+					"text": "Dr. Speedrun, they're saying. Speed is good. Speed with brakes is better."
+				}
+			]
+		},
+		{
+			"id": "cutting_chai",
+			"name": "Dr. Cutting Chai",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Mani calls you Dr. Cutting Chai. Every evening, same table. He's put your name on a cup."
+				},
+				{
+					"say": "tom",
+					"text": "You're Dr. Cutting Chai in the canteen now. Mani says best customer, worst tipper."
+				}
+			]
+		},
+		{
+			"id": "video_call",
+			"name": "Dr. Video Call",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "The hostel calls you Dr. Video Call. Your mother is louder than our announcement system. Respect."
+				},
+				{
+					"say": "tom",
+					"text": "Dr. Video Call! The whole hostel knows your mum's rajma recipe now. Some of them have tried it."
+				}
+			]
+		}
+	],
+	"nickname_quiet": "Word on the ward: they're calling you %s now.",
+	"story_deaths": {
+		"Saroja Raman": "Saroja Raman died today. Nobody could have saved her, everyone keeps telling me, and they're right, and it doesn't help. I watched her son read the wall like it was a menu he didn't order from."
+	}
+}

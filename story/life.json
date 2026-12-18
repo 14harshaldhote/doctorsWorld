@@ -309,5 +309,49 @@
 		"great": "The room loved it.",
 		"ok": "It went down fine.",
 		"flop": "It was a speech. Technically."
-	}
+	},
+	"grief": {
+		"_about": "Grief, 0 to 100. A death adds: ran = a code the doctor ran (or a family they faced), seen = a patient they saw, heard = a name heard about; your_fault on top when it was the doctor's fault. eases: what the evening's activities take off at bed (scroll adds). keep: the part a night keeps. sleep_minutes: minutes of sleep lost per point.",
+		"ran": 30,
+		"seen": 20,
+		"heard": 6,
+		"your_fault": 10,
+		"story": 30,
+		"most": 100,
+		"keep": 0.7,
+		"eases": {
+			"canteen": 10,
+			"call": 15,
+			"party": 12,
+			"cricket": 8,
+			"radio": 4,
+			"eat": 3,
+			"scroll": -4
+		},
+		"sleep_minutes": 0.6
+	},
+	"grief_lines": [
+		[
+			35,
+			[
+				"You lay awake doing the code again in your head. In your head, it works every time.",
+				"Your hands remember yesterday's chest compressions. The rest of you is trying not to.",
+				"You checked your phone at 3 AM for a message from nobody. The ward was quiet. That was worse.",
+				"You dreamt of the wall. Your own handwriting was on it. Lovely start to the day.",
+				"The shower ran cold and you stood in it anyway. Some mornings need that.",
+				"You almost called in sick. Then you remembered nobody calls in sick for sad."
+			]
+		],
+		[
+			15,
+			[
+				"Yesterday's name is still sitting with you. It came along for breakfast too.",
+				"You slept, technically. Your brain held a death review all night without you.",
+				"The chai tastes of nothing this morning. That's not the chai's fault.",
+				"You walked past the doctors' room and didn't look at the wall. You will later.",
+				"A quiet morning inside your head. Not the good kind of quiet.",
+				"You put the stethoscope on and it felt heavier. It isn't. You checked."
+			]
+		]
+	]
 }

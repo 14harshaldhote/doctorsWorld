@@ -1711,6 +1711,66 @@ Checks: `tests/unit/test_senses.gd`, `tests/unit/test_faint.gd`, and
 coming round, getting up, sitting it out, a tired moment, a tough moment,
 stars, and a faint in casualty.
 
+## Everything is remembered (1.28.0)
+
+The record (`game/core/record.gd`) is the career's memory: `profile.record`,
+small entries `{"d": day, "k": kind, ...short fields}` (at most 4,000; part
+of the morning snapshot, so a day played over starts it again). Most of it
+is written in one go when a day is really over: `Record.close_day()` diffs
+the counters against the morning snapshot (casualty seen, right, tests,
+codes run and saved, deaths, spills, falls) into a `day` summary with the
+evening (`w` what was done, `n` chai with, `p` the party, `b` bedtime, `a`
+ate, `v` grief), a `death` per new name on the wall, `rank` on a promotion
+and a `flag` per story answer (`Record.story_flag()` leaves out the game's
+own flags). A few things are noted as they happen: `code` (who, `s` came
+back), `op` (title, outcome, patient; `DayHooks.record_operation`), `told`
+(how a family was told), `nick` (a new nickname). Closing a day again (the
+same night played over) replaces what closing wrote.
+
+Grief (`Life`, `story/life.json` "grief"): `Life.grieve()` with
+`Life.death_grief(ran, seen, fault)` from the ward's "died" event and the
+story's own death. At bedtime `Life.go_to_bed(..., done)` costs
+`grief_minutes()` of sleep (`LOST`, which `slept()` and the sleep debt
+read), then the evening's activities ease it (`eases`) and the night keeps
+`keep` of it; a night shift's close fades it too. `GRIEF_IN` makes the same
+night played over start from the same grief. The morning line
+(`grief_lines`, never twice) rides on the sleep line, one toast.
+
+The diary (`game/core/diary.gd`, `story/diary.json`): `Diary.write(profile,
+day, evening)` closes the day and composes the page, at
+`Evening._end_night()` or in `Main._close_day()` for a day with no evening.
+Order: Days 1-3's own pages, a promotion, up to three of deaths (pool by
+how close: `death_ran` for a code run, `death_told_<telling>`,
+`death_fault`, `death_heard`; `deaths_many` past two), codes won back and
+operations, up to three story answers (`flags`, after-hours tokens filled
+per side), casualty (`tests_many`, `casualty_sharp`/`rough`), a spill or a
+fall, the evening, a late bedtime, then a closing by grief band. `pick()`
+tries a pool's sentences in a per-career shuffled order, never-used first,
+then least recently used (`profile.heard["diary"]`), and skips any sentence
+already written on an earlier day (`profile.said`, as the story does), so
+nothing is written twice; when everything is used up, the page falls back
+to one numbered sentence for the day. Death sentences always carry the
+full name, which is how `Diary.about()` finds a name's sentence for the
+wall (`WallPanel`, tap a row).
+
+The locker: `Diary.morning()` on a ward morning puts the next page of
+`locker` in the diary (`{"d", "p"}`, not part of the morning snapshot) once
+its day has come, one a morning, and returns its line for a toast; the
+nickname waits on a morning a page turns up. Phone: the Diary app
+(`PhonePanel._diary_page()`: casebook, locker pages, a page per day;
+`Diary.unread()` puts a dot on the icon).
+
+The nickname (`game/core/nickname.gd`, `diary.json` "nicknames"): from Day
+6, at most every 5 days, `Nickname.fits()` scores the last five day
+summaries; a name never had beats one had before. Priya or Tom (whoever is
+on the ward) says it once (voiced, `fresh_telling`), else a quiet toast.
+
+Checks: `tests/unit/test_diary.gd` (the book, every answer has a line and
+every line an answer, a 156-day career with no sentence written twice,
+grief, the locker, the nickname, the wall and the phone),
+`tests/unit/test_life.gd` (the page at bedtime). `tools/playthrough.gd`
+writes the career's diary, nickname and grief into its JSON.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

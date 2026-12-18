@@ -456,6 +456,37 @@ much of your life to give it.
   the notes, not excuses. The first name goes up on Day 5, and there is
   nothing you can do about it, which is the point.
 
+### Everything is remembered
+
+- The diary. Every night, before the lights go out, your doctor writes a
+  page. Not you: them, in their own dry voice, about your day. The code
+  that didn't come back, by name. The relatives you sent the nurse to
+  tell. The chai with Priya, the call home you skipped for the fourth day
+  running, the 1 AM bedtime they'll pay for in theatre. Every answer you
+  gave in the story gets its sentence, and no sentence is ever written
+  twice in a career. The first lines show on the lights-out card. The rest
+  is in the Diary app on the phone, for when you want to feel something.
+- Grief. Deaths stay with your doctor. A code you ran weighs more than a
+  name you heard on the pager, and your own mistake weighs most. It costs
+  sleep (you lie awake doing the code again, and in your head it works),
+  it comes up in the morning, and it shows in the diary. Chai with a
+  colleague helps. A call home helps more. Scrolling in bed does not,
+  which you knew.
+- The wall remembers. Tap a name on the wall and you get what you wrote
+  about them that night. It doesn't get easier. That's not a bug.
+- The ward has a name for you. Order six tests on everyone and the lab
+  boys will have one. Keep the hostel light on till two and the night
+  staff will have another. Priya or Tom will let it slip one morning,
+  with a straight face, and it sticks until you earn a worse one.
+- Your locker door sticks. It always has, Grace says, in a voice that
+  knows whose locker it used to be. Some mornings there is a folded page
+  behind the back panel, in someone else's handwriting, signed M.K. Read
+  them in order. Ask nobody. Nobody will answer anyway.
+- The casebook, on the same app: how many of the fifty-seven illnesses
+  you have actually met, codes run and won back, operations, the names on
+  the wall, the patients who came back with sweets, and every name the
+  ward has called you behind your back.
+
 ### Things that fall over
 
 - Code blue. From Day 6, somebody in casualty stops breathing while you're

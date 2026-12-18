@@ -33,6 +33,8 @@ var _card_streak: Label
 var _card_goal: Label
 var _card_rival: Label
 var _card_post: Label
+## The first lines of the day's diary page, on the lights-out card.
+var _card_diary: Label
 var _card_next: Label
 var _card_hint: Label
 var _end_card := false
@@ -89,6 +91,13 @@ func _build_card() -> void:
 	# meant for a button underneath (a spacer is a Control, which would).
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card_hooks.add_child(gap)
+	_card_diary = UiKit.label("", 14, UiKit.TEXT, UiKit.body_font())
+	_card_diary.name = "Diary"
+	_card_diary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_card_diary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_card_diary.custom_minimum_size = Vector2(UiKit.px(560), 0)
+	_card_diary.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_card_hooks.add_child(_card_diary)
 	_card_streak = UiKit.label("", 15, UiKit.AMBER, UiKit.heavy_font())
 	_card_streak.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_card_hooks.add_child(_card_streak)
@@ -229,6 +238,9 @@ func end_card(title: String, sub: String, hooks: Dictionary, time: float = END_C
 	var post := str(hooks.get("post", ""))
 	_card_post.text = post
 	_card_post.visible = not post.is_empty()
+	var diary := str(hooks.get("diary", ""))
+	_card_diary.text = diary
+	_card_diary.visible = not diary.is_empty()
 	_card_next.text = next
 	_card_next.visible = not next.is_empty()
 	_card_hooks.visible = true
@@ -246,7 +258,7 @@ func end_card_open() -> bool:
 func end_card_lines() -> PackedStringArray:
 	var lines := PackedStringArray()
 	if _card_hooks.visible:
-		for line: Label in [_card_streak, _card_goal, _card_rival, _card_post, _card_next]:
+		for line: Label in [_card_diary, _card_streak, _card_goal, _card_rival, _card_post, _card_next]:
 			if line.visible:
 				lines.append(line.text)
 	return lines

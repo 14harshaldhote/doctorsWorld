@@ -516,6 +516,14 @@ func test_an_ordinary_evening_chai_the_radio_home_a_call_food_and_bed() -> void:
 	expect_equal(profile.count(Life.BED_DAY), 6, "sleep counts for the next morning")
 	expect_equal(profile.count(Life.ATE), 1, "fed")
 	expect_equal(profile.count(Life.DONE), 5, "and this evening is over")
+	# The diary (1.28.0): the day's page is written at lights out, and it
+	# knows who the chai was with.
+	var page := Diary.page(profile, 5)
+	expect(not page.is_empty(), "the day's page is written at bedtime")
+	expect(Record.closed(profile, 5), "and the day is closed in the record")
+	expect_equal(str(Record.of_day(profile, 5, "day")[0]["n"]), evening.chai_with, "with the chai in it")
+	var card := evening.overlay.end_card_lines()
+	expect(card.is_empty() or str(card[0]).begins_with("Diary: "), "the lights-out card opens with it: %s" % [card])
 
 
 func test_nothing_covers_the_menu_after_a_card() -> void:

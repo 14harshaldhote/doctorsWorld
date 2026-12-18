@@ -17,7 +17,7 @@ signal call_ended(call_id: String)
 
 const APPS := [["chats", "Chats", "chat"], ["calls", "Calls", "call"], ["lab", "Lab results", "flask"],
 	["pager", "Pager", "pager"], ["feed", "Feed", "feed"], ["photos", "Photos", "photo"], ["maps", "Maps", "map"],
-	["radio", "Radio", "radio"]]
+	["radio", "Radio", "radio"], ["diary", "Diary", "book"]]
 ## The hospital on the Maps app: [id, name, what it's like, x, y, w, h] on a
 ## 100 x 100 plan, ground floor and the basement strip along the bottom.
 const PLACES := [
@@ -361,6 +361,16 @@ func _show(to: String, arg: String = "", clear_history: bool = true) -> void:
 			built = _maps_page()
 		"radio":
 			built = _radio_page()
+		"diary":
+			built = _diary_page()
+		"diary_day":
+			built = _diary_day_page(int(arg))
+		"locker":
+			built = _locker_page()
+		"locker_page":
+			built = _locker_page_one(int(arg))
+		"casebook":
+			built = _casebook_page()
 		_:
 			page = "home"
 			built = _home_page()
@@ -647,7 +657,7 @@ func _app_button(app: String, title: String, icon: String, live: Array) -> Contr
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var colour: Color = {"chats": Color("#2E9E6B"), "calls": Color("#3B8F5A"), "lab": Color("#5B6FD8"),
 		"pager": Color("#C98A1E"), "feed": Color("#C2457A"), "photos": Color("#E07A3C"), "maps": Color("#3E7CB1"),
-		"radio": Color("#B0482F")}.get(app, UiKit.TEAL)
+		"radio": Color("#B0482F"), "diary": Color("#7A5C3E")}.get(app, UiKit.TEAL)
 	button.add_theme_stylebox_override("normal", UiKit.box(colour, 12))
 	button.add_theme_stylebox_override("hover", UiKit.box(colour, 12))
 	button.add_theme_stylebox_override("focus", UiKit.box(colour, 12))
@@ -1447,6 +1457,103 @@ static func _likes_text(likes: int) -> String:
 	if likes >= 10000:
 		return "%.1fk likes" % (likes / 1000.0)
 	return "%d likes" % likes if likes != 1 else "1 like"
+
+
+# --- Diary (1.28.0) --------------------------------------------------------------------
+
+## The doctor's diary: the casebook and the locker's pages at the top, then
+## a page for every finished day, newest first.
+func _diary_page() -> Control:
+	var made := _page("Diary", "Yours, mostly")
+	var list: VBoxContainer = made[1]
+	var width := _inner_width()
+	var book := _row("Casebook")
+	book.add_child(_wrapped("Casebook · the career in numbers", 10.5, UiKit.MINT, width, UiKit.heavy_font()))
+	_tappable(book, _go.bind("casebook", ""))
+	list.add_child(book)
+	var have := Diary.found(profile)
+	if not have.is_empty():
+		var waiting := Diary.unread(profile)
+		var pages := _row("Locker")
+		pages.add_child(_wrapped("From the locker · %d %s%s" % [have.size(), "page" if have.size() == 1 else "pages",
+			" · %d new" % waiting if waiting > 0 else ""], 10.5, UiKit.AMBER, width, UiKit.heavy_font()))
+		_tappable(pages, _go.bind("locker", ""))
+		list.add_child(pages)
+	var days := Diary.pages(profile)
+	if days.is_empty():
+		list.add_child(_empty("Nothing written yet. The first page gets written when the first day is over."))
+		return made[0]
+	for entry: Dictionary in days:
+		var row := _row("Day%d" % int(entry.get("d", 0)))
+		var column := UiKit.vbox(1)
+		row.add_child(column)
+		column.add_child(UiKit.label("Day %d" % int(entry.get("d", 0)), 10.5, UiKit.TEXT, UiKit.heavy_font()))
+		column.add_child(_wrapped(Diary.opening(str(entry.get("t", "")), 1), 9.5, UiKit.TEXT_SOFT, width))
+		_tappable(row, _go.bind("diary_day", str(int(entry.get("d", 0)))))
+		list.add_child(row)
+	return made[0]
+
+
+func _diary_day_page(day: int) -> Control:
+	var made := _page("Day %d" % day, "Written that night")
+	var list: VBoxContainer = made[1]
+	var text := Diary.page(profile, day)
+	list.add_child(_wrapped(text if not text.is_empty() else "This page is blank. Some days are.", 10.5, UiKit.TEXT,
+		_inner_width()))
+	return made[0]
+
+
+## The pages left in the locker by the doctor who had it before.
+func _locker_page() -> Control:
+	var made := _page("From the locker", "Not your handwriting")
+	var list: VBoxContainer = made[1]
+	var all := Diary.locker()
+	var have := Diary.found(profile)
+	for index in have.size():
+		var at := int(have[index].get("p", index))
+		if at >= all.size():
+			continue
+		var row := _row("Page%d" % at)
+		var column := UiKit.vbox(1)
+		row.add_child(column)
+		column.add_child(UiKit.label(str(all[at].get("title", "A page")), 10.5,
+			UiKit.AMBER if at >= profile.count(Diary.READ) else UiKit.TEXT, UiKit.heavy_font()))
+		column.add_child(UiKit.label("Found on Day %d" % int(have[index].get("d", 0)), 8.5, UiKit.TEXT_SOFT))
+		_tappable(row, _go.bind("locker_page", str(at)))
+		list.add_child(row)
+	return made[0]
+
+
+func _locker_page_one(index: int) -> Control:
+	var all := Diary.locker()
+	var entry: Dictionary = all[index] if index >= 0 and index < all.size() else {}
+	var made := _page(str(entry.get("title", "A page")), "Someone else's handwriting")
+	var list: VBoxContainer = made[1]
+	Diary.read_locker(profile, index)
+	list.add_child(_wrapped(str(entry.get("text", "")), 10.5, UiKit.TEXT, _inner_width()))
+	return made[0]
+
+
+## The career in numbers, and the illnesses seen.
+func _casebook_page() -> Control:
+	var made := _page("Casebook", "Day %d" % profile.day)
+	var list: VBoxContainer = made[1]
+	var width := _inner_width()
+	for pair: Array in Diary.casebook(profile):
+		var row := _row(str(pair[0]))
+		var column := UiKit.vbox(0)
+		row.add_child(column)
+		column.add_child(UiKit.label(str(pair[0]), 8.5, UiKit.TEXT_SOFT))
+		column.add_child(_wrapped(str(pair[1]), 10.5, UiKit.TEXT, width, UiKit.heavy_font()))
+		list.add_child(row)
+	var seen := Diary.illnesses(profile)
+	if not seen.is_empty():
+		list.add_child(UiKit.label("Seen in casualty", 8.5, UiKit.MINT, UiKit.heavy_font()))
+		var names := PackedStringArray()
+		for pair: Array in seen:
+			names.append("%s (%d)" % [pair[0], int(pair[1])] if int(pair[1]) > 1 else str(pair[0]))
+		list.add_child(_wrapped(", ".join(names), 9.5, UiKit.TEXT_SOFT, width))
+	return made[0]
 
 
 func _photos_page() -> Control:

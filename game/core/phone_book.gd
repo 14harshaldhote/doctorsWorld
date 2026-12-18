@@ -558,6 +558,8 @@ static func missed_unseen(profile: PlayerProfile) -> int:
 ## How many things an app has waiting: "chats", "calls", "feed", "photos", "lab".
 static func app_unread(profile: PlayerProfile, app: String, live_lab: Array = []) -> int:
 	match app:
+		"diary":
+			return Diary.unread(profile)
 		"chats":
 			var total := 0
 			for entry: Dictionary in chats(profile):

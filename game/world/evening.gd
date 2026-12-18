@@ -916,14 +916,22 @@ func go_to_bed() -> void:
 ## that is, home, and tomorrow.
 func _end_night(bed: int, had_food: bool) -> void:
 	bedtime = bed
-	Life.go_to_bed(profile, day, bed, had_food)
-	var hours := Life.sleep_hours(bed, had_food)
+	Life.go_to_bed(profile, day, bed, had_food, done.keys())
+	var lost := profile.count(Life.LOST)
+	var hours := maxf(0.0, Life.sleep_hours(bed, had_food) - float(lost) / 60.0)
 	var sleep := "%s of sleep before the 06:30 alarm." % Life.hours_text(hours)
+	if lost >= 10:
+		sleep = "%s of sleep before the 06:30 alarm, after %d minutes lying awake thinking about today." % [
+			Life.hours_text(hours), lost]
 	if not had_food:
 		sleep += " On an empty stomach."
 	if hours < float(Life.rule("good_sleep", 6.5)):
 		sleep += " Your hands will know."
-	var hooks := {"goal": _home_line(), "tomorrow": DayHooks.tomorrow(profile, day)}
+	# The diary: today's page, written now the day is really over.
+	var page := Diary.write(profile, day, {"did": done.keys(), "chai": chai_with, "party": party, "bed": bed,
+		"ate": had_food, "hours": hours})
+	var hooks := {"diary": "Diary: " + Diary.opening(page), "goal": _home_line(),
+		"tomorrow": DayHooks.tomorrow(profile, day)}
 	panel.visible = false
 	call_frame.visible = false
 	phase = "card"

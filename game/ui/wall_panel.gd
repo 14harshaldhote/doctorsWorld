@@ -2,18 +2,22 @@ class_name WallPanel
 extends Control
 ## The wall by the desk on Ward 4: everyone who died on the player's watch,
 ## newest first, with the day, what it was, and whose fault. Nobody takes
-## the names down. Done closes it.
+## the names down. A tap on a name opens what the doctor wrote about them
+## that night (the diary, 1.28.0). Done closes it.
 
 signal closed
 
 var entries: Array = []
 var done_button: Button
 var list: VBoxContainer
+## The career, for its diary (null: names only).
+var profile: PlayerProfile = null
 
 
-func _init(wall: Array = []) -> void:
+func _init(wall: Array = [], career: PlayerProfile = null) -> void:
 	entries = wall.duplicate(true)
 	entries.reverse()
+	profile = career
 
 
 func _ready() -> void:
@@ -54,7 +58,8 @@ func _ready() -> void:
 	done_button.pressed.connect(func() -> void: closed.emit())
 	UiKit.respond_to_press(done_button)
 	header.add_child(done_button)
-	var lead := UiKit.label(lead_text(), 14, UiKit.TEXT_SOFT)
+	var lead := UiKit.label(lead_text() + (" Tap a name to remember." if profile != null and not entries.is_empty() else ""),
+		14, UiKit.TEXT_SOFT)
 	lead.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(lead)
 	var scroll := ScrollContainer.new()
@@ -94,4 +99,31 @@ func _row(entry: Dictionary) -> Control:
 		Fates.fault_text(fault)], 13, UiKit.TEXT_SOFT if fault == "nobody" else UiKit.CORAL)
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(line)
+	if profile != null:
+		# What the doctor wrote that night: hidden until the name is tapped.
+		var memory := UiKit.label(Diary.about(profile, entry), 13, UiKit.MINT, UiKit.body_font())
+		memory.name = "Memory"
+		memory.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		memory.visible = false
+		row.add_child(memory)
+		_tappable(row, func() -> void: memory.visible = not memory.visible)
 	return row
+
+
+## Taps on a row (not drags: the list scrolls under a finger) open it.
+func _tappable(control: Control, action: Callable) -> void:
+	control.mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in control.find_children("*", "Control", true, false):
+		(child as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	control.gui_input.connect(func(event: InputEvent) -> void:
+		var button := event as InputEventMouseButton
+		if button == null or button.button_index != MOUSE_BUTTON_LEFT:
+			return
+		if button.pressed:
+			control.set_meta(&"down", button.global_position)
+		elif control.has_meta(&"down"):
+			var start: Vector2 = control.get_meta(&"down")
+			control.remove_meta(&"down")
+			if start.distance_to(button.global_position) < UiKit.px(8):
+				Sfx.ui("tap", -16.0)
+				action.call())

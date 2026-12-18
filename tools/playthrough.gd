@@ -96,7 +96,8 @@ func _run() -> void:
 func _write(errors: Array = []) -> void:
 	var file := FileAccess.open(_out, FileAccess.WRITE)
 	file.store_string(JSON.stringify({"persona": _persona, "name": _main.profile.name, "gender": _main.profile.gender,
-		"errors": errors.slice(0, 20), "days": _record}, "\t"))
+		"errors": errors.slice(0, 20), "days": _record, "diary": _main.profile.diary,
+		"nickname": Nickname.current(_main.profile), "grief": _main.profile.count(Life.GRIEF)}, "\t"))
 	file.close()
 
 

@@ -45,7 +45,7 @@ var rank_held := Rank.INTERN
 ## hospital's standing (see Standing).
 var counters := {}
 ## How the career stood when today began: {"day", "total_xp", "minutes",
-## "relationships", "flags", "skills", "rank", "counters", "patients", "wall"}. A day that is
+## "relationships", "flags", "skills", "rank", "counters", "patients", "wall", "record"}. A day that is
 ## started again from its first beat (the game was closed halfway) goes
 ## back to it, so nothing is earned, promoted or decided twice.
 var morning := {}
@@ -61,6 +61,14 @@ var patients: Array = []
 ## The names on the wall in the doctors' room: everyone who died on the
 ## player's watch (see Fates.wall_entry), newest last.
 var wall: Array = []
+## The record of the career, day by day (see Record): part of the morning
+## snapshot, so a day played over starts its record again.
+var record: Array = []
+## The doctor's diary (see Diary): a page for every finished day,
+## {"d": day, "t": text}, and the pages found in the locker, {"d", "t",
+## "p": which page}. Not in the morning snapshot: a page written stays.
+var diary: Array = []
+
 ## What this career has already heard, by kind ("songs": Antakshari's
 ## titles), oldest first, so the game can bring back the least recent last.
 ## Not part of a day's snapshot: a song heard stays heard.
@@ -82,7 +90,7 @@ const SAMPLE_WORDS := ["asha", "verma"]
 const GENDERS := ["man", "woman"]
 ## What a day keeps in the morning snapshot.
 const MORNING_KEYS := ["total_xp", "minutes", "relationships", "flags", "skills", "rank", "counters", "patients",
-	"wall"]
+	"wall", "record"]
 
 
 ## Trims spaces, collapses runs of spaces and cuts overly long names.
@@ -240,6 +248,8 @@ func to_dict() -> Dictionary:
 		"phone": phone.duplicate(true),
 		"patients": patients.duplicate(true),
 		"wall": wall.duplicate(true),
+		"record": record.duplicate(true),
+		"diary": diary.duplicate(true),
 		"heard": heard.duplicate(true),
 		"said": said.duplicate(),
 	}
@@ -308,6 +318,8 @@ static func from_dict(data: Variant) -> PlayerProfile:
 		profile.phone = PhoneBook.clean(data["phone"])
 	profile.patients = ShiftDay.clean_patients(data.get("patients"))
 	profile.wall = Fates.clean_wall(data.get("wall"))
+	profile.record = Record.clean(data.get("record"))
+	profile.diary = Diary.clean(data.get("diary"))
 	profile.heard = clean_heard(data.get("heard"))
 	profile.said = clean_said(data.get("said"))
 	return profile
@@ -425,6 +437,7 @@ func begin_day() -> bool:
 		counters = back.counters
 		patients = back.patients
 		wall = back.wall
+		record = back.record
 		return true
 	morning = {"day": day}
 	var now := to_dict()

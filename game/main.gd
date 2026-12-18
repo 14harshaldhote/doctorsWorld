@@ -332,6 +332,10 @@ func _close_day(finished: int) -> void:
 	if profile.day != finished:
 		return
 	Life.day_closed(profile, finished, profile.minutes)
+	# A day with no evening after it (the first days, a night shift) has its
+	# diary page now; the others get theirs at bedtime.
+	if not Life.has_evening(finished):
+		Diary.write(profile, finished)
 	profile.day = finished + 1
 	profile.minutes = PlayerProfile.DAY_START
 	profile.set_flag(Drills.FLAG, Drills.due_before(profile.day))

@@ -26,6 +26,8 @@ const FIRST_ARRIVALS := [[20, "wrist_fracture"], [70, "gastro"]]
 const RECALL_DAYS := 20
 ## Outcomes a patient record can have (ShiftPatient.outcome after a plan).
 const OUTCOMES := ["better", "worse", "harmed", "back", "fine"]
+## Patients seen with each illness, for the casebook: "case_<condition>".
+const CASE := "case_"
 
 
 static func open(day: int) -> bool:
@@ -92,6 +94,11 @@ static func record(profile: PlayerProfile, result: Dictionary, patient: ShiftPat
 	if bool(result.get("right", false)):
 		profile.add_count("casualty_right", 1)
 	if patient != null:
+		# The tests sent for (the diary notices a doctor who orders six), and
+		# the illness in the casebook.
+		profile.add_count("casualty_tests", patient.ordered.size())
+		if not patient.condition_id.is_empty() and patient.condition_id != Outbreak.ID:
+			profile.add_count(CASE + patient.condition_id, 1)
 		remember(profile, patient)
 	return xp
 

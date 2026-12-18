@@ -18,6 +18,10 @@ extends RefCounted
 ##   parties  trust with everyone there, XP, a game to win or lose, and a
 ##            pager that goes off at the worst moment; skipping one costs a
 ##            little trust with the people who were there
+##   grief    every death adds to it (most for a code the doctor ran),
+##            chai, a call home or a party eases it, each night takes some
+##            off; while it lasts it costs sleep and comes up in the
+##            morning and in the diary
 ##
 ## Everything is kept in the profile's counters (so in the morning snapshot):
 ## see the names below. Nothing here runs per frame.
@@ -61,6 +65,12 @@ const PARTY := "life_party_"
 ## The days Mum texted to ask for a call: "life_nag_<day>" is how many days
 ## it had been.
 const NAG := "life_nag_"
+## Grief, 0 to 100: after the last night (GRIEF, which today's deaths add
+## to), and as it stood going into that night (GRIEF_IN), and the minutes
+## of sleep it cost that night (LOST).
+const GRIEF := "life_grief"
+const GRIEF_IN := "life_grief_in"
+const LOST := "life_lost"
 ## The colleagues who give tips, in a fixed order (for TIP).
 const TIPPERS := ["priya", "tom", "grace", "khan", "sethi", "zoya", "neha", "iyer", "saxena"]
 
@@ -91,6 +101,8 @@ static func has_evening(day: int) -> bool:
 ## is waiting, starting a little after the doctor left.
 static func day_closed(profile: PlayerProfile, finished: int, left_at: int) -> void:
 	if not has_evening(finished):
+		# No evening (a night shift): the night still takes some grief off.
+		profile.set_count(GRIEF, after_night(profile.count(GRIEF), []))
 		return
 	profile.set_count(DUE, finished)
 	profile.set_count(LEFT, left_at)
@@ -103,16 +115,21 @@ static func evening_due(profile: PlayerProfile, finished: int) -> bool:
 
 ## The evening after a finished day is over: bed at that time, having eaten
 ## or not. Sleep counts for the next morning.
-static func go_to_bed(profile: PlayerProfile, finished: int, bed: int, ate: bool) -> void:
+static func go_to_bed(profile: PlayerProfile, finished: int, bed: int, ate: bool, done: Array = []) -> void:
 	# The same night again (played over) starts from what was owed going
 	# into it, not from what it already added.
 	var again := profile.count(BED_DAY) == finished + 1
 	profile.set_count(BED, bed)
 	profile.set_count(BED_DAY, finished + 1)
 	profile.set_count(ATE, 1 if ate else 0)
+	var grief := profile.count(GRIEF_IN if again else GRIEF)
+	profile.set_count(GRIEF_IN, grief)
+	var lost := grief_minutes(grief)
+	profile.set_count(LOST, lost)
+	profile.set_count(GRIEF, after_night(grief, done))
 	var owed := float(profile.count(DEBT_IN if again else DEBT)) / 10.0
 	profile.set_count(DEBT_IN, int(round(owed * 10.0)))
-	profile.set_count(DEBT, int(round(owe_after(owed, sleep_hours(bed, ate)) * 10.0)))
+	profile.set_count(DEBT, int(round(owe_after(owed, sleep_hours(bed, ate) - float(lost) / 60.0) * 10.0)))
 	profile.set_count(DONE, maxi(profile.count(DONE), finished))
 	if profile.count(FIRST) <= 0:
 		profile.set_count(FIRST, finished)
@@ -156,7 +173,7 @@ static func sleep_hours(bed: int, ate: bool) -> float:
 static func slept(profile: PlayerProfile) -> float:
 	if profile.count(BED_DAY) != profile.day or profile.count(BED) <= 0:
 		return -1.0
-	return sleep_hours(profile.count(BED), profile.count(ATE) == 1)
+	return maxf(0.0, sleep_hours(profile.count(BED), profile.count(ATE) == 1) - float(profile.count(LOST)) / 60.0)
 
 
 ## Sleep owed after a night of so many hours, from what was owed going in:
@@ -235,6 +252,53 @@ static func clock(minutes: int) -> String:
 	return "%02d:%02d" % [wrapped / 60, wrapped % 60]
 
 
+# --- Grief --------------------------------------------------------------------------
+
+## How much a death adds to grief: most for someone the doctor ran a code
+## on, less for someone they saw, a little for a name heard about; more
+## when it was the doctor's own fault.
+static func death_grief(ran: bool, seen: bool, fault: String) -> int:
+	var rules: Dictionary = rule("grief", {})
+	var amount := int(rules.get("ran" if ran else ("seen" if seen else "heard"), 0))
+	if fault == "you":
+		amount += int(rules.get("your_fault", 0))
+	return amount
+
+
+## A death adds to grief (up to the most it can be).
+static func grieve(profile: PlayerProfile, amount: int) -> void:
+	profile.add_count(GRIEF, amount, 0, 0, int((rule("grief", {}) as Dictionary).get("most", 100)))
+
+
+## Grief after a night: the evening's chai, call home or party eases it
+## (done: what the evening held, by activity id; scrolling in bed makes it
+## worse), then the night keeps only part of what is left.
+static func after_night(grief: int, done: Array) -> int:
+	var rules: Dictionary = rule("grief", {})
+	var eases: Dictionary = rules.get("eases", {})
+	var left := float(grief)
+	for id: Variant in done:
+		left -= float(eases.get(str(id), 0))
+	left = clampf(left, 0.0, float(rules.get("most", 100))) * float(rules.get("keep", 0.7))
+	return int(floor(left))
+
+
+## The minutes of sleep grief costs a night (lying awake first).
+static func grief_minutes(grief: int) -> int:
+	return int(round(float(grief) * float((rule("grief", {}) as Dictionary).get("sleep_minutes", 0.0))))
+
+
+## A line about grief for the morning, when it is heavy enough: a band's
+## first line not said before (never the same one twice; nothing once the
+## band is used up).
+static func morning_grief(profile: PlayerProfile) -> String:
+	var grief := profile.count(GRIEF)
+	for entry: Array in rule("grief_lines", []):
+		if grief >= int(entry[0]):
+			return profile.fresh_telling("grief", entry[1])
+	return ""
+
+
 # --- Home ---------------------------------------------------------------------------
 
 ## The doctor called home on the evening after a day.
@@ -279,9 +343,13 @@ static func morning(profile: PlayerProfile) -> Array[String]:
 	if away >= 2:
 		profile.set_count(NAG + str(profile.day), mini(away, 4))
 		PhoneBook.forget()
-	var hours := slept(profile)
-	if hours >= 0.0:
-		lines.append(morning_sleep(profile))
+	# How the night went, and what the doctor is still carrying, in one.
+	var night := morning_sleep(profile) if slept(profile) >= 0.0 else ""
+	var grief := morning_grief(profile)
+	if not grief.is_empty():
+		night = (night + " " + grief).strip_edges()
+	if not night.is_empty():
+		lines.append(night)
 	var tip := morning_tip(profile)
 	if not tip.is_empty():
 		lines.append(tip)

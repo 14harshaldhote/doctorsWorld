@@ -849,6 +849,9 @@
 "Another claim, Doctor. Another form, and another officer who thinks hospitals write fiction. Please prove him wrong.": {
 "style": "dry"
 },
+"Another family at the desk, Chief. Another complaint, another lawyer's card. They want you, not me.": {
+"style": "plain"
+},
 "Another festival, another crush at the gate. Six off the ambulances. Rules on the card, in order.": {
 "style": "dry"
 },
@@ -869,6 +872,9 @@
 },
 "Another snakebite, Doctor, two hours by tempo. Everyone has a story about the snake. Read the signs, not the stories.": {
 "style": "lively"
+},
+"Another very important person, Chief, and another queue they'd like to skip.": {
+"style": "dry"
 },
 "Answer what they ask. Say I don't know when you don't. And don't try to out-slide Kapoor. Nobody can.": {
 "style": "dry"
@@ -1293,6 +1299,9 @@
 "style": "dry",
 "say": "Blood's going in, colour's coming back, and the family's arguing about who gets the credit. [chuckle] Normal."
 },
+"Blood's low again, Chief. The fridge looks emptier than the canteen at four.": {
+"style": "dry"
+},
 "Blood's running, the patient's pinking up, and the uncle has been told, kindly, to stop drinking at weddings.": {
 "style": "dry"
 },
@@ -1324,6 +1333,10 @@
 "style": "lively"
 },
 "Broadly. I see. We'll talk afterwards, Dr. Sethi.": {
+"style": "dry"
+},
+"Budget day again, Chief. Same three columns, same one pen. The pen is also over budget.": {
+"say": "[sigh] Budget day again, Chief. Same three columns, same one pen. The pen is also over budget.",
 "style": "dry"
 },
 "Burns, crushes and food poisoning. It costs us overtime every year. Mr. Malhotra's already sighed twice.": {
@@ -1383,6 +1396,9 @@
 "Cannula queen, that's what they call me. The doctor tried six times. I did it in one. For free.": {
 "style": "lively"
 },
+"Canteen gossip says you're Dr. Empty Tiffin. Mani has started keeping a plate for you. Out of spite.": {
+"style": "mock"
+},
 "Card first, Doctor. Then decide.": {
 "style": "plain"
 },
@@ -1393,6 +1409,9 @@
 "style": "mock"
 },
 "CarePlus has a new rule. No relationships between staff. So now everybody has relationships between staff, quietly. Like a government.": {
+"style": "dry"
+},
+"CarePlus has sent another letter, Chief. They've stopped hiding the logo.": {
 "style": "dry"
 },
 "CarePlus will take the money and the credit. But the patients get scanned.": {
@@ -1661,6 +1680,9 @@
 },
 "Correct. Two hours for clear fluids, six for chai and food. Anaesthesia might even be polite.": {
 "style": "lively"
+},
+"Corridor's full again, Chief. Somebody asked if the trolleys come with pillows.": {
+"style": "tired"
 },
 "Cough syrup. Brown. It doesn't work, but it tastes of something.": {
 "style": "dry"
@@ -2163,6 +2185,12 @@
 "Dr. Bose sang a whole ghazal during the closing today. Eleven minutes. The patient was asleep. Lucky patient.": {
 "style": "dry"
 },
+"Dr. Butterfingers, good morning. In theatre, please drop things on the floor side. Not the patient side.": {
+"style": "mock"
+},
+"Dr. Coin Toss, the juniors say. Heads, you're right. Tails, Grace finds out.": {
+"style": "mock"
+},
 "Dr. Grover has a photo. From the side room, that night. Of us. Somebody took it through the glass in the door.": {
 "style": "lively"
 },
@@ -2254,6 +2282,15 @@
 "style": "soft"
 },
 "Dr. Sood was suspended this morning. Grace walked the screenshots to the board herself. In the rain. No umbrella. I think she wanted it to look like a film.": {
+"style": "lively"
+},
+"Dr. Speedrun, they're saying. Speed is good. Speed with brakes is better.": {
+"style": "plain"
+},
+"Dr. Topper, apparently. Right every time in casualty. Bit irritating, honestly. Keep it up.": {
+"style": "lively"
+},
+"Dr. Video Call! The whole hostel knows your mum's rajma recipe now. Some of them have tried it.": {
 "style": "lively"
 },
 "Dragged out from under the fallen stage. Not moving.": {
@@ -2506,6 +2543,9 @@
 "style": "dry"
 },
 "Everyone's sorry. Sorry is free. Ask anyone in Goa, we hand it out at funerals.": {
+"style": "dry"
+},
+"Everyone's still calling you the New Kid. It stops when they find something worse. They always find something worse.": {
 "style": "dry"
 },
 "Everyone, Chief. Nurses most of all. They think pain is a staffing problem.": {
@@ -2979,6 +3019,9 @@
 "Good morning, Chief. First time I've said it to your face. It felt strange. I'll be used to it by Thursday. Maybe.": {
 "style": "lively",
 "say": "Good morning, Chief. First time I've said it to your face. It felt strange. I'll be used to it by Thursday. [chuckle] Maybe."
+},
+"Good morning, Dr. Owl. The hostel watchman says your light was on past one, three nights running. He sees everything, that man.": {
+"style": "dry"
 },
 "Good morning. Sit up straight, Priya. Yes, I remember you. Third row, by the window. Always late.": {
 "style": "dry"
@@ -4222,6 +4265,10 @@
 "Inside again? He said textbook. Dr. Sethi. He said it twice, and then he ran. He had a conference. With slides.": {
 "style": "dry"
 },
+"Inspectors again, Chief. Unannounced, as usual. They rang at seven, as usual.": {
+"say": "[sigh] Inspectors again, Chief. Unannounced, as usual. They rang at seven, as usual.",
+"style": "dry"
+},
 "Intensive care?": {
 "style": "lively",
 "say": "[gasp] Intensive care?"
@@ -4699,6 +4746,12 @@
 "Making payesh. The bowl slipped, I grabbed it, and it broke in my hand. Milk, rice and glass all over the kitchen floor.": {
 "style": "lively"
 },
+"Mani calls you Dr. Cutting Chai. Every evening, same table. He's put your name on a cup.": {
+"style": "lively"
+},
+"Mani calls you Dr. Empty Tiffin. Three nights, no dinner. He's taking it very personally.": {
+"style": "dry"
+},
 "Mani would charge twenty rupees for the privilege, and the samosas would still be cold.": {
 "style": "dry"
 },
@@ -4721,6 +4774,9 @@
 "Married life. Karan moved here for me. Dinner at nine, goodnight at ten. I set an alarm so I remember to sound happy.": {
 "style": "tired",
 "say": "[sigh] Married life. Karan moved here for me. Dinner at nine, goodnight at ten. I set an alarm so I remember to sound happy."
+},
+"Me again, Chief. New offer, same smile. You know how this goes.": {
+"style": "mock"
 },
 "Me? With the pay? Okay, now I'm scared.": {
 "style": "mock",
@@ -4811,6 +4867,17 @@
 },
 "Morning, Chief. Sit down. You'll want to.": {
 "style": "dry"
+},
+"Morning, Dr. Dhol. Somebody has a video from the party. I've seen it. We need to talk.": {
+"say": "Morning, Dr. Dhol. Somebody has a video from the party. I've seen it. [chuckle] We need to talk.",
+"style": "mock"
+},
+"Morning, Dr. Lazarus. Two people walked out of codes this week. The morgue is complaining about lost business.": {
+"style": "lively"
+},
+"Morning, Dr. Six Tests. The lab sent flowers. Joking. They sent a complaint.": {
+"say": "Morning, Dr. Six Tests. The lab sent flowers. [chuckle] Joking. They sent a complaint.",
+"style": "mock"
 },
 "Morning, {called}. A whole year as Senior Resident. You've stopped flinching at the pager and started flinching at Mr. Malhotra. Growth.": {
 "style": "dry"
@@ -5270,6 +5337,9 @@
 "style": "lively"
 },
 "Next week. I'll read every form myself. Twice.": {
+"style": "dry"
+},
+"Night allowance again, Chief. Their spreadsheet has grown a second page.": {
 "style": "dry"
 },
 "Night doctor said, call me if it's bad. It's bad. The phone is off.": {
@@ -6252,6 +6322,9 @@
 "Report day, Chief. I read it twice. Once as the board, once as somebody's daughter. Sit, please.": {
 "style": "plain"
 },
+"Report day, Chief. You know the drill by now. Sit, and let's see the numbers.": {
+"style": "plain"
+},
 "Report it. They'll fire me, and Velora will send someone new on Monday with a nicer smile. It's not a person, Doctor. It's a system with my face on it.": {
 "style": "lively"
 },
@@ -6723,6 +6796,9 @@
 "Shock delivered. Straight back on the chest.": {
 "style": "lively"
 },
+"Short again, Chief. More patients than vials, and pharmacy wants a name by six.": {
+"style": "plain"
+},
 "Short again, Chief. Six patients, three of us. The rules are on the card. Read them, then hand out the beds.": {
 "style": "dry"
 },
@@ -7160,6 +7236,12 @@
 "style": "dry",
 "say": "[chuckle] Someone who's made mistakes. I'm very well qualified."
 },
+"Someone's calling you Dr. Coin Toss. Fifty-fifty in casualty this week. Slow down. Please.": {
+"style": "plain"
+},
+"Someone's calling you Dr. Green Marker. After the pen for the wall. I told them to shut up. I'm telling you so you hear it from me.": {
+"style": "soft"
+},
 "Someone's on their own tonight, Chief. I'll be the someone. My mother asked what I do for fun. I said this.": {
 "style": "dry",
 "say": "[sigh] Someone's on their own tonight, Chief. I'll be the someone. My mother asked what I do for fun. I said this."
@@ -7272,6 +7354,9 @@
 },
 "Still raining. The basement's flooded again. Housekeeping have built a wall of sandbags and given it a name.": {
 "style": "dry"
+},
+"Still the New Kid, I'm afraid. Give it a week. This ward hands out names like Grace hands out night shifts.": {
+"style": "mock"
 },
 "Still waiting for the scan. And now Aarav's found another coin. I'm watching him.": {
 "style": "dry"
@@ -7940,6 +8025,9 @@
 "The bug's still going round. Six patients, three of us, and half of them infectious. Rules on the card.": {
 "style": "dry"
 },
+"The cameras are back, Chief. I told them you're shy. They said shy sells.": {
+"style": "lively"
+},
 "The canteen's made festival sweets. Dr. Khan has eaten eleven. For quality control, she says.": {
 "style": "dry"
 },
@@ -7960,6 +8048,9 @@
 "say": "[sigh] The claim is in trouble, Doctor. I'll speak to the TPA. Meanwhile, please learn waiting periods. Please."
 },
 "The claim went in. It'll come back once, as all claims do. Next time, fewer surprises, please.": {
+"style": "dry"
+},
+"The cleaning staff call you Dr. Butterfingers now. They also call you job security.": {
 "style": "dry"
 },
 "The clinic. I'll tell the machines it's not personal.": {
@@ -8052,6 +8143,9 @@
 "The hospital settled the defamation notice. Quietly. A sum nobody will say out loud. The criminal case drags on. He plays golf on Sundays.": {
 "style": "dry"
 },
+"The hostel calls you Dr. Video Call. Your mother is louder than our announcement system. Respect.": {
+"style": "mock"
+},
 "The inspectors are back, Doctor. They're like dengue: they come every season, and nobody is ever ready. Choose well.": {
 "style": "dry"
 },
@@ -8089,9 +8183,15 @@
 "The job doesn't call me on Sundays. The job doesn't eat my rajma. Fine. I'll tell her you're focusing.": {
 "style": "dry"
 },
+"The juniors call you Dr. Topper now. They're annoyed. In this hospital, that's a compliment.": {
+"style": "dry"
+},
 "The kit was checked on Monday, Doctor. My handwriting is on it. The headlamp was sitting right there, charged and insulted.": {
 "style": "dry",
 "say": "[sigh] The kit was checked on Monday, Doctor. My handwriting is on it. The headlamp was sitting right there, charged and insulted."
+},
+"The lab boys call you Dr. Six Tests. Don't worry. They called the last one Dr. Nine.": {
+"style": "mock"
 },
 "The lab's open and the kettle's on. One station, then home.": {
 "style": "dry"
@@ -8177,6 +8277,9 @@
 "The night registrar slept two hours on the seminar room floor and calls it a power nap. That's not a nap. That's a cry for help with a pillow.": {
 "style": "dry"
 },
+"The night staff call you Dr. Owl now. They think you're one of them. Sleep, before you actually become one.": {
+"style": "mock"
+},
 "The nurse from Pune has agreed to testify. She's scared. She's coming anyway. That's what courage looks like at forty-five. It looks tired.": {
 "style": "soft"
 },
@@ -8210,6 +8313,9 @@
 "The papers put it on page one this time. No cricket score. Just his face, looking surprised. He's never been surprised in his life.": {
 "style": "mock"
 },
+"The party people call you Dr. No-Show. Two invitations, zero you. Grace noticed. Grace always notices.": {
+"style": "dry"
+},
 "The patient's awake, Doctor, and now panicking with an open wound. Dr. Khan is talking them down. Light, now.": {
 "style": "lively"
 },
@@ -8231,6 +8337,9 @@
 "The picture is very clear. This phone was eleven thousand rupees. Every rupee is visible.": {
 "style": "mock"
 },
+"The porters have a new name for you. Dr. Lazarus. Bablu wants to know if you do weddings also.": {
+"style": "mock"
+},
 "The porters. On television. One of them will want an agent.": {
 "style": "dry"
 },
@@ -8242,6 +8351,12 @@
 },
 "The rain's taken out the road from the nurses' hostel. Three can't get in. One swam. Don't tell Grace.": {
 "style": "dry"
+},
+"The research people are back with their forms. Properly, quickly, or not at all?": {
+"style": "dry"
+},
+"The residents again, Chief. Thirty-six hours, and the coffee machine gave up first.": {
+"style": "tired"
 },
 "The right. Of course it's the right.": {
 "style": "dry"
@@ -8265,6 +8380,9 @@
 "style": "dry"
 },
 "The scanner's down again. The engineer can fix it tonight, at triple his normal rate, because he knows we're desperate.": {
+"style": "dry"
+},
+"The scanner's sulking again. Divert, pay the man, or go slow. Your call, Chief.": {
 "style": "dry"
 },
 "The school bus and a milk tanker, at the level crossing. The kids are scared, the driver's worse, and there's milk everywhere.": {
@@ -8312,6 +8430,9 @@
 "The toll plaza again. Another bus with no brakes. Somebody really should close that road.": {
 "style": "dry"
 },
+"The triage desk calls you Dr. Speedrun. In, out, next. Like a dosa counter.": {
+"style": "dry"
+},
 "The trial people are back. They'd like to start next week, with simplified consent. I don't like the word simplified.": {
 "style": "dry"
 },
@@ -8333,6 +8454,9 @@
 "The universe has a sense of humour. It just isn't very good.": {
 "style": "dry",
 "say": "[sigh] The universe has a sense of humour. It just isn't very good."
+},
+"The usual question, Chief. What comes first before we meet again?": {
+"style": "plain"
 },
 "The video came anyway. She deleted it before her father saw it. She did that for me. I don't know what we are now. Something more honest than married.": {
 "style": "soft"
@@ -8611,6 +8735,12 @@
 },
 "They're angry, Doctor, and someone's filming. Read the card. See what they're actually angry about.": {
 "style": "lively"
+},
+"They're calling you Dr. Dhol. Two parties in one week. Nobody knows how you're still standing.": {
+"style": "lively"
+},
+"They're calling you Dr. Green Marker in the canteen. It isn't fair. This place isn't fair. Eat something today, okay?": {
+"style": "soft"
 },
 "They're in the corridor. One of them's drawing my appendix. He's never seen one. Neither have I. Main character moment, honestly.": {
 "style": "mock"
@@ -9906,6 +10036,12 @@
 "You'll wake up. I can't even find the biscuit tin.": {
 "style": "soft"
 },
+"You're Dr. Cutting Chai in the canteen now. Mani says best customer, worst tipper.": {
+"style": "mock"
+},
+"You're Dr. No-Show now. Skipped two parties. The samosas ate themselves, apparently.": {
+"style": "mock"
+},
 "You're a hero. A tired, badly dressed hero.": {
 "style": "dry"
 },
@@ -10065,56 +10201,6 @@
 },
 "{called}... she has a fever.": {
 "style": "dry"
-},
-"Another family at the desk, Chief. Another complaint, another lawyer's card. They want you, not me.": {
-"style": "plain"
-},
-"Another very important person, Chief, and another queue they'd like to skip.": {
-"style": "dry"
-},
-"Blood's low again, Chief. The fridge looks emptier than the canteen at four.": {
-"style": "dry"
-},
-"Budget day again, Chief. Same three columns, same one pen. The pen is also over budget.": {
-"say": "[sigh] Budget day again, Chief. Same three columns, same one pen. The pen is also over budget.",
-"style": "dry"
-},
-"CarePlus has sent another letter, Chief. They've stopped hiding the logo.": {
-"style": "dry"
-},
-"Corridor's full again, Chief. Somebody asked if the trolleys come with pillows.": {
-"style": "tired"
-},
-"Inspectors again, Chief. Unannounced, as usual. They rang at seven, as usual.": {
-"say": "[sigh] Inspectors again, Chief. Unannounced, as usual. They rang at seven, as usual.",
-"style": "dry"
-},
-"Me again, Chief. New offer, same smile. You know how this goes.": {
-"style": "mock"
-},
-"Night allowance again, Chief. Their spreadsheet has grown a second page.": {
-"style": "dry"
-},
-"Report day, Chief. You know the drill by now. Sit, and let's see the numbers.": {
-"style": "plain"
-},
-"Short again, Chief. More patients than vials, and pharmacy wants a name by six.": {
-"style": "plain"
-},
-"The cameras are back, Chief. I told them you're shy. They said shy sells.": {
-"style": "lively"
-},
-"The research people are back with their forms. Properly, quickly, or not at all?": {
-"style": "dry"
-},
-"The residents again, Chief. Thirty-six hours, and the coffee machine gave up first.": {
-"style": "tired"
-},
-"The scanner's sulking again. Divert, pay the man, or go slow. Your call, Chief.": {
-"style": "dry"
-},
-"The usual question, Chief. What comes first before we meet again?": {
-"style": "plain"
 }
 }
 }

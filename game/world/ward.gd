@@ -1034,6 +1034,19 @@ func _begin_day() -> void:
 	if not night:
 		for line: String in Life.morning(profile):
 			_queue_toast(line, 2, false)
+		# A page in the locker (1.28.0), or else the ward's new name for the
+		# doctor, let slip by whoever is here.
+		var page := Diary.morning(profile)
+		if not page.is_empty():
+			_queue_toast(page, 3, false)
+		else:
+			var here: Array = []
+			for who: String in ["priya", "tom"]:
+				if present(who):
+					here.append(who)
+			var nick := Nickname.morning(profile, here)
+			if not nick.is_empty():
+				_queue_toast(str(nick[0]), 3, false, nick[1])
 	_refresh_hud()
 
 
@@ -1160,6 +1173,7 @@ func _note_story_death(beat_id: String) -> void:
 	senses.shock(SHOCK["story_death"])
 	profile.add_count("deaths", 1)
 	profile.add_count("deaths_nobody", 1)
+	Life.grieve(profile, int((Life.rule("grief", {}) as Dictionary).get("story", 0)))
 
 
 func _refresh_hud() -> void:
@@ -2033,7 +2047,7 @@ func _on_operation_finished(op: OperationTask) -> void:
 	if story.runner.start_trust(patient) >= 0:
 		profile.change_trust(patient, {"won": 5, "struggled": 1, "failed": -2}[op.outcome], story.runner.start_trust(patient))
 	results.append({"id": op.id, "case": patient, "score": op.score(), "right": op.outcome == "won"})
-	DayHooks.record_operation(profile, op.outcome)
+	DayHooks.record_operation(profile, op.outcome, op.title(), op.patient_name())
 	if op.outcome == "failed":
 		senses.shock(SHOCK["op_failed"])
 	if ChiefDays.is_chief_day(profile.day):
@@ -2498,6 +2512,8 @@ func _open_family() -> void:
 
 func _on_family_done(telling: String) -> void:
 	profile.add_count("told_" + telling, 1)
+	if family != null and family.patient != null:
+		Record.note(profile, "told", {"n": family.patient.full_name(), "w": telling})
 	# Telling a family stays with the doctor for a while.
 	senses.shock(SHOCK["family"])
 	if telling == "plain":
@@ -2522,7 +2538,7 @@ func open_wall() -> void:
 	mode = "family"
 	player.moving = 0.0
 	hud.set_talking(true)
-	wall = WallPanel.new(profile.wall)
+	wall = WallPanel.new(profile.wall, profile)
 	wall.closed.connect(func() -> void:
 		_layer.remove_child(wall)
 		wall.queue_free()
@@ -2603,6 +2619,7 @@ func _on_shift_event(event: Dictionary) -> void:
 			# grief); someone nobody got to is a page.
 			if patient != null:
 				ShiftDay.note_death(profile, patient)
+				Life.grieve(profile, Life.death_grief(bool(event.get("ran", false)), _was_seen(patient), patient.fault))
 				if (_was_seen(patient) or bool(event.get("ran", false))) and _deaths.size() < 2:
 					_deaths.append({"patient": patient, "text": text})
 				else:
@@ -2623,6 +2640,7 @@ func _on_shift_event(event: Dictionary) -> void:
 			casualty_xp += gift
 			hud.refresh_profile()
 			ShiftDay.note_return(profile, str((event.get("entry", {}) as Dictionary).get("id", "")))
+			profile.add_count(Diary.THANKS, 1)
 			_queue_toast("%s +%d XP." % [text, gift], 1, false)
 		"diverted":
 			# Once a day is enough to know casualty is full, and it isn't
@@ -3623,6 +3641,9 @@ func _on_code_finished(cpr: CprTask) -> void:
 	profile.add_count("codes_run", 1)
 	if cpr.survived:
 		profile.add_count("codes_saved", 1)
+	if code_patient != null:
+		Record.note(profile, "code", {"n": code_patient.full_name(), "w": code_patient.condition_id,
+			"s": 1 if cpr.survived else 0, "a": code_patient.age})
 	var best := profile.record_score(cpr.id, cpr.score())
 	view.show_result("+%d XP%s" % [xp, " · new best" if best else ""])
 	hud.refresh_profile()
