@@ -99,3 +99,72 @@ static func trainer_turn(day: int) -> int:
 	for earlier in range(FIRST_BEFORE, day):
 		turn += int(trainer_of(before_day(earlier)) == trainer)
 	return turn
+
+
+# --- Review and teaching drills (1.32) ------------------------------------------
+
+## The week's worst case comes back as a review with Dr. Iyer before every
+## seventh day from Day 8 (Days 8, 15, 22, 29 and on, for as long as the
+## career lasts), when a plan that week was wrong.
+const REVIEW_FROM := 8
+const REVIEW_EVERY := 7
+## How bad an outcome after a wrong plan was: the worst one comes back.
+const WORST := {"died": 4, "harmed": 3, "back": 2, "worse": 1, "fine": 0}
+## Zoya's lessons, one before every seventh day from Day 18, taught by the
+## doctor on the plastic patient (story/teach.json).
+const TEACH_FROM := 18
+const TEACH_EVERY := 7
+
+
+## What waits in the lab before a day: {"kind": "station", "station"},
+## {"kind": "review", "station": "history", "trainer": "iyer", "case"},
+## {"kind": "teach", "station": "monitor", "trainer": "zoya", "lesson"}, or
+## {} when nothing does. A review or a lesson takes the place of that
+## day's station.
+static func planned(profile: PlayerProfile, day: int) -> Dictionary:
+	var lesson := lesson_before(day)
+	if not lesson.is_empty():
+		return {"kind": "teach", "station": "monitor", "trainer": "zoya", "lesson": lesson}
+	if profile != null and day >= REVIEW_FROM and (day - REVIEW_FROM) % REVIEW_EVERY == 0:
+		var worst := worst_case(profile, day)
+		if not worst.is_empty():
+			return {"kind": "review", "station": "history", "trainer": "iyer", "case": worst}
+	var station := before_day(day)
+	if station.is_empty():
+		return {}
+	return {"kind": "station", "station": station}
+
+
+## The lesson Zoya asks for before a day, or "".
+static func lesson_before(day: int) -> String:
+	if day < TEACH_FROM or (day - TEACH_FROM) % TEACH_EVERY != 0:
+		return ""
+	var order: Array = StoryBook.chapter("teach").get("order", [])
+	var turn := (day - TEACH_FROM) / TEACH_EVERY
+	return str(order[turn]) if turn < order.size() else ""
+
+
+## The worst case of the seven days before a day whose plan was wrong (a
+## death first, then harm, a return, a turn for the worse, and plain luck),
+## or {}. The latest one wins a tie.
+static func worst_case(profile: PlayerProfile, day: int) -> Dictionary:
+	var worst := {}
+	var worst_mark := -1
+	for entry: Dictionary in profile.patients:
+		var on := int(entry.get("day", 0))
+		if on < day - REVIEW_EVERY or on >= day or not wrong_plan(entry):
+			continue
+		var mark := int(WORST.get(str(entry.get("outcome", "")), -1))
+		if mark >= worst_mark:
+			worst_mark = mark
+			worst = entry
+	return worst
+
+
+## True when a remembered patient was given one of the wrong plans.
+static func wrong_plan(entry: Dictionary) -> bool:
+	var plan := int(entry.get("plan", -1))
+	var plans: Array = Conditions.get_condition(str(entry.get("condition", ""))).get("plans", [])
+	if plan < 0 or plan >= plans.size():
+		return false
+	return not bool((plans[plan] as Dictionary).get("right", false))

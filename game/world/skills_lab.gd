@@ -98,13 +98,33 @@ var _end_in := -1.0
 var drill := ""
 ## The card that opens the drill, while it shows.
 var drill_card: DrillCard
+## What the drill is (Drills.planned): a station, the week's worst case
+## with Dr. Iyer ("review"), or a lesson for Zoya ("teach").
+var plan := {}
 var _drill_card_in := -1.0
 var _drill_scored := false
 
 
-func _init(for_profile: PlayerProfile = null, drill_station: String = "") -> void:
+func _init(for_profile: PlayerProfile = null, drill_station: String = "", drill_plan: Dictionary = {}) -> void:
 	profile = for_profile if for_profile != null else PlayerProfile.new()
 	drill = drill_station
+	plan = drill_plan.duplicate(true)
+	if plan.is_empty() and not drill.is_empty():
+		plan = {"kind": "station", "station": drill}
+	if not plan.is_empty():
+		drill = str(plan.get("station", drill))
+
+
+## "station", "review" or "teach" while a drill runs ("" on Day 2).
+func drill_kind() -> String:
+	return str(plan.get("kind", "")) if not drill.is_empty() else ""
+
+
+## Who runs a station now: its trainer, or whoever runs the drill.
+func trainer_for(id: String) -> String:
+	if not drill.is_empty() and id == drill and plan.has("trainer"):
+		return str(plan["trainer"])
+	return str(TrainingTask.TRAINERS[id])
 
 
 func _ready() -> void:
@@ -306,6 +326,11 @@ func _build_people() -> void:
 	tom.height = 3
 	var trolley: LabStation = stations["instruments"]
 	_add_person("tom", tom, trolley.at(trolley.trainer_spot), trolley.trainer_facing(), AvatarConfig.Mood.HAPPY)
+	if str(plan.get("trainer", "")) == Lessons.ACTOR:
+		# Zoya, at the plastic patient she knows better than she admits.
+		var bed: LabStation = stations[drill]
+		_add_person(Lessons.ACTOR, CastLooks.config(Lessons.ACTOR), bed.at(bed.trainer_greeting_spot()), 0.0,
+			CastLooks.mood(Lessons.ACTOR))
 
 
 func _add_person(id: String, look: AvatarConfig, at: Vector3, facing: float, mood: int) -> AvatarRig:
@@ -368,7 +393,10 @@ func _begin_drill() -> void:
 	active = drill
 	hud.set_talking(true)
 	var station: LabStation = stations[drill]
-	var trainer := str(TrainingTask.TRAINERS[drill])
+	var trainer := trainer_for(drill)
+	var monitor := stations["monitor"] as MonitorBed
+	if monitor != null:
+		monitor.set_oddity(profile.day)
 	player.position = station.at(station.spot)
 	var centre := station.at(Vector3.ZERO)
 	_facing = atan2(centre.x - player.position.x, centre.z - player.position.z)
@@ -385,7 +413,7 @@ func _begin_drill() -> void:
 
 
 func _show_drill_card() -> void:
-	drill_card = DrillCard.new(drill, profile.day, profile)
+	drill_card = DrillCard.new(drill, profile.day, profile, plan)
 	_layer.add_child(drill_card)
 	drill_card.start_pressed.connect(_start_drill)
 	drill_card.skip_pressed.connect(_finish_drill)
@@ -451,7 +479,9 @@ func next_needed() -> String:
 func _refresh_board() -> void:
 	if not drill.is_empty():
 		var best := profile.best_score(drill)
-		hud.set_tasks([[TrainingTask.title_of(drill) + " drill", _drill_scored,
+		if drill_kind() != "station":
+			best = -1
+		hud.set_tasks([[DrillCard.title_for(drill, plan), _drill_scored,
 			TrainingTask.stars_for(best) if best >= 0 else -1]], "Between shifts")
 		hud.set_pager("")
 		return
@@ -537,7 +567,7 @@ func start_station(id: String) -> void:
 	mode = "approach"
 	var station: LabStation = stations[id]
 	_send("you", station.at(station.spot), WALK_SPEED)
-	var trainer := str(TrainingTask.TRAINERS[id])
+	var trainer := trainer_for(id)
 	_send(trainer, station.at(station.trainer_greeting_spot()), PEOPLE_SPEED)
 	var target := station.at(station.spot)
 	_marker.position = Vector3(target.x, 0.02, target.z)
@@ -561,7 +591,7 @@ func _arrive() -> void:
 	_facing = atan2(centre.x - player.position.x, centre.z - player.position.z)
 	player.rotation.y = _facing
 	player.moving = 0.0
-	var trainer := str(TrainingTask.TRAINERS[active])
+	var trainer := trainer_for(active)
 	if is_trained(active):
 		open_task(active)
 		return
@@ -625,7 +655,7 @@ func open_task(id: String) -> void:
 	if not drill.is_empty() and id == "history":
 		# A history drill brings a practice patient Day 2 never had.
 		which_case = Drills.history_case(profile.day)
-	var task := TrainingTask.make(id, task_seed, which_case)
+	var task := _drill_task(id, task_seed, which_case)
 	view = _view_for(task)
 	view.name = "Training"
 	if drill.is_empty():
@@ -643,7 +673,7 @@ func open_task(id: String) -> void:
 	station.reset_task(task)
 	hud.set_talking(true)
 	player.visible = false
-	var trainer := str(TrainingTask.TRAINERS[id])
+	var trainer := trainer_for(id)
 	_routes.erase(trainer)
 	_routes.erase("you")
 	player.position = station.at(station.spot)
@@ -656,7 +686,19 @@ func open_task(id: String) -> void:
 	_camera_mode = "close"
 
 
+## The task a station opens: its own, or the drill's review or lesson.
+func _drill_task(id: String, task_seed: int, which_case: String) -> TrainingTask:
+	match drill_kind():
+		"review":
+			return CrisisTask.new(CaseReview.ID, task_seed, "easy", {"profile": profile, "case": plan.get("case", {})})
+		"teach":
+			return CrisisTask.new(Lessons.crisis_id(str(plan.get("lesson", ""))), task_seed, "easy", {"profile": profile})
+	return TrainingTask.make(id, task_seed, which_case)
+
+
 func _view_for(task: TrainingTask) -> TrainingView:
+	if task is CrisisTask:
+		return CrisisView.new(task, self)
 	match task.id:
 		"scrub":
 			return ScrubView.new(task, self)
@@ -704,6 +746,9 @@ func _on_task_finished(task: TrainingTask) -> void:
 ## A drill's score: free XP the first time (for turning up, the stars and a
 ## new best), and the drill counts as done even if the game closes now.
 func _on_drill_scored(task: TrainingTask) -> void:
+	if drill_kind() != "station":
+		_on_lesson_scored(task)
+		return
 	var before := profile.best_score(task.id)
 	var better := profile.record_score(task.id, task.score())
 	var parts := PackedStringArray()
@@ -723,6 +768,32 @@ func _on_drill_scored(task: TrainingTask) -> void:
 	save_requested.emit()
 
 
+## A review or a lesson: free XP the first time, no best to beat, and a
+## lesson leaves Zoya taught well or badly.
+func _on_lesson_scored(task: TrainingTask) -> void:
+	var parts := PackedStringArray()
+	if not _drill_scored:
+		_drill_scored = true
+		var xp := Drills.xp(profile.rank(), task.stars(), false)
+		profile.total_xp += xp
+		profile.set_flag(Drills.FLAG, false)
+		parts.append("+%d XP" % xp)
+		if drill_kind() == "teach":
+			var lesson := str(plan.get("lesson", ""))
+			var crisis := task as CrisisTask
+			var well := crisis != null and bool(crisis.outcome.get("right", false))
+			profile.set_flag(Lessons.flag_for(lesson, well))
+			Record.note(profile, "drill", {"g": "teach", "x": lesson, "s": 1 if well else 0}, profile.day)
+		else:
+			Record.note(profile, "drill", {"g": "review", "c": str((plan.get("case", {}) as Dictionary).get("condition", "")),
+				"s": task.stars()}, profile.day)
+	parts.append("%d star%s" % [task.stars(), "" if task.stars() == 1 else "s"])
+	view.show_result(" · ".join(parts))
+	hud.refresh_profile()
+	_refresh_board()
+	save_requested.emit()
+
+
 func _close_task() -> void:
 	if view != null:
 		_layer.remove_child(view)
@@ -730,7 +801,7 @@ func _close_task() -> void:
 		view = null
 	player.visible = true
 	if not active.is_empty():
-		var trainer := str(TrainingTask.TRAINERS[active])
+		var trainer := trainer_for(active)
 		var rig: AvatarRig = people[trainer]["rig"]
 		rig.sitting = false
 		rig.look_at_point(null)

@@ -6,6 +6,8 @@ extends LabStation
 
 var _pulse: MeshInstance3D
 var _chest: Node3D
+var _bed: Node3D
+var _stand: Node3D
 var _clock := 0.0
 var _beat := 0.0
 
@@ -23,6 +25,7 @@ func _init() -> void:
 
 func _build() -> void:
 	var bed := LowPoly.joint(self, "Bed", Vector3(0, 0, -0.1))
+	_bed = bed
 	LowPoly.put(bed, LowPoly.box(Vector3(1.95, 0.08, 0.86), STEEL_DARK), Vector3(0, 0.5, 0))
 	LowPoly.put(bed, LowPoly.box(Vector3(1.85, 0.14, 0.8), WHITE), Vector3(0, 0.61, 0))
 	for x: float in [-0.9, 0.9]:
@@ -46,6 +49,7 @@ func _build() -> void:
 	LowPoly.put(bed, LowPoly.shadow_blob(1.1, Vector2(1.0, 0.45)), Vector3.ZERO)
 	# The monitor on a pole at the head end.
 	var stand := LowPoly.joint(self, "Stand", Vector3(-1.0, 0, -0.5))
+	_stand = stand
 	LowPoly.put(stand, LowPoly.cylinder(0.025, 0.025, 1.35, 6, STEEL_DARK), Vector3(0, 0.675, 0))
 	for angle_index in 4:
 		var angle := angle_index * PI / 2.0 + PI / 4.0
@@ -68,6 +72,31 @@ func _build() -> void:
 	_pulse.material_override = LowPoly.glow(Color("#FF8A8A"), 2.0)
 	LowPoly.put(screen, _pulse, Vector3(0.21, 0.14, 0.05))
 	LowPoly.put(stand, LowPoly.box(Vector3(0.02, 0.02, 0.7), Color("#33454A")), Vector3(0.35, 0.9, 0.3), Vector3(0.5, 0.9, 0))
+
+
+## Something left on or by the plastic patient overnight, on the mornings
+## the drill card notes it (Lessons.oddity). Nobody ever says who.
+func set_oddity(day: int) -> void:
+	if _bed == null or has_node("Oddity"):
+		return
+	var left := LowPoly.joint(self, "Oddity", Vector3.ZERO)
+	match day:
+		19:
+			# A paper chai cup on the foot rail.
+			LowPoly.put(left, LowPoly.cylinder(0.035, 0.028, 0.09, 8, Color("#F4EEE2")), Vector3(0.97, 0.85, 0.2))
+			LowPoly.put(left, LowPoly.cylinder(0.031, 0.031, 0.005, 8, Color("#9A6A3A")), Vector3(0.97, 0.89, 0.2))
+		25:
+			# A purple hair clip by its ear.
+			LowPoly.put(left, LowPoly.box(Vector3(0.07, 0.02, 0.025), Color("#8E5BC8")), Vector3(-0.66, 0.9, 0.0), Vector3(0, 0.4, 0.3))
+		27:
+			# A sticky note on the monitor pole.
+			LowPoly.put(left, LowPoly.box(Vector3(0.11, 0.11, 0.006), Color("#F7E36A")), Vector3(-0.97, 1.15, -0.47))
+		39:
+			# A phone charger on the pillow, its cable trailing off the bed.
+			LowPoly.put(left, LowPoly.box(Vector3(0.05, 0.03, 0.05), Color("#F2F2F2")), Vector3(-0.74, 0.78, -0.28))
+			LowPoly.put(left, LowPoly.box(Vector3(0.012, 0.012, 0.3), Color("#E8E8E8")), Vector3(-0.74, 0.77, -0.45))
+		_:
+			left.queue_free()
 
 
 func reset_task(_task: TrainingTask) -> void:

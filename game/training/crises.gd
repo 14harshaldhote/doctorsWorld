@@ -308,6 +308,10 @@ static func story_kind(key: String) -> String:
 static func build(crisis: String, dice: SeededRandom, level: String, context: Dictionary = {}) -> Dictionary:
 	if crisis.begins_with("quick_"):
 		return QuickCases.build(crisis, dice, level, context)
+	if crisis == CaseReview.ID:
+		return CaseReview.build(dice, context)
+	if Lessons.is_lesson(crisis):
+		return Lessons.build(crisis, dice)
 	var made: Dictionary
 	match crisis:
 		"power_cut":

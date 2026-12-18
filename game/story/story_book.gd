@@ -11,7 +11,7 @@ const FOLDER := "res://story"
 const RULE_BOOKS := ["cast.json", "phone.json", "patients.json", "mistakes.json", "feelings.json", "songs.json", "arcs.json",
 	"life.json", "nights.json", "after_hours.json", "physics.json", "diary.json", "corridor.json", "triggered.json", "review.json",
 	"firsts.json", "envelope.json", "doors.json", "stakes.json", "ward_group.json", "confessions.json", "night_calls.json",
-	"invitations.json", "codes.json"]
+	"invitations.json", "codes.json", "teach.json"]
 
 static var _cache := {}
 

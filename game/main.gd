@@ -226,7 +226,7 @@ func _show_hospital_screen() -> void:
 		show_evening(profile.day - 1)
 		return
 	if profile.has_flag(Drills.FLAG):
-		if Drills.due_before(profile.day):
+		if not Drills.planned(profile, profile.day).is_empty():
 			show_drill()
 			return
 		profile.set_flag(Drills.FLAG, false)
@@ -292,9 +292,12 @@ func _on_evening_finished() -> void:
 
 
 ## Between two days (Days 3 to 27): one station in the skills lab, a true
-## story from medicine and free XP, then the next day.
+## story from medicine and free XP, then the next day. Before every seventh
+## day the week's worst case comes back with Dr. Iyer, and from Day 18 Zoya
+## asks to be taught (Drills.planned).
 func show_drill() -> void:
-	var lab := SkillsLab.new(profile, Drills.before_day(profile.day))
+	var plan := Drills.planned(profile, profile.day)
+	var lab := SkillsLab.new(profile, str(plan.get("station", "")), plan)
 	lab.save_requested.connect(_save)
 	lab.menu_choice.connect(_on_menu_choice)
 	lab.drill_finished.connect(_on_drill_finished)
@@ -338,7 +341,7 @@ func _close_day(finished: int) -> void:
 		Diary.write(profile, finished)
 	profile.day = finished + 1
 	profile.minutes = PlayerProfile.DAY_START
-	profile.set_flag(Drills.FLAG, Drills.due_before(profile.day))
+	profile.set_flag(Drills.FLAG, not Drills.planned(profile, profile.day).is_empty())
 	_save()
 
 

@@ -4,15 +4,22 @@ extends Control
 ## true story from medicine, the free XP on offer and the best to beat.
 ## "Start drill" plays it; "Skip" goes straight on to the next day. The
 ## trainer reads the opener and then the story aloud (Speech).
+##
+## A review of the week's worst case (Dr. Iyer) shows the case instead of a
+## story, and a lesson for Zoya shows what she wants to learn; both speak
+## once the task opens. From Day 16 some cards note something odd about the
+## plastic patient (Lessons.oddity), and never say why.
 
 signal start_pressed
 signal skip_pressed
 
-const NAMES := {"iyer": "Dr. Iyer", "grace": "Sister Grace", "tom": "Tom"}
+const NAMES := {"iyer": "Dr. Iyer", "grace": "Sister Grace", "tom": "Tom", "zoya": "Dr. Zoya Qureshi"}
 
 var station := ""
 var day := 4
 var profile: PlayerProfile
+## What the drill is (Drills.planned).
+var plan := {}
 var start_button: Button
 var skip_button: Button
 var fact_label: Label
@@ -27,10 +34,27 @@ var _body: VBoxContainer
 var _fitted := 0
 
 
-func _init(for_station: String = "monitor", before_day: int = 4, for_profile: PlayerProfile = null) -> void:
+func _init(for_station: String = "monitor", before_day: int = 4, for_profile: PlayerProfile = null,
+		drill_plan: Dictionary = {}) -> void:
 	station = for_station
 	day = before_day
 	profile = for_profile if for_profile != null else PlayerProfile.new()
+	plan = drill_plan if not drill_plan.is_empty() else {"kind": "station", "station": for_station}
+
+
+## The drill's name, on the card and the lab's board.
+static func title_for(for_station: String, drill_plan: Dictionary) -> String:
+	match str(drill_plan.get("kind", "station")):
+		"review":
+			return "Case review"
+		"teach":
+			var lesson := Lessons.lesson(str(drill_plan.get("lesson", "")))
+			return "Teaching Zoya: %s" % str(lesson.get("title", ""))
+	return TrainingTask.title_of(for_station) + " drill"
+
+
+func _kind() -> String:
+	return str(plan.get("kind", "station"))
 
 
 func _ready() -> void:
@@ -56,7 +80,7 @@ func _ready() -> void:
 	var column := UiKit.vbox(8)
 	card.add_child(column)
 	column.add_child(UiKit.kicker("Between shifts · before Day %d" % day))
-	var headline := UiKit.heading("%s drill" % TrainingTask.title_of(station), 23)
+	var headline := UiKit.heading(title_for(station, plan), 23)
 	headline.name = "Headline"
 	column.add_child(headline)
 	# The words scroll if big text on a small phone makes the card too tall.
@@ -67,9 +91,9 @@ func _ready() -> void:
 	_body = UiKit.vbox(8)
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_body)
-	trainer = Drills.trainer_of(station)
+	trainer = str(plan.get("trainer", Drills.trainer_of(station)))
 	_body.add_child(UiKit.kicker(str(NAMES.get(trainer, "Dr. Iyer")), 11))
-	var said := Drills.opener(station, day)
+	var said := Drills.opener(station, day) if _kind() == "station" else ""
 	var opener := UiKit.label("“%s”" % said, 14, UiKit.TEXT)
 	opener.name = "Opener"
 	opener.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -87,12 +111,19 @@ func _ready() -> void:
 	var fact_column := UiKit.vbox(2)
 	fact_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fact_row.add_child(fact_column)
-	fact_column.add_child(UiKit.kicker("Did you know?", 11))
-	fact_label = UiKit.label(Drills.fact_for(day), 14, Color("#F3DDB0"))
+	fact_column.add_child(UiKit.kicker(_box_title(), 11))
+	fact_label = UiKit.label(_box_text(), 14, Color("#F3DDB0"))
 	fact_label.name = "FactText"
 	fact_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fact_label.custom_minimum_size.x = UiKit.px(470)
 	fact_column.add_child(fact_label)
+	var odd := Lessons.oddity(day)
+	if not odd.is_empty():
+		var oddity := UiKit.label(odd, 13, Color(UiKit.TEXT, 0.72))
+		oddity.name = "Oddity"
+		oddity.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		oddity.custom_minimum_size.x = UiKit.px(530)
+		_body.add_child(oddity)
 	var reward := UiKit.label(_reward_text(), 13, UiKit.AMBER, UiKit.heavy_font())
 	reward.name = "Reward"
 	reward.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -115,8 +146,42 @@ func _ready() -> void:
 	_read_aloud()
 
 
-## The trainer says the opener, then tells the story.
+## What the box on the card is called.
+func _box_title() -> String:
+	match _kind():
+		"review":
+			return "The case"
+		"teach":
+			return "What she wants to learn"
+	return "Did you know?"
+
+
+## What the box says: a true story, the case, or the lesson.
+func _box_text() -> String:
+	match _kind():
+		"review":
+			var entry: Dictionary = plan.get("case", {})
+			var condition := Conditions.get_condition(str(entry.get("condition", "")))
+			var person := {"first": entry.get("first", ""), "last": entry.get("last", ""), "sex": entry.get("sex", "m")}
+			return "Day %d. %s, %d: %s. %s" % [int(entry.get("day", 0)), NameMaker.called(person, int(entry.get("age", 40))),
+				int(entry.get("age", 40)), _lower_first(str(condition.get("board", ""))), CaseReview.outcome_text(entry)]
+		"teach":
+			var lesson := Lessons.lesson(str(plan.get("lesson", "")))
+			var facts: Array = lesson.get("facts", [])
+			return "Lesson %d of %d. %s" % [Lessons.number(str(plan.get("lesson", ""))), Lessons.ids().size(),
+				str(facts[0]) if not facts.is_empty() else ""]
+	return Drills.fact_for(day)
+
+
+static func _lower_first(text: String) -> String:
+	return text.substr(0, 1).to_lower() + text.substr(1)
+
+
+## The trainer says the opener, then tells the story. A review or a lesson
+## is told once its task opens.
 func _read_aloud() -> void:
+	if _kind() != "station":
+		return
 	var said := Drills.opener(station, day)
 	if said.is_empty():
 		_on_opener_done()
@@ -155,6 +220,9 @@ func _reward_text() -> String:
 	var text := "Free XP: +%d just for turning up, +%d a star, +%d for a new best." % [
 		Drills.xp(rank, 0, false), Drills.xp(rank, 1, false) - Drills.xp(rank, 0, false),
 		Drills.xp(rank, 0, true) - Drills.xp(rank, 0, false)]
+	if _kind() != "station":
+		return "Free XP: +%d just for turning up, +%d a star." % [Drills.xp(rank, 0, false),
+			Drills.xp(rank, 1, false) - Drills.xp(rank, 0, false)]
 	var best := profile.best_score(station)
 	if best >= 0:
 		text += " Your best: %d." % best

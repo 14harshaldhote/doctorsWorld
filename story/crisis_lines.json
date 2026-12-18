@@ -1054,6 +1054,332 @@
    "text": "Nothing right, Doctor. Breathe, read the notes, and come back sharper."
   }
  },
+ "case_review": {
+  "brief_easy": {
+   "say": "iyer",
+   "text": "Your worst case of the week, Doctor. Not to punish you. The patient already did that. Sit, read the card, answer me."
+  },
+  "brief_easy~2": {
+   "say": "iyer",
+   "text": "Another week, another patient you'd rather forget. We won't forget. That's the point. Card first."
+  },
+  "brief_easy~3": {
+   "say": "iyer",
+   "text": "Same chair, Doctor. Same rule. We look at the worst one, because the good ones teach us nothing."
+  },
+  "brief_easy~4": {
+   "say": "iyer",
+   "text": "I've read your week. Most of it was fine. This one wasn't. Read it the way you should have read it then."
+  },
+  "brief_easy~5": {
+   "say": "iyer",
+   "text": "Sit. This is the one you drove home thinking about. Let's think about it properly, once, here."
+  },
+  "brief_easy~6": {
+   "say": "iyer",
+   "text": "Your weekly ghost, Doctor. Every good doctor keeps one. Card first, then we make it smaller."
+  },
+  "brief_easy~7": {
+   "say": "iyer",
+   "text": "No lecture today. Just the card, three questions and your honesty. The lecture comes if you get them wrong."
+  },
+  "brief_easy~8": {
+   "say": "iyer",
+   "text": "Week after week you come back to this chair. That isn't failure, Doctor. That's what the job looks like when it's done honestly."
+  },
+  "what_right": {
+   "say": "iyer",
+   "text": "Yes. You knew it. Which means on the day, you rushed it. Remember that feeling."
+  },
+  "what_right~2": {
+   "say": "iyer",
+   "text": "Correct. You had it in you. Casualty took it out of you. Next."
+  },
+  "what_right~3": {
+   "say": "iyer",
+   "text": "Right. Knowing it in a quiet room is the easy half. Next question."
+  },
+  "what_right~4": {
+   "say": "iyer",
+   "text": "Correct. Now we find out where it went wrong on the day."
+  },
+  "what_wrong": {
+   "say": "iyer",
+   "text": "No. And that's why the plan went wrong. The plan follows the name. Read the exam line again."
+  },
+  "what_hint": {
+   "say": "iyer",
+   "text": "Forget what you chose. Read the exam line as if you'd never met this patient."
+  },
+  "test_right": {
+   "say": "iyer",
+   "text": "Yes. One test, and that whole day goes differently. Tests are for answers, Doctor, not decoration."
+  },
+  "test_right~2": {
+   "say": "iyer",
+   "text": "Correct. It was there to be found. Next time, look."
+  },
+  "test_right~3": {
+   "say": "iyer",
+   "text": "Right. Order that on the day, and we never meet in this chair."
+  },
+  "test_right~4": {
+   "say": "iyer",
+   "text": "Yes. The answer was one test away. Last question."
+  },
+  "test_wrong": {
+   "say": "iyer",
+   "text": "That one would have come back normal and wasted an hour. Which test answers this question?"
+  },
+  "test_hint": {
+   "say": "iyer",
+   "text": "Which test would show you what the exam was already suggesting?"
+  },
+  "plan_hint": {
+   "say": "iyer",
+   "text": "Start from the name of it. The plan follows the name."
+  },
+  "end_all": {
+   "say": "iyer",
+   "text": "All three right, sitting down, with time. Now do it standing up, in a crowd, at four in the evening."
+  },
+  "end_all~2": {
+   "say": "iyer",
+   "text": "Every answer right. Good. Now forgive yourself for that day, but don't forget it."
+  },
+  "end_all~3": {
+   "say": "iyer",
+   "text": "All correct. You'll meet this one again in casualty, Doctor. This time you'll recognise it."
+  },
+  "end_some": {
+   "say": "iyer",
+   "text": "Some right. Read the notes, and then read them again before your next shift."
+  },
+  "end_some~2": {
+   "say": "iyer",
+   "text": "Half a review. Better than none. The notes are on the card. Take them home."
+  },
+  "end_some~3": {
+   "say": "iyer",
+   "text": "Some of it is in your head now. The rest is on the card. Don't leave it in this room."
+  },
+  "end_none": {
+   "say": "iyer",
+   "text": "None right. That's not a judgement, Doctor. That's a reading list. Read the notes tonight."
+  },
+  "end_none~2": {
+   "say": "iyer",
+   "text": "Nothing right. I'm not angry. I am going to ask you again next week, though."
+  },
+  "end_none~3": {
+   "say": "iyer",
+   "text": "None. Then this patient has taught us both something. You read the notes, and I'll watch your next one."
+  }
+ },
+ "teach_airway": {
+  "brief_easy": {
+   "say": "zoya",
+   "text": "Okay. You said I could ask you anything. So. A man is on the floor, snoring, and he won't wake up. And I panic. Teach me the part before the panic."
+  },
+  "s1_right": {
+   "say": "zoya",
+   "text": "Open the airway first. Head back, chin up. Okay. Writing it on my hand. Literally, on my hand."
+  },
+  "s1_wrong": {
+   "say": "zoya",
+   "text": "Hmm. Dr. Iyer's book says the airway comes first. Before anything. Should I trust the book or you? Don't answer that."
+  },
+  "s1_hint": {
+   "say": "zoya",
+   "text": "He's snoring. Snoring means something's in the way. What gets in the way when you're flat on your back?"
+  },
+  "s2_hint": {
+   "say": "zoya",
+   "text": "If his neck is broken, moving his head is the one thing we can't do. So what moves instead?"
+  },
+  "end_all": {
+   "say": "zoya",
+   "text": "Airway, then jaw thrust if the neck is hurt. That took you four minutes. It took my college four years, and they still didn't manage."
+  },
+  "end_some": {
+   "say": "zoya",
+   "text": "Okay. Half of that I'll remember, and the other half I'll look up at three in the morning. Same as always."
+  },
+  "end_none": {
+   "say": "zoya",
+   "text": "Okay, so... I'm going to cross-check this with the textbook. No offence. Some offence."
+  }
+ },
+ "teach_sepsis": {
+  "brief_easy": {
+   "say": "zoya",
+   "text": "Bed nine. Seventy-eight, fever, confused since morning, pressure eighty-six over fifty. The family says it's old age. Is it old age? Please say it's old age."
+  },
+  "s1_right": {
+   "say": "zoya",
+   "text": "Sepsis. Treat it now, don't wait for the report. Okay. So the report is for later, and the patient is for now."
+  },
+  "s1_wrong": {
+   "say": "zoya",
+   "text": "Wait. The poster outside the ICU says confusion plus low pressure is sepsis till proven otherwise. The poster is very confident."
+  },
+  "s1_hint": {
+   "say": "zoya",
+   "text": "Fever, a racing pulse, low pressure, and she's confused today when she wasn't yesterday. What does all of that add up to?"
+  },
+  "s2_hint": {
+   "say": "zoya",
+   "text": "Think clock. Every hour without one particular thing makes it worse. What's that one thing?"
+  },
+  "end_all": {
+   "say": "zoya",
+   "text": "Cultures, antibiotics, fluids, inside the hour. I'm setting a timer on my phone called sepsis. My mother will see it and call me."
+  },
+  "end_some": {
+   "say": "zoya",
+   "text": "Got most of it. The rest I'll learn the hard way, which is how they teach everything here."
+  },
+  "end_none": {
+   "say": "zoya",
+   "text": "I'll ask Dr. Iyer as well. Not because I don't trust you. Because I want her to live."
+  }
+ },
+ "teach_sbar": {
+  "brief_easy": {
+   "say": "zoya",
+   "text": "It's three in the morning and I have to call the registrar. Last time I said sorry nine times and forgot the patient's name. Help."
+  },
+  "s1_right": {
+   "say": "zoya",
+   "text": "Who I am, which patient, what's wrong right now. In the first breath. No sorrys. Okay. I'll practise on my mother."
+  },
+  "s1_wrong": {
+   "say": "zoya",
+   "text": "Hmm. When I did it that way, he just said, and? And then breathed at me. For a long time."
+  },
+  "s1_hint": {
+   "say": "zoya",
+   "text": "He's half asleep. What does he need to hear in the first ten seconds to wake up all the way?"
+  },
+  "s2_hint": {
+   "say": "zoya",
+   "text": "He's said okay. Now what do I actually want from him? He can't read my mind. He can barely read the clock."
+  },
+  "end_all": {
+   "say": "zoya",
+   "text": "Situation first, the ask last, and when to call back. I'm making it my lock screen."
+  },
+  "end_some": {
+   "say": "zoya",
+   "text": "Okay. Better than sorry sir, sorry. Low bar, but I've cleared it."
+  },
+  "end_none": {
+   "say": "zoya",
+   "text": "So I'll just... say sorry nine times again? Cool. Cool cool cool."
+  }
+ },
+ "teach_bad_news": {
+  "brief_easy": {
+   "say": "zoya",
+   "text": "Mr. Kale died this afternoon. His son is waiting outside. I've never told anyone before. I'm on call, so it's me. How do I do it?"
+  },
+  "s1_right": {
+   "say": "zoya",
+   "text": "A quiet room, chairs, phone on silent. Not the corridor. Okay. I can find a room. I can find chairs."
+  },
+  "s1_wrong": {
+   "say": "zoya",
+   "text": "The corridor? With the trolleys, and the canteen boy, and everyone? He'd remember the canteen boy for the rest of his life."
+  },
+  "s1_hint": {
+   "say": "zoya",
+   "text": "Where would you want to hear the worst thing anyone has ever told you?"
+  },
+  "s2_hint": {
+   "say": "zoya",
+   "text": "Which word leaves him no room to hope? Because hope is cruel when it isn't real."
+  },
+  "end_all": {
+   "say": "zoya",
+   "text": "Quiet room. Sit. Say died. Then stop talking. The stopping is the hard part, na? I talk when I'm scared."
+  },
+  "end_some": {
+   "say": "zoya",
+   "text": "Okay. I'll get the room right, at least. The words I'll practise in the mirror. That's normal. Right?"
+  },
+  "end_none": {
+   "say": "zoya",
+   "text": "Maybe Sister Grace should do it. She's done hundreds. I'll stand behind her and learn. And hold the tissues."
+  }
+ },
+ "teach_readback": {
+  "brief_easy": {
+   "say": "zoya",
+   "text": "In a code last week, Dr. Sood shouted a dose across the bay, and I heard two different numbers. I just stood there. What do I do when that happens?"
+  },
+  "s1_right": {
+   "say": "zoya",
+   "text": "Say it back. Drug, dose, route. Wait for yes. Point five and five are not the same, even at speed."
+  },
+  "s1_wrong": {
+   "say": "zoya",
+   "text": "Hmm. Ten times the dose because I guessed. That's how people end up in the newspaper. And on the wall."
+  },
+  "s1_hint": {
+   "say": "zoya",
+   "text": "If I'm not sure what I heard, there's one thing I can do that takes three seconds. What is it?"
+  },
+  "s2_hint": {
+   "say": "zoya",
+   "text": "Stat means now, yes. But does now mean fast? For this one drug, it really, really doesn't."
+  },
+  "end_all": {
+   "say": "zoya",
+   "text": "Read it back, and potassium never goes in fast. I'll tattoo that somewhere. Somewhere my mother won't see."
+  },
+  "end_some": {
+   "say": "zoya",
+   "text": "Some of it stuck. The potassium part I'll ask the pharmacist about. She scares me, but in a safe way."
+  },
+  "end_none": {
+   "say": "zoya",
+   "text": "Okay. I'm going to read every chart three times now. Maybe four. I'll be slow, but nobody will die of me."
+  }
+ },
+ "teach_cpr": {
+  "brief_easy": {
+   "say": "zoya",
+   "text": "The plastic patient. Again. Hi. Don't look at me like that, Doctor. We've... met. Show me properly. Depth, speed, all of it."
+  },
+  "s1_right": {
+   "say": "zoya",
+   "text": "Five to six centimetres, a hundred to a hundred and twenty. Full recoil. I've been doing a hundred and forty. Out of fear."
+  },
+  "s1_wrong": {
+   "say": "zoya",
+   "text": "That's not what the sticker on its chest says. Yes, there's a sticker. Somebody put it there. At night. Probably."
+  },
+  "s1_hint": {
+   "say": "zoya",
+   "text": "Too shallow and the blood doesn't move. Too fast and the heart doesn't fill. So, somewhere in the middle. With numbers."
+  },
+  "s2_hint": {
+   "say": "zoya",
+   "text": "My arms are shaking. Is pushing on with shaky arms brave, or is it just bad CPR?"
+  },
+  "end_all": {
+   "say": "zoya",
+   "text": "Swap at two minutes, in under ten seconds. Got it. His left side clicks at four centimetres, by the way. Don't ask me how I know."
+  },
+  "end_some": {
+   "say": "zoya",
+   "text": "Okay. I'll practise more. On him. He's very patient. He's literally a patient."
+  },
+  "end_none": {
+   "say": "zoya",
+   "text": "Hmm. I'll keep practising the way I've been practising. At night, when the lab's empty. Forget I said that."
+  }
+ },
  "_again": {
   "grace": {
    "brief": {
@@ -1163,6 +1489,28 @@
    "end_none": {
     "say": "malhotra",
     "text": "Rejected. Read the rules, please."
+   }
+  },
+  "zoya": {
+   "brief": {
+    "say": "zoya",
+    "text": "Another question. I have so many. Sorry. Not sorry."
+   },
+   "right": {
+    "say": "zoya",
+    "text": "Okay. Writing that down."
+   },
+   "end_all": {
+    "say": "zoya",
+    "text": "Got it. All of it. Thank you, Doctor."
+   },
+   "end_some": {
+    "say": "zoya",
+    "text": "Some of it stuck. Thank you."
+   },
+   "end_none": {
+    "say": "zoya",
+    "text": "I'll look it up. Again."
    }
   }
  }

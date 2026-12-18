@@ -95,6 +95,14 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 		if said_flags < MOST_ANSWERS and not line.is_empty() and not _written(profile, line):
 			lines.append(_note(profile, line))
 			said_flags += 1
+	# The lesson Zoya had in the lab before the day (Lessons), taught well or not.
+	for entry: Dictionary in Record.of_day(profile, day, "drill"):
+		if str(entry.get("g", "")) != "teach":
+			continue
+		var told: Dictionary = Lessons.lesson(str(entry.get("x", ""))).get("diary", {})
+		var taught := _fill(str(told.get("well" if int(entry.get("s", 0)) == 1 else "badly", "")), profile, words)
+		if not taught.is_empty() and not _written(profile, taught):
+			lines.append(_note(profile, taught))
 	var shut := Doors.diary_line(profile, day)
 	if not shut.is_empty() and not _written(profile, shut):
 		lines.append(_note(profile, shut))

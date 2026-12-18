@@ -127,6 +127,8 @@ static func remember(profile: PlayerProfile, patient: ShiftPatient) -> void:
 		"look": absi(patient.look_seed) % PatientLook.SEEDS,
 		"voice": patient.voice if patient.speaker == "self" else "", "personality": patient.personality if patient.speaker == "self" else "",
 		"job": patient.job, "condition": patient.condition_id, "outcome": patient.outcome, "back": 0,
+		# Which of the condition's plans was chosen, for the week's case review.
+		"plan": patient.plan,
 	})
 	var keep := int(PatientParts.returns().get("keep", 40))
 	while kept.size() > keep:
@@ -202,8 +204,12 @@ static func _clean_entry(item: Dictionary) -> Dictionary:
 		entry[key] = int(value)
 	if str(entry["sex"]) not in ["m", "f"] or not NameMaker.COMMUNITIES.has(str(entry["community"])):
 		return {}
-	if str(entry["outcome"]) not in OUTCOMES or Conditions.get_condition(str(entry["condition"])).is_empty():
+	# A death stays on the record (it never walks back in: see past()).
+	if str(entry["outcome"]) not in OUTCOMES + ["died"] or Conditions.get_condition(str(entry["condition"])).is_empty():
 		return {}
+	# The plan chosen (-1 when the save is older than plans were kept).
+	var plan: Variant = item.get("plan", -1)
+	entry["plan"] = clampi(int(plan), -1, 9) if typeof(plan) in [TYPE_INT, TYPE_FLOAT] else -1
 	entry["look"] = absi(int(entry["look"])) % PatientLook.SEEDS
 	if int(entry["age"]) < 0 or int(entry["age"]) > 110 or int(entry["day"]) < 1 or str(entry["id"]).is_empty() \
 			or str(entry["full"]).is_empty():

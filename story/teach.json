@@ -1,0 +1,299 @@
+{
+	"_about": "Zoya's lessons (game/training/lessons.gd, Drills.planned): the doctor teaches her before every seventh day from Day 18, at the plastic patient. What she says is under teach_<id> in story/crisis_lines.json. The plastic patient's odd nights are under oddities (shown on the drill card, never explained). Each lesson's diary line, taught well or badly, is under its diary.",
+	"order": [
+		"airway",
+		"sepsis",
+		"sbar",
+		"bad_news",
+		"readback",
+		"cpr"
+	],
+	"lessons": {
+		"airway": {
+			"title": "Airway",
+			"facts": [
+				"A man in his forties, on the floor by the canteen.",
+				"Snoring. Won't wake to his name.",
+				"Breathing, with a pulse."
+			],
+			"steps": [
+				{
+					"prompt": "He's snoring and won't wake. What comes first?",
+					"options": {
+						"a": "Open the airway: tilt the head back, lift the chin",
+						"b": "Sit him up and give him some water",
+						"c": "Check his sugar before anything else",
+						"d": "Wait for the anaesthetist to come"
+					},
+					"answer": "a",
+					"why": "Airway first, always. Snoring in someone who won't wake means the tongue has fallen back. Head tilt, chin lift, and the noise often stops.",
+					"explain": {
+						"b": "Water into someone who can't swallow goes into the lungs.",
+						"c": "Sugar matters, but a blocked airway kills first.",
+						"d": "The anaesthetist is ten minutes away. The airway isn't."
+					}
+				},
+				{
+					"prompt": "The canteen boy says he fell off a ladder. His neck may be hurt. Now how do you open it?",
+					"options": {
+						"a": "Push the jaw forward and keep the head still",
+						"b": "Head tilt, chin lift, the same as before",
+						"c": "Turn his head to one side",
+						"d": "Put a pillow under his head"
+					},
+					"answer": "a",
+					"why": "With a possible neck injury, use a jaw thrust: fingers behind the angle of the jaw, push it forward, and keep the head and neck still.",
+					"explain": {
+						"b": "Tilting the head bends a neck that may be broken.",
+						"c": "Turning the head twists a neck that may be broken.",
+						"d": "A pillow pushes the chin onto the chest and closes the airway."
+					}
+				}
+			],
+			"diary": {
+				"well": "Taught Zoya to open an airway on a plastic man. She wrote it on her hand. Tomorrow it'll be on her coat. By Friday, tattooed.",
+				"badly": "Taught Zoya airways today and got it wrong in front of her. She was too polite to say so. She'll check the book. I hope she checks the book."
+			}
+		},
+		"sepsis": {
+			"title": "Sepsis",
+			"facts": [
+				"Bed nine: a woman of 78.",
+				"Temperature 38.9, pulse 118, pressure 86/50.",
+				"Confused since morning. Fine yesterday."
+			],
+			"steps": [
+				{
+					"prompt": "Fever, a fast pulse, low pressure and new confusion. What is it until proven otherwise?",
+					"options": {
+						"a": "Sepsis: treat it now, and don't wait for the reports",
+						"b": "A viral fever: paracetamol and see her tomorrow",
+						"c": "Old age: tell the family it happens",
+						"d": "Nothing yet: wait for the blood count"
+					},
+					"answer": "a",
+					"why": "Fever, a racing pulse, a low pressure and new confusion add up to sepsis until proven otherwise. Treat first, confirm later.",
+					"explain": {
+						"b": "A viral fever doesn't drop the pressure to 86.",
+						"c": "New confusion is never just old age. Something caused it today.",
+						"d": "The blood count takes hours. Sepsis doesn't wait for it."
+					}
+				},
+				{
+					"prompt": "What does she need inside the first hour?",
+					"options": {
+						"a": "Blood cultures, then antibiotics into the vein, and fluids",
+						"b": "Antibiotics tomorrow, once the cultures grow something",
+						"c": "Paracetamol, and watch the fever",
+						"d": "Steroids and a CT scan first"
+					},
+					"answer": "a",
+					"why": "Take blood cultures if it doesn't delay anything, then give antibiotics into the vein and fluids, all inside the first hour.",
+					"explain": {
+						"b": "Cultures take two days. Every hour without antibiotics costs lives.",
+						"c": "Bringing the fever down treats the number, not the infection.",
+						"d": "Neither treats an infection, and the scan wastes the hour."
+					}
+				}
+			],
+			"diary": {
+				"well": "Zoya now has a timer on her phone called sepsis. Her mother will see it. That's tomorrow's problem, and it's hers.",
+				"badly": "Told Zoya the wrong things about sepsis. She said she'd ask Iyer as well. The kindest vote of no confidence I've had."
+			}
+		},
+		"sbar": {
+			"title": "Calling a senior",
+			"facts": [
+				"3:10 AM. Bed 12, two days after bowel surgery.",
+				"Pressure down from 120 to 88. Pulse 124.",
+				"The registrar is asleep at home."
+			],
+			"steps": [
+				{
+					"prompt": "He picks up, half asleep. What does Zoya say first?",
+					"options": {
+						"a": "Who she is, which patient, and what is wrong right now",
+						"b": "\"Sorry to disturb you, sir, sorry, very sorry\"",
+						"c": "The man's whole history, from the day he came in",
+						"d": "Just \"Please come, sir\""
+					},
+					"answer": "a",
+					"why": "Situation first: \"Dr. Qureshi, Ward 4. Bed 12, two days after bowel surgery. His pressure has dropped to 88 and his pulse is 124.\"",
+					"explain": {
+						"b": "Apologies use up the ten seconds he is awake for.",
+						"c": "By the time she reaches the problem, he's asleep again.",
+						"d": "He can't decide anything without knowing why."
+					}
+				},
+				{
+					"prompt": "He says, \"Okay.\" How does Zoya end the call?",
+					"options": {
+						"a": "With what she wants, by when, and when she'll call back",
+						"b": "\"Okay sir, thank you sir, bye\"",
+						"c": "She hangs up when he grunts",
+						"d": "She says she'll google it"
+					},
+					"answer": "a",
+					"why": "End with the ask and the plan: \"Please come in within twenty minutes. I've started fluids, and I'll call you back if his pressure stays under 90.\"",
+					"explain": {
+						"b": "Nothing was agreed, so nothing will happen.",
+						"c": "A grunt is not a plan.",
+						"d": "Google won't come and see the patient."
+					}
+				}
+			],
+			"diary": {
+				"well": "Taught Zoya how to wake a registrar at three. She's made it her lock screen. Someone in this hospital listens to me.",
+				"badly": "Zoya asked how to call a senior at night. I taught her my way. My way is how I learnt it, which is badly."
+			}
+		},
+		"bad_news": {
+			"title": "Breaking bad news",
+			"facts": [
+				"Mr. Kale, 66, died this afternoon.",
+				"His son, Ajay, is waiting outside the ward.",
+				"Zoya is on call. It has to be her."
+			],
+			"steps": [
+				{
+					"prompt": "Where does Zoya tell him?",
+					"options": {
+						"a": "A quiet room, both sitting down, her phone on silent",
+						"b": "In the corridor, quickly, before the next patient",
+						"c": "On the phone, because it's faster",
+						"d": "At the nurses' station"
+					},
+					"answer": "a",
+					"why": "Find a quiet room with chairs. Sit down, so he knows you have time. Phone on silent.",
+					"explain": {
+						"b": "He'll remember the trolleys and the noise for the rest of his life.",
+						"c": "He's right outside. News like this is told face to face.",
+						"d": "Everyone at the desk would hear the worst moment of his life."
+					}
+				},
+				{
+					"prompt": "What words does she use?",
+					"options": {
+						"a": "Plain ones: \"I'm sorry. Your father died.\"",
+						"b": "\"We lost him\", and let him work it out",
+						"c": "\"He's gone to a better place\"",
+						"d": "Everything that was tried, then the news at the end"
+					},
+					"answer": "a",
+					"why": "Say \"died\". Gentle words like \"lost\" or \"gone\" leave room for hope that isn't there. Then stop talking and let him take it in.",
+					"explain": {
+						"b": "\"Lost\" leaves room to hope he's somewhere in the building.",
+						"c": "That is a comfort for the family to choose, not for the doctor to give.",
+						"d": "He sits through ten minutes of dread waiting for one sentence."
+					}
+				}
+			],
+			"diary": {
+				"well": "Taught Zoya how to tell a family. Quiet room, sit, say died, stop talking. She said the stopping is the hard part. She's right.",
+				"badly": "Zoya asked me how to tell a son his father died. I didn't have a good answer. Sister Grace will. Grace always does."
+			}
+		},
+		"readback": {
+			"title": "Orders said out loud",
+			"facts": [
+				"A code in casualty. Noise everywhere.",
+				"Wasp sting: swelling, wheeze, pressure falling.",
+				"Dr. Sood shouts an order across the bay."
+			],
+			"steps": [
+				{
+					"prompt": "\"Give her point five of adrenaline!\" What does Zoya do?",
+					"options": {
+						"a": "Says it back, \"Adrenaline 0.5 mg into the thigh muscle?\", and waits for yes",
+						"b": "Gives five milligrams: she heard \"five\"",
+						"c": "Gives it into the vein, because that's faster",
+						"d": "Nods, and does what she thinks he meant"
+					},
+					"answer": "a",
+					"why": "Read every spoken order back: drug, dose, route. Then wait for a yes. Point five and five are a tenfold difference.",
+					"explain": {
+						"b": "Ten times the dose can stop the heart it was meant to save.",
+						"c": "Half a milligram straight into the vein can throw the heart into a deadly rhythm.",
+						"d": "A guess in a code is how a tenfold mistake happens."
+					}
+				},
+				{
+					"prompt": "Later the chart says: \"Potassium chloride 40, into the vein, stat.\" What does she do?",
+					"options": {
+						"a": "Stops, and checks it goes in diluted, through a pump, over hours",
+						"b": "Pushes it in: it says stat",
+						"c": "Gives half of it as a push",
+						"d": "Gives it into the muscle instead"
+					},
+					"answer": "a",
+					"why": "Potassium is never pushed. It goes diluted, through a pump, slowly. \"Stat\" means start now, not push now.",
+					"explain": {
+						"b": "Strong potassium pushed fast stops the heart.",
+						"c": "Half of a deadly push is still a deadly push.",
+						"d": "Potassium is never given into the muscle."
+					}
+				}
+			],
+			"diary": {
+				"well": "Taught Zoya to say every order back. Point five, not five. Potassium never fast. Two sentences that keep people off the wall.",
+				"badly": "Got the drug orders wrong while teaching Zoya. She's going to read every chart four times now. Honestly, good."
+			}
+		},
+		"cpr": {
+			"title": "CPR, properly",
+			"facts": [
+				"The plastic patient, by the monitor.",
+				"An adult. No pulse. Not breathing.",
+				"Zoya's hands are already on its chest."
+			],
+			"steps": [
+				{
+					"prompt": "How deep and how fast does she push?",
+					"options": {
+						"a": "Five to six centimetres, 100 to 120 a minute, and let the chest come all the way up",
+						"b": "Two centimetres, gently, so no ribs break",
+						"c": "As deep and as fast as she can",
+						"d": "Sixty a minute, to save her strength"
+					},
+					"answer": "a",
+					"why": "Five to six centimetres, 100 to 120 a minute, full recoil every time. Ribs heal. Brains don't.",
+					"explain": {
+						"b": "Two centimetres moves almost no blood. Ribs heal; brains don't.",
+						"c": "Too fast and the heart doesn't fill between pushes.",
+						"d": "Sixty a minute doesn't keep the brain alive."
+					}
+				},
+				{
+					"prompt": "Two minutes in, her arms are shaking. What now?",
+					"options": {
+						"a": "Swap with the next person at the two-minute check, with the shortest pause",
+						"b": "Keep going: stopping is weakness",
+						"c": "Slow down to sixty a minute",
+						"d": "Stop for a minute to rest"
+					},
+					"answer": "a",
+					"why": "Swap every two minutes, at the rhythm check, in under ten seconds. Tired arms push shallow without knowing it.",
+					"explain": {
+						"b": "Tired arms push shallow without knowing it.",
+						"c": "Slower pushing isn't rest for the patient.",
+						"d": "A minute without pushing is a minute without blood to the brain."
+					}
+				}
+			],
+			"diary": {
+				"well": "Taught Zoya CPR on the plastic patient. She already knew which side of its chest clicks. I didn't ask how. I think I know.",
+				"badly": "CPR lesson with Zoya. I was wrong, she was polite. She said she'd keep practising the way she's been practising. At night, apparently."
+			}
+		}
+	},
+	"oddities": {
+		"16": "The skills lab key was back on its hook this morning. The wrong hook.",
+		"19": "There's a paper chai cup on the plastic patient's bed rail. Still warm.",
+		"21": "Someone has drawn a small smiley face on the plastic patient's chest pad. In eyeliner.",
+		"23": "The plastic patient's sheet is folded down to its waist, the way you'd leave it after CPR.",
+		"25": "A purple hair clip is caught in the plastic patient's ear.",
+		"27": "A note is stuck to the monitor: \"110 a minute. Not 140. NOT 140.\"",
+		"32": "The plastic patient's chest squeaks now when you lean on the bed. It didn't last month.",
+		"39": "On the plastic patient's pillow: a phone charger, plugged into nothing."
+	}
+}
