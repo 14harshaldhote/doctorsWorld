@@ -1042,6 +1042,7 @@ func _begin_day() -> void:
 		# A colleague's heads-up about today's crisis, or HR's word (texts,
 		# 1.29.0).
 		TrustDoors.morning(profile)
+		Families.morning(profile)
 		var page := Diary.morning(profile)
 		var curt := [] if not page.is_empty() else TrustDoors.handover(profile,
 			TrustDoors.handover_people().filter(func(who: String) -> bool: return present(who)))
@@ -1270,6 +1271,8 @@ func _tag_text(place: String) -> String:
 
 func _talk(key: String, partner: String) -> void:
 	var steps := AfterHours.steps(key, profile) if AfterHours.is_talk(key) else StoryBook.conversation("ward", key)
+	if Review.is_talk(key):
+		steps = Review.steps(profile)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings"]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)

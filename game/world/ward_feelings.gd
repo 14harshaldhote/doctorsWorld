@@ -337,6 +337,12 @@ func _maybe_side() -> void:
 			and StoryRunner.opens_with_news(profile, StoryBook.conversation("evenings", str(Life.rule("visit_talk", "lf_mum_visit")))):
 		start_mum()
 		return
+	# The monthly mortality meeting (Review): Dr. Iyer comes for the doctor.
+	if not ward.night and Review.due(profile):
+		var iyer := ward.rig_for("iyer")
+		if iyer != null and not iyer.lying and not iyer.sitting and not ward.is_walking("iyer"):
+			_visit("iyer", Review.TALK, "")
+		return
 	var arc := Lives.today(profile)
 	if arc.is_empty():
 		return
@@ -406,6 +412,8 @@ func talk_finished(key: String) -> bool:
 		return false
 	if not str(side["arc"]).is_empty():
 		Lives.asked(ward.profile, str(side["arc"]))
+	elif str(side["talk"]) == Review.TALK:
+		Review.done(ward.profile)
 	elif str(side["who"]) == "mum":
 		Life.mum_came(ward.profile)
 	var who := str(side["who"])

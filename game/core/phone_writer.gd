@@ -160,6 +160,7 @@ static func items(profile: PlayerProfile) -> Array:
 	found.append_array(Life.items(profile))
 	# Heads-ups from colleagues who trust the doctor, and HR's word (1.29.0).
 	found.append_array(TrustDoors.items(profile))
+	found.append_array(Families.items(profile))
 	return found
 
 

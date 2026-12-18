@@ -1,0 +1,288 @@
+{
+	"_about": "The monthly mortality meeting (Review) and the families who come back (Families), 1.29.0. Every 'every' days from Day 'first', Dr. Iyer walks over and the month's worst death goes on the screen (a death that was the doctor's call first, then waiting, a wrong lab result, the team, and nobody's fault last): own it, defend it, or blame the system, and what she says back depends on whose fault it really was. 'families': days after a death or a save, a text: the administrator with a notice when it was the doctor's call or the waiting, Grace with a thank-you anyway when it was nobody's, Priya with a wedding card or a box of sweets weeks after a save. One family text every 'family_gap' days at most; each text once a career.",
+	"rules": {
+		"first": 31,
+		"every": 30,
+		"window": 3,
+		"family_gap": 4,
+		"family_late": 3,
+		"family_at": "12:40"
+	},
+	"review": {
+		"openers": [
+			{
+				"say": "iyer",
+				"text": "Monthly mortality meeting. Nobody here is on trial. Everybody here is on trial. Present the case."
+			},
+			{
+				"say": "iyer",
+				"text": "Death review. We don't do this to punish anyone. We do it so the next one goes home. Begin."
+			},
+			{
+				"say": "iyer",
+				"text": "Once a month we look at one death properly. Not the paperwork. The decisions. Yours today."
+			},
+			{
+				"say": "iyer",
+				"text": "Death review. Speak slowly. Say what you saw, what you thought, and what you did. In that order."
+			}
+		],
+		"opener_else": {
+			"say": "iyer",
+			"text": "Mortality meeting. You know how this goes. Present the case.",
+			"again": true
+		},
+		"framing": {
+			"you": [
+				{
+					"say": "iyer",
+					"text": "The notes say the call was yours. I've read them twice. Now you'll read them, out loud."
+				},
+				{
+					"say": "iyer",
+					"text": "This one turned on a decision. One decision, made by one doctor. Walk us through it."
+				}
+			],
+			"wait": [
+				{
+					"say": "iyer",
+					"text": "This patient waited. The clock on the chart is very clear. Tell me what the clock doesn't say."
+				},
+				{
+					"say": "iyer",
+					"text": "Time is what we lost here. Not skill. Time. Where did it go?"
+				}
+			],
+			"lab": [
+				{
+					"say": "iyer",
+					"text": "A result came back that didn't fit the patient, and we believed the paper. Why?"
+				},
+				{
+					"say": "iyer",
+					"text": "The lab was wrong. We still signed for it. That's the part we're here to talk about."
+				}
+			],
+			"team": [
+				{
+					"say": "iyer",
+					"text": "A drug went to the wrong cubicle. Many hands touched it. One signature let it through."
+				},
+				{
+					"say": "iyer",
+					"text": "This was a team mistake. Teams don't sign charts. People do. Which people?"
+				}
+			],
+			"nobody": [
+				{
+					"say": "iyer",
+					"text": "I've read this file three times. I don't think anyone could have stopped it. Convince me otherwise."
+				},
+				{
+					"say": "iyer",
+					"text": "Some deaths are just deaths. This might be one. We still look, because looking is the job."
+				}
+			]
+		},
+		"framing_else": {
+			"say": "iyer",
+			"text": "Tell us where it turned.",
+			"again": true
+		},
+		"answers": {
+			"own": {
+				"tone": "Own it",
+				"text": "It was mine. Here's what I'd do differently."
+			},
+			"defend": {
+				"tone": "Defend it",
+				"text": "Everything was done right. I'd do it the same way again."
+			},
+			"system": {
+				"tone": "Blame the system",
+				"text": "No bed, no ICU, no time. The system did this."
+			}
+		},
+		"responses": {
+			"own_real": [
+				{
+					"say": "iyer",
+					"text": "Good. That sentence saves more patients than any machine in this building. Now the second sentence. What changes?"
+				},
+				{
+					"say": "iyer",
+					"text": "Thank you. You'd be amazed how many consultants can't say that. Most of them are in this room."
+				}
+			],
+			"own_real_else": {
+				"say": "iyer",
+				"text": "Owned. Good. Write down what changes.",
+				"again": true
+			},
+			"own_nobody": [
+				{
+					"say": "iyer",
+					"text": "Owning what wasn't yours isn't humility. It's vanity, wearing a sad face. Learn the difference."
+				},
+				{
+					"say": "iyer",
+					"text": "Don't carry this one. It isn't yours to carry. Carry the ones that are. There'll be enough."
+				}
+			],
+			"own_nobody_else": {
+				"say": "iyer",
+				"text": "Not yours. Put it down.",
+				"again": true
+			},
+			"defend_real": [
+				{
+					"say": "iyer",
+					"text": "The notes don't agree with you. This room heard you say that, and this room has a long memory."
+				},
+				{
+					"say": "iyer",
+					"text": "Done right? Then explain the gap at three in the morning. Take your time. We have all day."
+				}
+			],
+			"defend_real_else": {
+				"say": "iyer",
+				"text": "The file says otherwise. Read it again.",
+				"again": true
+			},
+			"defend_nobody": [
+				{
+					"say": "iyer",
+					"text": "Correct. Say it once, clearly. Then go home and grieve anyway. Both are allowed."
+				},
+				{
+					"say": "iyer",
+					"text": "Yes. You did it right, and the patient still died. The hardest sentence in medicine. You said it well."
+				}
+			],
+			"defend_nobody_else": {
+				"say": "iyer",
+				"text": "Agreed. Done right. Still sad.",
+				"again": true
+			},
+			"system_wait": [
+				{
+					"say": "iyer",
+					"text": "Fair. We had no bed for hours. I'll put it in the report, in capital letters, for Malhotra."
+				},
+				{
+					"say": "iyer",
+					"text": "True, the system was slow. But you were inside the system. What could you have done from inside it?"
+				}
+			],
+			"system_other": [
+				{
+					"say": "iyer",
+					"text": "Sometimes true. It's also what everyone says when they don't want to look at their own hands."
+				},
+				{
+					"say": "iyer",
+					"text": "The system has no face, so it's very easy to blame. Try again. With a face."
+				}
+			],
+			"system_else": {
+				"say": "iyer",
+				"text": "The system. Noted. Now you.",
+				"again": true
+			}
+		},
+		"closing": [
+			{
+				"say": "iyer",
+				"text": "That's the meeting. Get chai. Not Mani's. You've suffered enough this morning."
+			},
+			{
+				"say": "iyer",
+				"text": "Done. Nobody leaves this room lighter. But you leave it wiser, or I've wasted a projector."
+			},
+			{
+				"say": "iyer",
+				"text": "Back to the ward. The living are waiting, and they're far less patient than the dead."
+			}
+		],
+		"closing_else": {
+			"say": "iyer",
+			"text": "That's all. Back to work.",
+			"again": true
+		},
+		"trust": {
+			"own_real": 3,
+			"own_nobody": 0,
+			"defend_real": -3,
+			"defend_nobody": 2,
+			"system_wait": 1,
+			"system_other": -2
+		},
+		"card": {
+			"title": "Mortality meeting",
+			"text": "The seminar room. The projector hums like it disapproves of everyone. On the screen: {full}, {age}. {what}. Day {day}."
+		},
+		"faults": [
+			"you",
+			"wait",
+			"lab",
+			"team",
+			"nobody"
+		]
+	},
+	"families": {
+		"notice": {
+			"from": "malhotra",
+			"faults": [
+				"you",
+				"wait"
+			],
+			"delay": [
+				5,
+				12
+			],
+			"texts": [
+				"Legal has received a notice from the family of {name}. Their lawyer uses the word negligence four times on one page. Please don't reply to anyone. Including me, emotionally.",
+				"A complaint has been filed with the medical council about {name}. You'll get a letter. Read it sitting down. Then bring it to me standing up.",
+				"{name}'s family has asked for the full case file. Every page. They're entitled to it. Make sure your handwriting is the readable kind this week.",
+				"The consumer court has sent a notice about {name}. Hearing in three months. Our lawyer says don't worry. Our lawyer said that last time too.",
+				"{name}'s son came to my office. He didn't shout. He asked who was on duty and wrote your name down. I thought you should hear it from me first.",
+				"A journalist rang about {name}. I said no comment. I'd like your version on paper by Friday, before somebody else writes it for you."
+			]
+		},
+		"thanks": {
+			"from": "grace",
+			"faults": [
+				"nobody",
+				"lab",
+				"team"
+			],
+			"delay": [
+				4,
+				10
+			],
+			"texts": [
+				"A letter came for you from {name}'s daughter. It says thank you for sitting with {name} at the end. I've put it in your cubby. Read it at home, not here.",
+				"{name}'s family left a box of sweets at the desk with your name on it. They said you were kind when it mattered. I've hidden the box from Tom.",
+				"{name}'s family came back today. Not to complain. To return the hospital blanket, washed and folded. They asked me to thank the doctor who explained things slowly.",
+				"A postcard for you, from {name}'s son in Pune. Four lines. The last one says you told them the truth and they're glad you did. It's on your desk.",
+				"{name}'s grandson brought a drawing for the ward. A doctor in a white coat, holding a hand. The doctor is you. The hands are very big.",
+				"The family of {name} has donated a wheelchair to Ward 4. The card on it has your name. I've told Malhotra it's not for his office."
+			]
+		},
+		"saved": {
+			"from": "priya",
+			"delay": [
+				25,
+				45
+			],
+			"texts": [
+				"Remember {name}? Code blue, you brought them back. A wedding card came from the family today, addressed to 'the doctor with the electric hands'. You're invited.",
+				"{name} walked onto the ward today. Walked. With a box of kaju katli and a cousin who wanted to see 'the famous doctor'. I said you were busy being famous somewhere else.",
+				"{name} sent a photo from home. On a scooter, helmet on, thumbs up. A few weeks ago that heart stopped on our floor. Show-off.",
+				"A card from {name}'s family. A grandchild was born last week. They wrote that {name} got to hold the baby because of the doctor on Ward 4.",
+				"{name} came in for a check-up and asked for you by face, not by name. 'The tired one,' they said. Everybody knew exactly who.",
+				"Sweets at the desk from {name}'s family, with a note: for the doctor and the nurses who ran. Tom says he ran the fastest. Tom walked."
+			]
+		}
+	}
+}

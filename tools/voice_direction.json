@@ -196,6 +196,9 @@
 "A drug rep left a box of pens with his medicine's name on them. Grace confiscated every one. She's using them, obviously. She calls it a punishment.": {
 "style": "mock"
 },
+"A drug went to the wrong cubicle. Many hands touched it. One signature let it through.": {
+"style": "plain"
+},
 "A family from bed nine brought sweets for the whole floor. A good week has a smell, Chief. It's mostly jalebi.": {
 "style": "lively"
 },
@@ -330,6 +333,9 @@
 },
 "A resting adult heart beats about 100,000 times a day and pumps around 7,000 litres of blood. It never gets a day off either.": {
 "style": "dry"
+},
+"A result came back that didn't fit the patient, and we believed the paper. Why?": {
+"style": "plain"
 },
 "A retractor? Are you sure, Doctor?": {
 "style": "dry"
@@ -500,6 +506,9 @@
 },
 "Agnelo Lobo. Dialysis, six years, three times a week, four hours a time. I've spent more nights in this hospital than you have. I have seniority.": {
 "style": "dry"
+},
+"Agreed. Done right. Still sad.": {
+"style": "tired"
 },
 "Ah, my doctor with the face. Francis says I'm having an operation. Am I? Nobody's told me.": {
 "style": "dry"
@@ -1071,6 +1080,9 @@
 },
 "Back on the chest.": {
 "style": "lively"
+},
+"Back to the ward. The living are waiting, and they're far less patient than the dead.": {
+"style": "tired"
 },
 "Bad day in casualty? Read the notes twice. I read them three times. That's why I'm me.": {
 "style": "mock"
@@ -1759,6 +1771,9 @@
 "Correct. No signs of venom, so no antivenom yet. We watch, and repeat the clotting test every six hours.": {
 "style": "dry"
 },
+"Correct. Say it once, clearly. Then go home and grieve anyway. Both are allowed.": {
+"style": "soft"
+},
 "Correct. The first thirty days, then the longer waits for particular illnesses. The family hears it from us, not from a rejection letter.": {
 "style": "dry"
 },
@@ -1810,6 +1825,12 @@
 },
 "Dark. Like the tea in the bank canteen. Strong enough to stand a spoon in.": {
 "style": "dry"
+},
+"Death review. Speak slowly. Say what you saw, what you thought, and what you did. In that order.": {
+"style": "dry"
+},
+"Death review. We don't do this to punish anyone. We do it so the next one goes home. Begin.": {
+"style": "plain"
 },
 "Dedication from the canteen to whoever keeps stealing the green chillies. Mani knows. Mani always knows.": {
 "style": "dry"
@@ -2138,6 +2159,9 @@
 "Don't call. They'll check my phone. Just, thank you for being kind. You were the only one who knew and stayed.": {
 "style": "soft"
 },
+"Don't carry this one. It isn't yours to carry. Carry the ones that are. There'll be enough.": {
+"style": "soft"
+},
 "Don't get up! Sit, sit. I'm bringing juice. And no, Doctor, you can't skip it.": {
 "style": "lively",
 "say": "[gasp] Don't get up! Sit, sit. I'm bringing juice. And no, Doctor, you can't skip it."
@@ -2234,6 +2258,9 @@
 "Don't. If you're nice to me I'll cry, and Mani will think it's the samosa.": {
 "style": "lively"
 },
+"Done right? Then explain the gap at three in the morning. Take your time. We have all day.": {
+"style": "mock"
+},
 "Done, not pretty. Better the dummy sees your bad day than Mrs. Somebody from bed four.": {
 "style": "dry"
 },
@@ -2250,6 +2277,9 @@
 "style": "dry"
 },
 "Done. I'll book the corner table. The one under the broken fan. Very exclusive.": {
+"style": "dry"
+},
+"Done. Nobody leaves this room lighter. But you leave it wiser, or I've wasted a projector.": {
 "style": "dry"
 },
 "Done. Read the notes, please.": {
@@ -2726,6 +2756,9 @@
 "style": "dry"
 },
 "Fair. I'll hold the nurse's instead.": {
+"style": "dry"
+},
+"Fair. We had no bed for hours. I'll put it in the report, in capital letters, for Malhotra.": {
 "style": "dry"
 },
 "Fairly. That's all I asked. Well. That's not all I asked. But it's all I should have.": {
@@ -3271,6 +3304,9 @@
 },
 "Good. Tell her that too. And never send a fever home again.": {
 "style": "dry"
+},
+"Good. That sentence saves more patients than any machine in this building. Now the second sentence. What changes?": {
+"style": "soft"
 },
 "Good. The ones in danger got fluids, the low counts got platelets, and the rest got paracetamol and a lecture.": {
 "style": "dry"
@@ -4419,6 +4455,9 @@
 "I've posted things I shouldn't have. A nurse's photo, once. It came from a man who knew exactly what it would do. I didn't ask why. I should have asked why.": {
 "style": "soft"
 },
+"I've read this file three times. I don't think anyone could have stopped it. Convince me otherwise.": {
+"style": "tired"
+},
 "I've spoken to a lawyer. I'd rather speak to you.": {
 "style": "dry"
 },
@@ -5174,6 +5213,9 @@
 "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.": {
 "style": "dry"
 },
+"Monthly mortality meeting. Nobody here is on trial. Everybody here is on trial. Present the case.": {
+"style": "dry"
+},
 "Morning! I wrote Mrs. Gomes's drug chart at three, after the second admission. And a stomach ache. And a man who swallowed a key. Normal Tuesday, apparently.": {
 "style": "dry"
 },
@@ -5221,6 +5263,9 @@
 "Morphine. Thank God.": {
 "style": "tired",
 "say": "[sigh] Morphine. Thank God."
+},
+"Mortality meeting. You know how this goes. Present the case.": {
+"style": "plain"
 },
 "Most of them are fine. In dengue, 'most' is how people end up in the ICU. Close, Doctor, not quite.": {
 "style": "dry"
@@ -5972,6 +6017,9 @@
 "Not yet. Ask me again when my life has fewer lawyers in it.": {
 "style": "dry"
 },
+"Not yours. Put it down.": {
+"style": "soft"
+},
 "Noted. After six, and never to anyone with a lanyard.": {
 "style": "dry"
 },
@@ -6200,6 +6248,9 @@
 "On the record. Wonderful. I'll draft my resignation and yours, and we can compare fonts.": {
 "style": "mock"
 },
+"Once a month we look at one death properly. Not the paperwork. The decisions. Yours today.": {
+"style": "plain"
+},
 "Once, at two in the morning. Into the bucket my husband had placed by the bed. He'd planned ahead.": {
 "style": "dry"
 },
@@ -6339,6 +6390,12 @@
 },
 "Ow. Okay, okay. It moves.": {
 "style": "lively"
+},
+"Owned. Good. Write down what changes.": {
+"style": "plain"
+},
+"Owning what wasn't yours isn't humility. It's vanity, wearing a sad face. Learn the difference.": {
+"style": "dry"
 },
 "Oye, Chief! Guess who's getting divorced. Me! She got the flat, the dog and the OTT password. I got the car loan.": {
 "style": "lively",
@@ -7582,6 +7639,9 @@
 "Soft. Nothing to learn here.": {
 "style": "dry"
 },
+"Some deaths are just deaths. This might be one. We still look, because looking is the job.": {
+"style": "soft"
+},
 "Some names on that wall will be your fault. Most won't. Learn the difference, or you'll carry all of them. Now eat one of her idlis. That's an order.": {
 "style": "soft"
 },
@@ -7661,6 +7721,9 @@
 "Something pulled in there. My finger jumped by itself!": {
 "style": "lively",
 "say": "[gasp] Something pulled in there. My finger jumped by itself!"
+},
+"Sometimes true. It's also what everyone says when they don't want to look at their own hands.": {
+"style": "dry"
 },
 "Somewhere else. My favourite place. It's very crowded.": {
 "style": "dry",
@@ -7939,6 +8002,9 @@
 "Tell my family I was brave.": {
 "style": "mock"
 },
+"Tell us where it turned.": {
+"style": "plain"
+},
 "Tempting. I'll find another way. I'm in anaesthesia. We always find a vein.": {
 "style": "dry"
 },
@@ -8094,6 +8160,9 @@
 "style": "dry"
 },
 "Thank you. You can visit it sometime. Not park in it. Visit.": {
+"style": "dry"
+},
+"Thank you. You'd be amazed how many consultants can't say that. Most of them are in this room.": {
 "style": "dry"
 },
 "Thank you. You're the first person who said it like a question. No. You didn't. I imagined it.": {
@@ -8261,6 +8330,9 @@
 "That's a zip, not a wound. Again.": {
 "style": "dry"
 },
+"That's all. Back to work.": {
+"style": "plain"
+},
 "That's all. Back to work. The patients don't wait for meetings.": {
 "style": "dry"
 },
@@ -8345,6 +8417,9 @@
 },
 "That's the gauge itself. Too long: it ends up in the joint. Five short.": {
 "style": "dry"
+},
+"That's the meeting. Get chai. Not Mani's. You've suffered enough this morning.": {
+"style": "mock"
 },
 "That's the most Chief thing anyone has ever said to me. I'm putting it on a mug. Your mug. I still have it.": {
 "style": "mock"
@@ -8595,6 +8670,9 @@
 "The engagement was last Sunday, in Chandigarh. I came back on Monday and did a twelve-hour list like nothing had happened.": {
 "style": "tired"
 },
+"The file says otherwise. Read it again.": {
+"style": "dry"
+},
 "The fire crew cut her out of a small car a minute ago. Very pale. Very apologetic.": {
 "style": "dry"
 },
@@ -8677,6 +8755,9 @@
 },
 "The lab thinks you order tests for fun. Is it fun? It looks fun.": {
 "style": "mock"
+},
+"The lab was wrong. We still signed for it. That's the part we're here to talk about.": {
+"style": "dry"
 },
 "The lab's open and the kettle's on. One station, then home.": {
 "style": "dry"
@@ -8766,6 +8847,12 @@
 "style": "mock"
 },
 "The notes are there. I trust you can read.": {
+"style": "dry"
+},
+"The notes don't agree with you. This room heard you say that, and this room has a long memory.": {
+"style": "dry"
+},
+"The notes say the call was yours. I've read them twice. Now you'll read them, out loud.": {
 "style": "dry"
 },
 "The nurse from Pune has agreed to testify. She's scared. She's coming anyway. That's what courage looks like at forty-five. It looks tired.": {
@@ -8911,6 +8998,12 @@
 },
 "The stump's dry! Clip near that main duct and you'll close it. Look at the burn.": {
 "style": "lively"
+},
+"The system has no face, so it's very easy to blame. Try again. With a face.": {
+"style": "mock"
+},
+"The system. Noted. Now you.": {
+"style": "dry"
 },
 "The third one works every time. Trauma is a powerful motivator.": {
 "style": "dry"
@@ -9385,13 +9478,22 @@
 "This one reads forms with a magnifying glass, Doctor, and he dislikes hospitals. No hints. I am not a doctor.": {
 "style": "dry"
 },
+"This one turned on a decision. One decision, made by one doctor. Walk us through it.": {
+"style": "plain"
+},
 "This one's from Sister Grace to all the interns. Label your samples. And eat something. Her words, not mine. Here's the dal song.": {
 "style": "lively"
+},
+"This patient waited. The clock on the chart is very clear. Tell me what the clock doesn't say.": {
+"style": "dry"
 },
 "This screen talks to you the whole operation. Most people stop listening. And then it starts screaming.": {
 "style": "dry"
 },
 "This waited an hour, {called}. So be ready for whatever we find in that sac.": {
+"style": "dry"
+},
+"This was a team mistake. Teams don't sign charts. People do. Which people?": {
 "style": "dry"
 },
 "Those files were in order. Were. Sit down before you fall down.": {
@@ -9476,6 +9578,9 @@
 },
 "Ticket? No, sorry. Habit. Doctor, I've got pain here, and a son who won't look up from his phone.": {
 "style": "dry"
+},
+"Time is what we lost here. Not skill. Time. Where did it go?": {
+"style": "tired"
 },
 "Time of death noted.": {
 "style": "soft"
@@ -9638,6 +9743,9 @@
 "Trolley's ready. My record is still standing. Go on. Disappoint me.": {
 "style": "mock",
 "say": "Trolley's ready. My record is still standing. [chuckle] Go on. Disappoint me."
+},
+"True, the system was slow. But you were inside the system. What could you have done from inside it?": {
+"style": "plain"
 },
 "Truly. My mother says the same, and then asks how much I earn. You're cheaper.": {
 "style": "dry"
@@ -10346,6 +10454,9 @@
 },
 "Yes. The signs plus the clotting test. That's how we know, not by the size of the story.": {
 "style": "dry"
+},
+"Yes. You did it right, and the patient still died. The hardest sentence in medicine. You said it well.": {
+"style": "soft"
 },
 "Yesterday evening. I lay on the floor all night. Nobody heard me until the milkman came.": {
 "style": "soft"
