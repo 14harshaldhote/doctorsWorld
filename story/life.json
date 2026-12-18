@@ -17,7 +17,8 @@
 		"call": {"title": "Video call home", "sub": "Mum, Dad and Anu, all talking at once", "minutes": 30},
 		"eat": {"title": "Eat something", "sub": "Something that isn't a biscuit", "minutes": 20},
 		"study": {"title": "Read up on tomorrow", "sub": "The textbook is heavier than your eyelids", "minutes": 60, "xp": 15},
-		"scroll": {"title": "Scroll in bed", "sub": "Just five minutes. It is never five minutes", "minutes": 45},
+		"scroll": {"title": "Scroll in bed", "sub": "Just one post. It is never one post", "minutes": 15},
+		"more": {"title": "One more", "sub": "Fifteen minutes. Then one more", "minutes": 15},
 		"bed": {"title": "Go to bed", "sub": "Lights out"}
 	},
 	"walks": [

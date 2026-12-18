@@ -149,7 +149,9 @@ func test_every_message_call_and_post_is_whole() -> void:
 			if entry.has("answer_to"):
 				continue
 			var day := int(entry.get("day", 0))
-			expect(day >= 1 and day <= DayHooks.LAST_STORY_DAY, "%s: day %d" % [id, day])
+			# The unknown number goes on texting into the Chief's days (1.31.0).
+			var last_day := 60 if str(entry.get("chat", "")) == "unknown" else DayHooks.LAST_STORY_DAY
+			expect(day >= 1 and day <= last_day, "%s: day %d" % [id, day])
 			var at := str(entry.get("at", ""))
 			expect(at.length() == 5 and at[2] == ":" and PhoneBook.parse_at(at) < 33 * 60, "%s: at '%s'" % [id, at])
 	for entry: Dictionary in chats:
@@ -575,7 +577,7 @@ func test_the_phone_button_brings_the_phone_up_and_puts_it_away() -> void:
 	var phone := hud.phone_panel()
 	expect(phone != null, "the phone comes up")
 	expect_equal(FrameBudget.calm_screens(), 1, "and the game asks for 30 frames a second")
-	for app: String in ["chats", "calls", "lab", "pager", "feed", "photos"]:
+	for app: String in ["chats", "calls", "today", "feed", "photos"]:
 		var icon := _button(phone, "App_" + app)
 		expect(icon != null and icon.custom_minimum_size.y >= UiKit.px(44), "%s, big enough to tap" % app)
 	expect(phone.find_child("Recent", true, false) != null, "the latest messages under the apps")
@@ -807,16 +809,20 @@ func test_lab_results_pages_the_feed_and_photos_show_on_the_phone() -> void:
 	patient.results["sugar"] = "Sugar 540"
 	hud.live_lab = func() -> Array: return PhoneBook.casualty_lab(doctor, sim)
 	var phone := hud.open_phone()
-	var lab_icon := _button(phone, "App_lab")
-	expect(lab_icon.find_child("Unread", true, false) != null, "new reports show on the Lab icon")
+	var lab_icon := _button(phone, "App_today")
+	expect(lab_icon.find_child("Unread", true, false) != null, "new reports show on the Today icon")
 	phone.open_app("lab")
 	expect(phone.find_child("Lab_d4_lakshmi", true, false) != null, "today's story report")
 	expect(phone.find_child("Lab_cas_%d_sugar" % patient.id, true, false) != null, "and casualty's")
 	phone.back()
-	expect(_button(phone, "App_lab").find_child("Unread", true, false) == null, "read")
+	expect(_button(phone, "App_today").find_child("Unread", true, false) == null, "read")
 	phone.open_app("pager")
+	expect_equal(phone.page, "today", "the pager is part of Today (1.31.0)")
 	var list := phone.find_child("List", true, false)
-	expect(list.get_child(0).name == "Page_1" and list.get_child(1).name == "Page_0", "pages, newest first")
+	var newer := list.find_child("Page_1", false, false)
+	var older := list.find_child("Page_0", false, false)
+	expect(newer != null and older != null and newer.get_index() < older.get_index(), "pages, newest first")
+	expect(list.find_child("Lab_d4_lakshmi", false, false) != null, "with the lab's results on the same page")
 	phone.back()
 	phone.open_app("feed")
 	expect(phone.find_child("Post_d1_welcome", true, false) != null, "the hospital's welcome post")
@@ -849,7 +855,7 @@ func test_no_page_is_wider_than_the_phone() -> void:
 	var phone := hud.open_phone()
 	var room := phone.body.size.x - UiKit.px(12) + 1.0
 	var pages: Array = []
-	for app: String in ["", "chats", "calls", "lab", "pager", "feed", "photos"]:
+	for app: String in ["", "chats", "calls", "today", "feed", "photos"]:
 		pages.append([app, ""])
 	for chat: String in ["family", "batch", "varun", "priya", "iyer"]:
 		pages.append(["chat", chat])
@@ -884,7 +890,7 @@ func test_empty_apps_say_so() -> void:
 	var doctor := _doctor(1, 5 * 60)
 	var hud := _hud(doctor)
 	var phone := hud.open_phone()
-	for app: String in ["chats", "calls", "lab", "pager", "feed", "photos"]:
+	for app: String in ["chats", "calls", "today", "feed", "photos"]:
 		phone.open_app(app)
 		expect(phone.find_child("Empty", true, false) != null, "%s says there's nothing yet" % app)
 		phone.back()

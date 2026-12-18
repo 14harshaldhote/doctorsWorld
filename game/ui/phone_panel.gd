@@ -15,9 +15,12 @@ signal closed
 ## A call is over (answered, declined or hung up): its id.
 signal call_ended(call_id: String)
 
-const APPS := [["chats", "Chats", "chat"], ["calls", "Calls", "call"], ["lab", "Lab results", "flask"],
-	["pager", "Pager", "pager"], ["feed", "Feed", "feed"], ["photos", "Photos", "photo"], ["maps", "Maps", "map"],
+const APPS := [["chats", "Chats", "chat"], ["calls", "Calls", "call"], ["today", "Today", "pager"],
+	["feed", "Feed", "feed"], ["photos", "Photos", "photo"], ["maps", "Maps", "map"],
 	["radio", "Radio", "radio"], ["diary", "Diary", "book"]]
+## Apps that live inside another now: the lab and the pager are Today
+## (1.31.0).
+const MOVED := {"lab": "today", "pager": "today"}
 ## The hospital on the Maps app, as an intern first sees it (HospitalPlaces
 ## opens the rest as the doctor rises).
 const PLACES := HospitalPlaces.BASE
@@ -269,7 +272,7 @@ func back() -> void:
 
 
 func open_app(app: String) -> void:
-	_go(app)
+	_go(str(MOVED.get(app, app)))
 
 
 func open_chat(chat: String) -> void:
@@ -335,11 +338,10 @@ func _show(to: String, arg: String = "", clear_history: bool = true) -> void:
 			PhoneBook.mark_seen(profile, "calls")
 		"call":
 			built = _call_page()
-		"lab":
-			built = _lab_page()
+		"today", "lab", "pager":
+			page = "today"
+			built = _today_page()
 			PhoneBook.mark_seen(profile, "lab")
-		"pager":
-			built = _pager_page()
 		"feed":
 			built = _feed_page()
 			PhoneBook.mark_seen(profile, "feed")
@@ -379,10 +381,8 @@ func _page_signature() -> String:
 			return "%d|%s" % [PhoneBook.thread(profile, page_arg).size(), str(PhoneBook.pending_reply(profile, page_arg).get("id", ""))]
 		"call", "photo":
 			return page
-		"pager":
-			return str(pager_log.size())
-		"lab":
-			return str(_lab_items().size())
+		"today":
+			return "%d|%d|%s" % [pager_log.size(), _lab_items().size(), str(place_now().get("next", ""))]
 		"radio":
 			return "%s|%s|%s" % [radio.playing(), radio.song_id, str(radio.request.get("text", ""))] if radio != null else ""
 	return "%d|%d" % [PhoneBook.arrived(profile).size(), PhoneBook.badge(profile)]
@@ -648,8 +648,8 @@ func _app_button(app: String, title: String, icon: String, live: Array) -> Contr
 	button.focus_mode = Control.FOCUS_NONE
 	button.custom_minimum_size = Vector2(UiKit.px(44), UiKit.px(44))
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var colour: Color = {"chats": Color("#2E9E6B"), "calls": Color("#3B8F5A"), "lab": Color("#5B6FD8"),
-		"pager": Color("#C98A1E"), "feed": Color("#C2457A"), "photos": Color("#E07A3C"), "maps": Color("#3E7CB1"),
+	var colour: Color = {"chats": Color("#2E9E6B"), "calls": Color("#3B8F5A"), "today": Color("#C98A1E"),
+		"feed": Color("#C2457A"), "photos": Color("#E07A3C"), "maps": Color("#3E7CB1"),
 		"radio": Color("#B0482F"), "diary": Color("#7A5C3E")}.get(app, UiKit.TEAL)
 	button.add_theme_stylebox_override("normal", UiKit.box(colour, 12))
 	button.add_theme_stylebox_override("hover", UiKit.box(colour, 12))
@@ -665,7 +665,7 @@ func _app_button(app: String, title: String, icon: String, live: Array) -> Contr
 	glyph.offset_right = UiKit.px(11)
 	glyph.offset_bottom = UiKit.px(11)
 	button.add_child(glyph)
-	var waiting := 0 if app == "pager" else PhoneBook.app_unread(profile, app, live)
+	var waiting := PhoneBook.app_unread(profile, "lab" if app == "today" else app, live)
 	if waiting > 0:
 		var dot := _count_dot(waiting, UiKit.CORAL if app == "calls" else UiKit.AMBER)
 		dot.anchor_left = 1.0
@@ -1176,30 +1176,59 @@ func call_caption() -> String:
 
 # --- Lab results, pager, feed and photos ------------------------------------------------
 
-func _lab_page() -> Control:
-	var made := _page("Lab results", "Today's reports, as they come back")
+## Today (1.31.0): the day on one page, newest first: the pager's pages and
+## the lab's results together, under where the story wants the doctor next.
+func _today_page() -> Control:
+	var made := _page("Today", "Day %d · pages and results, newest first" % profile.day)
 	var list: VBoxContainer = made[1]
-	var items := _lab_items()
-	if items.is_empty():
-		list.add_child(_empty("No reports yet. Send a test from casualty and it lands here when it's back."))
-	for item: Dictionary in items:
-		var row := _row("Lab_" + str(item["id"]))
-		var words := UiKit.vbox(2)
-		row.add_child(words)
-		var top := UiKit.hbox(4)
-		words.add_child(top)
-		var who := UiKit.label(str(item.get("patient", "")), 9.5, UiKit.TEXT, UiKit.heavy_font())
-		who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		who.clip_text = true
-		who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		top.add_child(who)
-		top.add_child(UiKit.label(PhoneBook.when_text(profile, int(item["stamp"])), 8, UiKit.TEXT_SOFT))
-		var high := bool(item.get("high", false))
-		words.add_child(_wrapped(str(item.get("test", "")) + ("  ·  Look at this" if high else ""), 8.5,
-			UiKit.AMBER if high else UiKit.MINT, _inner_width() - UiKit.px(16), UiKit.heavy_font()))
-		words.add_child(_wrapped(str(item.get("result", "")), 9.5, UiKit.TEXT_LABEL, _inner_width() - UiKit.px(16)))
-		list.add_child(row)
+	var next := str(place_now().get("next", ""))
+	if not next.is_empty():
+		list.add_child(_wrapped("Next: " + next, 9.5, UiKit.AMBER, _inner_width(), UiKit.heavy_font()))
+	var entries: Array = []
+	for item: Dictionary in _lab_items():
+		entries.append({"stamp": int(item["stamp"]), "lab": item})
+	for index in pager_log.size():
+		var paged: Dictionary = pager_log[index]
+		entries.append({"stamp": int(paged.get("stamp", 0)), "page": paged, "index": index})
+	entries.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a["stamp"]) != int(b["stamp"]):
+			return int(a["stamp"]) > int(b["stamp"])
+		if a.has("page") != b.has("page"):
+			return a.has("page")
+		return int(a.get("index", 0)) > int(b.get("index", 0)))
+	if entries.is_empty():
+		list.add_child(_empty("No pages, no results. Quiet. Suspiciously quiet."))
+	for entry: Dictionary in entries:
+		list.add_child(_lab_row(entry["lab"]) if entry.has("lab") else _page_row(entry["page"], int(entry["index"])))
 	return made[0]
+
+
+func _lab_row(item: Dictionary) -> Control:
+	var row := _row("Lab_" + str(item["id"]))
+	var words := UiKit.vbox(2)
+	row.add_child(words)
+	var top := UiKit.hbox(4)
+	words.add_child(top)
+	var who := UiKit.label("Lab · " + str(item.get("patient", "")), 9.5, UiKit.TEXT, UiKit.heavy_font())
+	who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	who.clip_text = true
+	who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	top.add_child(who)
+	top.add_child(UiKit.label(PhoneBook.when_text(profile, int(item["stamp"])), 8, UiKit.TEXT_SOFT))
+	var high := bool(item.get("high", false))
+	words.add_child(_wrapped(str(item.get("test", "")) + ("  ·  Look at this" if high else ""), 8.5,
+		UiKit.AMBER if high else UiKit.MINT, _inner_width() - UiKit.px(16), UiKit.heavy_font()))
+	words.add_child(_wrapped(str(item.get("result", "")), 9.5, UiKit.TEXT_LABEL, _inner_width() - UiKit.px(16)))
+	return row
+
+
+func _page_row(entry: Dictionary, index: int) -> Control:
+	var row := _row("Page_%d" % index)
+	var words := UiKit.vbox(2)
+	row.add_child(words)
+	words.add_child(UiKit.label("Pager · " + PhoneBook.clock(int(entry.get("stamp", 0))), 8, UiKit.AMBER, UiKit.heavy_font()))
+	words.add_child(_wrapped(str(entry.get("text", "")), 9.5, UiKit.TEXT, _inner_width() - UiKit.px(16)))
+	return row
 
 
 ## Where the doctor is now, and where the story wants them next.
@@ -1398,22 +1427,6 @@ func _rebuild_radio() -> void:
 	var scroll := _scroll_position()
 	_show("radio", "", false)
 	_set_scroll(scroll)
-
-
-func _pager_page() -> Control:
-	var made := _page("Pager", "Today's pages, newest first")
-	var list: VBoxContainer = made[1]
-	if pager_log.is_empty():
-		list.add_child(_empty("Quiet. Suspiciously quiet."))
-	for index in range(pager_log.size() - 1, -1, -1):
-		var entry: Dictionary = pager_log[index]
-		var row := _row("Page_%d" % index)
-		var words := UiKit.vbox(2)
-		row.add_child(words)
-		words.add_child(UiKit.label(PhoneBook.clock(int(entry.get("stamp", 0))), 8, UiKit.AMBER, UiKit.heavy_font()))
-		words.add_child(_wrapped(str(entry.get("text", "")), 9.5, UiKit.TEXT, _inner_width() - UiKit.px(16)))
-		list.add_child(row)
-	return made[0]
 
 
 func _feed_page() -> Control:

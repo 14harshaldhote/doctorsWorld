@@ -385,3 +385,35 @@ func test_a_party_night_or_a_night_with_somebody_waiting_has_no_call() -> void:
 		evening.choose("bed")
 		expect(evening.play_until(func() -> bool: return evening.is_done(), 0), "bed")
 		expect_equal(doctor.count(NightCalls.TAKEN), 0, "no call on Day %d, a party night" % day)
+
+
+# --- The phone in bed -----------------------------------------------------------------
+
+func test_scrolling_in_bed_reads_the_real_feed_one_more_at_a_time_and_never_twice() -> void:
+	var doctor := _night_doctor()
+	doctor.day = 12
+	doctor.set_count("hospital_seed", 4242)
+	var evening := add_node(Evening.new(doctor, 11, 18 * 60 + 40)) as Evening
+	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+	evening.choose("hostel")
+	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "home")
+	var waiting := evening._new_posts()
+	expect(waiting.size() >= 2, "the feed has posts tonight (%d)" % waiting.size())
+	var start := evening.minutes
+	evening.choose("scroll")
+	var first := str(waiting[0]["text"])
+	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "back to the menu")
+	expect_equal(evening.minutes, start + 15, "fifteen minutes")
+	expect_equal(Array(evening.panel.row_ids())[0], "more", "one more, first in the list")
+	var shown := 1
+	while evening.available("more"):
+		evening.choose("more")
+		expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "one more")
+		shown += 1
+	expect_equal(evening.minutes, start + 15 * shown, "fifteen minutes a post (%d)" % shown)
+	expect(shown <= Evening.SCROLL_MOST, "it stops somewhere")
+	expect(doctor.count(Evening.SCROLL_SEEN) >= int(waiting[0]["stamp"]), "the newest post is seen")
+	var later := add_node(Evening.new(doctor, 11, 18 * 60 + 40)) as Evening
+	later.minutes = evening.minutes
+	for post: Dictionary in later._new_posts():
+		expect(str(post["text"]) != first, "a post scrolled past isn't new again")

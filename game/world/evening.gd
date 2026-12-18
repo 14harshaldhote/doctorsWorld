@@ -14,7 +14,9 @@ extends Node3D
 ##   call     a video call home: Mum, Dad and Anu, all talking at once
 ##   eat      something that isn't a biscuit (going to bed hungry costs sleep)
 ##   study    reading up on tomorrow (a little XP, an hour of sleep)
-##   scroll   the phone in bed (nothing at all, forty-five minutes of it)
+##   scroll   the phone in bed: the doctor's own feed, newest first, a post
+##            at a time, and "One more" for as long as there's something new
+##            (fifteen minutes a post; 1.31.0)
 ##   party    on a party night: the party, its game and maybe the pager; the
 ##            party is the rest of the evening
 ##
@@ -30,7 +32,11 @@ signal finished
 ## The party is winding down after this.
 const PARTY_UNTIL := 22 * 60
 const CANTEEN_ROWS := ["party", "canteen", "cricket", "radio", "hostel"]
-const HOSTEL_ROWS := ["party", "call", "eat", "study", "scroll"]
+const HOSTEL_ROWS := ["party", "more", "call", "eat", "study", "scroll"]
+## The most posts one night in bed, and the newest post seen in bed before.
+const SCROLL_MOST := 8
+const SCROLL_SEEN := "life_scroll_seen"
+const SCROLL_LINES := "life_scroll_lines"
 ## How long a card that moves the evening on stays, if nobody taps it.
 const CARD_TIME := 5.0
 ## The radio's song.
@@ -65,6 +71,9 @@ var after := {}
 ## {id, bed, food}, else {}.
 var night_call := {}
 var _had_after := false
+## Tonight's feed in bed, still to scroll (newest first), and how far.
+var _feed_queue: Array = []
+var _scrolled := 0
 
 var camera: FitCamera
 var ui: ConversationUi
@@ -241,6 +250,9 @@ func rows() -> Array[Dictionary]:
 			var line := CricketNights.row(CricketNights.bowler(profile, day))
 			row["title"] = str(line["title"])
 			row["sub"] = str(line["sub"])
+		elif id == "more":
+			row["sub"] = "%d new on the feed. Fifteen minutes each" % _feed_queue.size()
+			row["highlight"] = true
 		elif id == "hostel" and not party.is_empty() and not done.has("party"):
 			row["sub"] = "Skip the party. They'll notice."
 		found.append(row)
@@ -262,6 +274,8 @@ func available(id: String) -> bool:
 			return not Songs.song(RADIO_SONG).is_empty()
 		"hostel":
 			return where == "canteen"
+		"more":
+			return where == "hostel_room" and done.has("scroll") and not _feed_queue.is_empty() and _scrolled < SCROLL_MOST
 		"bed":
 			return true
 	return where == "hostel_room" and _activity(id).has("minutes")
@@ -295,6 +309,8 @@ func choose(id: String) -> void:
 			_study()
 		"scroll":
 			_scroll()
+		"more":
+			_scroll_card()
 		"bed":
 			go_to_bed()
 
@@ -516,14 +532,50 @@ func _study() -> void:
 
 
 func _scroll() -> void:
-	var entry := _activity("scroll")
-	var lines: Array = Life.rule("scrolls", [])
-	var text := str(lines[absi(("scroll|%d|%d" % [ShiftDay.hospital_seed(profile), day]).hash()) % lines.size()]) \
-		if not lines.is_empty() else ""
-	_card(str(entry.get("title", "Scroll in bed")), text, func() -> void:
+	_feed_queue = _new_posts()
+	_scrolled = 0
+	_scroll_card()
+
+
+## The feed's posts the doctor hasn't scrolled past in bed before, newest
+## first, up to now.
+func _new_posts() -> Array:
+	var seen := profile.count(SCROLL_SEEN)
+	var until := PhoneBook.stamp(day, minutes)
+	return PhoneBook.feed(profile).filter(func(post: Dictionary) -> bool:
+		return int(post["stamp"]) > seen and int(post["stamp"]) <= until and not str(post.get("text", "")).is_empty())
+
+
+## One more post (or, with nothing new, a line about the scrolling itself),
+## fifteen minutes of it.
+func _scroll_card() -> void:
+	var entry := _activity("scroll" if _scrolled == 0 else "more")
+	var spent := int(entry.get("minutes", 15))
+	var text := ""
+	if not _feed_queue.is_empty():
+		var post: Dictionary = _feed_queue.pop_front()
+		text = "%s: %s" % [PhoneBook.contact_name(str(post["from"]), post), str(post["text"])]
+		profile.set_count(SCROLL_SEEN, maxi(profile.count(SCROLL_SEEN), int(post["stamp"])))
+	else:
+		text = _scroll_line(minutes + spent)
+	_scrolled += 1
+	var title := str(entry.get("title", "Scroll in bed")) if _scrolled == 1 else "One more · %s" % Life.clock(minutes + spent)
+	_card(title, text, func() -> void:
 		done["scroll"] = true
-		minutes += int(entry.get("minutes", 45))
+		minutes += spent
 		show_menu())
+
+
+# Nothing new on the feed: one of the scrolling lines not seen before, then
+# just the clock.
+func _scroll_line(at: int) -> String:
+	var lines: Array = Life.rule("scrolls", [])
+	var used := profile.count(SCROLL_LINES)
+	for index in mini(lines.size(), 30):
+		if used & (1 << index) == 0:
+			profile.set_count(SCROLL_LINES, used | (1 << index))
+			return str(lines[index])
+	return "Nothing new since last night. You refresh until %s anyway." % Life.clock(at)
 
 
 # --- The party --------------------------------------------------------------------------
