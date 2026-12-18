@@ -1625,7 +1625,13 @@
 "Chief. I've thanked a lot of doctors in this building. Mostly for coming in under budget. This is different.": {
 "style": "soft"
 },
+"Chief. Last night I gave Mr. Arora his blood thinner twice. Priya caught it at two. He's fine. Completely fine.": {
+"style": "plain"
+},
 "Chief. Sit, please. The board has your numbers. Staff, money, and what the town thinks of us. Mr. Malhotra has made a chart.": {
+"style": "dry"
+},
+"Chief. Sit, sit. I brought my stethoscope out of habit. I'm not staying.": {
 "style": "dry"
 },
 "Chief. The numbers again. Sit. Mr. Malhotra has a new chart, and a new pointer to go with it.": {
@@ -2450,6 +2456,9 @@
 "Dr. Sethi hasn't said a word to anyone since the meeting. The ward's never been this quiet.": {
 "style": "dry"
 },
+"Dr. Sethi said there's a way to write these up. A known complication. Like Mrs. Sinha. He said you'd know where the form is.": {
+"style": "plain"
+},
 "Dr. Sethi started our day-case pilot on Tuesday. Dr. Kapoor's model. Three gallbladders, all home by evening.": {
 "style": "mock"
 },
@@ -2727,6 +2736,9 @@
 "style": "mock"
 },
 "Everyone does. The good ones remember them.": {
+"style": "soft"
+},
+"Everyone says that's how it's done here. Is it? I just want to do it the way it's done here.": {
 "style": "soft"
 },
 "Everyone says they're perfectly healthy. Everyone always says that.": {
@@ -3422,6 +3434,9 @@
 "Good. Twenty seconds at something far away. My optometrist says it. She also says I'm too young for glasses.": {
 "style": "lively"
 },
+"Good. Use plain words. She was a postmistress. She'll check the envelope for steam.": {
+"style": "dry"
+},
 "Good. Warm swabs, and we wait... Five minutes... Look. Pink. It's moving. It's back.": {
 "style": "lively"
 },
@@ -4021,6 +4036,9 @@
 "I came about my hernia, not the forecast.": {
 "style": "dry"
 },
+"I came to tell you I've written to Shanta Kurup. Everything. The swab, the count I signed, the word adhesions, and whose idea it was.": {
+"style": "tired"
+},
 "I can't go to the committee. He is the committee. And the police? And tell them what? That I'm... that?": {
 "style": "lively"
 },
@@ -4041,6 +4059,9 @@
 },
 "I did. And a good surgeon says no to the head of department when the head is wrong.": {
 "style": "dry"
+},
+"I didn't ask you. The last time the nurses needed you, you sent agency staff through our picket line. So this time, I didn't need you.": {
+"style": "tired"
 },
 "I didn't get the seat. Number two got it. He's very good. I hate him, and he's very good.": {
 "style": "dry",
@@ -4146,6 +4167,9 @@
 },
 "I know what you did. I was on the picket line. I'd like you to say it anyway, for the minutes.": {
 "style": "dry"
+},
+"I know you are. That's why I'm telling you myself, instead of letting Malhotra do it. Pay her properly.": {
+"style": "soft"
 },
 "I know. I know. Trust me, I know.": {
 "style": "soft"
@@ -4339,6 +4363,9 @@
 },
 "I was a postmistress for thirty years, Venu. I know when an envelope's been steamed.": {
 "style": "dry"
+},
+"I was going to offer to teach. Then I remembered what I'd be teaching. Not while that discharge letter has your name on it, and mine behind it.": {
+"style": "tired"
 },
 "I was there. For once, I was there. Not hiding in a side room. In a corridor, with the lights on.": {
 "style": "soft"
@@ -5619,6 +5646,9 @@
 "Mrs. Sinha asked for the whole sentence, {called}. Not half of it.": {
 "style": "dry"
 },
+"Mrs. Sinha too? Okay. Okay. I didn't know you could go back and fix one.": {
+"style": "soft"
+},
 "Mrs. Sinha. A tiny duct in your liver was leaking. That can happen to anyone. But I sent you home six hours after the operation, and nobody rang you. That part is on me.": {
 "style": "soft"
 },
@@ -6877,6 +6907,9 @@
 "Priya moved one chair at the desk yesterday. Grace knew by eight this morning. Nobody told her. We're still investigating.": {
 "style": "mock"
 },
+"Priya runs my floor for two weeks. Acting head nurse. I've told her. I've told Malhotra. Now I'm telling you.": {
+"style": "dry"
+},
 "Priya says you sent the agency back. Nobody on this line will forget that.": {
 "style": "soft"
 },
@@ -7402,6 +7435,9 @@
 "She corrected your formula. With a red pen. Doctor, I have never been so happy to see someone else fail.": {
 "style": "mock"
 },
+"She did it from the trolley on the way to theatre, Chief. Before the anaesthetic.": {
+"style": "plain"
+},
 "She didn't speak for a whole day. Then this morning she knocked on my door and asked if you eat pork.": {
 "style": "plain"
 },
@@ -7470,6 +7506,9 @@
 },
 "She won't say why. She doesn't have to. I've got eleven letters that say why.": {
 "style": "dry"
+},
+"She wrote back one line. Twenty-two years, Doctor. Thank you for the twenty-third.": {
+"style": "soft"
 },
 "She wrote to the board. She says you were the only one who explained anything. Most... irregular.": {
 "style": "dry"
@@ -8449,6 +8488,9 @@
 },
 "Thank you, Chief. I'll never do it again. Priya won't like it, though.": {
 "style": "dry"
+},
+"Thank you, Chief. That's exactly what Dr. Sethi said you'd say.": {
+"style": "plain"
 },
 "Thank you, Chief. You're invited. You have to dance. It's in the contract. Priya wrote the contract.": {
 "style": "lively"
@@ -9552,6 +9594,9 @@
 },
 "Then hold mine. ...There. Now I'll sleep.": {
 "style": "soft"
+},
+"Then it rests on you. It's heavier than it looks. Ask me how I know.": {
+"style": "tired"
 },
 "Then let it teach us properly.": {
 "style": "dry"
@@ -10795,6 +10840,9 @@
 "With pleasure, Doctor. Every time is written down. I made sure.": {
 "style": "dry"
 },
+"With the pay. At least you're quick when somebody else has done the deciding.": {
+"style": "dry"
+},
 "With your blessing. That's kind. It's also how wards empty, one blessing at a time.": {
 "style": "dry"
 },
@@ -11095,6 +11143,9 @@
 "You order more tests than anyone. Is that a technique? Should I be doing that?": {
 "style": "mock"
 },
+"You owned your half in front of the board. I've been carrying mine round the house for seven months. My wife says it's heavier than the spice rack.": {
+"style": "dry"
+},
 "You phoned the ICU at two in the morning. Their registrar still talks about it. They had a surgeon standing by. They needed him.": {
 "style": "soft"
 },
@@ -11250,6 +11301,9 @@
 },
 "You told the board a department lives within its budget. This department is living on Priya's double shifts.": {
 "style": "dry"
+},
+"You told the board it was my order. It was. You were also the one who said it to her face. We both carry that. I've started carrying my half.": {
+"style": "tired"
 },
 "You told the board you were on the nurses' side. I was in the corridor. I heard. Now's when that costs something.": {
 "style": "dry"

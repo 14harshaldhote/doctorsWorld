@@ -95,6 +95,9 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 		if said_flags < MOST_ANSWERS and not line.is_empty() and not _written(profile, line):
 			lines.append(_note(profile, line))
 			said_flags += 1
+	var shut := Doors.diary_line(profile, day)
+	if not shut.is_empty() and not _written(profile, shut):
+		lines.append(_note(profile, shut))
 	var opened := Envelope.diary_line(profile, day)
 	if not opened.is_empty() and not _written(profile, opened):
 		lines.append(_note(profile, opened))

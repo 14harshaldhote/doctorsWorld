@@ -1278,6 +1278,11 @@ func _talk(key: String, partner: String) -> void:
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings"]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
+	# A door an old answer closed (Doors): its scene instead of this one.
+	var door := Doors.swap(profile, key)
+	if not door.is_empty():
+		steps = Doors.steps(door)
+		Doors.closed(profile, door)
 	mode = "story"
 	conversation = key
 	talking_with = partner

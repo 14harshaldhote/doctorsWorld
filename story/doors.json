@@ -1,0 +1,245 @@
+{
+	"_about": "Doors that close (1.29.0, Doors): the three biggest answers in the written story shut a later scene for good. When the hard call a door names comes round in the Chief's days and its condition holds, the door's scene plays instead: Dr. Rao doesn't come back to teach after the swab lie (Day 20), Dr. Saxena asks for the known complication form after Mrs. Sinha was covered up (Day 25), and Grace arranges her own cover after the agency nurses broke the strike (Day 26). The day's diary page notes it. Choices keep the hard call's own flags where they mean the same thing, so the Chief's numbers still move.",
+	"doors": {
+		"rao_letter": {
+			"closes": "hc_rao_returns",
+			"if": "candour_lied",
+			"why": "You wrote adhesions for Dr. Rao on Day 20 and told Mrs. Kurup the same to her face. He doesn't come back to teach.",
+			"steps": [
+				{
+					"say": "rao",
+					"text": "Chief. Sit, sit. I brought my stethoscope out of habit. I'm not staying.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "rao",
+					"text": "I came to tell you I've written to Shanta Kurup. Everything. The swab, the count I signed, the word adhesions, and whose idea it was.",
+					"mood": "tired",
+					"head": "down"
+				},
+				{
+					"if": "hod_blamed",
+					"then": [
+						{
+							"say": "rao",
+							"text": "You told the board it was my order. It was. You were also the one who said it to her face. We both carry that. I've started carrying my half.",
+							"mood": "tired",
+							"gesture": "chest"
+						}
+					],
+					"else": [
+						{
+							"say": "rao",
+							"text": "You owned your half in front of the board. I've been carrying mine round the house for seven months. My wife says it's heavier than the spice rack.",
+							"mood": "calm",
+							"gesture": "shrug"
+						}
+					]
+				},
+				{
+					"say": "rao",
+					"text": "She wrote back one line. Twenty-two years, Doctor. Thank you for the twenty-third.",
+					"mood": "calm",
+					"head": "nod"
+				},
+				{
+					"say": "rao",
+					"text": "I was going to offer to teach. Then I remembered what I'd be teaching. Not while that discharge letter has your name on it, and mine behind it.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Write",
+							"text": "I'll write to her today. Everything.",
+							"flag": "door_rao_wrote",
+							"trust": {
+								"rao": 2
+							},
+							"standing": {
+								"public": 2
+							},
+							"then": [
+								{
+									"say": "rao",
+									"text": "Good. Use plain words. She was a postmistress. She'll check the envelope for steam.",
+									"mood": "calm",
+									"head": "nod"
+								}
+							]
+						},
+						{
+							"tone": "Leave it",
+							"text": "It's done, Dr. Rao. Let it rest.",
+							"flag": "door_rao_left",
+							"trust": {
+								"rao": -3
+							},
+							"then": [
+								{
+									"say": "rao",
+									"text": "Then it rests on you. It's heavier than it looks. Ask me how I know.",
+									"mood": "tired",
+									"gesture": "shrug"
+								}
+							]
+						}
+					]
+				}
+			],
+			"diary": "Dr. Rao came back today, but not to teach. He's written to Mrs. Kurup and told her everything, my part included. Some doors you shut yourself and only hear close later."
+		},
+		"known_complication": {
+			"closes": "hc_intern_slip",
+			"if": "sinha_covered",
+			"why": "You wrote Mrs. Sinha up as a known complication on Day 25 to cover Dr. Sethi. Dr. Saxena learns that's how it's done.",
+			"steps": [
+				{
+					"say": "saxena",
+					"text": "Chief. Last night I gave Mr. Arora his blood thinner twice. Priya caught it at two. He's fine. Completely fine.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "saxena",
+					"text": "Dr. Sethi said there's a way to write these up. A known complication. Like Mrs. Sinha. He said you'd know where the form is.",
+					"mood": "worried",
+					"head": "down",
+					"to": "you"
+				},
+				{
+					"say": "saxena",
+					"text": "Everyone says that's how it's done here. Is it? I just want to do it the way it's done here.",
+					"mood": "worried",
+					"gesture": "chest",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Report",
+							"text": "No. We report it together, today. And I'm writing Mrs. Sinha up properly too.",
+							"flag": "hc_intern_slip_report",
+							"trust": {
+								"saxena": 2
+							},
+							"standing": {
+								"staff": 2,
+								"public": 3
+							},
+							"then": [
+								{
+									"say": "saxena",
+									"text": "Mrs. Sinha too? Okay. Okay. I didn't know you could go back and fix one.",
+									"mood": "calm",
+									"head": "nod"
+								}
+							]
+						},
+						{
+							"tone": "The form",
+							"text": "Known complication. I'll show you the form.",
+							"flag": "hc_intern_slip_quiet",
+							"trust": {
+								"saxena": 1
+							},
+							"standing": {
+								"staff": -3,
+								"public": -2
+							},
+							"then": [
+								{
+									"say": "saxena",
+									"text": "Thank you, Chief. That's exactly what Dr. Sethi said you'd say.",
+									"mood": "calm",
+									"gesture": "chest"
+								}
+							]
+						}
+					]
+				}
+			],
+			"diary": "Dr. Saxena asked me for the known complication form today. Dr. Sethi told her I'd know where it was. I did. That's the worst part."
+		},
+		"grace_decided": {
+			"closes": "hc_grace_cover",
+			"if": "strike_agency",
+			"why": "You signed for agency nurses through the picket on Day 26. Grace doesn't ask you who runs her floor.",
+			"steps": [
+				{
+					"say": "grace",
+					"text": "Priya runs my floor for two weeks. Acting head nurse. I've told her. I've told Malhotra. Now I'm telling you.",
+					"mood": "focused",
+					"gesture": "point",
+					"to": "you"
+				},
+				{
+					"say": "priya",
+					"text": "She did it from the trolley on the way to theatre, Chief. Before the anaesthetic.",
+					"mood": "worried",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				{
+					"say": "grace",
+					"text": "I didn't ask you. The last time the nurses needed you, you sent agency staff through our picket line. So this time, I didn't need you.",
+					"mood": "calm",
+					"gesture": "fold_arms",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Sorry",
+							"text": "I was wrong about the strike, Grace. I'm sorry.",
+							"flag": "hc_grace_cover_priya",
+							"trust": {
+								"grace": 3,
+								"priya": 2
+							},
+							"standing": {
+								"staff": 4,
+								"money": -2
+							},
+							"then": [
+								{
+									"say": "grace",
+									"text": "I know you are. That's why I'm telling you myself, instead of letting Malhotra do it. Pay her properly.",
+									"mood": "calm",
+									"head": "nod"
+								}
+							]
+						},
+						{
+							"tone": "Agree",
+							"text": "Priya, then. With the pay.",
+							"flag": "hc_grace_cover_priya",
+							"trust": {
+								"grace": 1,
+								"priya": 3
+							},
+							"standing": {
+								"staff": 3,
+								"money": -2
+							},
+							"then": [
+								{
+									"say": "grace",
+									"text": "With the pay. At least you're quick when somebody else has done the deciding.",
+									"mood": "tired",
+									"gesture": "shrug"
+								}
+							]
+						}
+					]
+				}
+			],
+			"diary": "Grace arranged her own cover from a trolley on the way to theatre. She didn't ask me. She told me why: the strike, still."
+		}
+	}
+}
