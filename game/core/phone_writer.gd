@@ -158,6 +158,8 @@ static func items(profile: PlayerProfile) -> Array:
 	# (stage 27).
 	found.append_array(Lives.items(profile))
 	found.append_array(Life.items(profile))
+	# Heads-ups from colleagues who trust the doctor, and HR's word (1.29.0).
+	found.append_array(TrustDoors.items(profile))
 	return found
 
 
@@ -170,6 +172,12 @@ static func _written_days(profile: PlayerProfile, chats: Array) -> Dictionary:
 		if PhoneBook.holds(profile, str(entry.get("when", ""))):
 			days[int(entry.get("day", 0))] = true
 	return days
+
+
+## A text in a chat, for the other parts of the game that write the phone
+## (TrustDoors).
+static func message(id: String, chat: String, from: String, text: String, day: int, at: int) -> Dictionary:
+	return _make(id, "chat", chat, from, text, "", day, at)
 
 
 static func _make(id: String, kind: String, chat: String, from: String, text: String, photo: String, day: int,

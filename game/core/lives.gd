@@ -105,20 +105,38 @@ static func can_start(profile: PlayerProfile, id: String, day: int) -> bool:
 	return last <= 0 or day - last >= int(data().get("gap_days", 2))
 
 
-## Who asks today: the arc whose colleague wants it most, if they want it
-## enough, or "" (most days nobody does).
+## Who asks today: someone who trusts the doctor and has waited long
+## enough (a sure ask, 1.29.0), else the arc whose colleague wants it most,
+## if they want it enough, or "" (most days nobody does).
 static func today(profile: PlayerProfile) -> String:
 	var day := profile.day
 	var best := ""
 	var best_score := float(data().get("threshold", 0.6))
+	var sure := ""
 	for id: String in ids():
 		if not can_start(profile, id, day):
 			continue
+		if sure.is_empty() and day >= sure_day(profile, id) and profile.trust(who(id)) >= TrustDoors.high():
+			sure = id
 		var value := score(profile, id, day)
 		if value >= best_score:
 			best = id
 			best_score = value
-	return best
+	return best if not best.is_empty() else sure
+
+
+## The day a colleague who trusts the doctor asks for sure, if nobody else
+## has: within a week of the first day they could.
+static func sure_day(profile: PlayerProfile, id: String) -> int:
+	var from := maxi(int(data().get("first_day", 9)), int(arc(id).get("from_day", 0)))
+	var chapter_start := from
+	var chapters: Dictionary = data().get("chapters", {})
+	for name: String in arc(id).get("chapters", []):
+		if chapters.has(name):
+			var span: Array = chapters[name]
+			if profile.day >= int(span[0]) and profile.day <= int(span[1]):
+				chapter_start = maxi(from, int(span[0]))
+	return chapter_start + _roll(profile, "sure|" + id) % int(data().get("sure_within", 7))
 
 
 ## The colleague an arc is about.

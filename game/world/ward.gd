@@ -269,6 +269,8 @@ var wall: WallPanel
 ## The director's moments, silliness and breathers, the colleagues who come
 ## to ask, and the songs (stage 26).
 var feelings: WardFeelings
+## Colleagues' short lines as the doctor walks past (1.29.0).
+var passing: WardTalk
 var _clock_carry := 0.0
 var _paged_at := -1
 var _toasts: Array[Dictionary] = []
@@ -383,6 +385,7 @@ func _ready() -> void:
 	story.finished.connect(_on_talk_finished)
 	feelings = WardFeelings.new(self)
 	feelings.setup()
+	passing = WardTalk.new(self)
 	_begin_day()
 	StaticBatch.optimise(self)
 	_place_camera(1.0)
@@ -1036,9 +1039,18 @@ func _begin_day() -> void:
 			_queue_toast(line, 2, false)
 		# A page in the locker (1.28.0), or else the ward's new name for the
 		# doctor, let slip by whoever is here.
+		# A colleague's heads-up about today's crisis, or HR's word (texts,
+		# 1.29.0).
+		TrustDoors.morning(profile)
 		var page := Diary.morning(profile)
+		var curt := [] if not page.is_empty() else TrustDoors.handover(profile,
+			TrustDoors.handover_people().filter(func(who: String) -> bool: return present(who)))
 		if not page.is_empty():
 			_queue_toast(page, 3, false)
+		elif not curt.is_empty():
+			# Someone who has stopped trusting the doctor hands over in as few
+			# words as possible.
+			_queue_toast("%s: \"%s\"" % [Life.short_name(str(curt[1])), str(curt[0])], 3, false, curt)
 		else:
 			var here: Array = []
 			for who: String in ["priya", "tom"]:
@@ -2219,6 +2231,8 @@ func update(delta: float) -> void:
 	_tick_shift(delta)
 	if feelings != null:
 		feelings.tick(delta)
+	if passing != null:
+		passing.tick(delta)
 	if _answer_line != 0:
 		# A recorded answer keeps its own clock (the story's lines tick theirs).
 		if Speech.speaking(_answer_line):
@@ -2452,6 +2466,8 @@ func _start_shift() -> void:
 	_close_family()
 	if feelings != null:
 		feelings.reset()
+	if passing != null:
+		passing.reset()
 	if shift != null and shift.forgotten_patient() != null:
 		_queue_toast(Fates.handover_line(profile.day), 2, false)
 
@@ -3572,7 +3588,13 @@ func _code_blue(patient: ShiftPatient, text: String) -> void:
 	_code_in = CODE_SETTLE
 	_code_survived = false
 	hud.set_talking(true)
-	hud.toast(text)
+	# Someone who trusts the doctor comes running (1.29.0).
+	var running := TrustDoors.code_line(profile)
+	if running.is_empty():
+		hud.toast(text)
+	else:
+		hud.toast("%s\n%s: \"%s\"" % [text, Life.short_name(str(running[1])), str(running[0])])
+		Speech.say(str(running[0]), str(running[1]))
 	Sfx.play(self, "pager", -4.0)
 	Music.cue("emergency")
 	# The body now (at most one is built a call, so another may come first).
@@ -3841,8 +3863,14 @@ func _check_late() -> void:
 	var waited := profile.minutes - paged
 	if waited <= LATE_AFTER or str(current.get("id", "")) == "sign_off":
 		return
+	# Someone who trusts the doctor covers for them (1.29.0).
+	var waiting_for := str(current.get("with", ""))
+	var cover := TrustDoors.cover_line(profile, waiting_for)
+	if not cover.is_empty():
+		_queue_toast("%s: \"%s\"" % [Life.short_name(waiting_for), cover], 3, false, [cover, waiting_for])
+		return
 	late_beats += 1
-	var who := str(StoryBook.cast().get(str(current.get("with", "")), {}).get("name", "Everyone"))
+	var who := str(StoryBook.cast().get(waiting_for, {}).get("name", "Everyone"))
 	_queue_toast("You kept %s waiting %d minutes. Noted." % [who, waited], 3, false)
 
 

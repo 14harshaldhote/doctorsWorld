@@ -46,6 +46,7 @@ func _initialize() -> void:
 	# Nothing of the director's comes round by itself except where a shot
 	# asks for it (stage 26's own shots).
 	WardFeelings.hold = true
+	WardTalk.hold = true
 	_run.call_deferred()
 
 
@@ -1328,6 +1329,7 @@ static func _moment_waiting(ward: Ward) -> MomentCard:
 	WardFeelings.hold = false
 	ward.feelings.on_event({"kind": "moment", "moment": "photo", "patient": patient, "text": ""})
 	WardFeelings.hold = true
+	WardTalk.hold = true
 	for frame in 30:
 		ward.update(1.0 / 30.0)
 	Speech.stop()

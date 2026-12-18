@@ -1,0 +1,949 @@
+{
+	"_about": "Corridor talk (1.29.0): walking past a colleague on the ward or in casualty, they say one short line about the doctor's day, read from the record (Corridor). 'talk' maps a reason to its lines, each said once a career; 'answers' maps a colleague's ask answered (Lives) to its reason; 'callbacks' are a line from whoever heard an answer in the story, a few days after it ('after': [first, last] days later). No patient names and no player's name in these lines: they are recorded once.",
+	"rules": {
+		"from_day": 4,
+		"reach": 1.9,
+		"first_after": 40,
+		"gap": 150,
+		"most": 2,
+		"window": 5,
+		"grief": 35,
+		"late": 1500,
+		"short_hours": 5.0
+	},
+	"talk": {
+		"code_saved": [
+			{
+				"say": "priya",
+				"text": "Heard you brought someone back this morning. The defib wants a raise."
+			},
+			{
+				"say": "grace",
+				"text": "Good code. Enjoy it for one minute. The next one won't have read your reviews."
+			},
+			{
+				"say": "tom",
+				"text": "Bablu says you brought one back. He keeps touching your coat for luck. Please stop him."
+			},
+			{
+				"say": "zoya",
+				"text": "You got them back! I watched from the door. I'm not crying, it's the hand sanitiser."
+			},
+			{
+				"say": "sethi",
+				"text": "Nice save. I'd have been quicker, obviously. But nice."
+			},
+			{
+				"say": "iyer",
+				"text": "Your compressions were good today. Deep enough, fast enough. Now go and drink some water."
+			},
+			{
+				"say": "khan",
+				"text": "Your patient's awake and asking for chai. In my department, that's a full recovery."
+			}
+		],
+		"code_lost": [
+			{
+				"say": "grace",
+				"text": "You did everything right. Sometimes that's the worst part. Go and wash your face."
+			},
+			{
+				"say": "priya",
+				"text": "That one wasn't yours to keep. I'll remind you again at four, when you forget."
+			},
+			{
+				"say": "iyer",
+				"text": "You ran it properly. I read the sheet. Write it up, then take ten minutes. Ten. Not two."
+			},
+			{
+				"say": "tom",
+				"text": "Bad one, that. There's chai in the theatre pantry. It's terrible. Have it anyway."
+			},
+			{
+				"say": "zoya",
+				"text": "I don't know what to say, so I'll just stand here for a second. Is that okay?"
+			},
+			{
+				"say": "khan",
+				"text": "We tried. I know that sentence is useless. It's also true."
+			}
+		],
+		"codes_two": [
+			{
+				"say": "tom",
+				"text": "Two codes in one day. Do you also do birthday parties?"
+			},
+			{
+				"say": "priya",
+				"text": "Second code today. The crash cart has started recognising your footsteps."
+			},
+			{
+				"say": "grace",
+				"text": "Two codes in one day. Sit down for five minutes. That was not a suggestion."
+			},
+			{
+				"say": "sethi",
+				"text": "Two codes. You're hogging all the drama today."
+			},
+			{
+				"say": "zoya",
+				"text": "Two codes! My heart rate went up just watching. Is yours normal? Should I check?"
+			}
+		],
+		"deaths_yesterday": [
+			{
+				"say": "grace",
+				"text": "Yesterday's name is up. Look at it on your way past. It helps more than not looking."
+			},
+			{
+				"say": "iyer",
+				"text": "About yesterday. Write down what you'd do differently. If the answer is nothing, write that down too."
+			},
+			{
+				"say": "priya",
+				"text": "About yesterday. If you want to talk, I'm at the desk. If you don't, I'm still at the desk."
+			},
+			{
+				"say": "tom",
+				"text": "Heard about yesterday. Sorry, yaar. First chai's on me. It's bad chai, but it's free."
+			},
+			{
+				"say": "sethi",
+				"text": "Yesterday happens to everyone. Happened to me twice in one week. You don't stop. You just get quieter."
+			},
+			{
+				"say": "zoya",
+				"text": "I saw the wall this morning. Is it okay to ask how you're doing? Because I'm asking."
+			},
+			{
+				"say": "khan",
+				"text": "Yesterday. I heard. Eat something before theatre. Grief on an empty stomach is twice the size."
+			}
+		],
+		"deaths_many": [
+			{
+				"say": "grace",
+				"text": "Three names in one day. I've had days like that. You go home, you eat, you come back."
+			},
+			{
+				"say": "iyer",
+				"text": "A bad day for the wall yesterday. Not all of it was you. Learn which part was."
+			},
+			{
+				"say": "priya",
+				"text": "Yesterday was too much. For everyone. Grace cried in the linen room. Don't tell her I told you."
+			}
+		],
+		"no_dinner": [
+			{
+				"say": "grace",
+				"text": "You skipped dinner. Mani told me. Mani tells me everything. Eat before rounds."
+			},
+			{
+				"say": "priya",
+				"text": "No dinner last night? Your stomach just growled at bed three. Bed three growled back."
+			},
+			{
+				"say": "tom",
+				"text": "No dinner? Mani's offended. He's put extra chilli in your name."
+			},
+			{
+				"say": "zoya",
+				"text": "I've got two parathas in my bag. My mother packs for a family of six. Take one."
+			},
+			{
+				"say": "iyer",
+				"text": "You can't operate on an empty stomach. Well, you can. The patient would rather you didn't."
+			}
+		],
+		"hungry_two": [
+			{
+				"say": "grace",
+				"text": "Two nights with no dinner. Mani is keeping a plate. If it's still there at ten, I come looking."
+			},
+			{
+				"say": "priya",
+				"text": "Two nights, no dinner. If you faint, I'm filming it for the group. Eat."
+			},
+			{
+				"say": "khan",
+				"text": "Two nights without dinner. I've seen patients with better habits. Some of them were unconscious."
+			}
+		],
+		"late_bed": [
+			{
+				"say": "priya",
+				"text": "You look like you went to bed after one. Because you did. The hostel has eyes."
+			},
+			{
+				"say": "tom",
+				"text": "Late night? Your face says yes. Your hair says help."
+			},
+			{
+				"say": "zoya",
+				"text": "Were you up late too? I was reading about sepsis, and then about otters."
+			},
+			{
+				"say": "sethi",
+				"text": "Up past one, back by seven. Welcome to residency. Nobody gives medals."
+			},
+			{
+				"say": "grace",
+				"text": "Lights out by eleven, Doctor. The ward needs you sharp, not interesting."
+			}
+		],
+		"short_sleep": [
+			{
+				"say": "priya",
+				"text": "You slept, what, four hours? Don't sign anything important before chai."
+			},
+			{
+				"say": "grace",
+				"text": "Short sleep shows. Double-check your doses today. I will too."
+			},
+			{
+				"say": "iyer",
+				"text": "You're running on fumes. Take the easy cases this morning. That's an order dressed as advice."
+			},
+			{
+				"say": "khan",
+				"text": "Short night? I can see it from here. I'm an anaesthetist. I know what not asleep looks like."
+			},
+			{
+				"say": "tom",
+				"text": "Your eyes are doing that thing. The half-closed thing. Coffee, now, before you fall into a patient."
+			}
+		],
+		"party": [
+			{
+				"say": "tom",
+				"text": "Last night was a good one. My head disagrees. My head can file a complaint."
+			},
+			{
+				"say": "priya",
+				"text": "Party survivor! Your dancing is in three group chats. I only forwarded it to two."
+			},
+			{
+				"say": "zoya",
+				"text": "That party! I saw a consultant do the snake dance. I can't unsee it. I don't want to."
+			},
+			{
+				"say": "grace",
+				"text": "I hear there was a party. I hear everything. Rounds at eight anyway."
+			},
+			{
+				"say": "khan",
+				"text": "Good party. My feet are filing for divorce."
+			}
+		],
+		"skipped_party": [
+			{
+				"say": "tom",
+				"text": "You missed it last night. The samosas asked about you."
+			},
+			{
+				"say": "priya",
+				"text": "No-show at the party. It's fine. We talked about you. Mostly nicely."
+			},
+			{
+				"say": "zoya",
+				"text": "You didn't come last night! I saved you a seat. Then I sat in it. Sorry."
+			}
+		],
+		"called_home": [
+			{
+				"say": "priya",
+				"text": "You called home last night, didn't you? You look like someone who's been told to eat properly."
+			},
+			{
+				"say": "tom",
+				"text": "Called your mum? Good. Mine sends voice notes. Eleven minutes each. Mostly about the neighbour."
+			},
+			{
+				"say": "zoya",
+				"text": "You called home? My mother wants a call every night, and a report. With bullet points."
+			}
+		],
+		"no_call": [
+			{
+				"say": "priya",
+				"text": "When did you last call home? Don't answer that. Just call tonight."
+			},
+			{
+				"say": "grace",
+				"text": "Your mother will ring this ward eventually. They all do. Call her first."
+			},
+			{
+				"say": "iyer",
+				"text": "Call your family tonight. Trust me. You don't get those calls back later."
+			}
+		],
+		"cricket": [
+			{
+				"say": "tom",
+				"text": "Good knock last night. Not as good as mine. Mine was imaginary, but still."
+			},
+			{
+				"say": "sethi",
+				"text": "Saw the cricket last night. Your footwork is worse than your handwriting."
+			},
+			{
+				"say": "priya",
+				"text": "Car-park cricket again. The administrator's car has a new dent. Nobody saw anything."
+			}
+		],
+		"study": [
+			{
+				"say": "iyer",
+				"text": "You studied last night. I can tell. You used the word aetiology without being asked."
+			},
+			{
+				"say": "zoya",
+				"text": "You studied all evening? Can I borrow your notes? I'll give them back. Eventually."
+			},
+			{
+				"say": "sethi",
+				"text": "Studying at night. Trying to catch up with me? Cute."
+			}
+		],
+		"scroll": [
+			{
+				"say": "priya",
+				"text": "Scrolling till midnight? Your eyes look like a reel nobody asked for."
+			},
+			{
+				"say": "zoya",
+				"text": "Were you scrolling last night too? I watched a cat do CPR. It was wrong, but cute."
+			},
+			{
+				"say": "grace",
+				"text": "Your phone was glowing in the hostel window at midnight. Put it face down. It won't miss you."
+			}
+		],
+		"op_good": [
+			{
+				"say": "tom",
+				"text": "Clean operation yesterday. I didn't have to count anything twice. That's rare."
+			},
+			{
+				"say": "khan",
+				"text": "Yesterday's patient woke up smiling. Partly me. Mostly you."
+			},
+			{
+				"say": "iyer",
+				"text": "Your knots yesterday. Better. Not good. Better."
+			}
+		],
+		"op_bad": [
+			{
+				"say": "tom",
+				"text": "Yesterday was rough in there. It happens. The trick is not letting your hands remember it."
+			},
+			{
+				"say": "khan",
+				"text": "Yesterday in theatre. Not your finest hour. Not your worst. Somewhere in the middle, where most of us live."
+			},
+			{
+				"say": "iyer",
+				"text": "We'll go through yesterday's operation step by step. Not to blame. To fix."
+			}
+		],
+		"casualty_sharp": [
+			{
+				"say": "priya",
+				"text": "Casualty was clean yesterday. Right plan, right plan, right plan. Show-off."
+			},
+			{
+				"say": "sethi",
+				"text": "Heard you didn't miss one in casualty yesterday. Beginner's luck lasts a week. Maximum."
+			},
+			{
+				"say": "iyer",
+				"text": "Good calls in casualty yesterday. Keep the same pace. Don't get faster."
+			}
+		],
+		"casualty_rough": [
+			{
+				"say": "priya",
+				"text": "Casualty was a mess yesterday. Slow down a bit. The patients won't run away. Mostly."
+			},
+			{
+				"say": "grace",
+				"text": "Too many wrong plans yesterday. Ask before you decide. Asking is free."
+			},
+			{
+				"say": "sethi",
+				"text": "Bad day in casualty? Read the notes twice. I read them three times. That's why I'm me."
+			}
+		],
+		"tests_many": [
+			{
+				"say": "priya",
+				"text": "The lab thinks you order tests for fun. Is it fun? It looks fun."
+			},
+			{
+				"say": "zoya",
+				"text": "You order more tests than anyone. Is that a technique? Should I be doing that?"
+			},
+			{
+				"say": "grace",
+				"text": "The lab rang me. About you. Order what changes the plan. Nothing else."
+			}
+		],
+		"fell": [
+			{
+				"say": "priya",
+				"text": "How's the hip? I heard the floor came off worse."
+			},
+			{
+				"say": "tom",
+				"text": "Heard you went down yesterday. The floor has had a lot of complaints this week."
+			},
+			{
+				"say": "grace",
+				"text": "You fell yesterday. If it happens again, I want to hear it from you before the gossip does."
+			}
+		],
+		"spilled": [
+			{
+				"say": "priya",
+				"text": "The cleaning lady has your name written somewhere. Not in a nice way."
+			},
+			{
+				"say": "grace",
+				"text": "Yesterday's spill. On my ward, you carry one thing at a time. One."
+			}
+		],
+		"grief": [
+			{
+				"say": "grace",
+				"text": "You've had a heavy week. Come to the pantry at four. I'll have the kettle on."
+			},
+			{
+				"say": "iyer",
+				"text": "You're carrying a lot. Put some of it down. Talk to someone. Me, if you must."
+			},
+			{
+				"say": "priya",
+				"text": "Are you okay? Actually okay, not doctor okay?"
+			},
+			{
+				"say": "tom",
+				"text": "You've gone quiet this week. Quiet's allowed. Just don't go quiet alone."
+			}
+		],
+		"promoted": [
+			{
+				"say": "tom",
+				"text": "Look at you, promoted! Do we bow now, or is a nod okay?"
+			},
+			{
+				"say": "priya",
+				"text": "New title, same messy handwriting. Congratulations."
+			},
+			{
+				"say": "grace",
+				"text": "Congratulations. The rota hasn't heard. The rota never hears."
+			},
+			{
+				"say": "sethi",
+				"text": "Promoted. Fine. Don't get comfortable. I haven't."
+			},
+			{
+				"say": "zoya",
+				"text": "Congratulations! Can I tell people I knew you before? I'm telling people."
+			}
+		],
+		"told_plain": [
+			{
+				"say": "grace",
+				"text": "That family yesterday understood every word you said. That's rarer than you think."
+			},
+			{
+				"say": "iyer",
+				"text": "Plain words with the family yesterday. Good. Jargon is how doctors hide."
+			}
+		],
+		"told_jargon": [
+			{
+				"say": "grace",
+				"text": "That family asked me what you'd said. Next time, use words their grandmother knows."
+			},
+			{
+				"say": "priya",
+				"text": "That family googled your words for an hour. Simpler next time, please."
+			}
+		],
+		"refused_priya": [
+			{
+				"say": "priya",
+				"text": "Busy? Fine. I'll manage. I always manage."
+			}
+		],
+		"refused_zoya": [
+			{
+				"say": "zoya",
+				"text": "It's okay. I'll figure it out myself. Probably badly, but myself."
+			}
+		],
+		"refused_iyer": [
+			{
+				"say": "iyer",
+				"text": "Fair enough. I'll remember who was busy."
+			}
+		],
+		"refused_sethi": [
+			{
+				"say": "sethi",
+				"text": "Right. Thanks for nothing, then. I'll put you in my acknowledgements. Under 'no'."
+			}
+		],
+		"refused_tom": [
+			{
+				"say": "tom",
+				"text": "No worries. I asked someone else. They said yes. Just saying."
+			}
+		],
+		"helped_priya": [
+			{
+				"say": "priya",
+				"text": "Thanks for the other day. I owe you a chai. Two, if they pay us on time."
+			}
+		],
+		"helped_tom": [
+			{
+				"say": "tom",
+				"text": "Still owe you for the other day. I don't forget. I just pay slowly."
+			}
+		],
+		"helped_zoya": [
+			{
+				"say": "zoya",
+				"text": "Thank you for the other day. I wrote it down. In my notes. Under 'good people'."
+			}
+		],
+		"helped_khan": [
+			{
+				"say": "khan",
+				"text": "Thank you, by the way. For the other day. I don't say it often. Ask anyone."
+			}
+		],
+		"helped_iyer": [
+			{
+				"say": "iyer",
+				"text": "Thank you for the other day. My mother sends her blessings. And a warning about your hair."
+			}
+		],
+		"helped_sethi": [
+			{
+				"say": "sethi",
+				"text": "About the other day. Thanks. If anyone asks, I did it alone."
+			}
+		],
+		"chai_grace": [
+			{
+				"say": "grace",
+				"text": "Thank you for the chai yesterday. Don't tell the others I said thank you."
+			}
+		],
+		"chai_priya": [
+			{
+				"say": "priya",
+				"text": "Last night's chai was nice. Same time next week? You're paying."
+			}
+		],
+		"chai_tom": [
+			{
+				"say": "tom",
+				"text": "Good chat last night. I told you things my mother doesn't know. Keep it that way."
+			}
+		],
+		"chai_iyer": [
+			{
+				"say": "iyer",
+				"text": "I enjoyed yesterday's chai. I don't say that often. Mostly because the chai is awful."
+			}
+		],
+		"chai_zoya": [
+			{
+				"say": "zoya",
+				"text": "Thanks for listening yesterday. I practised your tips in my head all night."
+			}
+		],
+		"chai_sethi": [
+			{
+				"say": "sethi",
+				"text": "Good chai yesterday. Don't think that means I'll go easy on you."
+			}
+		],
+		"chai_khan": [
+			{
+				"say": "khan",
+				"text": "Yesterday was nice. Talking to someone awake. That's rare in my line of work."
+			}
+		],
+		"chai_saxena": [
+			{
+				"say": "saxena",
+				"text": "Thank you for yesterday. Everyone else just tells me to drink water."
+			}
+		]
+	},
+	"answers": {
+		"lv_priya_no": "refused_priya",
+		"lv_zoya_push": "refused_zoya",
+		"lv_iyer_no": "refused_iyer",
+		"lv_sethi_break": "refused_sethi",
+		"lv_tom_stay": "refused_tom",
+		"lv_priya_grace": "helped_priya",
+		"lv_priya_cover": "helped_priya",
+		"lv_tom_glowing": "helped_tom",
+		"lv_tom_honest": "helped_tom",
+		"lv_zoya_fed": "helped_zoya",
+		"lv_khan_yes": "helped_khan",
+		"lv_iyer_clinic": "helped_iyer",
+		"lv_sethi_quiz": "helped_sethi",
+		"lv_sethi_cheer": "helped_sethi"
+	},
+	"callbacks": {
+		"honest_with_iyer": {
+			"after": [
+				4,
+				9
+			],
+			"say": "iyer",
+			"text": "Do you still walk round the block before you come in? I did, my first month. Twice on Mondays."
+		},
+		"asked_leela_symptoms": {
+			"after": [
+				6,
+				10
+			],
+			"say": "grace",
+			"text": "Aarav sent you a drawing. A coin with legs, running away from a doctor. You asked the right questions that first day."
+		},
+		"nervous_before_theatre": {
+			"after": [
+				5,
+				10
+			],
+			"say": "iyer",
+			"text": "You told me you were nervous before your first operation. You still are. It just doesn't show any more. That's the job."
+		},
+		"lf_mum_hugged": {
+			"after": [
+				1,
+				3
+			],
+			"say": "priya",
+			"text": "Bed three is still talking about your mum's hug. Bed three wants to know if she adopts."
+		},
+		"lf_mum_mortified": {
+			"after": [
+				1,
+				3
+			],
+			"say": "priya",
+			"text": "Your mum's rajma was gone in ten minutes. Your face when she walked in lasted longer."
+		},
+		"pt_diwali_left": {
+			"after": [
+				1,
+				3
+			],
+			"say": "khan",
+			"text": "You left Diwali for one burn. The burn's fine. The kaju katli didn't survive. I'm sorry for your loss."
+		},
+		"pt_diwali_stayed": {
+			"after": [
+				1,
+				3
+			],
+			"say": "khan",
+			"text": "You stayed at Diwali while casualty had a burn. Casualty coped. Just. Don't make it a habit."
+		},
+		"pt_grace_left": {
+			"after": [
+				1,
+				3
+			],
+			"say": "grace",
+			"text": "You left my birthday for bed three. Correct choice. I'm still not saying thank you for the cake."
+		},
+		"pt_grace_stayed": {
+			"after": [
+				1,
+				3
+			],
+			"say": "grace",
+			"text": "Bed three waited ten minutes for my birthday. Bed three is fine. It doesn't happen twice."
+		},
+		"pt_rao_varun_stayed": {
+			"after": [
+				1,
+				3
+			],
+			"say": "tom",
+			"text": "Varun stayed at the farewell because you asked. Six samosas, four CarePlus visiting cards. Lovely man."
+		},
+		"pt_rao_varun_out": {
+			"after": [
+				1,
+				3
+			],
+			"say": "tom",
+			"text": "You showed Varun the door at the farewell. Dr. Rao laughed so hard his pen fell in the tea."
+		},
+		"pt_sangeet_left": {
+			"after": [
+				1,
+				3
+			],
+			"say": "zoya",
+			"text": "You left the sangeet for a fish bone! The uninvited man won the dance-off. Now he's invited to everything."
+		},
+		"pt_sangeet_stayed": {
+			"after": [
+				1,
+				3
+			],
+			"say": "zoya",
+			"text": "You stayed for the dance-off! Neha's family wants you at every wedding now. There are a lot of weddings."
+		}
+	},
+	"trust": {
+		"_about": "Trust that opens and shuts doors (1.29.0). A colleague who trusts the doctor (at least 'high') texts a heads-up on the morning of a crisis they can see coming ('warn', by crisis: texts, so no voice), comes running to a code blue ('code'), and covers when the doctor is late for them ('cover'). One who doesn't (at most 'low') gives a curt handover ('handover'), and when two of them don't, the administrator wants a word ('hr', a text).",
+		"high": 75,
+		"low": 35,
+		"cover_every": 3,
+		"handover_every": 2,
+		"warn": {
+			"power_cut": [
+				{
+					"from": "priya",
+					"text": "Heads up. The generator coughed twice this morning and the electrician has 'gone for tea'. If theatre goes dark: asleep under general, squeeze the bag first. Awake with a spinal, talk to them first. Then find light."
+				},
+				{
+					"from": "tom",
+					"text": "Tom here. UPS in Theatre 2 is beeping again. If the lights go, breathing first, light second, swearing third. I'll have the headlamp."
+				}
+			],
+			"ramesh": [
+				{
+					"from": "tom",
+					"text": "Heads up. Two patients called Ramesh Kumar on today's list. Check hospital numbers and dates of birth. Never the name. Names lie."
+				},
+				{
+					"from": "priya",
+					"text": "FYI two patients with the same name on the theatre list today. Wristband, number, date of birth. In that order. Every time."
+				}
+			],
+			"crowd": [
+				{
+					"from": "tom",
+					"text": "Heads up. A family at the gate with a lawyer and a cousin who 'knows karate'. If they come up, talk to the next of kin, not the loudest one. Sit them down. People shout less sitting down."
+				},
+				{
+					"from": "grace",
+					"text": "There may be trouble at the door today. Find the person who lost someone, not the person with the phone. Plain words. No promises."
+				}
+			],
+			"donors": [
+				{
+					"from": "grace",
+					"text": "The blood bank is short today. If a family offers donors, check each one: their group, the card's limits, and the rules. No alcohol in a day, no tattoo in a year. Families guess."
+				},
+				{
+					"from": "priya",
+					"text": "Blood bank is almost empty. If donors turn up, ask about tattoos, alcohol and antibiotics before anyone rolls up a sleeve. Uncles lie about all three."
+				}
+			],
+			"insurance": [
+				{
+					"from": "priya",
+					"text": "Malhotra's been on the phone with an insurance company all morning. If he brings you a form, check it against the Aadhaar letter by letter, and the policy number digit by digit."
+				},
+				{
+					"from": "grace",
+					"text": "An insurance form is coming your way today. Diagnosis, not symptoms. Dates the right way round. They reject anything that's nearly right."
+				}
+			],
+			"snakebite": [
+				{
+					"from": "tom",
+					"text": "Monsoon fields, so snakebites today. No tourniquet, no cutting, splint it and keep it still, then the twenty-minute clotting test. My uncle swears by a lime. Ignore my uncle."
+				},
+				{
+					"from": "priya",
+					"text": "Two villages called about snakes this morning. If one comes in: look at the eyelids, look at the gums, and do the clotting test before anyone says 'dry bite'."
+				}
+			],
+			"dengue": [
+				{
+					"from": "grace",
+					"text": "Dengue is up. Every family will ask for platelets. Platelets are for the very low count or the bleeding. Shock goes to HDU. Only paracetamol. I'll hold the line with you."
+				},
+				{
+					"from": "iyer",
+					"text": "Fever ward is filling up. Remember: warning signs mean the ward and a drip, no warning signs mean home. Platelets are not a reward for a scary number."
+				}
+			],
+			"inspection": [
+				{
+					"from": "priya",
+					"text": "Inspection rumour. If they come: the extinguisher behind the desk is expired and the crash cart log has a gap on Tuesday. I didn't tell you this."
+				},
+				{
+					"from": "grace",
+					"text": "Inspectors may come today. Check the dates on everything with a date on it. They always check the dates."
+				}
+			]
+		},
+		"code": [
+			{
+				"say": "priya",
+				"text": "Coming! I've got the bag. You push, I'll count."
+			},
+			{
+				"say": "priya",
+				"text": "I'm here, I'm here. Defib's charging. Go."
+			},
+			{
+				"say": "priya",
+				"text": "Right behind you. I've called it in. Start, I'll do the rest."
+			},
+			{
+				"say": "tom",
+				"text": "Heard the call. I'm on the airway. You just push."
+			},
+			{
+				"say": "tom",
+				"text": "Coming through! Leave the drugs to me. Hands on the chest."
+			},
+			{
+				"say": "zoya",
+				"text": "I'm here! Tell me what to do. Anything. I'll take over when you tire."
+			},
+			{
+				"say": "zoya",
+				"text": "I ran from the lab. I'll time it. Two minutes, I'll call it."
+			},
+			{
+				"say": "sethi",
+				"text": "I've got the line. Don't stop for me. Push."
+			}
+		],
+		"cover": {
+			"grace": [
+				{
+					"say": "grace",
+					"text": "I told them you were with a patient. You weren't. You owe me."
+				},
+				{
+					"say": "grace",
+					"text": "They asked where you were. I said bed four. Bed four agreed. Don't make me do that twice."
+				},
+				{
+					"say": "grace",
+					"text": "Late. I covered. Not for you. For the ward."
+				}
+			],
+			"iyer": [
+				{
+					"say": "iyer",
+					"text": "I said you were finishing notes. Finish some notes, so I'm not a liar."
+				},
+				{
+					"say": "iyer",
+					"text": "I started without you and told everyone you were held up. You were held up by yourself."
+				}
+			],
+			"priya": [
+				{
+					"say": "priya",
+					"text": "I told them you were in the loo. Sorry. It was the first thing I thought of."
+				},
+				{
+					"say": "priya",
+					"text": "Covered for you. Again. My rate is one samosa per lie."
+				}
+			],
+			"tom": [
+				{
+					"say": "tom",
+					"text": "Relax. I told them you were scrubbing. You weren't even in the building, I know."
+				}
+			],
+			"sethi": [
+				{
+					"say": "sethi",
+					"text": "I told them you were with me. Now you owe me a favour. A big one."
+				}
+			],
+			"zoya": [
+				{
+					"say": "zoya",
+					"text": "I told them you were teaching me something. Please teach me something, so it's true."
+				}
+			],
+			"khan": [
+				{
+					"say": "khan",
+					"text": "I kept the patient asleep five extra minutes. You're welcome. Don't make it ten."
+				}
+			]
+		},
+		"handover": {
+			"grace": [
+				{
+					"say": "grace",
+					"text": "Handover. Bed three is alive. The rest, I'm sure you'll discover."
+				},
+				{
+					"say": "grace",
+					"text": "Morning. The list is on the desk. Read it. I won't be reading it to you."
+				},
+				{
+					"say": "grace",
+					"text": "Your patients are where you left them. Mostly."
+				}
+			],
+			"iyer": [
+				{
+					"say": "iyer",
+					"text": "The notes are there. I trust you can read."
+				},
+				{
+					"say": "iyer",
+					"text": "I'll be in theatre. Try not to need me."
+				}
+			],
+			"priya": [
+				{
+					"say": "priya",
+					"text": "Handover's written. I'm not doing it twice."
+				},
+				{
+					"say": "priya",
+					"text": "Bed five wants you. I said you'd come. Eventually."
+				}
+			],
+			"sethi": [
+				{
+					"say": "sethi",
+					"text": "Your list. Good luck. You'll need it."
+				}
+			],
+			"tom": [
+				{
+					"say": "tom",
+					"text": "Theatre's at two. Be on time. For once."
+				}
+			]
+		},
+		"hr": {
+			"from": "malhotra",
+			"text": "HR would like a word about 'team relations'. Wednesday, four o'clock, my office. Two senior staff have used the word 'impossible'. Bring a pen. And a different attitude, if you have a spare."
+		}
+	}
+}
