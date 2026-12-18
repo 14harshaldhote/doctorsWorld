@@ -32,7 +32,9 @@ static func moments() -> Dictionary:
 
 
 static func moment(id: String) -> Dictionary:
-	return moments().get(id, {})
+	# The moments the record sets off (Triggered) play on the same card.
+	var found: Dictionary = moments().get(id, {})
+	return found if not found.is_empty() else Triggered.card(id)
 
 
 static func moment_title(id: String) -> String:

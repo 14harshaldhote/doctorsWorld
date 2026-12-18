@@ -25,6 +25,13 @@ static func today() -> String:
 	return today_override if not today_override.is_empty() else Time.get_date_string_from_system(false)
 
 
+## Whole days from one date to a later one.
+static func days_between(from_date: String, to_date: String) -> int:
+	var from := Time.get_unix_time_from_datetime_string(from_date + "T12:00:00")
+	var to := Time.get_unix_time_from_datetime_string(to_date + "T12:00:00")
+	return int(round((to - from) / 86400.0))
+
+
 ## The day before a date in the same form.
 static func yesterday(date: String) -> String:
 	var noon := Time.get_unix_time_from_datetime_string(date + "T12:00:00")
@@ -50,6 +57,9 @@ static func claim(profile: PlayerProfile, date: String = "") -> Dictionary:
 	if profile.last_played == when:
 		return {}
 	var first := profile.last_played.is_empty()
+	if not first and days_between(profile.last_played, when) >= int(Triggered.rule("away_days", 7)):
+		# Back after a week or more: somebody on the ward noticed (Triggered).
+		profile.set_count(Triggered.CAME_BACK, profile.day)
 	var streak := 1
 	if profile.last_played == yesterday(when):
 		streak = maxi(1, profile.count(COUNTER, 0)) + 1

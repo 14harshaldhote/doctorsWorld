@@ -53,6 +53,10 @@ var banner: LyricsBanner
 var goat: Goat
 var _lives_in := 0.0
 var _rng := SeededRandom.new(26)
+## Seconds until the next look for a triggered moment, and how long the
+## doctor has been free for one.
+var _trigger_in := 0.0
+var _free_time := 0.0
 
 
 func _init(for_ward: Ward = null) -> void:
@@ -100,6 +104,7 @@ func tick(delta: float) -> void:
 	_tick_side(delta)
 	_tick_returning()
 	_open_moment()
+	_tick_triggered(delta)
 	_lives_in -= delta
 	if _lives_in <= 0.0 and not hold:
 		_lives_in = LIVES_EVERY
@@ -140,6 +145,24 @@ func _open_moment() -> void:
 		return
 
 
+## A moment the record sets off (Triggered), once the doctor has been free
+## for a little while and nothing else is waiting.
+func _tick_triggered(delta: float) -> void:
+	if hold or card != null or not moments.is_empty() or not _free_for_card() or (ward.hud != null and ward.hud.phone_open()):
+		_free_time = 0.0
+		return
+	_free_time += delta
+	_trigger_in -= delta
+	if _trigger_in > 0.0 or _free_time < float(Triggered.rule("free_for", 20)):
+		return
+	_trigger_in = float(Triggered.rule("look_every", 2.0))
+	var id := Triggered.due(ward.profile, ward.present)
+	if id.is_empty():
+		return
+	Triggered.queued(ward.profile)
+	moments.append({"moment": id, "patient": null})
+
+
 func _free_for_card() -> bool:
 	return ward.mode in ["walk", "approach"] and ward.family == null and ward.wall == null and ward.view == null \
 		and ward._deaths.is_empty() and side.is_empty() and ward.place in ["ward", "casualty"] and not ward.story.is_playing()
@@ -161,6 +184,8 @@ func _show_card(id: String, patient: ShiftPatient) -> void:
 
 func _on_card_done(choice: String, id: String, patient: ShiftPatient) -> void:
 	Feelings.choose(ward.profile, id, choice, patient)
+	if Triggered.is_triggered(id):
+		Triggered.chosen(ward.profile, id, choice)
 	_close_card()
 	ward._back_to_walking()
 	ward.save_requested.emit()

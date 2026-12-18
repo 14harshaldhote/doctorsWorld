@@ -1,0 +1,1169 @@
+{
+	"_about": "Triggered moments (1.29.0, Triggered): thirty moments that come because of something that just happened to this doctor, read from the record, the day's counters and the real clock. Each comes once a career, at most one a day, on a MomentCard while the doctor is free on the ward or in casualty, and only when the colleague in it is on the floor. 'when' names the trigger (see Triggered.holds): first_save, first_death, today (a counter of today's at least n), streak (the last n day summaries: field f is/below/has a value; w holds the evening's activities), anniversary (k death/save, n days after the first), first_op (outcome w), promoted, grief (at least n), parties (n in the last 'in' days), told (the family talks: n told this way, w, in the last 14 days), lost_codes (n lost in a row), quiet (n days with no deaths, from Day 10), no_call (n days without a call home), day (day n), unread (n unread messages), late_real (2 to 5 in the morning where the player is), came_back (the first session after 7 days away), session (n minutes in this sitting). {name} is the patient the moment remembers.",
+	"rules": {
+		"from_day": 3,
+		"free_for": 20,
+		"look_every": 2.0,
+		"late_from": 2,
+		"late_until": 5,
+		"away_days": 7,
+		"told_window": 14,
+		"sharp": 0.85,
+		"sharp_seen": 6,
+		"quiet_from": 10
+	},
+	"moments": {
+		"first_death": {
+			"kind": "staff",
+			"who": "iyer",
+			"when": {
+				"t": "first_death"
+			},
+			"kicker": "The doctors' room",
+			"title": "The first name",
+			"text": "Dr. Iyer is in the doctors' room with two cups of chai, which is one more cup than Dr. Iyer usually trusts anyone with. The second one is pushed towards your chair.",
+			"line": {
+				"say": "iyer",
+				"text": "Sit. Tonight you'll go over it a hundred times. Do it now, with me, once. Then stop."
+			},
+			"choices": [
+				{
+					"id": "go",
+					"text": "Go over it with her",
+					"after": "You go through it minute by minute. She asks three questions, and none of them are about blame. At the end she drinks her chai and lets you drink yours.",
+					"line": {
+						"say": "iyer",
+						"text": "You did the things. Sometimes the things aren't enough. That's not a lesson. That's just the job."
+					},
+					"trust": {
+						"iyer": 3
+					}
+				},
+				{
+					"id": "fine",
+					"text": "Say you're fine",
+					"after": "You say you're fine. She nods like someone who has heard that word in this room four hundred times, and leaves the chai where it is anyway.",
+					"line": {
+						"say": "iyer",
+						"text": "Fine. Then drink it while it's hot. Fine people also need chai."
+					}
+				}
+			]
+		},
+		"first_save": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "first_save"
+			},
+			"kicker": "Ward 4, after the code",
+			"title": "The first one",
+			"text": "The bay is quiet again. Somebody has opened a window. Sister Grace is writing up the code sheet and hasn't looked up once, which is how you know she saw everything.",
+			"line": {
+				"say": "grace",
+				"text": "First one you brought back. Don't make a speech. Write the time down. You'll want it later."
+			},
+			"choices": [
+				{
+					"id": "time",
+					"text": "Write the time down",
+					"after": "You write it in the corner of your notebook, small, like a secret. Grace nods at the notebook, not at you. Same thing.",
+					"line": {
+						"say": "grace",
+						"text": "Good. Thirty-one years, and I still have my first. Eleven forty, a Tuesday. He sold bangles outside the station."
+					},
+					"trust": {
+						"grace": 2
+					}
+				},
+				{
+					"id": "shake",
+					"text": "Show her your hands are shaking",
+					"after": "You hold them out. They're shaking like a phone on silent. Grace takes one, presses it flat on the desk, and holds it there till it stops.",
+					"line": {
+						"say": "grace",
+						"text": "Shaking after is allowed. Shaking during is not. You did it in the right order."
+					},
+					"trust": {
+						"grace": 3
+					}
+				}
+			]
+		},
+		"three_deaths": {
+			"kind": "staff",
+			"who": "iyer",
+			"when": {
+				"t": "today",
+				"c": "deaths",
+				"n": 3
+			},
+			"kicker": "The stairwell",
+			"title": "Three today",
+			"text": "You find Dr. Iyer on the stairs between the second and third floors, which is where Dr. Iyer goes when she wants to be found by exactly one person.",
+			"line": {
+				"say": "iyer",
+				"text": "Three today. Don't do the maths on yourself. I've tried that maths. It doesn't add up, and it never balances."
+			},
+			"choices": [
+				{
+					"id": "sit",
+					"text": "Sit on the step below her",
+					"after": "You sit. She doesn't say anything for a while. Somewhere above, a ward phone rings and somebody else answers it.",
+					"line": {
+						"say": "iyer",
+						"text": "When I was your age, I counted them. Now I count the ones who went home. Try it. It's a longer list."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "work",
+					"text": "Say there's still work to do",
+					"after": "She looks at you for a long moment, then stands and brushes off her coat. The stairwell gives you both back to the hospital.",
+					"line": {
+						"say": "iyer",
+						"text": "There is. There always is. That's the cruel part, and the useful part."
+					}
+				}
+			]
+		},
+		"codes_lost": {
+			"kind": "staff",
+			"who": "khan",
+			"when": {
+				"t": "lost_codes",
+				"n": 2
+			},
+			"kicker": "Outside resus",
+			"title": "Two in a row",
+			"text": "Dr. Khan is sitting on the low wall outside resus with her cap in her hands, turning it round and round like it's a steering wheel.",
+			"line": {
+				"say": "khan",
+				"text": "Two codes lost in a row. I was there for both. It wasn't you. Sometimes it is you. Not this time."
+			},
+			"choices": [
+				{
+					"id": "ask",
+					"text": "Ask how she knows it wasn't you",
+					"after": "Khan looks at you for a long time, then tells you, without drama, exactly what she saw in both rooms. Every step. No gaps.",
+					"line": {
+						"say": "khan",
+						"text": "I watch everyone's hands. That's my job when the patient's not asleep. Yours were right. Their hearts were just done."
+					},
+					"trust": {
+						"khan": 2
+					}
+				},
+				{
+					"id": "quiet",
+					"text": "Sit with her and say nothing",
+					"after": "You sit on the wall. The traffic goes past the gate, honking about nothing. Khan hands you half a chocolate without looking.",
+					"line": {
+						"say": "khan",
+						"text": "Silence is good. Anaesthetists invented it. Everybody else just borrows it."
+					}
+				}
+			]
+		},
+		"first_op_lost": {
+			"kind": "staff",
+			"who": "iyer",
+			"when": {
+				"t": "first_op",
+				"w": "failed"
+			},
+			"kicker": "The scrub room",
+			"title": "It didn't go well",
+			"text": "Dr. Iyer is scrubbing her hands long after they're clean. You're at the next sink. Neither of you turns the tap off.",
+			"line": {
+				"say": "iyer",
+				"text": "It didn't go well. You'll want someone to say it wasn't your fault. I won't. I'll say we'll look at it tomorrow, together."
+			},
+			"choices": [
+				{
+					"id": "tomorrow",
+					"text": "Agree to look at it tomorrow",
+					"after": "She dries her hands and writes a time on the back of your glove packet: seven thirty, before rounds.",
+					"line": {
+						"say": "iyer",
+						"text": "Seven thirty. Bring the notes and an empty stomach. The truth goes down easier before breakfast."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "blame",
+					"text": "Say the patient was too sick anyway",
+					"after": "Iyer turns off her tap. The silence in the scrub room gets very loud.",
+					"line": {
+						"say": "iyer",
+						"text": "Maybe. But you don't get to decide that tonight. Tonight, you just get to feel it."
+					}
+				}
+			]
+		},
+		"first_op_won": {
+			"kind": "staff",
+			"who": "khan",
+			"when": {
+				"t": "first_op",
+				"w": "won"
+			},
+			"kicker": "Outside theatre",
+			"title": "Your first one, start to finish",
+			"text": "Dr. Khan is pulling off her cap outside theatre, hair everywhere, mask round her neck like a medal she didn't ask for.",
+			"line": {
+				"say": "khan",
+				"text": "Your patient's awake and asking for food. That's my favourite review. Better than any consultant's."
+			},
+			"choices": [
+				{
+					"id": "thank",
+					"text": "Thank her for keeping the patient asleep",
+					"after": "Khan waves it away, but she's pleased. Anaesthetists are rarely thanked. Usually they're only blamed for the waking up.",
+					"line": {
+						"say": "khan",
+						"text": "Nobody thanks the anaesthetist. They thank God and the surgeon. God doesn't do the drug chart."
+					},
+					"trust": {
+						"khan": 2
+					}
+				},
+				{
+					"id": "again",
+					"text": "Ask when you can do the next one",
+					"after": "Khan laughs out loud, a real laugh, the kind she usually saves for the recovery room.",
+					"line": {
+						"say": "khan",
+						"text": "Look at that. Five minutes ago you were sweating through your gown. Now you want seconds."
+					}
+				}
+			]
+		},
+		"three_codes": {
+			"kind": "staff",
+			"who": "tom",
+			"when": {
+				"t": "today",
+				"c": "codes_run",
+				"n": 3
+			},
+			"kicker": "By the crash trolley",
+			"title": "Three in one shift",
+			"text": "Tom is leaning on the crash trolley like it's a bar counter. He has restocked it three times today. The defibrillator pads are running low, and so is Tom.",
+			"line": {
+				"say": "tom",
+				"text": "Three codes in one shift. The trolley has applied for leave. I've applied for leave. You haven't even blinked. Worrying."
+			},
+			"choices": [
+				{
+					"id": "joke",
+					"text": "Tell him the trolley's in your will",
+					"after": "Tom laughs, pretends he didn't, then laughs again. He hands you a pack of pads and a packet of Parle-G. Only one of those is standard issue.",
+					"line": {
+						"say": "tom",
+						"text": "Eat the biscuits. If there's a fourth code, I'm not restocking. I'll just stand there and judge."
+					}
+				},
+				{
+					"id": "sit",
+					"text": "Sit on the floor next to the trolley",
+					"after": "You slide down the wall till you're sitting. Tom slides down next to you. For two whole minutes, nobody needs anybody.",
+					"line": {
+						"say": "tom",
+						"text": "Floor's cold. Good for the back, bad for the dignity. Worth it."
+					},
+					"trust": {
+						"tom": 2
+					}
+				}
+			]
+		},
+		"fell_down": {
+			"kind": "staff",
+			"who": "tom",
+			"when": {
+				"t": "today",
+				"c": "falls",
+				"n": 1
+			},
+			"kicker": "Ward 4",
+			"title": "The floor, again",
+			"text": "Tom has drawn a chalk outline on the floor where you went down. It's very detailed. He's given it a stethoscope.",
+			"line": {
+				"say": "tom",
+				"text": "I've marked the spot. For science. Also for the incident register. Mostly for science."
+			},
+			"choices": [
+				{
+					"id": "laugh",
+					"text": "Laugh at the outline",
+					"after": "You laugh. Tom bows. The patient in bed six applauds, which is the most movement bed six has managed all week.",
+					"line": {
+						"say": "tom",
+						"text": "Laughter. Good. Means nothing's broken. I'll rub it off before Grace sees. She has opinions about chalk."
+					},
+					"trust": {
+						"tom": 1
+					}
+				},
+				{
+					"id": "rub",
+					"text": "Rub it out with your shoe",
+					"after": "You rub it out. Tom watches the stethoscope disappear with real grief.",
+					"line": {
+						"say": "tom",
+						"text": "That was my best work. Fine. Next time I'll use a photo. Photos last longer."
+					}
+				}
+			]
+		},
+		"spills": {
+			"kind": "staff",
+			"who": "tom",
+			"when": {
+				"t": "today",
+				"c": "spills",
+				"n": 3
+			},
+			"kicker": "Ward 4",
+			"title": "A mop with your name on it",
+			"text": "There's a mop leaning against the desk with a strip of tape on the handle. Someone has written your name on the tape. The handwriting is Tom's.",
+			"line": {
+				"say": "tom",
+				"text": "Three spills in one shift. Housekeeping has assigned you your own mop. It's an honour. Nobody else has one."
+			},
+			"choices": [
+				{
+					"id": "use",
+					"text": "Use your mop",
+					"after": "You mop. Tom supervises with his arms folded, nodding like a man inspecting a new floor.",
+					"line": {
+						"say": "tom",
+						"text": "Good wrist. If medicine doesn't work out, housekeeping pays on time. More than I can say for this place."
+					}
+				},
+				{
+					"id": "give",
+					"text": "Give the mop to Tom",
+					"after": "Tom takes the mop, looks at it, and leans it against your chair again.",
+					"line": {
+						"say": "tom",
+						"text": "No, no. A mop must stay with its doctor. It's like a horse. It knows its rider."
+					}
+				}
+			]
+		},
+		"tests_many": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "today",
+				"c": "casualty_tests",
+				"n": 15
+			},
+			"kicker": "The lab window",
+			"title": "A note from the lab",
+			"text": "The lab has sent a note down with the samples. It's on a torn piece of a requisition form, and it's addressed to you.",
+			"line": {
+				"say": "priya",
+				"text": "The lab says, and I'm quoting, please tell Doctor we also have families. You've sent fifteen tests today."
+			},
+			"choices": [
+				{
+					"id": "reply",
+					"text": "Send a sorry note back up",
+					"after": "You write SORRY on the back of a urine form. Priya sends it up with the next sample. The lab sends back a smiley made of a full stop and a bracket.",
+					"line": {
+						"say": "priya",
+						"text": "They forgive you. They still hate you. In the lab, those two live together very happily."
+					}
+				},
+				{
+					"id": "defend",
+					"text": "Say every test was needed",
+					"after": "Priya looks at the list. You look at the list. One of them is a thyroid test for a sprained ankle.",
+					"line": {
+						"say": "priya",
+						"text": "Every one? The thyroid for the ankle too? Doctor, the ankle isn't moody. The ankle is sprained."
+					}
+				}
+			]
+		},
+		"promoted": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "promoted"
+			},
+			"kicker": "The nurses' desk",
+			"title": "A new name badge",
+			"text": "There's a new name badge on the desk with your new title on it, spelled correctly, which is a first for this hospital. Sister Grace is pretending not to have arranged it.",
+			"line": {
+				"say": "grace",
+				"text": "Congratulations. New badge, same ward, same bedpans. The only difference is who they blame now."
+			},
+			"choices": [
+				{
+					"id": "wear",
+					"text": "Pin it on right away",
+					"after": "You pin it on. Grace adjusts it two millimetres to the left without asking, which is the closest Grace gets to a hug.",
+					"line": {
+						"say": "grace",
+						"text": "Straight. Like your notes should be. Now go and be senior at someone."
+					},
+					"trust": {
+						"grace": 1
+					}
+				},
+				{
+					"id": "old",
+					"text": "Keep the old one in your pocket",
+					"after": "You keep the old badge. Grace notices, of course. Grace notices everything.",
+					"line": {
+						"say": "grace",
+						"text": "Keep it. One day you'll want to remember being the one who didn't know anything. It's a good feeling, later."
+					}
+				}
+			]
+		},
+		"came_back": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "came_back"
+			},
+			"kicker": "The nurses' desk",
+			"title": "You're back",
+			"text": "Sister Grace looks up from the roster, looks at you, and looks back down. Then she crosses something out, slowly, so that you can see her do it.",
+			"line": {
+				"say": "grace",
+				"text": "A whole week. We'd decided you'd gone to CarePlus. Priya had started collecting for your farewell cake."
+			},
+			"choices": [
+				{
+					"id": "busy",
+					"text": "Say sorry, you got busy",
+					"after": "Grace accepts the word busy from nobody, ever. But she writes your name back on the board, in the good marker.",
+					"line": {
+						"say": "grace",
+						"text": "Busy. The patients were busy too. Being ill. Welcome back. Bed four first."
+					}
+				},
+				{
+					"id": "cake",
+					"text": "Ask what happened to the cake money",
+					"after": "Grace opens a drawer, takes out an envelope with three hundred and twelve rupees in it, shows it to you, and puts it back in the drawer.",
+					"line": {
+						"say": "grace",
+						"text": "Ward funds now. You can earn it back. One week of turning up, one rupee at a time."
+					},
+					"trust": {
+						"grace": 1
+					}
+				}
+			]
+		},
+		"late_real": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "late_real"
+			},
+			"kicker": "Ward 4",
+			"title": "A clock that isn't on the wall",
+			"text": "Priya stops beside you with a bedpan in one hand and a strange look on her face, as if she's heard a clock that isn't on any wall in this building.",
+			"line": {
+				"say": "priya",
+				"text": "Doctor, it's past two. Not here. Wherever you really are. Go to sleep. This ward will still be broken tomorrow."
+			},
+			"choices": [
+				{
+					"id": "five",
+					"text": "Five more minutes",
+					"after": "Priya sighs the sigh of every mother who has ever heard those words, and goes back to her bedpans.",
+					"line": {
+						"say": "priya",
+						"text": "Five minutes. I'm counting. I count drips all night, Doctor. I can count you."
+					}
+				},
+				{
+					"id": "promise",
+					"text": "Promise to sleep after this",
+					"after": "You promise. Priya taps her watch twice, which is the international sign for I will remember this.",
+					"line": {
+						"say": "priya",
+						"text": "Good. Sleepy doctors write the wrong dose. I've seen it. I've corrected it, in red."
+					},
+					"trust": {
+						"priya": 1
+					}
+				}
+			]
+		},
+		"long_session": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "session",
+				"n": 120
+			},
+			"kicker": "Ward 4",
+			"title": "Two hours",
+			"text": "Priya hands you a glass of water you didn't ask for and stands there until you drink it, like a very small, very determined drill sergeant.",
+			"line": {
+				"say": "priya",
+				"text": "You've been with us two hours straight. Real hours, not ward hours. Drink some water. Look at something far away."
+			},
+			"choices": [
+				{
+					"id": "drink",
+					"text": "Drink the water and look out of the window",
+					"after": "You drink it and look out of the window at the water tank on the next roof. It's very far away. Your eyes say thank you.",
+					"line": {
+						"say": "priya",
+						"text": "Good. Twenty seconds at something far away. My optometrist says it. She also says I'm too young for glasses."
+					},
+					"trust": {
+						"priya": 1
+					}
+				},
+				{
+					"id": "busy",
+					"text": "Say you're in the middle of something",
+					"after": "Priya puts the glass down next to you, very deliberately, where you'll see it every time you look up.",
+					"line": {
+						"say": "priya",
+						"text": "Everyone's always in the middle of something. That's how the middle gets so crowded."
+					}
+				}
+			]
+		},
+		"death_month": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "anniversary",
+				"k": "death",
+				"n": 30
+			},
+			"kicker": "The wall",
+			"title": "A month today",
+			"text": "There's a single marigold tucked under {name}'s name on the wall. Nobody saw who put it there. Sister Grace is standing a little too close to it to be innocent.",
+			"line": {
+				"say": "grace",
+				"text": "I put a flower for each one, the first month. After that, I keep them in my head. There's room. It's a big head."
+			},
+			"choices": [
+				{
+					"id": "stay",
+					"text": "Stand with her for a minute",
+					"after": "You stand there. The ward carries on behind you, beeping and arguing. For one minute it manages without you.",
+					"line": {
+						"say": "grace",
+						"text": "Thank you. Most doctors walk past this wall like it's a notice about fire drills."
+					},
+					"trust": {
+						"grace": 2
+					}
+				},
+				{
+					"id": "tell",
+					"text": "Tell her what you remember about the case",
+					"after": "You tell her the small things: what {name} asked for, what the family brought in a steel dabba. Grace listens like she's filing it.",
+					"line": {
+						"say": "grace",
+						"text": "That's the right kind of remembering. Not the numbers. The things they asked for."
+					}
+				}
+			]
+		},
+		"save_month": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "anniversary",
+				"k": "save",
+				"n": 30
+			},
+			"kicker": "Ward 4",
+			"title": "A month since",
+			"text": "Priya is holding a box of kaju katli and a card. It's from {name}'s family. A month ago today, you brought {name} back. The card has a child's drawing of a heart with legs.",
+			"line": {
+				"say": "priya",
+				"text": "They came all the way back to say thank you. And to complain about the parking. Mostly thank you."
+			},
+			"choices": [
+				{
+					"id": "share",
+					"text": "Open the box for the whole ward",
+					"after": "The box lasts ninety seconds. Tom appears from nowhere, which is how Tom appears whenever there are sweets.",
+					"line": {
+						"say": "priya",
+						"text": "You shared it. Brave. Now everyone will expect you to save people more often."
+					},
+					"trust": {
+						"priya": 1
+					}
+				},
+				{
+					"id": "keep",
+					"text": "Keep the card in your locker",
+					"after": "You tape it inside the locker door, next to the duty timetable. The heart with legs looks very pleased with itself.",
+					"line": {
+						"say": "priya",
+						"text": "Keep it. On the bad days you'll need proof. That's proof."
+					}
+				}
+			]
+		},
+		"day_hundred": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "day",
+				"n": 100
+			},
+			"kicker": "The nurses' desk",
+			"title": "One hundred days",
+			"text": "There's a single laddoo on a steel plate on your side of the desk. Next to it, in Sister Grace's capitals: 100. DON'T GET USED TO IT.",
+			"line": {
+				"say": "grace",
+				"text": "One hundred days. I give a laddoo at a hundred. I've given eleven in thirty-one years. Eat it slowly."
+			},
+			"choices": [
+				{
+					"id": "eat",
+					"text": "Eat it slowly",
+					"after": "You eat it slowly. Grace watches the whole thing without pretending to do anything else, which is new.",
+					"line": {
+						"say": "grace",
+						"text": "Good. Now I'll say it once. You're a doctor I'd let near my own mother. That's all. Go."
+					},
+					"trust": {
+						"grace": 3
+					}
+				},
+				{
+					"id": "half",
+					"text": "Break it in half and give her one",
+					"after": "Grace looks at the half-laddoo for a long moment, then takes it. She eats it standing up, very fast, before anyone sees.",
+					"line": {
+						"say": "grace",
+						"text": "Sharing my own laddoo with me. Cheek. Thirty-one years, and nobody's done that."
+					},
+					"trust": {
+						"grace": 2
+					}
+				}
+			]
+		},
+		"day_fifty": {
+			"kind": "staff",
+			"who": "iyer",
+			"when": {
+				"t": "day",
+				"n": 50
+			},
+			"kicker": "Ward 4",
+			"title": "Fifty days",
+			"text": "Dr. Iyer stops you in the corridor and looks at you properly, the way she looks at an X-ray she thinks is lying to her.",
+			"line": {
+				"say": "iyer",
+				"text": "Fifty days. Most residents I've had looked older by fifty. You look older and better. That's rare."
+			},
+			"choices": [
+				{
+					"id": "thanks",
+					"text": "Thank her for the last fifty",
+					"after": "Iyer waves the thanks away like a fly, but she stays standing next to you a little longer than she needs to.",
+					"line": {
+						"say": "iyer",
+						"text": "Don't thank me yet. Thank me at five hundred. I'll be retired, and I'll enjoy it more."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "next",
+					"text": "Ask what the next fifty look like",
+					"after": "Iyer thinks about it seriously, which is the worst thing she could have done.",
+					"line": {
+						"say": "iyer",
+						"text": "Harder. Then easier. Then harder again, but you'll be better at hiding it. That's seniority."
+					}
+				}
+			]
+		},
+		"no_dinner": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "streak",
+				"f": "a",
+				"is": 0,
+				"n": 3
+			},
+			"kicker": "The nurses' desk",
+			"title": "A steel tiffin",
+			"text": "There's a steel tiffin on your side of the desk. Three tiers. A note is taped to the lid in Sister Grace's capitals: EAT. DOCTOR'S ORDERS. MINE OUTRANK YOURS.",
+			"line": {
+				"say": "grace",
+				"text": "Three nights without dinner. I can count, Doctor. It's rajma. My sister made too much. She didn't."
+			},
+			"choices": [
+				{
+					"id": "eat",
+					"text": "Eat it there and then, at the desk",
+					"after": "Rajma, rice, and one green chilli nobody warned you about. Grace pretends to do the drug chart. She is watching every spoonful.",
+					"line": {
+						"say": "grace",
+						"text": "All of it. The chilli too. Ward 4 doesn't waste food, and it doesn't waste doctors."
+					},
+					"trust": {
+						"grace": 3
+					}
+				},
+				{
+					"id": "later",
+					"text": "Promise to eat it later",
+					"after": "You promise. Grace moves the tiffin to her side of the desk and says nothing. It sits there all shift, like an argument you're losing.",
+					"line": {
+						"say": "grace",
+						"text": "Later is a word for people who've eaten. Fine. It'll be here. So will I."
+					}
+				}
+			]
+		},
+		"short_nights": {
+			"kind": "staff",
+			"who": "iyer",
+			"when": {
+				"t": "streak",
+				"f": "h",
+				"below": 50,
+				"n": 3
+			},
+			"kicker": "Ward 4",
+			"title": "Sent to the doctors' room",
+			"text": "Dr. Iyer watches you read the same lab report three times. On the third time she takes it out of your hand, very gently, like taking scissors from a child.",
+			"line": {
+				"say": "iyer",
+				"text": "Three short nights. You're reading with your eyes open and your brain closed. Twenty minutes in the doctors' room. Go."
+			},
+			"choices": [
+				{
+					"id": "go",
+					"text": "Go and lie down",
+					"after": "The doctors' room sofa smells of old chai and other people's exhaustion. You close your eyes for twenty minutes. It feels like a week in Goa.",
+					"line": {
+						"say": "iyer",
+						"text": "Better. You've got a face again. Don't make me do that twice."
+					},
+					"trust": {
+						"iyer": 1
+					},
+					"rest": true
+				},
+				{
+					"id": "argue",
+					"text": "Say you're fine to keep going",
+					"after": "Iyer hands the report back without a word. You read it a fourth time. This time you see the potassium. So does she.",
+					"line": {
+						"say": "iyer",
+						"text": "Fine. You just missed a potassium of six point two. Fine doctors don't do that. Go next time."
+					}
+				}
+			]
+		},
+		"party_nights": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "parties",
+				"n": 3,
+				"in": 5
+			},
+			"kicker": "The nurses' desk",
+			"title": "Glitter on the drug chart",
+			"text": "There's glitter on the drug chart. Sister Grace is holding the chart up to the light and turning it slowly, like evidence.",
+			"line": {
+				"say": "grace",
+				"text": "Three parties in five nights. There's glitter in my drug chart. I don't own glitter. Explain."
+			},
+			"choices": [
+				{
+					"id": "own",
+					"text": "Own it",
+					"after": "You own it. Grace nods, takes a strip of tape, and lifts the glitter off the chart, one sparkle at a time.",
+					"line": {
+						"say": "grace",
+						"text": "Honesty. Fine. Enjoy your youth. Do it with clean hands on my ward."
+					},
+					"trust": {
+						"grace": 1
+					}
+				},
+				{
+					"id": "deny",
+					"text": "Blame it on Tom",
+					"after": "Tom is in theatre and cannot defend himself. Grace looks at you over the chart for exactly as long as it takes you to regret it.",
+					"line": {
+						"say": "grace",
+						"text": "Tom doesn't sparkle, Doctor. Tom has never sparkled in his life. Try again tomorrow."
+					}
+				}
+			]
+		},
+		"study_nights": {
+			"kind": "staff",
+			"who": "zoya",
+			"when": {
+				"t": "streak",
+				"f": "w",
+				"has": "study",
+				"n": 3
+			},
+			"kicker": "The doctors' room",
+			"title": "Zoya's quiz",
+			"text": "Zoya is waiting by your locker with a stack of flash cards held together by a hair tie. She looks like someone about to rob a library.",
+			"line": {
+				"say": "zoya",
+				"text": "Three nights of studying. I can tell, you've got highlighter on your face. Let's test it. Pancreatitis, causes. Go."
+			},
+			"choices": [
+				{
+					"id": "answer",
+					"text": "Answer her properly",
+					"after": "You rattle them off. Gallstones, alcohol, the drug list, the rare ones. Zoya checks the card twice, then looks at you with deep suspicion.",
+					"line": {
+						"say": "zoya",
+						"text": "That's every single one. Even scorpion bite. Who studies scorpion bite? Teach me how you remember things."
+					},
+					"trust": {
+						"zoya": 2
+					}
+				},
+				{
+					"id": "joke",
+					"text": "Say the main cause is this hospital",
+					"after": "Zoya writes it on the card. In pen.",
+					"line": {
+						"say": "zoya",
+						"text": "I'm keeping that. When I'm a consultant I'll say it in a lecture and pretend it's mine."
+					}
+				}
+			]
+		},
+		"scroll_nights": {
+			"kind": "staff",
+			"who": "zoya",
+			"when": {
+				"t": "streak",
+				"f": "w",
+				"has": "scroll",
+				"n": 3
+			},
+			"kicker": "The doctors' room",
+			"title": "Screen time",
+			"text": "Zoya is holding up her phone. On it is a screen-time report. It isn't hers. She has, somehow, got hold of yours.",
+			"line": {
+				"say": "zoya",
+				"text": "Three nights of reels. Your phone sent you a report. I read it. Six hours on videos of people cutting soap."
+			},
+			"choices": [
+				{
+					"id": "admit",
+					"text": "Admit the soap videos are calming",
+					"after": "Zoya considers this seriously, the way she considers a differential diagnosis.",
+					"line": {
+						"say": "zoya",
+						"text": "Calming. Okay. Better than what I do, which is lie awake listing everything I got wrong today."
+					},
+					"trust": {
+						"zoya": 2
+					}
+				},
+				{
+					"id": "phone",
+					"text": "Ask how she got into your phone",
+					"after": "Zoya taps her nose. Interns know things. Interns know everything, and are paid nothing for it.",
+					"line": {
+						"say": "zoya",
+						"text": "Your password is your date of birth, Doctor. Half the ward knows. Change it before Tom finds out."
+					}
+				}
+			]
+		},
+		"sharp_week": {
+			"kind": "staff",
+			"who": "iyer",
+			"when": {
+				"t": "streak",
+				"f": "sharp",
+				"n": 3
+			},
+			"kicker": "Ward 4",
+			"title": "Three good days",
+			"text": "Dr. Iyer has the casualty board printout in her hand. There are no red pen marks on it, which has never happened before, and she looks almost offended.",
+			"line": {
+				"say": "iyer",
+				"text": "Three days in casualty without a wrong plan. I checked twice. Then I asked Grace to check. She also found nothing."
+			},
+			"choices": [
+				{
+					"id": "proud",
+					"text": "Ask if she's proud of you",
+					"after": "Iyer folds the printout into a very small square and puts it in her coat pocket.",
+					"line": {
+						"say": "iyer",
+						"text": "Proud is a big word. I'm not worried. For me, that's the bigger word."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "luck",
+					"text": "Say it was luck",
+					"after": "Iyer raises one eyebrow. In a different hospital, that eyebrow would need a licence.",
+					"line": {
+						"say": "iyer",
+						"text": "Luck doesn't order the right tests three days running. Don't be modest. Modest doctors stop checking."
+					}
+				}
+			]
+		},
+		"quiet_week": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "quiet",
+				"n": 7
+			},
+			"kicker": "The wall",
+			"title": "A quiet week",
+			"text": "Sister Grace is standing at the wall with a fresh marker in her hand. She caps it, uncaps it, and caps it again.",
+			"line": {
+				"say": "grace",
+				"text": "Seven days, and I haven't needed this marker once. Don't get comfortable. But don't forget it either."
+			},
+			"choices": [
+				{
+					"id": "thank",
+					"text": "Say it's the whole ward, not you",
+					"after": "Grace nods slowly, which is very nearly agreement, and puts the marker back in her pocket.",
+					"line": {
+						"say": "grace",
+						"text": "It is the whole ward. But somebody has to stand at the front. This week it was you."
+					},
+					"trust": {
+						"grace": 2
+					}
+				},
+				{
+					"id": "touch",
+					"text": "Knock on the wooden desk",
+					"after": "You knock on the desk. Grace knocks too, twice. Thirty-one years on Ward 4 and she's never once laughed at a superstition.",
+					"line": {
+						"say": "grace",
+						"text": "Wood is the only thing in this building that's never let me down."
+					}
+				}
+			]
+		},
+		"no_call": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "no_call",
+				"n": 7
+			},
+			"kicker": "The nurses' desk",
+			"title": "A call on the ward phone",
+			"text": "The old beige ward phone is off its hook, lying on the desk like it's had a long day. Priya points at it, then at you, then at it again.",
+			"line": {
+				"say": "priya",
+				"text": "Your mother rang the ward landline. She asked if you're alive. I said mostly. She'd like that in writing."
+			},
+			"choices": [
+				{
+					"id": "call",
+					"text": "Call her back from the ward phone",
+					"after": "You call. Priya walks away to give you privacy, then walks back slowly, because the desk is where the gossip is.",
+					"line": {
+						"say": "priya",
+						"text": "Seven days. She counted. Mothers count. I counted too, but I'm not telling her that."
+					},
+					"call_home": true
+				},
+				{
+					"id": "text",
+					"text": "Text her that you'll call tonight",
+					"after": "You type it with your thumb while Priya watches. The phone buzzes back in four seconds. Mothers have very fast thumbs.",
+					"line": {
+						"say": "priya",
+						"text": "Tonight. Good. If you don't, she'll call again. And this time she'll ask for Grace."
+					}
+				}
+			]
+		},
+		"grief": {
+			"kind": "staff",
+			"who": "zoya",
+			"when": {
+				"t": "grief",
+				"n": 70
+			},
+			"kicker": "The canteen",
+			"title": "Zoya, with two samosas",
+			"text": "Zoya puts a samosa in front of you and keeps one for herself. She doesn't say anything for a whole minute, which for Zoya is a world record.",
+			"line": {
+				"say": "zoya",
+				"text": "You look like the wall looks. Full of names. Eat this. I'm told it helps. I'm told a lot of things."
+			},
+			"choices": [
+				{
+					"id": "talk",
+					"text": "Tell her about the hardest one",
+					"after": "You tell her. Zoya listens with her samosa going cold, which is the biggest sacrifice an intern can make.",
+					"line": {
+						"say": "zoya",
+						"text": "Thank you for telling me. I'm going to remember that one too now. That's how it works, right? We share them."
+					},
+					"trust": {
+						"zoya": 3
+					},
+					"ease": 10
+				},
+				{
+					"id": "eat",
+					"text": "Just eat the samosa",
+					"after": "You eat it. It's terrible. Zoya eats hers. Hers is also terrible. It helps anyway, a little, which nobody can explain.",
+					"line": {
+						"say": "zoya",
+						"text": "Mani's samosas are like this hospital. Bad for you, and somehow you keep coming back."
+					},
+					"ease": 5
+				}
+			]
+		},
+		"jargon": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "told",
+				"w": "jargon",
+				"n": 3
+			},
+			"kicker": "The relatives' bench",
+			"title": "Words the family can't hold",
+			"text": "A family on the relatives' bench is passing a scrap of paper between them. Someone has written cholecystitis on it, spelled three different ways.",
+			"line": {
+				"say": "grace",
+				"text": "They've been trying to Google your words for an hour. Next time, say gallbladder. It's free and they can spell it."
+			},
+			"choices": [
+				{
+					"id": "explain",
+					"text": "Go and explain it again, plainly",
+					"after": "You sit on the bench and say it in plain words. The scrap of paper goes into a pocket. Somebody's grandmother pats your hand.",
+					"line": {
+						"say": "grace",
+						"text": "See? Took two minutes. Big words make doctors feel tall. Plain words make families feel safe."
+					},
+					"trust": {
+						"grace": 2
+					}
+				},
+				{
+					"id": "busy",
+					"text": "Say you haven't got time",
+					"after": "Grace doesn't argue. She walks over to the bench herself and explains it, in Malayalam, then Hindi, then English.",
+					"line": {
+						"say": "grace",
+						"text": "I had time. I always have time for that. It's the bit of the job you can't do wrong."
+					}
+				}
+			]
+		},
+		"plain_words": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "told",
+				"w": "plain",
+				"n": 5
+			},
+			"kicker": "The relatives' bench",
+			"title": "The family asked for you",
+			"text": "A family at the ward door is asking for 'the doctor who talks normally'. Priya points them at you, very pleased with herself.",
+			"line": {
+				"say": "priya",
+				"text": "They asked for the doctor who talks normally. I knew exactly who. Don't let it go to your head."
+			},
+			"choices": [
+				{
+					"id": "go",
+					"text": "Go and talk to them",
+					"after": "You go. They have three questions and a tiffin of upma. You answer the questions. The upma answers itself.",
+					"line": {
+						"say": "priya",
+						"text": "You've got a gift. Use it on Dr. Sethi sometime. He still says haemodynamically to grandmothers."
+					},
+					"trust": {
+						"priya": 1
+					}
+				},
+				{
+					"id": "send",
+					"text": "Send them to Priya instead",
+					"after": "Priya takes them, but she gives you a look that will last all week.",
+					"line": {
+						"say": "priya",
+						"text": "Fine. But they wanted you. Remember that on the days when nobody wants anyone."
+					}
+				}
+			]
+		},
+		"phone_ignored": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "unread",
+				"n": 30
+			},
+			"kicker": "Ward 4",
+			"title": "Your pocket has been ringing",
+			"text": "Your coat pocket has buzzed through two rounds and a family meeting. Priya has started looking at it as if it might hatch.",
+			"line": {
+				"say": "priya",
+				"text": "Your pocket's been buzzing since morning. Either somebody loves you or somebody's suing you. Both need an answer."
+			},
+			"choices": [
+				{
+					"id": "look",
+					"text": "Look at the phone",
+					"after": "You open it. Mum, Varun, the batch group, a pharmacy rep, and a man selling a plot near the airport. Priya reads over your shoulder without shame.",
+					"line": {
+						"say": "priya",
+						"text": "Reply to your mother first. The plot near the airport can wait. It's been waiting since 2009."
+					}
+				},
+				{
+					"id": "later",
+					"text": "Leave it till the shift's over",
+					"after": "You leave it. The pocket keeps buzzing like a trapped bee. By the fourth buzz, the patient in bed two is staring at it too.",
+					"line": {
+						"say": "priya",
+						"text": "Fine. But if it's your mother, I'm telling her I told you. I'm not taking the blame for your phone."
+					}
+				}
+			]
+		}
+	}
+}
