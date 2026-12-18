@@ -363,6 +363,7 @@ static func items(profile: PlayerProfile) -> Array:
 	found.append_array(PhoneWriter.items(profile))
 	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return int(a["stamp"]) < int(b["stamp"]) if int(a["stamp"]) != int(b["stamp"]) else str(a["id"]) < str(b["id"]))
+	Confessions.number_feed(found)
 	_cache = found
 	_cache_key = key
 	return found
@@ -421,7 +422,13 @@ static func _add_answer(profile: PlayerProfile, phone: Dictionary, entry: Dictio
 	if not holds(profile, str(entry.get("when", ""))):
 		return
 	var item := _item(profile, entry, "chat")
-	_set_stamp(item, int(reply[1]) + maxi(1, int(entry.get("delay", 1))))
+	if entry.has("day"):
+		# A reply that comes back later, on its own day (1.31.0): only if the
+		# doctor answered before then.
+		if int(reply[1]) >= int(item["stamp"]):
+			return
+	else:
+		_set_stamp(item, int(reply[1]) + maxi(1, int(entry.get("delay", 1))))
 	found.append(item)
 
 
@@ -515,8 +522,13 @@ static func pending_reply(profile: PlayerProfile, chat: String) -> Dictionary:
 	for item: Dictionary in thread(profile, chat):
 		if (item["reply"] as Array).is_empty():
 			continue
-		found = {} if state(profile)["replies"].has(item["id"]) else item
+		found = {} if state(profile)["replies"].has(item["id"]) or not still_open(profile, item) else item
 	return found
+
+
+## False once a message's time to answer has gone (a poll that has closed).
+static func still_open(profile: PlayerProfile, item: Dictionary) -> bool:
+	return int(item.get("until", 0)) <= 0 or now(profile) <= int(item["until"])
 
 
 ## The doctor answers a message with one of its replies. False if it can't be.
@@ -525,8 +537,9 @@ static func answer(profile: PlayerProfile, item_id: String, pick: int) -> bool:
 	if phone["replies"].has(item_id):
 		return false
 	for item: Dictionary in arrived(profile, "chat"):
-		if item["id"] == item_id and pick >= 0 and pick < (item["reply"] as Array).size():
+		if item["id"] == item_id and pick >= 0 and pick < (item["reply"] as Array).size() and still_open(profile, item):
 			phone["replies"][item_id] = [pick, now(profile)]
+			Confessions.answered(profile, item_id)
 			forget()
 			return true
 	return false
@@ -677,6 +690,9 @@ static func note_day(profile: PlayerProfile, day: int, sim: ShiftSim = null) -> 
 		"lead": Rival.lead(profile, day) if Rival.racing(profile) else 0,
 	}
 	_trim_days(phone["days"])
+	# The ward's group talks about the day; the gossip page may too (1.31.0).
+	WardGroup.write(profile, day)
+	Confessions.write(profile, day)
 	var thanks := PhoneWriter.thanks(profile, day, sim)
 	var kept: Array = phone["kept"]
 	# Today's thank-you and M&M are written again; a moment's message (Feelings)

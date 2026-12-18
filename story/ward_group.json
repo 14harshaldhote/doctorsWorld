@@ -1,0 +1,1231 @@
+{
+	"_about": "The Ward 4 group chat (1.31.0, WardGroup): after a day's work the ward talks about what happened, read from the day (a code, a death, an operation, a crisis, a strike, a prize, a vote, a nickname, a fall), most newsworthy first, or else the ward's own small news. Each exchange is said once a career; a pool used up goes quiet. Every few days a poll, which the doctor's vote decides; its result comes the next morning. Zoya writes only from Day 14, Tom not on the day he is a patient (Day 31), and Grace not while she is a patient or off (Days 35 to 41).",
+	"events": {
+		"code_lost": [
+			[
+				[
+					"grace",
+					"We lost bed 4 today. You all did everything right. Go home and eat. That's not a request."
+				]
+			],
+			[
+				[
+					"priya",
+					"Long code. It didn't go our way. His daughter asked who was holding his hand at the end. I told her we all were."
+				]
+			],
+			[
+				[
+					"tom",
+					"Hard one today. Canteen at eight if anyone wants to not talk about it. I'll bring the bad biscuits."
+				]
+			],
+			[
+				[
+					"iyer",
+					"Debrief tomorrow at nine. Not to find a culprit. To find what we'd do the same. Most of it."
+				]
+			],
+			[
+				[
+					"zoya",
+					"I keep counting compressions in my head. One, two, three. It won't stop."
+				],
+				[
+					"priya",
+					"It stops after a few days. Until the next one. Text here if it doesn't."
+				]
+			],
+			[
+				[
+					"grace",
+					"Whoever left the chair by the window after the code: thank you. His wife sat there for an hour. Nobody move it yet."
+				]
+			],
+			[
+				[
+					"priya",
+					"Took the flowers to the family room. They had nowhere to put them. Neither did we."
+				]
+			]
+		],
+		"code_saved": [
+			[
+				[
+					"tom",
+					"Code on Ward 4 today. Pulse back in four minutes. Somebody owes the defibrillator a thank-you card."
+				],
+				[
+					"priya",
+					"The defibrillator wants chai, not a card. Like the rest of us."
+				]
+			],
+			[
+				[
+					"priya",
+					"The man from this afternoon's code is sitting up and complaining about the food. Two hours ago he had no pulse. Medicine is strange."
+				]
+			],
+			[
+				[
+					"grace",
+					"Good code today. Compressions deep, and nobody shouted. Don't get used to the second part."
+				]
+			],
+			[
+				[
+					"tom",
+					"Fourteen minutes of CPR and the first thing he asked for was his spectacles. Not his wife. His spectacles."
+				],
+				[
+					"priya",
+					"His wife has been told. She's taking it well. She's hidden the spectacles."
+				]
+			],
+			[
+				[
+					"iyer",
+					"For the record: today's code was run properly. I don't say that often. Screenshot it."
+				],
+				[
+					"priya",
+					"Screenshotted. Printed. Laminated."
+				]
+			],
+			[
+				[
+					"zoya",
+					"Is it normal to shake for an hour after a code? Asking for a friend. The friend is me."
+				],
+				[
+					"grace",
+					"Yes. Eat something. The shaking stops when the sugar starts."
+				]
+			],
+			[
+				[
+					"priya",
+					"Code cart restocked. Somebody used every single pad. Very enthusiastic. Very expensive."
+				]
+			],
+			[
+				[
+					"tom",
+					"The family from today's code sent sweets for 'the team that brought him back'. Eleven of us, nine sweets. Negotiations have begun."
+				]
+			]
+		],
+		"death": [
+			[
+				[
+					"priya",
+					"Casualty lost one today. The wall has a new name. Grace wrote it, so it's spelt right."
+				]
+			],
+			[
+				[
+					"tom",
+					"Heard about casualty. If you're going to replay it in your head all night, do it with company. Canteen's open."
+				]
+			],
+			[
+				[
+					"grace",
+					"A name went on the wall today. Read it once tomorrow when you pass. That's all it asks."
+				]
+			],
+			[
+				[
+					"iyer",
+					"If you're going over today's death again, write down what you knew at the time, not what you know now. Then sleep."
+				]
+			],
+			[
+				[
+					"priya",
+					"His son came back to thank us. For trying. I had to stand in the sluice room for five minutes."
+				]
+			],
+			[
+				[
+					"zoya",
+					"First time I saw a family get the news. Nobody teaches you what to do with your hands."
+				],
+				[
+					"grace",
+					"You hold theirs. Or a cup of tea. Both work."
+				]
+			]
+		],
+		"faint": [
+			[
+				[
+					"priya",
+					"Update for the group: {called} is fine. The floor is also fine. The floor would like to know why."
+				]
+			],
+			[
+				[
+					"grace",
+					"Some of us fainted on the ward today, and some of us will be eating dinner tonight. The same some of us."
+				]
+			],
+			[
+				[
+					"tom",
+					"Heard you went down at work. I've moved the trolley so next time you land on a pillow. Or on Mr. Malhotra."
+				]
+			],
+			[
+				[
+					"priya",
+					"The patients have voted. You are the most dramatic doctor on the ward. Bed 2 wants a repeat."
+				]
+			],
+			[
+				[
+					"iyer",
+					"Sleep tonight. Eight hours. I'll be checking. I won't, but act as if I will."
+				]
+			]
+		],
+		"op_failed": [
+			[
+				[
+					"tom",
+					"Theatre was rough today. Dr. Iyer finished it, the patient's stable, and nobody threw anything. That's a win in my book."
+				]
+			],
+			[
+				[
+					"priya",
+					"Today's post-op is stable. The surgeon looks worse than the patient. Somebody feed them."
+				]
+			],
+			[
+				[
+					"iyer",
+					"About today's case: tomorrow, my office, ten minutes. Bring the notes. Leave the guilt in the car park."
+				]
+			],
+			[
+				[
+					"tom",
+					"Swab count was right. Everything else, we'll talk about. Chai's on me. The machine's chai, but still."
+				]
+			],
+			[
+				[
+					"grace",
+					"The family asked me if our doctor is all right. Families worrying about us. That's how bad you looked."
+				]
+			]
+		],
+		"op_won": [
+			[
+				[
+					"tom",
+					"Clean list today. Dr. Sethi hummed in theatre. Dr. Sethi never hums."
+				]
+			],
+			[
+				[
+					"priya",
+					"Today's operation is awake and asking for idli. The diet chart says no. The patient says the surgeon promised. Did you?"
+				]
+			],
+			[
+				[
+					"tom",
+					"Neat closure today. Even the stitches look smug."
+				]
+			],
+			[
+				[
+					"iyer",
+					"Good operating today. Don't let it go to your head. Let it go to your hands."
+				]
+			],
+			[
+				[
+					"priya",
+					"Today's operation's family has brought laddoos. Grace has confiscated them for infection control. Grace is eating one."
+				],
+				[
+					"grace",
+					"Quality control. Different thing."
+				]
+			],
+			[
+				[
+					"zoya",
+					"I watched today's operation from the corner. I didn't faint. Small victories."
+				]
+			]
+		],
+		"crisis_right": [
+			[
+				[
+					"priya",
+					"Today could have gone very badly and it didn't. Nobody will thank you, so I am. Thank you."
+				]
+			],
+			[
+				[
+					"grace",
+					"Well handled today. Mr. Malhotra has already taken the credit at the canteen."
+				]
+			],
+			[
+				[
+					"tom",
+					"That was a proper crisis and a proper answer. I'd frame it, but frames cost money and Mr. Malhotra counts them."
+				]
+			],
+			[
+				[
+					"iyer",
+					"Good decisions under pressure today. Note what you did first. That's the part people forget."
+				]
+			],
+			[
+				[
+					"priya",
+					"The security guard says you were 'very calm' today. He says it like it's suspicious."
+				]
+			]
+		],
+		"crisis_wrong": [
+			[
+				[
+					"priya",
+					"Today didn't go well. Tomorrow will have consequences. Tonight has dal. Come and eat."
+				]
+			],
+			[
+				[
+					"grace",
+					"We'll clean up today's mess tomorrow, the way we always do. Bring a mop and a better plan."
+				]
+			],
+			[
+				[
+					"tom",
+					"Rough call today. Everyone gets one. Some of us get one a week. I'm not naming names. I'm naming me."
+				]
+			],
+			[
+				[
+					"iyer",
+					"About today: wrong calls are expensive. They're also the only way anyone learns this job. Read the bill carefully."
+				]
+			],
+			[
+				[
+					"priya",
+					"The complaint file has a new page about today. It's thicker than I'd like. We'll survive."
+				]
+			]
+		],
+		"busy": [
+			[
+				[
+					"priya",
+					"Casualty saw more people today than my whole village. Everyone go to sleep. Now."
+				]
+			],
+			[
+				[
+					"tom",
+					"The casualty waiting area had a queue for the queue today. Respect to whoever cleared it."
+				]
+			],
+			[
+				[
+					"grace",
+					"Busy day. The register is full and so is the bin. I'm proud of one of those."
+				]
+			],
+			[
+				[
+					"priya",
+					"My feet have filed a complaint with HR. HR is also my feet."
+				]
+			],
+			[
+				[
+					"zoya",
+					"I counted. We saw more patients today than I saw in my whole last posting. Is this normal?"
+				],
+				[
+					"tom",
+					"This is a slow day, Zoya. Welcome."
+				]
+			]
+		],
+		"clean": [
+			[
+				[
+					"iyer",
+					"Every casualty plan today was right. I checked twice, out of habit and disbelief."
+				]
+			],
+			[
+				[
+					"priya",
+					"Not one patient came back today. Either we're very good, or they've all gone to CarePlus."
+				]
+			],
+			[
+				[
+					"grace",
+					"A clean day in casualty. Don't tell anyone. They'll send us more."
+				]
+			],
+			[
+				[
+					"tom",
+					"Perfect casualty today, I hear. Tomorrow you'll be human again. Enjoy tonight."
+				]
+			],
+			[
+				[
+					"priya",
+					"Dr. Iyer smiled at the casualty board today. I have a photo. It's blurry because my hand was shaking."
+				]
+			]
+		],
+		"slip": [
+			[
+				[
+					"priya",
+					"Whoever slipped near bed 3 today: the sign said WET. In two languages. With a picture."
+				]
+			],
+			[
+				[
+					"tom",
+					"Saw the slide today. Seven out of ten for distance, three for the landing."
+				]
+			],
+			[
+				[
+					"grace",
+					"The cleaners are mopping again. If you see a yellow sign, it's not decoration."
+				]
+			],
+			[
+				[
+					"priya",
+					"Somebody knocked the drip stand over today. I'm not saying who. I'm saying I have the mop and a long memory."
+				]
+			],
+			[
+				[
+					"tom",
+					"Ward 4 floor: one. Doctors: nil."
+				]
+			]
+		],
+		"strike": [
+			[
+				[
+					"priya",
+					"Strike update: half of us at the gate, half of us here, all of us tired. The gate has better chai."
+				]
+			],
+			[
+				[
+					"grace",
+					"Whoever is at the gate tomorrow, wear comfortable shoes. Whoever is on the ward, wear two pairs."
+				]
+			],
+			[
+				[
+					"tom",
+					"The placards are very well spelt this year. Priya checked them."
+				],
+				[
+					"priya",
+					"Grammar is also a right."
+				]
+			],
+			[
+				[
+					"priya",
+					"Strike's over for today. We got biscuits. Not the good ones. Small steps."
+				]
+			],
+			[
+				[
+					"iyer",
+					"To everyone who stayed on the ward today: thank you. To everyone at the gate: I understand. Both can be true."
+				]
+			]
+		],
+		"tv": [
+			[
+				[
+					"priya",
+					"TV crew at the gate today. The reporter asked if I 'feel heard'. I said not over the generator."
+				]
+			],
+			[
+				[
+					"tom",
+					"I was on the evening news. The back of my head. My mother recognised it."
+				]
+			],
+			[
+				[
+					"grace",
+					"If the TV people ask you anything tomorrow, say 'please speak to the administration'. Mr. Malhotra loves that."
+				]
+			],
+			[
+				[
+					"priya",
+					"The crowd has gone. They left one chappal. It's in lost and found. It looks very lonely."
+				]
+			]
+		],
+		"shut": [
+			[
+				[
+					"priya",
+					"A ward's shut this week. Forty planned patients rescheduled. Forty families, furious."
+				]
+			],
+			[
+				[
+					"tom",
+					"Half a theatre list this week. I have never been so rested and so worried."
+				]
+			],
+			[
+				[
+					"grace",
+					"We're a ward short this week. Be kind to the ones we've got. Including yourselves."
+				]
+			],
+			[
+				[
+					"priya",
+					"Mr. Malhotra walked past the shut ward three times today. Like a man visiting a grave."
+				]
+			]
+		],
+		"prize_won": [
+			[
+				[
+					"priya",
+					"Our doctor beat CarePlus this month. Varun's reel this morning was a sunset with no caption. We win."
+				]
+			],
+			[
+				[
+					"tom",
+					"Heard about the prize. Does it come with a parking spot? Asking for my scooter."
+				]
+			],
+			[
+				[
+					"grace",
+					"Congratulations on the prize. Put it somewhere you'll see it on the bad days."
+				]
+			],
+			[
+				[
+					"iyer",
+					"You won the month. Now win the next one with less sleep lost. That's the real prize."
+				]
+			]
+		],
+		"prize_lost": [
+			[
+				[
+					"priya",
+					"Varun has posted his prize nine times today. We've muted him. Group decision."
+				]
+			],
+			[
+				[
+					"tom",
+					"Lost to CarePlus. They have a juice bar. We have Grace. I know which I'd pick."
+				]
+			],
+			[
+				[
+					"grace",
+					"Prizes are for people with time to collect them. You were busy. With patients."
+				]
+			],
+			[
+				[
+					"priya",
+					"Varun's reel has a drone shot of himself holding the prize. Our patients are alive, though. Just saying."
+				]
+			]
+		],
+		"vote_out": [
+			[
+				[
+					"priya",
+					"Dr. Bhatt has called a meeting about 'synergy'. Please come back soon. He's moved the plant."
+				]
+			],
+			[
+				[
+					"grace",
+					"Ten days. Keep your head down and your numbers up. We'll keep the ward standing."
+				]
+			],
+			[
+				[
+					"tom",
+					"Dr. Bhatt asked for our 'vision board'. I gave him the whiteboard with the rota on it. He laminated it."
+				]
+			]
+		],
+		"vote_back": [
+			[
+				[
+					"priya",
+					"Welcome back to the chair! Dr. Bhatt's fountain plans have been found in the shredder. By me."
+				]
+			],
+			[
+				[
+					"grace",
+					"Good to have you back where you belong. Don't make a habit of leaving."
+				]
+			],
+			[
+				[
+					"tom",
+					"The plant's back in its corner. All is right with the world."
+				]
+			]
+		],
+		"nickname": [
+			[
+				[
+					"priya",
+					"The ward has a name for you now. I didn't start it. I just said it the loudest."
+				]
+			],
+			[
+				[
+					"tom",
+					"Your new nickname has reached theatre. Even Dr. Sethi used it. Under his mask, but I heard."
+				]
+			],
+			[
+				[
+					"grace",
+					"I hear the ward has given you a name. I've had nine in thirty-one years, most of them behind my back. Yours is to your face. That's love."
+				]
+			],
+			[
+				[
+					"zoya",
+					"Is it okay if I also use the nickname? Or is that only for seniors?"
+				],
+				[
+					"priya",
+					"Interns use it in their heads only."
+				]
+			]
+		],
+		"generic": [
+			[
+				[
+					"priya",
+					"Reminder: the canteen samosa is only fresh before 11. After that it's a historical artefact."
+				]
+			],
+			[
+				[
+					"tom",
+					"The lift on the left is 'under repair' again. It has been under repair longer than I've been a nurse."
+				]
+			],
+			[
+				[
+					"grace",
+					"Whoever keeps taking my pen from the desk: it's the one with my name on it. Literally on it."
+				]
+			],
+			[
+				[
+					"priya",
+					"Bed 2 asked if we have Wi-Fi. I told him we have oxygen. He was disappointed."
+				]
+			],
+			[
+				[
+					"tom",
+					"The coffee machine on floor two now gives hot water and a sound like a cry for help."
+				]
+			],
+			[
+				[
+					"priya",
+					"Quiet day. Nobody say the word quiet. I just did. I'm sorry."
+				],
+				[
+					"grace",
+					"Priya. Why."
+				]
+			],
+			[
+				[
+					"iyer",
+					"Journal club on Thursday. The paper is twelve pages. Read at least the abstract, and lie convincingly about the rest."
+				]
+			],
+			[
+				[
+					"priya",
+					"Somebody's tiffin in the staff fridge has started to grow. It has a pulse. Please claim it."
+				]
+			],
+			[
+				[
+					"tom",
+					"Fun fact: Ward 4 has eleven chairs and twenty-two people who want to sit on them."
+				]
+			],
+			[
+				[
+					"grace",
+					"The ward clock is five minutes fast. It has been since 1998. Leave it. It's the only thing here that's early."
+				]
+			],
+			[
+				[
+					"priya",
+					"Bed 9's grandmother has adopted all of us. I have been told I am too thin and must marry soon."
+				]
+			],
+			[
+				[
+					"tom",
+					"Uniform reminder: socks are not optional. Neither is matching them, says Grace."
+				],
+				[
+					"grace",
+					"I said what I said."
+				]
+			],
+			[
+				[
+					"priya",
+					"Today's patient question: 'Are you the doctor or the nurse?' I said yes."
+				]
+			],
+			[
+				[
+					"zoya",
+					"I finally found where the extra gloves are kept. I'm not telling anyone. Power."
+				]
+			],
+			[
+				[
+					"priya",
+					"Power cut for six seconds today. Everyone screamed. The generator screamed louder."
+				]
+			],
+			[
+				[
+					"tom",
+					"The canteen dal has achieved consistency. Same as yesterday. Same as 2019."
+				]
+			],
+			[
+				[
+					"iyer",
+					"Please stop writing 'NAD' in the notes when you mean 'not assessed, Doctor'. I can tell."
+				]
+			],
+			[
+				[
+					"priya",
+					"Bed 1 asked for a fan, a TV and a transfer to CarePlus. We gave him a fan."
+				]
+			],
+			[
+				[
+					"grace",
+					"Ward 4 has passed the infection audit. Thank you all. Hide the cake from the auditors."
+				]
+			],
+			[
+				[
+					"tom",
+					"A patient asked me if I'm a doctor. I said no. He asked if I was sure."
+				]
+			],
+			[
+				[
+					"priya",
+					"Next week's rota is up. Complaints, please, on a ten-rupee note, left on my desk."
+				]
+			],
+			[
+				[
+					"grace",
+					"There's a pigeon on the ward balcony again. Do not name it. The last one we named got a bed."
+				]
+			],
+			[
+				[
+					"priya",
+					"Mr. Malhotra came round with a clipboard today. Nobody knows what was on it. I don't think he did either."
+				]
+			],
+			[
+				[
+					"tom",
+					"Night shift: please leave the biscuits alone. They are for night shift. Wait."
+				]
+			],
+			[
+				[
+					"zoya",
+					"A patient's granddaughter asked for my autograph and I signed a discharge form by mistake. Is that legal?"
+				],
+				[
+					"iyer",
+					"No. Come and see me."
+				]
+			],
+			[
+				[
+					"priya",
+					"The ward phone rang eleven times today and nine were for the canteen. We are not the canteen. We just smell like it."
+				]
+			],
+			[
+				[
+					"grace",
+					"Somebody washed all the coffee mugs. If this was you, step forward and accept my respect."
+				]
+			],
+			[
+				[
+					"tom",
+					"Theatre 2's air conditioner has a new 'forest mode'. It makes a bird noise. It doesn't cool anything."
+				]
+			],
+			[
+				[
+					"priya",
+					"A patient's wife brought homemade mango pickle for the ward. It's against every rule. It's wonderful."
+				]
+			],
+			[
+				[
+					"iyer",
+					"Grand round has moved to Friday because the projector has a fever. I am not joking. It's warm to the touch."
+				]
+			]
+		]
+	},
+	"polls": [
+		{
+			"who": "priya",
+			"q": "Poll: who's buying chai after today?",
+			"options": [
+				"All of us, together.",
+				"The defibrillator.",
+				"Mr. Malhotra, from petty cash."
+			],
+			"results": [
+				[
+					"priya",
+					"All of us it is. Nobody brought money. We're washing cups to pay."
+				],
+				[
+					"tom",
+					"The defibrillator has been charged. Literally. It still won't pay."
+				],
+				[
+					"grace",
+					"Mr. Malhotra has heard about this poll. Petty cash is now locked. Thank you, everyone."
+				]
+			]
+		},
+		{
+			"who": "tom",
+			"q": "Poll: the night shift's official biscuit.",
+			"options": [
+				"Parle-G.",
+				"Marie.",
+				"Something with chocolate."
+			],
+			"results": [
+				[
+					"tom",
+					"Parle-G wins. Biscuit of the nation, and of Ward 4."
+				],
+				[
+					"priya",
+					"Marie won. Nobody admits voting for it. Democracy is strange."
+				],
+				[
+					"tom",
+					"Chocolate won. Grace has vetoed it. Democracy has limits."
+				]
+			]
+		},
+		{
+			"who": "priya",
+			"q": "Poll: what do we call the balcony pigeon?",
+			"options": [
+				"Pidge.",
+				"Dr. Pigeon.",
+				"Mr. Malhotra."
+			],
+			"results": [
+				[
+					"priya",
+					"Pidge it is. Grace says we're not naming it. Pidge doesn't care."
+				],
+				[
+					"tom",
+					"Dr. Pigeon is on the night rota. As a joke. Mostly."
+				],
+				[
+					"grace",
+					"Somebody showed Mr. Malhotra the poll. He was not amused. The pigeon was."
+				]
+			]
+		},
+		{
+			"who": "grace",
+			"q": "Poll for the ward party: food.",
+			"options": [
+				"Biryani.",
+				"A dosa counter.",
+				"Whatever's cheapest."
+			],
+			"results": [
+				[
+					"grace",
+					"Biryani. Veg and non-veg separate, and I'll be checking."
+				],
+				[
+					"priya",
+					"Dosa counter won. The man says he can do two hundred an hour. We'll test that."
+				],
+				[
+					"tom",
+					"Cheapest won. Canteen samosas. After 11."
+				]
+			]
+		},
+		{
+			"who": "tom",
+			"q": "Poll: the worst sound on the ward.",
+			"options": [
+				"The code bell.",
+				"Grace saying your full name.",
+				"The lift doors."
+			],
+			"results": [
+				[
+					"tom",
+					"The code bell. Obviously. Second place: Grace's full-name voice."
+				],
+				[
+					"grace",
+					"I've seen the results. I'm not offended. I'm taking notes."
+				],
+				[
+					"priya",
+					"The lift doors. They scream. Like they know."
+				]
+			]
+		},
+		{
+			"who": "priya",
+			"q": "Poll: should Ward 4 get its own coffee machine?",
+			"options": [
+				"Yes, today.",
+				"No, we'd never sleep.",
+				"Only if Mr. Malhotra pays."
+			],
+			"results": [
+				[
+					"priya",
+					"Yes wins. I've written to Mr. Malhotra. He replied 'noted'. So, no."
+				],
+				[
+					"tom",
+					"No wins. Very responsible. I voted yes. Twice."
+				],
+				[
+					"priya",
+					"Mr. Malhotra has seen the poll and offered a kettle. We'll take it."
+				]
+			]
+		},
+		{
+			"who": "priya",
+			"q": "Poll: the best handwriting on Ward 4.",
+			"options": [
+				"Grace.",
+				"Dr. Iyer.",
+				"Nobody. We're doctors."
+			],
+			"results": [
+				[
+					"grace",
+					"Thank you. It's called school."
+				],
+				[
+					"iyer",
+					"I write clearly so I can never blame the nurses. Thank you."
+				],
+				[
+					"priya",
+					"Nobody won. The pharmacist has asked to be added to this poll."
+				]
+			]
+		},
+		{
+			"who": "tom",
+			"q": "Poll: music in theatre.",
+			"options": [
+				"Old songs.",
+				"Silence.",
+				"Whatever Dr. Sethi wants."
+			],
+			"results": [
+				[
+					"tom",
+					"Old songs it is. Sad ones for hernias, happy ones for appendixes. Don't ask why."
+				],
+				[
+					"tom",
+					"Silence won. Dr. Sethi has ignored the poll and is humming."
+				],
+				[
+					"priya",
+					"Whatever Dr. Sethi wants. So, the same tape since 2004."
+				]
+			]
+		},
+		{
+			"who": "priya",
+			"q": "Poll: the biggest lie told on Ward 4.",
+			"options": [
+				"'Just a small prick.'",
+				"'Five minutes, Doctor.'",
+				"'I'm fine.'"
+			],
+			"results": [
+				[
+					"tom",
+					"'Just a small prick.' Said four thousand times a day. Believed by nobody."
+				],
+				[
+					"priya",
+					"'Five minutes.' Nobody has ever meant five minutes. Not once."
+				],
+				[
+					"grace",
+					"'I'm fine.' Said by every person in this group. I'm watching all of you."
+				]
+			]
+		},
+		{
+			"who": "grace",
+			"q": "Poll: festival weekend duty. Be honest.",
+			"options": [
+				"I'll work it.",
+				"I'll swap.",
+				"I'll be sick that day."
+			],
+			"results": [
+				[
+					"grace",
+					"Thank you, volunteers. I'll remember this in March."
+				],
+				[
+					"priya",
+					"The swap board is up. Prices are high. Tom is offering a kidney."
+				],
+				[
+					"grace",
+					"I can see who voted. Get well soon, all of you. In advance."
+				]
+			]
+		},
+		{
+			"who": "tom",
+			"q": "Poll: should the skills-lab mannequin get a name?",
+			"options": [
+				"Yes. Ramu.",
+				"Yes. Dr. Plastic.",
+				"No. It's creepy enough."
+			],
+			"results": [
+				[
+					"tom",
+					"Ramu it is. Ramu has been resuscitated four thousand times. Ramu is tired."
+				],
+				[
+					"priya",
+					"Dr. Plastic. Also, has anyone moved it? It was by the window this morning. I left it on the bed."
+				],
+				[
+					"grace",
+					"No name. And whoever keeps moving it at night, put it back. I know it isn't the cleaners."
+				]
+			]
+		},
+		{
+			"who": "priya",
+			"q": "Poll: the best place in this hospital to cry.",
+			"options": [
+				"The sluice room.",
+				"The stairwell.",
+				"The car, radio on."
+			],
+			"results": [
+				[
+					"priya",
+					"Sluice room wins. Good acoustics. Terrible smell. Total privacy."
+				],
+				[
+					"tom",
+					"Stairwell. Sometimes you meet someone else crying. It's nice. Sort of."
+				],
+				[
+					"grace",
+					"The car, with the radio loud. Thirty-one years, still works."
+				]
+			]
+		},
+		{
+			"who": "tom",
+			"q": "Poll: what does Dr. Iyer do on Sundays?",
+			"options": [
+				"Reads journals.",
+				"Goes to the temple.",
+				"Nobody knows."
+			],
+			"results": [
+				[
+					"tom",
+					"Journals wins. She left the group for an hour after this poll. Then came back."
+				],
+				[
+					"priya",
+					"Dr. Iyer saw the poll and said 'Sunday is Sunday'. Then she changed the subject to drug doses."
+				],
+				[
+					"iyer",
+					"Nobody knows. Correct. Keep it that way."
+				]
+			]
+		},
+		{
+			"who": "priya",
+			"q": "Poll: rename the canteen dal.",
+			"options": [
+				"Dal of the day.",
+				"Dal of the decade.",
+				"Liquid regret."
+			],
+			"results": [
+				[
+					"priya",
+					"Dal of the day. Same as yesterday, as tradition demands."
+				],
+				[
+					"tom",
+					"Dal of the decade. Mani has printed it on the menu. He's proud."
+				],
+				[
+					"priya",
+					"Liquid regret won. Mani has seen the poll. Tomorrow's dal will be very salty. On purpose."
+				]
+			]
+		},
+		{
+			"who": "grace",
+			"q": "Poll: the tidiest person on the ward.",
+			"options": [
+				"Grace.",
+				"Priya.",
+				"Not one of you."
+			],
+			"results": [
+				[
+					"grace",
+					"Correct."
+				],
+				[
+					"priya",
+					"Thank you. I'm framing this. On a clean wall."
+				],
+				[
+					"grace",
+					"Also correct. Start tidying."
+				]
+			]
+		},
+		{
+			"who": "zoya",
+			"q": "Poll for the seniors: how did you survive your first night shift?",
+			"options": [
+				"Chai.",
+				"Fear.",
+				"Grace."
+			],
+			"results": [
+				[
+					"tom",
+					"Chai wins. It's still winning."
+				],
+				[
+					"priya",
+					"Fear. Honest answer. It works until about four in the morning."
+				],
+				[
+					"grace",
+					"Correct answer. Go to bed, Zoya."
+				]
+			]
+		}
+	],
+	"unvoted": [
+		[
+			"priya",
+			"Poll closed. One person didn't vote. We know who. Busy, apparently."
+		],
+		[
+			"tom",
+			"Poll's over. You didn't vote, so your vote went to Grace. She's very pleased."
+		],
+		[
+			"priya",
+			"Poll closed. {called} abstained. Very diplomatic. Very suspicious."
+		],
+		[
+			"grace",
+			"The poll is closed. Some of us have patients, some of us have opinions. Rarely both."
+		],
+		[
+			"tom",
+			"Voting's done. Your vote was counted as 'whatever Priya says'. That's the rule now."
+		],
+		[
+			"priya",
+			"Poll closed without you. We missed your opinion. Slightly."
+		]
+	]
+}

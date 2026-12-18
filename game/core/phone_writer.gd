@@ -171,6 +171,9 @@ static func items(profile: PlayerProfile) -> Array:
 	# Heads-ups from colleagues who trust the doctor, and HR's word (1.29.0).
 	found.append_array(TrustDoors.items(profile))
 	found.append_array(Families.items(profile))
+	# The Ward 4 group and the gossip page, from the doctor's days (1.31.0).
+	found.append_array(WardGroup.items(profile, first, profile.day))
+	found.append_array(Confessions.items(profile, first, profile.day))
 	return found
 
 
@@ -189,6 +192,12 @@ static func _written_days(profile: PlayerProfile, chats: Array) -> Dictionary:
 ## (TrustDoors).
 static func message(id: String, chat: String, from: String, text: String, day: int, at: int) -> Dictionary:
 	return _make(id, "chat", chat, from, text, "", day, at)
+
+
+## A post on the feed, for the other parts of the game that write the phone
+## (Confessions).
+static func feed_post(id: String, from: String, text: String, photo: String, day: int, at: int) -> Dictionary:
+	return _make(id, "feed", "", from, text, photo, day, at)
 
 
 static func _make(id: String, kind: String, chat: String, from: String, text: String, photo: String, day: int,

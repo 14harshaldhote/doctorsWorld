@@ -8,7 +8,9 @@ const SIDES := ["man", "woman"]
 ## What the story runner still fills in itself.
 const RUNNER_TOKENS := ["called", "name", "first", "last", "title"]
 ## Flags the talks read that come from the rest of the story.
-const OUTSIDE_FLAGS := ["op_farida_failed"]
+## Flags set outside the after-hours story: an operation, and the doctor's
+## guess at who writes the gossip page (Confessions, 1.31.0).
+const OUTSIDE_FLAGS := ["op_farida_failed", "confessions_named", "confessions_missed"]
 
 
 func _profile(side: String, day: int = 9) -> PlayerProfile:

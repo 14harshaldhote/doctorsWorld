@@ -1,5 +1,5 @@
 {
-	"_about": "The doctor's phone (stage 23). Chats, calls, feed posts, the camera roll and lab reports, each arriving on 'day' at 'at' (hours past that day's midnight, '25:30' is 1:30 at night), or as the day ends if the clock never got there. 'when' is a condition (flags as in the story, plus rank>=N and r:<id>=<pick> for a reply). An entry with 'answer_to' arrives 'delay' minutes after the doctor picks that reply ('pick' limits it to one of them). Messages written by the game itself, from what happened, are in game/core/phone_writer.gd.",
+	"_about": "The doctor's phone (stage 23). Chats, calls, feed posts, the camera roll and lab reports, each arriving on 'day' at 'at' (hours past that day's midnight, '25:30' is 1:30 at night), or as the day ends if the clock never got there. 'when' is a condition (flags as in the story, plus rank>=N and r:<id>=<pick> for a reply). An entry with 'answer_to' arrives 'delay' minutes after the doctor picks that reply ('pick' limits it to one of them), or, with a 'day', on that day at 'at' if the reply came before then (a reply that comes back days later, 1.31.0). Messages written by the game itself, from what happened, are in game/core/phone_writer.gd.",
 	"contacts": {
 		"mum": {
 			"name": "Mum",
@@ -156,6 +156,18 @@
 			"name": "Sister Elsy (Social work)",
 			"short": "Sister Elsy",
 			"colour": "#C8B8E8"
+		},
+		"ward4": {
+			"name": "Ward 4 (no patients pls)",
+			"group": [
+				"priya",
+				"tom",
+				"grace",
+				"iyer",
+				"zoya"
+			],
+			"about": "The ward, after hours. Admin: Priya. Sister Grace reads everything.",
+			"colour": "#F7A8A0"
 		}
 	},
 	"chats": [
@@ -186,6 +198,26 @@
 			"answer_to": "d1_mum",
 			"text": "Lunch is five hours away. Eat now. Doctors also faint.",
 			"pick": 1
+		},
+		{
+			"id": "rb_d1_mum_0",
+			"answer_to": "d1_mum",
+			"pick": 0,
+			"chat": "family",
+			"from": "mum",
+			"day": 2,
+			"at": "21:00",
+			"text": "Your hostel warden's wife is my cousin's neighbour. She says the hostel bin had poha in it this morning. I'm not accusing. I'm reporting."
+		},
+		{
+			"id": "rb_d1_mum_1",
+			"answer_to": "d1_mum",
+			"pick": 1,
+			"chat": "family",
+			"from": "mum",
+			"day": 2,
+			"at": "07:00",
+			"text": "Yesterday's poha is today's problem. Throw it, don't eat it. I'll pack fresh when you come home. Whenever that is."
 		},
 		{
 			"id": "d1_dad",
@@ -250,6 +282,26 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d1_varun_dm_0",
+			"answer_to": "d1_varun_dm",
+			"pick": 0,
+			"chat": "varun",
+			"from": "varun",
+			"day": 3,
+			"at": "22:40",
+			"text": "Day three. A CarePlus patient asked if I'm on Instagram. I said yes. Day three at Riverside? Let me guess. Patients. Plural. Poor you."
+		},
+		{
+			"id": "rb_d1_varun_dm_1",
+			"answer_to": "d1_varun_dm",
+			"pick": 1,
+			"chat": "varun",
+			"from": "varun",
+			"day": 4,
+			"at": "08:15",
+			"text": "Update: the parking spot has a pillar. I've scratched the car twice. Don't say anything."
+		},
+		{
 			"id": "d1_sana",
 			"chat": "batch",
 			"from": "sana",
@@ -295,6 +347,28 @@
 			"delay": 1,
 			"text": "Chai is a drink. Biscuits are a snack. You are a doctor. Go and eat rice.",
 			"pick": 1
+		},
+		{
+			"id": "rb_d1_promise_0",
+			"answer_to": "d1_promise",
+			"pick": 0,
+			"chat": "family",
+			"from": "mum",
+			"day": 5,
+			"at": "13:15",
+			"text": "Day five. Tell me today's three meals. There's no poha left, so think carefully before you answer.",
+			"when": "promised_family"
+		},
+		{
+			"id": "rb_d1_promise_1",
+			"answer_to": "d1_promise",
+			"pick": 1,
+			"chat": "family",
+			"from": "dad",
+			"day": 4,
+			"at": "21:30",
+			"text": "Your mother has made a chart of what counts as a meal. Chai is in the NO column. In red.",
+			"when": "promised_family"
 		},
 		{
 			"id": "d1_joked",
@@ -357,6 +431,26 @@
 			"answer_to": "d2_priya",
 			"text": "HR. Grace has everyone's number. Grace has numbers that aren't even connected anymore.",
 			"pick": 1
+		},
+		{
+			"id": "rb_d2_priya_0",
+			"answer_to": "d2_priya",
+			"pick": 0,
+			"chat": "priya",
+			"from": "priya",
+			"day": 4,
+			"at": "10:50",
+			"text": "10:50. Samosas fresh for ten more minutes. Just saying. Life-saving information."
+		},
+		{
+			"id": "rb_d2_priya_1",
+			"answer_to": "d2_priya",
+			"pick": 1,
+			"chat": "priya",
+			"from": "priya",
+			"day": 3,
+			"at": "23:10",
+			"text": "Grace asked me today why you were asking who gave her your number. I didn't tell her anything. She already knew."
 		},
 		{
 			"id": "d2_neel",
@@ -430,6 +524,28 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d3_sunita_0",
+			"answer_to": "d3_sunita",
+			"pick": 0,
+			"chat": "sunita",
+			"from": "sunita",
+			"day": 5,
+			"at": "18:00",
+			"text": "Doctor, it is now tomorrow's tomorrow. Rohit is asking again. Butterscotch, one cup. I have already bought it, so please say yes.",
+			"when": "!op_rohit_failed"
+		},
+		{
+			"id": "rb_d3_sunita_1",
+			"answer_to": "d3_sunita",
+			"pick": 1,
+			"chat": "sunita",
+			"from": "sunita",
+			"day": 4,
+			"at": "20:30",
+			"text": "One nurse said yes, the other nurse said no, and Rohit ate it while they were discussing. Thank you for your help.",
+			"when": "!op_rohit_failed"
+		},
+		{
 			"id": "d3_sunita_icu",
 			"chat": "sunita",
 			"from": "sunita",
@@ -491,6 +607,26 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d4_arjun_0",
+			"answer_to": "d4_arjun",
+			"pick": 0,
+			"chat": "arjun",
+			"from": "arjun",
+			"day": 6,
+			"at": "09:00",
+			"text": "Doctor I googled comfortable. It is a medical word. Thank you. Network is better today so I am not shouting."
+		},
+		{
+			"id": "rb_d4_arjun_1",
+			"answer_to": "d4_arjun",
+			"pick": 1,
+			"chat": "arjun",
+			"from": "arjun",
+			"day": 6,
+			"at": "11:20",
+			"text": "Amma sent me a photo herself. Of you, writing notes. She says you are too thin. I agree."
+		},
+		{
 			"id": "d4_priya_yes",
 			"chat": "priya",
 			"from": "priya",
@@ -537,6 +673,26 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d4_varun_0",
+			"answer_to": "d4_varun",
+			"pick": 0,
+			"chat": "varun",
+			"from": "varun",
+			"day": 7,
+			"at": "22:00",
+			"text": "'Who says we're racing,' you said. Your mother told my mother your score. That's racing."
+		},
+		{
+			"id": "rb_d4_varun_1",
+			"answer_to": "d4_varun",
+			"pick": 1,
+			"chat": "varun",
+			"from": "varun",
+			"day": 6,
+			"at": "07:30",
+			"text": "Brought it. Gym at 6, rounds at 7, reel at 8. What did you bring? A samosa?"
+		},
+		{
 			"id": "d4_mum",
 			"chat": "family",
 			"from": "mum",
@@ -579,6 +735,26 @@
 			"answer_to": "d5_anu",
 			"text": "omg ur actually the best sibling. lowkey was going to ask for 500. now i'll ask for 1000",
 			"pick": 1
+		},
+		{
+			"id": "rb_d5_anu_0",
+			"answer_to": "d5_anu",
+			"pick": 0,
+			"chat": "anu",
+			"from": "anu",
+			"day": 7,
+			"at": "16:00",
+			"text": "told my teacher doctors earn less than u think. she said 'then why does everyone want to be one'. i had no answer. do u"
+		},
+		{
+			"id": "rb_d5_anu_1",
+			"answer_to": "d5_anu",
+			"pick": 1,
+			"chat": "anu",
+			"from": "anu",
+			"day": 6,
+			"at": "19:00",
+			"text": "received!! bought shoes. mum doesn't know. now u know. we're in this together"
 		},
 		{
 			"id": "d5_leela",
@@ -624,6 +800,26 @@
 			"answer_to": "d6_mum",
 			"text": "Three?! It's 8 pm. Drink water. Water is also a drink.",
 			"pick": 1
+		},
+		{
+			"id": "rb_d6_mum_0",
+			"answer_to": "d6_mum",
+			"pick": 0,
+			"chat": "family",
+			"from": "mum",
+			"day": 9,
+			"at": "07:00",
+			"text": "Eight months ago you promised me two coffees a night. Your hands were shaking on the video call last week. I'm a mother, not a fool."
+		},
+		{
+			"id": "rb_d6_mum_1",
+			"answer_to": "d6_mum",
+			"pick": 1,
+			"chat": "family",
+			"from": "mum",
+			"day": 7,
+			"at": "08:30",
+			"text": "Coffee number three at 8 pm. Today, only water. I will know."
 		},
 		{
 			"id": "d6_neel",
@@ -735,6 +931,28 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d8_mum2_0",
+			"answer_to": "d8_mum2",
+			"pick": 0,
+			"chat": "family",
+			"from": "mum",
+			"day": 9,
+			"at": "07:15",
+			"text": "Eight months, and that Sunday is still the best day of my year. You ate three helpings. I counted.",
+			"when": "promoted"
+		},
+		{
+			"id": "rb_d8_mum2_1",
+			"answer_to": "d8_mum2",
+			"pick": 1,
+			"chat": "family",
+			"from": "mum",
+			"day": 9,
+			"at": "07:15",
+			"text": "Eight months ago you couldn't come because of duty. Since then: duty. I've stopped writing Sundays on the calendar. I write 'duty'. It's faster.",
+			"when": "promoted"
+		},
+		{
 			"id": "d8_mum_not",
 			"chat": "family",
 			"from": "mum",
@@ -797,6 +1015,28 @@
 			"answer_to": "d9_sunita",
 			"text": "Too late. He celebrated with pani puri. He says it was worth it. I say he is an idiot. A passed idiot.",
 			"pick": 1
+		},
+		{
+			"id": "rb_d9_sunita_0",
+			"answer_to": "d9_sunita",
+			"pick": 0,
+			"chat": "sunita",
+			"from": "sunita",
+			"day": 11,
+			"at": "17:45",
+			"text": "He has framed your message. Not his result. Your message. I don't understand boys.",
+			"when": "!op_rohit_failed"
+		},
+		{
+			"id": "rb_d9_sunita_1",
+			"answer_to": "d9_sunita",
+			"pick": 1,
+			"chat": "sunita",
+			"from": "sunita",
+			"day": 12,
+			"at": "13:00",
+			"text": "He listened! For two days. Then pani puri again. He says to tell you his stomach is fine. I say wait.",
+			"when": "!op_rohit_failed"
 		},
 		{
 			"id": "d9_sunita_f",
@@ -920,6 +1160,28 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d12_malhotra_0",
+			"answer_to": "d12_malhotra",
+			"pick": 0,
+			"chat": "malhotra",
+			"from": "malhotra",
+			"day": 13,
+			"at": "09:10",
+			"text": "Dear Doctor, Further to your message: the board has noted that Raju was dying. The board has also noted that Mrs. Mehra was waiting. Both are now in a file. Regards.",
+			"when": "mehra_complaint"
+		},
+		{
+			"id": "rb_d12_malhotra_1",
+			"answer_to": "d12_malhotra",
+			"pick": 1,
+			"chat": "malhotra",
+			"from": "malhotra",
+			"day": 13,
+			"at": "09:10",
+			"text": "Dear Doctor, Thank you for being guided accordingly. Mrs. Mehra has sent the ward a fruit basket. The card has your name spelt wrong. Regards.",
+			"when": "mehra_complaint"
+		},
+		{
 			"id": "d12_rocky",
 			"chat": "batch",
 			"from": "rocky",
@@ -998,6 +1260,26 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d14_zoya_0",
+			"answer_to": "d14_zoya",
+			"pick": 0,
+			"chat": "zoya",
+			"from": "zoya",
+			"day": 16,
+			"at": "19:30",
+			"text": "Update: I brought four pens. Two have been stolen. One by Dr. Iyer. I didn't say anything. Should I have?"
+		},
+		{
+			"id": "rb_d14_zoya_1",
+			"answer_to": "d14_zoya",
+			"pick": 1,
+			"chat": "zoya",
+			"from": "zoya",
+			"day": 15,
+			"at": "22:00",
+			"text": "I practised saying {called} in the mirror. It came out like a question. Still breathing though."
+		},
+		{
 			"id": "d14_anu",
 			"chat": "anu",
 			"from": "anu",
@@ -1035,6 +1317,26 @@
 			"answer_to": "d14_anu",
 			"text": "the internet said 'consult a doctor'. so. hi doctor",
 			"pick": 1
+		},
+		{
+			"id": "rb_d14_anu_0",
+			"answer_to": "d14_anu",
+			"pick": 0,
+			"chat": "anu",
+			"from": "anu",
+			"day": 16,
+			"at": "18:10",
+			"text": "got an A!! teacher wrote 'excellent understanding of the left ventricle'. i don't know what that is. thank u"
+		},
+		{
+			"id": "rb_d14_anu_1",
+			"answer_to": "d14_anu",
+			"pick": 1,
+			"chat": "anu",
+			"from": "anu",
+			"day": 17,
+			"at": "18:10",
+			"text": "got a C. teacher wrote 'see me'. i'm telling mum the internet is ur fault"
 		},
 		{
 			"id": "d15_zoya",
@@ -1105,6 +1407,26 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d16_sethi_0",
+			"answer_to": "d16_sethi",
+			"pick": 0,
+			"chat": "sethi",
+			"from": "sethi",
+			"day": 17,
+			"at": "07:45",
+			"text": "You didn't call. Either the night was quiet or you were brave. I'll find out which at handover. K. Sethi"
+		},
+		{
+			"id": "rb_d16_sethi_1",
+			"answer_to": "d16_sethi",
+			"pick": 1,
+			"chat": "sethi",
+			"from": "sethi",
+			"day": 18,
+			"at": "08:00",
+			"text": "You asked me to define necessary. Nobody has asked me that in nineteen years. It's now page one of the residents' handbook. K. Sethi"
+		},
+		{
 			"id": "d16_neel",
 			"chat": "batch",
 			"from": "neel",
@@ -1158,6 +1480,28 @@
 			"answer_to": "d17_zoya_bad",
 			"text": "Okay.",
 			"pick": 1
+		},
+		{
+			"id": "rb_d17_zoya_bad_0",
+			"answer_to": "d17_zoya_bad",
+			"pick": 0,
+			"chat": "zoya",
+			"from": "zoya",
+			"day": 18,
+			"at": "21:00",
+			"text": "I read the whole sepsis chapter. Then the next one. I'm not sorry anymore. I'm prepared. Thank you for yesterday.",
+			"when": "mm_blame_zoya"
+		},
+		{
+			"id": "rb_d17_zoya_bad_1",
+			"answer_to": "d17_zoya_bad",
+			"pick": 1,
+			"chat": "zoya",
+			"from": "zoya",
+			"day": 18,
+			"at": "23:40",
+			"text": "We didn't talk today. It's okay. I know you were busy. I'm still awake though.",
+			"when": "mm_blame_zoya"
 		},
 		{
 			"id": "d18_mum",
@@ -1248,6 +1592,26 @@
 			"answer_to": "d21_venu",
 			"text": "No. This time it is really chakli. The sewing things are in the other blue tin.",
 			"pick": 1
+		},
+		{
+			"id": "rb_d21_venu_0",
+			"answer_to": "d21_venu",
+			"pick": 0,
+			"chat": "venu",
+			"from": "venu",
+			"day": 23,
+			"at": "11:00",
+			"text": "Shanta has gone home. She asked me to tell you the chakli was her mother's recipe. Her mother did not like doctors. Shanta says you are an exception."
+		},
+		{
+			"id": "rb_d21_venu_1",
+			"answer_to": "d21_venu",
+			"pick": 1,
+			"chat": "venu",
+			"from": "venu",
+			"day": 22,
+			"at": "09:30",
+			"text": "Shanta laughed so hard the nurse came running. Nobody has joked about her tins in forty years. Please do not make another. Her stitches."
 		},
 		{
 			"id": "d21_malhotra",
@@ -1353,6 +1717,26 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d24_kapoor_0",
+			"answer_to": "d24_kapoor",
+			"pick": 0,
+			"chat": "kapoor",
+			"from": "kapoor",
+			"day": 26,
+			"at": "08:20",
+			"text": "Circling back! Still busy? Let's do a walking meeting. CarePlus has a treadmill desk. - Sameer"
+		},
+		{
+			"id": "rb_d24_kapoor_1",
+			"answer_to": "d24_kapoor",
+			"pick": 1,
+			"chat": "kapoor",
+			"from": "kapoor",
+			"day": 25,
+			"at": "16:00",
+			"text": "Sent you a CarePlus coffee voucher! Valid at our new branch, weekdays 3 to 4 pm, with a referral. Synergy!"
+		},
+		{
 			"id": "d24_grace_yes",
 			"chat": "grace",
 			"from": "grace",
@@ -1408,6 +1792,26 @@
 			"pick": 1
 		},
 		{
+			"id": "rb_d26_grace_0",
+			"answer_to": "d26_grace",
+			"pick": 0,
+			"chat": "grace",
+			"from": "grace",
+			"day": 27,
+			"at": "06:20",
+			"text": "You asked if I was okay. Nobody asks. I'm getting it checked. Don't tell Priya. Priya tells everyone."
+		},
+		{
+			"id": "rb_d26_grace_1",
+			"answer_to": "d26_grace",
+			"pick": 1,
+			"chat": "grace",
+			"from": "grace",
+			"day": 27,
+			"at": "06:20",
+			"text": "'See you at seven.' You didn't ask. Good. Somebody in this building has to mind their own business."
+		},
+		{
 			"id": "d26_priya",
 			"chat": "priya",
 			"from": "priya",
@@ -1461,6 +1865,28 @@
 			"answer_to": "d27_varun",
 			"text": "Exactly. Basically. Glad we agree. (We don't.)",
 			"pick": 1
+		},
+		{
+			"id": "rb_d27_varun_0",
+			"answer_to": "d27_varun",
+			"pick": 0,
+			"chat": "varun",
+			"from": "varun",
+			"day": 29,
+			"at": "21:30",
+			"text": "Told my mother you congratulated me. She cried. Then she asked why you're Chief and I'm 'Associate'. Thanks for nothing.",
+			"when": "rank>=5"
+		},
+		{
+			"id": "rb_d27_varun_1",
+			"answer_to": "d27_varun",
+			"pick": 1,
+			"chat": "varun",
+			"from": "varun",
+			"day": 30,
+			"at": "22:00",
+			"text": "Looked it up. Associate Vice Lead is four levels below Chief. Basically. Don't text back.",
+			"when": "rank>=5"
 		},
 		{
 			"id": "d28_saxena",

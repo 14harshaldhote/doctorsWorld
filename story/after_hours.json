@@ -761,6 +761,13 @@
 	"ah_e_lobo_two": [
 		{"say": "lobo", "text": "Sit down, Doctor. I'm going to tell you something. Then you can decide whether I go on the transplant list or into the river.", "mood": "worried", "gesture": "hold"},
 		{"say": "lobo", "text": "Riverside Confessions. It's me. Six years. Twenty-two thousand followers. I started it in the dialysis chair because the television only shows cookery programmes.", "gesture": "chest"},
+		{"if": "confessions_named", "then": [
+			{"say": "lobo", "text": "You guessed it in one, in my own inbox. All those clues, and you were the only one who read them properly.", "mood": "happy"}
+		], "else": [
+			{"if": "confessions_missed", "then": [
+				{"say": "lobo", "text": "You guessed somebody else, in my own inbox. Four hours a chair, three times a week, right under your nose. I'm hurt. I'm also very good at this.", "mood": "happy", "gesture": "shrug"}
+			]}
+		]},
 		{"if": "ah_mate_met", "then": [
 			{"say": "lobo", "text": "The photo of {mate}. It came in a message. No name. I posted it at four o'clock. I took it down the next morning, when I heard about the lodge.", "mood": "worried"},
 			{"say": "lobo", "text": "Eighteen hours. I typed murder trials for twenty-eight years, and I've never done anything as bad as those eighteen hours."}

@@ -1,0 +1,126 @@
+{
+	"_about": "Riverside Confessions writing about the doctor (1.31.0, Confessions): a post now and then, from Day 10, read from the day before and the evening before (a code, a death, theatre, a fall, a late night, chai, a party, too many tests, a prize, a vote, a strike, a nickname). Its author is Mr. Lobo, on dialysis three mornings a week, four hours a time: every third post is a clue from the chair by the window (vaguest first), and after the fifth clue, once the doctor has met him, the page asks the doctor to guess. It never says yes. Each post once a career; the page stops when the doctor tells Mr. Lobo to delete it.",
+	"events": {
+		"code_saved": [
+			"a code on Ward 4 today, and the man woke up asking for his spectacles. The doctor who ran it was seen eating a samosa in the stairwell like a war hero.",
+			"a Ward 4 doctor brought someone back today and then stood in the sluice room for four minutes. We timed it. We're not judging. We'd have stayed longer.",
+			"whoever did the chest compressions on Ward 4 today: your arms are trending.",
+			"a Ward 4 code went well today. The defibrillator has asked for a raise."
+		],
+		"code_lost": [
+			"a long code on Ward 4 today. It didn't work. The doctor sat with the family afterwards for an hour. Nobody posts that part. We are.",
+			"someone from Ward 4 stood in front of the vending machine for ten minutes today without buying anything. Hard day. Buy the chips. We'll pay.",
+			"no jokes tonight. Ward 4 lost someone today, and they tried very hard not to."
+		],
+		"death": [
+			"there's a new name on the Ward 4 wall. Sister Grace wrote it. She always writes them slowly.",
+			"a Ward 4 doctor walked past the wall of names today and stopped. Twice. We saw.",
+			"casualty had a bad afternoon. A doctor came out of a cubicle and stood very still in the corridor. If that was you: you did what you could."
+		],
+		"op_failed": [
+			"things got tense in Theatre 2 today. The scrub nurse used a word we can't print. The surgeon used three.",
+			"a Ward 4 surgeon walked out of theatre today, straight into the canteen, and ordered nothing. That's how you know.",
+			"Dr. Iyer was called into theatre to finish a case today. She did not say 'I told you so'. She looked it, though."
+		],
+		"op_won": [
+			"a Ward 4 surgeon closed today's case so neatly the scrub nurse took a photo. Of the stitches. We've seen it. It's art.",
+			"someone came out of Theatre 2 today humming. Humming! In this hospital!",
+			"a family brought laddoos today for 'the surgeon with the good hands'. The surgeon with the good hands ate four."
+		],
+		"faint": [
+			"a Ward 4 doctor fainted on the ward today and woke up apologising to the floor. Peak Riverside.",
+			"a doctor went down on Ward 4 today and the first thing the nurse said was 'did you eat?'. The answer was no. The answer is always no."
+		],
+		"slip": [
+			"someone slipped on Ward 4 today, did a full half-turn and landed in a chair. Nobody filmed it. Everybody wishes they had.",
+			"the yellow WET FLOOR sign on Ward 4 has claimed another doctor. The sign is undefeated.",
+			"a drip stand went over on Ward 4 today. The patient attached to it says he's 'seen worse'. He's a retired bus conductor. He has."
+		],
+		"late": [
+			"a Ward 4 doctor's light was on in the hostel at three in the morning. Studying or scrolling. We know which.",
+			"someone in scrubs was seen buying chips at the 24-hour shop at 2:40 am. Doctor. Go to bed.",
+			"a certain doctor replied to a group chat at 3:15 am with 'ok'. Just 'ok'. We're worried."
+		],
+		"no_dinner": [
+			"a doctor on Ward 4 had chai for dinner. Again. Mothers of Riverside, please stage an intervention.",
+			"the canteen dal saw a certain Ward 4 doctor walk past it last night without stopping. The dal is hurt.",
+			"three biscuits is not dinner. We're looking at someone on Ward 4. Eat."
+		],
+		"chai": [
+			"two people from Ward 4 had chai at the canteen last night and talked for forty minutes. About work. Allegedly.",
+			"a Ward 4 doctor was heard laughing in the canteen last night. Out loud. Medical staff, take note: it's allowed.",
+			"last night's canteen chai was shared by two people who both swear they 'hate chai'. We have questions."
+		],
+		"party": [
+			"last night's staff party had a dance-off. A Ward 4 doctor's moves have been described as 'medically concerning'.",
+			"someone at last night's party sang. The canteen cat left.",
+			"last night's party ended at one. This morning's rounds started at seven. The maths is not mathing on Ward 4."
+		],
+		"tests": [
+			"a casualty doctor ordered so many tests today that the lab sent a sympathy card. To the patient.",
+			"the lab would like to know which casualty doctor ordered a full panel for a sprained ankle. The lab would like a word.",
+			"blood tests ordered in casualty today: many. Blood left in casualty: concerning."
+		],
+		"prize_lost": [
+			"Dr. Varun Khanna of CarePlus has posted the same prize photo from four angles. Riverside, we're not jealous. We're tired.",
+			"someone at Riverside lost a prize to CarePlus this month. CarePlus has a juice bar. Riverside has character. And a lift that doesn't work."
+		],
+		"prize_won": [
+			"Riverside beat CarePlus this month. Somewhere, a man with a ring light is having a very quiet evening.",
+			"Ward 4 took the prize this month. Sister Grace was seen smiling at a notice board. A notice board!"
+		],
+		"vote_out": [
+			"the board has voted. The Chief is Head of Department for ten days, and Dr. Bhatt has already ordered new curtains.",
+			"Acting Chief Bhatt has a vision for this hospital. The vision has a fountain."
+		],
+		"vote_back": [
+			"the Chief is back in the chair. Dr. Bhatt was seen carrying a plant back to Ortho. Slowly.",
+			"the comeback is complete. The board voted, Mr. Malhotra wept, the fountain is cancelled."
+		],
+		"strike": [
+			"the placards at the gate today were spelt correctly. That's how you know it was the nurses.",
+			"half of Ward 4 was at the gate today and half was inside covering. Both halves are tired. Neither half is wrong."
+		],
+		"nickname": [
+			"Ward 4 has given its doctor a nickname. We won't print it. Everyone already says it.",
+			"the Ward 4 nickname has reached the canteen. Mani used it while giving change. The doctor pretended not to hear."
+		],
+		"generic": [
+			"the coffee machine on floor two has been 'out of order' for a month. It has been giving free tea to the security guard. We see everything.",
+			"someone in Admin printed their wedding cards on the hospital printer. Two hundred cards. Gold border. Mr. Malhotra, check your toner.",
+			"a radiologist was heard singing in the dark room. It was not good. It was very loud.",
+			"the hospital's 'new' wheelchairs are the old wheelchairs, painted. One still squeaks in the old voice.",
+			"a junior in Medicine has told three different nurses that they're 'the only one who understands' him. Ladies. Compare notes.",
+			"the canteen boy knows more about the board than the board does. Tip him well.",
+			"the pigeons have started using the ambulance bay as a meeting point. They have a better rota than Ortho.",
+			"somebody stole the 'Silence Please' sign from outside ICU. ICU has been noisier since. Coincidence? No.",
+			"the new security guard salutes everyone in a white coat. Including the banana seller. The banana seller now owns a white coat.",
+			"Mr. Malhotra keeps a second calculator in his drawer. For emergencies. We have not found out what a calculator emergency is."
+		]
+	},
+	"clues": [
+		"the best gossip in this hospital isn't on Ward 4. It's wherever people sit longest. Think about it.",
+		"someone parked an ambulance across two spaces this morning. We had a very good view. We had nowhere else to look.",
+		"the television in a certain unit only shows cookery programmes. We now know nine ways to make dal and no way to change the channel.",
+		"the car park guard's girlfriend brings him lunch at one o'clock. We've watched it four hours at a time, three times a week, for years. Best show in this building.",
+		"a visiting consultant asked where the 'executive washroom' was. We laughed for a whole session. The machine beeped with us.",
+		"the lift on the left stopped between floors today with Mr. Malhotra inside. Forty minutes. We heard every one of them from where we sit.",
+		"thank you to the nurse who tucks our blanket in without being asked. You know who you are. So do we. We know everything.",
+		"four hours is a long time to sit still. Long enough to learn everyone's footsteps. Yours are the fast ones, Ward 4.",
+		"Mondays, Wednesdays and Fridays are the best days for news in this hospital. Don't ask how we know. We have time.",
+		"a samosa was eaten today against medical advice. The samosa regrets nothing. Neither do we."
+	],
+	"guess": {
+		"text": "Riverside Confessions here. A little bird says a Ward 4 doctor has been trying to work out who we are. Go on, then. One guess.",
+		"reply": [
+			"Mr. Lobo. Dialysis, the chair by the window.",
+			"Bablu, from the canteen.",
+			"Sister Grace."
+		],
+		"answers": [
+			"No comment. Which, as any court stenographer will tell you, is a comment. Goodnight, Doctor.",
+			"Bablu can't spell 'confession'. We've seen his menu boards. Wrong.",
+			"Sister Grace would never. Sister Grace would do it better. Wrong."
+		]
+	}
+}

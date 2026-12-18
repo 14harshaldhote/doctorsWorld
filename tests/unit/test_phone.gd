@@ -173,7 +173,9 @@ func test_every_message_call_and_post_is_whole() -> void:
 			var to: Dictionary = by_id.get(str(entry["answer_to"]), {})
 			var offered: Array = to.get("reply", [])
 			expect(not offered.is_empty(), "%s answers a message with replies" % id)
-			expect(str(to.get("chat", "")) == chat, "%s answers in the same chat" % id)
+			# Or, days later, a private word from the same person (1.31.0).
+			var private: bool = entry.has("day") and chat == str(entry.get("from", "")) and chat in (people.get(str(to.get("chat", "")), {}) as Dictionary).get("group", [])
+			expect(str(to.get("chat", "")) == chat or private, "%s answers in the same chat" % id)
 			expect(int(entry.get("pick", 0)) < offered.size(), "%s: its pick is one of the replies" % id)
 	var cast := StoryBook.cast()
 	for entry: Dictionary in data["calls"]:
