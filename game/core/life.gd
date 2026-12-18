@@ -115,7 +115,7 @@ static func evening_due(profile: PlayerProfile, finished: int) -> bool:
 
 ## The evening after a finished day is over: bed at that time, having eaten
 ## or not. Sleep counts for the next morning.
-static func go_to_bed(profile: PlayerProfile, finished: int, bed: int, ate: bool, done: Array = []) -> void:
+static func go_to_bed(profile: PlayerProfile, finished: int, bed: int, ate: bool, done: Array = [], woken: int = 0) -> void:
 	# The same night again (played over) starts from what was owed going
 	# into it, not from what it already added.
 	var again := profile.count(BED_DAY) == finished + 1
@@ -124,7 +124,8 @@ static func go_to_bed(profile: PlayerProfile, finished: int, bed: int, ate: bool
 	profile.set_count(ATE, 1 if ate else 0)
 	var grief := profile.count(GRIEF_IN if again else GRIEF)
 	profile.set_count(GRIEF_IN, grief)
-	var lost := grief_minutes(grief)
+	# Lying awake with today, and any call in the night (NightCalls).
+	var lost := grief_minutes(grief) + maxi(0, woken)
 	profile.set_count(LOST, lost)
 	profile.set_count(GRIEF, after_night(grief, done))
 	var owed := float(profile.count(DEBT_IN if again else DEBT)) / 10.0
@@ -356,6 +357,10 @@ static func morning(profile: PlayerProfile) -> Array[String]:
 	var dent := CricketNights.morning(profile)
 	if not dent.is_empty():
 		lines.append(dent)
+	# How last night's call from the ward turned out (1.31.0).
+	var call_back := NightCalls.morning(profile)
+	if not call_back.is_empty():
+		lines.append(call_back)
 	return lines
 
 

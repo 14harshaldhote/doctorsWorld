@@ -305,3 +305,83 @@ func test_the_new_spoken_lines_are_directed() -> void:
 			if key.begins_with(line):
 				found = true
 		expect(found, "directed: %s" % line)
+
+
+# --- The 2 AM calls -------------------------------------------------------------------
+
+func _night_doctor() -> PlayerProfile:
+	var doctor := _doctor(20)
+	doctor.total_xp = 800
+	doctor.set_count("hospital_seed", 4242)
+	return doctor
+
+
+## The first day from a day that the ward rings in the night after.
+func _call_night(doctor: PlayerProfile, from: int) -> int:
+	var day := from
+	while NightCalls.tonight(doctor, day).is_empty() or not Life.party_on(doctor, day).is_empty() \
+			or not AfterHours.tonight(doctor, day).is_empty():
+		day += 1
+	return day
+
+
+func test_the_calls_are_whole_once_each_and_from_day_fourteen() -> void:
+	var doctor := _night_doctor()
+	var seen := {}
+	for entry: Dictionary in NightCalls.calls():
+		var id := str(entry["id"])
+		var steps := NightCalls.steps(id)
+		expect(not steps.is_empty(), "%s is written" % id)
+		var text := JSON.stringify(steps)
+		for suffix: String in entry["minutes"]:
+			expect(text.contains("nc_%s_%s" % [id, suffix]), "%s: an answer sets %s" % [id, suffix])
+			expect(not str((entry["morning"] as Dictionary).get(suffix, "")).is_empty(), "%s: a morning for %s" % [id, suffix])
+		expect(not str(entry["title"]).is_empty() and not str(entry["sub"]).is_empty(), "%s has its card" % id)
+		for line: String in (entry["morning"] as Dictionary).values():
+			expect(_plain(line) and not seen.has(line), "said once: %s" % line)
+			seen[line] = true
+	expect(NightCalls.tonight(doctor, 13).is_empty(), "no intern to ring before Day 14")
+	var nights := 0
+	for day in range(14, 200):
+		if not NightCalls.tonight(doctor, day).is_empty():
+			nights += 1
+			doctor.add_count(NightCalls.TAKEN, 1)
+	expect_equal(nights, NightCalls.calls().size(), "every call once, then the nights are quiet")
+
+
+func test_answering_costs_sleep_and_comes_back_in_the_morning() -> void:
+	var doctor := _night_doctor()
+	var day := _call_night(doctor, 14)
+	doctor.day = day + 1
+	var evening := add_node(Evening.new(doctor, day, 18 * 60 + 40)) as Evening
+	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+	evening.choose("bed")
+	expect(evening.play_until(func() -> bool: return evening.talking == "night", 1), "the phone rings in the night")
+	expect(evening.play_until(func() -> bool: return evening.is_done(), 1), "and the night ends")
+	var first: Dictionary = NightCalls.calls()[0]
+	var kept := Record.of_day(doctor, day, NightCalls.KIND)
+	expect(not kept.is_empty() and str(kept[0]["w"]) == str(first["id"]), "the first call, noted")
+	var did := str(kept[0]["x"])
+	expect(not did.is_empty(), "with what the doctor did (%s)" % did)
+	var woken := int(first["minutes"][did])
+	expect(doctor.count(Life.LOST) >= woken, "it cost %d minutes of sleep" % woken)
+	expect_equal(doctor.count(NightCalls.TAKEN), 1, "one call taken")
+	doctor.day = day + 1
+	var lines := Life.morning(doctor)
+	expect(str(first["morning"][did]) in lines, "the morning knows how it went: %s" % [lines])
+
+
+func test_a_party_night_or_a_night_with_somebody_waiting_has_no_call() -> void:
+	var doctor := _night_doctor()
+	var day := 14
+	while NightCalls.tonight(doctor, day).is_empty() or Life.party_on(doctor, day).is_empty():
+		day += 1
+		if day > 400:
+			break
+	if day <= 400:
+		doctor.day = day + 1
+		var evening := add_node(Evening.new(doctor, day, 18 * 60 + 40)) as Evening
+		expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+		evening.choose("bed")
+		expect(evening.play_until(func() -> bool: return evening.is_done(), 0), "bed")
+		expect_equal(doctor.count(NightCalls.TAKEN), 0, "no call on Day %d, a party night" % day)

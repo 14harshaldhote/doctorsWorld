@@ -51,6 +51,12 @@
 "...It sounds good. Okay. That's all. Your mother is saying eat. Eat. Bye.": {
 "style": "soft"
 },
+"...It stopped. Just now. The same second the ward fridge stopped humming. Coincidence. Probably. Goodnight.": {
+"style": "plain"
+},
+"...It's come up. It's empty. There's a phone charger plugged in by the buttons. Still warm. Goodnight. I'm never sleeping again.": {
+"style": "soft"
+},
 "...Maybe. Am I in trouble?": {
 "style": "soft"
 },
@@ -1147,8 +1153,20 @@
 "Because we waited. Because I made you wait.": {
 "style": "soft"
 },
+"Bed 2 fell out of bed. Well, he got out, and then the floor got him. He's laughing. I'm not.": {
+"style": "soft"
+},
 "Bed 3 and Bed 5, both Ramesh Kumar, both in their fifties, both fasting and grumpy, both answer to 'uncle'.": {
 "style": "dry"
+},
+"Bed 3 goes home tomorrow. She's asleep. Casualty says 'be creative'. I don't know what that means at three in the morning.": {
+"style": "tired"
+},
+"Bed 4's son wants to take his father home. Now. At two. He says the private hospital has better wifi.": {
+"style": "soft"
+},
+"Bed 5 has chest pain. Central, heavy, going down his left arm. He says it's gas. He's sweating like it isn't.": {
+"style": "soft"
 },
 "Bed five wants you. I said you'd come. Eventually.": {
 "style": "dry"
@@ -1406,6 +1424,9 @@
 "Blood running through the warmer, fast... pressure's coming back. Keep going.": {
 "style": "lively"
 },
+"Blood thinners. Of course he's on blood thinners. Ordering it. Drive carefully. One of us has to be fine.": {
+"style": "soft"
+},
 "Blood's going in, colour's coming back, and the family's arguing about who gets the credit. Normal.": {
 "style": "dry",
 "say": "Blood's going in, colour's coming back, and the family's arguing about who gets the credit. [chuckle] Normal."
@@ -1477,6 +1498,9 @@
 "Bye. Eat something. You sound like canteen dal.": {
 "style": "soft"
 },
+"Calcium, insulin, dextrose, ECG. I wrote it on my hand. My hand is now a prescription.": {
+"style": "plain"
+},
 "Call Pooja. She's at school. Tell her... tell her her papa's being difficult.": {
 "style": "soft"
 },
@@ -1494,6 +1518,9 @@
 },
 "Called your mum? Good. Mine sends voice notes. Eleven minutes each. Mostly about the neighbour.": {
 "style": "lively"
+},
+"Calling them. 'Every minute counts.' I'm going to say it to cardiology like I came up with it.": {
+"style": "plain"
 },
 "Calm hands. Good. If you can move a lizard without fuss, you can move a family without fuss. It's the same skill.": {
 "style": "plain"
@@ -1593,6 +1620,9 @@
 },
 "Cashier. Twenty-two years. I have never been short by a single rupee.": {
 "style": "dry"
+},
+"Casualty wants to send up a man with pneumonia. We have no beds. I've counted three times. Still zero.": {
+"style": "soft"
 },
 "Casualty was a mess yesterday. Slow down a bit. The patients won't run away. Mostly.": {
 "style": "plain"
@@ -2938,6 +2968,9 @@
 "Fairly. That's all I asked. Well. That's not all I asked. But it's all I should have.": {
 "style": "soft"
 },
+"Family, notes, chai. Yes. Right. Thank you. Sorry for calling about nothing.": {
+"style": "tired"
+},
 "Far too much. Next question, please.": {
 "style": "dry"
 },
@@ -3973,6 +4006,9 @@
 "Hello? Surgeon? It's your father. I'm just checking how the word sounds out loud.": {
 "style": "lively"
 },
+"Her ECG has tall pointy T waves. Like a city skyline. I googled it under the desk, so it's definitely serious.": {
+"style": "soft"
+},
 "Her INR is 2.8 and she's in theatre today. I copied her list from home. Stopping it, and vitamin K.": {
 "style": "lively"
 },
@@ -4028,6 +4064,9 @@
 },
 "His eyes twinkle. That's not a medical finding.": {
 "style": "dry"
+},
+"His father's oxygen is ninety on two litres. If he goes, he comes back worse. Or he doesn't come back. I can't stop him. Can I?": {
+"style": "soft"
 },
 "His final exams are on Thursday. Just give him something for the pain and we'll go home.": {
 "style": "lively"
@@ -4120,6 +4159,9 @@
 },
 "Hostel dinner at eight. Dal, rice, and something they called paneer. I didn't finish it, which is a first.": {
 "style": "dry"
+},
+"Hourly checks, cot sides, form. He says the cot sides make it a jail. I told him jail doesn't have tea.": {
+"style": "plain"
 },
 "House rules. Only our own songs. Last year somebody sang a film song on the hospital page, and we got a copyright notice.": {
 "style": "dry"
@@ -4218,6 +4260,9 @@
 "I don't know what to say, so I'll just stand here for a second. Is that okay?": {
 "style": "soft"
 },
+"I don't need anything. I just didn't want to be the only person awake who knew.": {
+"style": "tired"
+},
 "I don't set the price, Doctor. I just smile at it. My manager sets the price. My manager has never met a goat.": {
 "style": "dry"
 },
@@ -4282,6 +4327,9 @@
 "style": "dry"
 },
 "I heard about yesterday. Thirty-one years I've lost patients on this ward. It never gets lighter. Your arms just get stronger.": {
+"style": "soft"
+},
+"I heard it. Then I heard laughing in the shaft, and a lady's voice saying 'khana khaya?'. Nobody's died tonight. I checked.": {
 "style": "soft"
 },
 "I heard the call. An aneurysm? So the junior missed it on the morning round. Unlucky.": {
@@ -4512,6 +4560,9 @@
 "style": "soft"
 },
 "I watched him till half past twelve before anyone was told. Then a trauma came in. Nobody saw him again till half past five. Septic shock. Theatre at six. He's still on a ventilator.": {
+"style": "soft"
+},
+"I went and looked. Nobody. The light's on. I switched it off. It came back on. I'm not scared. I'm calling you for no reason.": {
 "style": "soft"
 },
 "I went home. He was calm. For nine days. On the tenth day it was the stairs. Grace found me. She didn't ask. She sat with me in the plaster room until I was ready to say it.": {
@@ -5253,6 +5304,9 @@
 "Keep the suction on. It's filling up again.": {
 "style": "lively"
 },
+"Keep them talking. I can do that. I'll ask about his wifi. He has a lot to say about his wifi.": {
+"style": "plain"
+},
 "Keep washing! There's still grit in it.": {
 "style": "lively"
 },
@@ -5434,6 +5488,9 @@
 },
 "Locker 214. Hands washed. Now go be useful.": {
 "style": "dry"
+},
+"Locking it. If the lift asks me whether I've eaten, I'm not answering.": {
+"style": "plain"
 },
 "Locum on Sunday, the money is good. My mother has stopped asking if I eat food.": {
 "style": "lively"
@@ -6186,6 +6243,9 @@
 "No beds, Chief. Four patients on trolleys in the corridor and two more in the lift lobby. One of them is eating lunch on a fire extinguisher.": {
 "style": "dry"
 },
+"No bleeding, he can move everything, and he's asking for tea. His pupils are equal. I checked twice. Then a third time, for me.": {
+"style": "plain"
+},
 "No choking, no drooling. Eating a biscuit right now, as you can see. Another biscuit, actually.": {
 "style": "dry"
 },
@@ -6676,6 +6736,9 @@
 "Okay. I'm bad at subtle, so I'll just say it.": {
 "style": "plain"
 },
+"Okay. I'm okay. Thank you for staying on. Go back to sleep. I'll go and sit with her a minute. Just sit.": {
+"style": "plain"
+},
 "Okay. Okay. Go. I'm not crying. It's the dust from the TV.": {
 "style": "soft",
 "say": "Okay. Okay. Go. [sniff] I'm not crying. It's the dust from the TV."
@@ -7028,6 +7091,9 @@
 "Plain words with the family yesterday. Good. Jargon is how doctors hide.": {
 "style": "plain"
 },
+"Plain words, in front of his father. Okay. ...His father just told him to sit down. Problem solved by Papa.": {
+"style": "dry"
+},
 "Plain words. Good. I'll be awake.": {
 "style": "dry"
 },
@@ -7152,6 +7218,9 @@
 },
 "Quick question, sister, he says every hour. Forty quick questions. I still haven't had a shower.": {
 "style": "lively"
+},
+"Quick question. Does the service lift go down to the basement by itself? At three? Every night?": {
+"style": "soft"
 },
 "Quick question. Is it normal to forget whether you ate today? Asking for a friend. The friend is me.": {
 "style": "dry"
@@ -7686,6 +7755,9 @@
 },
 "She says your signing looks like your handwriting. That's not a compliment, Doctor, but she's smiling, so take it.": {
 "style": "lively"
+},
+"She taught maths for thirty years. Yesterday she corrected my handwriting on her own chart. She was right. It's terrible.": {
+"style": "tired"
 },
 "She taught us. A twelve-year-old taught two doctors. Please don't put that in my appraisal.": {
 "style": "dry"
@@ -8332,11 +8404,17 @@
 "Sorry, sorry, one quick question. What's the Wi-Fi password? Not for me. For my mother. She's live on Facebook.": {
 "style": "dry"
 },
+"Sorry, sorry. Bed 3's potassium came back six point eight. The monitor's doing a thing. I'm not doing a thing. I'm very calm.": {
+"style": "soft"
+},
 "Sorry, sorry. My fault for existing in a corridor.": {
 "style": "mock"
 },
 "Sorry. Can I hide in here for one minute? My mother's calling. Fourth time tonight.": {
 "style": "lively"
+},
+"Sorry. I know it's late. Mrs. Kulkarni died at quarter to two. Bed 1. It was expected. Everything was done right.": {
+"style": "tired"
 },
 "Sorry. Is it a stupid question if I don't know why we're giving him potassium? Everyone else seems to know. I've been nodding since I joined.": {
 "style": "plain"
@@ -9122,6 +9200,9 @@
 "The Dean is retired. The Dean's wife is not amused.": {
 "style": "dry"
 },
+"The ECG has the bumps going up in three leads. I've given him aspirin. I'm trying not to say heart attack in front of him.": {
+"style": "soft"
+},
 "The Ramesh Kumars are back, Doctor. Different men, same name, same chaos. Check them properly.": {
 "style": "dry"
 },
@@ -9756,6 +9837,9 @@
 "The walls are not brakes, Doctor.": {
 "style": "dry"
 },
+"The ward boy says, quote, 'Madam, not my department.' He's eating my biscuits. I'm going alone.": {
+"style": "tired"
+},
 "The ward is the nurses. You'll find that out.": {
 "style": "dry"
 },
@@ -10189,6 +10273,9 @@
 "style": "dry",
 "say": "[clear throat] This is awkward. The harassment committee. Again. Different chair, same table. Same biscuits, I think. Nobody ever eats the biscuits."
 },
+"This is going to sound stupid. Bed 6's call bell keeps ringing. Bed 6 is empty. Has been since Tuesday.": {
+"style": "soft"
+},
 "This is how fast people will talk.": {
 "style": "dry"
 },
@@ -10488,6 +10575,9 @@
 "style": "dry"
 },
 "Triple rates. He'll bring his nephew to watch. He'll call it training.": {
+"style": "dry"
+},
+"Trolley by the desk. He's asked if the trolley has a TV. I told him the TV is me.": {
 "style": "dry"
 },
 "Trolley's here. Pads on.": {
@@ -10803,6 +10893,12 @@
 },
 "Waiting is all I do. I'm a professional now.": {
 "style": "dry"
+},
+"Wake her? At three? Okay. ...She called me a word in Marathi. I think I deserved it. She's gone home in her son's auto.": {
+"style": "tired"
+},
+"Waking cardiology. They hate being woken. They'll hate it less with you standing next to me.": {
+"style": "lively"
 },
 "Walk like a surgeon, Doctor. Eyes up, elbows in, nothing hit.": {
 "style": "dry"
@@ -11175,6 +11271,9 @@
 },
 "Wow. Did you all hear that? 'The same care'. Wow.": {
 "style": "mock"
+},
+"Wow. Okay. I'll ask it. ...It's stopped. The fridge has gone quiet too. Everything on this ward is in a union.": {
+"style": "dry"
 },
 "Wow. Okay. Wow.": {
 "style": "dry"
@@ -11704,6 +11803,9 @@
 },
 "You're carrying a lot. Put some of it down. Talk to someone. Me, if you must.": {
 "style": "soft"
+},
+"You're coming? At two? Okay. I'll pretend I'm not relieved. I'm so relieved.": {
+"style": "lively"
 },
 "You're either very brave or very stupid. In this hospital, those are the same department.": {
 "style": "dry"

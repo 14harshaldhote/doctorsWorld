@@ -61,6 +61,10 @@ var bedtime := -1
 var staff: Array = []
 ## Tonight's after-hours talk while it plays (AfterHours.tonight), else {}.
 var after := {}
+## The call from the ward in the night (NightCalls) while it plays:
+## {id, bed, food}, else {}.
+var night_call := {}
+var _had_after := false
 
 var camera: FitCamera
 var ui: ConversationUi
@@ -640,6 +644,8 @@ func _on_story_finished(_skipped: bool) -> void:
 			_after_party()
 		"after":
 			_end_after()
+		"night":
+			_end_night_call()
 
 
 # --- After hours ----------------------------------------------------------------------
@@ -649,6 +655,7 @@ func _on_story_finished(_skipped: bool) -> void:
 ## should see), then the evening goes on from the canteen.
 func _start_after(waiting: Dictionary) -> void:
 	after = waiting
+	_had_after = true
 	var place := str(waiting.get("place", "canteen"))
 	var who := str(waiting.get("with", ""))
 	var people: Array = [who]
@@ -912,17 +919,45 @@ func go_to_bed() -> void:
 	_end_night(minutes + walk, ate)
 
 
-## The end of the evening: bed at a time, and a card with how much sleep
-## that is, home, and tomorrow.
+## The end of the evening: bed at a time (and, on some nights from Day 14,
+## the ward ringing at two), then a card with how much sleep that is, home,
+## and tomorrow.
 func _end_night(bed: int, had_food: bool) -> void:
 	bedtime = bed
-	Life.go_to_bed(profile, day, bed, had_food, done.keys())
+	if night_call.is_empty() and party.is_empty() and not _had_after:
+		var ringing := NightCalls.tonight(profile, day)
+		if not ringing.is_empty():
+			night_call = {"id": str(ringing.get("id", "")), "bed": bed, "food": had_food}
+			_card(str(ringing.get("title", "")), str(ringing.get("sub", "")), _start_night_call, 3.0)
+			return
+	_close_night(bed, had_food, 0)
+
+
+## Zoya on the phone, in the dark of the hostel room.
+func _start_night_call() -> void:
+	_dark.visible = true
+	_play("night", NightCalls.steps(str(night_call.get("id", ""))))
+	story.focus = NightCalls.WHO
+
+
+func _end_night_call() -> void:
+	_dark.visible = false
+	var woken := NightCalls.finish(profile, str(night_call.get("id", "")), day)
+	_close_night(int(night_call.get("bed", bedtime)), bool(night_call.get("food", ate)), woken)
+
+
+func _close_night(bed: int, had_food: bool, woken: int) -> void:
+	Life.go_to_bed(profile, day, bed, had_food, done.keys(), woken)
 	var lost := profile.count(Life.LOST)
 	var hours := maxf(0.0, Life.sleep_hours(bed, had_food) - float(lost) / 60.0)
 	var sleep := "%s of sleep before the 06:30 alarm." % Life.hours_text(hours)
-	if lost >= 10:
-		sleep = "%s of sleep before the 06:30 alarm, after %d minutes lying awake thinking about today." % [
-			Life.hours_text(hours), lost]
+	var awake := lost - woken
+	if woken >= 60:
+		sleep = "%s of sleep before the 06:30 alarm, with a trip back to the ward in the middle of it." % Life.hours_text(hours)
+	elif woken > 0:
+		sleep = "%s of sleep before the 06:30 alarm, with the ward's call in the middle of it." % Life.hours_text(hours)
+	if awake >= 10:
+		sleep = sleep.trim_suffix(".") + (", after %d minutes lying awake thinking about today." % awake)
 	if not had_food:
 		sleep += " On an empty stomach."
 	if hours < float(Life.rule("good_sleep", 6.5)):
