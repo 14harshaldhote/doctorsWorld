@@ -160,6 +160,10 @@
 				[
 					{"say": "rajan", "text": "The numbers aren't where we'd like them. But the board has had enough of fountains. Welcome back, Chief. Don't make us do this again.", "mood": "tired", "to": "you"},
 					{"say": "malhotra", "text": "The second fountain has been cancelled. I have never been happier to cancel anything.", "mood": "happy"}
+				],
+				[
+					{"say": "rajan", "text": "Three votes, Doctor, and the numbers still sulk. The board would rather have you than another month of Dr. Bhatt. Welcome back.", "mood": "tired", "to": "you"},
+					{"say": "iyer", "text": "He wanted to paint the lobby orange. We all have limits.", "mood": "calm", "to": "you"}
 				]
 			], "else": [
 				{"say": "rajan", "text": "The board has voted you back, Chief. Mostly out of fear of Dr. Bhatt.", "mood": "tired", "to": "you", "again": true}

@@ -419,15 +419,36 @@ func test_the_weather_the_meters_and_thursdays_tip_the_pick() -> void:
 	expect(not Crises.beat(tv, 41).is_empty(), "with its beat")
 
 
-func test_a_chiefs_crisis_day_has_the_crisis_before_its_last_beat() -> void:
+func test_a_chiefs_crisis_comes_after_the_first_work_and_once() -> void:
 	var doctor := _doctor(Crises.CHIEF_FROM)
 	var day_beats := ChiefDays.beats(doctor, Crises.CHIEF_FROM)
 	var ids := _ids(day_beats)
 	expect("crisis" in ids, "the crisis is in the day")
-	expect(ids.find("crisis") > 0, "not first")
-	var after := ids.slice(ids.find("crisis") + 1)
-	expect(not after.is_empty(), "something comes after it")
+	expect(ids.find("crisis") > 1, "after the morning and the first piece of work")
 	expect(not "crisis" in _ids(ChiefDays.beats(doctor, Crises.CHIEF_FROM + 1)), "not the day after")
+
+
+func test_a_chiefs_crisis_can_come_at_any_hour_of_the_working_day() -> void:
+	var doctor := _doctor(Crises.CHIEF_FROM)
+	var slots := {}
+	var hours := {}
+	for day in range(Crises.CHIEF_FROM, Crises.CHIEF_FROM + 3 * 80, Crises.CHIEF_EVERY):
+		doctor.day = day
+		var day_beats := ChiefDays.beats(doctor, day)
+		var ids := _ids(day_beats)
+		var index := ids.find("crisis")
+		expect(index > 1, "Day %d: after the first piece of work (%s)" % [day, ids])
+		var crisis: Dictionary = day_beats[index]
+		var at := int(crisis.get("at", 0))
+		slots[index] = true
+		hours[at / 60] = true
+		for earlier in index:
+			if day_beats[earlier].has("at"):
+				expect(int(day_beats[earlier]["at"]) <= at, "Day %d: the clock never runs back to the crisis" % day)
+		expect(at < Crises.DAY_ENDS, "Day %d: before the board at five" % day)
+		if str(crisis["crisis"]) == "power_cut":
+			expect(at >= 12 * 60, "Day %d: the lights go out in the afternoon" % day)
+	expect(slots.size() >= 2 and hours.size() >= 4, "the crisis moves around the day: slots %s, hours %s" % [slots.keys(), hours.keys()])
 
 
 func test_crisis_beats_say_where_who_and_what() -> void:

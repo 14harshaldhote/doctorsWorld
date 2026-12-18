@@ -786,10 +786,10 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 		bill.erase("meter")
 		bill.merge({"id": "price", "talk": "price_" + price, "go": "desk"})
 		found.insert(1, bill)
-	# Every third day something goes wrong, before the day's last beat.
+	# Every third day something goes wrong, at any hour (Crises.place).
 	var crisis := Crises.beat(profile, day)
 	if not crisis.is_empty():
-		found.insert(maxi(1, found.size() - 1), crisis)
+		Crises.place(profile, day, found, crisis)
 	# While the board has the doctor out, Dr. Bhatt takes the report; the
 	# doctor only sits in for the vote.
 	if reports_today(profile, day):
@@ -837,7 +837,9 @@ static func _patient_beats(profile: PlayerProfile, day: int, id: String, puzzle:
 	if entry.has("music"):
 		admit["music"] = entry["music"]
 	found.append(admit)
-	if bool(entry.get("call_first", false)):
+	# While the board has the doctor out, Dr. Bhatt makes the hard call.
+	var out := Standing.out(profile, day)
+	if bool(entry.get("call_first", false)) and not out:
 		found.append(call)
 	var op := _op_beat(profile, id, entry)
 	if walkin:
@@ -845,7 +847,7 @@ static func _patient_beats(profile: PlayerProfile, day: int, id: String, puzzle:
 		var levels: Array = puzzle_levels(day).filter(func(level: String) -> bool: return level in allowed)
 		op["levels"] = levels if not levels.is_empty() else [allowed[allowed.size() - 1]]
 	found.append(op)
-	if not bool(entry.get("call_first", false)):
+	if not bool(entry.get("call_first", false)) and not out:
 		found.append(call)
 	if not puzzle.is_empty() and not triage_first:
 		found.append(_puzzle_beat(puzzle))

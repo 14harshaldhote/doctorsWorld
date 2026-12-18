@@ -190,6 +190,49 @@ static func beat(profile: PlayerProfile, day: int) -> Dictionary:
 	return made
 
 
+## The earliest a crisis can come on a Chief's day, in minutes (the power
+## cut's lines are an afternoon's).
+const EARLIEST := {"power_cut": 12 * 60}
+const DAY_STARTS := 8 * 60
+## The board's report is at five: a crisis comes before it.
+const DAY_ENDS := 17 * 60
+## How far a crisis keeps from the beats either side of it, in minutes.
+const MARGIN := 20
+
+
+## Puts a Chief's day's crisis into the day (1.30.0): it can come at any hour,
+## between any two of the day's beats after the first piece of work, or
+## after the last, at a time seeded by the day. A beat's "at" is the earliest
+## it starts (the clock never runs back), so the crisis's time is found
+## between the latest start before it and the next start that really moves
+## the clock. Falls back to just before the day's last beat when no gap is
+## wide enough.
+static func place(profile: PlayerProfile, day: int, found: Array[Dictionary], crisis: Dictionary) -> void:
+	var earliest := int(EARLIEST.get(str(crisis.get("crisis", "")), 9 * 60 + 30))
+	var slots: Array = []
+	for index in range(2, found.size() + 1):
+		var before := DAY_STARTS
+		for earlier in index:
+			before = maxi(before, int(found[earlier].get("at", 0)))
+		var after := DAY_ENDS
+		for later in range(index, found.size()):
+			var starts := int(found[later].get("at", 0))
+			if starts > before:
+				after = mini(after, starts)
+		var from := maxi(before + MARGIN, earliest)
+		var to := after - MARGIN
+		if to >= from:
+			slots.append([index, from, to])
+	if slots.is_empty():
+		found.insert(maxi(1, found.size() - 1), crisis)
+		return
+	var seed := absi(hash("%s|crisis_at|%d" % [profile.name, day]))
+	var slot: Array = slots[seed % slots.size()]
+	var at := int(slot[1]) + (seed / 7) % (int(slot[2]) - int(slot[1]) + 1)
+	crisis["at"] = at - at % 5
+	found.insert(int(slot[0]), crisis)
+
+
 # --- Lines -----------------------------------------------------------------------------
 
 static func lines() -> Dictionary:
