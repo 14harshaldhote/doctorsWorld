@@ -146,7 +146,8 @@ func _open_moment() -> void:
 
 
 ## A moment the record sets off (Triggered), once the doctor has been free
-## for a little while and nothing else is waiting.
+## for a little while and nothing else is waiting; failing that, after a
+## little longer, the day's first (Firsts).
 func _tick_triggered(delta: float) -> void:
 	if hold or card != null or not moments.is_empty() or not _free_for_card() or (ward.hud != null and ward.hud.phone_open()):
 		_free_time = 0.0
@@ -157,9 +158,18 @@ func _tick_triggered(delta: float) -> void:
 		return
 	_trigger_in = float(Triggered.rule("look_every", 2.0))
 	var id := Triggered.due(ward.profile, ward.present)
+	if not id.is_empty():
+		Triggered.queued(ward.profile)
+		moments.append({"moment": id, "patient": null})
+		return
+	# Nothing the record set off: perhaps something that has never happened
+	# before, once the doctor has had a little longer on the floor.
+	if _free_time < float(Firsts.rule("free_for", 40)):
+		return
+	id = Firsts.due(ward.profile, ward.present, {"place": ward.place, "rain": ward.monsoon != null})
 	if id.is_empty():
 		return
-	Triggered.queued(ward.profile)
+	Firsts.queued(ward.profile)
 	moments.append({"moment": id, "patient": null})
 
 
@@ -186,6 +196,8 @@ func _on_card_done(choice: String, id: String, patient: ShiftPatient) -> void:
 	Feelings.choose(ward.profile, id, choice, patient)
 	if Triggered.is_triggered(id):
 		Triggered.chosen(ward.profile, id, choice)
+	elif Firsts.is_first(id):
+		Firsts.chosen(ward.profile, id, choice)
 	_close_card()
 	ward._back_to_walking()
 	ward.save_requested.emit()

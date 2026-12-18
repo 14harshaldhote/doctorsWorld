@@ -1,0 +1,1705 @@
+{
+	"_about": "A first every day (1.29.0, Firsts): things that have never happened in this career, from a big pool that grows every release. One a day at most, from Day 'from_day', on a MomentCard while the doctor is free and the colleague in it is on the floor. Picked in an order shuffled once per career by the hospital seed. 'place' (ward or casualty), 'need' (dry: not a monsoon day) and 'when' (a PhoneBook condition such as rank>=2) narrow it. Each comes once a career, and its 'diary' sentence goes on that day's diary page. Choices may move trust and ease grief ('ease').",
+	"rules": {
+		"from_day": 4,
+		"free_for": 40,
+		"look_every": 3.0
+	},
+	"firsts": {
+		"wedding_band": {
+			"kind": "staff",
+			"who": "priya",
+			"place": "casualty",
+			"from_day": 4,
+			"kicker": "Casualty",
+			"title": "A baraat, slightly lost",
+			"text": "A wedding procession has taken a wrong turn off the main road and danced straight into casualty, band, drums and all. The groom's uncle has met the glass door at speed.",
+			"line": {
+				"say": "priya",
+				"text": "Doctor, there's a full baraat in casualty. The horse is in the car park, thank God. The uncle needs stitches and refuses to stop dancing."
+			},
+			"choices": [
+				{
+					"id": "stitch",
+					"text": "Stitch him while the band plays",
+					"after": "You put five neat stitches in the uncle's forehead to a brass-band film tune. He tips the drummer to play one more, for the doctor.",
+					"line": {
+						"say": "priya",
+						"text": "Five stitches and a dedication. You're the first doctor in this hospital with a theme song."
+					},
+					"trust": {
+						"priya": 2
+					}
+				},
+				{
+					"id": "quiet",
+					"text": "Send the band outside first",
+					"after": "The band files out. The drummer keeps tapping softly in the corridor, out of respect. The uncle says he has danced at forty-two weddings and never once been stitched.",
+					"line": {
+						"say": "priya",
+						"text": "He says it's the door's fault. That door has been here since nineteen eighty-seven. The door was not dancing."
+					}
+				}
+			],
+			"diary": "A wedding band marched into casualty today. The groom's uncle needed five stitches and wouldn't stop dancing for any of them."
+		},
+		"monkey": {
+			"kind": "staff",
+			"who": "priya",
+			"place": "ward",
+			"from_day": 5,
+			"kicker": "The window",
+			"title": "A monkey with a stethoscope",
+			"text": "A monkey has come in through the window by the sluice, taken a banana off a patient's tray and Dr. Sethi's stethoscope off the counter, and gone up onto the water tank outside.",
+			"line": {
+				"say": "priya",
+				"text": "It's sitting on the water tank, listening to its own chest. Honestly, it's more thorough than some residents."
+			},
+			"choices": [
+				{
+					"id": "trade",
+					"text": "Offer it a banana in exchange",
+					"after": "You hold a banana out of the window. The monkey considers the offer like a hospital board, takes the banana, keeps the stethoscope and leaves.",
+					"line": {
+						"say": "priya",
+						"text": "It negotiated better than our union. Dr. Sethi will have to listen to chests with his ear, like the old days."
+					}
+				},
+				{
+					"id": "call",
+					"text": "Call the municipal monkey man",
+					"after": "The municipal office says the monkey man is on leave. The monkey hangs the stethoscope on the tank's ladder and walks off, bored of you.",
+					"line": {
+						"say": "priya",
+						"text": "It gave it back. No banana, no fuss. Even the monkey has better manners than the four o'clock visitors."
+					}
+				}
+			],
+			"diary": "A monkey stole a banana and Dr. Sethi's stethoscope today. Only one of them came back, and it wasn't the banana."
+		},
+		"fainting_relative": {
+			"kind": "staff",
+			"who": "priya",
+			"from_day": 4,
+			"kicker": "Bedside",
+			"title": "The big man goes down",
+			"text": "A very large man is holding his wife's hand while you take her blood. He is fine. He is fine. He looks at the needle. He is not fine.",
+			"line": {
+				"say": "priya",
+				"text": "Doctor, he's going. He's going. Six feet three inches of husband, going sideways."
+			},
+			"choices": [
+				{
+					"id": "catch",
+					"text": "Let go of the needle and catch him",
+					"after": "You get a hand under his head as he folds onto the floor. Feet up on a chair, and he comes round asking whether his wife is all right. His wife is laughing too hard to answer.",
+					"line": {
+						"say": "priya",
+						"text": "Fainted at the sight of blood. Not his blood. Hers. She says he does the same thing at the butcher's."
+					}
+				},
+				{
+					"id": "finish",
+					"text": "Finish the sample, let Priya catch him",
+					"after": "You get the sample. Priya gets most of the husband. The chair gets the rest. He wakes up with his feet on a stool and his dignity somewhere under the bed.",
+					"line": {
+						"say": "priya",
+						"text": "Next time, Doctor, warn me before you do anything brave. I'm five feet tall. I'm not a crash mat."
+					},
+					"trust": {
+						"priya": -1
+					}
+				}
+			],
+			"diary": "Took a blood sample from a woman today and her husband fainted. She was fine. He needed a juice and a long lie down."
+		},
+		"gloves_out": {
+			"kind": "staff",
+			"who": "priya",
+			"from_day": 6,
+			"kicker": "The store room",
+			"title": "No medium gloves",
+			"text": "The store room has run out of medium gloves. There are boxes of small and boxes of extra large, and nothing in between until the supplier remembers you exist.",
+			"line": {
+				"say": "priya",
+				"text": "Small or extra large, Doctor. Choose your suffering. The small ones cut off your blood supply, the large ones wave goodbye at every patient."
+			},
+			"choices": [
+				{
+					"id": "small",
+					"text": "Squeeze into the small ones",
+					"after": "You get the small gloves on after a struggle that Priya films for the nurses' group. By noon your fingers are a gentle shade of purple.",
+					"line": {
+						"say": "priya",
+						"text": "Purple fingers. Very fashionable. If anyone asks, tell them it's a drill for spotting poor circulation."
+					}
+				},
+				{
+					"id": "large",
+					"text": "Go with the extra large",
+					"after": "The extra large gloves flap at the fingertips like a scarecrow's. You manage a cannula anyway, with two centimetres of empty glove waving at the patient.",
+					"line": {
+						"say": "priya",
+						"text": "He asked if you were a magician. I said yes. Don't make me a liar, Doctor. Do something with a coin."
+					}
+				}
+			],
+			"diary": "The hospital ran out of medium gloves. I spent the day in gloves made for a much larger, much happier doctor."
+		},
+		"pharmacy_call": {
+			"kind": "staff",
+			"who": "priya",
+			"from_day": 5,
+			"kicker": "The phone at the desk",
+			"title": "The pharmacy is suspicious",
+			"text": "The pharmacy rings the ward. They have a prescription with your signature on it, and something about it is bothering them.",
+			"line": {
+				"say": "priya",
+				"text": "The pharmacist wants to know who wrote this. Because he can read it. Every word. He thinks it might be forged."
+			},
+			"choices": [
+				{
+					"id": "own",
+					"text": "Tell them it's yours",
+					"after": "You confirm it's yours. The pharmacist asks, gently, if you're feeling all right. He's been reading doctors' writing for twenty years and this has never happened.",
+					"line": {
+						"say": "priya",
+						"text": "He's pinned it on the pharmacy notice board. Under a heading that says, proof it can be done."
+					}
+				},
+				{
+					"id": "scribble",
+					"text": "Offer to scribble it again",
+					"after": "You write it again, faster and worse. The pharmacy accepts it at once. Priya shakes her head at both of you.",
+					"line": {
+						"say": "priya",
+						"text": "Now it looks like a real doctor wrote it. Well done. You've been accepted into the profession."
+					}
+				}
+			],
+			"diary": "The pharmacy rang because they could read my prescription. Apparently that's suspicious now."
+		},
+		"whatsapp_forward": {
+			"kind": "staff",
+			"who": "priya",
+			"from_day": 7,
+			"kicker": "Bedside",
+			"title": "The forward",
+			"text": "A diabetic patient's son wants his father off insulin. He has a message on his phone that says a powder of leaves and turmeric cures diabetes in ten days.",
+			"line": {
+				"say": "priya",
+				"text": "It's been forwarded so many times, Doctor, the little arrow looks tired. He says that's how he knows it's true."
+			},
+			"choices": [
+				{
+					"id": "explain",
+					"text": "Sit down and explain why the insulin stays",
+					"after": "You show the son his father's sugar chart, then what happened on the one day the insulin was late. He goes quiet, then asks if the turmeric can at least go in the dal. It can.",
+					"line": {
+						"say": "priya",
+						"text": "He's deleted it. He says he'll forward your explanation instead. You're going to be famous in a family group, Doctor. Brace yourself."
+					},
+					"trust": {
+						"priya": 1
+					}
+				},
+				{
+					"id": "short",
+					"text": "Tell him firmly no, and move on",
+					"after": "You say no, firmly, and move on to the next bed. The son keeps the forward open and stares at his father's insulin pen as if it's lying to him.",
+					"line": {
+						"say": "priya",
+						"text": "He's asking me now. I said ask the doctor. He said the doctor didn't explain. I'm a nurse, Doctor. I can't argue with turmeric."
+					}
+				}
+			],
+			"diary": "Argued with a forwarded message today. It said leaves and turmeric cure diabetes. The insulin stayed. The turmeric went in the dal."
+		},
+		"two_ampoules": {
+			"kind": "staff",
+			"who": "priya",
+			"from_day": 8,
+			"kicker": "The drug trolley",
+			"title": "Two that look the same",
+			"text": "Priya holds up two small ampoules from the trolley. Same size, same clear liquid, same blue cap. One is sterile water for mixing the antibiotic. One is concentrated potassium.",
+			"line": {
+				"say": "priya",
+				"text": "Somebody put them in the same drawer. Quick test, Doctor. If I hand you one in a hurry at three in the morning, how do you know which?"
+			},
+			"choices": [
+				{
+					"id": "read",
+					"text": "Read the label aloud, every time",
+					"after": "You read both labels aloud. Priya moves the potassium to its own locked box with a red sticker that says, in capitals, DILUTE ME OR ELSE.",
+					"line": {
+						"say": "priya",
+						"text": "Correct. Potassium pushed straight into a vein stops a heart. Only the label tells you. Not the cap, not the drawer, not me."
+					},
+					"trust": {
+						"priya": 1
+					}
+				},
+				{
+					"id": "drawer",
+					"text": "Go by which drawer it came from",
+					"after": "Priya shakes her head and holds both ampoules up to the light. You can't tell them apart either. That's the point.",
+					"line": {
+						"say": "priya",
+						"text": "Wrong drawer, wrong ampoule, wrong day. Neat potassium in a vein stops a heart. Read the label. Out loud. Every single time."
+					}
+				}
+			],
+			"diary": "Learnt that sterile water and potassium can look exactly alike. Only one of them stops a heart. I read every label aloud now, like a nervous priest."
+		},
+		"sign_language": {
+			"kind": "staff",
+			"who": "priya",
+			"place": "ward",
+			"from_day": 6,
+			"kicker": "Bedside",
+			"title": "A thank you without words",
+			"text": "The woman by the window is deaf. As you finish checking her wound, she touches her fingers to her chin and moves her hand out towards you.",
+			"line": {
+				"say": "priya",
+				"text": "That's thank you. My cousin is deaf, I picked up a bit. She's been doing it to everyone who comes near her bed, including the man who mops."
+			},
+			"choices": [
+				{
+					"id": "copy",
+					"text": "Sign it back to her",
+					"after": "You copy the sign, a bit clumsily. Her face opens up. She signs something longer and faster, and you nod as though you understood.",
+					"line": {
+						"say": "priya",
+						"text": "She says your signing looks like your handwriting. That's not a compliment, Doctor, but she's smiling, so take it."
+					}
+				},
+				{
+					"id": "learn",
+					"text": "Ask Priya to teach you a few more",
+					"after": "Priya teaches you pain, better and water between two drug rounds. By the evening round, the woman by the window is teaching you the rest.",
+					"line": {
+						"say": "priya",
+						"text": "Three signs and you're already showing off. She says next week you learn the word for patience. You'll need it for the relatives."
+					}
+				}
+			],
+			"diary": "A deaf patient thanked me with her hands today. I signed it back, badly. She forgave the grammar."
+		},
+		"grandchild_match": {
+			"kind": "staff",
+			"who": "priya",
+			"place": "ward",
+			"from_day": 9,
+			"kicker": "Bedside",
+			"title": "A very good family",
+			"text": "The ninety-one-year-old by the door has asked whether you are married. She has a grandchild in Pune. An engineer. Very good family. She has a photo, and she is holding it up.",
+			"line": {
+				"say": "priya",
+				"text": "She's already asked me your height and your horoscope. I said I'd check. Doctor, what is your horoscope? It's for the hospital records."
+			},
+			"choices": [
+				{
+					"id": "photo",
+					"text": "Look at the photo politely",
+					"after": "You look at the photo. The grandchild is standing in front of a car, holding a certificate. She tells you the car is theirs, the certificate is real, and the job has a canteen.",
+					"line": {
+						"say": "priya",
+						"text": "She's told the whole ward you're interested. The man in the next bed wants to know what he should wear to the wedding."
+					}
+				},
+				{
+					"id": "decline",
+					"text": "Say you're married to the job",
+					"after": "You tell her you're married to the hospital. She looks around at the peeling paint and the broken fan, and pats your hand with deep pity.",
+					"line": {
+						"say": "priya",
+						"text": "She says the hospital will never bring you tea. She's not wrong. I've worked here five years. Not one cup."
+					}
+				}
+			],
+			"diary": "A ninety-one-year-old tried to marry me off to her grandchild in Pune today. I've had worse offers on this ward, mostly involving night shifts."
+		},
+		"canteen_combo": {
+			"kind": "staff",
+			"who": "priya",
+			"from_day": 10,
+			"kicker": "The canteen board",
+			"title": "Your combo",
+			"text": "The canteen has chalked a new item on its board, under the samosas: the Ward 4 Doctor Special. Chai, two glucose biscuits, and a samosa you never finish. Twenty rupees.",
+			"line": {
+				"say": "priya",
+				"text": "They noticed you leave half the samosa every single time. The canteen boy eats it. He says thank you, by the way."
+			},
+			"choices": [
+				{
+					"id": "order",
+					"text": "Order your own special",
+					"after": "You order the Doctor Special. The canteen boy hands it over with great ceremony, then waits nearby for the second half of the samosa.",
+					"line": {
+						"say": "priya",
+						"text": "You finished the samosa. He's devastated. Look at his face, Doctor. You've eaten his lunch."
+					}
+				},
+				{
+					"id": "fruit",
+					"text": "Ask them to add a fruit",
+					"after": "You ask for a banana in the combo. The owner writes BANANA on the board and, below it, in smaller letters, IF AVAILABLE. It is never available.",
+					"line": {
+						"say": "priya",
+						"text": "A doctor asking for fruit in that canteen. The owner had to sit down. Nobody has ever insulted him like this."
+					}
+				}
+			],
+			"diary": "The canteen named a combo after me. Chai, biscuits and half a samosa. It's the most accurate thing anyone's said about me all week."
+		},
+		"baby_named": {
+			"kind": "staff",
+			"who": "priya",
+			"from_day": 12,
+			"kicker": "A message from maternity",
+			"title": "Somebody's middle name",
+			"text": "The family of a man you looked after last week have had a baby in maternity this morning. They've sent a box of sweets up to the ward, and a note.",
+			"line": {
+				"say": "priya",
+				"text": "They've given the baby your name. The middle one. The first name is after the grandfather's favourite cricketer, but still, Doctor. A whole person."
+			},
+			"choices": [
+				{
+					"id": "visit",
+					"text": "Go down to maternity to see the baby",
+					"after": "The baby is very small, very red and very loud. The grandfather you treated holds the baby up and tells the whole maternity ward who you are. Nobody asked.",
+					"line": {
+						"say": "priya",
+						"text": "You came back smiling. Maternity does that to everyone, even Dr. Sethi. It wears off by the next blood result."
+					}
+				},
+				{
+					"id": "sweets",
+					"text": "Share the sweets with the ward",
+					"after": "You open the box at the nurses' station. It empties in four minutes. The ward boy takes two, says a blessing for the baby, then takes one more for the blessing.",
+					"line": {
+						"say": "priya",
+						"text": "The sweets are finished. That means the baby will have a long life. That's the rule. I didn't make it."
+					}
+				}
+			],
+			"diary": "A baby got my name today. The middle one. Somewhere in maternity, a very small person is already disappointed in me."
+		},
+		"first_letter": {
+			"kind": "staff",
+			"who": "grace",
+			"from_day": 4,
+			"kicker": "The post",
+			"title": "A letter for the doctor",
+			"text": "A blue inland letter has come for you, addressed in careful capitals: To the Doctor, Ward 4, the one with the tired eyes.",
+			"line": {
+				"say": "grace",
+				"text": "The postman knew exactly who it was for. He didn't even ask. Think about that, Doctor, and then think about sleep."
+			},
+			"choices": [
+				{
+					"id": "read",
+					"text": "Open it now",
+					"after": "It's from the daughter of a woman you sent home. Dear Doctor, Amma is home. She has started fighting with the neighbours again, so we know she is better. Thank you.",
+					"line": {
+						"say": "grace",
+						"text": "Fighting with the neighbours. That's the best discharge summary I've read in thirty years."
+					}
+				},
+				{
+					"id": "keep",
+					"text": "Keep it for a bad day",
+					"after": "You fold it into your coat pocket, unopened. It sits there all shift like a small warm stone.",
+					"line": {
+						"say": "grace",
+						"text": "Clever. Keep it in that pocket. On the worst day, it'll be the best thing that happens to you."
+					}
+				}
+			],
+			"diary": "Got my first letter from a patient's family, addressed to the doctor with the tired eyes. The postman found me first try."
+		},
+		"mangoes": {
+			"kind": "staff",
+			"who": "grace",
+			"from_day": 5,
+			"kicker": "The nurses' station",
+			"title": "A sack of mangoes",
+			"text": "A jute sack has been left at the nurses' station with your name on a luggage tag. It's full of mangoes, from the husband of a woman you sent home last week.",
+			"line": {
+				"say": "grace",
+				"text": "He says they're from his own tree. Gratitude doesn't count calories. The hospital rules, however, do count gifts."
+			},
+			"choices": [
+				{
+					"id": "share",
+					"text": "Share them with the whole ward",
+					"after": "By lunch the ward smells of mango. The patients get a slice each with their tablets. The ward boy gets three and is seen eating them in the lift.",
+					"line": {
+						"say": "grace",
+						"text": "Good. A gift that's shared isn't a bribe, it's breakfast. Write that down, it'll be on the exam one day."
+					},
+					"trust": {
+						"grace": 1
+					}
+				},
+				{
+					"id": "home",
+					"text": "Take them home",
+					"after": "You lug the sack to the hostel after the shift. It takes two auto drivers and a bargain to get it there. The corridor smells of mango for a week.",
+					"line": {
+						"say": "grace",
+						"text": "Next time, keep a few for the night staff. They work in the dark. A mango is the only sunshine they get."
+					}
+				}
+			],
+			"diary": "A grateful husband sent a whole sack of mangoes. For one afternoon, Ward 4 smelled of summer instead of disinfectant."
+		},
+		"sleeping_son": {
+			"kind": "staff",
+			"who": "grace",
+			"place": "ward",
+			"from_day": 6,
+			"kicker": "The ward round",
+			"title": "Under the bed",
+			"text": "On your round you find a man asleep on a folded bedsheet under a patient's bed. It's the patient's son. Grace says he's been there three nights.",
+			"line": {
+				"say": "grace",
+				"text": "He says the floor is cooler and nobody steps on him. The relatives' room has forty people and one fan. I'd sleep under a bed too."
+			},
+			"choices": [
+				{
+					"id": "bench",
+					"text": "Find him a bench in the corridor",
+					"after": "You and the ward boy drag a spare bench from outpatients to the corridor. The son thanks you, lies on it for ten minutes, and goes back under the bed.",
+					"line": {
+						"say": "grace",
+						"text": "He says the bench is too far from his father. Some people you can't help, Doctor. You can only stop stepping on them."
+					}
+				},
+				{
+					"id": "sign",
+					"text": "Let him sleep, and put a sign up",
+					"after": "You tape a paper sign to the bed frame: SON SLEEPING, PLEASE MOP AROUND. The ward boy reads it and mops around him with great care.",
+					"line": {
+						"say": "grace",
+						"text": "That's the kindest sign this ward has ever had. Usually they say no spitting."
+					}
+				}
+			],
+			"diary": "Found a son asleep under his father's bed. Three nights. He'd rather sleep on our floor than anywhere away from him."
+		},
+		"black_thread": {
+			"kind": "staff",
+			"who": "grace",
+			"from_day": 4,
+			"kicker": "Bedside",
+			"title": "Against the evil eye",
+			"text": "An old woman you've been looking after insists on tying a black thread round your wrist before you leave her bed. Too many people are looking at you, she says. It's for the evil eye.",
+			"line": {
+				"say": "grace",
+				"text": "She's protecting you from the evil eye. Very kind. Now let me protect the patients. Nothing on the wrists, Doctor. Hand washing."
+			},
+			"choices": [
+				{
+					"id": "card",
+					"text": "Tie it to your ID card instead",
+					"after": "You move the thread to the lanyard of your ID card. The old woman inspects it, approves, and tells Grace the doctor is now fully insured.",
+					"line": {
+						"say": "grace",
+						"text": "Protected from the evil eye and the infection committee. That's more than most of us manage."
+					},
+					"trust": {
+						"grace": 1
+					}
+				},
+				{
+					"id": "pocket",
+					"text": "Keep it in your pocket",
+					"after": "You thank her and slip the thread into your coat pocket. She narrows her eyes. She knows. While you're writing her notes, she ties a second one to your stethoscope.",
+					"line": {
+						"say": "grace",
+						"text": "She outplayed you. Ninety years old and still outplaying doctors. Leave that one where it is, it's nowhere near your wrists."
+					}
+				}
+			],
+			"diary": "A patient tied a black thread on me against the evil eye. Grace moved it to my ID card, against the infection committee."
+		},
+		"hundredth_birthday": {
+			"kind": "staff",
+			"who": "grace",
+			"place": "ward",
+			"from_day": 8,
+			"kicker": "The ward",
+			"title": "A hundred today",
+			"text": "The woman in the corner bed turns a hundred today. Her great-grandchildren have brought a cake shaped like a heart. Anatomically wrong. Emotionally correct.",
+			"line": {
+				"say": "grace",
+				"text": "A hundred years and she's still complaining about the food. That's the secret, Doctor. Never stop complaining."
+			},
+			"choices": [
+				{
+					"id": "sing",
+					"text": "Lead the ward in happy birthday",
+					"after": "You start the song. The ward joins in, badly, including two patients on oxygen and a man who speaks no English but knows this one. She cuts the cake with a plastic spoon.",
+					"line": {
+						"say": "grace",
+						"text": "She says you have a voice made for writing notes. I agreed with her, quietly."
+					},
+					"ease": 2
+				},
+				{
+					"id": "sugar",
+					"text": "Check her sugar before the cake",
+					"after": "You check her sugar. It's perfect. Better than yours, Grace points out. She eats two slices of cake and offers you the third.",
+					"line": {
+						"say": "grace",
+						"text": "Her sugar is better than yours, Doctor. I've seen what you call lunch."
+					}
+				}
+			],
+			"diary": "A patient turned a hundred on the ward today. Her sugar was better than mine. She ate cake to prove it."
+		},
+		"read_letter": {
+			"kind": "staff",
+			"who": "grace",
+			"from_day": 7,
+			"kicker": "Bedside",
+			"title": "A letter from Dubai",
+			"text": "An elderly man can't read the letter his son has sent from Dubai. His glasses broke on the way in. He holds it out to you, a little embarrassed.",
+			"line": {
+				"say": "grace",
+				"text": "His son works on a building site there. They write every month. Normally his neighbour reads it to him, but the neighbour's gone to a wedding."
+			},
+			"choices": [
+				{
+					"id": "read",
+					"text": "Read it to him",
+					"after": "You read it aloud. The son is well. The heat is terrible. He is sending money for the roof. At the end it says, Appa, eat properly, and don't listen to the doctor about the salt. The old man laughs until he coughs.",
+					"line": {
+						"say": "grace",
+						"text": "Don't listen to the doctor about the salt. Even from Dubai, the family is against you."
+					}
+				},
+				{
+					"id": "glasses",
+					"text": "Find him a pair of glasses",
+					"after": "You borrow reading glasses from the lost property drawer. They're a woman's, purple, with little diamonds. He puts them on with total dignity and reads the letter himself.",
+					"line": {
+						"say": "grace",
+						"text": "Purple glasses with diamonds, and he's refusing to give them back. He says he can see his whole future now."
+					}
+				}
+			],
+			"diary": "Helped a man read his son's letter from Dubai today. The heat there is terrible, the roof money is coming, and he's still not cutting down on salt."
+		},
+		"nursing_school": {
+			"kind": "staff",
+			"who": "grace",
+			"when": "rank>=2",
+			"from_day": 12,
+			"kicker": "The nurses' station",
+			"title": "An invitation",
+			"text": "The nursing college has asked Grace to bring a doctor to talk to the first-year students. She has, apparently, already said yes on your behalf.",
+			"line": {
+				"say": "grace",
+				"text": "Twenty minutes. Tell them what you wish someone had told you. And don't tell them about the night shifts. We need them to stay."
+			},
+			"choices": [
+				{
+					"id": "yes",
+					"text": "Say yes properly",
+					"after": "You give a twenty-minute talk to sixty nursing students on the things that actually matter. Wash your hands. Read the label. Listen to the sister. They clap. One asks if you're single.",
+					"line": {
+						"say": "grace",
+						"text": "Read the label, listen to the sister. Best lecture they'll get all year. I'm going to make you give it every year now."
+					},
+					"trust": {
+						"grace": 2
+					}
+				},
+				{
+					"id": "dodge",
+					"text": "Say you're on call",
+					"after": "You say you're on call. Grace checks the rota on the wall in front of you, slowly, and then looks at you.",
+					"line": {
+						"say": "grace",
+						"text": "You're not on call. You're never on call when it matters. I'll tell them you're shy. They'll like that even more."
+					}
+				}
+			],
+			"diary": "Grace volunteered me to talk to the nursing students. I am now, apparently, an expert in the subject of listening to Grace."
+		},
+		"lost_child": {
+			"kind": "staff",
+			"who": "grace",
+			"place": "ward",
+			"from_day": 5,
+			"kicker": "The corridor",
+			"title": "A lost boy",
+			"text": "Security brings a small boy up to the ward. He's about five, holding a packet of chips, and he has lost his mother somewhere in outpatients. He is not crying. He is eating the chips very seriously.",
+			"line": {
+				"say": "grace",
+				"text": "They brought him to us because this ward has the loudest voice in the building. That's me. I'll ring down. You keep him busy."
+			},
+			"choices": [
+				{
+					"id": "listen",
+					"text": "Let him listen to your heart",
+					"after": "You put your stethoscope in his ears. He listens to your heart, then his own, then the chips packet. He says yours is faster. His mother arrives at a run ten minutes later.",
+					"line": {
+						"say": "grace",
+						"text": "He says when he grows up he'll be a doctor, or a bus. He hasn't decided. Either one is better than administration."
+					}
+				},
+				{
+					"id": "draw",
+					"text": "Sit him at the station with a pen",
+					"after": "You give him a pen and a blank form. By the time his mother arrives, he has drawn the whole ward, including a monster at the end that is, he explains, the lift.",
+					"line": {
+						"say": "grace",
+						"text": "He drew the lift as a monster. Five years old and he already understands this hospital."
+					}
+				}
+			],
+			"diary": "A lost five-year-old spent ten minutes on Ward 4. He listened to my heart and said it was too fast. Correct diagnosis."
+		},
+		"six_months_man": {
+			"kind": "staff",
+			"who": "grace",
+			"place": "ward",
+			"from_day": 9,
+			"kicker": "The ward door",
+			"title": "Six months, ten years ago",
+			"text": "An old man has come up to the ward for his check-up in a pressed shirt with a flower in the pocket. He was given six months to live, he tells you proudly. Ten years ago.",
+			"line": {
+				"say": "grace",
+				"text": "He comes every year to show us he's alive. And to ask me out. Every year I say no. Every year he says, next year, then."
+			},
+			"choices": [
+				{
+					"id": "check",
+					"text": "Do his check-up properly",
+					"after": "His pressure is fine, his chest is clear, and his heart is louder than yours. He asks you to write it all down, so he can send it to the doctor who gave him six months.",
+					"line": {
+						"say": "grace",
+						"text": "That doctor retired years ago. He still posts him the report every year. Out of love or out of revenge. Nobody knows."
+					}
+				},
+				{
+					"id": "secret",
+					"text": "Ask him the secret",
+					"after": "He says the secret is three things. Walk every morning. Never argue with your wife. And never trust a doctor who gives you a date. He winks at Grace on his way out.",
+					"line": {
+						"say": "grace",
+						"text": "Never trust a doctor with a date. He's told every doctor that for ten years. And still, every year, he comes back to us."
+					}
+				}
+			],
+			"diary": "Met a man who was given six months to live ten years ago. He came for his check-up with a flower in his pocket. Medicine is guessing with confidence."
+		},
+		"grace_sings": {
+			"kind": "staff",
+			"who": "grace",
+			"place": "ward",
+			"from_day": 10,
+			"kicker": "The ward, early",
+			"title": "Grace, humming",
+			"text": "You come onto the ward early and catch Grace on her own, setting out the morning tablets and humming an old Malayalam song under her breath. She stops when she sees you.",
+			"line": {
+				"say": "grace",
+				"text": "My mother used to sing it to wake us for school. You didn't hear anything. If you tell Priya, I'll put you on nights until you retire."
+			},
+			"choices": [
+				{
+					"id": "ask",
+					"text": "Ask her to finish it",
+					"after": "Grace hesitates, then hums the rest, very quietly, while she counts tablets into little cups. It's about a boat going home. You stand there until she finishes.",
+					"line": {
+						"say": "grace",
+						"text": "There. That's the only concert you're getting. Now go and earn your salary."
+					},
+					"trust": {
+						"grace": 2
+					}
+				},
+				{
+					"id": "quiet",
+					"text": "Pretend you heard nothing",
+					"after": "You walk past to the doctors' room as if you heard nothing. Behind you, after a while, the humming starts again.",
+					"line": {
+						"say": "grace",
+						"text": "Good morning, Doctor. Nothing happened here. Nothing at all."
+					},
+					"trust": {
+						"grace": 1
+					}
+				}
+			],
+			"diary": "Heard Grace hum a song her mother used to sing. I'm not allowed to tell anyone. I'm telling the diary. The diary doesn't count."
+		},
+		"tip_note": {
+			"kind": "staff",
+			"who": "grace",
+			"from_day": 6,
+			"kicker": "The corridor",
+			"title": "Five hundred rupees",
+			"text": "A relative in a gold watch is following you down the corridor with a folded five-hundred-rupee note, trying to press it into your hand for special attention.",
+			"line": {
+				"say": "grace",
+				"text": "He's already tried the ward boy, the guard and the plant by the lift. You're the last one left. Even the plant said no."
+			},
+			"choices": [
+				{
+					"id": "refuse",
+					"text": "Refuse, and tell him everyone gets the same",
+					"after": "You tell him his father will get exactly what everyone gets, which is the best you've got. He looks at you as though you've spoken Latin, and puts the note away.",
+					"line": {
+						"say": "grace",
+						"text": "Good. Now he'll go home and tell everyone the doctor is very proud. In this town, that's a compliment. Mostly."
+					},
+					"trust": {
+						"grace": 1
+					}
+				},
+				{
+					"id": "fund",
+					"text": "Point him to the patients' fund box",
+					"after": "You point him to the patients' fund box by the lift, the one for families who can't pay for medicines. He puts the note in with a sigh, as though the box has charged him for parking.",
+					"line": {
+						"say": "grace",
+						"text": "Five hundred in the fund. That's two weeks of tablets for somebody. You turned a bribe into a donation. Very sneaky. I approve."
+					},
+					"trust": {
+						"grace": 2
+					}
+				}
+			],
+			"diary": "A man in a gold watch tried to pay me for special attention today. Everyone on Ward 4 gets the same attention. It's all I've got."
+		},
+		"dog_at_gate": {
+			"kind": "staff",
+			"who": "grace",
+			"place": "ward",
+			"from_day": 8,
+			"kicker": "The window",
+			"title": "Somebody's waiting",
+			"text": "From the ward window you can see a brown dog sitting at the hospital gate. Security says he's been there six days. He belongs to the old man in the bed nearest the window.",
+			"line": {
+				"say": "grace",
+				"text": "The guards feed him biscuits. He won't eat them until the evening, when the old man waves from the window. Then he eats everything."
+			},
+			"choices": [
+				{
+					"id": "wave",
+					"text": "Help the old man to the window to wave",
+					"after": "You and Grace walk the old man to the window, drip stand and all. He waves. Down at the gate, the dog stands up and wags so hard his whole back half goes with it.",
+					"line": {
+						"say": "grace",
+						"text": "Best medicine on the ward today, and it didn't come from the pharmacy. Don't tell Malhotra, he'll find a way to charge for it."
+					},
+					"ease": 2
+				},
+				{
+					"id": "photo",
+					"text": "Ask a guard to bring up a photo",
+					"after": "A guard takes a photo of the dog on his phone and brings it up. The old man holds the phone for an hour, looking at it, and gives it back very reluctantly.",
+					"line": {
+						"say": "grace",
+						"text": "The guard says he's never been thanked so much for a blurry photo. The dog moved. The dog always moves."
+					}
+				}
+			],
+			"diary": "A dog has been waiting at the gate for six days for a patient by the window. Most relatives don't manage six hours."
+		},
+		"hiding_laddoos": {
+			"kind": "staff",
+			"who": "grace",
+			"place": "ward",
+			"from_day": 7,
+			"kicker": "Bedside",
+			"title": "The pillow",
+			"text": "A diabetic patient's sugar has been high three readings running, and nobody can explain it. Then Grace lifts his pillow. Underneath is a steel tiffin with six besan laddoos.",
+			"line": {
+				"say": "grace",
+				"text": "His sugar is three hundred and eighty. His pillow is a sweet shop. I'm not saying the two are connected. I'm saying it loudly."
+			},
+			"choices": [
+				{
+					"id": "deal",
+					"text": "Make a deal: no laddoos, one sugar-free sweet",
+					"after": "You agree a deal. The laddoos go home with his wife, and he gets one small sugar-free sweet after lunch. By the evening his sugar is coming down. His mood isn't.",
+					"line": {
+						"say": "grace",
+						"text": "He says the sugar-free sweet tastes like a lie. Good. A lie is kinder to his kidneys than a laddoo."
+					}
+				},
+				{
+					"id": "take",
+					"text": "Take the laddoos away",
+					"after": "You take the tiffin away. He looks at you as though you've taken his pension. At three in the afternoon his grandson visits with a fresh supply.",
+					"line": {
+						"say": "grace",
+						"text": "The grandson brought more. They have a supply chain, Doctor. You need to talk to the family, not the pillow."
+					}
+				}
+			],
+			"diary": "Found out why a patient's sugar was three hundred and eighty: six laddoos under his pillow. Medicine is mostly detective work with worse snacks."
+		},
+		"murmur": {
+			"kind": "staff",
+			"who": "iyer",
+			"place": "ward",
+			"from_day": 5,
+			"kicker": "Bedside",
+			"title": "Listen to this one",
+			"text": "Dr. Iyer stops you on the round and hands you her stethoscope. The young woman in front of you had rheumatic fever as a child. Dr. Iyer wants you to hear what it left behind.",
+			"line": {
+				"say": "iyer",
+				"text": "Listen at the apex, with her turned onto her left side. A low rumble, like a train far away in a tunnel. Bell or diaphragm? Choose."
+			},
+			"choices": [
+				{
+					"id": "bell",
+					"text": "Use the bell, lightly",
+					"after": "You rest the bell lightly at the apex. There it is: a low, rolling rumble after the second heart sound, exactly like a train somewhere you can't see. You'll know it again for the rest of your life.",
+					"line": {
+						"say": "iyer",
+						"text": "That's mitral stenosis. The bell for low sounds, held lightly. Press hard and it turns into a diaphragm, and the train disappears. Good. Remember her."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "diaphragm",
+					"text": "Use the diaphragm, firmly",
+					"after": "You press the diaphragm firmly at the apex. You hear the heart clearly, and nothing else. Dr. Iyer waits, then turns the stethoscope over for you.",
+					"line": {
+						"say": "iyer",
+						"text": "The diaphragm is for high sounds. That rumble is low. Turn it over, use the bell, lightly. There. The train. Mitral stenosis. Now you'll never forget it."
+					}
+				}
+			],
+			"diary": "Heard my first mitral stenosis today. Dr. Iyer was right. It sounds like a train in a tunnel, somewhere far away, going nowhere good."
+		},
+		"lizard": {
+			"kind": "staff",
+			"who": "iyer",
+			"place": "ward",
+			"from_day": 4,
+			"kicker": "The ward round",
+			"title": "From the ceiling",
+			"text": "Halfway through the round, a lizard drops from the ceiling onto Dr. Iyer's case notes. Two students scream. A patient laughs so hard his drip stand rattles. Dr. Iyer does not move.",
+			"line": {
+				"say": "iyer",
+				"text": "Leave it. It's been on this ward longer than any of you. It eats the mosquitoes. It has more seniority than the registrar."
+			},
+			"choices": [
+				{
+					"id": "move",
+					"text": "Gently ease it onto the windowsill",
+					"after": "You coax the lizard onto a folded case sheet and set it on the windowsill. It looks back at the round with deep disapproval, then vanishes up the wall.",
+					"line": {
+						"say": "iyer",
+						"text": "Calm hands. Good. If you can move a lizard without fuss, you can move a family without fuss. It's the same skill."
+					}
+				},
+				{
+					"id": "carry",
+					"text": "Carry on presenting as if nothing happened",
+					"after": "You carry on presenting the patient. The lizard sits on the notes and listens to the whole history, then leaves at the part about the bowels.",
+					"line": {
+						"say": "iyer",
+						"text": "Even the lizard left at the bowels. Shorter, next time. Nobody, human or reptile, needs that much detail before lunch."
+					}
+				}
+			],
+			"diary": "A lizard fell on Dr. Iyer's notes during the round. She didn't blink. I'm starting to think she was here before the building."
+		},
+		"professor": {
+			"kind": "staff",
+			"who": "iyer",
+			"place": "ward",
+			"from_day": 10,
+			"kicker": "The bed by the door",
+			"title": "Your old professor",
+			"text": "The new admission by the door is Professor Bhalla, who taught you anatomy in first year and failed you once in a viva on the bones of the hand. He recognises you at once. He looks delighted.",
+			"line": {
+				"say": "iyer",
+				"text": "He's asked for you specially. He says he wants to see if the viva worked. No pressure, Doctor. He's only your entire education."
+			},
+			"choices": [
+				{
+					"id": "sir",
+					"text": "Call him sir and examine him properly",
+					"after": "You examine him carefully, explain everything, and ask before you press. He watches you the whole time like an examiner. At the end he nods, once.",
+					"line": {
+						"say": "iyer",
+						"text": "He told me you've passed. Seven years late, but passed. He also said your hand washing is better than your bones ever were."
+					},
+					"trust": {
+						"iyer": 1
+					}
+				},
+				{
+					"id": "bones",
+					"text": "Ask him to name the bones of the hand",
+					"after": "You ask him to name the bones of the hand. He names all eight in order, in one breath, then asks you to do the same. You get to six. The ward goes very quiet.",
+					"line": {
+						"say": "iyer",
+						"text": "Never test your examiner. He's had forty years of practice. You've had one viva. Go and read about the hand. He'll ask again tomorrow."
+					}
+				}
+			],
+			"diary": "My old anatomy professor was admitted today, the one who failed me on the bones of the hand. He watched me examine him like it was another viva. It was."
+		},
+		"curd_rice": {
+			"kind": "staff",
+			"who": "iyer",
+			"from_day": 6,
+			"kicker": "The doctors' room",
+			"title": "Dr. Iyer's tiffin",
+			"text": "You've skipped lunch again. Dr. Iyer looks up from her desk, says nothing, and pushes a steel tiffin of curd rice across to you, with a spoon and a piece of lime pickle on the lid.",
+			"line": {
+				"say": "iyer",
+				"text": "My mother's recipe. My mother would be appalled at how thin you are. She'd be appalled at me for letting it happen. Eat."
+			},
+			"choices": [
+				{
+					"id": "eat",
+					"text": "Eat it, every grain",
+					"after": "It's the best thing you've eaten all week. Cool, sour, salted just right. Dr. Iyer pretends to read a journal and watches you scrape the tiffin clean.",
+					"line": {
+						"say": "iyer",
+						"text": "Good. I'll tell my mother you finished it. She'll want to adopt you. Please don't let her."
+					},
+					"trust": {
+						"iyer": 2
+					},
+					"ease": 3
+				},
+				{
+					"id": "later",
+					"text": "Say you'll eat later",
+					"after": "You say you'll eat later. Dr. Iyer doesn't argue. She leaves the tiffin on your side of the desk and goes to theatre. When you come back it's still there, with a note on top: LATER IS NOW.",
+					"line": {
+						"say": "iyer",
+						"text": "Later is now. I wrote it down so you couldn't argue. Nobody can argue with paper, Doctor. Ask any patient."
+					}
+				}
+			],
+			"diary": "Dr. Iyer gave me her curd rice because I skipped lunch. Her mother's recipe. It's the most anyone has fed me since I left home."
+		},
+		"xray_show": {
+			"kind": "staff",
+			"who": "iyer",
+			"place": "ward",
+			"from_day": 7,
+			"kicker": "The light box",
+			"title": "Show him his bone",
+			"text": "A labourer with a broken shin keeps asking when he can go back to work. Dr. Iyer clips his X-ray to the light box and hands you the pointer.",
+			"line": {
+				"say": "iyer",
+				"text": "Show him his own bone. People heal better when they can see the crack. Use the words he'd use. Not the words you'd use in an exam."
+			},
+			"choices": [
+				{
+					"id": "plain",
+					"text": "Show him the crack in plain words",
+					"after": "You show him the line across the bone and tell him it's like a crack in a cricket bat: keep batting and it splits. He looks for a long time, then asks for a photo of it on his phone.",
+					"line": {
+						"say": "iyer",
+						"text": "A cricket bat. Good. He'll rest now, because he understands. If you'd said displaced tibial fracture, he'd be back on a building site by Monday."
+					},
+					"trust": {
+						"iyer": 1
+					}
+				},
+				{
+					"id": "terms",
+					"text": "Explain the fracture properly, with the terms",
+					"after": "You explain the fracture using every correct term. He nods politely throughout, then asks Grace, in Hindi, whether the doctor said he can work tomorrow.",
+					"line": {
+						"say": "iyer",
+						"text": "Every word correct, and he understood none of it. He thinks you said tomorrow. Try again. This time, pretend you're explaining it to your mother."
+					}
+				}
+			],
+			"diary": "Showed a labourer his own broken bone on the light box today. Words matter more than the X-ray. The X-ray doesn't have to go home and explain itself."
+		},
+		"lama": {
+			"kind": "staff",
+			"who": "iyer",
+			"place": "ward",
+			"from_day": 9,
+			"kicker": "Bedside",
+			"title": "He wants to go home",
+			"text": "A man with a bad chest infection has packed his bag and wants to go home now, against advice. His harvest is in two days, and nobody else can bring it in.",
+			"line": {
+				"say": "iyer",
+				"text": "He's an adult and he's thinking clearly. We can't keep him. We can only make it safe to let him go. What do you do?"
+			},
+			"choices": [
+				{
+					"id": "safe",
+					"text": "Explain the risks, give tablets, write it all down",
+					"after": "You explain what could happen, in his words. You give him a full course of tablets, tell him which signs mean come back at once, and write it all in the notes. He signs, shakes your hand, and promises to come back if he can't breathe.",
+					"line": {
+						"say": "iyer",
+						"text": "Right. Respect the choice, make it as safe as you can, and write it down. A man who leaves angry never comes back. A man who leaves understood does."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "block",
+					"text": "Tell him he can't leave",
+					"after": "You tell him he's not allowed to leave. He picks up his bag and walks out anyway, without the tablets, without the instructions, and without looking back.",
+					"line": {
+						"say": "iyer",
+						"text": "He was always going. All you decided was whether he went with tablets or without them. Next time, give him the tablets."
+					}
+				}
+			],
+			"diary": "A farmer left against advice to bring in his harvest. You can't stop an adult going home. You can only decide whether he goes with tablets."
+		},
+		"faith_blood": {
+			"kind": "staff",
+			"who": "iyer",
+			"from_day": 14,
+			"kicker": "The side room",
+			"title": "No blood, please",
+			"text": "A woman who needs an operation tells you, calmly and clearly, that she will not accept a blood transfusion under any circumstances. It's her faith. She has a signed card in her purse that says so.",
+			"line": {
+				"say": "iyer",
+				"text": "She's an adult, she understands, and she's chosen. Our job isn't to change her mind. It's to keep her safe inside it. How?"
+			},
+			"choices": [
+				{
+					"id": "plan",
+					"text": "Plan around it with her",
+					"after": "You build the plan with her: iron before the operation, the most careful surgeon on the list, and the machine that collects her own blood and returns it, if she's happy with that. She asks good questions. She says yes to the machine.",
+					"line": {
+						"say": "iyer",
+						"text": "Good. You respected her, and you planned. That's consent. Not a signature, a conversation. Write down exactly what she will and won't accept."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "push",
+					"text": "Try to change her mind",
+					"after": "You explain how dangerous it could be, three different ways. She listens to all three politely, then says no again, in exactly the same calm voice.",
+					"line": {
+						"say": "iyer",
+						"text": "Telling her the risk once is your duty. Twice is pressure. Three times is bullying. She was always going to say no. Now plan around it."
+					}
+				}
+			],
+			"diary": "A patient refused blood for her faith today, calmly. Dr. Iyer says consent isn't a signature, it's a conversation. Some conversations have one answer."
+		},
+		"panic_attack": {
+			"kind": "staff",
+			"who": "iyer",
+			"from_day": 8,
+			"kicker": "The corridor",
+			"title": "Can't breathe",
+			"text": "In the corridor, a young man waiting for news of his father is gasping, clutching his chest, his hands tingling, sure he's dying. His oxygen is perfect. His heart is fast and regular.",
+			"line": {
+				"say": "iyer",
+				"text": "Oxygen ninety-nine, heart fast and regular. He's frightened, not failing. You've got two minutes before he convinces everyone else. Go."
+			},
+			"choices": [
+				{
+					"id": "breathe",
+					"text": "Sit with him and slow his breathing",
+					"after": "You sit him down, crouch at his level and breathe with him, in for four, out for six. You tell him exactly what's happening and that it will pass. In three minutes his hands stop tingling. He asks, embarrassed, if he can still see his father.",
+					"line": {
+						"say": "iyer",
+						"text": "Calm voice, slow breaths, the truth. That's the treatment. Not an injection. Now go and find out about his father. That's the real cure."
+					},
+					"trust": {
+						"iyer": 1
+					}
+				},
+				{
+					"id": "bag",
+					"text": "Have him breathe into a paper bag",
+					"after": "You hand him a paper bag. He breathes into it, panics more because it crackles, and drops it. Dr. Iyer kneels beside him and talks him down herself.",
+					"line": {
+						"say": "iyer",
+						"text": "The paper bag is a film trick, and it isn't safe. Sit with him, slow his breathing, tell him the truth. Then get him news of his father."
+					}
+				}
+			],
+			"diary": "A young man had a panic attack in the corridor waiting for news of his father. He wasn't dying, he was frightened. Slow breaths, then news. That's the whole treatment."
+		},
+		"first_round_lead": {
+			"kind": "staff",
+			"who": "iyer",
+			"place": "ward",
+			"when": "rank>=1",
+			"from_day": 9,
+			"kicker": "The ward round",
+			"title": "Your round",
+			"text": "Dr. Iyer hands you the round list at the door and steps behind you. Today, for the first time, you're leading the ward round. Four students, two nurses and a consultant are waiting for you to start.",
+			"line": {
+				"say": "iyer",
+				"text": "Lead. I'll walk behind you and make faces. Don't look at the faces. Look at the patients."
+			},
+			"choices": [
+				{
+					"id": "patients",
+					"text": "Start each bed by asking the patient how they feel",
+					"after": "You start every bed by asking the patient how they are before you look at a chart. It's slower. Two of them tell you things that aren't in the notes. Dr. Iyer makes one face, the good one.",
+					"line": {
+						"say": "iyer",
+						"text": "You asked the patient first, at every bed. That's the whole job, and most consultants forget it by forty. Don't."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				},
+				{
+					"id": "charts",
+					"text": "Go fast, chart by chart",
+					"after": "You go chart by chart and finish the round in twenty minutes, a ward record. At the last bed, the patient tells Dr. Iyer the doctor never looked at him once.",
+					"line": {
+						"say": "iyer",
+						"text": "The fastest round I've ever seen, and the patients weren't in it. Next time, look up from the chart. They're the ones in the beds."
+					}
+				}
+			],
+			"diary": "Led my first ward round today. Dr. Iyer walked behind me making faces. I didn't look. I mostly didn't look."
+		},
+		"shadow": {
+			"kind": "staff",
+			"who": "iyer",
+			"from_day": 11,
+			"kicker": "The doctors' room",
+			"title": "A shadow",
+			"text": "Dr. Iyer introduces a nervous second-year medical student who will follow you all day and write down everything you do. Everything. He already has a fresh notebook.",
+			"line": {
+				"say": "iyer",
+				"text": "He's yours till five. Teach him one thing he'll still remember in twenty years. And don't swear. He writes very fast."
+			},
+			"choices": [
+				{
+					"id": "pulse",
+					"text": "Teach him to take a pulse properly",
+					"after": "You show him how to count a pulse for a full minute, not fifteen seconds times four, and why. He finds an irregular beat in the man by the window that you had missed. You both stare at it.",
+					"line": {
+						"say": "iyer",
+						"text": "He found an irregular pulse you missed. Excellent teaching. Painful, but excellent. Write it in the notes, and thank him."
+					},
+					"trust": {
+						"iyer": 1
+					}
+				},
+				{
+					"id": "errands",
+					"text": "Send him for chai and the lab results",
+					"after": "He spends the day running to the lab and the canteen. At five he hands you his notebook. There is one entry: the doctor drinks a lot of chai.",
+					"line": {
+						"say": "iyer",
+						"text": "In twenty years he'll remember that you drink a lot of chai. Congratulations. Next time, teach him something you'd want remembered."
+					}
+				}
+			],
+			"diary": "A medical student followed me all day writing down everything I did. I hope his notebook is kinder than my diary."
+		},
+		"cricket_wicket": {
+			"kind": "staff",
+			"who": "tom",
+			"place": "casualty",
+			"from_day": 9,
+			"kicker": "Casualty",
+			"title": "The last over",
+			"text": "The TV in the waiting area is showing the last over of a big match. You're putting stitches in a schoolboy's chin. Every ball, the whole waiting area holds its breath, including the schoolboy.",
+			"line": {
+				"say": "tom",
+				"text": "Twelve needed off the last over, Doctor. I'm not saying stitch faster. The waiting room is saying it. Very loudly."
+			},
+			"choices": [
+				{
+					"id": "steady",
+					"text": "Keep your pace, eyes on the chin",
+					"after": "You keep your hands slow and your eyes on the chin. Somewhere behind you, the room explodes. The schoolboy tries to turn his head and you hold it still. Neat stitches.",
+					"line": {
+						"say": "tom",
+						"text": "We won, Doctor. Off the last ball. You're the only person in the building who didn't see it. Neatest chin I've ever seen, though."
+					}
+				},
+				{
+					"id": "peek",
+					"text": "Glance at the TV between stitches",
+					"after": "You glance up for the last ball. So does the schoolboy. The room roars. The boy cheers with a half-stitched chin, and you both have to start that stitch again.",
+					"line": {
+						"say": "tom",
+						"text": "Six off the last ball, and one stitch done twice. Worth it. I'll tell his mother the second stitch was for luck."
+					}
+				}
+			],
+			"diary": "Stitched a schoolboy's chin through the last over of a big match. The waiting room screamed at every ball. The chin came out fine, which is the only score that matters."
+		},
+		"ambulance_chai": {
+			"kind": "staff",
+			"who": "tom",
+			"from_day": 6,
+			"kicker": "The ambulance bay",
+			"title": "Highway chai",
+			"text": "The ambulance driver, back from a long night run, stops at the door with a steel kettle of chai from the highway dhaba and a stack of paper cups.",
+			"line": {
+				"say": "tom",
+				"text": "Raju brings it every time he's driven past midnight. He's never offered it to a doctor before. He's checking you out."
+			},
+			"choices": [
+				{
+					"id": "drink",
+					"text": "Drink it with them, standing up",
+					"after": "You drink the chai standing in the doorway with Tom and the driver. It's strong enough to restart a heart. Raju tells you about a buffalo that blocked the highway for forty minutes and refused to negotiate.",
+					"line": {
+						"say": "tom",
+						"text": "He likes you. He says you drink chai like a driver, fast and without complaining. It's the highest honour he's got."
+					}
+				},
+				{
+					"id": "desk",
+					"text": "Take a cup back to your desk",
+					"after": "You take a cup back to your desk and forget it under a pile of discharge papers. When you find it, it has a skin on top like a drum.",
+					"line": {
+						"say": "tom",
+						"text": "You let highway chai go cold. Raju saw. Raju will remember. Raju remembers every insult on that highway."
+					}
+				}
+			],
+			"diary": "The ambulance driver shared his highway chai with me. It was strong enough to count as a resuscitation."
+		},
+		"med_rep": {
+			"kind": "staff",
+			"who": "tom",
+			"when": "rank>=2",
+			"from_day": 14,
+			"kicker": "The doctors' room door",
+			"title": "A very generous man",
+			"text": "A medical representative in a shiny suit is waiting at the doctors' room door with a bag of branded pens, a desk calendar, and an invitation to a 'conference' at a resort that is mostly a buffet.",
+			"line": {
+				"say": "tom",
+				"text": "He wants you to prescribe his new antibiotic. It's the same as the old one, but more expensive, and in a nicer box."
+			},
+			"choices": [
+				{
+					"id": "data",
+					"text": "Take nothing, and ask for the trial data",
+					"after": "You ask for the trial data. He promises to email it. He looks at the pens, then at you, then puts the pens back in the bag one at a time, like a man packing up a stall.",
+					"line": {
+						"say": "tom",
+						"text": "Nobody has ever asked him for data. He's gone to sit in his car. I think you've ruined his week."
+					}
+				},
+				{
+					"id": "pen",
+					"text": "Take one pen to be polite",
+					"after": "You take one pen. He leaves the calendar, the notepad and the invitation as well, very fast, and is gone before you can hand them back. The pen stops working by evening.",
+					"line": {
+						"say": "tom",
+						"text": "The pen's dead already, and the invitation's still on your desk like a curse. Throw it away before Malhotra sees it."
+					}
+				}
+			],
+			"diary": "A medical rep tried to sell me an old antibiotic in a nicer box, with pens and a buffet disguised as a conference. Nobody tells you in college how many pens you'll be offered for your soul."
+		},
+		"tv_serial": {
+			"kind": "staff",
+			"who": "tom",
+			"from_day": 11,
+			"kicker": "The front gate",
+			"title": "A shoot at the gate",
+			"text": "A television serial is shooting a hospital scene at the front gate, because the producers say the building looks realistically tired. The actor playing the doctor is wearing his stethoscope upside down.",
+			"line": {
+				"say": "tom",
+				"text": "The director wants a real doctor to check the scene. I said you'd do it. Doctor, he's wearing the stethoscope like a garland."
+			},
+			"choices": [
+				{
+					"id": "fix",
+					"text": "Fix the actor's stethoscope",
+					"after": "You turn the actor's stethoscope the right way round and show him how to hold it. He thanks you, then puts it back the wrong way, because the director says it looks better on camera.",
+					"line": {
+						"say": "tom",
+						"text": "Television, Doctor. It doesn't have to be right. It just has to look right. Like Malhotra's budget."
+					}
+				},
+				{
+					"id": "extra",
+					"text": "Agree to stand in the background",
+					"after": "You stand in the background in your white coat, pretending to read a file, for forty minutes and eleven takes. The scene is cut. You're credited as Doctor Two.",
+					"line": {
+						"say": "tom",
+						"text": "Doctor Two. You have a screen credit. Eleven takes for one second you aren't even in. Welcome to showbusiness."
+					}
+				}
+			],
+			"diary": "A television serial shot a hospital scene at our gate because the building looks realistically tired. The actor playing the doctor wore his stethoscope upside down, and nobody in the crew noticed."
+		},
+		"first_intubation": {
+			"kind": "staff",
+			"who": "khan",
+			"from_day": 10,
+			"kicker": "The corridor",
+			"title": "Your wrist, please",
+			"text": "Dr. Khan stops you in the corridor with a laryngoscope sticking out of her coat pocket. One morning soon, before an operation, you'll be putting the breathing tube in. Today she wants to see your wrist.",
+			"line": {
+				"say": "khan",
+				"text": "Blade in on the right, sweep the tongue across, then what? Show me. Pretend my coffee mug is the patient. Carefully. It's my good mug."
+			},
+			"choices": [
+				{
+					"id": "lift",
+					"text": "Lift along the line of the handle",
+					"after": "You show her with the laryngoscope and her mug: in on the right, sweep across, then lift along the handle, up and away. She takes the mug back and peers into it as if the vocal cords might be inside.",
+					"line": {
+						"say": "khan",
+						"text": "Lift, like you're offering me a cup of tea. Never lever on the top teeth, they're not a hinge. When the day comes, I'll be right beside you."
+					},
+					"trust": {
+						"khan": 2
+					}
+				},
+				{
+					"id": "lever",
+					"text": "Tilt it back to get a better view",
+					"after": "You tilt the handle back towards yourself. Dr. Khan takes your wrist and stops it, firmly, an inch from the rim of her mug.",
+					"line": {
+						"say": "khan",
+						"text": "That's how teeth get broken. Never lever. Lift along the handle, up and away, like offering tea. Practise on the skills lab dummy tonight."
+					}
+				}
+			],
+			"diary": "Dr. Khan taught me to put in a breathing tube using her coffee mug. Lift like you're offering tea. Never lever on the teeth. The mug survived."
+		},
+		"ac_broken": {
+			"kind": "staff",
+			"who": "khan",
+			"need": "dry",
+			"from_day": 8,
+			"kicker": "The doctors' room",
+			"title": "The air conditioner has died",
+			"text": "The air conditioner in the doctors' room has made a noise like a dying tractor and stopped. It's forty degrees outside. The only cool place left is the corridor by the blood bank fridges.",
+			"line": {
+				"say": "khan",
+				"text": "I've moved my chair to the blood bank corridor. If anyone needs an anaesthetist, I'm the one sitting next to the plasma. Coming?"
+			},
+			"choices": [
+				{
+					"id": "join",
+					"text": "Take your chair down to the blood bank",
+					"after": "You end up with Dr. Khan, two nurses and a security guard in a row of chairs by the blood bank, writing notes and fanning yourselves with lab forms. The technician charges you all in biscuits.",
+					"line": {
+						"say": "khan",
+						"text": "This is the best meeting this hospital has ever had. No agenda, cold air and biscuits. We should put it on the rota."
+					},
+					"trust": {
+						"khan": 1
+					}
+				},
+				{
+					"id": "stay",
+					"text": "Stay and work in the heat",
+					"after": "You stay in the doctors' room with the window open and a wet handkerchief on your neck. By three o'clock your notes have sweat stains, and one has a mosquito pressed into it like a flower.",
+					"line": {
+						"say": "khan",
+						"text": "You stayed in there? Very brave. Very stupid. Drink some water, Doctor. You look like a raisin."
+					}
+				}
+			],
+			"diary": "The doctors' room air conditioner died at forty degrees. We all ended up writing notes next to the blood bank fridges. Best meeting I've been to all year."
+		},
+		"khan_proposal": {
+			"kind": "staff",
+			"who": "khan",
+			"from_day": 12,
+			"kicker": "The ward door",
+			"title": "He means it, right now",
+			"text": "Dr. Khan comes up to the ward shaking her head. A man waking up from his anaesthetic in recovery has proposed to her. Twice. He told her she has the face of a sunrise. His wife is in the waiting room.",
+			"line": {
+				"say": "khan",
+				"text": "It's the drugs. It happens. Last month a retired judge sang me a lullaby. The question is, who tells the wife?"
+			},
+			"choices": [
+				{
+					"id": "tell",
+					"text": "Tell the wife, kindly, before he does",
+					"after": "You find the wife and explain that people say strange things as the anaesthetic wears off. She nods and says he proposed to a nurse at his last operation too, and once to a tea stall.",
+					"line": {
+						"say": "khan",
+						"text": "A tea stall. So I'm not even special. I'm one in a long line of anaesthetists and beverage vendors. My heart is broken."
+					}
+				},
+				{
+					"id": "wait",
+					"text": "Wait until he's properly awake",
+					"after": "You wait. An hour later he's properly awake, remembers nothing, and asks his wife why the anaesthetist keeps laughing every time she passes his bed.",
+					"line": {
+						"say": "khan",
+						"text": "He's asking why I keep laughing. I can't tell him. Every time I look at him, I see a sunrise."
+					}
+				}
+			],
+			"diary": "A man proposed to Dr. Khan while waking up from his anaesthetic. Twice. His wife says he does it every operation. Romance is dead, but it's very well sedated."
+		},
+		"sethi_rash": {
+			"kind": "staff",
+			"who": "sethi",
+			"from_day": 10,
+			"kicker": "The corridor",
+			"title": "Dr. Sethi needs a word",
+			"text": "Dr. Sethi pulls you into the corridor, checks both directions, and shows you a photo on his phone of a rash on his own forearm.",
+			"line": {
+				"say": "sethi",
+				"text": "Don't tell anyone I asked. I'm the senior resident, I'm supposed to know. Is this ringworm, or am I dying?"
+			},
+			"choices": [
+				{
+					"id": "look",
+					"text": "Look properly and tell him the truth",
+					"after": "You look properly. A red ring, clearing in the middle, with a scaly edge. Ringworm. He asks if he caught it from a patient. You ask if he's been sharing towels at the hostel gym. He goes quiet.",
+					"line": {
+						"say": "sethi",
+						"text": "It's the hostel gym towel. I knew that gym was evil. Thank you, Doctor. If anyone asks, we were discussing a patient."
+					},
+					"trust": {
+						"sethi": 2
+					}
+				},
+				{
+					"id": "tease",
+					"text": "Say it looks serious, then laugh",
+					"after": "You tell him it looks very serious. His face goes white. Then you laugh and tell him it's ringworm. He laughs too, much too loudly, and doesn't speak to you until lunch.",
+					"line": {
+						"say": "sethi",
+						"text": "Very funny. I had already written my will in my head. My bike was going to my cousin. Now I have to un-write it."
+					}
+				}
+			],
+			"diary": "Dr. Sethi showed me a rash on his own arm and asked if he was dying. Ringworm, from the hostel gym towel. The senior resident is human after all."
+		},
+		"homework_help": {
+			"kind": "staff",
+			"who": "sethi",
+			"place": "ward",
+			"from_day": 9,
+			"kicker": "The nurses' station",
+			"title": "Homework",
+			"text": "A patient's daughter, about twelve, is doing her homework at the nurses' station while her mother sleeps. She's stuck on a maths problem. Dr. Sethi has been staring at it for ten minutes.",
+			"line": {
+				"say": "sethi",
+				"text": "It's a quadratic equation. I did these in school. I'm a doctor. I can do this. Quickly, what's the formula? Don't tell her I asked."
+			},
+			"choices": [
+				{
+					"id": "help",
+					"text": "Sit down and work it out with her",
+					"after": "You sit with her and work it out step by step. She gets there before you do, explains it back to both of you, and returns to her homework with the air of someone who has been patient with adults.",
+					"line": {
+						"say": "sethi",
+						"text": "She taught us. A twelve-year-old taught two doctors. Please don't put that in my appraisal."
+					}
+				},
+				{
+					"id": "formula",
+					"text": "Write the formula and let her try",
+					"after": "You write the formula on the back of a lab form. She looks at it, crosses out a sign and corrects it. She's right. Dr. Sethi pretends to get an urgent page.",
+					"line": {
+						"say": "sethi",
+						"text": "She corrected your formula. With a red pen. Doctor, I have never been so happy to see someone else fail."
+					}
+				}
+			],
+			"diary": "Tried to help a twelve-year-old with her maths homework at the nurses' station. She ended up teaching Dr. Sethi and me. Medical school prepares you for nothing."
+		},
+		"blood_donation": {
+			"kind": "staff",
+			"who": "sethi",
+			"from_day": 7,
+			"kicker": "The blood bank",
+			"title": "The blood bank is short",
+			"text": "The blood bank is short of O negative and B positive. Dr. Sethi is going down to donate on his lunch break, and he's collecting volunteers on the way.",
+			"line": {
+				"say": "sethi",
+				"text": "Ten minutes, one bag, free juice and a biscuit. It's the best lunch this hospital will ever give you. What's your blood group?"
+			},
+			"choices": [
+				{
+					"id": "donate",
+					"text": "Go down and donate",
+					"after": "You lie on the donation couch next to Dr. Sethi. He talks for the whole ten minutes about his bike. The technician gives you a juice, a biscuit and a sticker that says I GAVE BLOOD, which you wear all afternoon.",
+					"line": {
+						"say": "sethi",
+						"text": "Your bag might go to a patient on our own ward. That's the best feeling in the building. Better than the juice. Slightly."
+					},
+					"trust": {
+						"sethi": 1
+					}
+				},
+				{
+					"id": "later",
+					"text": "Say you're on call, you'll go next week",
+					"after": "You say you're on call. Dr. Sethi nods, then comes back an hour later with an I GAVE BLOOD sticker and puts it on your coat anyway.",
+					"line": {
+						"say": "sethi",
+						"text": "I gave enough for both of us. Wear the sticker. Next week you donate, and you can give it back to me."
+					}
+				}
+			],
+			"diary": "The blood bank ran short today and Dr. Sethi went round collecting volunteers. Ten minutes, one bag, one juice, one sticker. Cheapest good deed in the building."
+		},
+		"saxena_floor": {
+			"kind": "staff",
+			"who": "saxena",
+			"place": "ward",
+			"from_day": 30,
+			"kicker": "Bedside",
+			"title": "The floor came up",
+			"text": "Dr. Saxena, the new intern, is watching you drain fluid from a patient's chest. She's fine. Then she sees the bottle filling. She sits down on the floor very suddenly, but with great dignity.",
+			"line": {
+				"say": "saxena",
+				"text": "I'm fine. I didn't go down. The floor came up. It's a very forward floor."
+			},
+			"choices": [
+				{
+					"id": "sit",
+					"text": "Finish, then sit on the floor with her",
+					"after": "You finish the drain, then sit on the floor beside her and tell her about the first time you nearly fainted. She laughs. Some colour comes back.",
+					"line": {
+						"say": "saxena",
+						"text": "You nearly fainted too? Really? Okay. Okay. Then maybe I'm going to be a doctor after all."
+					},
+					"trust": {
+						"saxena": 2
+					}
+				},
+				{
+					"id": "juice",
+					"text": "Send her to the doctors' room with a juice",
+					"after": "You send her off to the doctors' room with a juice. She comes back twenty minutes later, very pink, and stands right at the back for the rest of the round.",
+					"line": {
+						"say": "saxena",
+						"text": "I'm back. I'm standing next to the wall. The wall and I have agreed to support each other."
+					}
+				}
+			],
+			"diary": "The new intern sat down on the floor during a chest drain. She says the floor came up to meet her. I remember that floor."
+		},
+		"saxena_question": {
+			"kind": "staff",
+			"who": "saxena",
+			"from_day": 30,
+			"kicker": "The nurses' station",
+			"title": "A question at the counter",
+			"text": "Dr. Saxena has been standing near you for five minutes, holding a case sheet, opening her mouth and closing it again.",
+			"line": {
+				"say": "saxena",
+				"text": "Sorry. Is it a stupid question if I don't know why we're giving him potassium? Everyone else seems to know. I've been nodding since I joined."
+			},
+			"choices": [
+				{
+					"id": "answer",
+					"text": "Explain it, and say it's a good question",
+					"after": "You explain it: his water tablets wash potassium out, and too little makes the heart misbehave. You tell her the stupid question is the one she doesn't ask. She writes that down too.",
+					"line": {
+						"say": "saxena",
+						"text": "Water tablets wash it out. That makes sense. Nobody told me that. Can I ask you everything now? I have a list."
+					},
+					"trust": {
+						"saxena": 2
+					}
+				},
+				{
+					"id": "look",
+					"text": "Tell her to look it up",
+					"after": "You tell her to look it up. She nods, goes away, and spends forty minutes on her phone. She comes back with the right answer and a slightly harder face.",
+					"line": {
+						"say": "saxena",
+						"text": "Diuretics. I found it. I'll look things up from now on. I won't bother you."
+					},
+					"trust": {
+						"saxena": -1
+					}
+				}
+			],
+			"diary": "The new intern asked me a question she was scared to ask. I remember being scared like that. I'm still scared like that, just quieter."
+		},
+		"zoya_cannula": {
+			"kind": "staff",
+			"who": "zoya",
+			"from_day": 12,
+			"kicker": "Bedside",
+			"title": "Zoya's third try",
+			"text": "Zoya has missed the same patient's vein twice, and her hands have started to shake. The patient, a retired schoolteacher, holds out his other arm before she can ask.",
+			"line": {
+				"say": "zoya",
+				"text": "He says third time lucky, and his veins are like a railway map. I can do this. Can I do this? Don't answer that. Just stand there."
+			},
+			"choices": [
+				{
+					"id": "stand",
+					"text": "Stand beside her and say nothing",
+					"after": "You stand beside her and say nothing at all. She breathes out, anchors the vein and slides the cannula in first go. She looks at you as if she's just landed a plane.",
+					"line": {
+						"say": "zoya",
+						"text": "I did it. He clapped. A retired schoolteacher clapped for me. I'm going to remember this when I'm old and horrible."
+					},
+					"trust": {
+						"zoya": 2
+					}
+				},
+				{
+					"id": "take",
+					"text": "Offer to do it yourself",
+					"after": "You offer to take over. Zoya hands you the cannula without a word. You get it in. The schoolteacher says well done, and Zoya says nothing at all for the rest of the morning.",
+					"line": {
+						"say": "zoya",
+						"text": "Thanks. Really. It's fine. I'll practise on the dummy tonight. The dummy doesn't have a face."
+					}
+				}
+			],
+			"diary": "Zoya missed a vein twice with a retired schoolteacher watching. He offered her his other arm. Teachers never stop teaching."
+		},
+		"brochure_photo": {
+			"kind": "staff",
+			"who": "malhotra",
+			"from_day": 15,
+			"kicker": "The front steps",
+			"title": "Smile for the brochure",
+			"text": "Mr. Malhotra has hired a photographer for the new hospital brochure and needs a doctor on the front steps, holding a clipboard, looking competent and well rested.",
+			"line": {
+				"say": "malhotra",
+				"text": "Smile like you've just saved a life. Not like you're about to lose one. And hold the clipboard higher, it's covering the new paint."
+			},
+			"choices": [
+				{
+					"id": "pose",
+					"text": "Pose and smile",
+					"after": "You pose on the front steps for twenty minutes. The photographer says your smile looks like a hostage's. He takes seventy pictures and uses the one where you blinked.",
+					"line": {
+						"say": "malhotra",
+						"text": "The brochure is printed. You're blinking. It's fine. It says caring. Caring people blink. Probably."
+					}
+				},
+				{
+					"id": "real",
+					"text": "Ask to be photographed working on the ward",
+					"after": "You suggest a real photo on the ward instead. Mr. Malhotra looks at the ward, the broken fan and the queue, and says the steps will be fine, thank you.",
+					"line": {
+						"say": "malhotra",
+						"text": "Real is very expensive to photograph, Doctor. The steps are free. The steps don't have a queue."
+					}
+				}
+			],
+			"diary": "Mr. Malhotra put me on the front steps for the new brochure. Smile like you've saved a life, he said. I smiled like I'd been told to."
+		}
+	}
+}

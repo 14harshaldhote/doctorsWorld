@@ -95,6 +95,9 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 		if said_flags < MOST_ANSWERS and not line.is_empty() and not _written(profile, line):
 			lines.append(_note(profile, line))
 			said_flags += 1
+	var first := Firsts.diary_line(profile, day)
+	if not first.is_empty() and not _written(profile, first):
+		lines.append(_note(profile, first))
 	_add(lines, _casualty(profile, summary))
 	if int(summary.get("g", 0)) > 0:
 		_add(lines, pick(profile, "fall", {}))
@@ -445,6 +448,7 @@ static func casebook(profile: PlayerProfile) -> Array:
 		["Names on the wall", str(profile.wall.size())],
 		["Came back to say thank you", str(profile.count(THANKS))],
 		["Pages from the locker", "%d of %d" % [found(profile).size(), locker().size()]],
+		["Firsts", "%d of %d" % Firsts.tally(profile)],
 	]
 	var names := Nickname.given(profile)
 	if not names.is_empty():
