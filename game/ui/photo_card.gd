@@ -7,7 +7,7 @@ extends Control
 
 const KINDS := ["gate", "hospital", "goodmorning", "tiffin", "kheer", "drawing", "tin", "sunset", "certificate",
 	"scanner", "stage", "podcast", "retreat", "xray", "theatre", "hoarding", "gym", "food", "news", "cake", "group",
-	"splint", "heart", "rain", "robot", "ward", "shoes"]
+	"splint", "heart", "rain", "robot", "ward", "shoes", "village", "beach"]
 
 const SKY := Color("#9FD8E8")
 const SKIN := [Color("#C68B59"), Color("#8D5524"), Color("#E0AC69"), Color("#A86B3C"), Color("#F1C27D")]
@@ -360,4 +360,38 @@ func _draw() -> void:
 					_line(Vector2(x - 0.05, 0.3 + lace * 0.07), Vector2(x + 0.05, 0.3 + lace * 0.07), Color("#555555"), 0.01)
 			for spot in 7:
 				_dot(fmod(spot * 0.31, 1.0), fmod(spot * 0.53, 1.0), 0.02 + spot % 3 * 0.01, Color("#6B4F35"))
+		"village":
+			# Varun's wrecked Monday selfie: behind him, a tin-roofed room, a
+			# blue board painted by hand, a queue, and a goat (1.30.0).
+			_bands(Color("#F2D3A2"), Color("#F7E7C6"), 0, 0.62)
+			draw_rect(_r(0, 0.62, 1, 0.38), Color("#B98A5A"))
+			draw_rect(_r(0.46, 0.3, 0.46, 0.34), Color("#E9DFC8"))
+			_poly([Vector2(0.42, 0.32), Vector2(0.69, 0.16), Vector2(0.96, 0.32)], Color("#8C979C"))
+			draw_rect(_r(0.62, 0.44, 0.1, 0.2), Color("#5A4636"))
+			draw_rect(_r(0.48, 0.34, 0.3, 0.09), Color("#2F5FA8"))
+			_text("FREE CLINIC", 0.63, 0.395, 0.05, Color.WHITE)
+			_text("SUNDAY", 0.86, 0.42, 0.045, Color("#F5B841"))
+			for waiting in 3:
+				_person(0.8 + waiting * 0.06, 0.56, 0.38, _pick(SCRUBS, waiting + 4), _pick(SKIN, waiting + 5))
+			_ellipse(Vector2(0.56, 0.8), 0.08, 0.045, Color("#F1EDE6"))
+			_ellipse(Vector2(0.49, 0.76), 0.03, 0.028, Color("#F1EDE6"))
+			for leg in 4:
+				_line(Vector2(0.51 + leg * 0.03, 0.83), Vector2(0.51 + leg * 0.03, 0.9), Color("#6B6258"), 0.01)
+			_person(0.2, 0.52, 1.15, Color("#3B6FB6"), _pick(SKIN, 2))
+			_line(Vector2(0.15, 0.5), Vector2(0.18, 0.51), Color(0.25, 0.15, 0.1, 0.8), 0.01)
+			_line(Vector2(0.22, 0.51), Vector2(0.25, 0.5), Color(0.25, 0.15, 0.1, 0.8), 0.01)
+		"beach":
+			_bands(Color("#7FC8E8"), Color("#CFEFF7"), 0, 0.5)
+			draw_rect(_r(0, 0.5, 1, 0.2), Color("#2E86AB"))
+			draw_rect(_r(0, 0.7, 1, 0.3), Color("#F1D9A6"))
+			for wave in 4:
+				_line(Vector2(0.05 + wave * 0.24, 0.6), Vector2(0.17 + wave * 0.24, 0.6), Color(1, 1, 1, 0.5), 0.008)
+			_line(Vector2(0.85, 0.85), Vector2(0.8, 0.3), Color("#7A5230"), 0.03)
+			for leaf in 5:
+				var angle := PI + PI * leaf / 4.0
+				_line(Vector2(0.8, 0.3), Vector2(0.8 + cos(angle) * 0.16, 0.3 + sin(angle) * -0.1 + 0.07), Color("#2E7D4A"), 0.03)
+			_person(0.36, 0.52, 1.1, Color("#F07C5A"), _pick(SKIN, 2))
+			draw_rect(_r(0.3, 0.72, 0.12, 0.08), Color("#127C80"))
+			_text("DMA GOA", 0.36, 0.79, 0.04, Color.WHITE)
+			_dot(0.12, 0.14, 0.06, Color("#FFE08A"))
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.18), false, 1.0)

@@ -116,12 +116,13 @@ static func record_operation(profile: PlayerProfile, outcome: String, title: Str
 		Record.note(profile, "op", {"n": title, "w": outcome, "p": patient})
 	match outcome:
 		"won":
+			profile.add_count("ops_won", 1)
 			var run := profile.add_count("op_streak", 1)
 			profile.set_count("op_streak_best", maxi(run, profile.count("op_streak_best")))
 			profile.set_count("op_lost", 0)
 			profile.set_count("op_streak_ended", 0)
 		"failed":
-			Rival.patient_lost(profile)
+			profile.add_count("ops_failed", 1)
 			profile.set_count("op_streak_ended", profile.count("op_streak"))
 			profile.set_count("op_streak_ended_day", profile.day)
 			profile.set_count("op_streak", 0)

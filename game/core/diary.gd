@@ -459,6 +459,12 @@ static func casebook(profile: PlayerProfile) -> Array:
 	var names := Nickname.given(profile)
 	if not names.is_empty():
 		rows.append(["What the ward calls you", ", ".join(PackedStringArray(names))])
+	var record := Rival.record(profile)
+	if not record.is_empty():
+		rows.append(["Young Doctor of the Month", record.trim_prefix("Months won: ")])
+	var prizes := Rival.prizes_won(profile)
+	if not prizes.is_empty():
+		rows.append(["Prizes", ", ".join(PackedStringArray(prizes))])
 	return rows
 
 

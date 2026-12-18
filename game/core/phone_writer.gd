@@ -13,6 +13,8 @@ extends RefCounted
 ## stored that can be worked out again. Words only: no drugs, doses or
 ## diagnoses beyond a family's own plain words.
 
+## When Varun's Monday reel goes up on a Chief's Monday (Rival.MONDAYS).
+const MONDAY_AT := 8 * 60 + 30
 ## Varun's reel captions, one for each of his days in Rival.DAYS (same
 ## order), and the picture that goes with it.
 const REELS := [
@@ -74,16 +76,16 @@ const HOME_GENTLE := [
 	["anu", "mum says u had a bad day. i'm not good at this. here is a picture of a dog. ok i don't have one. imagine a dog"],
 ]
 
-## The batch group on the race. %d is how far ahead, in XP.
+## The batch group on the race. %d is how far ahead, in the DMA's points.
 const BATCH_AHEAD := [
-	["varun", "Not that anyone's counting, but Riverside is %d XP ahead this month? Must be the paper charts. Very retro. Very hardworking."],
-	["varun", "Can someone explain how XP works at Riverside. Asking for nobody. Definitely not because I'm %d behind."],
-	["sana", "Breaking news from Ohio: Varun is %d XP behind and has gone quiet. First time since 2020."],
+	["varun", "Not that anyone's counting, but Riverside is %d points ahead this month? Must be the paper charts. Very retro. Very hardworking."],
+	["varun", "Can someone explain how the DMA scores Riverside. Asking for nobody. Definitely not because I'm %d points behind."],
+	["sana", "Breaking news from Ohio: Varun is %d points behind and has gone quiet. First time since 2020."],
 ]
 const BATCH_BEHIND := [
-	["varun", "Just checked. I'm %d XP ahead this month. Not that I check. CarePlus has a leaderboard. I'm on it. Top."],
-	["varun", "%d XP ahead. I'd say good game but it isn't a game. It's a lifestyle."],
-	["rocky", "varun is %d ahead and has changed his dp to a lion. we are all suffering"],
+	["varun", "Just checked. I'm %d points ahead this month. Not that I check. The DMA has a table. I'm on it. Top."],
+	["varun", "%d points ahead. I'd say good game but it isn't a game. It's a lifestyle."],
+	["rocky", "varun is %d points ahead and has changed his dp to a lion. we are all suffering"],
 ]
 const BATCH_IDLE := [
 	["sana", "It's 4 am in Ohio. I'm awake. My cat is awake. We're both judging this chat."],
@@ -154,6 +156,8 @@ static func items(profile: PlayerProfile) -> Array:
 			found.append(news_post(profile, day))
 		if Outbreak.starts_on(profile.count("hospital_seed"), day):
 			found.append(outbreak_post(profile, day))
+	# The race's prize, given the morning after a month ends (1.30.0).
+	found.append_array(Rival.items(profile, first, profile.day))
 	# How the colleagues' asks went (stage 26), and Mum asking for a call
 	# (stage 27).
 	found.append_array(Lives.items(profile))
@@ -192,7 +196,13 @@ static func reel(profile: PlayerProfile, day: int) -> Dictionary:
 	var index := absi(("varun_%d" % day).hash()) % Rival.DAYS.size()
 	var entry: Array = REELS[index % REELS.size()]
 	var roll := _roll(profile, "reel", day)
-	var post := _make("gen_reel_%d" % day, "feed", "", "varun", str(entry[0]), str(entry[1]), day, 13 * 60 + roll % 300)
+	var at := 13 * 60 + roll % 300
+	var clue := Rival.monday_clue(day)
+	if clue >= 0:
+		# A Chief's Monday: Varun, wrecked, says more than he means to.
+		entry = Rival.MONDAYS[clue]
+		at = MONDAY_AT
+	var post := _make("gen_reel_%d" % day, "feed", "", "varun", str(entry[0]), str(entry[1]), day, at)
 	post["likes"] = 600 + roll % 4200
 	return post
 

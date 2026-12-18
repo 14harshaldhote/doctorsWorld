@@ -1033,6 +1033,10 @@ func _begin_day() -> void:
 		_show_day_card()
 		_clear_in = 2.0
 		_intro_in = 2.5
+	# The race's month (1.30.0): how last month's prize went, and this
+	# month's prize.
+	for line: String in Rival.morning(profile):
+		_queue_toast(line, 2, false)
 	# Last night (stage 27): how the doctor slept, and the tip from chai.
 	if not night:
 		for line: String in Life.morning(profile):
@@ -1396,8 +1400,6 @@ func _promote() -> void:
 	var next := Rank.next(profile.rank_held)
 	var needed := LevelCurve.total_xp_to_reach(Rank.FIRST_LEVELS[next]) if next >= 0 else 0
 	profile.total_xp += maxi(REVIEW_XP, needed - profile.total_xp)
-	# A promotion's XP isn't a day's work: the race with Varun ignores it.
-	profile.add_count("rival_base", profile.total_xp - before)
 	profile.promote()
 	profile.set_flag("promoted")
 	Music.fanfare()

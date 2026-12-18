@@ -228,9 +228,18 @@ func _race_card() -> Control:
 	var yours := Rival.yours(profile)
 	var his := Rival.his(profile, through) if through >= since else 0
 	var top := maxi(maxi(yours, his), 1)
-	column.add_child(_wrapped("This month: Days %d to %d" % [start, Rival.stretch_end(profile.day)], 13, UiKit.TEXT_SOFT, "Month"))
+	column.add_child(_wrapped("Young Doctor of the Month, Days %d to %d. The DMA scores you both on patients, not paperwork." % [
+		start, Rival.stretch_end(profile.day)], 13, UiKit.TEXT_SOFT, "Month"))
+	var prize := Rival.prize(Rival.prize_for(profile, start))
+	column.add_child(_wrapped("The prize: %s." % str(prize.get("name", "")), 13, UiKit.AMBER, "Prize"))
 	column.add_child(_race_bar("You", yours, top, UiKit.MINT, "YouBar"))
 	column.add_child(_race_bar(Rival.SHORT, his, top, UiKit.CORAL, "HisBar"))
+	var parts := PackedStringArray()
+	for entry: Array in Rival.breakdown(profile):
+		if int(entry[1]) != 0:
+			parts.append("%s %+d" % [str(entry[0]), int(entry[1])])
+	column.add_child(_wrapped("Yours: " + (" · ".join(parts) if not parts.is_empty() else "nothing yet. The month is young."),
+		12, UiKit.TEXT_SOFT, "Breakdown"))
 	var said := ""
 	if through >= since:
 		said = "Yesterday: " + str(Rival.day_entry(through)[1])
@@ -263,7 +272,7 @@ func _race_bar(who: String, amount: int, top: int, colour: Color, node_name: Str
 	fill.anchor_bottom = 1.0
 	fill.anchor_right = clampf(float(amount) / float(top), 0.0, 1.0)
 	track.add_child(fill)
-	var value := UiKit.label("+%d XP" % amount, 14, colour, UiKit.heavy_font())
+	var value := UiKit.label("%d pts" % amount, 14, colour, UiKit.heavy_font())
 	value.name = "Value"
 	value.custom_minimum_size.x = UiKit.px(90)
 	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

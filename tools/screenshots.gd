@@ -573,7 +573,10 @@ func _ward_shots() -> void:
 func _career_shots(careful: Callable) -> void:
 	var racing := sample_profile_on_ward(6, ["beds_checked", "rider_treated"])
 	racing.set_count("rival_from", 4)
-	racing.set_count("rival_base", racing.total_xp - 560)
+	racing.set_count("rival_v", Rival.VERSION)
+	racing.set_count("rival_since", 4)
+	racing.set_count("casualty_right", 14)
+	racing.set_count("casualty_seen", 17)
 	var on_map := Ward.new(racing)
 	await _shot("146-career-map", on_map, func() -> void:
 		on_map.play_until(func() -> bool: return on_map.mode == "walk", careful, AutoPlayer.new())
@@ -585,7 +588,12 @@ func _career_shots(careful: Callable) -> void:
 	chief.rank_held = Rank.CHIEF
 	chief.total_xp = LevelCurve.total_xp_to_reach(Rank.FIRST_LEVELS[Rank.CHIEF]) + 4200
 	chief.set_count("rival_from", 38)
-	chief.set_count("rival_base", chief.total_xp - 1150)
+	chief.set_count("rival_v", Rival.VERSION)
+	chief.set_count("rival_since", 38)
+	chief.set_count("casualty_right", 31)
+	chief.set_count("casualty_seen", 36)
+	chief.set_count("codes_saved", 2)
+	chief.set_count("codes_run", 3)
 	chief.set_count("rival_won", 4)
 	chief.set_count("rival_lost", 2)
 	chief.set_count("op_streak_best", 6)
