@@ -266,6 +266,55 @@
 			"text": "pg entrance in 214 days. also nobody asked. just saying it out loud so it's real"
 		},
 		{
+			"id": "d1_promise",
+			"chat": "family",
+			"from": "mum",
+			"day": 1,
+			"at": "22:15",
+			"when": "promised_family",
+			"text": "Day one done. Three meals and eight hours, you promised. Tell me the three meals. I'm waiting.",
+			"reply": [
+				"Poha, samosa, chai.",
+				"Does chai count as a meal?"
+			]
+		},
+		{
+			"id": "d1_promise_a",
+			"chat": "family",
+			"from": "mum",
+			"answer_to": "d1_promise",
+			"delay": 2,
+			"text": "Poha I packed, one canteen samosa, and chai is not food. That's one and a half meals. Sleep, at least.",
+			"pick": 0
+		},
+		{
+			"id": "d1_promise_b",
+			"chat": "family",
+			"from": "mum",
+			"answer_to": "d1_promise",
+			"delay": 1,
+			"text": "Chai is a drink. Biscuits are a snack. You are a doctor. Go and eat rice.",
+			"pick": 1
+		},
+		{
+			"id": "d1_joked",
+			"chat": "family",
+			"from": "anu",
+			"day": 1,
+			"at": "22:20",
+			"when": "joked_with_family",
+			"text": "ma is still not over 'doctors dont sleep its a tradition'. she told the neighbours. now aunty from 3B doesnt want her son doing medicine. thank u for ur service"
+		},
+		{
+			"id": "d1_fear",
+			"chat": "family",
+			"from": "dad",
+			"day": 1,
+			"at": "22:25",
+			"when": "admitted_fear",
+			"text": "Your mother says you told her you're scared. She's told everyone, as a compliment. I was scared on my wedding day too. Still am. That's how you know a thing matters."
+		},
+		{
 			"id": "d2_mum",
 			"chat": "family",
 			"from": "mum",

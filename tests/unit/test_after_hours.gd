@@ -89,6 +89,52 @@ func test_every_flag_the_story_asks_about_is_set_somewhere() -> void:
 			expect(set_flags.has(flag), "the story sets %s before asking about it" % flag)
 
 
+## The talk each answer is given in: {flag: talk}.
+func _answer_talks() -> Dictionary:
+	var found := {}
+	var talks: Dictionary = StoryBook.chapter(AfterHours.TALKS)
+	var flag_regex := RegEx.create_from_string("\"flag\":\"([a-z0-9_]+)\"")
+	for talk: String in talks:
+		for hit in flag_regex.search_all(JSON.stringify(talks[talk])):
+			found[hit.get_string(1)] = talk
+	return found
+
+
+func test_every_answer_comes_back_in_a_later_scene_or_a_text() -> void:
+	var asked := {}
+	var condition := RegEx.create_from_string("\"(?:if|when)\":\"([^\"]+)\"")
+	var source := JSON.stringify(StoryBook.chapter(AfterHours.TALKS)) + JSON.stringify(AfterHours.rules())
+	for found in condition.search_all(source):
+		for part in found.get_string(1).replace("|", "&").split("&"):
+			asked[part.trim_prefix("!")] = true
+	var answers := _answer_talks()
+	for flag: String in answers:
+		expect(asked.has(flag), "somebody remembers %s" % flag)
+	# A text about an answer comes after the scene that asked it: within two
+	# days of a scene on a fixed day, or once an endless scene has played.
+	var days := {}
+	for raw: Dictionary in AfterHours.rules()["ward"] + AfterHours.rules()["evenings"]:
+		days[str(raw["talk"])] = int(raw["day"])
+	var phone: Dictionary = AfterHours.rules()["phone"]
+	var texts := 0
+	for entry: Dictionary in (phone["chats"] as Array) + (phone["feed"] as Array):
+		if not str(entry["id"]).begins_with("ahcb_") or entry.has("answer_to"):
+			continue
+		texts += 1
+		var flag := str(entry.get("when", "")).split("&")[0]
+		expect(answers.has(flag), "%s answers a choice" % entry["id"])
+		var talk := str(answers.get(flag, ""))
+		if entry.has("after"):
+			expect(str(entry["after"]) == talk, "%s comes after %s" % [entry["id"], talk])
+			expect(int(entry.get("days_after", 0)) in range(1, 5), "%s comes a few days later" % entry["id"])
+		else:
+			expect(days.has(talk), "%s follows a scene on a fixed day" % entry["id"])
+			var gap := int(entry.get("day", 0)) - int(days.get(talk, -9))
+			expect(gap >= 0 and gap <= 2, "%s comes up to two days after %s" % [entry["id"], talk])
+		expect(str(entry["text"]).split(" ").size() <= 45, "%s is a text, not a letter" % entry["id"])
+	expect(texts >= 60, "the old answers get their texts (%d)" % texts)
+
+
 func test_ward_scenes_join_real_days_in_real_places() -> void:
 	for side: String in SIDES:
 		var profile := _profile(side)
