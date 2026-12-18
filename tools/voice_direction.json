@@ -295,6 +295,9 @@
 "A leaking aneurysm. Well found. Call vascular, cross-match six units, and don't let him sit up.": {
 "style": "lively"
 },
+"A little deeper. A third of the chest.": {
+"style": "plain"
+},
 "A little duct, nobody's fault, he said. And a leaflet that should've been a phone call. That part was his fault, he said.": {
 "style": "dry"
 },
@@ -520,6 +523,9 @@
 },
 "Adrenaline in. One milligram.": {
 "style": "plain"
+},
+"Adrenaline in. Ten micrograms a kilo. I've done the maths twice.": {
+"style": "dry"
 },
 "Adrenaline? The heart is slow, not stopped. It's a faint! Lay her flat.": {
 "style": "lively"
@@ -2190,6 +2196,12 @@
 "Doctor, that went wrong, and somebody's cousin has already posted it. We'll talk. Over chai. A long chai.": {
 "style": "dry"
 },
+"Doctor, that's her signature. She said no. Fine. Fine. You're running it.": {
+"style": "dry"
+},
+"Doctor, that's her signature. She said no. Fine. You're running it.": {
+"style": "dry"
+},
 "Doctor, the blood bank sent half of them back. Please read the donor rules. I'll laminate them for you.": {
 "style": "dry",
 "say": "[sigh] Doctor, the blood bank sent half of them back. Please read the donor rules. I'll laminate them for you."
@@ -2200,6 +2212,9 @@
 },
 "Doctor, the crash cart, the oxygen and the drugs register come before pretty beds. And we never hide anything.": {
 "style": "dry"
+},
+"Doctor, the family won't go. They want to stay and watch. What do I tell them?": {
+"style": "plain"
 },
 "Doctor, the insurance company has sent the form back. With comments. In red ink.": {
 "style": "dry"
@@ -3009,6 +3024,9 @@
 },
 "Fifteen, pain that started round the navel and moved low on the right. If that's not an appendix, I'll eat my own clips.": {
 "style": "dry"
+},
+"Fifteen. Two breaths.": {
+"style": "plain"
 },
 "Fifty days. Most residents I've had looked older by fifty. You look older and better. That's rare.": {
 "style": "dry"
@@ -3912,12 +3930,21 @@
 "He's busy. Very full stomach.": {
 "style": "dry"
 },
+"He's crying. Crying is the best sound in this whole building. Paediatrics is taking him up with two drips and a teddy somebody found.": {
+"style": "warm"
+},
 "He's deleted it. He says he'll forward your explanation instead. You're going to be famous in a family group, Doctor. Brace yourself.": {
 "style": "lively"
 },
 "He's down! No pulse I can feel. Doctor, you're running this.": {
 "style": "lively",
 "say": "[gasp] He's down! No pulse I can feel. Doctor, you're running this."
+},
+"He's down. No pulse. Doctor, it's Ganpat-kaka. Please.": {
+"style": "soft"
+},
+"He's down. No pulse. The family's right here, Doctor. You're running this.": {
+"style": "plain"
 },
 "He's filming you. That's not an examination.": {
 "style": "dry"
@@ -4203,6 +4230,9 @@
 },
 "I came about my hernia, not the forecast.": {
 "style": "dry"
+},
+"I came down the stairs. All of them. At my age. Somebody tell me he's breathing.": {
+"style": "plain"
 },
 "I came to tell you I've written to Shanta Kurup. Everything. The swab, the count I signed, the word adhesions, and whose idea it was.": {
 "style": "tired"
@@ -4507,6 +4537,9 @@
 "I told my son you were right. He didn't like it. I enjoyed that.": {
 "style": "dry"
 },
+"I told them the second we got a pulse. They hugged the vending machine. It's had a long day too.": {
+"style": "lively"
+},
 "I told them you were in the loo. Sorry. It was the first thing I thought of.": {
 "style": "mock"
 },
@@ -4560,6 +4593,9 @@
 "style": "soft"
 },
 "I watched him till half past twelve before anyone was told. Then a trauma came in. Nobody saw him again till half past five. Septic shock. Theatre at six. He's still on a ventilator.": {
+"style": "soft"
+},
+"I watched the end of it from the door. You did it right, and it wasn't enough. Both are true. Carry both.": {
 "style": "soft"
 },
 "I went and looked. Nobody. The light's on. I switched it off. It came back on. I'm not scared. I'm calling you for no reason.": {
@@ -4627,6 +4663,9 @@
 },
 "I'll enjoy that.": {
 "style": "dry"
+},
+"I'll go and tell the porters. No. We'll tell them together.": {
+"style": "tired"
 },
 "I'll just go and stand somewhere else for the rest of my life.": {
 "style": "mock"
@@ -6297,6 +6336,15 @@
 "No pain. He ate two biscuits on the way here. Greedy, not sick.": {
 "style": "dry"
 },
+"No pulse, Doctor. Her daughter has a form. Do not resuscitate. Her signature, two witnesses, her own doctor's stamp. Signed last month.": {
+"style": "plain"
+},
+"No pulse, Doctor. Her son has a form. Do not resuscitate. Her signature, two witnesses, her own doctor's stamp. Signed last month.": {
+"style": "plain"
+},
+"No pulse. Starting compressions. Because you said so.": {
+"style": "dry"
+},
 "No reel. Maybe a story. Twenty-four hours and it's gone. Like my weekends.": {
 "style": "lively"
 },
@@ -6477,6 +6525,9 @@
 },
 "Not breathing. Just that gasping. That's not breathing.": {
 "style": "lively"
+},
+"Not breathing. No pulse. Doctor, start. Fifteen and two, one hand.": {
+"style": "plain"
 },
 "Not false. Just not true. I've heard that one before. I gave it up in 1998.": {
 "style": "dry"
@@ -6733,6 +6784,12 @@
 "Okay, that was good. I'm only saying it once. Tonight. Ever.": {
 "style": "mock"
 },
+"Okay. A chair, the curtain, and I'll turn the monitor's sound off. She doesn't need the beeping, and her daughter doesn't either.": {
+"style": "soft"
+},
+"Okay. A chair, the curtain, and I'll turn the monitor's sound off. She doesn't need the beeping.": {
+"style": "soft"
+},
 "Okay. I'm bad at subtle, so I'll just say it.": {
 "style": "plain"
 },
@@ -6760,6 +6817,12 @@
 },
 "Okay. Okay. Was there pain at the end?": {
 "style": "soft"
+},
+"Okay. One hand on the family, one on the trolley. I'm very talented.": {
+"style": "dry"
+},
+"Okay. They'll hate me for two minutes. I've survived worse. I've survived the canteen's upma.": {
+"style": "dry"
 },
 "Okay... okay. Thank you.": {
 "style": "soft"
@@ -6808,6 +6871,9 @@
 },
 "One cousin brought a dead snake in a plastic bag. Nobody's sure it's the one that bit.": {
 "style": "mock"
+},
+"One hand, middle of the chest. A third of the way down. Fast.": {
+"style": "plain"
 },
 "One hundred days. I give a laddoo at a hundred. I've given eleven in thirty-one years. Eat it slowly.": {
 "style": "soft"
@@ -6949,6 +7015,9 @@
 },
 "Packs out of that corner. Slowly. Look at the spleen and tell me. In pieces. Pumping from the stalk. Pressure 70, and the blood bank is sending its last two units.": {
 "style": "lively"
+},
+"Paediatrics will sit with the family. You don't have to do that part alone. Sit down for one minute first. That's not a request.": {
+"style": "soft"
 },
 "Pager in my pocket, buzzing like a bee. Ninety-nine pages, and every one is for me.": {
 "style": "lively"
@@ -7197,6 +7266,9 @@
 },
 "Pulled out from under the seats a minute ago. Pale. Very polite.": {
 "style": "dry"
+},
+"Pulse back! The cath lab's taking him. He opened his eyes and asked who was driving his trolley.": {
+"style": "lively"
 },
 "Purple fingers. Very fashionable. If anyone asks, tell them it's a drill for spotting poor circulation.": {
 "style": "mock"
@@ -7783,6 +7855,12 @@
 "She went at twenty past. Very quietly. Her son had gone down for tea. He's coming back up now.": {
 "style": "soft"
 },
+"She went quietly, holding her daughter's hand. Her daughter says she hated hospitals. Twelve minutes here. Apparently that's a record.": {
+"style": "soft"
+},
+"She went quietly, holding her son's hand. He says she hated hospitals. She was here twelve minutes. He says that's her record.": {
+"style": "soft"
+},
 "She will be. Good.": {
 "style": "dry"
 },
@@ -7819,9 +7897,15 @@
 "She's been angry since 1994. You'll be waiting a long time. Fine. I'll tell her you're on call. You're always on call.": {
 "style": "dry"
 },
+"She's crying. Crying is the best sound in this whole building. Paediatrics is taking her up with two drips and a teddy somebody found.": {
+"style": "warm"
+},
 "She's down! No pulse I can feel. Doctor, you're running this.": {
 "style": "lively",
 "say": "[gasp] She's down! No pulse I can feel. Doctor, you're running this."
+},
+"She's down. No pulse. The family's right here, Doctor. You're running this.": {
+"style": "plain"
 },
 "She's forty-two kilos. The full adult dose is for people over fifty. Her liver would have paid for it.": {
 "style": "dry"
@@ -10129,8 +10213,14 @@
 "They noticed you leave half the samosa every single time. The canteen boy eats it. He says thank you, by the way.": {
 "style": "dry"
 },
+"They saw how hard you tried. That matters. Not today. Later, it matters.": {
+"style": "soft"
+},
 "They sewed in a new piece of aorta at midnight. He's in intensive care, sitting up and asking for a cigarette.": {
 "style": "dry"
+},
+"They watched every single push. Now they're crying on my shoulder. My shoulder is a hanky now. A happy hanky.": {
+"style": "lively"
 },
 "They'll be fine. Part skill, part a very lazy snake. More skill next time, na?": {
 "style": "dry"
@@ -10159,6 +10249,9 @@
 },
 "They're in the corridor. One of them's drawing my appendix. He's never seen one. Neither have I. Main character moment, honestly.": {
 "style": "mock"
+},
+"They're outside. They don't know yet. They look at the door every time it moves.": {
+"style": "soft"
 },
 "They're saying the main artery. They want to do an angioplasty tonight. He keeps asking for me. He hasn't asked for me in two years.": {
 "style": "lively"
@@ -10221,6 +10314,12 @@
 },
 "Thirty years at the same job. I take my first day off, and I spend it here. God has jokes.": {
 "style": "dry"
+},
+"Thirty years he has pushed everyone else. Today somebody pushed him. Good. Let him complain about the driving.": {
+"style": "warm"
+},
+"Thirty years. He knew every squeaky wheel in this building by its first name.": {
+"style": "soft"
 },
 "Thirty-nine last night. I shook so hard the bed moved. My husband thought it was an earthquake.": {
 "style": "dry"
@@ -10392,6 +10491,12 @@
 "Three ports, the gas, then the critical view. Clip the wrong tube and her liver can't drain for the rest of her life. No pressure.": {
 "style": "dry"
 },
+"Three ribs, and she still went. She signed that form so this wouldn't happen. Now I get to explain to her daughter why it did.": {
+"style": "tired"
+},
+"Three ribs, and she still went. She signed that form so this wouldn't happen. Now I get to explain to her son why it did.": {
+"style": "tired"
+},
 "Three short nights. You're reading with your eyes open and your brain closed. Twenty minutes in the doctors' room. Go.": {
 "style": "dry"
 },
@@ -10547,6 +10652,9 @@
 "style": "lively"
 },
 "Too deep. Ease off a little.": {
+"style": "plain"
+},
+"Too deep. Small chest, Doctor. Ease off.": {
 "style": "plain"
 },
 "Too late. It's already in my head. It's redecorating.": {

@@ -172,6 +172,12 @@ static func catalogue() -> Array:
 	# relative says, in each voice that could be theirs.
 	for line: Dictionary in Feelings.patient_lines():
 		add.call(str(line["who"]), str(line["text"]), str(line["mood"]))
+	# The family at the day's different code (1.32.0, Codes): every voice the
+	# relative could have.
+	for line: Dictionary in Codes.relative_catalogue():
+		var ages: Array = line["ages"]
+		for who: String in overlapping(line["sexes"], int(ages[0]), int(ages[1])):
+			add.call(who, str(line["text"]), str(line["mood"]))
 	return lines
 
 

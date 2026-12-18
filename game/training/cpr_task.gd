@@ -27,6 +27,8 @@ extends TrainingTask
 ## Seconds after the call before the crash trolley arrives.
 const HELP_ARRIVES := 9.0
 const COMPRESSIONS := 30
+## A small child, with two of us there: fifteen, then two breaths (1.32.0).
+const CHILD_COMPRESSIONS := 15
 const BREATHS := 2
 ## Squeezing the bag faster than this blows air into the stomach.
 const BREATH_GAP := 0.8
@@ -80,6 +82,18 @@ const LINES := {
 	"ask": "Still nothing, Doctor. We've given it everything. Your call.",
 	"keep_going": "One more round, then.",
 	"called": "Time of death noted.",
+	# The codes that are different (1.32.0, Codes): a small child, a colleague,
+	# a family watching, a patient whose wishes the doctor overruled.
+	"start_child": "Not breathing. No pulse. Doctor, start. Fifteen and two, one hand.",
+	"push_child": "One hand, middle of the chest. A third of the way down. Fast.",
+	"deeper_child": "A little deeper. A third of the chest.",
+	"too_deep_child": "Too deep. Small chest, Doctor. Ease off.",
+	"fifteen": "Fifteen. Two breaths.",
+	"adrenaline_child": "Adrenaline in. Ten micrograms a kilo. I've done the maths twice.",
+	"start_kaka": "He's down. No pulse. Doctor, it's Ganpat-kaka. Please.",
+	"start_family": "He's down. No pulse. The family's right here, Doctor. You're running this.",
+	"start_family_her": "She's down. No pulse. The family's right here, Doctor. You're running this.",
+	"start_stop": "No pulse. Starting compressions. Because you said so.",
 }
 
 ## The heart's rhythm, as the monitor shows it once the pads are on.
@@ -131,16 +145,29 @@ var _helped_before_pushing := true
 var _adrenaline_due := false
 ## Times the team has asked whether to stop.
 var asks := 0
+## A small child (1.32.0): fifteen and two, one hand, a smaller chest, and
+## a heart that stopped for want of fluid and air, not a shockable one.
+var child := false
 
 
-func _init(patient_seed: int = 1, is_doomed: bool = false, is_she: bool = false, cardiac: bool = true) -> void:
+## options (1.32.0): "child" (a small child's arrest) and "start" (the
+## coach's first line, for a code that is different: a colleague, a family
+## watching).
+func _init(patient_seed: int = 1, is_doomed: bool = false, is_she: bool = false, cardiac: bool = true,
+		options: Dictionary = {}) -> void:
 	id = "cpr"
 	she = is_she
 	doomed = is_doomed
+	child = bool(options.get("child", false))
+	if child:
+		chest = SpringChest.child()
 	_rng = SeededRandom.new(patient_seed * 7919 + 13)
 	var vf_chance := 0.6 if cardiac else 0.25
-	rhythm = Rhythm.VF if _rng.chance(vf_chance) else Rhythm.ASYSTOLE
-	_call("start_her" if she else "start")
+	rhythm = Rhythm.VF if _rng.chance(vf_chance) and not child else Rhythm.ASYSTOLE
+	var first := str(options.get("start", ""))
+	if not LINES.has(first):
+		first = "start_child" if child else ("start_her" if she else "start")
+	_call(first)
 
 
 static func all_lines() -> Array[String]:
@@ -265,7 +292,7 @@ func give_adrenaline() -> void:
 		_call("adrenaline_early")
 	else:
 		adrenaline_late = checks > (1 if rhythm == Rhythm.ASYSTOLE else 3)
-		_call("adrenaline")
+		_call("adrenaline_child" if child else "adrenaline")
 
 
 ## Whether "keep going" is still on offer at the question.
@@ -314,7 +341,7 @@ func instruction() -> String:
 		"check":
 			return "Check them: shout, call for help, look for breathing"
 		"compress":
-			return "Hold to push, lift to let it rise: %d of %d" % [in_set, COMPRESSIONS]
+			return "Hold to push, lift to let it rise: %d of %d" % [in_set, set_size()]
 		"breaths":
 			return "Squeeze the bag: breath %d of %d" % [breaths + 1, BREATHS]
 		"rhythm":
@@ -326,6 +353,11 @@ func instruction() -> String:
 		"decide":
 			return "Keep going, or call it?"
 	return "Pulse back" if survived else "Time of death"
+
+
+## Compressions in a set: thirty, or fifteen for a small child.
+func set_size() -> int:
+	return CHILD_COMPRESSIONS if child else COMPRESSIONS
 
 
 func progress() -> float:
@@ -342,7 +374,7 @@ func quality(from: int = 0) -> float:
 	var deep := 0
 	var recoiled := 0
 	for made: Dictionary in span:
-		if SpringChest.is_good_depth(float(made["peak"])):
+		if chest.good_depth(float(made["peak"])):
 			deep += 1
 		if not bool(made["leaned"]):
 			recoiled += 1
@@ -406,7 +438,7 @@ func _start_compressions() -> void:
 	in_set = 0
 	_round_from = chest.compressions.size()
 	if called_help:
-		_call("push")
+		_call("push_child" if child else "push")
 	else:
 		# Nobody called: she says so (and fetches the trolley herself later).
 		_call("help_first", true)
@@ -419,12 +451,12 @@ func _on_compression(made: Dictionary) -> void:
 		return
 	in_set += 1
 	var peak := float(made["peak"])
-	if peak > SpringChest.CRACKS_AT and chest.cracks == 1:
+	if peak > chest.cracks_at and chest.cracks == 1:
 		_call("crack", true)
-	elif peak < SpringChest.GOOD_FROM - 0.4:
-		_call("deeper_her" if she else "deeper", true)
-	elif peak > SpringChest.GOOD_TO + 0.3:
-		_call("too_deep", true)
+	elif peak < chest.good_from - 0.4:
+		_call("deeper_child" if child else ("deeper_her" if she else "deeper"), true)
+	elif peak > chest.good_to + 0.3:
+		_call("too_deep_child" if child else "too_deep", true)
 	elif bool(made["leaned"]):
 		_call("recoil", true)
 	elif in_set == 6 and _adrenaline_due and not adrenaline_given:
@@ -437,18 +469,18 @@ func _on_compression(made: Dictionary) -> void:
 			_call("slower", true)
 		elif in_set % 10 == 0:
 			_call("good")
-	if in_set >= COMPRESSIONS:
+	if in_set >= set_size():
 		phase = "breaths"
 		breaths = 0
 		since_breath = BREATH_GAP
 		chest.press(false)
-		_call("thirty")
+		_call("fifteen" if child else "thirty")
 
 
 func _after_breaths() -> void:
 	if help_clock < 0.0 and not trolley_here:
 		# Nobody called: by the end of the first round, the nurse goes herself.
-		if in_set >= COMPRESSIONS and checks == 0 and _rounds_done() >= 1:
+		if in_set >= set_size() and checks == 0 and _rounds_done() >= 1:
 			trolley_here = true
 			_call("trolley_late", true)
 			phase = "rhythm"
@@ -466,7 +498,7 @@ func _after_breaths() -> void:
 
 
 func _rounds_done() -> int:
-	return chest.compressions.size() / COMPRESSIONS
+	return chest.compressions.size() / set_size()
 
 
 ## Reads the monitor at a rhythm check: after the first, the heart may have
@@ -495,7 +527,11 @@ func _pulse_back() -> bool:
 	if doomed:
 		return false
 	var chance := 0.0
-	if rhythm == Rhythm.VF:
+	if child:
+		# A child's heart stops for want of air and fluid: good CPR, oxygen
+		# and adrenaline bring it back more often than a grown-up's flat line.
+		chance = 0.3 + (0.12 if adrenaline_given else 0.0)
+	elif rhythm == Rhythm.VF:
 		chance = 0.38 if _last_check_shocked else 0.05
 	else:
 		chance = 0.1 + (0.08 if adrenaline_given else 0.0)
@@ -533,9 +569,11 @@ func _end() -> void:
 	if good >= 0.75:
 		_note(true, "Good compressions: deep enough, fast enough, the chest back up every time.")
 	else:
-		_note(false, "The compressions needed work. 5 to 6 cm deep, about two a second, all the way up between.")
+		_note(false, "The compressions needed work. A third of the chest (about 4 to 5 cm), about two a second, all the way up between."
+			if child else "The compressions needed work. 5 to 6 cm deep, about two a second, all the way up between.")
 	if chest.cracks > 2:
-		_note(false, "Too many cracked ribs. Deep is good; deeper than 6 cm just breaks things.")
+		_note(false, "Too many cracked ribs. A small chest needs a third of its depth, no more."
+			if child else "Too many cracked ribs. Deep is good; deeper than 6 cm just breaks things.")
 	if wrong_calls > 0:
 		_note(false, "Wrong call at the monitor. Shock VF; never shock a flat line.")
 	elif right_calls > 0:

@@ -1,0 +1,362 @@
+{
+	"_about": "The codes that are different (1.32.0, Codes). A code blue used to come every second day and became a chore. Now the doctor's own code comes about one day in four, from Day 6, and the first ones are each a different kind, once a career, in order: a family watching, a small child, a patient whose signed wishes say stop, and a colleague (Ganpat-kaka, the porter who has pushed trolleys here for thirty years). A kind waits for the next code day if the doctor isn't in casualty for it. The relative's lines (say: relative) are recorded in the patient voices; everyone else's are the cast's.",
+	"first_day": 6,
+	"gap": [
+		3,
+		5
+	],
+	"specials": {
+		"family": {
+			"from": 9,
+			"condition": "heart_attack",
+			"ages": [
+				52,
+				70
+			],
+			"company": [
+				"spouse",
+				"son",
+				"daughter"
+			],
+			"after": [
+				1,
+				2
+			],
+			"arrive": "{called} comes in grey and sweating, a hand on {their} chest, {company} holding {their} arm."
+		},
+		"child": {
+			"from": 12,
+			"condition": "child_diarrhoea",
+			"ages": [
+				3,
+				4
+			],
+			"after": [
+				1,
+				2
+			],
+			"cubicle": true,
+			"arrive": "{first}, {age}, comes in floppy in {company_their} arms. Loose motions since yesterday, and nothing kept down since the morning."
+		},
+		"stop": {
+			"from": 16,
+			"condition": "heart_failure",
+			"ages": [
+				82,
+				85
+			],
+			"sex": "f",
+			"company": [
+				"son",
+				"daughter"
+			],
+			"after": [
+				2,
+				3
+			],
+			"doomed": true,
+			"cubicle": true,
+			"arrive": "{called}, {age}, comes in on a wheelchair, fighting for every breath. {company_cap} is holding a plastic folder very tightly."
+		},
+		"colleague": {
+			"from": 20,
+			"condition": "heart_attack",
+			"age": 61,
+			"look": 4242,
+			"after": [
+				1,
+				2
+			],
+			"needs": "grace_here",
+			"person": {
+				"first": "Ganpat",
+				"last": "Jadhav",
+				"full": "Ganpat Jadhav",
+				"community": "marathi",
+				"sex": "m",
+				"home": "Pune"
+			},
+			"arrive": "Ganpat-kaka from the porters walks in rubbing his chest. \"Just gas, Doctor. Vada pav at eleven. And at twelve.\""
+		}
+	},
+	"relative": {
+		"family": {
+			"collapse_m": {
+				"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+				"mood": "shocked"
+			},
+			"collapse_f": {
+				"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+				"mood": "shocked"
+			},
+			"stay_saved": {
+				"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+				"mood": "tired"
+			},
+			"out_saved": {
+				"text": "They said you didn't stop for one second. Thank you. Thank you.",
+				"mood": "tired"
+			}
+		},
+		"child": {
+			"collapse": {
+				"text": "My baby was talking in the auto! Five minutes ago, talking!",
+				"mood": "shocked"
+			},
+			"saved": {
+				"text": "I don't even know your name. Tell me your name. I want to tell everyone.",
+				"mood": "tired"
+			}
+		},
+		"stop": {
+			"collapse": {
+				"text": "Doctor, wait. Please. She signed this. She made us promise.",
+				"mood": "worried"
+			},
+			"kept": {
+				"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+				"mood": "tired"
+			},
+			"pushed": {
+				"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+				"mood": "angry"
+			}
+		}
+	},
+	"talks": {
+		"code_family_before": [
+			{
+				"say": "priya",
+				"text": "Doctor, the family won't go. They want to stay and watch. What do I tell them?",
+				"mood": "worried"
+			},
+			{
+				"about": "priya",
+				"choose": [
+					{
+						"tone": "Let them stay",
+						"text": "Let them stay. Stand with them and tell them what we're doing.",
+						"flag": "code_family_stay",
+						"trust": {
+							"priya": 1
+						},
+						"then": [
+							{
+								"say": "priya",
+								"text": "Okay. One hand on the family, one on the trolley. I'm very talented.",
+								"mood": "focused"
+							}
+						]
+					},
+					{
+						"tone": "Take them out",
+						"text": "Take them outside, gently. I'll come and find them after.",
+						"flag": "code_family_out",
+						"then": [
+							{
+								"say": "priya",
+								"text": "Okay. They'll hate me for two minutes. I've survived worse. I've survived the canteen's upma.",
+								"mood": "focused"
+							}
+						]
+					}
+				]
+			}
+		],
+		"code_family_stay_saved": [
+			{
+				"say": "priya",
+				"text": "They watched every single push. Now they're crying on my shoulder. My shoulder is a hanky now. A happy hanky.",
+				"mood": "happy"
+			}
+		],
+		"code_family_stay_lost": [
+			{
+				"say": "priya",
+				"text": "They saw how hard you tried. That matters. Not today. Later, it matters.",
+				"mood": "tired"
+			}
+		],
+		"code_family_out_saved": [
+			{
+				"say": "priya",
+				"text": "I told them the second we got a pulse. They hugged the vending machine. It's had a long day too.",
+				"mood": "happy"
+			}
+		],
+		"code_family_out_lost": [
+			{
+				"say": "priya",
+				"text": "They're outside. They don't know yet. They look at the door every time it moves.",
+				"mood": "worried"
+			}
+		],
+		"code_child_saved_f": [
+			{
+				"say": "priya",
+				"text": "She's crying. Crying is the best sound in this whole building. Paediatrics is taking her up with two drips and a teddy somebody found.",
+				"mood": "happy"
+			}
+		],
+		"code_child_saved_m": [
+			{
+				"say": "priya",
+				"text": "He's crying. Crying is the best sound in this whole building. Paediatrics is taking him up with two drips and a teddy somebody found.",
+				"mood": "happy"
+			}
+		],
+		"code_child_lost": [
+			{
+				"say": "priya",
+				"text": "Paediatrics will sit with the family. You don't have to do that part alone. Sit down for one minute first. That's not a request.",
+				"mood": "tired"
+			}
+		],
+		"code_stop_before_son": [
+			{
+				"say": "priya",
+				"text": "No pulse, Doctor. Her son has a form. Do not resuscitate. Her signature, two witnesses, her own doctor's stamp. Signed last month.",
+				"mood": "worried"
+			},
+			{
+				"about": "priya",
+				"choose": [
+					{
+						"tone": "Let her go",
+						"text": "Then no CPR. Keep her comfortable. Get her son a chair and close the curtain.",
+						"flag": "code_stop_kept",
+						"trust": {
+							"priya": 2
+						},
+						"then": [
+							{
+								"say": "priya",
+								"text": "Okay. A chair, the curtain, and I'll turn the monitor's sound off. She doesn't need the beeping.",
+								"mood": "calm"
+							}
+						]
+					},
+					{
+						"tone": "Start CPR",
+						"text": "No time for paperwork. Start compressions.",
+						"flag": "code_stop_pushed",
+						"trust": {
+							"priya": -2
+						},
+						"then": [
+							{
+								"say": "priya",
+								"text": "Doctor, that's her signature. She said no. Fine. You're running it.",
+								"mood": "angry"
+							}
+						]
+					}
+				]
+			}
+		],
+		"code_stop_before_daughter": [
+			{
+				"say": "priya",
+				"text": "No pulse, Doctor. Her daughter has a form. Do not resuscitate. Her signature, two witnesses, her own doctor's stamp. Signed last month.",
+				"mood": "worried"
+			},
+			{
+				"about": "priya",
+				"choose": [
+					{
+						"tone": "Let her go",
+						"text": "Then no CPR. Keep her comfortable. Get her daughter a chair and close the curtain.",
+						"flag": "code_stop_kept",
+						"trust": {
+							"priya": 2
+						},
+						"then": [
+							{
+								"say": "priya",
+								"text": "Okay. A chair, the curtain, and I'll turn the monitor's sound off. She doesn't need the beeping, and her daughter doesn't either.",
+								"mood": "calm"
+							}
+						]
+					},
+					{
+						"tone": "Start CPR",
+						"text": "No time for paperwork. Start compressions.",
+						"flag": "code_stop_pushed",
+						"trust": {
+							"priya": -2
+						},
+						"then": [
+							{
+								"say": "priya",
+								"text": "Doctor, that's her signature. She said no. Fine. Fine. You're running it.",
+								"mood": "angry"
+							}
+						]
+					}
+				]
+			}
+		],
+		"code_stop_kept_son": [
+			{
+				"say": "priya",
+				"text": "She went quietly, holding her son's hand. He says she hated hospitals. She was here twelve minutes. He says that's her record.",
+				"mood": "calm"
+			}
+		],
+		"code_stop_kept_daughter": [
+			{
+				"say": "priya",
+				"text": "She went quietly, holding her daughter's hand. Her daughter says she hated hospitals. Twelve minutes here. Apparently that's a record.",
+				"mood": "calm"
+			}
+		],
+		"code_stop_pushed_son": [
+			{
+				"say": "priya",
+				"text": "Three ribs, and she still went. She signed that form so this wouldn't happen. Now I get to explain to her son why it did.",
+				"mood": "angry"
+			}
+		],
+		"code_stop_pushed_daughter": [
+			{
+				"say": "priya",
+				"text": "Three ribs, and she still went. She signed that form so this wouldn't happen. Now I get to explain to her daughter why it did.",
+				"mood": "angry"
+			}
+		],
+		"code_colleague_saved": [
+			{
+				"say": "priya",
+				"text": "Pulse back! The cath lab's taking him. He opened his eyes and asked who was driving his trolley.",
+				"mood": "happy"
+			},
+			{
+				"say": "grace",
+				"text": "I came down the stairs. All of them. At my age. Somebody tell me he's breathing.",
+				"mood": "worried"
+			},
+			{
+				"say": "grace",
+				"text": "Thirty years he has pushed everyone else. Today somebody pushed him. Good. Let him complain about the driving.",
+				"mood": "happy"
+			}
+		],
+		"code_colleague_lost": [
+			{
+				"say": "grace",
+				"text": "Thirty years. He knew every squeaky wheel in this building by its first name.",
+				"mood": "tired"
+			},
+			{
+				"say": "grace",
+				"text": "I watched the end of it from the door. You did it right, and it wasn't enough. Both are true. Carry both.",
+				"mood": "calm"
+			},
+			{
+				"say": "priya",
+				"text": "I'll go and tell the porters. No. We'll tell them together.",
+				"mood": "tired"
+			}
+		]
+	}
+}

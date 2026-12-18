@@ -233,7 +233,7 @@ static func _company(patient: ShiftPatient, base: Dictionary, rng: SeededRandom)
 		sex = patient.sex()
 	elif sex.is_empty():
 		sex = "m" if rng.chance(0.5) else "f"
-	var age := _relation_age(relation, patient.age, rng)
+	var age := relation_age(relation, patient.age, rng)
 	var surname := str(patient.person.get("last", "")) if relation in PatientParts.same_name() else ""
 	var community := str(patient.person.get("community", ""))
 	if relation in ["friend", "colleague", "roommate"] and rng.chance(0.5):
@@ -255,7 +255,7 @@ static func band(age: int) -> String:
 	return "old"
 
 
-static func _relation_age(relation: String, age: int, rng: SeededRandom) -> int:
+static func relation_age(relation: String, age: int, rng: SeededRandom) -> int:
 	match relation:
 		"mother", "father":
 			return clampi(age + rng.next_int_in(20, 32), PatientVoices.PARENT_AGES[0], 90)

@@ -247,6 +247,7 @@ func _in_casualty(ward: Ward) -> void:
 	_frames(ward, 0.5)
 	# Today's own collapse is somebody else's test.
 	ward.shift.collapse_at = -1
+	ward.shift.special_at = -1
 
 
 func test_a_code_blue_in_casualty_from_the_fall_to_the_end() -> void:

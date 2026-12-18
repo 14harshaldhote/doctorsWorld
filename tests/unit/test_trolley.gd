@@ -375,6 +375,7 @@ func test_a_trolley_run_from_casualty_and_back() -> void:
 	ward._walk_to_door()
 	_until(ward, func() -> bool: return ward.place == "casualty")
 	ward.shift.collapse_at = -1
+	ward.shift.special_at = -1
 	ward.shift.run_chance = 1.0
 	var patient := ward.shift.make_patient("heart_attack")
 	patient.age = 56

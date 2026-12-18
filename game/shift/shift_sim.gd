@@ -128,6 +128,14 @@ var codes := 0
 ## the doctor to be in casualty.
 var collapse_at := -1
 var _codes_rng: SeededRandom
+## 1.32.0 (Codes): -1 keeps the old rule (tests, tools: a collapse on some
+## days); 1 makes today a code day (someone always collapses, once the
+## doctor is here), 0 a day without one.
+var code_today := -1
+## The day's code when it's one of the different ones (Codes.special): who
+## walks in, and the minute they do (once the doctor is here).
+var special := {}
+var special_at := -1
 ## Trolley runs the doctor has pushed today.
 var runs := 0
 ## The chance of no porter for a patient who'd qualify (tools set it to 1).
@@ -153,8 +161,14 @@ func plan_fates() -> void:
 		doomed_at = _start_minute + fate.next_int_in(60, 360)
 	if day >= Fates.from_day("forgotten_from_day") and fate.chance(Fates.chance("forgotten_bed")):
 		_hold_over()
-	if day >= COLLAPSE_FROM_DAY and _codes_rng.chance(COLLAPSE_CHANCE):
-		collapse_at = _start_minute + _codes_rng.next_int_in(40, 300)
+	if code_today < 0:
+		if day >= COLLAPSE_FROM_DAY and _codes_rng.chance(COLLAPSE_CHANCE):
+			collapse_at = _start_minute + _codes_rng.next_int_in(40, 300)
+	elif code_today > 0:
+		if special.is_empty():
+			collapse_at = _start_minute + _codes_rng.next_int_in(40, 300)
+		else:
+			special_at = _start_minute + _codes_rng.next_int_in(40, 300)
 	if director != null:
 		director.plan(day, _start_minute)
 
@@ -196,6 +210,8 @@ func _step_world(events: Array[Dictionary]) -> void:
 		_bring_doomed(events)
 	if collapse_at >= 0 and minute >= collapse_at and responders and codes < MOST_CODES:
 		_collapse(events)
+	if special_at >= 0 and minute >= special_at and responders and codes < MOST_CODES:
+		_special_arrival(events)
 	# People who come back first (a full waiting area makes them wait
 	# outside a little longer), then new arrivals.
 	for index in range(returns.size() - 1, -1, -1):
@@ -236,6 +252,12 @@ func _step_world(events: Array[Dictionary]) -> void:
 
 
 func _tick_patient(patient: ShiftPatient, events: Array[Dictionary]) -> void:
+	if patient.special_arrest >= 0:
+		# The day's different code: nothing else happens to them first.
+		if minute >= patient.special_arrest and responders and codes < MOST_CODES + 1:
+			patient.special_arrest = -1
+			_arrest(patient, patient.doomed, "nobody", events)
+		return
 	if patient.state == "arrest":
 		if minute - patient.arrest_at >= ARREST_WAIT:
 			_crash_team(patient, patient.arrest_dies, events)
@@ -285,6 +307,9 @@ func _crash_team(patient: ShiftPatient, dies: bool, events: Array[Dictionary]) -
 ## Whether the doctor can run this one: grown-ups only (a child's arrest,
 ## and a pregnant woman's, are run differently, by the crash team).
 static func can_code(patient: ShiftPatient) -> bool:
+	if patient != null and patient.special == "child":
+		# The day's child (1.32.0, Codes): the doctor runs it, fifteen and two.
+		return true
 	return patient != null and patient.age >= 14 and patient.condition_id != "eclampsia"
 
 
@@ -317,11 +342,68 @@ func _collapse(events: Array[Dictionary]) -> void:
 	_arrest(patient, patient.doomed, "wait" if patient.severity >= WORSE_AT else "nobody", events)
 
 
+## The day's different code walks in (1.32.0, Codes): made from the codes'
+## own dice, so the day's other arrivals never move, and down a minute or
+## two later, before anyone could have finished with them.
+func _special_arrival(events: Array[Dictionary]) -> void:
+	special_at = -1
+	var spec := special
+	var patient := make_aside_from(_codes_rng, str(spec.get("condition", "")))
+	patient.special = str(spec.get("kind", ""))
+	var ages: Array = spec.get("ages", [])
+	if spec.get("person") is Dictionary:
+		patient.person = (spec["person"] as Dictionary).duplicate()
+		patient.age = int(spec.get("age", patient.age))
+	elif ages.size() == 2:
+		patient.age = _codes_rng.next_int_in(int(ages[0]), int(ages[1]))
+		var sex := str(spec.get("sex", ""))
+		patient.person = NameMaker.make(_codes_rng, sex if sex in ["m", "f"] else patient.sex(), patient.age)
+	if spec.has("look"):
+		patient.look_seed = int(spec["look"])
+	var relations: Array = spec.get("company", [])
+	if not relations.is_empty():
+		patient.company = _company_for(patient, str(_codes_rng.pick(relations)))
+	if not patient.company.is_empty():
+		var with: Dictionary = patient.company
+		with["voice"] = PatientVoices.pick(_codes_rng, str(with.get("sex", "f")), int(with.get("age", 40)), [])
+	patient.doomed = bool(spec.get("doomed", false))
+	patient.worsens = 0.0
+	var after: Array = spec.get("after", [1, 2])
+	patient.special_arrest = minute + _codes_rng.next_int_in(int(after[0]), int(after[1]))
+	_add(events, patient)
+	if bool(spec.get("cubicle", false)):
+		# Carried in, or wheeled: straight onto a trolley if one is free.
+		take(patient)
+	var told := str(spec.get("arrive", ""))
+	if not told.is_empty() and not events.is_empty() and events[-1].get("patient") == patient:
+		events[-1]["text"] = Codes.fill(told, patient)
+
+
+## Someone with the day's different code: {relation, first, full, sex, age}.
+func _company_for(patient: ShiftPatient, relation: String) -> Dictionary:
+	var named := relation
+	if named == "spouse":
+		named = "wife" if patient.sex() == "m" else "husband"
+	var sex := "f" if named in PatientMaker.WOMEN else "m"
+	var age := PatientMaker.relation_age(named, patient.age, _codes_rng)
+	var surname := str(patient.person.get("last", "")) if named in PatientParts.same_name() else ""
+	var made := NameMaker.make(_codes_rng, sex, age, str(patient.person.get("community", "")), surname)
+	return {"relation": named, "first": str(made.get("first", "")), "full": str(made.get("full", "")), "sex": sex,
+		"age": age}
+
+
 ## How the doctor's code blue ended: brought back (to intensive care) or
-## not (called). Returns the events to show.
-func resolve_arrest(patient: ShiftPatient, survived: bool) -> Array[Dictionary]:
+## not (called). Returns the events to show. how (1.32.0): "allowed" for a
+## patient whose own written wishes said no CPR and the doctor kept them.
+func resolve_arrest(patient: ShiftPatient, survived: bool, how: String = "") -> Array[Dictionary]:
 	var events: Array[Dictionary] = []
 	if patient == null or patient.state != "arrest":
+		return events
+	if how == "allowed":
+		_die(patient, "nobody", events, "%s died quietly, the way %s had asked to, with %s family beside %s." % [
+			patient.called(), "she" if patient.sex() == "f" else "he", patient.their(), patient.them()])
+		if not events.is_empty():
+			events[-1]["allowed"] = true
 		return events
 	if survived:
 		patient.state = "gone"

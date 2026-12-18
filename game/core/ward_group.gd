@@ -38,7 +38,8 @@ const RESULT_AT := 8 * 60 + 30
 const RESULT_AFTER := 30
 const CLOSES_AT := 21 * 60
 ## Pools that make a poll feel wrong the same evening.
-const HEAVY := ["code_lost", "death", "op_failed", "crisis_wrong", "faint"]
+const HEAVY := ["code_lost", "death", "op_failed", "crisis_wrong", "faint", "kaka_saved", "kaka_lost", "child_lost",
+	"stop_kept", "stop_pushed"]
 ## Busy and clean casualty days.
 const BUSY_SEEN := 10
 const CLEAN_SEEN := 5
@@ -84,6 +85,11 @@ static func write(profile: PlayerProfile, day: int) -> void:
 ## The pools that fit the day, most newsworthy first.
 static func wishes(profile: PlayerProfile, day: int) -> Array:
 	var found: Array = []
+	# The day's different code comes first (1.32.0, Codes).
+	for entry: Dictionary in Record.of_day(profile, day, "code"):
+		var pool := _special_pool(str(entry.get("g", "")), int(entry.get("s", 0)) == 1, str(entry.get("x", "")))
+		if not pool.is_empty():
+			found.append(pool)
 	var saved := _today(profile, day, "codes_saved")
 	var lost := _today(profile, day, "codes_run") - saved
 	if lost > 0:
@@ -135,6 +141,18 @@ static func wishes(profile: PlayerProfile, day: int) -> Array:
 	if found.is_empty() and _roll(profile, "quiet", day) % 2 == 0:
 		found.append("generic")
 	return found
+
+
+## The group's pool for the day's different code ("" for none).
+static func _special_pool(kind: String, survived: bool, how: String) -> String:
+	match kind:
+		"colleague":
+			return "kaka_saved" if survived else "kaka_lost"
+		"child":
+			return "child_saved" if survived else "child_lost"
+		"stop":
+			return "stop_kept" if how == "kept" else "stop_pushed"
+	return ""
 
 
 ## True on the days a poll can go up: about one day in POLL_EVERY.

@@ -21738,5 +21738,385 @@
 		"mood": "calm",
 		"text": "Can we do it after four fifteen? Rahu kaal is till four fifteen. I checked the app.",
 		"who": "pm_young"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pf_young"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pm_old_gruff"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pm_old_soft"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, he's not answering me!",
+		"who": "pm_young"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pf_young"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pm_old_gruff"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pm_old_soft"
+	},
+	{
+		"mood": "shocked",
+		"text": "Arre, wake up! Wake up! Doctor, she's not answering me!",
+		"who": "pm_young"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pf_young"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pm_old_gruff"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pm_old_soft"
+	},
+	{
+		"mood": "tired",
+		"text": "I watched your hands the whole time. Every morning now, I will pray for those hands.",
+		"who": "pm_young"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pf_young"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pm_old_gruff"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pm_old_soft"
+	},
+	{
+		"mood": "tired",
+		"text": "They said you didn't stop for one second. Thank you. Thank you.",
+		"who": "pm_young"
+	},
+	{
+		"mood": "shocked",
+		"text": "My baby was talking in the auto! Five minutes ago, talking!",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "shocked",
+		"text": "My baby was talking in the auto! Five minutes ago, talking!",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "shocked",
+		"text": "My baby was talking in the auto! Five minutes ago, talking!",
+		"who": "pf_young"
+	},
+	{
+		"mood": "shocked",
+		"text": "My baby was talking in the auto! Five minutes ago, talking!",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "shocked",
+		"text": "My baby was talking in the auto! Five minutes ago, talking!",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "shocked",
+		"text": "My baby was talking in the auto! Five minutes ago, talking!",
+		"who": "pm_young"
+	},
+	{
+		"mood": "tired",
+		"text": "I don't even know your name. Tell me your name. I want to tell everyone.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "I don't even know your name. Tell me your name. I want to tell everyone.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "I don't even know your name. Tell me your name. I want to tell everyone.",
+		"who": "pf_young"
+	},
+	{
+		"mood": "tired",
+		"text": "I don't even know your name. Tell me your name. I want to tell everyone.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "I don't even know your name. Tell me your name. I want to tell everyone.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "I don't even know your name. Tell me your name. I want to tell everyone.",
+		"who": "pm_young"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pm_old_gruff"
+	},
+	{
+		"mood": "worried",
+		"text": "Doctor, wait. Please. She signed this. She made us promise.",
+		"who": "pm_old_soft"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pm_old_gruff"
+	},
+	{
+		"mood": "tired",
+		"text": "Thank you for not breaking her. That's all she was scared of. The breaking.",
+		"who": "pm_old_soft"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pm_old_gruff"
+	},
+	{
+		"mood": "angry",
+		"text": "She signed it so you wouldn't do this. I told you. You heard me tell you.",
+		"who": "pm_old_soft"
 	}
 ]

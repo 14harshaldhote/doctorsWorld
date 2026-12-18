@@ -203,10 +203,11 @@ func _sync() -> void:
 	_strip.visible = cpr.pads_on
 	_strip.rhythm = cpr.rhythm
 	_gauge.visible = pushing
+	_gauge.chest = cpr.chest
 	_gauge.depth = cpr.chest.depth
 	_gauge.last_peak = cpr.chest.last_peak()
 	_count.visible = pushing
-	_count.text = "%d of %d" % [cpr.in_set, CprTask.COMPRESSIONS] if phase == "compress" else \
+	_count.text = "%d of %d" % [cpr.in_set, cpr.set_size()] if phase == "compress" else \
 		("Hands off!" if phase == "clear" else "Keep pushing")
 	var rate := cpr.chest.rate()
 	_rate.visible = pushing and rate > 0.0
@@ -259,6 +260,8 @@ func _show(key: String, on: bool) -> void:
 class DepthGauge extends Control:
 	var depth := 0.0
 	var last_peak := 0.0
+	## The chest being pushed (its band: a child's is shallower).
+	var chest: SpringChest = null
 	const MOST := 8.0
 
 	func _process(_delta: float) -> void:
@@ -267,11 +270,13 @@ class DepthGauge extends Control:
 	func _draw() -> void:
 		var rect := Rect2(Vector2(size.x * 0.3, 0), Vector2(size.x * 0.4, size.y))
 		draw_rect(rect, Color(1, 1, 1, 0.08))
-		var band_top := rect.position.y + rect.size.y * SpringChest.GOOD_FROM / MOST
-		var band_bottom := rect.position.y + rect.size.y * SpringChest.GOOD_TO / MOST
+		var good_from := chest.good_from if chest != null else SpringChest.GOOD_FROM
+		var good_to := chest.good_to if chest != null else SpringChest.GOOD_TO
+		var band_top := rect.position.y + rect.size.y * good_from / MOST
+		var band_bottom := rect.position.y + rect.size.y * good_to / MOST
 		draw_rect(Rect2(Vector2(0, band_top), Vector2(size.x, band_bottom - band_top)), Color(UiKit.MINT, 0.3))
 		var fill := clampf(depth / MOST, 0.0, 1.0) * rect.size.y
-		var colour := UiKit.MINT if SpringChest.is_good_depth(depth) else (UiKit.CORAL if depth > SpringChest.GOOD_TO
+		var colour := UiKit.MINT if depth >= good_from and depth <= good_to else (UiKit.CORAL if depth > good_to
 			else UiKit.AMBER)
 		draw_rect(Rect2(rect.position, Vector2(rect.size.x, fill)), colour)
 		if last_peak > 0.0:

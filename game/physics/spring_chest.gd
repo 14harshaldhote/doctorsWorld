@@ -29,6 +29,13 @@ const GOOD_FROM := 5.0
 const GOOD_TO := 6.0
 const CRACKS_AT := 6.5
 
+## This chest's own numbers (1.32.0): a grown-up's by default; a small
+## child's chest (child()) gives under one hand, wants a third of its depth
+## (about 4 to 5 cm) and gives sooner.
+var push := PUSH
+var good_from := GOOD_FROM
+var good_to := GOOD_TO
+var cracks_at := CRACKS_AT
 ## How far the chest is pushed in now, and how fast it's moving.
 var depth := 0.0
 var speed := 0.0
@@ -90,9 +97,25 @@ static func is_good_depth(peak: float) -> bool:
 	return peak >= GOOD_FROM and peak <= GOOD_TO
 
 
+## A small child's chest: one hand pushes it about four fifths as far, and
+## a third of the way down is about 4 to 5 cm.
+static func child() -> SpringChest:
+	var small := SpringChest.new()
+	small.push = PUSH * 0.8
+	small.good_from = 4.0
+	small.good_to = 5.0
+	small.cracks_at = 5.6
+	return small
+
+
+## Whether a push went as deep as this chest wants.
+func good_depth(peak: float) -> bool:
+	return peak >= good_from and peak <= good_to
+
+
 func _step() -> Dictionary:
 	clock += STEP
-	var force := (PUSH if held else 0.0) - STIFFNESS * depth - DAMPING * speed
+	var force := (push if held else 0.0) - STIFFNESS * depth - DAMPING * speed
 	speed += force * STEP
 	depth += speed * STEP
 	if depth < 0.0:
@@ -111,7 +134,7 @@ func _step() -> Dictionary:
 			_in = false
 			var made := {"peak": _peak, "at": _started, "leaned": _leaned}
 			_leaned = false
-			if _peak > CRACKS_AT:
+			if _peak > cracks_at:
 				cracks += 1
 			compressions.append(made)
 			return made

@@ -830,6 +830,86 @@
 					"Grand round has moved to Friday because the projector has a fever. I am not joking. It's warm to the touch."
 				]
 			]
+		],
+		"kaka_saved": [
+			[
+				[
+					"tom",
+					"Ganpat-kaka update: cardiac ward, sitting up, complaining that the trolley they used for him was 'very badly driven'."
+				],
+				[
+					"grace",
+					"He's asked me to check the wheels on trolley three before he comes back. Flat on his back, still on duty."
+				],
+				[
+					"priya",
+					"The porters have tied a garland on his trolley. It looks like a wedding. A very squeaky wedding."
+				]
+			]
+		],
+		"kaka_lost": [
+			[
+				[
+					"grace",
+					"The porters are keeping Ganpat-kaka's trolley out of service for a day. Nobody asked them to. Nobody will touch it."
+				],
+				[
+					"tom",
+					"His tiffin is still in the porters' room. Nobody can bring themselves to move it."
+				],
+				[
+					"iyer",
+					"The funeral is tomorrow at eleven. I've covered the ward. Go, if you want to."
+				]
+			]
+		],
+		"child_saved": [
+			[
+				[
+					"priya",
+					"Update from paeds: our little one from casualty drank a whole glass of ORS and asked for a biscuit. A biscuit!"
+				],
+				[
+					"tom",
+					"Asking for a biscuit is the strongest vital sign known to medicine."
+				]
+			]
+		],
+		"child_lost": [
+			[
+				[
+					"priya",
+					"Paeds called. The family wanted to say thank you for trying. I said I'd pass it on. Passing it on."
+				],
+				[
+					"grace",
+					"Nobody stays late tonight. Eat something warm. Phone your mothers."
+				]
+			]
+		],
+		"stop_kept": [
+			[
+				[
+					"priya",
+					"The family from casualty dropped off a box of pedas. The note says: 'For letting her go her own way.'"
+				],
+				[
+					"grace",
+					"Twenty years ago we'd have pushed on her chest anyway. Some things on this ward do get better."
+				]
+			]
+		],
+		"stop_pushed": [
+			[
+				[
+					"grace",
+					"A signed form was overruled in casualty today. I'm putting the DNR guidance back on the notice board. Read it. All of it."
+				],
+				[
+					"priya",
+					"Read it twice. Some of us already have."
+				]
+			]
 		]
 	},
 	"polls": [

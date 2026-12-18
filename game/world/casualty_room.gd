@@ -61,6 +61,8 @@ var held := -1
 var downed := {}
 ## Things a tired doctor can knock off the triage desk (Spills).
 var props: Array[LooseProp] = []
+## Family standing by a code (1.32.0).
+var watchers: Array[AvatarRig] = []
 
 
 func _ready() -> void:
@@ -607,6 +609,43 @@ func _remove(id: int) -> void:
 func clear_all() -> void:
 	for id: int in bodies.keys():
 		_remove(id)
+	for rig in watchers.duplicate():
+		remove_watcher(rig)
+
+
+## The family member who stays while the doctor runs the day's different
+## code (1.32.0, Codes): standing back over the doctor's shoulder, nearer the
+## middle of the room, watching. Null if the patient came alone.
+func add_watcher(patient: ShiftPatient, there: Vector3) -> AvatarRig:
+	var with: Dictionary = patient.company
+	if with.is_empty():
+		return null
+	var person := {"sex": str(with.get("sex", "f")), "first": str(with.get("first", "")),
+		"community": str(patient.person.get("community", ""))}
+	var look := PatientLook.make(person, int(with.get("age", 40)), absi(patient.look_seed + 17), "green")
+	var rig := AvatarRig.new(look["config"])
+	rig.name = "Watcher%d" % patient.id
+	rig.outfit = str(look["outfit"])
+	rig.mood = AvatarConfig.Mood.SHOCKED
+	add_child(rig)
+	var middle := middle_point()
+	var out := Vector3(middle.x - there.x, 0, middle.z - there.z)
+	out = out.normalized() if out.length() > 0.01 else Vector3(0, 0, 1)
+	var side := Vector3(-out.z, 0, out.x)
+	var spot := there + out * 1.6 + side * 0.9
+	spot.x = clampf(spot.x, ROOM.position.x + 0.5, ROOM.end.x - 0.5)
+	spot.z = clampf(spot.z, ROOM.position.y + 0.5, ROOM.end.y - 0.5)
+	rig.position = Vector3(spot.x - position.x, 0, spot.z - position.z)
+	rig.rotation.y = atan2(there.x - spot.x, there.z - spot.z)
+	rig.set_gesture("chest")
+	watchers.append(rig)
+	return rig
+
+
+func remove_watcher(rig: AvatarRig) -> void:
+	watchers.erase(rig)
+	if is_instance_valid(rig):
+		rig.queue_free()
 
 
 ## The patient whose body is under a screen point, or null.

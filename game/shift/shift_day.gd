@@ -76,6 +76,10 @@ static func make(profile: PlayerProfile, day: int, start_minute: int) -> ShiftSi
 	sim.director.flags = profile.flags
 	sim.director.seen = Feelings.seen_moments(profile)
 	sim.director.used = Feelings.seen_extras(profile, day)
+	# The doctor's own code: about one day in four, and the first few each a
+	# different kind (1.32.0, Codes).
+	sim.code_today = 1 if Codes.is_code_day(profile, day) else 0
+	sim.special = Codes.special(profile, day)
 	sim.plan_fates()
 	return sim
 

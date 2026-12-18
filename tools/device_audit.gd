@@ -304,6 +304,7 @@ func _codes() -> void:
 			break
 		ward.update(step)
 	ward.shift.collapse_at = -1
+	ward.shift.special_at = -1
 	for where: String in ["bench", "trolley"]:
 		_where = "code blue from the " + where
 		var patient := ward.shift.make_patient("heart_attack")
@@ -404,6 +405,7 @@ func _runs(day: int) -> void:
 		await process_frame
 		return
 	ward.shift.collapse_at = -1
+	ward.shift.special_at = -1
 	ward.shift.run_chance = 1.0
 	var patient := ward.shift.make_patient("heart_attack")
 	patient.age = 56
@@ -720,6 +722,7 @@ func _faints() -> void:
 			break
 		ward.update(step)
 	ward.shift.collapse_at = -1
+	ward.shift.special_at = -1
 	ward._send("you", ward.player.global_position + Vector3(0, 0, -1.2), Ward.WALK_SPEED)
 	doctor.set_count("fall_day", -1)
 	if ward.place != "casualty" or not ward.start_faint():

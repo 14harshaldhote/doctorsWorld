@@ -97,6 +97,11 @@ var known_what := ""
 var complication := false
 ## Brought by the director after a quiet stretch (stage 26).
 var trouble := false
+## 1.32.0 (Codes): the day's code when it is one of the different ones
+## ("family", "child", "stop", "colleague"), and the minute their heart is
+## due to stop (it waits for the doctor to be in casualty).
+var special := ""
+var special_arrest := -1
 
 
 func full_name() -> String:

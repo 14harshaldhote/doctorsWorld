@@ -738,6 +738,7 @@ static func _into_casualty(ward: Ward) -> void:
 	# Nobody collapses in these shots: each is of its own scene (the code blue
 	# has its own look tool, tools/code_blue_look.gd).
 	ward.shift.collapse_at = -1
+	ward.shift.special_at = -1
 	ward.profile.minutes += 150
 	ward._catch_up()
 	ward._toasts.clear()

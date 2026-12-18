@@ -287,6 +287,11 @@ var code_patient: ShiftPatient
 var cpr_spot: CprSpot
 var _code_in := -1.0
 var _code_survived := false
+## The day's different code (1.32.0, Codes): the talk still to play before
+## the compressions start (the family who won't leave, the form that says
+## stop), and the relative standing by.
+var _code_before := ""
+var _code_watcher: AvatarRig
 ## Things a tired doctor knocks over (stage 29): the chai and the files at
 ## the nurses' station, the tray and the files at casualty's triage desk.
 var spills := Spills.new()
@@ -1320,6 +1325,8 @@ func _talk(key: String, partner: String) -> void:
 		steps = Envelope.steps(profile, key)
 	elif Stakes.is_talk(key):
 		steps = Stakes.steps(profile, key)
+	elif Codes.is_talk(key):
+		steps = Codes.steps(key)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
@@ -1343,6 +1350,10 @@ func _on_talk_finished(_skipped: bool) -> void:
 	var finished := conversation
 	conversation = ""
 	talking_with = ""
+	if Codes.is_talk(finished):
+		_after_code_talk(finished)
+		save_requested.emit()
+		return
 	if feelings != null and feelings.talk_finished(finished):
 		# A colleague's ask (stage 26): they go back to what they were doing.
 		_back_to_walking()
@@ -2692,7 +2703,11 @@ func _on_shift_event(event: Dictionary) -> void:
 			if patient != null:
 				ShiftDay.note_death(profile, patient)
 				Life.grieve(profile, Life.death_grief(bool(event.get("ran", false)), _was_seen(patient), patient.fault))
-				if (_was_seen(patient) or bool(event.get("ran", false))) and _deaths.size() < 2:
+				if patient.special == "stop":
+					# Her family was beside her, and hears it from Priya: no
+					# bad news to break, only the board to update.
+					_queue_toast(text, 2, false)
+				elif (_was_seen(patient) or bool(event.get("ran", false))) and _deaths.size() < 2:
 					_deaths.append({"patient": patient, "text": text})
 				else:
 					_queue_toast(text, 4, true)
@@ -3644,13 +3659,20 @@ func _code_blue(patient: ShiftPatient, text: String) -> void:
 	_code_in = CODE_SETTLE
 	_code_survived = false
 	hud.set_talking(true)
-	# Someone who trusts the doctor comes running (1.29.0).
-	var running := TrustDoors.code_line(profile)
-	if running.is_empty():
-		hud.toast(text)
+	_code_before = Codes.before_talk(patient)
+	var cry := Codes.collapse_line(patient)
+	if not cry.is_empty():
+		# The day's different code (1.32.0): the family is right there.
+		hud.toast("%s\n%s: \"%s\"" % [text, str(patient.company.get("first", "")), cry])
+		Speech.say(cry, str(patient.company.get("voice", "")))
 	else:
-		hud.toast("%s\n%s: \"%s\"" % [text, Life.short_name(str(running[1])), str(running[0])])
-		Speech.say(str(running[0]), str(running[1]))
+		# Someone who trusts the doctor comes running (1.29.0).
+		var running := TrustDoors.code_line(profile)
+		if running.is_empty():
+			hud.toast(text)
+		else:
+			hud.toast("%s\n%s: \"%s\"" % [text, Life.short_name(str(running[1])), str(running[0])])
+			Speech.say(str(running[0]), str(running[1]))
 	Sfx.play(self, "pager", -4.0)
 	Music.cue("emergency")
 	# The body now (at most one is built a call, so another may come first).
@@ -3664,6 +3686,8 @@ func _code_blue(patient: ShiftPatient, text: String) -> void:
 	from_middle.y = 0.0
 	var beside := there + (from_middle.normalized() if from_middle.length() > 0.01 else Vector3(0, 0, 1)) * 0.7
 	_send("you", Vector3(beside.x, CASUALTY_AT.y, beside.z), RUN_SPEED)
+	if not cry.is_empty():
+		_code_watcher = casualty.add_watcher(patient, there)
 
 
 ## While the body falls: the CPR screen once it lies still (or after
@@ -3675,6 +3699,14 @@ func _tick_code(delta: float) -> void:
 	_code_in -= delta
 	var doll := casualty.ragdoll_of(code_patient)
 	if _code_in <= 0.0 or (doll != null and doll.settled() and _code_in < CODE_SETTLE - 1.0):
+		if not _code_before.is_empty():
+			# A word first (1.32.0): the family who won't leave, the form.
+			var key := _code_before
+			_code_before = ""
+			_routes.erase("you")
+			player.moving = 0.0
+			_talk(key, "priya")
+			return
 		_start_cpr()
 
 
@@ -3691,7 +3723,8 @@ func _start_cpr() -> void:
 		cpr_spot.place_at(casualty.middle_point() + Vector3(0, 0.12, 0), Vector3(0, 0, 1))
 	cpr_spot.visible = true
 	var cardiac := patient.condition_id in ["heart_attack", "heart_failure", "hyperkalaemia", "scorpion_sting"]
-	var task := CprTask.new(_case_seed("cpr") + patient.id, patient.doomed, patient.sex() == "f", cardiac)
+	var task := CprTask.new(_case_seed("cpr") + patient.id, patient.doomed, patient.sex() == "f", cardiac,
+		{"child": patient.special == "child", "start": Codes.cpr_start(profile, patient)})
 	active = "cpr"
 	mode = "task"
 	view = CprView.new(task, self)
@@ -3721,7 +3754,7 @@ func _on_code_finished(cpr: CprTask) -> void:
 		profile.add_count("codes_saved", 1)
 	if code_patient != null:
 		Record.note(profile, "code", {"n": code_patient.full_name(), "w": code_patient.condition_id,
-			"s": 1 if cpr.survived else 0, "a": code_patient.age})
+			"s": 1 if cpr.survived else 0, "a": code_patient.age, "g": code_patient.special})
 	var best := profile.record_score(cpr.id, cpr.score())
 	view.show_result("+%d XP%s" % [xp, " · new best" if best else ""])
 	hud.refresh_profile()
@@ -3745,8 +3778,81 @@ func _end_code() -> void:
 	if not _code_survived:
 		senses.shock(SHOCK["code_lost"])
 	Music.cue(_place_music())
+	if patient != null and not patient.special.is_empty() and _code_after(patient, _code_survived):
+		save_requested.emit()
+		return
 	_back_to_walking()
 	save_requested.emit()
+
+
+## The day's different code is over (1.32.0, Codes): it counts as played,
+## the relative says their piece, and the talk after it plays. False when
+## there's nothing to say (the walk carries on).
+func _code_after(patient: ShiftPatient, survived: bool) -> bool:
+	Codes.mark_played(profile, patient.special)
+	match patient.special:
+		"child":
+			profile.set_flag("code_child_saved" if survived else "code_child_lost")
+		"colleague":
+			profile.set_flag("code_kaka_saved" if survived else "code_kaka_lost")
+			if not survived:
+				# Not a stranger: thirty years of trolleys.
+				Life.grieve(profile, 15)
+	var said := Codes.after_line(profile, patient, survived)
+	if not said.is_empty():
+		hud.toast("%s: \"%s\"" % [str(patient.company.get("first", "")), said], LobbyHud.reading_time(said))
+		Speech.say(said, str(patient.company.get("voice", "")))
+	var key := Codes.after_talk(profile, patient, survived)
+	if key.is_empty():
+		_clear_watcher()
+		return false
+	_talk(key, "grace" if patient.special == "colleague" and not survived else "priya")
+	return true
+
+
+## The relative goes back to the benches (or home) once it's over.
+func _clear_watcher() -> void:
+	if _code_watcher != null and is_instance_valid(_code_watcher):
+		casualty.remove_watcher(_code_watcher)
+	_code_watcher = null
+
+
+## A talk round the day's different code has finished: before it, the
+## compressions start (or, for a form kept, they never do); after it, back
+## to casualty.
+func _after_code_talk(key: String) -> void:
+	if key.ends_with("_before") or key.contains("_before_"):
+		if code_patient == null:
+			_back_to_walking()
+			return
+		if code_patient.special == "family" and profile.has_flag("code_family_out"):
+			# Priya takes them out, gently.
+			_clear_watcher()
+		if code_patient.special == "stop" and Codes.kept(profile):
+			_let_go()
+			return
+		_start_cpr()
+		return
+	_clear_watcher()
+	_back_to_walking()
+
+
+## A signed form said no CPR, and the doctor kept it (1.32.0): nobody
+## pushes on her chest. Her family sits with her; she goes quietly.
+func _let_go() -> void:
+	var patient := code_patient
+	code_patient = null
+	_code_survived = false
+	profile.add_count("codes_allowed", 1)
+	Record.note(profile, "code", {"n": patient.full_name(), "w": patient.condition_id, "s": 0, "a": patient.age,
+		"g": "stop", "x": "kept"})
+	if shift != null:
+		for event in shift.resolve_arrest(patient, false, "allowed"):
+			_on_shift_event(event)
+		casualty.sync(shift, 0.0, [player])
+	Music.cue(_place_music())
+	if not _code_after(patient, false):
+		_back_to_walking()
 
 
 ## No porter free: the doctor pushes the patient up to the lift themselves

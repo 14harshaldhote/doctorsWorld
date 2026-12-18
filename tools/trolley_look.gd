@@ -76,6 +76,7 @@ func _process(delta: float) -> bool:
 		"to_casualty":
 			if _ward.place == "casualty":
 				_ward.shift.collapse_at = -1
+				_ward.shift.special_at = -1
 				_ward.shift.run_chance = 1.0
 				_patient = _ward.shift.make_patient("heart_attack")
 				_patient.age = 56

@@ -684,11 +684,19 @@
 		"who": "iyer"
 	},
 	{
+		"text": "A little deeper. A third of the chest.",
+		"who": "priya"
+	},
+	{
 		"text": "Adrenaline in. Bit early for a shockable heart, but in.",
 		"who": "priya"
 	},
 	{
 		"text": "Adrenaline in. One milligram.",
+		"who": "priya"
+	},
+	{
+		"text": "Adrenaline in. Ten micrograms a kilo. I've done the maths twice.",
 		"who": "priya"
 	},
 	{
@@ -748,6 +756,10 @@
 		"who": "priya"
 	},
 	{
+		"text": "Fifteen. Two breaths.",
+		"who": "priya"
+	},
+	{
 		"text": "Flat line. Asystole. Not shockable.",
 		"who": "priya"
 	},
@@ -765,6 +777,14 @@
 	},
 	{
 		"text": "He's down! No pulse I can feel. Doctor, you're running this.",
+		"who": "priya"
+	},
+	{
+		"text": "He's down. No pulse. Doctor, it's Ganpat-kaka. Please.",
+		"who": "priya"
+	},
+	{
+		"text": "He's down. No pulse. The family's right here, Doctor. You're running this.",
 		"who": "priya"
 	},
 	{
@@ -792,6 +812,10 @@
 		"who": "priya"
 	},
 	{
+		"text": "No pulse. Starting compressions. Because you said so.",
+		"who": "priya"
+	},
+	{
 		"text": "No response. Nothing.",
 		"who": "priya"
 	},
@@ -804,6 +828,14 @@
 		"who": "priya"
 	},
 	{
+		"text": "Not breathing. No pulse. Doctor, start. Fifteen and two, one hand.",
+		"who": "priya"
+	},
+	{
+		"text": "One hand, middle of the chest. A third of the way down. Fast.",
+		"who": "priya"
+	},
+	{
 		"text": "One more round, then.",
 		"who": "priya"
 	},
@@ -813,6 +845,10 @@
 	},
 	{
 		"text": "She's down! No pulse I can feel. Doctor, you're running this.",
+		"who": "priya"
+	},
+	{
+		"text": "She's down. No pulse. The family's right here, Doctor. You're running this.",
 		"who": "priya"
 	},
 	{
@@ -897,6 +933,10 @@
 	},
 	{
 		"text": "Too deep. Ease off a little.",
+		"who": "priya"
+	},
+	{
+		"text": "Too deep. Small chest, Doctor. Ease off.",
 		"who": "priya"
 	},
 	{
