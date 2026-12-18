@@ -212,7 +212,7 @@ static func _evening(profile: PlayerProfile, day: int, summary: Dictionary) -> A
 	if "call" in did:
 		_add(lines, pick(profile, "call", {}))
 	else:
-		var away := Life.days_without_home(profile, day + 1)
+		var away := Life.days_without_home(profile, day)
 		if away >= 3:
 			_add(lines, pick(profile, "no_call", {"days": away}))
 	if lines.size() < 2:
