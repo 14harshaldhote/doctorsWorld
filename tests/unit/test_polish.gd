@@ -136,6 +136,31 @@ func test_settings_from_the_title_screen_apply_at_once_and_save() -> void:
 	expect(saved.reduce_motion and saved.colour_safe)
 
 
+func test_quick_talk_moves_on_in_one_tap_but_never_past_the_replies() -> void:
+	var settings := _fresh_settings()
+	expect(not settings.quick_talk, "quick talk starts off")
+	var talk := add_node(ConversationUi.new()) as ConversationUi
+	var moved := [0]
+	talk.advanced.connect(func() -> void: moved[0] += 1)
+	talk.show_line("Priya", "Bed four wants you, and so does bed nine. Pick one.")
+	talk.tap()
+	expect_equal(moved[0], 0, "off: the first tap only finishes the sentence")
+	talk.tap()
+	expect_equal(moved[0], 1, "and the second moves on")
+	var panel := add_node(SettingsPanel.new()) as SettingsPanel
+	panel.pick("quick_talk", 1)
+	expect(settings.quick_talk, "the setting turns it on")
+	talk.show_line("Priya", "Bed four wants you, and so does bed nine. Pick one.")
+	talk.tap()
+	expect_equal(moved[0], 2, "on: one tap, mid-sentence, goes straight on")
+	talk.show_line("Priya", "Which one, doctor?")
+	talk.show_choices([{"text": "Bed four"}, {"text": "Bed nine"}])
+	talk.tap()
+	expect_equal(moved[0], 2, "a tap never skips the replies")
+	expect_equal(settings.save_to(PATH), OK)
+	expect(GameSettings.load_from(PATH).quick_talk, "and it survives a restart")
+
+
 func test_settings_from_the_pause_menu_keep_the_sound_switch_in_step() -> void:
 	_fresh_settings()
 	var profile := PlayerProfile.new()

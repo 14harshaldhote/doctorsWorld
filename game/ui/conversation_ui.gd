@@ -602,6 +602,9 @@ func tap() -> void:
 		return
 	if _typing:
 		finish_typing()
+		# Quick talk (settings): the same tap goes on to the next line.
+		if GameSettings.current.quick_talk and not _line.is_empty() and not _choosing:
+			advanced.emit()
 	elif not _line.is_empty() or mode == Mode.CINEMA:
 		advanced.emit()
 

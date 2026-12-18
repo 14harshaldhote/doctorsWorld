@@ -127,6 +127,8 @@ func _ready() -> void:
 	right.add_child(_choice_row("read_aloud", "Read lines aloud", ["Off"] + Speech.SPEED_NAMES,
 		settings.speech_speed + 1 if settings.read_aloud else 0,
 		"Everyone you meet says their lines out loud. Your own doctor's words are only shown."))
+	right.add_child(_choice_row("quick_talk", "Quick talk", ["Off", "On"], 1 if settings.quick_talk else 0,
+		"One tap goes straight to the next line, even mid-sentence."))
 	right.add_child(_section("Comfort"))
 	right.add_child(_choice_row("reduce_motion", "Reduce motion", ["Off", "On"], 1 if settings.reduce_motion else 0,
 		"Cuts instead of camera sweeps, and no bouncing."))
@@ -208,6 +210,8 @@ func _on_choice(key: String, index: int) -> void:
 			settings.reduce_motion = index == 1
 		"colour_safe":
 			settings.colour_safe = index == 1
+		"quick_talk":
+			settings.quick_talk = index == 1
 		"graphics":
 			settings.graphics = GameSettings.GRAPHICS[index]
 		"read_aloud":
