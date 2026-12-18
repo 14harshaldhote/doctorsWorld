@@ -10,7 +10,7 @@ const FOLDER := "res://story"
 ## Story files that hold rules and data, not conversations.
 const RULE_BOOKS := ["cast.json", "phone.json", "patients.json", "mistakes.json", "feelings.json", "songs.json", "arcs.json",
 	"life.json", "nights.json", "after_hours.json", "physics.json", "diary.json", "corridor.json", "triggered.json", "review.json",
-	"firsts.json", "envelope.json", "doors.json", "stakes.json", "ward_group.json", "confessions.json", "night_calls.json"]
+	"firsts.json", "envelope.json", "doors.json", "stakes.json", "ward_group.json", "confessions.json", "night_calls.json", "invitations.json"]
 
 static var _cache := {}
 

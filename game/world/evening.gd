@@ -74,6 +74,8 @@ var _had_after := false
 ## Tonight's feed in bed, still to scroll (newest first), and how far.
 var _feed_queue: Array = []
 var _scrolled := 0
+## Who asked the doctor along tonight (Invitations.today), else {}.
+var invited := {}
 
 var camera: FitCamera
 var ui: ConversationUi
@@ -147,6 +149,7 @@ func _ready() -> void:
 	party = Life.party_on(profile, day)
 	minutes = Life.start_minutes(_left_at)
 	staff = Life.staff_tonight(profile, day)
+	invited = Invitations.today(profile, day)
 	_go("canteen")
 	Music.cue("night")
 	overlay.fade("clear", 0.7)
@@ -250,6 +253,12 @@ func rows() -> Array[Dictionary]:
 			var line := CricketNights.row(CricketNights.bowler(profile, day))
 			row["title"] = str(line["title"])
 			row["sub"] = str(line["sub"])
+			if str(invited.get("kind", "")) == "cricket":
+				row["sub"] = "%s asked you to play" % Life.short_name(str(invited["from"]))
+				row["highlight"] = true
+		elif id == "canteen" and str(invited.get("kind", "")) == "chai" and str(invited["who"]) in chai_staff():
+			row["sub"] = "%s asked you over. Chai and the gossip" % Life.short_name(str(invited["who"]))
+			row["highlight"] = true
 		elif id == "more":
 			row["sub"] = "%d new on the feed. Fifteen minutes each" % _feed_queue.size()
 			row["highlight"] = true
@@ -435,7 +444,10 @@ func _start_chai() -> void:
 		var tip := Life.tip_for(who, day + 1)
 		if tip.has("line"):
 			then.append(tip["line"])
-		options.append({"tone": Life.short_name(who), "text": "Sit with %s." % Life.short_name(who), "then": then})
+		var asked := ""
+		if str(invited.get("kind", "")) == "chai" and str(invited.get("who", "")) == who:
+			asked = " She asked." if str(StoryBook.cast().get(who, {}).get("gender", "")) == "female" else " He asked."
+		options.append({"tone": Life.short_name(who), "text": "Sit with %s.%s" % [Life.short_name(who), asked], "then": then})
 	if options.size() == 1:
 		steps.append_array(options[0]["then"])
 	elif not options.is_empty():
@@ -999,6 +1011,9 @@ func _end_night_call() -> void:
 
 
 func _close_night(bed: int, had_food: bool, woken: int) -> void:
+	if not invited.is_empty():
+		var went := done.has("cricket") if str(invited["kind"]) == "cricket" else chai_with == str(invited["who"])
+		Invitations.close(profile, day, went)
 	Life.go_to_bed(profile, day, bed, had_food, done.keys(), woken)
 	var lost := profile.count(Life.LOST)
 	var hours := maxf(0.0, Life.sleep_hours(bed, had_food) - float(lost) / 60.0)

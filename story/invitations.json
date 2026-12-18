@@ -1,0 +1,129 @@
+{
+	"_about": "Evening invitations (1.31.0, Invitations): on a day with an evening, somebody texts in the afternoon to ask the doctor along, to chai with someone on late who still has something to talk about, or to car-park cricket on a cricket night. The evening's list shows who asked. Going earns a little trust; not going costs a little, and they text about it that night. Every text once a career; once a person's run out, they stop asking.",
+	"chai": {
+		"priya": [
+			"Chai after? Canteen. Mani's made samosas that remember the morning.",
+			"Canteen tonight? I need to complain about bed 2 to someone with a medical degree."
+		],
+		"tom": [
+			"Chai at the canteen tonight? I'll tell you what Dr. Sethi said in theatre. You won't believe it. I barely do.",
+			"Canteen after shift? I owe you a chai. Technically I owe everyone a chai. You're first."
+		],
+		"grace": [
+			"Come to the canteen after. Sit down for ten minutes. That is an instruction, Doctor.",
+			"Chai tonight. Mani is keeping my usual table. Don't make me sit alone, people will think I'm approachable."
+		],
+		"khan": [
+			"Free for chai later? Casualty was a zoo. I need a witness.",
+			"Canteen at eight? I'm buying. Don't get used to it."
+		],
+		"sethi": [
+			"Chai. Canteen. Eight. I have opinions about your sutures, all of them kind.",
+			"Canteen later? I'll bring the radio. Mani hates my music, which is the point."
+		],
+		"zoya": [
+			"Chai after shift? I have questions. Lots. I've numbered them.",
+			"Can I buy you chai tonight? I want to say thank you without it being weird. It will be weird."
+		],
+		"iyer": [
+			"Canteen at eight, if you're free. Bring your questions. Leave your excuses. M. Iyer",
+			"I'll be in the canteen after rounds. The chai is terrible. The company is better. M. Iyer"
+		],
+		"saxena": [
+			"Chai later? The board meeting left me needing a beverage and a human.",
+			"Canteen tonight? I'll tell you what the trustees really said. Off the record. Very off."
+		]
+	},
+	"cricket": {
+		"tom": [
+			[
+				"tom",
+				"Car park, eight o'clock. Tennis ball, dustbin wicket. I'm bowling. Bring your ego, I'll return it broken."
+			],
+			[
+				"tom",
+				"Cricket tonight. I've been practising my run-up in theatre. Dr. Sethi has noticed."
+			],
+			[
+				"tom",
+				"Car park cricket at eight. Losers buy chai. You'll be buying chai."
+			]
+		],
+		"bablu": [
+			[
+				"tom",
+				"Bablu's bowling tonight. Come and get humiliated by a porter. Car park, eight."
+			],
+			[
+				"tom",
+				"Cricket at eight. Bablu says he has a new spin ball. It's the same ball. He's very confident."
+			],
+			[
+				"tom",
+				"Car park, eight. Bablu wants revenge for last time. Or for the time before. He keeps a list."
+			]
+		],
+		"varun": [
+			[
+				"varun",
+				"Heard Riverside plays cricket in a car park. Coming over at eight. Bring a real bat if you have one."
+			],
+			[
+				"varun",
+				"Car park cricket tonight? I'm bowling. I'll film it. For the reel. Obviously."
+			],
+			[
+				"varun",
+				"Eight o'clock, your car park. I've been to the nets. Twice. You've been warned."
+			]
+		]
+	},
+	"missed": {
+		"chai": {
+			"priya": [
+				"Waited at the canteen. Ate your samosa. No regrets.",
+				"Mani asked where you were. I said saving lives. He said 'or sleeping'. He's not wrong."
+			],
+			"tom": [
+				"Canteen was lonely. I told Mani the story instead. He laughed at the wrong part.",
+				"No chai? Fine. I'll tell you the story tomorrow. It'll be longer."
+			],
+			"grace": [
+				"I sat for ten minutes. You did not. We will discuss it.",
+				"Your chair at the canteen was empty. Mani asked if you've left us. I said not yet."
+			],
+			"khan": [
+				"Canteen without you. The zoo story was wasted on Mani.",
+				"You missed the chai. Casualty didn't miss you. It never does."
+			],
+			"sethi": [
+				"Played my music to an empty table. Mani called it a mercy.",
+				"No show at the canteen. Your sutures and I will talk tomorrow."
+			],
+			"zoya": [
+				"Okay, no chai. Totally fine. I'll ask my numbered questions on rounds. All forty.",
+				"I waited twenty minutes. Then Mani gave me a free samosa out of pity. Win, I guess."
+			],
+			"iyer": [
+				"The canteen was quiet. I read a journal. It was better company than I'd hoped. M. Iyer",
+				"You weren't at the canteen. I assume you were sleeping. Good. M. Iyer"
+			],
+			"saxena": [
+				"Off the record stays off the record, then. Your loss.",
+				"The trustee story will keep. Trustees always do."
+			]
+		},
+		"cricket": {
+			"tom": [
+				"We played without you. Bablu took a wicket off a dustbin. He's unbearable now.",
+				"No show for cricket? The ward boys say you're scared. I said tired. They said same thing.",
+				"Cricket happened. You didn't. I've written it in the rota book."
+			],
+			"varun": [
+				"Drove all the way over. You'd gone to bed. Posted the reel anyway. You're in it, as an empty chair.",
+				"No cricket? Classic Riverside. CarePlus would never.",
+				"I bowled to your ward boys instead. They were better than you. Don't tell them I said that."
+			]
+		}
+	}
+}

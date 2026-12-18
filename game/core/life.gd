@@ -361,6 +361,8 @@ static func morning(profile: PlayerProfile) -> Array[String]:
 	var call_back := NightCalls.morning(profile)
 	if not call_back.is_empty():
 		lines.append(call_back)
+	# Somebody will text this afternoon to ask the doctor along tonight.
+	Invitations.write(profile, profile.day)
 	return lines
 
 

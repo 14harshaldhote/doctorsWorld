@@ -417,3 +417,68 @@ func test_scrolling_in_bed_reads_the_real_feed_one_more_at_a_time_and_never_twic
 	later.minutes = evening.minutes
 	for post: Dictionary in later._new_posts():
 		expect(str(post["text"]) != first, "a post scrolled past isn't new again")
+
+
+# --- Evening invitations ---------------------------------------------------------------
+
+## The first day from a day with an invitation to chai.
+func _chai_day(doctor: PlayerProfile, from: int) -> int:
+	var day := from
+	while day < 200:
+		doctor.day = day
+		Invitations.write(doctor, day)
+		if str(Invitations.today(doctor, day).get("kind", "")) == "chai" and AfterHours.tonight(doctor, day).is_empty() \
+				and NightCalls.tonight(doctor, day).is_empty():
+			return day
+		day += 1
+	return -1
+
+
+func test_every_invitation_text_is_whole_and_once() -> void:
+	var seen := {}
+	var data := Invitations.book()
+	for who: String in data["chai"]:
+		expect(PhoneBook.contacts().has(who), "%s is on the phone" % who)
+		expect(((data["missed"]["chai"] as Dictionary).get(who, []) as Array).size() >= (data["chai"][who] as Array).size(),
+			"%s has a text for each chai missed" % who)
+		for text: String in data["chai"][who]:
+			expect(_plain(text) and not seen.has(text), "once: %s" % text)
+			seen[text] = true
+	for bowler: String in data["cricket"]:
+		expect(bowler in CricketNights.BOWLERS, "%s bowls" % bowler)
+		for line: Array in data["cricket"][bowler]:
+			expect(PhoneBook.contacts().has(str(line[0])), "%s sends it" % line[0])
+			expect(((data["missed"]["cricket"] as Dictionary).get(str(line[0]), []) as Array).size() > 0, "and can text after")
+			expect(_plain(str(line[1])) and not seen.has(str(line[1])), "once: %s" % line[1])
+			seen[str(line[1])] = true
+	for kind: String in data["missed"]:
+		for who: String in data["missed"][kind]:
+			for text: String in data["missed"][kind][who]:
+				expect(_plain(text) and not seen.has(text), "once: %s" % text)
+				seen[text] = true
+
+
+func test_an_invitation_arrives_in_the_afternoon_and_the_evening_says_who_asked() -> void:
+	var doctor := _night_doctor()
+	var day := _chai_day(doctor, 5)
+	expect(day > 0, "a chai invitation comes (Day %d)" % day)
+	var asked := Invitations.today(doctor, day)
+	doctor.day = day
+	doctor.minutes = 18 * 60
+	PhoneBook.forget()
+	var texts := PhoneBook.items(doctor).filter(func(item: Dictionary) -> bool: return item["id"] == "inv_%d" % day)
+	expect_equal(texts.size(), 1, "a text from %s" % asked["who"])
+	expect(PhoneBook.has_arrived(doctor, texts[0]), "by the end of the afternoon")
+	doctor.day = day + 1
+	var trust := doctor.trust(str(asked["who"]), 50)
+	var evening := add_node(Evening.new(doctor, day, 18 * 60 + 40)) as Evening
+	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+	var canteen: Dictionary = evening.rows().filter(func(row: Dictionary) -> bool: return row["id"] == "canteen")[0]
+	expect(bool(canteen["highlight"]) and str(canteen["sub"]).contains(Life.short_name(str(asked["who"]))),
+		"the canteen says who asked: %s" % canteen["sub"])
+	evening.choose("bed")
+	expect(evening.play_until(func() -> bool: return evening.is_done(), 0), "straight to bed instead")
+	expect(doctor.trust(str(asked["who"]), 50) < trust, "a little trust lost")
+	PhoneBook.forget()
+	var back := PhoneBook.items(doctor).filter(func(item: Dictionary) -> bool: return item["id"] == "inv_%d_missed" % day)
+	expect_equal(back.size(), 1, "and %s texts about it that night" % asked["who"])

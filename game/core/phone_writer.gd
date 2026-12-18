@@ -174,6 +174,7 @@ static func items(profile: PlayerProfile) -> Array:
 	# The Ward 4 group and the gossip page, from the doctor's days (1.31.0).
 	found.append_array(WardGroup.items(profile, first, profile.day))
 	found.append_array(Confessions.items(profile, first, profile.day))
+	found.append_array(Invitations.items(profile, first, profile.day))
 	return found
 
 
