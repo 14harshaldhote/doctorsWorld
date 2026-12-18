@@ -44,6 +44,8 @@ var trolleys: Array[WardBed] = []
 ## (a drip stand parked between the middle cubicles).
 var floor_props: Array[LooseProp] = []
 var nurse: AvatarRig
+## Seconds left on the nurse's wave (someone looks worse).
+var _wave_left := 0.0
 ## Patient id -> {"rig", "patient", "seat", "route", "state"}: the bodies on
 ## show. state is how the body was last placed ("seat", "walk_seat" (on
 ## the way in from the door), "walk_in" (to a cubicle), "lying", "walk_out").
@@ -271,7 +273,21 @@ func rigs_built() -> int:
 ## Brings the bodies in line with the shift. `everyone` is whoever else is
 ## on this floor (the doctor), for walking round them. At most one body is
 ## built each call.
+## The triage nurse waves the doctor over, for a couple of seconds.
+func wave_over() -> void:
+	if nurse == null:
+		return
+	nurse.set_gesture("wave")
+	nurse.mood = AvatarConfig.Mood.WORRIED
+	_wave_left = 2.4
+
+
 func sync(sim: ShiftSim, delta: float, everyone: Array = []) -> void:
+	if _wave_left > 0.0:
+		_wave_left -= delta
+		if _wave_left <= 0.0 and nurse != null:
+			nurse.set_gesture("")
+			nurse.mood = AvatarConfig.Mood.FOCUSED
 	if sim == null:
 		return
 	var walkers := everyone.duplicate()

@@ -1997,6 +1997,18 @@
 "Cricket. Wicketkeeper. That's why I thought it was a ball in the stomach. It wasn't.": {
 "style": "dry"
 },
+"Cubicle four, now please! He's going downhill fast!": {
+"style": "lively"
+},
+"Cubicle four, now please! She's going downhill fast!": {
+"style": "lively"
+},
+"Cubicle two, Doctor! Her numbers are dropping!": {
+"style": "lively"
+},
+"Cubicle two, Doctor! His numbers are dropping!": {
+"style": "lively"
+},
 "Cultures, antibiotics, fluids, inside the hour. I'm setting a timer on my phone called sepsis. My mother will see it and call me.": {
 "style": "warm"
 },
@@ -2137,6 +2149,12 @@
 "Doctor! Ritika Bajaj, Velora Pharma. Three weeks I've been trying to see you. Your Sister Grace is very protective. She threw a calendar at me.": {
 "style": "lively"
 },
+"Doctor! Three! He doesn't look right at all!": {
+"style": "lively"
+},
+"Doctor! Three! She doesn't look right at all!": {
+"style": "lively"
+},
 "Doctor! When something becomes a weapon, the talking is over. Out, calmly, and call one one two.": {
 "style": "lively"
 },
@@ -2160,6 +2178,12 @@
 },
 "Doctor, clear fluids are two hours. Milk, chai and food are six. Count from what he had, not from what he wishes he hadn't.": {
 "style": "dry"
+},
+"Doctor, cubicle one! He's gone grey and sweaty!": {
+"style": "lively"
+},
+"Doctor, cubicle one! She's gone grey and sweaty!": {
+"style": "lively"
 },
 "Doctor, doctor, eleven missed calls from your mum. Pick up. She's found a rishta.": {
 "style": "lively"
@@ -2196,6 +2220,12 @@
 },
 "Doctor, not everyone on that list can give. Check the group, the limits, and the small print: drinks, tattoos, tablets.": {
 "style": "dry"
+},
+"Doctor, on the bench! That lady's getting worse!": {
+"style": "lively"
+},
+"Doctor, on the bench! That man's getting worse!": {
+"style": "lively"
 },
 "Doctor, read it again. Drooping and trouble swallowing is the nerves. Bleeding, and blood that won't clot, is the blood.": {
 "style": "lively"
@@ -2706,6 +2736,12 @@
 "Eight hours. Wonderful. Somebody please tell the hospital.": {
 "style": "mock"
 },
+"Eight in a row, Doctor. Stop now and retire a legend.": {
+"style": "lively"
+},
+"Eight in a row. Unreal.": {
+"style": "plain"
+},
 "Eight months ago you spoke up for four beds. And you've kept speaking up. That's rarer than good hands.": {
 "style": "soft"
 },
@@ -2734,8 +2770,23 @@
 "Eight patients, four of you, and Ananya is a student. I'll read it when you sign, not before. Then I'm on the gate with a placard.": {
 "style": "dry"
 },
+"Eight right calls. Somewhere, Dr. Iyer just felt a disturbance.": {
+"style": "lively"
+},
+"Eight right. Five years I've worked here. That's new.": {
+"style": "lively"
+},
+"Eight straight! Okay, now I'm worried something's going to go wrong.": {
+"style": "lively"
+},
+"Eight! Eight in a row! I'm telling everyone. Even people who don't care.": {
+"style": "lively"
+},
 "Eight, and more coming. Quiet ones first, Chief. The screaming ones are breathing.": {
 "style": "dry"
+},
+"Eight. The registers think it's a mistake. It isn't. I checked.": {
+"style": "lively"
 },
 "Eighteen hours. I typed murder trials for twenty-eight years, and I've never done anything as bad as those eighteen hours.": {
 "style": "soft"
@@ -3180,6 +3231,12 @@
 "Five hundred in the fund. That's two weeks of tablets for somebody. You turned a bribe into a donation. Very sneaky. I approve.": {
 "style": "dry"
 },
+"Five in a row! Should I call the newspaper, or will you?": {
+"style": "mock"
+},
+"Five in a row. Keep going.": {
+"style": "plain"
+},
 "Five minutes is a lot of grandson. I'll talk fast.": {
 "style": "dry"
 },
@@ -3192,11 +3249,23 @@
 "Five minutes. I'm counting. I count drips all night, Doctor. I can count you.": {
 "style": "mock"
 },
+"Five right calls. I'm putting the kettle on in your honour. Later. Much later.": {
+"style": "mock"
+},
+"Five right. The waiting room has stopped glaring. Mostly.": {
+"style": "mock"
+},
 "Five stitches and a dedication. You're the first doctor in this hospital with a theme song.": {
+"style": "mock"
+},
+"Five straight. Varun would put this on a reel with music.": {
 "style": "mock"
 },
 "Five to six centimetres, a hundred to a hundred and twenty. Full recoil. I've been doing a hundred and forty. Out of fear.": {
 "style": "lively"
+},
+"Five! At this rate we'll be empty by dinner. We won't. But imagine.": {
+"style": "mock"
 },
 "Five. He'll phone again. He thinks if he phones enough, things happen faster. Like his father.": {
 "style": "dry"
@@ -9344,6 +9413,9 @@
 "That's every single one. Even scorpion bite. Who studies scorpion bite? Teach me how you remember things.": {
 "style": "lively"
 },
+"That's five. Sister Grace is going to hear about this from me, personally.": {
+"style": "mock"
+},
 "That's how I know it's love. I've seen her say no to surgeons. It's beautiful. It's terrifying.": {
 "style": "lively"
 },
@@ -9459,6 +9531,9 @@
 },
 "That's the wrong answer. Say it again.": {
 "style": "lively"
+},
+"That's three. Keep that face. Whatever you're doing with your face, keep it.": {
+"style": "dry"
 },
 "That's what I tell myself. Great things. Also reels. Mostly reels.": {
 "style": "dry"
@@ -10683,6 +10758,15 @@
 "Three days. Today my son says I'm talking nonsense. I'm not.": {
 "style": "dry"
 },
+"Three for three. Who are you and what did you do with our doctor?": {
+"style": "dry"
+},
+"Three in a row! Write it down, it may never happen again.": {
+"style": "dry"
+},
+"Three in a row. Nice.": {
+"style": "plain"
+},
 "Three in the morning and we're racing a trolley. My mother thinks I have a desk job. Go!": {
 "style": "tired"
 },
@@ -10724,6 +10808,15 @@
 },
 "Three ribs, and she still went. She signed that form so this wouldn't happen. Now I get to explain to her son why it did.": {
 "style": "tired"
+},
+"Three right calls, back to back. Even Bablu looked up from his chai.": {
+"style": "dry"
+},
+"Three right in a row. Don't get cocky, Doctor. Casualty can smell it.": {
+"style": "dry"
+},
+"Three right. The board's actually moving. I'm scared.": {
+"style": "dry"
 },
 "Three short nights. You're reading with your eyes open and your brain closed. Twenty minutes in the doctors' room. Go.": {
 "style": "dry"

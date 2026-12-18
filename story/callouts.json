@@ -1,0 +1,139 @@
+{
+	"_about": "Priya's spoken call-outs in casualty (1.32, game/world/ward.gd): who looks worse, by cubicle and by he or she (call-outs, so they may come again), and the rush-hour streak of right calls in a row (told once each, then the short call-out).",
+	"worse": {
+		"c1_m": {
+			"say": "priya",
+			"text": "Doctor, cubicle one! He's gone grey and sweaty!"
+		},
+		"c1_f": {
+			"say": "priya",
+			"text": "Doctor, cubicle one! She's gone grey and sweaty!"
+		},
+		"c2_m": {
+			"say": "priya",
+			"text": "Cubicle two, Doctor! His numbers are dropping!"
+		},
+		"c2_f": {
+			"say": "priya",
+			"text": "Cubicle two, Doctor! Her numbers are dropping!"
+		},
+		"c3_m": {
+			"say": "priya",
+			"text": "Doctor! Three! He doesn't look right at all!"
+		},
+		"c3_f": {
+			"say": "priya",
+			"text": "Doctor! Three! She doesn't look right at all!"
+		},
+		"c4_m": {
+			"say": "priya",
+			"text": "Cubicle four, now please! He's going downhill fast!"
+		},
+		"c4_f": {
+			"say": "priya",
+			"text": "Cubicle four, now please! She's going downhill fast!"
+		},
+		"bench_m": {
+			"say": "priya",
+			"text": "Doctor, on the bench! That man's getting worse!"
+		},
+		"bench_f": {
+			"say": "priya",
+			"text": "Doctor, on the bench! That lady's getting worse!"
+		}
+	},
+	"streak": {
+		"3": [
+			{
+				"say": "priya",
+				"text": "Three right in a row. Don't get cocky, Doctor. Casualty can smell it."
+			},
+			{
+				"say": "priya",
+				"text": "Three in a row! Write it down, it may never happen again."
+			},
+			{
+				"say": "priya",
+				"text": "Three right. The board's actually moving. I'm scared."
+			},
+			{
+				"say": "priya",
+				"text": "Three for three. Who are you and what did you do with our doctor?"
+			},
+			{
+				"say": "priya",
+				"text": "That's three. Keep that face. Whatever you're doing with your face, keep it."
+			},
+			{
+				"say": "priya",
+				"text": "Three right calls, back to back. Even Bablu looked up from his chai."
+			}
+		],
+		"5": [
+			{
+				"say": "priya",
+				"text": "Five in a row! Should I call the newspaper, or will you?"
+			},
+			{
+				"say": "priya",
+				"text": "Five right. The waiting room has stopped glaring. Mostly."
+			},
+			{
+				"say": "priya",
+				"text": "Five! At this rate we'll be empty by dinner. We won't. But imagine."
+			},
+			{
+				"say": "priya",
+				"text": "Five straight. Varun would put this on a reel with music."
+			},
+			{
+				"say": "priya",
+				"text": "That's five. Sister Grace is going to hear about this from me, personally."
+			},
+			{
+				"say": "priya",
+				"text": "Five right calls. I'm putting the kettle on in your honour. Later. Much later."
+			}
+		],
+		"8": [
+			{
+				"say": "priya",
+				"text": "Eight! Eight in a row! I'm telling everyone. Even people who don't care."
+			},
+			{
+				"say": "priya",
+				"text": "Eight right. Five years I've worked here. That's new."
+			},
+			{
+				"say": "priya",
+				"text": "Eight in a row, Doctor. Stop now and retire a legend."
+			},
+			{
+				"say": "priya",
+				"text": "Eight. The registers think it's a mistake. It isn't. I checked."
+			},
+			{
+				"say": "priya",
+				"text": "Eight right calls. Somewhere, Dr. Iyer just felt a disturbance."
+			},
+			{
+				"say": "priya",
+				"text": "Eight straight! Okay, now I'm worried something's going to go wrong."
+			}
+		]
+	},
+	"streak_short": {
+		"3": {
+			"say": "priya",
+			"text": "Three in a row. Nice."
+		},
+		"5": {
+			"say": "priya",
+			"text": "Five in a row. Keep going."
+		},
+		"8": {
+			"say": "priya",
+			"text": "Eight in a row. Unreal."
+		}
+	}
+}

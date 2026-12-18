@@ -258,6 +258,9 @@ var heading := ""
 ## Story beats reached late today, and casualty's XP today.
 var late_beats := 0
 var casualty_xp := 0
+## Right calls in a row in casualty today, and the minute of the last (1.32).
+var _streak := 0
+var _streak_at := -9999
 ## The patient's answer being read aloud (Speech's line number), or 0.
 var _answer_line := 0
 ## Deaths today waiting for the family scene: [{patient, text}].
@@ -2683,7 +2686,10 @@ func _on_shift_event(event: Dictionary) -> void:
 				if not here:
 					_queue_notice("result", patient, text, 2, false)
 		"worse":
-			_queue_notice("worse", patient, text, 3, true)
+			if here and patient != null and casualty.rig_of(patient) != null:
+				_show_worse(patient)
+			else:
+				_queue_notice("worse", patient, text, 3, true)
 		"crashed":
 			_queue_toast(text, 4, true)
 		"arrest":
@@ -2701,6 +2707,7 @@ func _on_shift_event(event: Dictionary) -> void:
 			# (two at most: a long jump of the clock can't stack a queue of
 			# grief); someone nobody got to is a page.
 			if patient != null:
+				_streak = 0
 				ShiftDay.note_death(profile, patient)
 				Life.grieve(profile, Life.death_grief(bool(event.get("ran", false)), _was_seen(patient), patient.fault))
 				if patient.special == "stop":
@@ -3967,7 +3974,9 @@ static func cubicle_tag(cubicle: int, patient: ShiftPatient) -> String:
 	if patient == null:
 		return ""
 	var text := "%d · %s" % [cubicle + 1, patient.called()]
-	if patient.unread > 0:
+	if patient.paged.has("worse") and not patient.decided():
+		text += " · looks worse"
+	elif patient.unread > 0:
 		text += " · results back"
 	return text
 
@@ -4258,6 +4267,7 @@ func _on_panel(kind: String, value: String) -> void:
 				return
 			casualty.held = seeing.id
 			var xp := ShiftDay.record(profile, result, seeing)
+			_note_call(bool(result["right"]))
 			casualty_xp += xp
 			hud.refresh_profile()
 			Sfx.play(self, "chime" if bool(result["right"]) else "buzz", -6.0)
@@ -4274,6 +4284,67 @@ func _on_panel(kind: String, value: String) -> void:
 				_start_run(due, _run_going)
 			else:
 				_back_to_walking()
+
+
+## Someone in casualty looks worse (1.32): shown, not told. They slump and
+## go quiet, the monitor complains, the triage nurse waves the doctor over,
+## and Priya calls the cubicle out loud (story/callouts.json). Their name
+## tag says so until they're decided.
+func _show_worse(patient: ShiftPatient) -> void:
+	var rig := casualty.rig_of(patient)
+	if rig != null:
+		rig.mood = AvatarConfig.Mood.TIRED
+		rig.set_gesture("", "down")
+	casualty.wave_over()
+	Sfx.play(self, "alarm", -14.0)
+	var line := worse_callout(patient)
+	if not line.is_empty():
+		_queue_toast("Priya: \"%s\"" % line, 3, false, [line, "priya"])
+
+
+## Priya's call-out for someone looking worse: their cubicle (or the bench)
+## and he or she.
+static func worse_callout(patient: ShiftPatient) -> String:
+	var spot := "c%d" % (patient.cubicle + 1) if patient.cubicle >= 0 else "bench"
+	var said: Variant = (StoryBook.chapter("callouts").get("worse", {}) as Dictionary).get("%s_%s" % [spot, patient.sex()])
+	return str((said as Dictionary).get("text", "")) if said is Dictionary else ""
+
+
+## Right calls in a row in casualty, each within STREAK_GAP minutes of the
+## last: Priya notices at 3, 5 and 8 (told once each, then a short call-out).
+## A wrong call or a death ends it.
+const STREAK_GAP := 45
+const STREAK_MARKS := [3, 5, 8]
+
+
+func _note_call(right: bool) -> void:
+	if not right or profile.minutes - _streak_at > STREAK_GAP:
+		_streak = 0
+	if not right:
+		return
+	_streak += 1
+	_streak_at = profile.minutes
+	profile.set_count("best_streak", maxi(profile.count("best_streak"), _streak))
+	if _streak in STREAK_MARKS:
+		var line := streak_line(profile, _streak)
+		if not line.is_empty():
+			_queue_toast("Priya: \"%s\"" % line, 2, false, [line, "priya"])
+
+
+## What Priya says at a streak of right calls: a new line each time while
+## they last, then the short one.
+static func streak_line(doctor: PlayerProfile, count: int) -> String:
+	var book := StoryBook.chapter("callouts")
+	var told: Array[String] = []
+	for entry: Variant in (book.get("streak", {}) as Dictionary).get(str(count), []):
+		told.append(str((entry as Dictionary).get("text", "")))
+	# Never heard before, today included: a second streak today gets the next.
+	for telling: String in told:
+		if not doctor.said.has(PlayerProfile.said_key("priya", telling)):
+			doctor.note_said("priya", telling)
+			return telling
+	var short: Variant = (book.get("streak_short", {}) as Dictionary).get(str(count))
+	return str((short as Dictionary).get("text", "")) if short is Dictionary else ""
 
 
 ## A patient's answer, read aloud in their own recorded voice (the voice of
