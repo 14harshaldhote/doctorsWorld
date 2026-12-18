@@ -18,6 +18,11 @@ extends TrainingTask
 ##
 ## Priya's call-outs are fixed lines in LINES, each recorded whole; like an
 ## operation's steps they may come again on another run.
+##
+## The day shapes the run (1.32, day_shape): a power cut leaves the corridor
+## lit by phone torches, a crowd or a TV crew fills it, a porters' strike
+## empties it of everyone but the strikers, and a night shift has the
+## watchman asleep on his feet. Priya's first words say which.
 
 const STEP := 1.0 / 120.0
 const LENGTH := 44.0
@@ -115,6 +120,19 @@ const LINES := {
 	"ok": "We're here. Not pretty, but here.",
 	"slow": "Theatre's been waiting. They noticed. Everyone noticed.",
 	"timeout": "Bablu's back from chai. He's taking over. Don't look at him.",
+	"start_dark": "Power's out, so the lift's on the generator. If the generator holds. Phone torches up, Doctor. Go!",
+	"start_crowd": "Half the town is in the corridor today, and one of them has a camera. Push, and smile for the news!",
+	"start_strike": "No porters today. They're on strike, and honestly, fair. It's you and me, Doctor. Push!",
+	"start_night": "Three in the morning and we're racing a trolley. My mother thinks I have a desk job. Go!",
+	"start_rains": "Half the city walked the rain in on their chappals. The floor's a river. Go, but go careful!",
+}
+## The day's shapes, and who dawdles in the corridor on each.
+const SHAPES := ["dark", "crowd", "strike", "night"]
+const SHAPE_DAWDLERS := {
+	"dark": [["An aunty with a phone torch", "f", 50], ["A ward boy with a phone torch", "m", 26]],
+	"crowd": [["A cameraman, walking backwards", "m", 33], ["A reporter, doing her piece to camera", "f", 29]],
+	"strike": [["A porter on strike, with a placard", "m", 45], ["A porter on strike, with his tiffin", "m", 52]],
+	"night": [["The night watchman, half asleep", "m", 63], ["An uncle looking for the toilet", "m", 70]],
 }
 ## Who steps out of a door, and who dawdles: [what Priya's notes call them,
 ## sex, age].
@@ -154,6 +172,10 @@ var going := "theatre"
 var her := false
 ## In the rains (Monsoon): one patch of the floor is always wet.
 var rains := false
+## What the day has done to the corridor: "dark" (a power cut), "crowd"
+## (a crowd or a TV crew), "strike" (the porters' strike), "night" (a night
+## shift), or "" for an ordinary day.
+var shape := ""
 ## 0 to 100 at the end.
 var final_score := 0
 var _left := 0.0
@@ -167,15 +189,37 @@ var _clock := 0.0
 
 
 func _init(with_seed: int = 1, destination: String = "theatre", is_her: bool = false, hard: int = 1,
-		in_the_rains: bool = false) -> void:
+		in_the_rains: bool = false, day_shape: String = "") -> void:
 	id = "run"
 	going = destination if ENDS.has(destination) else "theatre"
 	her = is_her
 	rains = in_the_rains
+	shape = day_shape if day_shape in SHAPES else ""
 	_rng = SeededRandom.new(absi(with_seed) % 1000003 + 11)
 	_wobble_phase = _rng.range_float(0.0, TAU)
-	_lay_out(clampi(hard, 0, 2))
-	_call("start")
+	# A crowd fills the corridor; a strike empties it.
+	var busy := 2 if shape == "crowd" else (0 if shape == "strike" else hard)
+	_lay_out(clampi(busy, 0, 2))
+	if not shape.is_empty():
+		_call("start_" + shape)
+	elif rains:
+		_call("start_rains")
+	else:
+		_call("start")
+
+
+## How the day shapes a run: a power cut, a crowd (or the TV crew the town
+## sends), the porters' strike, a night shift, or "" for none.
+static func day_shape(profile: PlayerProfile, day: int, night: bool) -> String:
+	var crisis := Crises.for_day(profile, day)
+	var price := Standing.price_today(profile, day)
+	if crisis == "power_cut":
+		return "dark"
+	if price == "strike":
+		return "strike"
+	if crisis == "crowd" or price == "tv":
+		return "crowd"
+	return "night" if night else ""
 
 
 static func all_lines() -> Array[String]:
@@ -296,6 +340,9 @@ func _lay_out(hard: int) -> void:
 	var pool: Array = ["crosser", "crosser", "dawdler", "pair", "drip", "wheelchair", "wet"]
 	if hard >= 2:
 		pool.append_array(["crosser", "pair"])
+	if not shape.is_empty():
+		# The day's own people are always about.
+		pool.append("dawdler")
 	var count := 4 + hard
 	var picked := _rng.shuffled(pool).slice(0, count)
 	var spots: Array[float] = []
@@ -320,6 +367,9 @@ func _lay_out(hard: int) -> void:
 	# Keep a crosser in every run: someone always steps out.
 	if not "crosser" in picked:
 		picked[0] = "crosser"
+	# On a shaped day the day's own people are in the corridor.
+	if not shape.is_empty() and not "dawdler" in picked and count > 1:
+		picked[1] = "dawdler"
 	# In the rains (Monsoon) someone has always walked water in.
 	if rains and not "wet" in picked and count > 1:
 		picked[count - 1] = "wet"
@@ -343,7 +393,7 @@ func _lay_out(hard: int) -> void:
 				walker["x0"] = walker["at"].x
 				walker["phase"] = _rng.range_float(0.0, TAU)
 				walker["v"] = Vector2(0.0, _rng.range_float(0.45, 0.65))
-				_who(walker, _rng.pick(DAWDLERS))
+				_who(walker, _rng.pick(SHAPE_DAWDLERS[shape] if SHAPE_DAWDLERS.has(shape) else DAWDLERS))
 				obstacles.append(walker)
 			"pair":
 				# Off to one side, leaving a trolley's width (just) on the other.

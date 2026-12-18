@@ -3744,12 +3744,18 @@
 "Half of them were horrified. The other half bought you a samosa. It's on the desk.": {
 "style": "dry"
 },
+"Half the city walked the rain in on their chappals. The floor's a river. Go, but go careful!": {
+"style": "lively"
+},
 "Half the night shift's stuck behind the flooded underpass, Chief. One of them rang from a rickshaw floating past the post office.": {
 "style": "dry"
 },
 "Half the nurses are on festival leave, Chief. The other half want to be. Rota.": {
 "style": "dry",
 "say": "[sigh] Half the nurses are on festival leave, Chief. The other half want to be. Rota."
+},
+"Half the town is in the corridor today, and one of them has a camera. Push, and smile for the news!": {
+"style": "mock"
 },
 "Half there, Doctor. In casualty, half a right answer is a whole wrong one. Read the notes tonight.": {
 "style": "dry"
@@ -6444,6 +6450,9 @@
 "No pain. He ate two biscuits on the way here. Greedy, not sick.": {
 "style": "dry"
 },
+"No porters today. They're on strike, and honestly, fair. It's you and me, Doctor. Push!": {
+"style": "dry"
+},
 "No pulse, Doctor. Her daughter has a form. Do not resuscitate. Her signature, two witnesses, her own doctor's stamp. Signed last month.": {
 "style": "plain"
 },
@@ -7362,6 +7371,9 @@
 },
 "Power's back, every setting checked twice. Machines wake up confused, same as surgeons.": {
 "style": "dry"
+},
+"Power's out, so the lift's on the generator. If the generator holds. Phone torches up, Doctor. Go!": {
+"style": "lively"
 },
 "Pressure fine, oxygen fine. Lovely quiet afternoon, {called}. Somebody remind me never to say that out loud.": {
 "style": "dry"
@@ -10670,6 +10682,9 @@
 },
 "Three days. Today my son says I'm talking nonsense. I'm not.": {
 "style": "dry"
+},
+"Three in the morning and we're racing a trolley. My mother thinks I have a desk job. Go!": {
+"style": "tired"
 },
 "Three more residents came forward. Three. They'd all been to his flat on a Sunday. Two of them got seats.": {
 "style": "dry"

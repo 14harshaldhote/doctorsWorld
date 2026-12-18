@@ -3755,8 +3755,9 @@ func _on_code_finished(cpr: CprTask) -> void:
 	if code_patient != null:
 		Record.note(profile, "code", {"n": code_patient.full_name(), "w": code_patient.condition_id,
 			"s": 1 if cpr.survived else 0, "a": code_patient.age, "g": code_patient.special})
+	var before := profile.best_score(cpr.id)
 	var best := profile.record_score(cpr.id, cpr.score())
-	view.show_result("+%d XP%s" % [xp, " · new best" if best else ""])
+	view.show_result("+%d XP%s" % [xp, " · new best" if best else (" · best %d" % before if before >= 0 else "")])
 	hud.refresh_profile()
 	_refresh_hud()
 
@@ -3868,7 +3869,8 @@ func _start_run(patient: ShiftPatient, going: String) -> void:
 	corridor.visible = true
 	corridor.process_mode = Node.PROCESS_MODE_INHERIT
 	var hard := 0 if profile.day < 13 else (1 if profile.day < 28 else 2)
-	var task := TrolleyTask.new(_case_seed("run") + patient.id, going, patient.sex() == "f", hard, monsoon != null)
+	var task := TrolleyTask.new(_case_seed("run") + patient.id, going, patient.sex() == "f", hard, monsoon != null,
+		TrolleyTask.day_shape(profile, profile.day, night))
 	corridor.start(task, CasualtyRoom.body_for(patient))
 	view = TrolleyView.new(task, self)
 	view.name = "Training"
@@ -3896,8 +3898,11 @@ func _on_run_finished(run: TrolleyTask) -> void:
 	profile.add_count("runs_pushed", 1)
 	if how == "quick":
 		profile.add_count("runs_quick", 1)
-	var best := profile.record_score(run.id, run.score())
-	view.show_result("+%d XP%s" % [xp, " · new best" if best else ""])
+	profile.record_score(run.id, run.score())
+	var timed := Rival.note_run(profile, profile.day, run.elapsed, run.arrived)
+	view.show_result("+%d XP · %s" % [xp, str(timed["text"])])
+	if bool(timed["beat"]):
+		_queue_toast("Varun's time, beaten. Expect a reel about how the CarePlus corridor has more corners.", 3, false)
 	hud.refresh_profile()
 	_refresh_hud()
 

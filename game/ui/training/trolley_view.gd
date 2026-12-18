@@ -27,8 +27,22 @@ var _press_y := 0.0
 var _keys := {"push": false, "left": false, "right": false}
 
 
+## How dark the corridor is on a power cut and on a night shift (the run's
+## people stay plain to see).
+const SHADE := {"dark": 0.58, "night": 0.3}
+
+
 func _build() -> void:
 	_leave.visible = false
+	var shade := float(SHADE.get(_run().shape, 0.0))
+	if shade > 0.0:
+		var dark := ColorRect.new()
+		dark.name = "Dark"
+		dark.color = Color(0.0, 0.01, 0.04, shade)
+		dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UiKit.fill(dark)
+		add_child(dark)
+		move_child(dark, 0)
 	_panel = _right_panel(210)
 	_panel.name = "Run"
 	var column := UiKit.vbox(4)

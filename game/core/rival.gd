@@ -434,6 +434,45 @@ static func title(profile: PlayerProfile) -> String:
 ## The weekday of a Chief's day: 0 Monday to 6 Sunday. Day 28, the new
 ## intern's first morning, is a Monday, and the Chief's days run on with
 ## no time jumps.
+## Varun's trolley-run time in seconds, from his reels (1.32): he posts a
+## new one every week, a little quicker as the months go, never under
+## RUN_FASTEST. The CarePlus corridor is shorter, which he never mentions.
+const RUN_FIRST := 14.6
+const RUN_GAIN := 0.05
+const RUN_FASTEST := 11.8
+## The doctor's best run, in tenths of a second (0: none yet).
+const RUN_BEST := "run_best_tenths"
+const RUN_BEAT := "runs_beat_varun"
+
+
+static func run_time(profile: PlayerProfile, day: int) -> float:
+	var week := maxi(0, day - FIRST_DAY) / 7
+	var wiggle := float(absi(hash("varun_run|%d|%d" % [profile.count("hospital_seed"), week])) % 7 - 3) / 10.0
+	var time := maxf(RUN_FASTEST, RUN_FIRST - RUN_GAIN * float(week * 7) + wiggle)
+	return roundf(time * 10.0) / 10.0
+
+
+## Notes a finished run's time and says how it stands: the time, the best,
+## and Varun's. True in "beat" the first time Varun's time is beaten.
+static func note_run(profile: PlayerProfile, day: int, seconds: float, arrived: bool) -> Dictionary:
+	var tenths := int(roundf(seconds * 10.0))
+	var before := profile.count(RUN_BEST)
+	var best := arrived and (before == 0 or tenths < before)
+	if best:
+		profile.set_count(RUN_BEST, tenths)
+	var his := run_time(profile, day)
+	var first_beat := arrived and seconds < his and profile.count(RUN_BEAT) == 0
+	if arrived and seconds < his:
+		profile.add_count(RUN_BEAT, 1)
+	var parts: Array[String] = []
+	if arrived:
+		parts.append("%.1f s%s" % [seconds, ", your best" if best else ""])
+		if not best and before > 0:
+			parts.append("best %.1f s" % (before / 10.0))
+	parts.append("Varun's reel: %.1f s" % his)
+	return {"text": " · ".join(parts), "best": best, "beat": first_beat}
+
+
 static func weekday(day: int) -> int:
 	return posmod(day - CHIEF_FIRST, 7)
 

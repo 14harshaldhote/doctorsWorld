@@ -419,3 +419,54 @@ func test_a_trolley_run_from_casualty_and_back() -> void:
 	expect(ward.casualty.rig_of(patient) == null, "and not in casualty")
 	expect_equal(ward.profile.count("runs_pushed"), 1)
 	expect(ward.toasts_waiting().any(func(text: String) -> bool: return text.contains(patient.called())), "the news")
+
+
+func test_the_day_shapes_the_run() -> void:
+	var profile := PlayerProfile.new()
+	profile.set_count("hospital_seed", 77)
+	expect_equal(TrolleyTask.day_shape(profile, 20, false), "dark", "Day 20's power cut: a dark corridor")
+	expect_equal(TrolleyTask.day_shape(profile, 24, false), "crowd", "Day 24's crowd at the gate: a full corridor")
+	expect_equal(TrolleyTask.day_shape(profile, 11, false), "", "an ordinary day")
+	expect_equal(TrolleyTask.day_shape(profile, 11, true), "night", "a night shift")
+	profile.set_count("price_staff", 40)
+	expect_equal(TrolleyTask.day_shape(profile, 40, false), "strike", "the porters' strike")
+	var plain := TrolleyTask.new(9, "theatre", false, 1, false)
+	var same := TrolleyTask.new(9, "theatre", false, 1, false, "")
+	expect_equal(str(plain.obstacles), str(same.obstacles), "an ordinary day's corridor is the corridor it always was")
+	expect_equal(plain.coach, str(TrolleyTask.LINES["start"]), "Bablu's chai break, as ever")
+	expect_equal(TrolleyTask.new(9, "theatre", false, 1, true).coach, str(TrolleyTask.LINES["start_rains"]),
+		"the rains have their own start")
+	for shape: String in TrolleyTask.SHAPES:
+		for seed_value in [3, 17, 41]:
+			var run := TrolleyTask.new(seed_value, "icu", false, 1, false, shape)
+			expect_equal(run.coach, str(TrolleyTask.LINES["start_" + shape]), "%s: Priya says what the day is" % shape)
+			var labels: Array = []
+			for thing: Dictionary in run.obstacles:
+				labels.append(str(thing.get("label", "")))
+			var own := (TrolleyTask.SHAPE_DAWDLERS[shape] as Array).map(func(entry: Array) -> String: return str(entry[0]))
+			expect(labels.any(func(label: String) -> bool: return label in own), "%s: the day's own people are about" % shape)
+			_drive(run, "good")
+			expect(run.arrived, "%s (seed %d): a careful driver still gets there" % [shape, seed_value])
+	var crowd := TrolleyTask.new(5, "theatre", false, 0, false, "crowd")
+	var strike := TrolleyTask.new(5, "theatre", false, 2, false, "strike")
+	var people := func(run: TrolleyTask) -> int:
+		return run.obstacles.filter(func(t: Dictionary) -> bool: return str(t["kind"]) in ["crosser", "dawdler", "pair"]).size()
+	expect(int(people.call(crowd)) >= int(people.call(strike)), "a crowd fills the corridor and a strike empties it")
+
+
+func test_varun_posts_a_time_to_beat() -> void:
+	var profile := PlayerProfile.new()
+	profile.set_count("hospital_seed", 5)
+	var early := Rival.run_time(profile, 9)
+	var late := Rival.run_time(profile, 120)
+	expect(early > late, "he gets quicker (%.1f, then %.1f)" % [early, late])
+	expect(late >= Rival.RUN_FASTEST and early <= TrolleyTask.PAR, "never faster than %.1f, and under Bablu" % Rival.RUN_FASTEST)
+	expect_equal(Rival.run_time(profile, 9), early, "one reel a week: the same all week")
+	var slow := Rival.note_run(profile, 9, early + 2.0, true)
+	expect(bool(slow["best"]) and not bool(slow["beat"]), "a first run is the best so far, not a win")
+	expect(str(slow["text"]).contains("Varun"), "and says his time: %s" % slow["text"])
+	var quick := Rival.note_run(profile, 9, early - 0.5, true)
+	expect(bool(quick["beat"]), "beating his time is noticed")
+	expect(not bool(Rival.note_run(profile, 9, early - 0.6, true)["beat"]), "the first time only")
+	var lost := Rival.note_run(profile, 9, 60.0, false)
+	expect(not bool(lost["best"]) and not str(lost["text"]).contains("60.0"), "a run Bablu finished has no time")

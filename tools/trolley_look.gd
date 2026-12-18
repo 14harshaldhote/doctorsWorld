@@ -5,9 +5,11 @@ extends SceneTree
 ## down. Checks the card offers the push, the corridor shows, the run ends in
 ## the box, and casualty carries on after; saves pictures of each moment.
 ##
-##   xvfb-run -a godot --path . --resolution 1688x780 -s res://tools/trolley_look.gd -- OUT_DIR [bad]
+##   xvfb-run -a godot --path . --resolution 1688x780 -s res://tools/trolley_look.gd -- OUT_DIR [bad] [day=N]
 ##
-## "bad" drives flat out and straight, to see bumps and falls.
+## "bad" drives flat out and straight, to see bumps and falls. "day=20" runs
+## on that day (Day 20's power cut darkens the corridor, Day 24's crowd
+## fills it).
 ## Without a display (--headless) it runs the checks and skips the pictures.
 
 const CAREFUL := ["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "Calm", "Compromise", "To Aarav", "Gentle",
@@ -34,6 +36,9 @@ func _initialize() -> void:
 	var doctor := PlayerProfile.new()
 	doctor.name = "Kabir Mehta"
 	doctor.day = 12
+	for arg: String in args:
+		if arg.begins_with("day="):
+			doctor.day = int(arg.trim_prefix("day="))
 	doctor.opening_seen = true
 	doctor.created = true
 	doctor.total_xp = 800
