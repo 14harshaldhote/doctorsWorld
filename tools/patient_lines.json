@@ -19085,6 +19085,106 @@
 		"who": "pm_mid_warm"
 	},
 	{
+		"mood": "worried",
+		"text": "I'm clumsy, Doctor. Everybody at home says so. Always falling.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "I'm clumsy, Doctor. Everybody at home says so. Always falling.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "I'm clumsy, Doctor. Everybody at home says so. Always falling.",
+		"who": "pf_old_firm"
+	},
+	{
+		"mood": "worried",
+		"text": "I'm clumsy, Doctor. Everybody at home says so. Always falling.",
+		"who": "pf_old_soft"
+	},
+	{
+		"mood": "worried",
+		"text": "I'm clumsy, Doctor. Everybody at home says so. Always falling.",
+		"who": "pf_young"
+	},
+	{
+		"mood": "worried",
+		"text": "It's the food, Doctor. Definitely something I ate. Please don't call my family.",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "It's the food, Doctor. Definitely something I ate. Please don't call my family.",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "It's the food, Doctor. Definitely something I ate. Please don't call my family.",
+		"who": "pf_young"
+	},
+	{
+		"mood": "worried",
+		"text": "It's the food, Doctor. Definitely something I ate. Please don't call my family.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "It's the food, Doctor. Definitely something I ate. Please don't call my family.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "It's the food, Doctor. Definitely something I ate. Please don't call my family.",
+		"who": "pm_young"
+	},
+	{
+		"mood": "worried",
+		"text": "Just the food. I'm fine now. Can I go before my parents come?",
+		"who": "pf_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "Just the food. I'm fine now. Can I go before my parents come?",
+		"who": "pf_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "Just the food. I'm fine now. Can I go before my parents come?",
+		"who": "pf_young"
+	},
+	{
+		"mood": "worried",
+		"text": "Just the food. I'm fine now. Can I go before my parents come?",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "Just the food. I'm fine now. Can I go before my parents come?",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "Just the food. I'm fine now. Can I go before my parents come?",
+		"who": "pm_young"
+	},
+	{
+		"mood": "worried",
+		"text": "And Doctor, I'll need a certificate. Two weeks minimum. My manager only believes paper.",
+		"who": "pm_mid_sharp"
+	},
+	{
+		"mood": "worried",
+		"text": "And Doctor, I'll need a certificate. Two weeks minimum. My manager only believes paper.",
+		"who": "pm_mid_warm"
+	},
+	{
+		"mood": "worried",
+		"text": "And Doctor, I'll need a certificate. Two weeks minimum. My manager only believes paper.",
+		"who": "pm_young"
+	},
+	{
 		"mood": "calm",
 		"text": "It's nothing much, Doctor. My family made me come.",
 		"who": "pf_mid_sharp"

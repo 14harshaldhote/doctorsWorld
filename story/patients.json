@@ -1022,6 +1022,104 @@
 					"trap_why": "They told you: penicillin swells their face up. Co-amoxiclav is a penicillin."
 				}
 			}
+		},
+		"beaten": {
+			"say": "I'm clumsy, Doctor. Everybody at home says so. Always falling.",
+			"exam": "Finger-shaped bruises on both upper arms, some yellow and old, some fresh and purple. She flinches when the curtain moves, and goes quiet whenever anyone mentions home.",
+			"ages": [
+				22,
+				75
+			],
+			"sex": "f",
+			"chance": 0.35,
+			"results": {},
+			"key": [],
+			"fits": {
+				"wrist_fracture": {
+					"right": "Line up and plaster the wrist under a block, then see her alone, ask gently and plainly whether someone at home hurts her, write down every bruise, and call Sister Elsy from social work before anyone talks about home",
+					"why": "A fall doesn't leave finger marks on both arms, or bruises of different ages. Treat the wrist, then ask, alone. Many people say yes when a doctor finally asks.",
+					"trap_effect": "back",
+					"trap_why": "The wrist was fixed. The hands that made those bruises weren't asked about. She goes home to them, and comes back.",
+					"go": "admit"
+				},
+				"chest_wall": {
+					"right": "Paracetamol for the sore chest, then see her alone, ask gently and plainly whether someone at home hurts her, write down every bruise, and call Sister Elsy from social work",
+					"why": "Lifting things doesn't leave finger marks on both arms, or bruises of different ages. Treat the chest, then ask, alone, with nobody from home in the room.",
+					"trap_effect": "back",
+					"trap_why": "Sent home with paracetamol to the person who left the finger marks. She comes back, and it's worse."
+				}
+			}
+		},
+		"poisoned": {
+			"say": "It's the food, Doctor. Definitely something I ate. Please don't call my family.",
+			"exam": "Pupils tiny, like pinpoints. More sweat and drool than loose motions explain. A faint smell of kerosene and garlic on the breath. A small twitch at the corner of the mouth.",
+			"ages": [
+				18,
+				45
+			],
+			"sex": "",
+			"chance": 0.25,
+			"results": {
+				"bloods": "Cholinesterase very low. That's pesticide. No caterer is this bad."
+			},
+			"key": [
+				"bloods"
+			],
+			"fits": {
+				"gastro": {
+					"right": "Gloves on, wash them down, oxygen, atropine doubled every few minutes until the chest is dry, intensive care, and once they're safe, a quiet talk and the psychiatrist",
+					"why": "Pinpoint pupils, drooling and the smell on the breath aren't food poisoning: someone swallowed pesticide and said it was the food. Atropine first. The talk about why comes once they're breathing easily.",
+					"trap_effect": "worse",
+					"trap_why": "Pinpoint pupils and that smell aren't bad food. Treated as food poisoning, the pesticide keeps working, and the chest fills up.",
+					"go": "icu"
+				}
+			}
+		},
+		"overdose": {
+			"say": "Just the food. I'm fine now. Can I go before my parents come?",
+			"exam": "Quiet, watching the door. Three empty paracetamol strips in the bag on the chair. Asks twice how long tablets stay in the blood.",
+			"ages": [
+				16,
+				30
+			],
+			"sex": "",
+			"chance": 0.25,
+			"results": {
+				"bloods": "Paracetamol level well above the treatment line at four hours. Liver tests normal, for now."
+			},
+			"key": [
+				"bloods"
+			],
+			"fits": {
+				"gastro": {
+					"right": "A paracetamol level at four hours, acetylcysteine through the drip now, liver tests, a bed where someone can see them, and the psychiatrist before anyone says the word home",
+					"why": "Empty strips, a question about how long tablets stay in the blood, and a hurry to leave: a paracetamol overdose, told as a stomach upset. The liver looks fine for a day before it fails. Treat it now, and ask why.",
+					"trap_effect": "harm",
+					"trap_why": "Paracetamol does its damage quietly. Sent home with ORS, the liver fails two days later, and nobody asked why they took it.",
+					"go": "admit"
+				}
+			}
+		},
+		"leave_letter": {
+			"say": "And Doctor, I'll need a certificate. Two weeks minimum. My manager only believes paper.",
+			"exam": "He winces a second after you press, and on the right side the second time, not the left. His phone is paused on tomorrow's cricket final. Tickets booked.",
+			"ages": [
+				22,
+				40
+			],
+			"sex": "m",
+			"chance": 0.4,
+			"results": {},
+			"key": [],
+			"fits": {
+				"chest_wall": {
+					"right": "An ECG to be safe, then tell him kindly it's a strained muscle at most, paracetamol, and a certificate for today only that says exactly what you found",
+					"why": "Pain that moves sides and arrives a second late, and a match tomorrow: he wants paper, not treatment. Check the heart to be safe, then write the truth. Kindly.",
+					"trap": "A two-week medical certificate for chest pain, to be on the safe side",
+					"trap_effect": "lucky",
+					"trap_why": "His chest is fine and his tickets are for tomorrow. Two weeks off is a lie with your signature on it. Nobody gets hurt, except your signature."
+				}
+			}
 		}
 	},
 	"outbreak": {

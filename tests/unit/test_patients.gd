@@ -227,6 +227,68 @@ func test_every_mix_has_its_own_right_plan_and_the_usual_one_is_the_trap() -> vo
 					"%s: they say something about it when asked" % where)
 
 
+# --- Patients who hide the real cause -------------------------------------------
+
+const HIDDEN_CAUSES := {"beaten": "wrist_fracture", "poisoned": "gastro", "overdose": "gastro",
+	"leave_letter": "chest_wall"}
+
+
+func test_some_patients_hide_the_real_cause_and_a_detail_gives_it_away() -> void:
+	var sim := ShiftSim.new(4242, 8 * 60, 1.0)
+	sim.day = 30
+	for id: String in HIDDEN_CAUSES:
+		var condition_id: String = HIDDEN_CAUSES[id]
+		var made := _made(sim, condition_id, func(patient: ShiftPatient) -> bool: return patient.extra == id, 3000)
+		expect(made != null, "%s turns up in %s" % [id, condition_id])
+		if made == null:
+			continue
+		var extra: Dictionary = PatientParts.extras()[id]
+		expect(made.extra_hidden and made.known_line().is_empty(), "%s: never on the card" % id)
+		expect(str(made.condition["answers"]["other"]).contains(str(extra["say"])), "%s: they tell the cover story" % id)
+		expect(str(made.condition["exam"]).contains(str(extra["exam"])), "%s: the examination has the odd detail" % id)
+		var plans: Array = made.condition["plans"]
+		var base := Conditions.get_condition(condition_id)
+		var usual := ""
+		for plan: Dictionary in base["plans"]:
+			if bool(plan.get("right", false)):
+				usual = str(plan["text"])
+		var fit: Dictionary = extra["fits"][condition_id]
+		var trap := str(fit.get("trap", usual))
+		var found_trap := false
+		for plan: Dictionary in plans:
+			if str(plan["text"]) == trap:
+				found_trap = true
+				expect(not bool(plan.get("right", false)), "%s: the plan the cover story asks for is wrong" % id)
+				expect_equal(str(plan["effect"]), str(fit.get("trap_effect", "worse")), "%s: and it costs" % id)
+		expect(found_trap, "%s: the cover story's plan is offered" % id)
+
+
+func test_a_hidden_cause_is_rare_and_settled_by_who_they_are() -> void:
+	var sim := ShiftSim.new(77, 8 * 60, 1.0)
+	sim.day = 30
+	var counts := {}
+	var tried := {}
+	for id: String in HIDDEN_CAUSES:
+		counts[id] = 0
+		tried[id] = 0
+	for index in 1200:
+		for id: String in HIDDEN_CAUSES:
+			var patient := sim.make_patient(HIDDEN_CAUSES[id])
+			if id not in PatientMaker.extras_for(patient.condition_id, patient.sex(), patient.age):
+				continue
+			tried[id] += 1
+			counts[id] += int(patient.extra == id)
+			var again := PatientMaker.rarer([id], patient)
+			expect_equal(again, PatientMaker.rarer([id], patient), "%s: the same person, the same answer" % id)
+	for id: String in HIDDEN_CAUSES:
+		var share := float(counts[id]) / maxf(1.0, float(tried[id]))
+		var chance := float(PatientParts.extras()[id]["chance"])
+		expect(counts[id] > 0, "%s comes up (%d of %d)" % [id, counts[id], tried[id]])
+		expect(share < chance * PatientMaker.EXTRA_CHANCE + 0.05, "%s is rare: %.3f of %d who could" % [id, share, tried[id]])
+	expect_equal(PatientMaker.rarer(["warfarin"], sim.make_patient("head_injury")), ["warfarin"],
+		"a mix with no chance stays as common as before")
+
+
 # --- Who they are ----------------------------------------------------------------
 
 func test_patients_are_whole_people_from_one_seed() -> void:

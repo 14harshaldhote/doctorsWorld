@@ -51,7 +51,7 @@ static func build(patient: ShiftPatient, base: Dictionary, rng: SeededRandom, kn
 		_merge_late(case, late)
 	patient.extra = ""
 	patient.extra_hidden = false
-	var choices := extras_for(patient.condition_id, patient.sex(), patient.age)
+	var choices := rarer(extras_for(patient.condition_id, patient.sex(), patient.age), patient)
 	if not choices.is_empty() and rng.chance(EXTRA_CHANCE):
 		patient.extra = str(rng.pick(choices))
 		var extra: Dictionary = PatientParts.extras()[patient.extra]
@@ -125,6 +125,19 @@ static func extras_for(condition_id: String, sex: String, age: int) -> Array:
 		found.append(id)
 	found.sort()
 	return found
+
+
+## Drops the rare extras (those with a "chance") this person doesn't carry.
+## Settled by who they are, not by the dice, so the rest of the case rolls
+## the same and a patient who comes back carries the same secret.
+static func rarer(choices: Array, patient: ShiftPatient) -> Array:
+	var all := PatientParts.extras()
+	return choices.filter(func(id: String) -> bool:
+		var extra: Dictionary = all[id]
+		if not extra.has("chance"):
+			return true
+		var who := "%s|%s" % [str(patient.person.get("full", "")), id]
+		return absi(who.hash()) % 100 < int(round(float(extra["chance"]) * 100.0)))
 
 
 ## Where two age ranges meet: [low, high], or [] if they don't.

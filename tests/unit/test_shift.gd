@@ -341,8 +341,8 @@ func test_a_green_patient_left_too_long_may_go_home() -> void:
 		var sim := ShiftSim.new(seed_value + 100, EIGHT, 0.0)
 		var patient := sim.make_patient("wrist_fracture")
 		sim.patients.append(patient)
-		sim.advance_to(EIGHT + ShiftSim.LEAVE_AFTER - 1)
-		expect(patient.is_here(), "nobody leaves before three hours")
+		sim.advance_to(EIGHT + int(ShiftSim.LEAVE_AFTER * patient.patience) - 1)
+		expect(patient.is_here(), "nobody leaves before three hours (two, if they're the impatient sort)")
 		sim.advance_to(EIGHT + 8 * 60)
 		if patient.outcome == "left":
 			left += 1
