@@ -152,12 +152,18 @@ static func items(profile: PlayerProfile) -> Array:
 			found.append(batch(profile, day))
 		if day > DayHooks.LAST_STORY_DAY and day % 4 == 1:
 			found.append(hospital_post(profile, day))
-		if day > DayHooks.LAST_STORY_DAY and day % 9 == 4:
+		var paper := Headline.of_day(profile, day)
+		if not paper.is_empty():
+			# The City Times front page that morning (1.30.0).
+			found.append(paper_post(profile, day, paper))
+		elif day > DayHooks.LAST_STORY_DAY and day % 9 == 4:
 			found.append(news_post(profile, day))
 		if Outbreak.starts_on(profile.count("hospital_seed"), day):
 			found.append(outbreak_post(profile, day))
-	# The race's prize, given the morning after a month ends (1.30.0).
+	# The race's prize, given the morning after a month ends, and Varun's
+	# word after the CarePlus stories (1.30.0).
 	found.append_array(Rival.items(profile, first, profile.day))
+	found.append_array(Stakes.items(profile, first, profile.day))
 	# How the colleagues' asks went (stage 26), and Mum asking for a call
 	# (stage 27).
 	found.append_array(Lives.items(profile))
@@ -259,6 +265,14 @@ static func news_post(profile: PlayerProfile, day: int) -> Dictionary:
 	var post := _make("gen_news_%d" % day, "feed", "", "news", str(NEWS_POSTS[(day / 9 + roll) % NEWS_POSTS.size()]), "news",
 		day, 8 * 60 + roll % 90)
 	post["likes"] = 300 + roll % 3000
+	return post
+
+
+## The City Times front page of a Chief's morning, on the feed.
+static func paper_post(profile: PlayerProfile, day: int, text: String) -> Dictionary:
+	var roll := _roll(profile, "paper", day)
+	var post := _make("gen_paper_%d" % day, "feed", "", "news", text, "news", day, 7 * 60 + roll % 45)
+	post["likes"] = 200 + roll % 2400
 	return post
 
 

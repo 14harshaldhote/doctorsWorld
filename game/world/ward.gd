@@ -1035,8 +1035,11 @@ func _begin_day() -> void:
 		_intro_in = 2.5
 	# The race's month (1.30.0): how last month's prize went, and this
 	# month's prize.
-	for line: String in Rival.morning(profile):
+	for line: String in _fresh_lines(Rival.morning(profile)):
 		_queue_toast(line, 2, false)
+	# The City Times, and what yesterday left behind (1.30.0).
+	for line: String in _fresh_lines(stakes_morning()):
+		_queue_toast(line, 3, false)
 	# Last night (stage 27): how the doctor slept, and the tip from chai.
 	if not night:
 		for line: String in Life.morning(profile):
@@ -1065,6 +1068,42 @@ func _begin_day() -> void:
 			if not nick.is_empty():
 				_queue_toast(str(nick[0]), 3, false, nick[1])
 	_refresh_hud()
+
+
+## The morning's word on what the doctor stands to lose (1.30.0): the City
+## Times front page on a Chief's day, the acting Chief's latest while the
+## board has the doctor out, a TV crew at the gate, the marks yesterday's
+## wrong call left, the generator's Thursday, and a crisis that follows on
+## from the last.
+## The lines of a list this career hasn't read on an earlier morning, noted
+## as read (a prize, a mark or the acting Chief's news comes round again in
+## a long career; its words don't).
+func _fresh_lines(lines: Array[String]) -> Array[String]:
+	var fresh: Array[String] = []
+	for line: String in lines:
+		if not profile.said_before("", line):
+			profile.note_said("", line)
+			fresh.append(line)
+	return fresh
+
+
+func stakes_morning() -> Array[String]:
+	var said: Array[String] = []
+	var day := profile.day
+	var paper := Headline.today(profile, day)
+	if not paper.is_empty():
+		said.append("%s: %s" % [Headline.PAPER, paper])
+	if Standing.out(profile, day):
+		var acting := Standing.acting(profile, day)
+		if not acting.is_empty():
+			said.append(str(acting["text"]))
+	if Standing.price_today(profile, day) == "tv":
+		said.append(str(StoryBook.chapter(Marks.BOOK).get("tv_morning", "")))
+	said.append_array(Marks.morning(profile, day))
+	for line: String in [Stakes.thursday(profile, day), Crises.chain_line(profile, day)]:
+		if not line.is_empty():
+			said.append(line)
+	return said
 
 
 func _show_day_card() -> void:
@@ -1279,7 +1318,9 @@ func _talk(key: String, partner: String) -> void:
 		steps = Review.steps(profile)
 	elif Envelope.is_talk(key):
 		steps = Envelope.steps(profile, key)
-	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings"]:
+	elif Stakes.is_talk(key):
+		steps = Stakes.steps(profile, key)
+	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
 	# A door an old answer closed (Doors): its scene instead of this one.
@@ -1422,7 +1463,7 @@ func _end_day() -> void:
 		profile.minutes = maxi(profile.minutes, 18 * 60 + 30)
 	var title := "Day %d · %s" % [profile.day, "07:00" if night else profile.clock_text()]
 	if REVIEWS.has(profile.day):
-		title = "%s · %s" % [profile.full_title(), Rank.title(profile.rank())]
+		title = "%s · %s" % [profile.full_title(), Standing.title(profile)]
 	# What the day did, and under it what makes tomorrow worth starting.
 	var line := _end_line() + "   +%d XP" % shift_xp
 	var below := ShiftDay.summary_line(shift, casualty_xp)
@@ -1857,6 +1898,9 @@ func _on_task_finished(task: TrainingTask) -> void:
 		for step_id in crisis.wrong_steps():
 			seen.append("missed_" + step_id)
 		DayHooks.record_crisis(profile, right)
+		if not right:
+			# A wrong call leaves a mark on the days after (1.30.0).
+			Marks.crisis_wrong(profile, crisis.case_id)
 		if right:
 			# Kept for good (the badge for every kind), unlike the day's flags.
 			profile.set_flag("ever_right_crisis_" + crisis.case_id)

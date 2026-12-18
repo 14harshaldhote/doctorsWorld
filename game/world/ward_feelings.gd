@@ -362,6 +362,14 @@ func _maybe_side() -> void:
 		if iyer != null and iyer.visible and not iyer.lying and not iyer.sitting and not ward.is_walking("iyer"):
 			_visit("iyer", envelope, "")
 			return
+	# The smaller stories of 1.30.0 (Stakes): the CarePlus transfer, Varun's
+	# call, the intercom, the generator. Whoever brings one must be free.
+	for talk: String in Stakes.due(profile, ward.night):
+		var teller := str(Stakes.WHO[talk])
+		var rig := ward.rig_for(teller)
+		if rig != null and rig.visible and not rig.lying and not rig.sitting and not ward.is_walking(teller):
+			_visit(teller, talk, "")
+			return
 	var arc := Lives.today(profile)
 	if arc.is_empty():
 		return
@@ -435,6 +443,8 @@ func talk_finished(key: String) -> bool:
 		Review.done(ward.profile)
 	elif Envelope.is_talk(str(side["talk"])):
 		Envelope.done(ward.profile, str(side["talk"]))
+	elif Stakes.is_talk(str(side["talk"])):
+		Stakes.done(ward.profile, str(side["talk"]))
 	elif str(side["who"]) == "mum":
 		Life.mum_came(ward.profile)
 	var who := str(side["who"])

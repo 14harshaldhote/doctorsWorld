@@ -1,8 +1,9 @@
 class_name HospitalMap
 extends Control
 ## The phone's map of the hospital: each place a rounded block on a plan
-## (PhonePanel.PLACES, on a 100 x 100 grid), named, with the one the doctor
-## is in lit up and a dot for "you are here". Drawn, not a picture, so it
+## (HospitalPlaces.all, on a 100 x 100 grid), named, with the one the doctor
+## is in lit up and a dot for "you are here", and the places not yet open
+## dimmed. Drawn, not a picture, so it
 ## stays sharp at any size and costs nothing.
 
 var places: Array = []
@@ -24,9 +25,11 @@ func _draw() -> void:
 		var box := Rect2(size.x * float(place[3]) / 100.0, size.y * float(place[4]) / 100.0,
 			size.x * float(place[5]) / 100.0, size.y * float(place[6]) / 100.0)
 		var lit := str(place[0]) == here
-		var fill := Color(UiKit.MINT, 0.32) if lit else Color(1, 1, 1, 0.07)
-		_round_box(box, fill, Color(UiKit.MINT, 0.9) if lit else Color(1, 1, 1, 0.18))
-		_draw_name(font, font_size, str(place[1]), box, Color.WHITE if lit else Color(1, 1, 1, 0.75))
+		# A place the doctor's rank hasn't opened yet: a dim block (1.30.0).
+		var open := place.size() < 8 or bool(place[7])
+		var fill := Color(UiKit.MINT, 0.32) if lit else Color(1, 1, 1, 0.07 if open else 0.025)
+		_round_box(box, fill, Color(UiKit.MINT, 0.9) if lit else Color(1, 1, 1, 0.18 if open else 0.08))
+		_draw_name(font, font_size, str(place[1]), box, Color.WHITE if lit else Color(1, 1, 1, 0.75 if open else 0.35))
 		if lit:
 			draw_circle(box.position + Vector2(UiKit.px(8), UiKit.px(8)), UiKit.px(3.5), UiKit.CORAL)
 

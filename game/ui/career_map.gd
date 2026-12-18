@@ -74,7 +74,7 @@ func _ready() -> void:
 	var titles := UiKit.vbox(0)
 	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(titles)
-	var kicker := UiKit.kicker("Your career · %s · Day %d" % [Rank.title(profile.rank_held), profile.day])
+	var kicker := UiKit.kicker("Your career · %s · Day %d" % [Standing.title(profile), profile.day])
 	kicker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	kicker.custom_minimum_size.x = UiKit.px(60)
 	titles.add_child(kicker)

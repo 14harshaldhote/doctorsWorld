@@ -63,28 +63,108 @@ static var _lines: Dictionary = {}
 
 # --- When ----------------------------------------------------------------------------
 
-## The crisis on a day, or "".
+## The crisis on a day, or "". On the Chief's days (1.30.0) a crisis comes
+## every CHIEF_EVERY days, and the day picks it (see _picked); a town that
+## has stopped trusting the hospital sends a crowd to the gate whatever the
+## day (Standing's "tv" bill).
 static func for_day(profile: PlayerProfile, day: int) -> String:
 	if STORY_DAYS.has(day):
 		return str(STORY_DAYS[day])
+	if day >= CHIEF_FROM and Standing.price_today(profile, day) == "tv":
+		return "crowd"
 	if day < CHIEF_FROM or (day - CHIEF_FROM) % CHIEF_EVERY != 0:
 		return ""
-	var turn := (day - CHIEF_FROM) / CHIEF_EVERY
-	var order := _order(profile, turn / IDS.size())
-	return str(order[turn % IDS.size()])
+	return _picked(profile, day)
 
 
-## Each round of eight in a seeded order, never the same crisis twice running
-## across the join.
-static func _order(profile: PlayerProfile, block: int) -> Array:
-	var order := SeededRandom.new(absi(hash("%s|crises|%d" % [profile.name, block])) % 1000003 + 1).shuffled(IDS)
-	if block > 0:
-		var before := _order(profile, block - 1)
-		if order[0] == before[before.size() - 1]:
-			var held: Variant = order[0]
-			order[0] = order[1]
-			order[1] = held
-	return order
+## What sets each crisis off, as weights on top of 1: the week's event, a
+## meter in trouble, the weekday (the generator fails on Thursdays until
+## somebody finds out why).
+const LIKELY := {
+	"event_monsoon": {"power_cut": 4, "snakebite": 3, "dengue": 2},
+	"event_outbreak": {"donors": 3, "dengue": 3},
+	"event_festival": {"crowd": 3, "ramesh": 2},
+	"staff_low": {"ramesh": 2, "insurance": 1},
+	"public_low": {"crowd": 3, "inspection": 2},
+	"money_low": {"insurance": 3, "inspection": 2},
+	"thursday": {"power_cut": 3},
+}
+## A crisis not had for FRESH_AFTER days gets FRESH_WEIGHT more chances.
+const FRESH_AFTER := 18
+const FRESH_WEIGHT := 3
+## One crisis sets up the next: after a power cut the blood fridge warmed,
+## after dengue the platelets ran out, a crowd at the door brings the
+## inspectors, a snakebite brings the insurer's questions.
+const CHAINS := {"power_cut": "donors", "dengue": "donors", "crowd": "inspection", "snakebite": "insurance"}
+## The line that ties a chained crisis to the one before.
+const CHAIN_LINES := {
+	"power_cut": "After the power cut, the blood fridge warmed up overnight. Half the stock has gone.",
+	"dengue": "The dengue wards used every platelet in the city. Now there's a patient who needs blood.",
+	"crowd": "After the crowd at the door made the evening news, the inspectors have come to see for themselves.",
+	"snakebite": "The snakebite boy's bill has reached the insurer. The insurer has questions.",
+}
+
+
+## The crisis the day picks: never yesterday's crisis again, the next link
+## of a chain when the last crisis started one, otherwise weighted by what
+## the day is like. Picked once for the day and kept (a day played over
+## picks the same, from the same morning).
+static func _picked(profile: PlayerProfile, day: int) -> String:
+	if profile.count("crisis_pick_day") == day:
+		return str(IDS[clampi(profile.count("crisis_pick"), 0, IDS.size() - 1)])
+	var last := str(IDS[profile.count("crisis_pick")]) if profile.count("crisis_pick_day") > 0 else ""
+	var chosen := ""
+	if CHAINS.has(last) and str(CHAINS[last]) != last:
+		chosen = str(CHAINS[last])
+		profile.set_count("crisis_chained", day)
+		profile.set_count("crisis_chain_from", IDS.find(last))
+	else:
+		var weights := {}
+		for id: String in IDS:
+			weights[id] = 1
+		var reasons: Array[String] = []
+		for event: String in ["event_monsoon", "event_outbreak", "event_festival"]:
+			if profile.has_flag(event):
+				reasons.append(event)
+		for meter: String in Standing.METERS:
+			if Standing.started(profile) and Standing.is_low(profile, meter):
+				reasons.append(meter + "_low")
+		if Rival.weekday(day) == 3 and profile.count(Stakes.DONE["stakes_generator"]) == 0:
+			reasons.append("thursday")
+		for reason: String in reasons:
+			var more: Dictionary = LIKELY[reason]
+			for id: String in more:
+				weights[id] = int(weights[id]) + int(more[id])
+		# A crisis the hospital hasn't had for a while is more likely, so the
+		# whole set comes round instead of the weather's favourite twice.
+		for id: String in IDS:
+			var seen := profile.count("crisis_last_" + id)
+			if seen == 0 or day - seen > FRESH_AFTER:
+				weights[id] = int(weights[id]) + FRESH_WEIGHT
+		weights.erase(last)
+		var total := 0
+		for id: String in weights:
+			total += int(weights[id])
+		var dice := SeededRandom.new(absi(hash("%s|crisis|%d" % [profile.name, day])) % 1000003 + 1)
+		var mark := dice.next_int_in(0, total - 1)
+		for id: String in IDS:
+			if not weights.has(id):
+				continue
+			mark -= int(weights[id])
+			if mark < 0:
+				chosen = id
+				break
+	profile.set_count("crisis_pick_day", day)
+	profile.set_count("crisis_pick", IDS.find(chosen))
+	profile.set_count("crisis_last_" + chosen, day)
+	return chosen
+
+
+## The line that ties today's crisis to the last one, or "".
+static func chain_line(profile: PlayerProfile, day: int) -> String:
+	if profile.count("crisis_chained") != day or for_day(profile, day).is_empty():
+		return ""
+	return str(CHAIN_LINES.get(str(IDS[clampi(profile.count("crisis_chain_from"), 0, IDS.size() - 1)]), ""))
 
 
 static func levels_for(day: int) -> Array:

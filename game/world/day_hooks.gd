@@ -186,6 +186,8 @@ static func record_crisis(profile: PlayerProfile, right: bool) -> void:
 	profile.add_count("crises", 1)
 	if right:
 		profile.add_count("crises_right", 1)
+		# The morning paper notices a crisis handled well (Headline).
+		profile.set_count("crises_last_right", profile.day)
 
 
 ## The line about tomorrow shown as a day ends.

@@ -30,6 +30,9 @@
 "style": "dry",
 "say": "[sigh] ...Fine. I'll tell them the surgeons are with patients. Which is, annoyingly, true."
 },
+"...Fine. It's a fracture. I was in my fourteenth hour. Thank you. Don't tell the group.": {
+"style": "tired"
+},
 "...I did. At two. It looked like a stone.": {
 "style": "soft"
 },
@@ -52,6 +55,9 @@
 "style": "soft"
 },
 "...Morphine. Okay. Sure. That fixes everything, right?": {
+"style": "dry"
+},
+"...Nobody was supposed to notice the goat.": {
 "style": "dry"
 },
 "...Okay. Okay, Papa.": {
@@ -114,6 +120,9 @@
 "...Yes. Sure. Totally.": {
 "style": "dry"
 },
+"...You're very annoying when you're decent. Fine. I'll send the notes.": {
+"style": "soft"
+},
 "A 2018 study found that doctors let patients speak for a median of about 11 seconds before interrupting them.": {
 "style": "dry"
 },
@@ -164,6 +173,9 @@
 },
 "A coin. You looked before you leapt. Good.": {
 "style": "plain"
+},
+"A comeback. The canteen owes me a bet.": {
+"style": "lively"
 },
 "A complaint. From a resident who didn't get the cardiology seat. He says the seat went to the person sleeping with the Chief. His words were ruder. I've cleaned them up.": {
 "style": "dry"
@@ -280,6 +292,9 @@
 "A little duct, nobody's fault, he said. And a leaflet that should've been a phone call. That part was his fault, he said.": {
 "style": "dry"
 },
+"A lock and Grace. That generator will never fail again. It wouldn't dare.": {
+"style": "lively"
+},
 "A magazine wants you on the cover. The Chief Who Never Sleeps. I said you do sleep. They said that's not a cover.": {
 "style": "mock"
 },
@@ -295,11 +310,17 @@
 "A minute on the clock, and the answer is in the line you'd skip. Read every line.": {
 "style": "dry"
 },
+"A name. You'll get one. You'll also get a junior who stops telling you things.": {
+"style": "plain"
+},
 "A needle holder? Are you sure, Doctor?": {
 "style": "dry"
 },
 "A night shift as research. Very scientific.": {
 "style": "dry"
+},
+"A nineteen-year-old press officer who smells of cardamom. The City Times won't know what hit them.": {
+"style": "mock"
 },
 "A paratha at five, after prayers, with my tea. Only one. My daughter-in-law makes them very big.": {
 "style": "dry"
@@ -1096,6 +1117,9 @@
 "Bablu's on his chai break. Again. You take the head end, I've got the drip. Go, go!": {
 "style": "lively"
 },
+"Back again. The canteen has stopped taking bets on you. They say it's too easy.": {
+"style": "lively"
+},
 "Back on the chest.": {
 "style": "lively"
 },
@@ -1169,6 +1193,9 @@
 "Before you say anything, I've read three websites.": {
 "style": "dry"
 },
+"Before you say anything, the X-ray was rotated. The whole X-ray. Not me.": {
+"style": "lively"
+},
 "Before you tell a family something hard, sit down. Standing makes it sound like you're leaving.": {
 "style": "soft"
 },
@@ -1207,6 +1234,9 @@
 },
 "Better. You've got a face again. Don't make me do that twice.": {
 "style": "soft"
+},
+"Bhatt is talking about a second fountain. Get the numbers up before he finds the money for it.": {
+"style": "dry"
 },
 "Big swabs. Where's it coming from? Pack that corner first, hard. I'll pack the other three.": {
 "style": "lively"
@@ -1395,6 +1425,9 @@
 "Board report at five. Mr. Malhotra's been here since six, ironing his chart. I'm not exaggerating. I saw the iron.": {
 "style": "mock"
 },
+"Boring is very good for the accounts.": {
+"style": "lively"
+},
 "Bossy. I taught you that. Ask, then.": {
 "style": "dry"
 },
@@ -1439,6 +1472,9 @@
 "style": "mock"
 },
 "But you did.": {
+"style": "soft"
+},
+"Bye. Eat something. You sound like canteen dal.": {
 "style": "soft"
 },
 "Call Pooja. She's at school. Tell her... tell her her papa's being difficult.": {
@@ -1525,6 +1561,9 @@
 "CarePlus would like to take your night emergencies. You'd sleep. We'd... grow.": {
 "style": "mock"
 },
+"CarePlus, in our building. Dr. Khanna will post from our corridor. I'll get the cheque first.": {
+"style": "dry"
+},
 "CarePlus. The town will notice. So will Dr. Kapoor.": {
 "style": "dry"
 },
@@ -1603,11 +1642,20 @@
 "Chief, the night nurses want their allowance raised. CarePlus pays double for nights. They have a spreadsheet. With colours.": {
 "style": "dry"
 },
+"Chief, they're at the gate. The new girls are holding the banner upside down. I didn't correct them.": {
+"style": "mock"
+},
 "Chief, we could show them the new wing first. It's very shiny. The old wing could have a quiet morning.": {
+"style": "dry"
+},
+"Chief, your phone. Dr. Khanna, from CarePlus. He says it's about your patient. He said it politely, which worries me.": {
 "style": "dry"
 },
 "Chief. A proposal. We share a scanner. Your patients, our machine, my staff. Sensible, isn't it?": {
 "style": "mock"
+},
+"Chief. Another month, another vote. The board likes to check the chair is still warm.": {
+"style": "dry"
 },
 "Chief. Congratulations again. Now. The budget. The strike settlement promised two nurses on every night shift.": {
 "style": "plain",
@@ -1622,8 +1670,14 @@
 "Chief. Don't worry, I'm not here about the CT backlog. I'm here about something with a much longer backlog.": {
 "style": "dry"
 },
+"Chief. Half the nurses are at the gate with placards. I'm the one they sent in. Lucky me.": {
+"style": "mock"
+},
 "Chief. I've thanked a lot of doctors in this building. Mostly for coming in under budget. This is different.": {
 "style": "soft"
+},
+"Chief. It's Thursday, and the generator has failed again. So I followed my nose to the basement.": {
+"style": "dry"
 },
 "Chief. Last night I gave Mr. Arora his blood thinner twice. Priya caught it at two. He's fine. Completely fine.": {
 "style": "plain"
@@ -1634,11 +1688,29 @@
 "Chief. Sit, sit. I brought my stethoscope out of habit. I'm not staying.": {
 "style": "dry"
 },
+"Chief. The account is at zero. Not low. Zero. I checked it twice, and then I checked it lying down.": {
+"style": "dry"
+},
+"Chief. The account's at zero again. Something shuts for a week.": {
+"style": "plain"
+},
+"Chief. The gate again. Same placards. Somebody has added glitter this time.": {
+"style": "mock"
+},
+"Chief. The intercom on your desk. The little red light. It's been on since Diwali.": {
+"style": "dry"
+},
 "Chief. The numbers again. Sit. Mr. Malhotra has a new chart, and a new pointer to go with it.": {
 "style": "dry"
 },
+"Chief. The nurses are at the gate again.": {
+"style": "plain"
+},
 "Chief. There's a television van outside. They want the doctor who ran the crash. In front of the trauma bay, looking tired but heroic.": {
 "style": "dry"
+},
+"Chief. Today is not a report. Every thirty days this board votes on its confidence in the chair. Today is that day. Sit.": {
+"style": "plain"
 },
 "Chief. Two minutes. It's personal. It's about Priya. Don't make that face.": {
 "style": "lively"
@@ -1649,8 +1721,14 @@
 "Chief. Your numbers. I asked for them on one page. Mr. Malhotra gave me four. Sit.": {
 "style": "dry"
 },
+"Chief. Zero again. I've stopped checking it lying down. Now I check it with my eyes closed.": {
+"style": "dry"
+},
 "Choice B, a second doctor at night, so the senior resident isn't alone with the whole floor. Very worthy. Nobody puts a night doctor in a newspaper.": {
 "style": "dry"
+},
+"Choose carefully. Last time, somebody in this town waited a week for us.": {
+"style": "plain"
 },
 "Claim clean, family informed, nobody committed fraud. I may put you on the billing committee. That's a threat.": {
 "style": "dry"
@@ -1978,6 +2056,9 @@
 "Doctor to doctor. Ask him the time. Watch him look at his wrist.": {
 "style": "dry"
 },
+"Doctor! ...Okay, it's a little bit funny. It's also a patient's X-ray. Give me your phone. I'm deleting it myself.": {
+"style": "lively"
+},
 "Doctor! I came down for my cousin's engagement. And to show you this.": {
 "style": "lively"
 },
@@ -1997,6 +2078,9 @@
 "style": "mock"
 },
 "Doctor, a name on the bag isn't enough. Two people check it at the bed, against the band. Every time.": {
+"style": "dry"
+},
+"Doctor, a transfer from CarePlus. Mr. Gopal Shetty, fifty-eight. They sent him because his insurance didn't approve. The bill did.": {
 "style": "dry"
 },
 "Doctor, adrenaline's due.": {
@@ -2191,6 +2275,9 @@
 "Doctor. Tell Rubina I'm sorry about the harness.": {
 "style": "soft"
 },
+"Doctor. Ten days on. The board votes again, as promised. Sit, please.": {
+"style": "plain"
+},
 "Doctor. The last surgeon had a very serious moustache and very cold hands. Warm your hands.": {
 "style": "dry"
 },
@@ -2374,6 +2461,9 @@
 },
 "Dr. Bhatt has a new watch. Gold. I notice watches. I notice everything. It's a curse, and occasionally a career.": {
 "style": "dry"
+},
+"Dr. Bhatt has returned the good pen. Without the cap.": {
+"style": "mock"
 },
 "Dr. Bose asks me to pass on that next time, you tell him about the asthma before she wheezes, not after. He's not wrong. Nobody asked her.": {
 "style": "dry"
@@ -2695,6 +2785,9 @@
 "Every single one. For me. Apparently that's romance now.": {
 "style": "mock"
 },
+"Every strike is the same strike, Chief. Only the patients change.": {
+"style": "tired"
+},
 "Every tag right. Even the man shouting the loudest, who was fine. He's still shouting. He's still fine.": {
 "style": "mock"
 },
@@ -2902,6 +2995,9 @@
 "Finally! Somebody gets it.": {
 "style": "mock"
 },
+"Finally, some excitement that isn't a code. I'll bring a torch. The basement lights are also 'failing'.": {
+"style": "lively"
+},
 "Finally. A private room, as it should be. My son pays for half this hospital's air conditioning.": {
 "style": "dry"
 },
@@ -3095,6 +3191,9 @@
 "Formally. Good. I like things in writing. I was a postmistress.": {
 "style": "dry"
 },
+"Forty cataracts to reschedule. I'll make the calls myself. In my calm voice.": {
+"style": "dry"
+},
 "Forty minutes ago, near the bus stop. The dog's still there, looking proud of itself.": {
 "style": "dry"
 },
@@ -3124,6 +3223,15 @@
 },
 "Four o'clock. I'll have them sign in at the side door. Very discreet.": {
 "style": "mock"
+},
+"Four to three, Chief. Again. One of your numbers is on the floor, and the board can count.": {
+"style": "plain"
+},
+"Four to three. You keep the chair by one vote. The one vote would like you to know it was hers.": {
+"style": "dry"
+},
+"Four to three. You keep the chair. Just.": {
+"style": "plain"
 },
 "Four. I'm counting. Don't be late, I will notice.": {
 "style": "dry"
@@ -3171,6 +3279,9 @@
 "style": "dry"
 },
 "From the start. Finally.": {
+"style": "dry"
+},
+"From this board, it's the only one you'll get.": {
 "style": "dry"
 },
 "Full dose, slowly, adrenaline ready just in case. Antivenom isn't something you do halfway.": {
@@ -3620,6 +3731,9 @@
 "He has a very good tailor. And twelve slides on outsourcing. Fourteen, since Tuesday.": {
 "style": "dry"
 },
+"He has already asked where the good pen is.": {
+"style": "mock"
+},
 "He keeps saying he fell. Nobody falls on four sides.": {
 "style": "dry"
 },
@@ -3756,6 +3870,9 @@
 "He's been asking for three months. Come to my office at nine. I've run out of excuses. He says tonight it goes to my father.": {
 "style": "lively"
 },
+"He's bringing the fountain brochure. I've hidden the chequebook.": {
+"style": "mock"
+},
 "He's busy. Very full stomach.": {
 "style": "dry"
 },
@@ -3768,6 +3885,9 @@
 },
 "He's filming you. That's not an examination.": {
 "style": "dry"
+},
+"He's fine. I closed it. I'm not calling to gloat. I'm calling to gloat a little, and then to tell you who signed the discharge.": {
+"style": "mock"
 },
 "He's gone. Not to Nashik, not to Indore. Sacked, and reported to the medical council. I went home and slept nine hours. First time since I was twenty-three.": {
 "style": "lively"
@@ -3797,6 +3917,9 @@
 "style": "dry"
 },
 "He's printed your photo on the office colour printer. His boss thinks it's a wanted poster.": {
+"style": "mock"
+},
+"He's started calling the canteen the food court. Hurry.": {
 "style": "mock"
 },
 "He's still angry. He just has better manners in the morning.": {
@@ -4048,6 +4171,9 @@
 "I copied her tablets from the GP letter exactly. So that part's definitely right. No cap. Copy-paste is my one skill.": {
 "style": "lively"
 },
+"I counted twice. Then I counted the people. Four to three.": {
+"style": "dry"
+},
 "I danced with my mother. She cried. My father made a speech about grandchildren. He said grandchildren seventeen times. I counted.": {
 "style": "dry"
 },
@@ -4156,6 +4282,9 @@
 "style": "soft"
 },
 "I heard the call. An aneurysm? So the junior missed it on the morning round. Unlucky.": {
+"style": "dry"
+},
+"I hope so. I liked the old chart better.": {
 "style": "dry"
 },
 "I keep saying I'm too busy. You can only be too busy for so many years before they start asking questions.": {
@@ -4308,6 +4437,9 @@
 },
 "I threw up once. Not hungry at all, which is not like me.": {
 "style": "dry"
+},
+"I ticked it very firmly.": {
+"style": "lively"
 },
 "I time closings in songs now. A hernia is two ghazals. A gallbladder is three and an encore.": {
 "style": "dry"
@@ -4647,6 +4779,9 @@
 "I've had the lump for two years. The doctor said 'small operation'. I said 'small lump, no need'.": {
 "style": "dry"
 },
+"I've laminated the ballots this time. The last ones got chai on them.": {
+"style": "lively"
+},
 "I've lasted twenty-six years in a Goan family WhatsApp group. I can last anywhere.": {
 "style": "dry"
 },
@@ -4667,6 +4802,9 @@
 },
 "I've posted things I shouldn't have. A nurse's photo, once. It came from a man who knew exactly what it would do. I didn't ask why. I should have asked why.": {
 "style": "soft"
+},
+"I've printed ballots. Proper ones, with a box to tick. I ironed them.": {
+"style": "lively"
 },
 "I've read this file three times. I don't think anyone could have stopped it. Convince me otherwise.": {
 "style": "tired"
@@ -4912,6 +5050,9 @@
 "It was me. It was a very polite notice. I've framed it.": {
 "style": "mock"
 },
+"It was mine. You owe me a samosa, and a better month.": {
+"style": "dry"
+},
 "It was very hard. Remember that when you get an intern.": {
 "style": "dry"
 },
@@ -4932,6 +5073,9 @@
 },
 "It's Tanya. She never got on the bus home. She checked into the lodge instead.": {
 "style": "soft"
+},
+"It's a formality. Mostly. Sit up straight.": {
+"style": "dry"
 },
 "It's a good drug. It's a good box. It's a good watch I'm going to buy myself. Goodnight, Doctor.": {
 "style": "dry"
@@ -5118,6 +5262,9 @@
 "Keyhole gallbladder, at CarePlus, three days ago. Home the same evening, with a leaflet and a number that rings for ever.": {
 "style": "dry"
 },
+"Kind, then firm. That's how I raised my nephews. Two of them are lawyers now.": {
+"style": "lively"
+},
 "Know what? That I'm in a bathroom at half past one, on our wedding night, phoning a doctor? I think he's starting to guess.": {
 "style": "dry"
 },
@@ -5160,6 +5307,9 @@
 },
 "Last stitch. Well done, everyone. Rohit, you can have your appendix in a jar.": {
 "style": "lively"
+},
+"Last time it was a lawyer's letter to my hospital about an ankle. This time it's my phone call to you. Consider us even. Almost.": {
+"style": "dry"
 },
 "Last trolley run, Doctor. If you beat my time, I'm telling everyone you cheated.": {
 "style": "mock"
@@ -5356,6 +5506,9 @@
 "style": "lively"
 },
 "Mani calls you Dr. Empty Tiffin. Three nights, no dinner. He's taking it very personally.": {
+"style": "dry"
+},
+"Mani says his runner, Bablu, sits by it with his tea. Bablu is nineteen and has a cousin at the City Times. You see where this goes.": {
 "style": "dry"
 },
 "Mani would charge twenty rupees for the privilege, and the samosas would still be cold.": {
@@ -5738,6 +5891,9 @@
 "My friend the doctor. Here. Chai, from me, which is better than Mani's. Don't tell Mani.": {
 "style": "lively"
 },
+"My grandfather's village. No doctor for forty kilometres. I go on Sundays. I don't post it, because then it becomes about me.": {
+"style": "soft"
+},
 "My hands. Step back. Now.": {
 "style": "dry"
 },
@@ -5990,6 +6146,9 @@
 "Night allowance again, Chief. Their spreadsheet has grown a second page.": {
 "style": "dry"
 },
+"Night allowance, a lift that works, and one thank-you that isn't a memo. That's the whole list. I wrote it neatly.": {
+"style": "dry"
+},
 "Night doctor said, call me if it's bad. It's bad. The phone is off.": {
 "style": "dry"
 },
@@ -6039,11 +6198,17 @@
 "No dessert? You're the first doctor who hasn't ordered dessert on a Velora card. It's refreshing. My manager will hate you.": {
 "style": "lively"
 },
+"No diesel, no generator, and Mr. Malhotra orders more from the same man. It's a very efficient business. Just not ours.": {
+"style": "mock"
+},
 "No dinner last night? Your stomach just growled at bed three. Bed three growled back.": {
 "style": "mock"
 },
 "No dinner? Mani's offended. He's put extra chilli in your name.": {
 "style": "mock"
+},
+"No drama. In this hospital. I'll believe it when I see it.": {
+"style": "dry"
 },
 "No hard feelings about the vote. I've had a very successful year. Ask anyone. Ask the newspaper.": {
 "style": "mock"
@@ -6068,6 +6233,9 @@
 },
 "No pain. He ate two biscuits on the way here. Greedy, not sick.": {
 "style": "dry"
+},
+"No reel. Maybe a story. Twenty-four hours and it's gone. Like my weekends.": {
+"style": "lively"
 },
 "No response. Nothing.": {
 "style": "plain"
@@ -6095,6 +6263,15 @@
 },
 "No travel. No pets. Just the mess food, which is a crime anyway.": {
 "style": "dry"
+},
+"No votes against, again. The board is starting to find you dull. That's a compliment, Chief.": {
+"style": "dry"
+},
+"No votes against. Mr. Malhotra took four minutes, because he wanted to use the box properly. The chair is yours. Keep it that way.": {
+"style": "dry"
+},
+"No votes against. The chair is yours.": {
+"style": "plain"
 },
 "No worries. I asked someone else. They said yes. Just saying.": {
 "style": "dry"
@@ -6299,6 +6476,12 @@
 "Not yet means soon. Smile at the nurses. Nurses run hospitals. Doctors only think they do.": {
 "style": "lively"
 },
+"Not yet, Doctor. The numbers are still where you left them. Another ten days.": {
+"style": "plain"
+},
+"Not yet. Another ten days, Doctor.": {
+"style": "plain"
+},
 "Not yet. Ask me again when my life has fewer lawyers in it.": {
 "style": "dry"
 },
@@ -6337,6 +6520,9 @@
 },
 "Nothing. Except passengers without change.": {
 "style": "dry"
+},
+"Nothing. Good. Let the numbers do the talking next time.": {
+"style": "soft"
 },
 "Nothing. He snores.": {
 "style": "dry"
@@ -6833,6 +7019,9 @@
 "Pity. Papers are how juniors become seniors. Some juniors stay juniors. For a very long time.": {
 "style": "dry"
 },
+"Plain and true. His son is a lawyer, by the way. Varun is going to hear about this. Loudly.": {
+"style": "dry"
+},
 "Plain words with the family yesterday. Good. Jargon is how doctors hide.": {
 "style": "plain"
 },
@@ -6916,6 +7105,9 @@
 "Priya's acting head nurse. She's ordered a new badge. It says Acting, very small.": {
 "style": "dry"
 },
+"Probably is the word that worries the board, Doctor.": {
+"style": "dry"
+},
 "Probably. That's a doctor's yes, isn't it. My mother says probably the same way.": {
 "style": "dry"
 },
@@ -6961,8 +7153,14 @@
 "Quick question. Is it normal to forget whether you ate today? Asking for a friend. The friend is me.": {
 "style": "dry"
 },
+"Quietly. Putting him on speaker, then. Quietly.": {
+"style": "mock"
+},
 "Quietly. That's how we got to twelve, Doctor. Quietly.": {
 "style": "dry"
+},
+"Quietly. The only way anything gets fixed in this building.": {
+"style": "soft"
 },
 "Quietly. With him, quietly means he gets to do it again somewhere quieter.": {
 "style": "dry"
@@ -7228,8 +7426,14 @@
 "Salim Sheikh. Salim. Mummy's coming. Tell Papa it's okay about the cake.": {
 "style": "soft"
 },
+"Same as last time. The wards hold till evening, and then they don't.": {
+"style": "tired"
+},
 "Same as yesterday, in a brand new way.": {
 "style": "lively"
+},
+"Same bank, same plan by tonight. Something shuts for a week. Please pick, I can't.": {
+"style": "tired"
 },
 "Same drill, Doctor. Card's on the trolley.": {
 "style": "plain"
@@ -7379,6 +7583,9 @@
 "style": "dry"
 },
 "Seven donors, three units needed, and a family that lies with love. No hints today, Doctor.": {
+"style": "dry"
+},
+"Seven for, none against. The chair is yours for another month. Try to keep it boring.": {
 "style": "dry"
 },
 "Seven keen donors, three units, and a family that would lie under oath for their nani. No hints today, Doctor.": {
@@ -8193,6 +8400,9 @@
 "style": "dry",
 "say": "[sigh] Still here. Still a coconut."
 },
+"Still not, Doctor. Two numbers are where Dr. Bhatt left them. Another ten days.": {
+"style": "plain"
+},
 "Still nothing, Doctor. We've given it everything. Your call.": {
 "style": "soft"
 },
@@ -8251,6 +8461,9 @@
 "style": "dry"
 },
 "Straight. Like your notes should be. Now go and be senior at someone.": {
+"style": "mock"
+},
+"Strangers on our ward who don't know where the oxygen is. Fine. I'll walk them round. Slowly.": {
 "style": "mock"
 },
 "Strong again. Nurses staying, money adding up, a town that trusts us. Don't get comfortable. Comfortable is how hospitals start losing.": {
@@ -8377,6 +8590,9 @@
 "Tell my family I was brave.": {
 "style": "mock"
 },
+"Tell the group and I'll deny it. Tell my mother and I'll move to Ohio.": {
+"style": "mock"
+},
 "Tell us where it turned.": {
 "style": "plain"
 },
@@ -8390,10 +8606,16 @@
 "style": "dry",
 "say": "[sigh] Ten again. I've stopped asking for more staff. I've started asking for miracles. Your board, Chief."
 },
+"Ten days are up, Doctor. The board votes again.": {
+"style": "plain"
+},
 "Ten days without chopping. Babu will poison half of Station Road.": {
 "style": "mock"
 },
 "Ten days. My nephew will run the stall. He'll make terrible tea. People will miss me.": {
+"style": "dry"
+},
+"Ten days. Then they vote again. Comebacks are a tradition in this building. So is gossip.": {
 "style": "dry"
 },
 "Ten from the grounds, and I'm needed inside. No card. Rules in your head, Chief.": {
@@ -8412,6 +8634,9 @@
 "style": "lively"
 },
 "Ten minutes. In this hospital, that's a sabbatical.": {
+"style": "dry"
+},
+"Ten more days, Doctor. Dr. Bhatt has asked us to vote quickly. He has a ribbon to cut.": {
 "style": "dry"
 },
 "Ten more off the highway. I'm needed inside again. Tag them by the rules, not by the noise.": {
@@ -8906,6 +9131,12 @@
 "The X-ray printer jammed at six, again. The radiographer kicked it, and it started. He's writing that up as a technique.": {
 "style": "dry"
 },
+"The X-ray's in the envelope. Even I can see the line across the bone. That's not a sprain, Doctor. That's a fracture.": {
+"style": "plain"
+},
+"The account, Chief. Zero. I've brought the same file. It's thinner. Something has to shut for a week.": {
+"style": "dry"
+},
 "The administrator. Excel sheets for blood. You'll meet him. Everybody does.": {
 "style": "dry"
 },
@@ -8928,6 +9159,9 @@
 "The antibiotic stays the same. You said that before we went up. I'm going to pretend I didn't hear it.": {
 "style": "soft"
 },
+"The bank wants a plan by tonight. My plan is that we shut something for a week. The question is what.": {
+"style": "dry"
+},
 "The bar is higher this year, Chief. Last year's good is this year's ordinary.": {
 "style": "dry"
 },
@@ -8942,6 +9176,9 @@
 },
 "The board can vote without you for half an hour. Score her, fluid her, and tell me what the pressure does.": {
 "style": "lively"
+},
+"The board has voted you back, Chief. Mostly out of fear of Dr. Bhatt.": {
+"style": "dry"
 },
 "The board said left, and you said yes. Read that board like it's lying to you.": {
 "style": "dry"
@@ -9051,6 +9288,9 @@
 "The diaphragm is for high sounds. That rumble is low. Turn it over, use the bell, lightly. There. The train. Mitral stenosis. Now you'll never forget it.": {
 "style": "plain"
 },
+"The diesel man's van is down there. It's always there on Thursdays. He fills our tank on Wednesday, and on Thursday the night porter helps him take half of it back.": {
+"style": "plain"
+},
 "The director wants a real doctor to check the scene. I said you'd do it. Doctor, he's wearing the stethoscope like a garland.": {
 "style": "mock"
 },
@@ -9104,6 +9344,9 @@
 },
 "The good tin. Then I can sleep. Thank you, young doctor.": {
 "style": "soft"
+},
+"The government hospital will love us. For about a day.": {
+"style": "mock"
 },
 "The grandmother says she'll bring sweets every year. Last year's snakebite family still does.": {
 "style": "lively"
@@ -9209,6 +9452,9 @@
 "The lights are Mr. Malhotra's job. The people are yours.": {
 "style": "dry"
 },
+"The list hasn't changed. Night allowance, the lift, one real thank-you. They've just underlined it twice.": {
+"style": "dry"
+},
 "The little one is eating the leaflets. That's one question, Doctor.": {
 "style": "dry"
 },
@@ -9281,6 +9527,18 @@
 "The notes say the call was yours. I've read them twice. Now you'll read them, out loud.": {
 "style": "dry"
 },
+"The numbers are off the floor. The board votes again, and this time it's yours. Welcome back, Chief.": {
+"style": "lively"
+},
+"The numbers are up. The board votes, and the chair is yours again. Please stop making us do this.": {
+"style": "dry"
+},
+"The numbers are up. The chair is yours again, Chief.": {
+"style": "plain"
+},
+"The numbers aren't where we'd like them. But the board has had enough of fountains. Welcome back, Chief. Don't make us do this again.": {
+"style": "tired"
+},
 "The nurse from Pune has agreed to testify. She's scared. She's coming anyway. That's what courage looks like at forty-five. It looks tired.": {
 "style": "soft"
 },
@@ -9307,6 +9565,9 @@
 },
 "The other doctor finished. You held my hand. That's the part I'll remember.": {
 "style": "soft"
+},
+"The other end is in the canteen, behind the tea urn. Every word you say in that office comes out next to the samosas.": {
+"style": "dry"
 },
 "The page. Yes. Let them post it. This time I'll write the caption myself.": {
 "style": "lively"
@@ -9400,6 +9661,9 @@
 },
 "The school bus and a milk tanker, at the level crossing. The kids are scared, the driver's worse, and there's milk everywhere.": {
 "style": "plain"
+},
+"The second fountain has been cancelled. I have never been happier to cancel anything.": {
+"style": "lively"
 },
 "The secret of thirty years in surgery? Sit when you can. Eat when you can. Sleep when you can.": {
 "style": "dry"
@@ -9495,6 +9759,9 @@
 "The ward. Obviously. I told him. He nodded like a scrub nurse. Instantly, and without opinions.": {
 "style": "dry"
 },
+"The wards will hold till evening. After that, we start choosing which bells to answer.": {
+"style": "plain"
+},
 "The water main's mended, they say. The bug hasn't heard. Another eight came in at dawn.": {
 "style": "dry"
 },
@@ -9565,6 +9832,9 @@
 "style": "dry"
 },
 "Their best is why I'm on your trolley.": {
+"style": "dry"
+},
+"Their note says ankle sprain, crepe bandage, review if needed. Signed, Dr. Varun Khanna.": {
 "style": "dry"
 },
 "Their turn. I'll say it more politely than that.": {
@@ -9751,6 +10021,9 @@
 "They caught them. Four men. Twenty-three victims in their phones. Doctors, teachers, a priest. The inspector said I was the first one who ever walked in.": {
 "style": "plain"
 },
+"They do end. People remember how.": {
+"style": "dry"
+},
 "They do! Stand still, keep dripping. Life lessons.": {
 "style": "mock"
 },
@@ -9843,6 +10116,12 @@
 "Third cup I've made today. You've drunk none of them, and now you're wearing one.": {
 "style": "dry",
 "say": "[sigh] Third cup I've made today. You've drunk none of them, and now you're wearing one."
+},
+"Thirty days again, Chief. The board votes. Please sit. Nobody has brought snacks, so it's serious.": {
+"style": "dry"
+},
+"Thirty days, Chief. The board votes on the chair. Sit, please.": {
+"style": "plain"
 },
 "Thirty minutes, ten jobs, and the inspectors always open the sluice room. Always.": {
 "style": "dry"
@@ -10378,6 +10657,12 @@
 "Two nights, no dinner. If you faint, I'm filming it for the group. Eat.": {
 "style": "mock"
 },
+"Two numbers on the floor again, Doctor. The board has voted. Ten days as Head of Department. Dr. Bhatt is already in the lift.": {
+"style": "plain"
+},
+"Two numbers on the floor. Ten days as Head of Department, Doctor.": {
+"style": "plain"
+},
 "Two nurses from CarePlus have asked to join us. For less money. Mr. Malhotra had to sit down.": {
 "style": "mock"
 },
@@ -10389,6 +10674,9 @@
 },
 "Two of us, at the bedside, band against bag. Slow, boring, and nobody dies of it. Perfect.": {
 "style": "dry"
+},
+"Two of your three numbers are on the floor. The board has voted. For ten days you are Head of Department again. Dr. Bhatt will act as Chief.": {
+"style": "plain"
 },
 "Two on exam leave, one at a funeral, and one at a cricket match. He says it's a funeral. Rota, Chief.": {
 "style": "mock"
@@ -10664,6 +10952,9 @@
 "We're terrible people. Good doctors. Terrible people.": {
 "style": "dry"
 },
+"We've done this before. That's not as comforting as it sounds.": {
+"style": "dry"
+},
 "We've heard Dr. Kapoor. Forty minutes, three videos, and a pause that lasted longer than my marriage. Now you.": {
 "style": "dry"
 },
@@ -10733,6 +11024,9 @@
 },
 "Whatever price. Mr. Malhotra just felt a chill and doesn't know why.": {
 "style": "dry"
+},
+"Whatever we shut, somebody in this town finds out the hard way.": {
+"style": "plain"
 },
 "Wheelchair! Go round it!": {
 "style": "lively"
@@ -10845,6 +11139,9 @@
 },
 "With your blessing. That's kind. It's also how wards empty, one blessing at a time.": {
 "style": "dry"
+},
+"Without a memo. They'll faint. Go, before Mr. Malhotra prints one.": {
+"style": "lively"
 },
 "Woken them up. That's the important part. Please tell my mother that part. Twice.": {
 "style": "dry"
@@ -11010,6 +11307,9 @@
 },
 "You called home? My mother wants a call every night, and a report. With bullet points.": {
 "style": "lively"
+},
+"You called me quietly, that time with the ankle. So I'm calling you quietly. That's the deal now, apparently.": {
+"style": "dry"
 },
 "You called your senior when it mattered. Kabir says that's rarer than it should be.": {
 "style": "plain"
@@ -11541,6 +11841,9 @@
 "style": "lively"
 },
 "Your patient, your lead. I'll hold the camera and keep my opinions under the drapes. Mostly.": {
+"style": "dry"
+},
+"Your patient. Your X-ray. My weekend. Mr. Bhonsle, sent home from Riverside on Tuesday with 'gastritis'. He came to us with a leaking ulcer.": {
 "style": "dry"
 },
 "Your patients are where you left them. Mostly.": {

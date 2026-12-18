@@ -14,6 +14,15 @@ const OLD_NAMES := {"wound": ["Deepa", "Rawat"], "appendix": ["Rohit", "Kulkarni
 	"spleen": ["Imran"], "hip": ["Gomes", "Philomena"], "bile_leak": ["Sinha", "Rekha"], "gallbladder": ["Farida", "Ansari"]}
 
 
+## A meter after the morning's settle back toward the middle (Standing.settle).
+func _settled(value: int, day: int) -> int:
+	if value > Standing.MIDDLE:
+		return value - int(ceil(float(value - Standing.MIDDLE) / 15.0))
+	if value < Standing.MIDDLE - 10 and day % 2 == 0:
+		return value + 1
+	return value
+
+
 func _doctor(day: int, flags: Array = []) -> PlayerProfile:
 	var doctor := PlayerProfile.new()
 	doctor.name = "Asha Verma"
@@ -83,6 +92,8 @@ func test_every_day_for_two_thousand_days_is_built_from_real_pieces() -> void:
 	var chief := StoryBook.chapter("chief")
 	# The crises' talks are in their own chapter (stage 18).
 	chief.merge(StoryBook.chapter("crises"))
+	# The board's vote and the price of a low meter are the boardroom's (1.30.0).
+	chief.merge(StoryBook.chapter(Stakes.CHAPTER))
 	var cases := StoryBook.chapter("cases")
 	var doctor := _doctor(29)
 	for day in range(ChiefDays.FIRST_DAY, 2000):
@@ -274,10 +285,11 @@ func test_an_events_week_costs_its_meter_every_morning_once() -> void:
 	var before := Standing.value(doctor, "staff")
 	ChiefDays.prepare(doctor, day)
 	var lost := 1 + (ChiefDays.drift(day) if ChiefDays.drift_meter(day) == "staff" else 0)
-	expect_equal(Standing.value(doctor, "staff"), before - lost, "the outbreak costs the staff")
+	var after := _settled(before - lost, day)
+	expect_equal(Standing.value(doctor, "staff"), after, "the outbreak costs the staff")
 	expect(doctor.has_flag("event_outbreak") and not doctor.has_flag("event_monsoon"))
 	ChiefDays.prepare(doctor, day)
-	expect_equal(Standing.value(doctor, "staff"), before - lost, "only once a day")
+	expect_equal(Standing.value(doctor, "staff"), after, "only once a day")
 
 
 func test_the_festival_crash_and_the_outbreak_rota_always_roll_a_fair_puzzle() -> void:
@@ -409,10 +421,11 @@ func test_each_morning_loses_a_little_ground_once() -> void:
 	# This week's event, if it costs the same meter, takes its point too.
 	var event := ChiefDays.event_for(doctor, 47)
 	var lost := ChiefDays.drift(47) + int(not event.is_empty() and str(ChiefDays.EVENTS[event]["meter"]) == meter)
+	var after := _settled(before - lost, 47)
 	ChiefDays.prepare(doctor, 47)
-	expect_equal(Standing.value(doctor, meter), before - lost)
+	expect_equal(Standing.value(doctor, meter), after)
 	ChiefDays.prepare(doctor, 47)
-	expect_equal(Standing.value(doctor, meter), before - lost, "a replayed day doesn't lose it twice")
+	expect_equal(Standing.value(doctor, meter), after, "a replayed day doesn't lose it twice")
 	expect_equal(doctor.count("chief_days"), 1)
 
 

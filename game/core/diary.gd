@@ -104,6 +104,11 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 	var first := Firsts.diary_line(profile, day)
 	if not first.is_empty() and not _written(profile, first):
 		lines.append(_note(profile, first))
+	# What there was to lose (1.30.0): a mark a wrong call left, a story
+	# from the Stakes, the board's vote.
+	for line: String in [Marks.diary_line(profile, day), Stakes.diary_line(profile, day), vote_line(profile, day)]:
+		if not line.is_empty() and not _written(profile, line):
+			lines.append(_note(profile, line))
 	_add(lines, _casualty(profile, summary))
 	if int(summary.get("g", 0)) > 0:
 		_add(lines, pick(profile, "fall", {}))
@@ -436,6 +441,23 @@ static func unread(profile: PlayerProfile) -> int:
 ## read too).
 static func read_locker(profile: PlayerProfile, index: int) -> void:
 	profile.set_count(READ, maxi(profile.count(READ), index + 1))
+
+
+## The diary on a day the board voted on the chair, or "".
+const VOTE_LINES := {
+	"kept": "The board voted. Nobody against. Malhotra ticked the box so hard he tore the ballot.",
+	"close": "Kept the chair by one vote. Iyer's. She wants a samosa. She'll get two.",
+	"out": "Voted out of my own chair. Head of Department again, for ten days. Bhatt has the good pen.",
+	"back": "Back in the chair. The fountain's under review. So am I, always.",
+	"mercy": "Back in the chair because the board got tired of fountains. Not my finest comeback. Still a comeback.",
+	"still_out": "Not yet, says the board. Ten more days of Bhatt's ideas. I'm keeping a list. It's long.",
+}
+
+
+static func vote_line(profile: PlayerProfile, day: int) -> String:
+	for entry: Dictionary in Record.of_day(profile, day, "vote"):
+		return str(VOTE_LINES.get(str(entry.get("w", "")), ""))
+	return ""
 
 
 # --- The casebook ---------------------------------------------------------------------

@@ -1,0 +1,257 @@
+{
+	"price_strike": [
+		{"one_of": [
+			[
+				{"say": "priya", "text": "Chief. Half the nurses are at the gate with placards. I'm the one they sent in. Lucky me.", "mood": "worried", "to": "you"},
+				{"say": "priya", "text": "Night allowance, a lift that works, and one thank-you that isn't a memo. That's the whole list. I wrote it neatly.", "mood": "calm", "gesture": "open_hands", "to": "you"},
+				{"say": "iyer", "text": "The wards will hold till evening. After that, we start choosing which bells to answer.", "mood": "worried", "to": "you"}
+			],
+			[
+				{"say": "priya", "text": "Chief. The gate again. Same placards. Somebody has added glitter this time.", "mood": "worried", "to": "you"},
+				{"say": "priya", "text": "The list hasn't changed. Night allowance, the lift, one real thank-you. They've just underlined it twice.", "mood": "calm", "gesture": "open_hands", "to": "you"},
+				{"say": "iyer", "text": "Same as last time. The wards hold till evening, and then they don't.", "mood": "worried", "to": "you"}
+			],
+			[
+				{"say": "priya", "text": "Chief, they're at the gate. The new girls are holding the banner upside down. I didn't correct them.", "mood": "calm", "to": "you"},
+				{"say": "iyer", "text": "Every strike is the same strike, Chief. Only the patients change.", "mood": "tired", "to": "you"}
+			]
+		], "else": [
+			{"say": "priya", "text": "Chief. The nurses are at the gate again.", "mood": "worried", "to": "you", "again": true}
+		]},
+		{"choose": [
+			{"tone": "Go out", "text": "I'll go out to the gate. Now. Without a memo.", "flag": "strike_went_out", "standing": {"staff": 6, "money": -4}, "trust": {"priya": 3},
+				"then": [{"say": "priya", "text": "Without a memo. They'll faint. Go, before Mr. Malhotra prints one.", "mood": "happy"}]},
+			{"tone": "Agency", "text": "Get agency nurses for today. The patients can't wait for a meeting.", "flag": "strike_agency_day", "standing": {"money": -6, "staff": -4}, "trust": {"priya": -3},
+				"then": [{"say": "priya", "text": "Strangers on our ward who don't know where the oxygen is. Fine. I'll walk them round. Slowly.", "mood": "angry"}]},
+			{"tone": "Wait", "text": "We hold the wards and wait. Strikes end.", "flag": "strike_waited", "standing": {"public": -4, "staff": -2},
+				"then": [{"say": "iyer", "text": "They do end. People remember how.", "mood": "calm"}]}
+		]}
+	],
+	"price_shut": [
+		{"one_of": [
+			[
+				{"say": "malhotra", "text": "Chief. The account is at zero. Not low. Zero. I checked it twice, and then I checked it lying down.", "mood": "worried", "to": "you"},
+				{"say": "malhotra", "text": "The bank wants a plan by tonight. My plan is that we shut something for a week. The question is what.", "mood": "worried", "gesture": "shrug", "to": "you"},
+				{"say": "iyer", "text": "Whatever we shut, somebody in this town finds out the hard way.", "mood": "calm", "to": "you"}
+			],
+			[
+				{"say": "malhotra", "text": "Chief. Zero again. I've stopped checking it lying down. Now I check it with my eyes closed.", "mood": "worried", "to": "you"},
+				{"say": "malhotra", "text": "Same bank, same plan by tonight. Something shuts for a week. Please pick, I can't.", "mood": "worried", "gesture": "shrug", "to": "you"},
+				{"say": "iyer", "text": "Choose carefully. Last time, somebody in this town waited a week for us.", "mood": "calm", "to": "you"}
+			],
+			[
+				{"say": "malhotra", "text": "The account, Chief. Zero. I've brought the same file. It's thinner. Something has to shut for a week.", "mood": "worried", "to": "you"},
+				{"say": "iyer", "text": "We've done this before. That's not as comforting as it sounds.", "mood": "calm", "to": "you"}
+			]
+		], "else": [
+			{"say": "malhotra", "text": "Chief. The account's at zero again. Something shuts for a week.", "mood": "worried", "to": "you", "again": true}
+		]},
+		{"choose": [
+			{"tone": "Day unit", "text": "Shut the day unit. Planned cases wait a week. Nobody bleeds waiting for a cataract.", "flag": "shut_day_unit", "standing": {"money": 8, "public": -5},
+				"then": [{"say": "malhotra", "text": "Forty cataracts to reschedule. I'll make the calls myself. In my calm voice.", "mood": "calm"}]},
+			{"tone": "Old wing", "text": "Shut the old wing's beds. The overflow goes to the government hospital.", "flag": "shut_old_wing", "standing": {"money": 6, "staff": -3, "public": -3},
+				"then": [{"say": "malhotra", "text": "The government hospital will love us. For about a day.", "mood": "calm"}]},
+			{"tone": "CarePlus", "text": "Rent the old wing to CarePlus for a week. Let them pay our electricity.", "flag": "shut_careplus", "standing": {"money": 10, "public": -6, "staff": -2},
+				"then": [{"say": "malhotra", "text": "CarePlus, in our building. Dr. Khanna will post from our corridor. I'll get the cheque first.", "mood": "worried"}]}
+		]}
+	],
+	"board_vote": [
+		{"if": "board_vote_again", "then": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "Doctor. Ten days on. The board votes again, as promised. Sit, please.", "mood": "calm", "gesture": "open_hands", "to": "you"}
+				],
+				[
+					{"say": "rajan", "text": "Ten more days, Doctor. Dr. Bhatt has asked us to vote quickly. He has a ribbon to cut.", "mood": "calm", "to": "you"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "Ten days are up, Doctor. The board votes again.", "mood": "calm", "to": "you", "again": true}
+			]}
+		], "else": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "Chief. Today is not a report. Every thirty days this board votes on its confidence in the chair. Today is that day. Sit.", "mood": "calm", "gesture": "open_hands", "to": "you"},
+					{"say": "malhotra", "text": "I've printed ballots. Proper ones, with a box to tick. I ironed them.", "mood": "happy", "gesture": "point"}
+				],
+				[
+					{"say": "rajan", "text": "Thirty days again, Chief. The board votes. Please sit. Nobody has brought snacks, so it's serious.", "mood": "calm", "gesture": "open_hands", "to": "you"},
+					{"say": "malhotra", "text": "I've laminated the ballots this time. The last ones got chai on them.", "mood": "happy"}
+				],
+				[
+					{"say": "rajan", "text": "Chief. Another month, another vote. The board likes to check the chair is still warm.", "mood": "calm", "to": "you"},
+					{"say": "iyer", "text": "It's a formality. Mostly. Sit up straight.", "mood": "calm", "to": "you"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "Thirty days, Chief. The board votes on the chair. Sit, please.", "mood": "calm", "to": "you", "again": true}
+			]}
+		]},
+		{"if": "board_vote_kept", "then": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "No votes against. Mr. Malhotra took four minutes, because he wanted to use the box properly. The chair is yours. Keep it that way.", "mood": "happy", "head": "nod", "to": "you"},
+					{"say": "malhotra", "text": "I ticked it very firmly.", "mood": "happy"}
+				],
+				[
+					{"say": "rajan", "text": "Seven for, none against. The chair is yours for another month. Try to keep it boring.", "mood": "happy", "head": "nod", "to": "you"},
+					{"say": "malhotra", "text": "Boring is very good for the accounts.", "mood": "happy"}
+				],
+				[
+					{"say": "rajan", "text": "No votes against, again. The board is starting to find you dull. That's a compliment, Chief.", "mood": "happy", "to": "you"},
+					{"say": "iyer", "text": "From this board, it's the only one you'll get.", "mood": "calm", "to": "you"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "No votes against. The chair is yours.", "mood": "happy", "head": "nod", "to": "you", "again": true}
+			]}
+		]},
+		{"if": "board_vote_close", "then": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "Four to three. You keep the chair by one vote. The one vote would like you to know it was hers.", "mood": "calm", "to": "you"},
+					{"say": "iyer", "text": "It was mine. You owe me a samosa, and a better month.", "mood": "calm", "to": "you"}
+				],
+				[
+					{"say": "rajan", "text": "Four to three, Chief. Again. One of your numbers is on the floor, and the board can count.", "mood": "worried", "to": "you"},
+					{"say": "malhotra", "text": "I counted twice. Then I counted the people. Four to three.", "mood": "worried"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "Four to three. You keep the chair. Just.", "mood": "worried", "to": "you", "again": true}
+			]}
+		]},
+		{"if": "board_vote_out", "then": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "Two of your three numbers are on the floor. The board has voted. For ten days you are Head of Department again. Dr. Bhatt will act as Chief.", "mood": "worried", "to": "you"},
+					{"say": "malhotra", "text": "He has already asked where the good pen is.", "mood": "worried", "gesture": "shrug"},
+					{"say": "iyer", "text": "Ten days. Then they vote again. Comebacks are a tradition in this building. So is gossip.", "mood": "calm", "to": "you"}
+				],
+				[
+					{"say": "rajan", "text": "Two numbers on the floor again, Doctor. The board has voted. Ten days as Head of Department. Dr. Bhatt is already in the lift.", "mood": "worried", "to": "you"},
+					{"say": "malhotra", "text": "He's bringing the fountain brochure. I've hidden the chequebook.", "mood": "worried", "gesture": "shrug"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "Two numbers on the floor. Ten days as Head of Department, Doctor.", "mood": "worried", "to": "you", "again": true}
+			]},
+			{"choose": [
+				{"tone": "Fair", "text": "Fair. Ten days, and then you'll see the numbers move.", "flag": "vote_took_it", "trust": {"iyer": 2},
+					"then": [{"say": "rajan", "text": "I hope so. I liked the old chart better.", "mood": "calm"}]},
+				{"tone": "Bitter", "text": "Ten days of Dr. Bhatt. The hospital will survive. Probably.", "flag": "vote_bitter",
+					"then": [{"say": "rajan", "text": "Probably is the word that worries the board, Doctor.", "mood": "worried"}]},
+				{"tone": "Quiet", "text": "Nod, and say nothing.", "flag": "vote_silent",
+					"then": [{"say": "iyer", "text": "Nothing. Good. Let the numbers do the talking next time.", "mood": "calm"}]}
+			]}
+		]},
+		{"if": "board_vote_back", "then": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "The numbers are off the floor. The board votes again, and this time it's yours. Welcome back, Chief.", "mood": "happy", "head": "nod", "to": "you"},
+					{"say": "malhotra", "text": "Dr. Bhatt has returned the good pen. Without the cap.", "mood": "happy"},
+					{"say": "iyer", "text": "A comeback. The canteen owes me a bet.", "mood": "happy", "to": "you"}
+				],
+				[
+					{"say": "rajan", "text": "The numbers are up. The board votes, and the chair is yours again. Please stop making us do this.", "mood": "happy", "to": "you"},
+					{"say": "iyer", "text": "Back again. The canteen has stopped taking bets on you. They say it's too easy.", "mood": "happy", "to": "you"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "The numbers are up. The chair is yours again, Chief.", "mood": "happy", "head": "nod", "to": "you", "again": true}
+			]}
+		]},
+		{"if": "board_vote_mercy", "then": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "The numbers aren't where we'd like them. But the board has had enough of fountains. Welcome back, Chief. Don't make us do this again.", "mood": "tired", "to": "you"},
+					{"say": "malhotra", "text": "The second fountain has been cancelled. I have never been happier to cancel anything.", "mood": "happy"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "The board has voted you back, Chief. Mostly out of fear of Dr. Bhatt.", "mood": "tired", "to": "you", "again": true}
+			]}
+		]},
+		{"if": "board_vote_still_out", "then": [
+			{"one_of": [
+				[
+					{"say": "rajan", "text": "Not yet, Doctor. The numbers are still where you left them. Another ten days.", "mood": "worried", "to": "you"},
+					{"say": "iyer", "text": "Bhatt is talking about a second fountain. Get the numbers up before he finds the money for it.", "mood": "worried", "to": "you"}
+				],
+				[
+					{"say": "rajan", "text": "Still not, Doctor. Two numbers are where Dr. Bhatt left them. Another ten days.", "mood": "worried", "to": "you"},
+					{"say": "iyer", "text": "He's started calling the canteen the food court. Hurry.", "mood": "worried", "to": "you"}
+				]
+			], "else": [
+				{"say": "rajan", "text": "Not yet. Another ten days, Doctor.", "mood": "worried", "to": "you", "again": true}
+			]}
+		]}
+	],
+	"stakes_intercom": [
+		{"say": "grace", "text": "Chief. The intercom on your desk. The little red light. It's been on since Diwali.", "mood": "calm", "to": "you"},
+		{"say": "grace", "text": "The other end is in the canteen, behind the tea urn. Every word you say in that office comes out next to the samosas.", "mood": "calm", "gesture": "point", "to": "you"},
+		{"say": "grace", "text": "Mani says his runner, Bablu, sits by it with his tea. Bablu is nineteen and has a cousin at the City Times. You see where this goes.", "mood": "calm", "to": "you"},
+		{"choose": [
+			{"tone": "Warn him", "text": "Fix the intercom, and I'll have a word with Bablu. A kind word. Then a firm one.", "flag": "intercom_warned", "trust": {"grace": 2},
+				"then": [{"say": "grace", "text": "Kind, then firm. That's how I raised my nephews. Two of them are lawyers now.", "mood": "happy"}]},
+			{"tone": "Hire him", "text": "Hire Bablu. If he's going to talk to the papers, he can do it for us.", "flag": "intercom_hired", "standing": {"public": 3, "money": -1},
+				"then": [{"say": "grace", "text": "A nineteen-year-old press officer who smells of cardamom. The City Times won't know what hit them.", "mood": "happy"}]},
+			{"tone": "Quietly", "text": "Fix it quietly. Say nothing. Let the paper wonder where its source went.", "flag": "intercom_quiet", "standing": {"staff": 1},
+				"then": [{"say": "grace", "text": "Quietly. The only way anything gets fixed in this building.", "mood": "calm"}]}
+		]}
+	],
+	"stakes_generator": [
+		{"say": "priya", "text": "Chief. It's Thursday, and the generator has failed again. So I followed my nose to the basement.", "mood": "focused", "to": "you"},
+		{"say": "priya", "text": "The diesel man's van is down there. It's always there on Thursdays. He fills our tank on Wednesday, and on Thursday the night porter helps him take half of it back.", "mood": "angry", "to": "you"},
+		{"say": "priya", "text": "No diesel, no generator, and Mr. Malhotra orders more from the same man. It's a very efficient business. Just not ours.", "mood": "calm", "gesture": "shrug", "to": "you"},
+		{"choose": [
+			{"tone": "Catch them", "text": "Get Mr. Malhotra and the guard. We'll be in the basement before the van leaves.", "flag": "gen_caught", "standing": {"money": 6, "staff": -1}, "trust": {"priya": 2},
+				"then": [{"say": "priya", "text": "Finally, some excitement that isn't a code. I'll bring a torch. The basement lights are also 'failing'.", "mood": "happy"}]},
+			{"tone": "Quietly", "text": "Change the supplier and move the porter to days. No police, no drama.", "flag": "gen_moved", "standing": {"money": 4},
+				"then": [{"say": "priya", "text": "No drama. In this hospital. I'll believe it when I see it.", "mood": "calm"}]},
+			{"tone": "Lock it", "text": "Put a lock on the tank and give the key to Grace. Nobody argues with Grace.", "flag": "gen_locked", "standing": {"money": 3, "staff": 1},
+				"then": [{"say": "priya", "text": "A lock and Grace. That generator will never fail again. It wouldn't dare.", "mood": "happy"}]}
+		]}
+	],
+	"stakes_transfer": [
+		{"say": "priya", "text": "Doctor, a transfer from CarePlus. Mr. Gopal Shetty, fifty-eight. They sent him because his insurance didn't approve. The bill did.", "mood": "calm", "to": "you"},
+		{"say": "priya", "text": "Their note says ankle sprain, crepe bandage, review if needed. Signed, Dr. Varun Khanna.", "mood": "calm", "gesture": "point", "to": "you"},
+		{"say": "priya", "text": "The X-ray's in the envelope. Even I can see the line across the bone. That's not a sprain, Doctor. That's a fracture.", "mood": "worried", "to": "you"},
+		{"choose": [
+			{"tone": "Call him", "text": "I'll call Varun. Quietly. He should hear it from me before he hears it from anyone else.", "flag": "fx_called", "trust": {"priya": 2},
+				"then": [
+					{"say": "priya", "text": "Quietly. Putting him on speaker, then. Quietly.", "mood": "happy"},
+					{"say": "varun", "text": "Before you say anything, the X-ray was rotated. The whole X-ray. Not me.", "mood": "worried"},
+					{"say": "varun", "text": "...Fine. It's a fracture. I was in my fourteenth hour. Thank you. Don't tell the group.", "mood": "tired"}
+				]},
+			{"tone": "Write it", "text": "Plaster, plain notes, and I tell Mr. Shetty what happened. In words he can use.", "flag": "fx_noted",
+				"then": [{"say": "priya", "text": "Plain and true. His son is a lawyer, by the way. Varun is going to hear about this. Loudly.", "mood": "calm"}]},
+			{"tone": "Post it", "text": "Post the X-ray in the batch group. Name blurred. Varun's signature not blurred.", "flag": "fx_posted", "trust": {"priya": -3},
+				"then": [{"say": "priya", "text": "Doctor! ...Okay, it's a little bit funny. It's also a patient's X-ray. Give me your phone. I'm deleting it myself.", "mood": "angry"}]}
+		]}
+	],
+	"stakes_varun_call": [
+		{"say": "iyer", "text": "Chief, your phone. Dr. Khanna, from CarePlus. He says it's about your patient. He said it politely, which worries me.", "mood": "calm", "to": "you"},
+		{"say": "varun", "text": "Your patient. Your X-ray. My weekend. Mr. Bhonsle, sent home from Riverside on Tuesday with 'gastritis'. He came to us with a leaking ulcer.", "mood": "calm"},
+		{"say": "varun", "text": "He's fine. I closed it. I'm not calling to gloat. I'm calling to gloat a little, and then to tell you who signed the discharge.", "mood": "happy"},
+		{"if": "fx_called", "then": [
+			{"say": "varun", "text": "You called me quietly, that time with the ankle. So I'm calling you quietly. That's the deal now, apparently.", "mood": "calm"}
+		]},
+		{"if": "fx_noted", "then": [
+			{"say": "varun", "text": "Last time it was a lawyer's letter to my hospital about an ankle. This time it's my phone call to you. Consider us even. Almost.", "mood": "calm"}
+		]},
+		{"choose": [
+			{"tone": "Own it", "text": "Thank you. My hospital, so my discharge. I'll find what we missed, and I'll tell his family myself.", "flag": "vc_owned", "standing": {"public": 2},
+				"then": [{"say": "varun", "text": "...You're very annoying when you're decent. Fine. I'll send the notes.", "mood": "calm"}]},
+			{"tone": "A name", "text": "Which junior signed it? I want a name.", "flag": "vc_blamed", "standing": {"staff": -3},
+				"then": [{"say": "iyer", "text": "A name. You'll get one. You'll also get a junior who stops telling you things.", "mood": "worried", "to": "you"}]},
+			{"tone": "Thanks", "text": "Thank you, Varun. Genuinely. Don't put it on a reel.", "flag": "vc_thanked",
+				"then": [{"say": "varun", "text": "No reel. Maybe a story. Twenty-four hours and it's gone. Like my weekends.", "mood": "happy"}]}
+		]},
+		{"if": "varun_clued", "then": [
+			{"choose": [
+				{"tone": "Sundays", "text": "Varun. The free clinic. Sundays. The goat. I saw the reels.", "flag": "vc_sundays",
+					"then": [
+						{"say": "varun", "text": "...Nobody was supposed to notice the goat.", "mood": "shocked"},
+						{"say": "varun", "text": "My grandfather's village. No doctor for forty kilometres. I go on Sundays. I don't post it, because then it becomes about me.", "mood": "calm"},
+						{"say": "varun", "text": "Tell the group and I'll deny it. Tell my mother and I'll move to Ohio.", "mood": "worried"}
+					]},
+				{"tone": "Leave it", "text": "That's all. Thanks for calling.", "flag": "vc_left_it",
+					"then": [{"say": "varun", "text": "Bye. Eat something. You sound like canteen dal.", "mood": "calm"}]}
+			]}
+		]}
+	]
+}

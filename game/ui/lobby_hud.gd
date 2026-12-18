@@ -533,7 +533,7 @@ func refresh_profile() -> void:
 	refresh_phone_badge()
 	var progress := LevelCurve.progress(profile.total_xp)
 	var level := int(progress["level"])
-	_level_label.text = "%s · Level %d" % [Rank.title(profile.rank()), level]
+	_level_label.text = "%s · Level %d" % [Standing.title(profile), level]
 	var goal := Vector2(_xp_track.custom_minimum_size.x * float(progress["fraction"]), UiKit.px(6))
 	var levelled_up := _shown_level > 0 and level > _shown_level
 	var first := _shown_level < 0

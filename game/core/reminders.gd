@@ -161,7 +161,9 @@ static func today_line(career: PlayerProfile) -> Array:
 		return ["Tom", "Day %d. Grace has hidden a cake in the sluice room. It isn't for you, apparently." % day]
 	if ChiefDays.tier_starts(day):
 		return ["Sister Grace", "The town has grown again. Busier wards, tighter rotas and a stricter board, from today."]
-	if ChiefDays.is_report_day(day):
+	if ChiefDays.reports_today(career, day):
+		if Standing.is_vote_day(career, day):
+			return ["Mr. Malhotra", "The board votes at five. I've ironed the ballots. Iron your shirt."]
 		return ["Mr. Malhotra", "Board report at five. I have the numbers. You have until five."]
 	var call: Dictionary = ChiefDays.CALLS.get(ChiefDays.call_for(career, day), {})
 	return ["Sister Grace", "Today: " + str(call.get("teaser", "the pager, the ward, and a hard call."))]

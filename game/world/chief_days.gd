@@ -77,6 +77,22 @@ const EVENTS := {
 			"triage": "the highway doesn't care that there's an outbreak on."},
 		"coming": "a water main has burst in the old town, and the stomach bug is at the door."},
 }
+## The bills a low meter sends (1.30.0), as beats: the nurses' strike at
+## the desk with Priya, the empty account with Mr. Malhotra. (The town's
+## bill is a crowd at the door: Crises picks it.) Each bill's page is the
+## next of its "pages", the last kept for every bill after.
+const PRICE_BEATS := {
+	"strike": {"row": "Strike day: the nurses at the gate", "with": "priya", "at": 10 * 60, "meter": "staff",
+		"pages": ["Priya: Desk, Chief. It's started. Half of us are at the gate. I'm the half that isn't.",
+			"Priya: Desk, Chief. The gate. Again. I'm still the half that isn't.",
+			"Priya: Desk, Chief. Strike. You know the way."],
+		"put": [["priya", "desk:left"]], "put_end": [["priya", "off"]]},
+	"shut": {"row": "Mr. Malhotra and an empty account", "with": "malhotra", "at": 10 * 60, "meter": "money",
+		"pages": ["Mr. Malhotra: Chief. Desk. Please bring a chair. I need one.",
+			"Mr. Malhotra: Chief. Desk. Bring the chair again. And a glass of water.",
+			"Mr. Malhotra: Chief. Desk. The account. You know."],
+		"put": [["malhotra", "desk:left"]], "put_end": [["malhotra", "off"]]},
+}
 ## A new walk-in patient on Day 37, then every WALKIN_EVERY days until the
 ## last of them has been seen.
 const WALKIN_FROM := 37
@@ -501,6 +517,13 @@ static func is_report_day(day: int) -> bool:
 	return day > DayHooks.LAST_STORY_DAY and (day - DayHooks.LAST_STORY_DAY) % REPORT_EVERY == 0
 
 
+## True when the doctor sits in front of the board today: a report day,
+## unless the board has the doctor out (Dr. Bhatt reports then), when only
+## the vote counts (1.30.0).
+static func reports_today(profile: PlayerProfile, day: int) -> bool:
+	return is_report_day(day) and (not Standing.out(profile, day) or Standing.is_vote_day(profile, day))
+
+
 ## Days from day to the next board report after it (5 on a report day).
 static func days_to_report(day: int) -> int:
 	var next := day + 1
@@ -748,16 +771,37 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 				beat["levels"] = puzzle_levels(day)
 				found.append(beat)
 			found.append(_sim_beat(profile, day))
-			found.append(_call_beat(call_for(profile, day), day))
+			# While the board has the doctor out, the acting Chief makes the
+			# hard calls (Standing.acting).
+			if not Standing.out(profile, day):
+				found.append(_call_beat(call_for(profile, day), day))
+	# A low meter's bill (1.30.0): the nurses at the gate, or the money gone.
+	var price := Standing.price_today(profile, day)
+	if PRICE_BEATS.has(price):
+		var bill: Dictionary = (PRICE_BEATS[price] as Dictionary).duplicate(true)
+		var pages: Array = bill["pages"]
+		var bills := profile.count("prices_" + str(bill["meter"]))
+		bill["page"] = str(pages[clampi(bills - 1, 0, pages.size() - 1)])
+		bill.erase("pages")
+		bill.erase("meter")
+		bill.merge({"id": "price", "talk": "price_" + price, "go": "desk"})
+		found.insert(1, bill)
 	# Every third day something goes wrong, before the day's last beat.
 	var crisis := Crises.beat(profile, day)
 	if not crisis.is_empty():
 		found.insert(maxi(1, found.size() - 1), crisis)
-	if is_report_day(day):
-		found.append({"id": "report", "row": "The board's report", "where": "seminar", "at": 17 * 60,
+	# While the board has the doctor out, Dr. Bhatt takes the report; the
+	# doctor only sits in for the vote.
+	if reports_today(profile, day):
+		var report := {"id": "report", "row": "The board's report", "where": "seminar", "at": 17 * 60,
 			"card": ["Seminar room · 17:00", "Mrs. Rajan has your numbers. So does Mr. Malhotra. So, somehow, does the newspaper."],
 			"talk": "board_report", "with": "rajan", "slide": "BOARD REPORT\nChief of Medicine",
-			"put": [["rajan", "seminar:head"], ["malhotra", "seminar:seat1"], ["iyer", "seminar:seat2"], ["you", "seminar:seat5"]]})
+			"put": [["rajan", "seminar:head"], ["malhotra", "seminar:seat1"], ["iyer", "seminar:seat2"], ["you", "seminar:seat5"]]}
+		if Standing.is_vote_day(profile, day):
+			# Every thirty days, the report is a vote on the chair (1.30.0).
+			report.merge({"row": "The board's vote", "talk": "board_vote", "slide": "VOTE OF CONFIDENCE\nChief of Medicine",
+				"card": ["Seminar room · 17:00", "Ballots. A box to tick. Mrs. Rajan's pen, and your numbers."]}, true)
+		found.append(report)
 	return found
 
 
@@ -948,17 +992,23 @@ static func day_line(profile: PlayerProfile, day: int) -> String:
 		return str(CASEBOOK[id]["day_line"])
 	var event := event_for(profile, day)
 	var head := str(EVENTS[event]["title"]) if not event.is_empty() else "Chief of Medicine"
+	if Standing.out(profile, day):
+		head = "Head of Department"
 	if is_milestone(day):
 		return "Day %d · A milestone" % day
 	var walkin := walkin_for(profile, day)
 	if not walkin.is_empty():
 		return "%s · %s" % [head, CASEBOOK[walkin]["day_line"]]
-	if is_report_day(day):
+	if reports_today(profile, day):
+		if Standing.is_vote_day(profile, day):
+			return "%s · The board votes at five" % head
 		return "%s · Board report at five" % head
 	if busy_day(profile, day):
 		return "%s · A rota and a crash" % head
 	if rounds_puzzle(profile, day) == "triage":
 		return "%s · Major incident" % head
+	if Standing.out(profile, day):
+		return "%s · Dr. Bhatt has the chair" % head
 	return "%s · Day %d in the chair" % [head, day - DayHooks.LAST_STORY_DAY]
 
 
@@ -986,7 +1036,7 @@ static func end_line(profile: PlayerProfile, day: int) -> String:
 		line = str(EVENT_DAY_ENDS.get(event, "Another day in the chair. The pager went off forty times. You answered every one."))
 	if is_milestone(day):
 		line += " Day %d. Grace brought a cake. She says it isn't for you." % day
-	if is_report_day(day):
+	if reports_today(profile, day) and not profile.has_flag("board_vote_out") and not profile.has_flag("board_vote_still_out"):
 		match Standing.verdict(profile, board_bar(day)):
 			"strong":
 				line += " The board calls it a strong quarter."
@@ -999,7 +1049,9 @@ static func end_line(profile: PlayerProfile, day: int) -> String:
 
 ## The line about a day, shown the evening before.
 static func teaser(profile: PlayerProfile, day: int) -> String:
-	var report := " And the board report is at five." if is_report_day(day) else ""
+	var report := " And the board report is at five." if reports_today(profile, day) else ""
+	if reports_today(profile, day) and Standing.is_vote_day(profile, day):
+		report = " And at five, the board votes on you. Wear the blue shirt. They trust blue."
 	var id := patient_for(day)
 	if not id.is_empty():
 		return str(CASEBOOK[id]["teaser"]) + report
@@ -1020,6 +1072,9 @@ static func teaser(profile: PlayerProfile, day: int) -> String:
 		first = "%s%s First, %s" % [opener, event["coming"], what]
 	if tier_starts(day):
 		first = "From tomorrow the hospital is busier: harder cases, tighter rotas, a stricter board. " + first
+	# While the board has the doctor out, Dr. Bhatt makes the hard calls.
+	if Standing.out(profile, day):
+		return "%s Dr. Bhatt makes the hard calls.%s" % [first, report]
 	return "%s Then %s%s" % [first, str(call.get("teaser", "a hard call.")), report]
 
 
@@ -1037,7 +1092,7 @@ static func prepare(profile: PlayerProfile, day: int) -> void:
 		for prefix: String in prefixes:
 			if flag.begins_with(prefix):
 				profile.set_flag(flag, false)
-	profile.set_flag("report_today", is_report_day(day))
+	profile.set_flag("report_today", reports_today(profile, day))
 	profile.set_flag("cb_yesterday_lost", profile.count("op_lost") > 0)
 	profile.set_flag("chief_first_day", day == FIRST_DAY)
 	profile.set_flag("chief_rounds", day >= ROUNDS_FROM)
@@ -1062,6 +1117,19 @@ static func prepare(profile: PlayerProfile, day: int) -> void:
 		# An event's week costs a point a morning from its own meter.
 		if not event.is_empty():
 			Standing.change(profile, {str(EVENTS[event]["meter"]): -1})
+		# Something to lose (1.30.0): favours and grudges fade back toward
+		# the middle, a wrong call's marks cost their mornings, the acting
+		# Chief decides things while the doctor is out of the chair, and a
+		# meter low two mornings running sends its bill.
+		Standing.settle(profile, day)
+		Marks.cost(profile, day)
+		if Standing.out(profile, day):
+			Standing.change(profile, Standing.acting(profile, day).get("standing", {}))
+		if day >= ROUNDS_FROM and Standing.charge(profile, day) == "money":
+			Marks.leave(profile, "ward_shut", day)
+	for meter: String in Standing.PRICES:
+		profile.set_flag("price_" + str(Standing.PRICES[meter]), Standing.price_today(profile, day) == str(Standing.PRICES[meter]))
+	profile.set_flag("chief_out", Standing.out(profile, day))
 	# Which of the generated days' small stories plays today.
 	for index in 3:
 		profile.set_flag("rounds_" + "abc"[index], day >= ROUNDS_FROM and day % 3 == index)
@@ -1070,6 +1138,12 @@ static func prepare(profile: PlayerProfile, day: int) -> void:
 
 ## Just before a beat starts: the board's verdict for the report.
 static func before_beat(profile: PlayerProfile, entry: Dictionary) -> void:
+	if str(entry.get("talk", "")) == "board_vote":
+		var again := Standing.out(profile, profile.day)
+		var result := Standing.vote(profile, profile.day)
+		profile.set_flag("board_vote_again", again)
+		for each: String in Standing.VOTES:
+			profile.set_flag("board_vote_" + each, each == result)
 	if str(entry.get("id", "")) == "report":
 		var verdict := Standing.verdict(profile, board_bar(profile.day))
 		for each: String in ["strong", "mixed", "poor"]:

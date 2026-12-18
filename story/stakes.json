@@ -1,0 +1,249 @@
+{
+	"_about": "1.30.0 Something to lose: the City Times front page each Chief's morning (Headline), the marks a wrong call leaves (Marks), the acting Chief's decisions while the doctor is voted out (Standing), and the generator's Thursdays (Stakes). Text only: nothing here is spoken.",
+	"headlines": {
+		"generic": [
+			"Riverside City Hospital opens on time for the third day running. Staff 'cautiously optimistic'.",
+			"Local man visits Riverside casualty 'just to use the AC'. Stays for an ECG. Fine, says doctor.",
+			"Riverside canteen raises samosa price by two rupees. Doctors call it 'the real crisis'.",
+			"Hospital lift works all day. Engineers baffled. 'We touched nothing,' they insist.",
+			"Riverside Chief seen eating lunch sitting down. Sources say it lasted four minutes.",
+			"Survey: three out of four Riverside patients 'would come back, if they had to'. The fourth 'would rather not'.",
+			"Monkey enters Riverside lobby, leaves with a banana and a visitor's pass.",
+			"Riverside nurses' tea break extended to eleven minutes. Hospital 'still standing'.",
+			"Pigeons nest in Riverside's main sign. 'R VERSIDE' to stay until the chicks fly, says Chief.",
+			"Riverside's new parking rules confuse everyone, including the man who wrote them.",
+			"Heatwave: Riverside casualty sees record numbers. Doctors beg town to 'drink water, not cola'.",
+			"Riverside's oldest ward clock stops at 4:17. Staff refuse to fix it. 'It's right twice a day.'",
+			"Riverside wins 'Cleanest Toilets' in the district. CarePlus demands a recount.",
+			"Father faints at Riverside during wife's delivery. 'Both doing well,' says nurse. 'He'll live.'",
+			"Riverside's suggestion box opened after six years. One suggestion: 'more chairs'. And a sandwich.",
+			"Riverside Chief asked about five-year plan. Replies 'survive the week'. Board applauds.",
+			"Street dog adopted by Riverside's night shift. Named 'Doctor'. Answers to it better than interns.",
+			"Riverside waiting room TV stuck on a cooking channel. Patients 'very hungry, slightly calmer'.",
+			"Riverside goes paperless for a day. Uses twice the paper writing about it.",
+			"Riverside fire drill a success. Only one patient refused to leave. He was in the canteen.",
+			"Visitor brings a pressure cooker onto a ward. Biryani 'confiscated', says nurse, holding a spoon.",
+			"Riverside switches to new ID cards. Old ID cards 'still work better', say the guards.",
+			"City Times reporter waits four hours in Riverside casualty for a story. Gets a tetanus shot instead.",
+			"Riverside's oxygen plant passes inspection. Inspector breathes easier. Literally."
+		],
+		"staff_low": [
+			"Riverside nurses seen updating their CVs in the canteen. 'Just fonts,' they insist.",
+			"Night shift at Riverside now 'mostly vibes', says a nurse who asked not to be named.",
+			"Riverside staff morale 'somewhere under the stairs', says union. Chief 'looking for it'.",
+			"Two more nurses leave Riverside for CarePlus. CarePlus sends a fruit basket. To us.",
+			"Riverside residents on double shifts. 'We sleep in the lift,' says one. 'It's the only quiet place.'",
+			"Riverside staff room fridge empty for a week. Union calls it 'symbolic'.",
+			"Survey: Riverside staff rate their Chief 'fine'. Underlined. Twice.",
+			"Riverside head nurse seen counting her own nurses twice. 'Just making sure,' she says."
+		],
+		"staff_high": [
+			"Nurses praise Chief. Chief suspicious.",
+			"Riverside staff turn down CarePlus offers. 'Their canteen has sushi. Ours has us,' says a nurse.",
+			"Riverside night shift orders a cake for the Chief. Chief asks who died.",
+			"No vacancies at Riverside this month. HR 'doesn't know what to do with itself'.",
+			"Riverside nurses' union has 'no complaints'. Union president 'deeply confused'.",
+			"Riverside staff volunteer for extra shifts. Experts call it 'unprecedented, possibly a cult'."
+		],
+		"money_low": [
+			"Riverside City Hospital saves lakhs by switching off the lifts. Patients 'getting fit', says Chief.",
+			"Riverside asks staff to bring their own pens. 'And, if possible, gloves,' says administrator.",
+			"Riverside's electricity bill arrives in a thicker envelope. Administrator 'not opening it today'.",
+			"Riverside canteen switches to 'dal of the week'. Same dal, longer.",
+			"Riverside administrator seen haggling with a bandage supplier at the traffic signal.",
+			"Riverside turns off every second tube light. Corridors now 'atmospheric'.",
+			"Riverside delays new beds again. Old beds 'perfectly fine if you don't move'.",
+			"Riverside board asks Chief to 'find savings'. Chief finds forty rupees in an old coat."
+		],
+		"money_high": [
+			"Riverside clears all its bills. Suppliers 'emotional'.",
+			"Riverside buys new wheelchairs. All four wheels on every one. A first.",
+			"Riverside administrator smiles at a board meeting. Board 'unsettled'.",
+			"Riverside's accounts in the black. Accountant asks for a lie-down.",
+			"Riverside fixes the lift, the AC and the canteen tap in one week. Town suspects a miracle.",
+			"Riverside announces new equipment. Old equipment 'relieved, frankly'."
+		],
+		"public_low": [
+			"Families queue at CarePlus 'because at least they have a fountain'.",
+			"Riverside trending on the colony WhatsApp group. Not in a good way.",
+			"Local aunty's review of Riverside: one star, 'and that star was the security guard'.",
+			"Riverside waiting times 'longer than a government file', says MLA's cousin.",
+			"Petition to rename Riverside 'Riverside, Unfortunately' gets three hundred signatures.",
+			"Autorickshaw drivers now ask 'Riverside? You sure?' before starting the meter.",
+			"Riverside's complaints box full by ten a.m. Second box ordered.",
+			"Town elders advise 'any hospital but Riverside'. Riverside's elders disagree."
+		],
+		"public_high": [
+			"Town trusts Riverside more than its own weather forecast, survey says.",
+			"Families ask for Riverside by name. CarePlus 'reviewing its brochure'.",
+			"Riverside named 'most trusted hospital' in the bus stand tea-stall poll. Method: shouting.",
+			"Wedding procession stops outside Riverside to wave at the night shift. Night shift waves back.",
+			"Riverside's thank-you cards outnumber its complaints for the first time since anyone counted.",
+			"Local MLA claims credit for Riverside. Riverside 'happy to share'. It is not."
+		],
+		"price_strike": [
+			"Half of Riverside's nurses strike at the gate. The other half 'doing both halves'.",
+			"Riverside nurses strike: placards, slogans and, by noon, a very organised chai rota.",
+			"Strike at Riverside. The demands: night allowance, a working lift, and 'one thank you without a memo'."
+		],
+		"price_tv": [
+			"TV crew camps at Riverside's gate. 'What is Riverside hiding?' Riverside: 'Mostly the canteen menu.'",
+			"Evening news parks outside Riverside. A crowd gathers. Some for the story, most for the van's AC.",
+			"Riverside under the cameras after a week of complaints. Chief asked for comment. Chief busy treating people."
+		],
+		"price_shut": [
+			"Riverside shuts a ward for a week to pay its bills. Patients 'temporarily elsewhere'.",
+			"Money trouble: Riverside closes beds. Administrator 'not crying, it's the dust'.",
+			"Riverside's shut ward is now the quietest place in town. Interns seen napping in it 'for research'."
+		],
+		"vote_out": [
+			"Riverside board votes no confidence. Chief returns to old office. Old office 'didn't miss them'.",
+			"Board removes Riverside Chief for ten days. Acting Chief Bhatt's first act: a fountain."
+		],
+		"vote_close": [
+			"Riverside Chief survives board vote by one. The one vote 'expects a samosa'.",
+			"Close call at Riverside: Chief keeps the chair four votes to three. Chair 'very relieved', reportedly."
+		],
+		"vote_kept": [
+			"Riverside board votes full confidence in its Chief. Administrator ticks the box 'very firmly'.",
+			"Board backs Riverside Chief, no votes against. Chief 'suspicious', sources say."
+		],
+		"vote_back": [
+			"Riverside Chief back after ten days. Fountain 'under review'.",
+			"Comeback at Riverside: board restores Chief. Acting Chief returns the good pen, without its cap."
+		],
+		"vote_still_out": [
+			"Riverside board says 'not yet' to its old Chief. Acting Chief Bhatt orders a second fountain.",
+			"Riverside's old Chief stays out for now. Board 'wants to see the numbers move', and fewer fountains."
+		],
+		"leak": [
+			"\"{quote}\" said the Riverside Chief, behind closed doors. Our source has very good ears.",
+			"Riverside's Chief, in private: \"{quote}\" How do we know? We have our ways.",
+			"Overheard in the Chief's office: \"{quote}\" The walls at Riverside are thin. Or something is.",
+			"\"{quote}\" Riverside's Chief, yesterday, in a closed meeting. Not closed enough.",
+			"Exclusive, the Chief's exact words: \"{quote}\" Our source wants chai money.",
+			"From inside the Chief's office, word for word: \"{quote}\" We print what we hear."
+		],
+		"mark_theatre_shut": [
+			"Riverside's Theatre 2 shut after power-cut wiring 'smoked a bit'. Operations moved to 'later'.",
+			"Riverside postpones operations: Theatre 2 'resting', says the electrician."
+		],
+		"mark_complaint": [
+			"Family files complaint against Riverside over a name mix-up. File already thicker than the patient's.",
+			"Riverside's complaint desk 'very busy', says the man at the complaint desk."
+		],
+		"mark_news": [
+			"Video of shouting at Riverside's ward door gets a million views. Shouting 'mostly the cousin'.",
+			"Riverside's corridor video trends. Hospital asks the town to 'please stop filming the corridor'."
+		],
+		"mark_blood_notice": [
+			"Blood bank puts Riverside 'on notice'. Riverside puts the blood bank on speakerphone.",
+			"Riverside's blood stock 'low and getting lower'. Donors asked to come, and to bring friends."
+		],
+		"mark_claim": [
+			"Insurer refuses Riverside claim. Administrator writes his reply 'in capital letters'.",
+			"Riverside's insurance fight goes to a third letter. Third letter 'very firm'."
+		],
+		"mark_bed_closed": [
+			"Riverside's ICU loses a bed to a snakebite case on dialysis. Family 'still hopeful'.",
+			"Snakebite case at Riverside: one ICU bed shut, one family waiting."
+		],
+		"mark_family_letter": [
+			"Dengue family writes to the City Times about Riverside. Letter 'long, fair and very angry'.",
+			"Riverside platelet row: family's letter read out at the colony meeting."
+		],
+		"mark_reinspection": [
+			"Inspectors to return to Riverside. Hospital 'cleaning things it didn't know it had'.",
+			"Riverside fails some corners of its inspection. Corners 'being addressed'."
+		],
+		"varun_prize": [
+			"CarePlus doctor wins {prize}. Riverside 'happy for him', says nobody.",
+			"Young Doctor of the Month goes to CarePlus's Dr. Khanna. Hoarding 'expected soon'.",
+			"Dr. Varun Khanna of CarePlus takes {prize}. Statement from his mother runs to two pages."
+		],
+		"you_prize": [
+			"Riverside's Chief wins {prize}. CarePlus 'reviewing the scoring'.",
+			"Young Doctor of the Month: Riverside. Winner's mother buys eleven copies of this paper.",
+			"Riverside takes {prize}. CarePlus doctor posts a reel about 'humility'."
+		],
+		"crisis_right": [
+			"Riverside handles a crisis calmly. Town 'almost disappointed', says local gossip.",
+			"Calm under fire at Riverside. Nurses credit 'chai, and swearing quietly'.",
+			"Crisis at Riverside sorted by teatime. Nobody filmed it. Shocking.",
+			"Riverside staff handle an emergency 'like a drill'. Staff: 'It was not a drill.'"
+		],
+		"op_failed": [
+			"Operation at Riverside goes wrong. Family 'asking questions'. Chief 'answering them'.",
+			"Riverside surgery death under review. Hospital says it will 'learn, and say what it learns'.",
+			"Bad day in Riverside's theatre. Surgeons 'quiet in the canteen', staff say."
+		],
+		"deaths": [
+			"{n} deaths at Riverside yesterday. The wall by Ward 4 has new names. Nobody jokes about that wall.",
+			"Hard day at Riverside: {n} patients lost. Staff ask the town for patience, and for blood donors.",
+			"Riverside loses {n} patients in a day. Chief 'went home late', says the guard."
+		]
+	},
+	"marks": {
+		"theatre_shut": {"days": 2, "headline": "mark_theatre_shut", "standing": {"money": -1},
+			"start": "Theatre 2 is shut after yesterday's power cut. The planned cases wait. So does Dr. Iyer's patience.",
+			"diary": "Theatre 2 is shut. The power cut took the wiring, and the planned cases went with it."},
+		"complaint": {"days": 3, "headline": "mark_complaint", "standing": {"public": -1},
+			"start": "The Kumar family's complaint has its own file now. It's thicker than the patient's.",
+			"diary": "A complaint letter arrived. It quotes me. Accurately, which is the worst kind."},
+		"news": {"days": 2, "headline": "mark_news", "standing": {"public": -1},
+			"start": "Yesterday's shouting at the ward door is on the City Times website. The cousin is in it. He looks thrilled.",
+			"diary": "The corridor fight is online. I look tired in it. I was."},
+		"blood_notice": {"days": 3, "headline": "mark_blood_notice", "standing": {"public": -1},
+			"start": "The blood bank has put Riverside on notice. Priya calls it 'blood probation'.",
+			"diary": "The blood bank has put us on notice. One wrong donor, and now every bag has a lecture attached."},
+		"claim": {"days": 2, "headline": "mark_claim", "standing": {"money": -2},
+			"start": "The insurer refused yesterday's claim. Mr. Malhotra is writing letters in capital letters.",
+			"diary": "The insurer said no. Malhotra said a lot more. In capitals."},
+		"bed_closed": {"days": 3, "headline": "mark_bed_closed", "standing": {"staff": -1},
+			"start": "The ICU has one bed fewer: yesterday's snakebite is on dialysis. His mother brought you a tiffin anyway.",
+			"diary": "The snakebite boy is on dialysis. His mother still brought me lunch. I didn't deserve the lunch."},
+		"family_letter": {"days": 2, "headline": "mark_family_letter", "standing": {"public": -1},
+			"start": "The dengue family has written to the City Times. It's a long letter. It's a fair letter. That's the problem.",
+			"diary": "The dengue family wrote to the paper. They were fair. I read it twice to find something unfair. Nothing."},
+		"reinspection": {"days": 3, "headline": "mark_reinspection", "standing": {"money": -1, "staff": -1},
+			"start": "The inspectors are coming back. Grace has started cleaning things that were already clean.",
+			"diary": "The inspectors are coming back. Grace cleaned the clean things. I cleaned my conscience. Less successfully."},
+		"ward_shut": {"days": 7, "headline": "price_shut", "standing": {"money": 1, "public": -1},
+			"start": "", "diary": "We shut part of the hospital to pay for the rest of it. Malhotra calls it a plan. It's a plan."}
+	},
+	"crisis_marks": {"power_cut": "theatre_shut", "ramesh": "complaint", "crowd": "news", "donors": "blood_notice",
+		"insurance": "claim", "snakebite": "bed_closed", "dengue": "family_letter", "inspection": "reinspection"},
+	"tv_morning": "A TV crew is parked at the gate. The town wants to know what Riverside is hiding. So does Riverside.",
+	"acting": [
+		{"text": "Acting Chief Bhatt has ordered a fountain for the lobby. It plays a tune. Nobody can stop it.", "standing": {"money": -4, "public": 1}},
+		{"text": "Acting Chief Bhatt has cancelled the night allowance 'until further notice'. The nurses have noticed.", "standing": {"staff": -4, "money": 2}},
+		{"text": "Acting Chief Bhatt has put a bone model in every corridor. 'Teaching.' The porters keep walking into the femurs.", "standing": {"money": -2}},
+		{"text": "Acting Chief Bhatt told the radio Riverside has 'world-class bones'. Casualty is now full of sprained ankles.", "standing": {"public": 2, "staff": -2}},
+		{"text": "Acting Chief Bhatt signed every leave request at once without reading them. Half the ward is off next week.", "standing": {"staff": 3, "public": -3}},
+		{"text": "Acting Chief Bhatt has bought a second X-ray machine. For orthopaedics. The rest of the hospital may look at it.", "standing": {"money": -5, "public": 2}},
+		{"text": "Acting Chief Bhatt told the City Times the old wing is 'basically a museum'. The old wing's patients have opinions.", "standing": {"public": -3}},
+		{"text": "Acting Chief Bhatt made Mr. Malhotra cry. Nobody knows how. Mr. Malhotra won't say.", "standing": {"money": 2, "staff": -2}},
+		{"text": "Acting Chief Bhatt has banned samosas from the doctors' room. Morale has been taken to theatre.", "standing": {"staff": -3, "money": 1}},
+		{"text": "Acting Chief Bhatt signed a deal with a plaster supplier. Riverside now has plaster for eleven years.", "standing": {"money": -3}},
+		{"text": "Acting Chief Bhatt asked Grace to 'smile more for the board'. Grace has not stopped not smiling.", "standing": {"staff": -3}},
+		{"text": "Acting Chief Bhatt moved the board meeting to the orthopaedics seminar room. Better chairs. Worse coffee. Fewer friends.", "standing": {"staff": -1, "public": -1}}
+	],
+	"thursdays": [
+		"The generator coughed at six and stopped. It's Thursday. Of course it's Thursday.",
+		"Generator down again. Mr. Malhotra has ordered more diesel. The diesel man came yesterday. He always comes on Wednesdays.",
+		"Thursday: the generator's off, the porters are oddly cheerful, and the basement smells of diesel nobody used.",
+		"The generator failed at dawn. The electrician says it's 'healthy, just sad on Thursdays'.",
+		"No generator again this morning. Priya has started calling Thursday 'candle day'."
+	],
+	"diary": {
+		"stakes_intercom": "Found the leak. An intercom stuck on since Diwali, and a nineteen-year-old with a cousin at the paper. Most leaks are exactly that.",
+		"stakes_generator": "The generator mystery: diesel in on Wednesday, half of it out on Thursday. Priya solved it with her nose. I signed things.",
+		"stakes_transfer": "A CarePlus transfer with Varun's name on a wrong note. I enjoyed it for one second. Then I put the plaster on.",
+		"stakes_varun_call": "Varun called about one of mine. He was right. I hate it when he's right, and he was right politely, which is worse."
+	},
+	"texts": {
+		"fx_called": "Thanks for yesterday. Genuinely. If you tell anyone I said genuinely, I'll deny it.",
+		"fx_noted": "Mr. Shetty's son sent CarePlus a four-page letter. You could have just called me, you know.",
+		"vc_sundays": "Mum asked why I'm smiling at my phone. Told her it's a reel. Still not telling anyone. Thanks."
+	}
+}

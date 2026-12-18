@@ -368,7 +368,7 @@ func test_each_crisis_comes_once_in_the_story_and_never_on_a_review_day() -> voi
 	expect_equal(seen.size(), Crises.IDS.size(), "all eight in the story")
 
 
-func test_the_chiefs_crises_come_every_third_day_all_eight_before_any_repeats() -> void:
+func test_the_chiefs_crises_come_every_third_day_picked_by_the_day() -> void:
 	for doctor_name in ["Asha Verma", "Kiran Rao", "Meera Iyer"]:
 		var doctor := _doctor(40)
 		doctor.name = doctor_name
@@ -377,14 +377,46 @@ func test_the_chiefs_crises_come_every_third_day_all_eight_before_any_repeats() 
 			var crisis := Crises.for_day(doctor, day)
 			if (day - Crises.CHIEF_FROM) % Crises.CHIEF_EVERY == 0:
 				expect(not crisis.is_empty(), "day %d has a crisis" % day)
+				expect_equal(Crises.for_day(doctor, day), crisis, "the day keeps its crisis")
 				turns.append(crisis)
 			else:
 				expect(crisis.is_empty(), "day %d has none" % day)
-		for block in turns.size() / Crises.IDS.size():
-			var round_of := turns.slice(block * 8, block * 8 + 8)
-			expect_equal(_as_set(round_of).size(), 8, "%s: all eight in round %d" % [doctor_name, block])
+		expect_equal(_as_set(turns).size(), 8, "%s: every crisis comes in forty" % doctor_name)
 		for index in range(1, turns.size()):
 			expect(turns[index] != turns[index - 1], "%s: never the same crisis twice running" % doctor_name)
+			if Crises.CHAINS.has(turns[index - 1]):
+				expect_equal(turns[index], Crises.CHAINS[turns[index - 1]], "%s: %s sets up the next" % [doctor_name, turns[index - 1]])
+
+
+func test_the_weather_the_meters_and_thursdays_tip_the_pick() -> void:
+	var counts := {"plain": 0, "monsoon": 0}
+	for seed_index in 60:
+		for kind: String in counts:
+			var doctor := _doctor(40)
+			doctor.name = "Doctor %d" % seed_index
+			doctor.set_flag("event_monsoon", kind == "monsoon")
+			var day := Crises.CHIEF_FROM + Crises.CHIEF_EVERY * (1 + seed_index % 5)
+			if Rival.weekday(day) == 3:
+				day += Crises.CHIEF_EVERY * 7
+			if Crises.for_day(doctor, day) == "power_cut":
+				counts[kind] += 1
+	expect(counts["monsoon"] * 2 > counts["plain"] * 3, "the rains bring the power cuts: %s" % counts)
+	var thursdays := 0
+	var others := 0
+	for seed_index in 80:
+		var doctor := _doctor(40)
+		doctor.name = "Thursday %d" % seed_index
+		var day := Crises.CHIEF_FROM + Crises.CHIEF_EVERY * (seed_index % 7)
+		if Crises.for_day(doctor, day) == "power_cut":
+			if Rival.weekday(day) == 3:
+				thursdays += 1
+			else:
+				others += 1
+	expect(thursdays > 0, "the generator fails on Thursdays")
+	var tv := _doctor(41)
+	tv.set_count("price_public", 41)
+	expect_equal(Crises.for_day(tv, 41), "crowd", "a town that stopped trusting the hospital sends a crowd, on any day")
+	expect(not Crises.beat(tv, 41).is_empty(), "with its beat")
 
 
 func test_a_chiefs_crisis_day_has_the_crisis_before_its_last_beat() -> void:
