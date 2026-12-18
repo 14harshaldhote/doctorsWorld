@@ -322,6 +322,9 @@
 "A port? Are you sure, Doctor?": {
 "style": "dry"
 },
+"A prediction. Four sentences. I've written one for every doctor I've trained. I've been wrong twice. One of them is a dentist now.": {
+"style": "dry"
+},
 "A pressure tablet, and calcium that tastes of chalk. No blood thinners. Dr. Iyer asked me that last time. I remembered.": {
 "style": "lively"
 },
@@ -567,6 +570,9 @@
 },
 "All five wiggle, all five feel. Watch. I knit with these, Doctor. I'd know.": {
 "style": "lively"
+},
+"All four. Either I'm very good at this, or you're very predictable. Let's agree I'm very good.": {
+"style": "dry"
 },
 "All good, Doctor.": {
 "style": "plain"
@@ -1631,6 +1637,9 @@
 "Chief. Two minutes. It's personal. It's about Priya. Don't make that face.": {
 "style": "lively"
 },
+"Chief. Well. Go and get that envelope out of your locker. I want to watch your face while you read it.": {
+"style": "dry"
+},
 "Chief. Your numbers. I asked for them on one page. Mr. Malhotra gave me four. Sit.": {
 "style": "dry"
 },
@@ -1949,6 +1958,9 @@
 "style": "dry"
 },
 "Do you still walk round the block before you come in? I did, my first month. Twice on Mondays.": {
+"style": "soft"
+},
+"Do. One piece of paper says you're qualified. The other says somebody was watching. Both matter.": {
 "style": "soft"
 },
 "Doctor Two. You have a screen credit. Eleven takes for one second you aren't even in. Welcome to showbusiness.": {
@@ -5052,6 +5064,9 @@
 "Keep it open! I've lost the bone.": {
 "style": "lively"
 },
+"Keep it. I have a copy. I always keep a copy. That isn't sentiment, Doctor. That's audit.": {
+"style": "dry"
+},
 "Keep it. On the bad days you'll need proof. That's proof.": {
 "style": "soft"
 },
@@ -6133,6 +6148,9 @@
 "Nobody asks about her any more. They think it will upset me. The not asking is what upsets me.": {
 "style": "soft"
 },
+"Nobody becomes Chief by accident. Some become Chief by mistake. That's different. Keep it sealed.": {
+"style": "mock"
+},
 "Nobody can know. Not Grace, not Priya, not that page. Where I come from, people don't come back from this.": {
 "style": "soft"
 },
@@ -6204,6 +6222,9 @@
 },
 "Not now, Ammi. Not now. Yes, I know the caterer needs an answer. I'm intubating.": {
 "style": "dry"
+},
+"Not one. I was wrong about all of it. I've never been so happy to be wrong. Don't let it go to your head.": {
+"style": "soft"
 },
 "Not one. I'm not angry, I'm just disappointed. Read the explanations, and come back tomorrow.": {
 "style": "dry",
@@ -6559,6 +6580,9 @@
 },
 "One you sent to wait was bleeding inside. The bay sister caught it. Next time, check the quiet ones twice.": {
 "style": "plain"
+},
+"One. I got one right. All these years of reading young doctors, and you made a fool of me. Good. Stay that way.": {
+"style": "dry"
 },
 "Onions. Eighteen tonnes. They're all over the ghat road now. The village will eat well this week.": {
 "style": "dry"
@@ -8976,6 +9000,9 @@
 "The day is for patients, Doctor. Ambitious people work at night. Think about which kind you are.": {
 "style": "dry"
 },
+"The day you become Chief. Not a day before. If you never become Chief, it makes a very good coaster.": {
+"style": "dry"
+},
 "The dhaba was shut. Gas cylinder strike. So here we are, a first date in Mani's canteen. Romance is dead, and a samosa killed it.": {
 "style": "dry"
 },
@@ -9571,6 +9598,9 @@
 "Then you'll eat something, you'll sleep, and tomorrow you'll go back. Sad, and then back. That's the job, na?": {
 "style": "soft"
 },
+"Then you'll have proved me wrong, which is the only good reason to become Chief. Put it in your locker.": {
+"style": "dry"
+},
 "Then you'll still be a doctor at four o'clock. Go.": {
 "style": "dry"
 },
@@ -9906,6 +9936,9 @@
 "Three complaints at the front desk before seven. One about the parking, two about me. I've taken those as compliments.": {
 "style": "dry"
 },
+"Three days I've watched you. Last night I wrote down what I think you'll become. It's in here. Don't read it.": {
+"style": "dry"
+},
 "Three days in casualty without a wrong plan. I checked twice. Then I asked Grace to check. She also found nothing.": {
 "style": "dry"
 },
@@ -9929,6 +9962,9 @@
 },
 "Three nurses on leave, and two who ate the canteen's festival sweets and regret it. Rota, Chief.": {
 "style": "dry"
+},
+"Three of four. The one I got wrong is the one to think about. You know which it is. So do I.": {
+"style": "plain"
 },
 "Three of the night nurses have letters from CarePlus. Same letter. Same smile on the envelope.": {
 "style": "dry"
@@ -10314,6 +10350,9 @@
 },
 "Two painkillers from the chemist by the gate. They did nothing. The chemist said they'd do nothing. He was right.": {
 "style": "dry"
+},
+"Two right, two wrong. That's a coin toss, not a prediction. You surprised me. At my age, that's a gift.": {
+"style": "soft"
 },
 "Two rules. Call me if someone's dying. Don't call me if they're not.": {
 "style": "dry"

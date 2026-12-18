@@ -1273,6 +1273,8 @@ func _talk(key: String, partner: String) -> void:
 	var steps := AfterHours.steps(key, profile) if AfterHours.is_talk(key) else StoryBook.conversation("ward", key)
 	if Review.is_talk(key):
 		steps = Review.steps(profile)
+	elif Envelope.is_talk(key):
+		steps = Envelope.steps(profile, key)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings"]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)

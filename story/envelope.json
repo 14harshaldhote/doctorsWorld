@@ -1,0 +1,175 @@
+{
+	"_about": "Dr. Iyer's envelope (1.29.0, Envelope). On Day 'give_from' (or the first free moment after it, until 'give_until') Dr. Iyer walks over with a sealed envelope: her prediction, from the first three days, of the doctor this one will become. Four sentences, about patients (Mr. Nair and Leela on Day 1), nurses (Grace on Day 1), hands (Rohit on Day 3) and the doctor's own life (bed times and calls home, Days 1-3). On the first free day from 'open_from' as Chief she comes back to watch it opened; the letter goes on one card, what really happened (read from the career) on another, and she says how many she got right. The answer is never handed over: the player compares.",
+	"rules": {
+		"give_from": 4,
+		"give_until": 24,
+		"open_from": 28
+	},
+	"give": [
+		{
+			"say": "iyer",
+			"text": "Three days I've watched you. Last night I wrote down what I think you'll become. It's in here. Don't read it."
+		},
+		{
+			"do": "card",
+			"title": "A sealed envelope",
+			"text": "A plain brown envelope, taped shut, with your name on the front in Dr. Iyer's small, sharp handwriting. Underneath, underlined twice: Open the day you become Chief.",
+			"time": 3.2
+		},
+		{
+			"say": "iyer",
+			"text": "The day you become Chief. Not a day before. If you never become Chief, it makes a very good coaster."
+		},
+		{
+			"choose": [
+				{
+					"tone": "Curious",
+					"text": "What's in it?",
+					"flag": "env_asked",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "A prediction. Four sentences. I've written one for every doctor I've trained. I've been wrong twice. One of them is a dentist now."
+						}
+					]
+				},
+				{
+					"tone": "Bold",
+					"text": "And if you're wrong about me?",
+					"flag": "env_dared",
+					"trust": {
+						"iyer": 1
+					},
+					"then": [
+						{
+							"say": "iyer",
+							"text": "Then you'll have proved me wrong, which is the only good reason to become Chief. Put it in your locker."
+						}
+					]
+				},
+				{
+					"tone": "Light",
+					"text": "Can I open it if I become Chief by accident?",
+					"flag": "env_joked",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "Nobody becomes Chief by accident. Some become Chief by mistake. That's different. Keep it sealed."
+						}
+					]
+				}
+			]
+		}
+	],
+	"open": {
+		"start": {
+			"say": "iyer",
+			"text": "Chief. Well. Go and get that envelope out of your locker. I want to watch your face while you read it."
+		},
+		"letter_title": "Dr. Iyer's letter, written on Day 4",
+		"real_title": "What really happened",
+		"verdict": [
+			{
+				"say": "iyer",
+				"text": "Not one. I was wrong about all of it. I've never been so happy to be wrong. Don't let it go to your head."
+			},
+			{
+				"say": "iyer",
+				"text": "One. I got one right. All these years of reading young doctors, and you made a fool of me. Good. Stay that way."
+			},
+			{
+				"say": "iyer",
+				"text": "Two right, two wrong. That's a coin toss, not a prediction. You surprised me. At my age, that's a gift."
+			},
+			{
+				"say": "iyer",
+				"text": "Three of four. The one I got wrong is the one to think about. You know which it is. So do I."
+			},
+			{
+				"say": "iyer",
+				"text": "All four. Either I'm very good at this, or you're very predictable. Let's agree I'm very good."
+			}
+		],
+		"choose": [
+			{
+				"tone": "Keep it",
+				"text": "I'll frame it, next to my degree.",
+				"flag": "env_framed",
+				"then": [
+					{
+						"say": "iyer",
+						"text": "Do. One piece of paper says you're qualified. The other says somebody was watching. Both matter."
+					}
+				]
+			},
+			{
+				"tone": "Give it back",
+				"text": "You should keep this.",
+				"flag": "env_returned",
+				"trust": {
+					"iyer": 1
+				},
+				"then": [
+					{
+						"say": "iyer",
+						"text": "Keep it. I have a copy. I always keep a copy. That isn't sentiment, Doctor. That's audit."
+					}
+				]
+			}
+		]
+	},
+	"letter": {
+		"patients": {
+			"listen": "On your first morning you asked Mr. Nair how long he'd been waiting, and asked about the boy's symptoms before you reassured his mother. You ask before you assume. You'll be right more often than cleverer people.",
+			"mixed": "On your first morning you asked one good question and skipped another. You ask when you remember to. Remember more often.",
+			"hurry": "On your first morning you answered before you asked. You're in a hurry to be right. You'll be right fast, and wrong faster."
+		},
+		"nurses": {
+			"warm": "You were kind to Grace on the first morning, before you knew she runs this place. The nurses will carry you for that.",
+			"fair": "With the nurses you were polite and curious. They'll respect you. Make them like you too. It's cheaper than overtime.",
+			"cold": "You were brisk with Grace on the first morning. She remembers everything. The ward will be slow to warm to you."
+		},
+		"hands": {
+			"steady": "Your hands were steady on Rohit's appendix. Don't trust that. Steady hands get proud.",
+			"learning": "Your hands shook on Rohit's appendix and you finished anyway. That's most of surgery.",
+			"shaky": "You lost your nerve on Rohit's appendix and I had to take over. Most good surgeons have a day like that. The bad ones never admit it."
+		},
+		"self": {
+			"cares": "You've gone to bed at a sensible hour and you called home. Keep that. It's the first thing this job takes from people.",
+			"sometimes": "You sleep late and call home when you remember. This job will make you remember less. Fight it.",
+			"forgets": "Three days in, you're already sleeping too little. This job takes whatever you leave lying around. Don't leave yourself lying around."
+		},
+		"sign": "Iyer."
+	},
+	"real": {
+		"patients": {
+			"listen": "Since Day 4 you've seen {seen} patients in casualty and called {right} of them right. You kept asking.",
+			"mixed": "Since Day 4: {seen} patients in casualty, {right} called right. Some days you asked first. Some days you guessed.",
+			"hurry": "Since Day 4: {seen} patients in casualty, and only {right} called right. The hurry stayed."
+		},
+		"nurses": {
+			"warm": "Grace and Priya would follow you into a code without asking why.",
+			"fair": "Grace and Priya respect you. On good days, they like you too.",
+			"cold": "Grace and Priya still check your orders twice. Quietly."
+		},
+		"hands": {
+			"steady": "{won} of your {ops} operations since then went well. The hands stayed steady.",
+			"learning": "{won} of {ops} operations since then went well. Still learning, still finishing.",
+			"shaky": "Only {won} of {ops} operations since then went well. The nerve hasn't come back yet.",
+			"none": "No operations of your own since then. The hands are still a question."
+		},
+		"self": {
+			"cares": "These last two weeks you've been in bed by {bed} on average, and called home {calls}.",
+			"sometimes": "These last two weeks: in bed by {bed} on average, and you called home {calls}. Half kept.",
+			"forgets": "These last two weeks: in bed by {bed} on average, and you called home {calls}. The job took it."
+		},
+		"score": "She got {right} right."
+	},
+	"diary": [
+		"Opened Dr. Iyer's envelope today. She wrote four sentences about me on Day 4 and got none of them right. She looked delighted.",
+		"Opened Dr. Iyer's envelope today. Four predictions from Day 4. She got one right. I'm not saying which.",
+		"Opened Dr. Iyer's envelope today. Four predictions from Day 4, two right, two wrong. A coin could have done that, she said, and smiled.",
+		"Opened Dr. Iyer's envelope today. Four predictions from Day 4, three right. The wrong one is the one I keep thinking about.",
+		"Opened Dr. Iyer's envelope today. Four predictions from Day 4, all four right. Apparently I was obvious from the first morning."
+	]
+}

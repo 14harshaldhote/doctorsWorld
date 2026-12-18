@@ -355,6 +355,13 @@ func _maybe_side() -> void:
 		if iyer != null and not iyer.lying and not iyer.sitting and not ward.is_walking("iyer"):
 			_visit("iyer", Review.TALK, "")
 		return
+	# Dr. Iyer's envelope (Envelope): given on Day 4, opened as Chief.
+	var envelope := Envelope.due(profile) if not ward.night else ""
+	if not envelope.is_empty():
+		var iyer := ward.rig_for("iyer")
+		if iyer != null and iyer.visible and not iyer.lying and not iyer.sitting and not ward.is_walking("iyer"):
+			_visit("iyer", envelope, "")
+			return
 	var arc := Lives.today(profile)
 	if arc.is_empty():
 		return
@@ -426,6 +433,8 @@ func talk_finished(key: String) -> bool:
 		Lives.asked(ward.profile, str(side["arc"]))
 	elif str(side["talk"]) == Review.TALK:
 		Review.done(ward.profile)
+	elif Envelope.is_talk(str(side["talk"])):
+		Envelope.done(ward.profile, str(side["talk"]))
 	elif str(side["who"]) == "mum":
 		Life.mum_came(ward.profile)
 	var who := str(side["who"])

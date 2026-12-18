@@ -371,6 +371,8 @@ func _show(to: String, arg: String = "", clear_history: bool = true) -> void:
 			built = _locker_page_one(int(arg))
 		"casebook":
 			built = _casebook_page()
+		"envelope":
+			built = _envelope_page()
 		_:
 			page = "home"
 			built = _home_page()
@@ -1479,6 +1481,16 @@ func _diary_page() -> Control:
 			" · %d new" % waiting if waiting > 0 else ""], 10.5, UiKit.AMBER, width, UiKit.heavy_font()))
 		_tappable(pages, _go.bind("locker", ""))
 		list.add_child(pages)
+	if profile.count(Envelope.GIVEN) > 0:
+		var envelope := _row("Envelope")
+		var opened := profile.count(Envelope.OPENED)
+		var words := "Dr. Iyer's envelope · sealed · open the day you become Chief"
+		if opened > 0:
+			words = "Dr. Iyer's envelope · opened on Day %d" % opened
+		envelope.add_child(_wrapped(words, 10.5, UiKit.TEXT if opened > 0 else UiKit.TEXT_SOFT, width, UiKit.heavy_font()))
+		if opened > 0:
+			_tappable(envelope, _go.bind("envelope", ""))
+		list.add_child(envelope)
 	var days := Diary.pages(profile)
 	if days.is_empty():
 		list.add_child(_empty("Nothing written yet. The first page gets written when the first day is over."))
@@ -1500,6 +1512,14 @@ func _diary_day_page(day: int) -> Control:
 	var text := Diary.page(profile, day)
 	list.add_child(_wrapped(text if not text.is_empty() else "This page is blank. Some days are.", 10.5, UiKit.TEXT,
 		_inner_width()))
+	return made[0]
+
+
+## Dr. Iyer's letter, once it's opened.
+func _envelope_page() -> Control:
+	var made := _page("Dr. Iyer's letter", "Written on Day %d" % profile.count(Envelope.GIVEN))
+	var list: VBoxContainer = made[1]
+	list.add_child(_wrapped(Envelope.letter(profile), 10.5, UiKit.TEXT, _inner_width()))
 	return made[0]
 
 
