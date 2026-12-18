@@ -148,9 +148,21 @@
 			"Your body remembers last night. And the night before."]]
 	],
 	"mum_texts": [
-		[2, "Beta, call when you're free. Not urgent. Just call."],
-		[3, "Your father says you're busy saving lives. Lives can spare five minutes for your mother."],
-		[4, "Okay. I'm coming. Don't tell your father, he'll want to bring his forwards."]
+		[2, ["Beta, call when you're free. Not urgent. Just call.",
+			"Missed call from your mother. Not an emergency. Just a mother.",
+			"Called once. Didn't want to disturb you. Disturbing you now, by message.",
+			"Your aunty asked how you are. I said fine, I think. Please confirm.",
+			"I tried calling. The phone rang like it was also tired. Call back when you can."]],
+		[3, ["Your father says you're busy saving lives. Lives can spare five minutes for your mother.",
+			"Second missed call. I'm counting. Your father says don't count. I'm counting.",
+			"Sharma aunty's son calls her every day. He's an engineer. Just saying.",
+			"I saw you online at one in the night. Online for the phone, offline for your mother.",
+			"Rang again. Your phone and you have the same attitude."]],
+		[4, ["Okay. I'm coming. Don't tell your father, he'll want to bring his forwards.",
+			"Three missed calls. I've packed rajma. The bus is at six. See you on your ward.",
+			"No answer means I'm visiting. Those are the rules. I made them just now.",
+			"I'm bringing food and a cardigan. The food is for you. The cardigan is also for you.",
+			"Third time. Fine. I'll find your ward myself. I've found worse things."]]
 	],
 	"calls": [
 		{"id": "vc_loss", "if": "lost_today", "with": ["mum"]},

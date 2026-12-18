@@ -359,29 +359,51 @@ static func morning(profile: PlayerProfile) -> Array[String]:
 	return lines
 
 
-## Mum's messages asking for a call, for the phone.
+## Mum's calls and messages asking for a call, for the phone (1.31.0): on
+## each day of a stretch without calling home she rings once (the doctor is
+## on the ward, so it rings out) and leaves a message, gentle, then pointed,
+## then the third: she's coming. Each stretch has words of its own; once
+## they've all been used, she only rings.
 static func items(profile: PlayerProfile) -> Array:
 	var found := []
 	var first := maxi(1, profile.day - PhoneBook.WINDOW + 1)
 	var texts: Array = rule("mum_texts", [])
-	var last := ""
+	var last_level := 0
 	for day in range(first, profile.day + 1):
 		var away := profile.count(NAG + str(day))
 		if away < 2:
-			last = ""
+			last_level = 0
 			continue
-		var text := ""
+		var level := 0
+		var words: Array = []
 		for entry: Array in texts:
 			if away >= int(entry[0]):
-				text = str(entry[1])
-		# Each message once a stretch: Mum doesn't repeat herself. She escalates.
-		if text.is_empty() or text == last:
+				level = int(entry[0])
+				words = entry[1]
+		# One call and one message a level: she escalates, she doesn't repeat.
+		if level == 0 or level == last_level:
 			continue
-		last = text
+		last_level = level
 		var at := 13 * 60 + 10 + _roll(profile, "nag|%d" % day) % 50
-		found.append({"id": "%s%d" % [NAG, day], "kind": "chat", "chat": "mum", "from": "mum", "text": text, "photo": "",
-			"caption": "", "deleted": false, "reply": [], "day": day, "at": at, "stamp": PhoneBook.stamp(day, at)})
+		found.append({"id": "%scall%d" % [NAG, day], "kind": "call", "chat": "", "from": "mum", "text": "", "photo": "",
+			"caption": "", "deleted": false, "reply": [], "lines": [], "after": [], "busy": true, "state": "missed",
+			"day": day, "at": at - 2, "stamp": PhoneBook.stamp(day, at - 2)})
+		var stretch := _stretch(profile, day)
+		if stretch < words.size():
+			found.append({"id": "%s%d" % [NAG, day], "kind": "chat", "chat": "mum", "from": "mum", "text": str(words[stretch]),
+				"photo": "", "caption": "", "deleted": false, "reply": [], "day": day, "at": at, "stamp": PhoneBook.stamp(day, at)})
 	return found
+
+
+# Which stretch without a call home a day is in, counted from 0: how many
+# stretches began on or before it.
+static func _stretch(profile: PlayerProfile, day: int) -> int:
+	var started := 0
+	for key: String in profile.counters:
+		if key.begins_with(NAG) and key.substr(NAG.length()).is_valid_int() and int(key.substr(NAG.length())) <= day \
+				and profile.count(key) == 2:
+			started += 1
+	return maxi(0, started - 1)
 
 
 ## Which call home it is tonight: the first whose reason holds (a patient

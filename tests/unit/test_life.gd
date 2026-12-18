@@ -183,7 +183,8 @@ func test_mum_counts_the_days_and_comes_herself() -> void:
 	var lines := Life.morning(profile)
 	expect_equal(profile.count(Life.NAG + "8"), 4, "Mum texts that morning")
 	PhoneBook.forget()
-	var texts := PhoneWriter.items(profile).filter(func(item: Dictionary) -> bool: return str(item["id"]).begins_with(Life.NAG))
+	var texts := PhoneWriter.items(profile).filter(func(item: Dictionary) -> bool:
+		return str(item["id"]).begins_with(Life.NAG) and item["kind"] == "chat")
 	expect(not texts.is_empty() and str(texts[texts.size() - 1]["text"]).begins_with("Okay. I'm coming."),
 		"and the phone has it: %s" % [texts.map(func(item: Dictionary) -> String: return item["text"])])
 	for day in [6, 7, 9]:
@@ -191,8 +192,13 @@ func test_mum_counts_the_days_and_comes_herself() -> void:
 	profile.day = 9
 	PhoneBook.forget()
 	var said := PhoneWriter.items(profile).filter(func(item: Dictionary) -> bool:
-		return str(item["id"]).begins_with(Life.NAG)).map(func(item: Dictionary) -> String: return item["text"])
+		return str(item["id"]).begins_with(Life.NAG) and item["kind"] == "chat").map(func(item: Dictionary) -> String: return item["text"])
 	expect_equal(said.size(), 3, "Mum escalates, one message a day, and never sends the same one twice: %s" % [said])
+	var rang := PhoneWriter.items(profile).filter(func(item: Dictionary) -> bool:
+		return str(item["id"]).begins_with(Life.NAG) and item["kind"] == "call")
+	expect_equal(rang.size(), 3, "and rings before each one (1.31.0)")
+	for call: Dictionary in rang:
+		expect_equal(str(call["state"]), "missed", "while the doctor is on the ward")
 	expect(Life.mum_due(profile), "five days: Mum is on her way")
 	Life.mum_came(profile)
 	expect(not Life.mum_due(profile), "seeing her counts")
@@ -203,6 +209,16 @@ func test_mum_counts_the_days_and_comes_herself() -> void:
 	profile.day = 12
 	expect_equal(Life.days_without_home(profile, 12), 3, "counting from the call")
 	expect(lines.is_empty(), "no sleep or tip to report without an evening before")
+	# The next stretch has words of its own.
+	for day in [20, 21, 22]:
+		profile.set_count(Life.NAG + str(day), day - 18)
+	profile.day = 22
+	PhoneBook.forget()
+	var again := PhoneWriter.items(profile).filter(func(item: Dictionary) -> bool:
+		return str(item["id"]).begins_with(Life.NAG) and item["kind"] == "chat").map(func(item: Dictionary) -> String: return item["text"])
+	expect_equal(again.size(), 3, "three more messages")
+	for text: String in again:
+		expect(text not in said, "never one she sent before: %s" % text)
 
 
 func test_the_calls_home_take_turns_and_answer_the_day() -> void:

@@ -168,6 +168,11 @@
 			],
 			"about": "The ward, after hours. Admin: Priya. Sister Grace reads everything.",
 			"colour": "#F7A8A0"
+		},
+		"unknown": {
+			"name": "Unknown number",
+			"short": "the unknown number",
+			"colour": "#6E7579"
 		}
 	},
 	"chats": [
@@ -1911,6 +1916,136 @@
 			"day": 28,
 			"at": "20:00",
 			"text": "Good first day, Chief. Go home. M. Iyer"
+		},
+		{
+			"id": "unk_6",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 6,
+			"at": "23:40",
+			"text": "Bed 6 remembers.",
+			"reply": [
+				"Who is this?",
+				"Wrong number."
+			]
+		},
+		{
+			"id": "unk_6_a",
+			"chat": "unknown",
+			"from": "unknown",
+			"answer_to": "unk_6",
+			"text": "Someone who knows whose locker you have.",
+			"pick": 0,
+			"delay": 4
+		},
+		{
+			"id": "unk_6_b",
+			"chat": "unknown",
+			"from": "unknown",
+			"answer_to": "unk_6",
+			"text": "Not wrong.",
+			"pick": 1,
+			"delay": 2
+		},
+		{
+			"id": "unk_13",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 13,
+			"at": "23:15",
+			"text": "The pages in your locker. Read them slowly. She didn't write them for someone in a hurry."
+		},
+		{
+			"id": "unk_20",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 20,
+			"at": "23:30",
+			"text": "Fifty-two years old. He walked in on his own feet. Nobody writes that part down."
+		},
+		{
+			"id": "unk_27",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 27,
+			"at": "23:05",
+			"text": "Charts are written by people. People write what they're told.",
+			"reply": [
+				"Who told them?",
+				"Stop texting me."
+			]
+		},
+		{
+			"id": "unk_27_a",
+			"chat": "unknown",
+			"from": "unknown",
+			"answer_to": "unk_27",
+			"text": "Ask who was on call. Then ask why nobody asks.",
+			"pick": 0,
+			"delay": 5
+		},
+		{
+			"id": "unk_27_b",
+			"chat": "unknown",
+			"from": "unknown",
+			"answer_to": "unk_27",
+			"text": "Soon. Not yet.",
+			"pick": 1,
+			"delay": 3
+		},
+		{
+			"id": "unk_34",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 34,
+			"at": "23:50",
+			"text": "She signed it. Don't be too hard on her. She was an intern, and he was not."
+		},
+		{
+			"id": "unk_42",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 42,
+			"at": "23:20",
+			"text": "Sorry. I was away for a while. Bed 6 wasn't."
+		},
+		{
+			"id": "unk_45",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 45,
+			"at": "23:35",
+			"text": "She looked downstairs and found nothing. She was looking for a room with a number."
+		},
+		{
+			"id": "unk_48",
+			"chat": "unknown",
+			"from": "unknown",
+			"day": 48,
+			"at": "23:10",
+			"text": "Four buttons on a keypad, worn smooth. She wrote them down for you. You've been carrying them for weeks.",
+			"reply": [
+				"Where is the door?",
+				"Who are you?"
+			]
+		},
+		{
+			"id": "unk_48_a",
+			"chat": "unknown",
+			"from": "unknown",
+			"answer_to": "unk_48",
+			"text": "Where nobody numbers anything.",
+			"pick": 0,
+			"delay": 4
+		},
+		{
+			"id": "unk_48_b",
+			"chat": "unknown",
+			"from": "unknown",
+			"answer_to": "unk_48",
+			"text": "Someone who said it twice. It wasn't enough.",
+			"pick": 1,
+			"delay": 6
 		}
 	],
 	"calls": [
