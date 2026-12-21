@@ -73,6 +73,16 @@ func test_a_generated_day_in_a_later_tier_plays_to_the_end() -> void:
 	expect(ward.profile.count("chief_days") == 1, "one more day in the chair")
 
 
+func test_the_first_day_of_the_rains_has_its_scene_at_lunch() -> void:
+	var ward := _ward(43)
+	expect_equal(ChiefDays.event_for(ward.profile, 43), "monsoon", "Day 43 starts the rains")
+	var ids: Array = ward.beats.map(func(b: Dictionary) -> String: return str(b["id"]))
+	expect("season" in ids, "the season's scene (%s)" % [ids])
+	var opening: Dictionary = (Seasons.scenes("monsoon")[0] as Dictionary)["lines"][0]
+	expect(_play_day(ward), "the day ends")
+	expect(ward.profile.said.has(PlayerProfile.said_key("", str(opening["text"]))), "the scene was played")
+
+
 func test_a_board_day_reports_on_the_hospital() -> void:
 	var ward := _ward(38)
 	expect(ChiefDays.is_report_day(38))
@@ -103,7 +113,7 @@ func test_every_day_for_two_thousand_days_is_built_from_real_pieces() -> void:
 		for beat: Dictionary in beats:
 			var talk := str(beat.get("talk", ""))
 			# The month's goal (1.33.0) is the rounds talk with the pick added.
-			expect(chief.has(talk) or Goals.is_talk(talk), "Day %d: %s is written" % [day, talk])
+			expect(chief.has(talk) or Goals.is_talk(talk) or not Seasons.steps(talk).is_empty(), "Day %d: %s is written" % [day, talk])
 			for name in ["after", "brief"]:
 				if beat.has(name):
 					expect(chief.has(str(beat[name])), "Day %d: %s is written" % [day, beat[name]])
@@ -200,30 +210,76 @@ func test_calls_never_come_round_within_a_week_and_simulator_cases_never_repeat(
 
 # --- Weekly events ---------------------------------------------------------------
 
-func test_weeks_bring_the_rains_a_festival_and_an_outbreak_never_twice_running() -> void:
-	for doctor_name: String in ["Asha Verma", "Kiran Rao", "Mei Lin"]:
-		var doctor := _doctor(29)
-		doctor.name = doctor_name
-		for day in range(36, 43):
-			expect_equal(ChiefDays.event_for(doctor, day), "", "the first week is ordinary")
-		var first := {}
-		for week in range(1, 5):
-			first[ChiefDays.event_for(doctor, 36 + 7 * week)] = true
-		expect_equal(first.size(), 4, "%s: the first four weeks bring all three events and one ordinary week" % doctor_name)
-		var last := ""
-		var counts := {}
-		for week in range(1, 300):
-			var day := 36 + 7 * week
-			var event := ChiefDays.event_for(doctor, day)
-			for offset in 7:
-				expect_equal(ChiefDays.event_for(doctor, day + offset), event, "an event lasts its whole week")
-			expect(event != last, "%s, week %d: %s two weeks running" % [doctor_name, week, event])
-			expect_equal(ChiefDays.event_starts(doctor, day), not event.is_empty())
-			expect(not ChiefDays.event_starts(doctor, day + 1))
-			counts[event] = int(counts.get(event, 0)) + 1
-			last = event
-		for event: String in ["", "monsoon", "festival", "outbreak"]:
-			expect(int(counts.get(event, 0)) > 50, "%s comes round (%s)" % [event, counts])
+func test_a_chiefs_year_brings_the_seasons_in_order_never_twice_running() -> void:
+	var doctor := _doctor(29)
+	for day in range(36, 43):
+		expect_equal(ChiefDays.event_for(doctor, day), "", "the first week is ordinary")
+	var first: Array = []
+	for week in range(1, ChiefDays.YEAR.size() + 1):
+		first.append(ChiefDays.event_for(doctor, 36 + 7 * week))
+	expect_equal(first, ChiefDays.YEAR, "the first year: the seasons in order, starting with the rains")
+	expect_equal(ChiefDays.year(43), 1, "year one")
+	expect_equal(ChiefDays.year(43 + 7 * ChiefDays.YEAR.size()), 2, "then year two")
+	expect(ChiefDays.year_starts(43 + 7 * ChiefDays.YEAR.size()), "year two starts with the rains")
+	expect(not ChiefDays.year_starts(43), "the first year doesn't announce itself")
+	expect(ChiefDays.teaser(doctor, 43 + 7 * ChiefDays.YEAR.size()).contains("year 2 in the chair"),
+		ChiefDays.teaser(doctor, 43 + 7 * ChiefDays.YEAR.size()))
+	var last := ""
+	var counts := {}
+	for week in range(1, 300):
+		var day := 36 + 7 * week
+		var event := ChiefDays.event_for(doctor, day)
+		for offset in 7:
+			expect_equal(ChiefDays.event_for(doctor, day + offset), event, "an event lasts its whole week")
+		expect(event != last or event.is_empty(), "week %d: %s two weeks running" % [week, event])
+		expect_equal(ChiefDays.event_starts(doctor, day), not event.is_empty())
+		expect(not ChiefDays.event_starts(doctor, day + 1))
+		counts[event] = int(counts.get(event, 0)) + 1
+		last = event
+	for event: String in ["", "monsoon", "festival", "outbreak", "exams", "inspection", "election"]:
+		expect(int(counts.get(event, 0)) > 30, "%s comes round (%s)" % [event, counts])
+
+
+func test_each_seasons_first_day_has_a_new_scene_for_three_years() -> void:
+	var doctor := _doctor(29)
+	var chief_cast := StoryBook.cast()
+	var actions: Array = Ward.ACTIONS + StoryPlayer.GENERIC
+	for event: String in ChiefDays.EVENTS:
+		var list := Seasons.scenes(event)
+		expect_equal(list.size(), 3, "%s has three scenes" % event)
+		for index in list.size():
+			var key := "%s%s_%d" % [Seasons.PREFIX, event, index]
+			var problems := StoryRunner.validate(Seasons.steps(key), chief_cast, actions, key)
+			expect(problems.is_empty(), "\n".join(problems))
+			expect(CastLooks.has(str(list[index]["with"])), "%s: %s can stand at the desk" % [key, list[index]["with"]])
+	var heard := {}
+	var day := 43
+	while day < 43 + 7 * ChiefDays.YEAR.size() * 4:
+		doctor.day = day
+		var event := ChiefDays.event_for(doctor, day)
+		var beats := ChiefDays.beats(doctor, day)
+		var scene: Array = beats.filter(func(beat: Dictionary) -> bool: return str(beat["id"]) == "season")
+		if ChiefDays.event_starts(doctor, day) and int(heard.get(event, 0)) < 3:
+			expect_equal(scene.size(), 1, "Day %d: the %s scene" % [day, event])
+			var at := beats.find(scene[0])
+			expect(at >= 1, "after the morning")
+			for index in range(1, at):
+				expect(int(beats[index].get("at", 0)) <= Seasons.AT, "Day %d: after the morning's work" % day)
+			var runner := StoryRunner.new(doctor)
+			runner.start(Seasons.steps(str(scene[0]["talk"])))
+			for step in 50:
+				var next := runner.next()
+				if str(next["type"]) == "choice":
+					runner.choose(0)
+				elif str(next["type"]) == "end":
+					break
+			heard[event] = int(heard.get(event, 0)) + 1
+		else:
+			expect(scene.is_empty(), "Day %d: no %s scene" % [day, event])
+		day += 1
+		doctor.day = day
+	for event: String in ChiefDays.EVENTS:
+		expect_equal(int(heard.get(event, 0)), 3, "%s: three years, three scenes" % event)
 
 
 func test_an_events_week_changes_the_puzzles_the_mornings_and_the_evenings() -> void:
@@ -259,11 +315,13 @@ func test_an_events_week_changes_the_puzzles_the_mornings_and_the_evenings() -> 
 		expect(seen.has(want), "%s happens (%s)" % [want, seen.keys()])
 	# Crashes come more often in the rains than in an ordinary week.
 	var crashes := {"": 0, "monsoon": 0}
+	var days := {"": 0, "monsoon": 0}
 	for day in range(43, 800):
 		var event := ChiefDays.event_for(doctor, day)
 		if crashes.has(event):
 			crashes[event] += int(ChiefDays.rounds_puzzle(doctor, day) == "triage")
-	expect(crashes["monsoon"] > crashes[""], "%s" % [crashes])
+			days[event] += 1
+	expect(float(crashes["monsoon"]) / days["monsoon"] > float(crashes[""]) / days[""], "%s in %s days" % [crashes, days])
 	# The evening before, the teaser warns of it; the morning knows.
 	for day in range(43, 200):
 		if ChiefDays.event_starts(doctor, day) and ChiefDays.patient_today(doctor, day).is_empty():

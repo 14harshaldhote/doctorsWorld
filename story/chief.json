@@ -5288,6 +5288,177 @@
 			]
 		},
 		{
+			"if": "event_starts&event_exams",
+			"then": [
+				{
+					"say": "iyer",
+					"text": "Exam season, Chief. The juniors are revising in every corridor, and the town's teenagers have discovered stomach aches.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "This week, the young ones are tired and the old ones are distracted. Fog on the highway in the mornings. Watch the rota.",
+					"mood": "focused",
+					"gesture": "wag",
+					"to": "you"
+				}
+			],
+			"else": [
+				{
+					"if": "event_exams&rounds_a",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "Dr. Saxena fell asleep on the anatomy atlas. She has the brachial plexus printed on her cheek. Accurately.",
+							"mood": "happy",
+							"gesture": "shrug",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"if": "event_exams&rounds_b",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "The fog was so thick this morning the ambulance driver navigated by the sound of the chai stall.",
+							"mood": "tired",
+							"gesture": "open_hands",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"if": "event_exams&rounds_c",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "Three medical students are revising in the canteen. Mani has started charging them rent.",
+							"mood": "calm",
+							"gesture": "shrug",
+							"to": "you"
+						}
+					]
+				}
+			]
+		},
+		{
+			"if": "event_starts&event_inspection",
+			"then": [
+				{
+					"say": "iyer",
+					"text": "The inspectors are here, Chief. All week. Three of them, with clipboards, and they ask the same question twice to see if we lie.",
+					"mood": "worried",
+					"gesture": "explain",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "This week, every form filled, every name spelt right, every bin the right colour. And the patients still come first. Somehow.",
+					"mood": "focused",
+					"gesture": "wag",
+					"to": "you"
+				}
+			],
+			"else": [
+				{
+					"if": "event_inspection&rounds_a",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "An inspector asked Tom why the swab count sheet is laminated. Tom said tea. She wrote down tea.",
+							"mood": "happy",
+							"gesture": "shrug",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"if": "event_inspection&rounds_b",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "They've asked for every fire extinguisher's service date. One of ours is older than Dr. Saxena.",
+							"mood": "tired",
+							"gesture": "open_hands",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"if": "event_inspection&rounds_c",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "The inspector ate in the canteen yesterday. She asked for the recipe. Mani is calling it a pass.",
+							"mood": "happy",
+							"gesture": "open_hands",
+							"to": "you"
+						}
+					]
+				}
+			]
+		},
+		{
+			"if": "event_starts&event_election",
+			"then": [
+				{
+					"say": "iyer",
+					"text": "Election week, Chief. Rallies every evening, loudspeakers every morning, and half our clerks on polling duty.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "This week, crowds in the heat, tempers in the queue, and somebody important wanting a bed they don't need. Smile, and say no.",
+					"mood": "focused",
+					"gesture": "wag",
+					"to": "you"
+				}
+			],
+			"else": [
+				{
+					"if": "event_election&rounds_a",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "A candidate's van has parked across the ambulance bay. Security has let its tyres down. Very politely.",
+							"mood": "happy",
+							"gesture": "shrug",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"if": "event_election&rounds_b",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "Three people in casualty this morning with sunstroke from yesterday's rally. They all voted for different people. They all agree on the heat.",
+							"mood": "tired",
+							"gesture": "open_hands",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"if": "event_election&rounds_c",
+					"then": [
+						{
+							"say": "iyer",
+							"text": "Somebody has stuck a party poster on the morgue door. Nobody wants to take it down. Nobody wants to leave it up.",
+							"mood": "calm",
+							"gesture": "fold_arms",
+							"to": "you"
+						}
+					]
+				}
+			]
+		},
+		{
 			"if": "walkin_today",
 			"then": [
 				{
@@ -10748,6 +10919,276 @@
 			"text": "We'll meet again on the next board day. Good evening, Chief.",
 			"mood": "calm",
 			"gesture": "wave",
+			"to": "you"
+		}
+	],
+	"exams_rota_arrive": [
+		{
+			"if": "rounds_a",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Three of the young ones are writing exams this week, Chief. One fainted in the library. She's fine. The library isn't.",
+					"mood": "tired",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_b",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Two nurses off to sit with their children through the board exams. One for maths, one for moral support.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_c",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Dr. Saxena's on study leave, and the night shift's best two are in an exam hall. Rota, Chief.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"say": "priya",
+			"text": "Every bed needs a name before eight. The exams don't care.",
+			"mood": "focused",
+			"gesture": "point",
+			"to": "you"
+		}
+	],
+	"exams_triage_arrive": [
+		{
+			"if": "rounds_a",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Fog on the highway this morning. Nobody could see the lorry in front until they were inside it.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_b",
+			"then": [
+				{
+					"say": "priya",
+					"text": "A school bus on its way to an exam centre, and a tanker in the fog. The children keep asking if they'll miss the paper.",
+					"mood": "worried",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_c",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Fog, a flyover and a milk van. Everyone's coming here, and most of them are covered in milk.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"say": "priya",
+			"text": "Cold and fog hide how sick they are. Look properly. Tag them, Chief.",
+			"mood": "focused",
+			"gesture": "point",
+			"to": "you"
+		}
+	],
+	"inspection_rota_arrive": [
+		{
+			"if": "rounds_a",
+			"then": [
+				{
+					"say": "priya",
+					"text": "The inspectors want to see the night rota at eight. There isn't one yet. There will be, Chief, won't there?",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_b",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Four off sick, and an inspector has asked to watch us fill the rota. Watch. Like it's a cricket match.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_c",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Two on leave, two on a course, and an inspector reading the rota upside down to check our spelling.",
+					"mood": "tired",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"say": "priya",
+			"text": "Every bed named and every name spelt right, Chief. They do check the spelling.",
+			"mood": "focused",
+			"gesture": "point",
+			"to": "you"
+		}
+	],
+	"inspection_triage_arrive": [
+		{
+			"if": "rounds_a",
+			"then": [
+				{
+					"say": "priya",
+					"text": "A crash on the highway, Chief, and the inspectors are standing in the ambulance bay with clipboards. Of course they are.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_b",
+			"then": [
+				{
+					"say": "priya",
+					"text": "A bus and a truck at the toll plaza. The inspectors want to time our triage. I told them to stand back or get tagged.",
+					"mood": "worried",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_c",
+			"then": [
+				{
+					"say": "priya",
+					"text": "A car went into the bus stand. An inspector asked if this happens often. I said only on days ending in y.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"say": "priya",
+			"text": "Same rules as always. The inspectors are watching. So are the patients. Tag them, Chief.",
+			"mood": "focused",
+			"gesture": "point",
+			"to": "you"
+		}
+	],
+	"election_rota_arrive": [
+		{
+			"if": "rounds_a",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Half the clerks and two of our nurses are on election duty, Chief. The ballot boxes are better staffed than we are.",
+					"mood": "tired",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_b",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Three nurses have gone home to vote. Their village is two hours away. They'll be back by night. Maybe.",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_c",
+			"then": [
+				{
+					"say": "priya",
+					"text": "The night shift is on election duty, and the day shift has been up since the five o'clock rally. Rota, Chief.",
+					"mood": "tired",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"say": "priya",
+			"text": "Every bed needs a name by eight. Democracy doesn't wait, and neither does the night shift.",
+			"mood": "focused",
+			"gesture": "point",
+			"to": "you"
+		}
+	],
+	"election_triage_arrive": [
+		{
+			"if": "rounds_a",
+			"then": [
+				{
+					"say": "priya",
+					"text": "A rally in the afternoon heat, Chief. The stage collapsed, and then half the crowd fainted at once.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_b",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Two processions met on the same narrow road. Nobody won. Everybody's coming here.",
+					"mood": "worried",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"if": "rounds_c",
+			"then": [
+				{
+					"say": "priya",
+					"text": "Heatstroke at the rally ground. Forty-four degrees, and the speeches went on for three hours.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"say": "priya",
+			"text": "Heat hides shock, and the loud ones are still shouting slogans. Tag them, Chief.",
+			"mood": "focused",
+			"gesture": "point",
 			"to": "you"
 		}
 	]

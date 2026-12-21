@@ -76,7 +76,32 @@ const EVENTS := {
 		"teasers": {"rota": "the stomach bug fills the beds and empties the nurses' room.",
 			"triage": "the highway doesn't care that there's an outbreak on."},
 		"coming": "a water main has burst in the old town, and the stomach bug is at the door."},
+	# A Chief's year (1.33.0): three more seasons.
+	"exams": {"title": "Exam season", "meter": "staff", "triage_every": 3, "busy": 0.1,
+		"talks": {"rota": "exams_rota_arrive", "triage": "exams_triage_arrive"},
+		"pages": {"rota": "Priya: Desk, Chief. Half the young ones are in an exam hall, and the other half are revising in the sluice.",
+			"triage": "Priya: AMBULANCE BAY. Fog on the highway. Everyone at once, Chief."},
+		"teasers": {"rota": "the juniors have exams, the seniors have their children's exams, and every bed needs a name by eight.",
+			"triage": "winter fog on the highway, and nobody slowed down for it."},
+		"coming": "exam season begins: juniors revising in the corridors, and the town's teenagers arriving with stomach aches."},
+	"inspection": {"title": "Inspection week", "meter": "money", "triage_every": 4, "busy": 0.15,
+		"talks": {"rota": "inspection_rota_arrive", "triage": "inspection_triage_arrive"},
+		"pages": {"rota": "Priya: Desk, Chief. The rota, please. An inspector is standing behind me, reading it.",
+			"triage": "Priya: AMBULANCE BAY. Now, Chief. The inspectors have brought a stopwatch."},
+		"teasers": {"rota": "the inspectors want every bed named, and every name spelt right, by eight.",
+			"triage": "the highway again, in front of the inspectors. Of course."},
+		"coming": "the inspectors arrive: three of them, a clipboard each, and no sense of humour between them."},
+	"election": {"title": "Election week", "meter": "public", "triage_every": 2, "busy": 0.2,
+		"talks": {"rota": "election_rota_arrive", "triage": "election_triage_arrive"},
+		"pages": {"rota": "Priya: Desk, Chief. Half the staff are on election duty. The other half are hoarse from the rally.",
+			"triage": "Priya: AMBULANCE BAY. The rally ground. Heat, a stage, and a crowd, Chief."},
+		"teasers": {"rota": "half the staff on election duty, and every bed needs a name by eight.",
+			"triage": "a rally, a stage, and a crowd in the afternoon heat."},
+		"coming": "the town votes this week: rallies, loudspeakers, and candidates who want a photo with the Chief."},
 }
+## A Chief's year (1.33.0): from the first generated week on, the weeks
+## follow the seasons in this order, and round again ("" an ordinary week).
+const YEAR := ["monsoon", "outbreak", "", "festival", "exams", "", "inspection", "election", ""]
 ## The bills a low meter sends (1.30.0), as beats: the nurses' strike at
 ## the desk with Priya, the empty account with Mr. Malhotra. (The town's
 ## bill is a crowd at the door: Crises picks it.) Each bill's page is the
@@ -506,6 +531,9 @@ const EVENT_DAY_ENDS := {
 	"monsoon": "The rain hasn't stopped all day. Neither have you. The basement is a paddling pool.",
 	"festival": "Fireworks outside until midnight. Burns inside until two. Somebody left sweets at the desk.",
 	"outbreak": "The water's still bad in the old town. Every bed near the sluice is full, and nobody's complaining about the smell any more.",
+	"exams": "The library lights stayed on past midnight. So did casualty's.",
+	"inspection": "The inspectors left at six with forty pages of notes. Mr. Malhotra has read the first page eleven times.",
+	"election": "Loudspeakers until ten, promises until eleven. The ward was quieter than the street.",
 }
 
 
@@ -581,25 +609,25 @@ static func week(day: int) -> int:
 	return -1 if day < ROUNDS_FROM else (day - ROUNDS_FROM) / WEEK_DAYS
 
 
-## This week's event, or "" for an ordinary week. Weeks come in fours: the
-## first four bring all three events and one ordinary week, and after that
-## each four is a seeded shuffle of the same, never the same twice running.
-static func event_for(profile: PlayerProfile, day: int) -> String:
+## This week's event, or "" for an ordinary week: the seasons in the order
+## of a Chief's year (YEAR), round and round.
+static func event_for(_profile: PlayerProfile, day: int) -> String:
 	var number := week(day)
 	if number < 1:
 		return ""
-	var block := (number - 1) / 4
-	var order := _event_block(profile, block)
-	if block > 0 and order[0] == _event_block(profile, block - 1)[3]:
-		order = [order[1], order[0], order[2], order[3]]
-	return str(order[(number - 1) % 4])
+	return str(YEAR[(number - 1) % YEAR.size()])
 
 
-static func _event_block(profile: PlayerProfile, block: int) -> Array:
-	var dice := SeededRandom.new(_seed(profile, block, "events"))
-	if block == 0:
-		return dice.shuffled(EVENTS.keys()) + [""]
-	return dice.shuffled(EVENTS.keys() + [""])
+## Which year in the chair a day is in: 1 for the first round of seasons.
+static func year(day: int) -> int:
+	var number := week(day)
+	return 1 if number < 1 else 1 + (number - 1) / YEAR.size()
+
+
+## True on the first day of a new round of the seasons, after the first.
+static func year_starts(day: int) -> bool:
+	var number := week(day)
+	return number > YEAR.size() and (number - 1) % YEAR.size() == 0 and (day - ROUNDS_FROM) % WEEK_DAYS == 0
 
 
 ## True on the first day of an event's week.
@@ -776,6 +804,11 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 			# hard calls (Standing.acting).
 			if not Standing.out(profile, day):
 				found.append(_call_beat(call_for(profile, day), day))
+	# A season's first day (1.33.0): its scene at the desk, the first this
+	# career hasn't heard.
+	var season := Seasons.beat(profile, day)
+	if not season.is_empty():
+		Seasons.place(found, season)
 	# A low meter's bill (1.30.0): the nurses at the gate, or the money gone.
 	var price := Standing.price_today(profile, day)
 	if PRICE_BEATS.has(price):
@@ -1073,6 +1106,8 @@ static func teaser(profile: PlayerProfile, day: int) -> String:
 	var first := opener + what
 	if event_starts(profile, day):
 		first = "%s%s First, %s" % [opener, event["coming"], what]
+		if year_starts(day):
+			first = "%syear %d in the chair begins the way they all do: %s First, %s" % [opener, year(day), event["coming"], what]
 	if tier_starts(day):
 		first = "From tomorrow the hospital is busier: harder cases, tighter rotas, a stricter board. " + first
 	# While the board has the doctor out, Dr. Bhatt makes the hard calls.

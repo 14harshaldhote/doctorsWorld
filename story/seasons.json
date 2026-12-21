@@ -1,0 +1,698 @@
+{
+	"_about": "1.33.0 a Chief's year. From Day 43 the weeks follow the seasons in order (ChiefDays.YEAR): the rains, the outbreak the rains bring, an ordinary week, festival week, exam season, an ordinary week, the inspectors, the election, an ordinary week, and round again. On the first day of a season's week one scene from here plays at the desk, the first this career hasn't heard, so each season has a new scene for three years. Read by Seasons.",
+	"scenes": {
+		"monsoon": [
+			{
+				"with": "malhotra",
+				"row": "Mr. Malhotra and the basement",
+				"page": "Mr. Malhotra: Chief, desk. Bring boots. Metaphorically. Also actually.",
+				"lines": [
+					{
+						"say": "malhotra",
+						"text": "The basement is underwater again, Chief. The records room has become a records pond.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "malhotra",
+						"text": "I moved the files to the second floor. The second floor moved them back. Apparently they're in the way.",
+						"mood": "tired",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"choose": [
+							{
+								"tone": "The boardroom",
+								"text": "Put the files in the boardroom. The board can sit on them. They do anyway.",
+								"then": [
+									{
+										"say": "malhotra",
+										"text": "Mrs. Rajan will love that. I'll tell her it was your idea. It was.",
+										"mood": "happy",
+										"gesture": "point",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"staff": 1
+								}
+							},
+							{
+								"tone": "Buy a pump",
+								"text": "Buy a proper pump. Not a promise. A pump.",
+								"then": [
+									{
+										"say": "malhotra",
+										"text": "A pump. Fine. It comes out of the samosa budget. Don't tell the canteen.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"money": -2,
+									"public": 2
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"with": "grace",
+				"row": "Grace and the wet floor",
+				"page": "Grace: Chief, a word. Walk carefully. That's the word.",
+				"lines": [
+					{
+						"say": "grace",
+						"text": "Three people slipped in the corridor this morning. One was a patient. Two came to complain about the first.",
+						"mood": "tired",
+						"gesture": "fold_arms",
+						"to": "you"
+					},
+					{
+						"say": "grace",
+						"text": "I've put up a sign. Wet floor. Somebody has written underneath it, so is everything else.",
+						"mood": "calm",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "grace",
+						"text": "Mop, sawdust and a nurse at the door with a towel. Thirty-one years, and the monsoon still wins every round. Narrowly.",
+						"mood": "happy",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				]
+			},
+			{
+				"with": "priya",
+				"row": "Priya and the leaking roof",
+				"page": "Priya: Desk, Chief. Bring a bucket. Or six.",
+				"lines": [
+					{
+						"say": "priya",
+						"text": "The leak over bed 6 has moved to bed 3. The man in bed 3 says it's very relaxing. Like a waterfall resort.",
+						"mood": "happy",
+						"gesture": "point",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "We moved him to bed 5. Now bed 5 leaks. The roof is following him, Chief. I'm not joking. Well, a little.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "Maintenance says Monday. Every Monday, they say Monday.",
+						"mood": "tired",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
+			}
+		],
+		"outbreak": [
+			{
+				"with": "iyer",
+				"row": "Dr. Iyer and the water",
+				"page": "Dr. Iyer: Chief, desk. Don't drink from the tap on your way.",
+				"lines": [
+					{
+						"say": "iyer",
+						"text": "The old town's pipe again, Chief. The corporation has sent a man with a spanner and a very confident face.",
+						"mood": "worried",
+						"gesture": "explain",
+						"to": "you"
+					},
+					{
+						"say": "iyer",
+						"text": "He says the leak is fixed. Nobody has told the leak.",
+						"mood": "angry",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"choose": [
+							{
+								"tone": "Call them out",
+								"text": "Get me the corporation. I'll ask them to come and drink a glass. On camera.",
+								"then": [
+									{
+										"say": "iyer",
+										"text": "That's the first time I've seen Mr. Malhotra smile at a phone call. Do it.",
+										"mood": "happy",
+										"gesture": "point",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"public": 2,
+									"money": -1
+								}
+							},
+							{
+								"tone": "Boil notices",
+								"text": "Boil-water notices in the old town, today. We argue with the corporation tomorrow.",
+								"then": [
+									{
+										"say": "iyer",
+										"text": "Sensible. Boring. That's how outbreaks end.",
+										"mood": "calm",
+										"gesture": "open_hands",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"public": 1,
+									"staff": 1
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"with": "zoya",
+				"row": "Dr. Qureshi's map",
+				"page": "Dr. Qureshi: Chief, can I show you something? It's a map. Don't laugh.",
+				"lines": [
+					{
+						"say": "zoya",
+						"text": "I've put a pin on the map for every case. Look. They all live along one road.",
+						"mood": "focused",
+						"gesture": "point",
+						"to": "you"
+					},
+					{
+						"say": "zoya",
+						"text": "Dr. Iyer says a doctor did this in London once, with cholera and a pump. I asked who. She's stopped speaking to me.",
+						"mood": "worried",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "zoya",
+						"text": "The pins stop at the temple. The temple has its own well. I think that well is the only clean water in the old town.",
+						"mood": "happy",
+						"gesture": "explain",
+						"to": "you"
+					}
+				]
+			},
+			{
+				"with": "tom",
+				"row": "Tom and the drip stands",
+				"page": "Tom: Desk, Chief. We've run out of drip stands. I have an idea. You won't like it.",
+				"lines": [
+					{
+						"say": "tom",
+						"text": "Every drip stand in the building is in use. So I borrowed the coat stands from the boardroom.",
+						"mood": "happy",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "tom",
+						"text": "Mrs. Rajan's coat stand is holding up two litres of saline. It has never been this useful.",
+						"mood": "happy",
+						"gesture": "point",
+						"to": "you"
+					},
+					{
+						"say": "tom",
+						"text": "Don't tell her. Or do. Honestly, she might be proud.",
+						"mood": "calm",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
+			}
+		],
+		"festival": [
+			{
+				"with": "tom",
+				"row": "Tom and the sweets",
+				"page": "Tom: Desk, Chief. Bring an appetite. And insulin, for later.",
+				"lines": [
+					{
+						"say": "tom",
+						"text": "Festival week. Somebody left four boxes of kaju katli at the desk. Somebody else has eaten three.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "tom",
+						"text": "The fourth has a card. To the doctors who stitched my son's firework hand. That was last year. He's back. Same hand.",
+						"mood": "calm",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "tom",
+						"text": "I told him to use a long stick this year. He said he'll use his other hand. That isn't the lesson.",
+						"mood": "tired",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				]
+			},
+			{
+				"with": "priya",
+				"row": "Priya and the lights",
+				"page": "Priya: Chief, come to the desk. And look up when you get here.",
+				"lines": [
+					{
+						"say": "priya",
+						"text": "The night shift put up lights on the ward. Purple, green, and one that plays a song when you touch it.",
+						"mood": "happy",
+						"gesture": "point",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "Grace said take them down. Then she stood looking at them for ten minutes. They're staying.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "Bed 2 says it's her first festival in a hospital. She says it's not bad. She says the food is worse.",
+						"mood": "calm",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				]
+			},
+			{
+				"with": "malhotra",
+				"row": "Mr. Malhotra and the festival bonus",
+				"page": "Mr. Malhotra: Chief, two minutes. It's about money. It's always about money.",
+				"lines": [
+					{
+						"say": "malhotra",
+						"text": "The staff want a festival bonus. The account wants a holiday. I want a quiet life. One of us will get it.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"choose": [
+							{
+								"tone": "Pay the bonus",
+								"text": "Pay it. They worked through the rains and the outbreak. They've earned a sweet.",
+								"then": [
+									{
+										"say": "malhotra",
+										"text": "Generous. I'll write it in the minutes as a morale investment. It sounds cheaper.",
+										"mood": "calm",
+										"gesture": "explain",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"staff": 3,
+									"money": -3
+								}
+							},
+							{
+								"tone": "Sweets and thanks",
+								"text": "No bonus this year. A box of sweets for every nurse, and my thanks in person.",
+								"then": [
+									{
+										"say": "malhotra",
+										"text": "Sweets and thanks. The cheapest bonus in medicine. Also, strangely, the one they remember.",
+										"mood": "happy",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"staff": 1,
+									"money": -1
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"exams": [
+			{
+				"with": "zoya",
+				"row": "Dr. Qureshi's exam",
+				"page": "Dr. Qureshi: Chief, five minutes? It isn't a patient. It's worse. It's my exam.",
+				"lines": [
+					{
+						"say": "zoya",
+						"text": "The postgraduate entrance is on Sunday. I've slept four hours since Tuesday. Two of them in the X-ray room.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "zoya",
+						"text": "Everyone says relax. How do people relax? Is there a protocol?",
+						"mood": "worried",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"choose": [
+							{
+								"tone": "Take Saturday off",
+								"text": "Take Saturday off. Sleep. That isn't advice. It's the rota.",
+								"then": [
+									{
+										"say": "zoya",
+										"text": "Off? On a Saturday? I'll... thank you. I'll sleep. I'll study sleeping.",
+										"mood": "happy",
+										"gesture": "open_hands",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"staff": -1
+								},
+								"trust": {
+									"zoya": 3
+								}
+							},
+							{
+								"tone": "Quiz her",
+								"text": "Sit down. Ten questions. Get eight right, and you go home early.",
+								"then": [
+									{
+										"say": "zoya",
+										"text": "Eight? I'll get ten. Okay, nine. Okay, ask the easy ones first.",
+										"mood": "focused",
+										"gesture": "point",
+										"to": "you"
+									}
+								],
+								"trust": {
+									"zoya": 2
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"with": "priya",
+				"row": "Priya and the exam stomachs",
+				"page": "Priya: Desk, Chief. The waiting room is full of teenagers holding their stomachs. It isn't the food.",
+				"lines": [
+					{
+						"say": "priya",
+						"text": "Six schoolchildren since morning with stomach aches. Every one of them has the board exam tomorrow.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "One mother wanted a certificate saying her son is too ill to write maths. He asked me for one saying he's too ill to see his mother.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "They all got water, a chair and a lecture. The lecture worked best.",
+						"mood": "calm",
+						"gesture": "fold_arms",
+						"to": "you"
+					}
+				]
+			},
+			{
+				"with": "saxena",
+				"row": "Dr. Saxena's notes",
+				"page": "Dr. Saxena: Chief, could you look at something? It's my handwriting. Nobody can read it. Including me.",
+				"lines": [
+					{
+						"say": "saxena",
+						"text": "I've written my revision notes so small that the pharmacist thought they were a prescription.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "saxena",
+						"text": "He tried to dispense the Krebs cycle to bed 4.",
+						"mood": "shocked",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "saxena",
+						"text": "Dr. Iyer says if I write my paper like this, the examiner will give me marks out of pity. I'm counting on it.",
+						"mood": "happy",
+						"gesture": "point",
+						"to": "you"
+					}
+				]
+			}
+		],
+		"inspection": [
+			{
+				"with": "malhotra",
+				"row": "Mr. Malhotra and the inspectors",
+				"page": "Mr. Malhotra: Chief. Desk. Straighten your collar. They're here.",
+				"lines": [
+					{
+						"say": "malhotra",
+						"text": "The inspectors are in the lobby. Three of them. They've found a chair with a wobble and written two pages about it.",
+						"mood": "worried",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "malhotra",
+						"text": "They want to see the fire drill, the drug register and, I quote, the goat. Somebody has told them about the goat.",
+						"mood": "shocked",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"choose": [
+							{
+								"tone": "Show them everything",
+								"text": "Show them everything. The wobbly chair, the register and the goat.",
+								"then": [
+									{
+										"say": "malhotra",
+										"text": "Everything. Bold. The goat has been brushed. It looks better than I do.",
+										"mood": "happy",
+										"gesture": "point",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"public": 2,
+									"money": -1
+								}
+							},
+							{
+								"tone": "The goat is on leave",
+								"text": "Show them the register. The goat is on leave.",
+								"then": [
+									{
+										"say": "malhotra",
+										"text": "On leave. I'll fill in the form. Reason for absence, personal.",
+										"mood": "calm",
+										"gesture": "explain",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"money": 1
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"with": "grace",
+				"row": "Grace and the inspector",
+				"page": "Grace: Chief. An inspector is counting my bedsheets. I need a witness.",
+				"lines": [
+					{
+						"say": "grace",
+						"text": "The inspector asked how often we change the linen. I told her. She wrote it down. Then she asked again in Hindi, to check.",
+						"mood": "calm",
+						"gesture": "fold_arms",
+						"to": "you"
+					},
+					{
+						"say": "grace",
+						"text": "She has opened every cupboard on my floor and found nothing. I think she's disappointed. I'm very proud.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "grace",
+						"text": "She asked how long I've worked here. I said thirty-one years. She stopped writing. I think that answered everything.",
+						"mood": "happy",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				]
+			},
+			{
+				"with": "rajan",
+				"row": "Mrs. Rajan and the report",
+				"page": "Mrs. Rajan: Chief, a moment. The inspectors' report has arrived. It's thick.",
+				"lines": [
+					{
+						"say": "rajan",
+						"text": "The inspectors' report. Forty pages. Thirty-nine of them are about the car park.",
+						"mood": "calm",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "rajan",
+						"text": "The last page says the doctors are good and the paperwork is a crime. I'm told that counts as a pass.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "rajan",
+						"text": "The board would like to thank you. The board would also like the car park painted. Not in that order, I'm afraid.",
+						"mood": "calm",
+						"gesture": "explain",
+						"to": "you"
+					}
+				]
+			}
+		],
+		"election": [
+			{
+				"with": "iyer",
+				"row": "Dr. Iyer and the candidates",
+				"page": "Dr. Iyer: Chief, desk. Three politicians in the lobby. Don't shake any hand you'll need later.",
+				"lines": [
+					{
+						"say": "iyer",
+						"text": "Three candidates want a photo with you. One of them owes the canteen four thousand rupees.",
+						"mood": "calm",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "iyer",
+						"text": "The second asked if we could name a ward after him. I offered the sluice room. He said he'll think about it.",
+						"mood": "happy",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"choose": [
+							{
+								"tone": "No photos",
+								"text": "No photos. The hospital doesn't vote. Tell them we treat all parties equally badly.",
+								"then": [
+									{
+										"say": "iyer",
+										"text": "Equally badly. I'll put it on a poster. It's the most honest manifesto in town.",
+										"mood": "happy",
+										"gesture": "point",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"public": 2
+								}
+							},
+							{
+								"tone": "One photo, for the lift",
+								"text": "One photo, if whoever wins fixes the lift. In writing.",
+								"then": [
+									{
+										"say": "iyer",
+										"text": "In writing. From a politician. I've seen miracles in this hospital, Chief. None that big.",
+										"mood": "calm",
+										"gesture": "shrug",
+										"to": "you"
+									}
+								],
+								"standing": {
+									"money": 2,
+									"public": -1
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"with": "priya",
+				"row": "Priya and the loudspeaker",
+				"page": "Priya: Chief, the desk. Can you hear that? Neither can the patients. They can only hear that.",
+				"lines": [
+					{
+						"say": "priya",
+						"text": "A loudspeaker van is parked under the ward window. It plays the same song every eleven minutes.",
+						"mood": "angry",
+						"gesture": "point",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "Bed 5 knows all the words now. He doesn't even support that party. He's just been here too long.",
+						"mood": "happy",
+						"gesture": "shrug",
+						"to": "you"
+					},
+					{
+						"say": "priya",
+						"text": "Security asked them to move. They moved four feet and turned it up. That's politics, Chief.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					}
+				]
+			},
+			{
+				"with": "malhotra",
+				"row": "Mr. Malhotra on election duty",
+				"page": "Mr. Malhotra: Chief. Half our clerks are on election duty. Including me. I need a favour.",
+				"lines": [
+					{
+						"say": "malhotra",
+						"text": "The election commission has put me in charge of a polling booth. In a school. With one fan.",
+						"mood": "tired",
+						"gesture": "open_hands",
+						"to": "you"
+					},
+					{
+						"say": "malhotra",
+						"text": "If I'm not back by six, the account passwords are in my drawer. Don't use them. Just know they exist.",
+						"mood": "worried",
+						"gesture": "point",
+						"to": "you"
+					},
+					{
+						"say": "malhotra",
+						"text": "I've counted money for twenty years. Votes can't be harder. Votes don't bounce.",
+						"mood": "calm",
+						"gesture": "shrug",
+						"to": "you"
+					}
+				]
+			}
+		]
+	}
+}

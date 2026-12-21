@@ -1345,6 +1345,8 @@ func _talk(key: String, partner: String) -> void:
 		steps = Codes.steps(key)
 	elif Goals.is_talk(key):
 		steps = Goals.steps(profile)
+	elif Seasons.is_talk(key):
+		steps = Seasons.steps(key)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
