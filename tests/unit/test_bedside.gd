@@ -257,3 +257,29 @@ func test_a_walk_in_day_and_the_morning_after_on_the_ward() -> void:
 		return doctor.said.has(PlayerProfile.said_key("", str(lines[kind]["text"]))))
 	expect(not heard.is_empty(), "Mohan had his say at bed four")
 	expect(not Record.of_day(doctor, day + 1, Bedside.KIND).is_empty(), "the round is in the record")
+
+
+func test_the_simulator_learns_the_walk_ins_tricks() -> void:
+	var doctor := _doctor(ChiefDays.ROUNDS_FROM)
+	var last := ChiefDays.walkin_day(doctor, str(ChiefDays.walkins(doctor).back()))
+	expect(not ChiefDays.walkins_done(doctor, last) and ChiefDays.walkins_done(doctor, last + 1), "the walk-ins end on Day %d" % last)
+	var before := 0
+	var after := 0
+	var surprises := 0
+	for day in range(ChiefDays.ROUNDS_FROM, last + 60):
+		doctor.day = day
+		for beat: Dictionary in ChiefDays.beats(doctor, day):
+			if str(beat["id"]) != "sim":
+				continue
+			if day <= last:
+				before += int(beat.has("extra_pool"))
+				continue
+			after += 1
+			var id := str(beat["casebook"])
+			expect_equal(beat.get("extra_pool", []), ChiefDays.extra_pool(id), "Day %d: %s's tricks" % [day, id])
+			var made := Procedures.for_patient(Procedures.get_procedure(str(ChiefDays.CASEBOOK[id]["procedure"])), ChiefDays.beat_setup(beat))
+			for extra: String in ChiefDays.extra_pool(id):
+				expect(extra in (made["pool"] as Array), "Day %d: %s can happen in the simulator" % [day, extra])
+			surprises += int("surprise" in ChiefDays.extra_pool(id))
+	expect(before == 0, "nothing extra while the walk-ins still come")
+	expect(after > 10 and surprises > 0, "after them, the simulator has new tricks (%d sims, %d with a lump)" % [after, surprises])

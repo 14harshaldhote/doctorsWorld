@@ -978,12 +978,31 @@ static func _op_beat(profile: PlayerProfile, id: String, entry: Dictionary) -> D
 static func _sim_beat(profile: PlayerProfile, day: int) -> Dictionary:
 	var id := sim_for(profile, day)
 	var entry: Dictionary = CASEBOOK[id]
-	return {"id": "sim", "row": "Teach the interns: the simulator", "go": "lightbox", "talk": "sim_arrive", "with": "saxena",
+	var beat := {"id": "sim", "row": "Teach the interns: the simulator", "go": "lightbox", "talk": "sim_arrive", "with": "saxena",
 		"page": "Dr. Saxena: The simulator's loaded with one of last month's cases. The new interns are behind the glass. No pressure.",
 		"at": 13 * 60 + 30, "put": [["saxena", "lightbox:left"]], "tasks": [["operate", str(entry["procedure"])]],
 		"brief": "sim_brief", "team": ["iyer", "neha", "khan"], "patient": "sim", "casebook": id, "sim": true,
 		"levels": sim_levels(day), "put_back": [["you", "lightbox"], ["saxena", "lightbox:left"]],
 		"after": "sim_after", "put_end": [["saxena", "off"]]}
+	# Once the walk-ins have all come, the simulator learns their tricks: a
+	# lump nobody expected, a tube that slips (1.33.0).
+	if walkins_done(profile, day):
+		beat["extra_pool"] = extra_pool(id)
+	return beat
+
+
+## True once the last walk-in's day has passed.
+static func walkins_done(profile: PlayerProfile, day: int) -> bool:
+	return day > WALKIN_FROM + WALKIN_EVERY * (walkins(profile).size() - 1)
+
+
+## The casebook patient a beat puts on the table, with what else may go
+## wrong there.
+static func beat_setup(entry: Dictionary) -> Dictionary:
+	var made := casebook_setup(str(entry["casebook"]), bool(entry.get("sim", false)))
+	if entry.has("extra_pool") and not made.is_empty():
+		made["extra_pool"] = (entry["extra_pool"] as Array).duplicate()
+	return made
 
 
 ## Where everyone is as the day starts: the head nurse behind the desk

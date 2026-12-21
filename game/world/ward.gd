@@ -2053,7 +2053,7 @@ func _enter_theatre(procedure: String) -> void:
 	_queued_procedure = procedure
 	var data := Procedures.get_procedure(procedure)
 	if entry.has("casebook"):
-		data = Procedures.for_patient(data, ChiefDays.casebook_setup(str(entry["casebook"]), bool(entry.get("sim", false))))
+		data = Procedures.for_patient(data, ChiefDays.beat_setup(entry))
 	mode = "story"
 	hud.set_talking(true)
 	var patient := str(entry.get("patient", ""))
@@ -2089,7 +2089,7 @@ func open_operation(procedure: String) -> void:
 	var setup := {"procedure": procedure, "called": profile.called(), "difficulty": _case_level(entry)}
 	if entry.has("casebook"):
 		# A Chief's patient on the table, and the day's pressure on the team.
-		setup["casebook"] = ChiefDays.casebook_setup(str(entry["casebook"]), bool(entry.get("sim", false)))
+		setup["casebook"] = ChiefDays.beat_setup(entry)
 		setup["intensity"] = ChiefDays.intensity(profile, profile.day)
 	var known: Dictionary = entry.get("op_flags", {})
 	for key: String in known:
