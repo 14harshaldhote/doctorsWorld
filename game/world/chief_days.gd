@@ -808,7 +808,10 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 	# career hasn't heard.
 	var season := Seasons.beat(profile, day)
 	if not season.is_empty():
-		Seasons.place(found, season)
+		place_by_time(found, season)
+	# A story grown from the record (1.33.0): today's scene of it.
+	for echo: Dictionary in Echoes.beats(profile, day):
+		place_by_time(found, echo)
 	# A low meter's bill (1.30.0): the nurses at the gate, or the money gone.
 	var price := Standing.price_today(profile, day)
 	if PRICE_BEATS.has(price):
@@ -837,6 +840,17 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 				"card": ["Seminar room · 17:00", "Ballots. A box to tick. Mrs. Rajan's pen, and your numbers."]}, true)
 		found.append(report)
 	return found
+
+
+## Puts a beat among the day's beats by its time: after the morning and
+## anything earlier, before the first beat that starts later.
+static func place_by_time(found: Array[Dictionary], beat: Dictionary) -> void:
+	var at := found.size()
+	for index in range(1, found.size()):
+		if int(found[index].get("at", 0)) > int(beat["at"]):
+			at = index
+			break
+	found.insert(at, beat)
 
 
 ## A generated day's puzzle of a kind: [task, case, arrive talk, after talk,

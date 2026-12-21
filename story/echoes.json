@@ -1,0 +1,616 @@
+{
+	"_about": "1.33.0 stories grown from the record (Echoes). Three short stories in a Chief's years, each a few scenes days apart, each started by something the career did: the family notice after a death that was the doctor's call or the waiting (Families) goes to a hearing; Dev Malhotra, the boy from the Chief's first casebook week, comes back with a plan; Dr. Saxena's first operation, read against the doctor's own on Day 3. One story at a time. Spoken lines never name the patient (names change with every career); the pages and rows do, as {patient}. Read by Echoes.",
+	"order": [
+		"lawsuit",
+		"dev",
+		"junior"
+	],
+	"arcs": {
+		"lawsuit": {
+			"from": 50,
+			"wait": 10,
+			"stages": [
+				{
+					"after": 0,
+					"with": "malhotra",
+					"at": 640,
+					"row": "The notice about {patient}",
+					"page": "Mr. Malhotra: Chief. Desk. It's about {patient}. The notice hasn't gone away.",
+					"lines": [
+						{
+							"say": "malhotra",
+							"text": "Chief. The family's notice. The one I texted you about. It hasn't gone away. It's grown a file.",
+							"mood": "worried",
+							"to": "you",
+							"gesture": "open_hands"
+						},
+						{
+							"say": "malhotra",
+							"text": "Registered post, three copies, and a stamp that cost more than my lunch. They want a hearing.",
+							"mood": "tired",
+							"to": "you",
+							"gesture": "shrug"
+						},
+						{
+							"say": "malhotra",
+							"text": "Mrs. Rajan wants to see you in three days. Until then, don't talk to the family, don't talk to the paper, and please don't talk to Varun.",
+							"mood": "calm",
+							"to": "you",
+							"gesture": "wag"
+						}
+					]
+				},
+				{
+					"after": 3,
+					"with": "rajan",
+					"at": 970,
+					"row": "Mrs. Rajan and the notice",
+					"page": "Mrs. Rajan: Chief, the desk. Bring {patient}'s notes. All of them.",
+					"lines": [
+						{
+							"say": "rajan",
+							"text": "I've read the notice, and I've read your notes. I was a judge for nineteen years. I know which one a court believes.",
+							"mood": "calm",
+							"to": "you",
+							"gesture": "open_hands"
+						},
+						{
+							"say": "rajan",
+							"text": "There are three ways to do this, Chief. None of them is the one where it goes away.",
+							"mood": "focused",
+							"to": "you",
+							"gesture": "explain"
+						},
+						{
+							"choose": [
+								{
+									"tone": "Settle",
+									"text": "Settle. Pay them, quietly, and let the family grieve without a courtroom.",
+									"flag": "echo_lawsuit_settle",
+									"then": [
+										{
+											"say": "rajan",
+											"text": "Quiet costs money. Mr. Malhotra will need a chair. And a glass of water.",
+											"mood": "calm",
+											"to": "you",
+											"gesture": "shrug"
+										}
+									]
+								},
+								{
+									"tone": "Fight it",
+									"text": "Fight it. I made the call I'd make again, and I'll say so in court.",
+									"flag": "echo_lawsuit_fight",
+									"then": [
+										{
+											"say": "rajan",
+											"text": "Then we fight. Be sure, Chief. Courts don't care how tired you were.",
+											"mood": "focused",
+											"to": "you",
+											"gesture": "point"
+										}
+									]
+								},
+								{
+									"tone": "Meet them",
+									"text": "Let me meet the family first. No lawyers. Just what happened, in plain words.",
+									"flag": "echo_lawsuit_meet",
+									"then": [
+										{
+											"say": "rajan",
+											"text": "Plain words. That's either the bravest thing you'll do this year or the most expensive. Sometimes it's both.",
+											"mood": "calm",
+											"to": "you",
+											"gesture": "open_hands"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"after": 7,
+					"with": "rajan",
+					"at": 1000,
+					"row": "The notice, answered",
+					"page": "Mrs. Rajan: Chief, a minute. It's about {patient}'s family.",
+					"lines": [
+						{
+							"if": "echo_lawsuit_meet",
+							"then": [
+								{
+									"say": "rajan",
+									"text": "The family withdrew the notice this morning. They said you told them what happened and didn't look away once.",
+									"mood": "calm",
+									"to": "you",
+									"gesture": "open_hands"
+								},
+								{
+									"say": "rajan",
+									"text": "That's all they wanted, apparently. Nineteen years on the bench, and I keep learning that one.",
+									"mood": "happy",
+									"to": "you",
+									"gesture": "shrug"
+								},
+								{
+									"standing": {
+										"public": 4,
+										"staff": 1
+									}
+								}
+							],
+							"else": [
+								{
+									"if": "echo_lawsuit_settle",
+									"then": [
+										{
+											"say": "rajan",
+											"text": "The family has signed, and the money is paid. Their son asked me if anyone here was sorry.",
+											"mood": "calm",
+											"to": "you",
+											"gesture": "open_hands"
+										},
+										{
+											"say": "rajan",
+											"text": "I said yes. I hope I was right.",
+											"mood": "tired",
+											"to": "you",
+											"gesture": "fold_arms"
+										},
+										{
+											"standing": {
+												"money": -6,
+												"public": 1
+											}
+										}
+									],
+									"else": [
+										{
+											"if": "echo_heavy",
+											"then": [
+												{
+													"say": "rajan",
+													"text": "We lost. The court read your file the way I said it would, and the paper read the court.",
+													"mood": "tired",
+													"to": "you",
+													"gesture": "open_hands"
+												},
+												{
+													"say": "rajan",
+													"text": "The hospital pays. You keep working. That's the part they can't take, so don't give it away.",
+													"mood": "focused",
+													"to": "you",
+													"gesture": "point"
+												},
+												{
+													"standing": {
+														"money": -8,
+														"public": -5
+													}
+												}
+											],
+											"else": [
+												{
+													"say": "rajan",
+													"text": "We won. The court found no negligence. The family walked out without looking at anyone.",
+													"mood": "calm",
+													"to": "you",
+													"gesture": "open_hands"
+												},
+												{
+													"say": "rajan",
+													"text": "It doesn't feel like winning, does it. It isn't supposed to.",
+													"mood": "tired",
+													"to": "you",
+													"gesture": "shrug"
+												},
+												{
+													"standing": {
+														"public": -1
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"diary": {
+				"echo_lawsuit_meet": "Met {patient}'s family. Told them everything. They listened. Then they withdrew the notice. I'd rather have been sued.",
+				"echo_lawsuit_settle": "We paid {patient}'s family. Mrs. Rajan told them someone here was sorry. Someone is.",
+				"echo_heavy": "Lost the hearing about {patient}. The court read my file. So did I, after.",
+				"": "Won the hearing about {patient}. Went to the canteen. Didn't order anything."
+			}
+		},
+		"dev": {
+			"from": 60,
+			"wait": 0,
+			"stages": [
+				{
+					"after": 0,
+					"with": "dev",
+					"at": 690,
+					"row": "Dev Malhotra comes back",
+					"page": "Priya: Chief, there's a boy at the desk asking for you. He says you know his insides.",
+					"lines": [
+						{
+							"say": "dev",
+							"text": "Hi, Chief. Dev. Malhotra. Appendix? Your first week as Chief? I remember everything. I was awake for the boring parts.",
+							"mood": "happy",
+							"to": "you",
+							"gesture": "wave"
+						},
+						{
+							"if": "hc_dev_room_bay",
+							"then": [
+								{
+									"say": "dev",
+									"text": "You put me in the bay with everyone else. Dad was furious. The man in the next bed taught me rummy. Best week of my life.",
+									"mood": "happy",
+									"to": "you",
+									"gesture": "shrug"
+								}
+							],
+							"else": [
+								{
+									"if": "hc_dev_room_side",
+									"then": [
+										{
+											"say": "dev",
+											"text": "You gave me the side room. Dad was so proud. Then I heard the nurses talking about why. I've felt strange about it ever since.",
+											"mood": "calm",
+											"to": "you",
+											"gesture": "open_hands"
+										}
+									],
+									"else": [
+										{
+											"say": "dev",
+											"text": "You asked the lady in the side room if she'd move for me. She said yes. She sent me a get-well card. From her own hospital bed.",
+											"mood": "happy",
+											"to": "you",
+											"gesture": "open_hands"
+										}
+									]
+								}
+							]
+						},
+						{
+							"say": "dev",
+							"text": "Anyway. I've decided. I'm going to be a doctor. Dad doesn't know yet. I'm telling you first, so you can be on my side.",
+							"mood": "focused",
+							"to": "you",
+							"gesture": "point"
+						},
+						{
+							"choose": [
+								{
+									"tone": "On his side",
+									"text": "I'm on your side. But you're telling your father today. Not me.",
+									"flag": "echo_dev_backed",
+									"then": [
+										{
+											"say": "dev",
+											"text": "Today. Okay. Can you stand near the door when I do it? In case he faints.",
+											"mood": "worried",
+											"to": "you",
+											"gesture": "open_hands"
+										}
+									]
+								},
+								{
+									"tone": "Shadow me first",
+									"text": "Shadow me for a week first. Then decide. Medicine looks better from the bed.",
+									"flag": "echo_dev_shadow",
+									"then": [
+										{
+											"say": "dev",
+											"text": "A week. Deal. I'll bring my own pen. I've seen what happens to the hospital ones.",
+											"mood": "happy",
+											"to": "you",
+											"gesture": "point"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"after": 4,
+					"with": "malhotra",
+					"at": 920,
+					"row": "Mr. Malhotra, as a father",
+					"page": "Mr. Malhotra: Chief. A word. About my son. Not as the hospital. As a father.",
+					"lines": [
+						{
+							"say": "malhotra",
+							"text": "My son wants to be a doctor. He says you're on his side. Or that you made him follow you for a week. He tells it both ways.",
+							"mood": "tired",
+							"to": "you",
+							"gesture": "open_hands"
+						},
+						{
+							"say": "malhotra",
+							"text": "Do you know what a doctor earns, Chief? I do. I sign it.",
+							"mood": "calm",
+							"to": "you",
+							"gesture": "fold_arms"
+						},
+						{
+							"choose": [
+								{
+									"tone": "Let him try",
+									"text": "Let him try. If he hates it, he'll know. If he doesn't, you'll have a doctor who knows what one earns.",
+									"flag": "echo_dev_let",
+									"then": [
+										{
+											"say": "malhotra",
+											"text": "A doctor who reads the bills. The profession isn't ready for him.",
+											"mood": "happy",
+											"to": "you",
+											"gesture": "shrug"
+										}
+									],
+									"trust": {
+										"malhotra": 2
+									}
+								},
+								{
+									"tone": "Ask him why",
+									"text": "Ask him why he wants it. Not about money. Then listen. That's the hard part.",
+									"flag": "echo_dev_listen",
+									"then": [
+										{
+											"say": "malhotra",
+											"text": "Listen. I'm an administrator, Chief. We don't listen. We file. But fine.",
+											"mood": "calm",
+											"to": "you",
+											"gesture": "open_hands"
+										}
+									],
+									"trust": {
+										"malhotra": 1
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"after": 9,
+					"with": "dev",
+					"at": 760,
+					"row": "Dev's good news",
+					"page": "Dev: Chief! Desk! Two minutes! It's good news! Probably!",
+					"lines": [
+						{
+							"say": "dev",
+							"text": "I got into the entrance coaching. The hard one. Dad drove me there and didn't say a word the whole way. Then he bought me a stethoscope.",
+							"mood": "happy",
+							"to": "you",
+							"gesture": "open_hands"
+						},
+						{
+							"say": "dev",
+							"text": "It's a cheap one. He checked the price three times. I'm never using another one.",
+							"mood": "calm",
+							"to": "you",
+							"gesture": "chest"
+						},
+						{
+							"if": "echo_dev_listen",
+							"then": [
+								{
+									"say": "dev",
+									"text": "He asked me why I want it. Then he listened for an hour. It was very strange. Thank you, I think.",
+									"mood": "happy",
+									"to": "you",
+									"gesture": "shrug"
+								}
+							],
+							"else": [
+								{
+									"say": "dev",
+									"text": "He says you told him to let me try. He says if I hate it, he'll never mention it. He's mentioned it four times.",
+									"mood": "happy",
+									"to": "you",
+									"gesture": "shrug"
+								}
+							]
+						}
+					]
+				}
+			],
+			"diary": {
+				"echo_dev_listen": "Dev Malhotra is going to be a doctor. His father listened for an hour. Miracles, small ones.",
+				"": "Dev Malhotra is going to be a doctor. His father bought him a cheap stethoscope. He'll keep it forever."
+			}
+		},
+		"junior": {
+			"from": 70,
+			"wait": 0,
+			"stages": [
+				{
+					"after": 0,
+					"with": "saxena",
+					"at": 940,
+					"row": "Dr. Saxena's first operation",
+					"page": "Dr. Saxena: Chief, quick question. It's about your first operation. Don't ask why.",
+					"lines": [
+						{
+							"say": "saxena",
+							"text": "Dr. Iyer says I'm doing my first appendix on Thursday. Supervised. She said, ask the Chief how theirs went.",
+							"mood": "worried",
+							"to": "you",
+							"gesture": "open_hands"
+						},
+						{
+							"if": "op_rohit_won",
+							"then": [
+								{
+									"say": "saxena",
+									"text": "She says yours was clean. A nineteen-year-old, an engineering student, and you didn't shake. Is that true? Please say no.",
+									"mood": "worried",
+									"to": "you",
+									"gesture": "shrug"
+								}
+							],
+							"else": [
+								{
+									"if": "op_rohit_failed",
+									"then": [
+										{
+											"say": "saxena",
+											"text": "She says yours went wrong and she had to take over. She said ask you what you learned. She said you'd know exactly.",
+											"mood": "calm",
+											"to": "you",
+											"gesture": "open_hands"
+										}
+									],
+									"else": [
+										{
+											"say": "saxena",
+											"text": "She says yours was a struggle, but you got there. She said ask how. Not what. How.",
+											"mood": "calm",
+											"to": "you",
+											"gesture": "explain"
+										}
+									]
+								}
+							]
+						},
+						{
+							"choose": [
+								{
+									"tone": "The truth",
+									"text": "The truth? I was terrified. Read the notes twice, ask about allergies, and don't pretend you aren't scared.",
+									"flag": "echo_junior_truth",
+									"then": [
+										{
+											"say": "saxena",
+											"text": "Notes twice. Allergies. Terrified. Got it. The last one I'm already doing.",
+											"mood": "calm",
+											"to": "you",
+											"head": "nod"
+										}
+									]
+								},
+								{
+									"tone": "Keep it light",
+									"text": "It's an appendix, not a heart. You'll be fine. Just don't faint into the patient.",
+									"flag": "echo_junior_light",
+									"then": [
+										{
+											"say": "saxena",
+											"text": "Don't faint into the patient. Noted. Is that a common problem?",
+											"mood": "worried",
+											"to": "you",
+											"gesture": "shrug"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"after": 2,
+					"with": "saxena",
+					"at": 990,
+					"row": "After Dr. Saxena's appendix",
+					"page": "Dr. Iyer: Chief, theatre's done. Come to the desk. Dr. Saxena wants to tell you herself.",
+					"lines": [
+						{
+							"if": "echo_junior_truth",
+							"then": [
+								{
+									"say": "saxena",
+									"text": "I read the notes twice. I asked about allergies. He's allergic to the antibiotic we were going to give. Can you imagine?",
+									"mood": "happy",
+									"to": "you",
+									"gesture": "open_hands"
+								},
+								{
+									"say": "saxena",
+									"text": "Dr. Iyer held the retractor and said nothing the whole time. She says it was the hardest thing she's done this year.",
+									"mood": "happy",
+									"to": "you",
+									"gesture": "shrug"
+								}
+							],
+							"else": [
+								{
+									"say": "saxena",
+									"text": "I forgot to ask about allergies. He reacted on the table. Dr. Khan fixed it before I'd even understood what was happening.",
+									"mood": "worried",
+									"to": "you",
+									"gesture": "open_hands"
+								},
+								{
+									"say": "saxena",
+									"text": "He's fine. I'm not. Dr. Iyer says everyone has the operation that teaches them the question. Better with Khan in the room.",
+									"mood": "tired",
+									"to": "you",
+									"head": "down"
+								}
+							]
+						}
+					]
+				},
+				{
+					"after": 6,
+					"with": "saxena",
+					"at": 790,
+					"row": "Dr. Saxena's samosas",
+					"page": "Dr. Saxena: Chief, got a minute? I brought samosas. It's a bribe. For listening.",
+					"lines": [
+						{
+							"say": "saxena",
+							"text": "I've decided what kind of surgeon I want to be. The kind who asks the boring questions. Every single time.",
+							"mood": "focused",
+							"to": "you",
+							"gesture": "point"
+						},
+						{
+							"if": "echo_junior_truth",
+							"then": [
+								{
+									"say": "saxena",
+									"text": "You told me you were terrified. Nobody else told me that. Everyone else said it's easy. Thank you for not lying.",
+									"mood": "calm",
+									"to": "you",
+									"gesture": "chest"
+								}
+							],
+							"else": [
+								{
+									"say": "saxena",
+									"text": "You told me I'd be fine. I wasn't, for about four minutes. I've forgiven you. I'm telling my interns the truth, though.",
+									"mood": "happy",
+									"to": "you",
+									"gesture": "shrug"
+								}
+							]
+						},
+						{
+							"say": "saxena",
+							"text": "Also, the samosas are from Mani. He says you owe him for last month. I said I'd pass it on.",
+							"mood": "happy",
+							"to": "you",
+							"gesture": "offer"
+						}
+					]
+				}
+			],
+			"diary": {
+				"echo_junior_truth": "Told Dr. Saxena I was terrified on my first day. She asked about allergies. Her patient was allergic. Some days the truth is the treatment.",
+				"": "Told Dr. Saxena she'd be fine. Her patient reacted on the table. She's fine now. So am I. Mostly."
+			}
+		}
+	}
+}

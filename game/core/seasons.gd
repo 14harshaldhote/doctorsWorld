@@ -37,17 +37,6 @@ static func beat(profile: PlayerProfile, day: int) -> Dictionary:
 	return {}
 
 
-## Puts the scene among the day's beats by its time: after the morning and
-## anything earlier, before anything later.
-static func place(found: Array[Dictionary], scene: Dictionary) -> void:
-	var at := found.size()
-	for index in range(1, found.size()):
-		if int(found[index].get("at", 0)) > int(scene["at"]):
-			at = index
-			break
-	found.insert(at, scene)
-
-
 static func is_talk(key: String) -> bool:
 	return key.begins_with(PREFIX)
 

@@ -997,6 +997,10 @@ func _begin_day() -> void:
 		ChiefDays.prepare(profile, profile.day)
 	Rival.begin_day(profile)
 	Goals.begin_day(profile)
+	# A story grown from the record (1.33.0) starts when its time comes.
+	if ChiefDays.is_chief_day(profile.day):
+		Echoes.begin_day(profile)
+		Echoes.prepare(profile)
 	for flag: String in DAY_FLAGS.get(profile.day, WardStory.DAY_FLAGS.get(profile.day, [])):
 		profile.set_flag(flag, false)
 	for case_id: String in DAY_CASES.get(profile.day, WardStory.DAY_CASES.get(profile.day, [])):
@@ -1347,6 +1351,8 @@ func _talk(key: String, partner: String) -> void:
 		steps = Goals.steps(profile)
 	elif Seasons.is_talk(key):
 		steps = Seasons.steps(key)
+	elif Echoes.is_talk(key):
+		steps = Echoes.steps(key)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
