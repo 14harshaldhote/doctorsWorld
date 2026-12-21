@@ -818,6 +818,10 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 	var morning_after := Bedside.beat(profile, day)
 	if not morning_after.is_empty():
 		place_by_time(found, morning_after)
+	# A quiet day's small scene at the desk (1.33.0).
+	var quiet := Quiet.beat(profile, day)
+	if not quiet.is_empty():
+		place_by_time(found, quiet)
 	# A low meter's bill (1.30.0): the nurses at the gate, or the money gone.
 	var price := Standing.price_today(profile, day)
 	if PRICE_BEATS.has(price):

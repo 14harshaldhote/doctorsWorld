@@ -1002,6 +1002,8 @@ func _begin_day() -> void:
 		Echoes.begin_day(profile)
 		Echoes.prepare(profile)
 		Bedside.begin_day(profile)
+		# The anonymous donor's gift, when one is due (1.33.0).
+		Donor.begin_day(profile)
 	for flag: String in DAY_FLAGS.get(profile.day, WardStory.DAY_FLAGS.get(profile.day, [])):
 		profile.set_flag(flag, false)
 	for case_id: String in DAY_CASES.get(profile.day, WardStory.DAY_CASES.get(profile.day, [])):
@@ -1356,6 +1358,8 @@ func _talk(key: String, partner: String) -> void:
 		steps = Echoes.steps(key)
 	elif Bedside.is_talk(key):
 		steps = Bedside.steps(profile)
+	elif Quiet.is_talk(key):
+		steps = Quiet.steps(key)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)

@@ -1,0 +1,46 @@
+{
+	"about": "The anonymous donor (1.33.0): from Day 44, every 12 days, a gift to the hospital (money +3) and a text about it. Green ink, Roman numerals, the boardroom's lavender, the bay. The answer is Mr. Malhotra, thanking the ward for his son Dev's week; it is never said. Donor in game/core/donor.gd.",
+	"from": 44,
+	"gap": 12,
+	"money": 3,
+	"at": "11:20",
+	"gifts": [
+		{
+			"from": "iyer",
+			"text": "Accounts found an envelope at reception this morning. A cheque for two new dialysis chairs. No name, no note. Green ink. Accounts is calling it a miracle. Accounts doesn't believe in miracles."
+		},
+		{
+			"from": "priya",
+			"text": "Somebody paid the canteen's gas bill for three months. Anonymous. Mani has lit a lamp for whoever it is, and is overcharging everyone else out of gratitude."
+		},
+		{
+			"from": "iyer",
+			"text": "The donor's back. New fans for all six beds on Ward 4. Green ink again, and the cheque is dated in Roman numerals. Who does that? Emperors and schoolteachers."
+		},
+		{
+			"from": "grace",
+			"by_flag": {
+				"hc_dev_room_bay": "A parcel for the general bay. A carrom board and four packs of playing cards. No name. The note says 'For the bay. They need rummy.' Green ink.",
+				"hc_dev_room_side": "A parcel for the side room. A reading lamp and proper curtains. No name. The note says 'For the room by the window.' Green ink.",
+				"hc_dev_room_ask": "A basket of fruit for the side room's next patient, and a card: 'With thanks to whoever said yes.' No name. Green ink."
+			},
+			"text": "A parcel for the children's corner. Comics, crayons, and a cricket bat signed by nobody famous. No name. Green ink."
+		},
+		{
+			"from": "priya",
+			"text": "Night taxis for the nurses, paid for a whole year. Anonymous again. The envelope smells of the boardroom's air freshener. Lavender. I'd know it anywhere. I've cried in that boardroom."
+		},
+		{
+			"from": "iyer",
+			"text": "The board cut the nurses' bonus on Tuesday. This morning an anonymous cheque covered it. To the rupee. Somebody in that room did their maths twice."
+		},
+		{
+			"from": "iyer",
+			"text": "This one paid to fix the lobby fountain. Dr. Bhatt swears it wasn't him. He swore it very quickly."
+		},
+		{
+			"from": "grace",
+			"text": "The donor wrote a note this time. Two words, in green ink: 'Week one.' Accounts has framed it. I've stopped pretending I don't know what it means."
+		}
+	]
+}

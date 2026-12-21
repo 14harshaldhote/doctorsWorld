@@ -1,0 +1,659 @@
+{
+	"about": "Small scenes for quiet Chief days (1.33.0): a day with no walk-in, no crash-and-rota, no season or record scene and no board report gets one, at the desk at 15:30: the first in order whose need holds and whose opening line hasn't been heard. Each once a career. Quiet in game/core/quiet.gd.",
+	"at": 930,
+	"homes": {
+		"iyer": "desk:right",
+		"grace": "desk:behind"
+	},
+	"scenes": [
+		{
+			"id": "green_ink",
+			"with": "iyer",
+			"row": "Dr. Iyer, with a budget",
+			"page": "Dr. Iyer: Desk, Chief. Bring a pen. Not a green one.",
+			"lines": [
+				{
+					"say": "iyer",
+					"text": "Mr. Malhotra sent my budget back again. Every line circled in green ink. Like a schoolteacher marking homework.",
+					"mood": "tired",
+					"gesture": "fold_arms",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Ninety rupees for a stapler. Circled. 'Justify.' I justified it by stapling his note to my reply.",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Did he notice",
+							"text": "Did he notice?",
+							"then": [
+								{
+									"say": "iyer",
+									"text": "He sent it back stapled twice. We're at war, Chief. A very small, very stationery war.",
+									"mood": "happy",
+									"gesture": "point",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "His job",
+							"text": "He's only doing his job.",
+							"then": [
+								{
+									"say": "iyer",
+									"text": "So am I. Mine has fewer circles.",
+									"mood": "calm",
+									"head": "tilt",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "kettle",
+			"with": "priya",
+			"row": "Priya, without a kettle",
+			"page": "Priya: Chief, a small emergency at the desk. Not medical.",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Grace took the kettle again. The whole kettle. We had to boil water for tea in the steriliser.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "priya",
+					"text": "Don't tell infection control. Don't tell Grace either. Mostly don't tell Grace.",
+					"mood": "calm",
+					"gesture": "wag",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "clamp",
+			"with": "tom",
+			"row": "Tom, with a question",
+			"page": "Tom: Chief, a quick one. Hypothetically.",
+			"lines": [
+				{
+					"say": "tom",
+					"text": "Chief, a hypothetical. If a surgeon throws a clamp, and it hits nobody, does it go in the incident book?",
+					"mood": "calm",
+					"gesture": "think",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Every time",
+							"text": "Yes. Every time.",
+							"then": [
+								{
+									"say": "tom",
+									"text": "Then I need a bigger book. And possibly a helmet.",
+									"mood": "tired",
+									"head": "nod",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "Which surgeon",
+							"text": "Which surgeon?",
+							"then": [
+								{
+									"say": "tom",
+									"text": "Hypothetically, an orthopaedic one. He's very sorry. He bought the whole theatre samosas.",
+									"mood": "happy",
+									"gesture": "shrug",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "pens",
+			"with": "malhotra",
+			"row": "Mr. Malhotra, about pens",
+			"page": "Mr. Malhotra: A memo awaits you at the desk. Please bring your own pen. While you still can.",
+			"lines": [
+				{
+					"say": "malhotra",
+					"text": "Chief. The memo about pens. It's dated in Roman numerals, as all serious documents should be.",
+					"mood": "calm",
+					"gesture": "explain",
+					"to": "you"
+				},
+				{
+					"say": "malhotra",
+					"text": "From Monday, one pen per doctor, signed out and signed in. The pens are the hospital's. The ink is the hospital's. Your thoughts, for now, are your own.",
+					"mood": "focused",
+					"gesture": "point",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Sign",
+							"text": "I'll sign for mine.",
+							"then": [
+								{
+									"say": "malhotra",
+									"text": "Splendid. Green ink is reserved for administration, naturally.",
+									"mood": "happy",
+									"head": "nod",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "Keep it",
+							"text": "I'm keeping my pen.",
+							"then": [
+								{
+									"say": "malhotra",
+									"text": "Then I'll note it. In green. I find it's the colour of disappointment.",
+									"mood": "calm",
+									"gesture": "wag",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "sign_for_him",
+			"with": "khan",
+			"row": "Dr. Khan, between cases",
+			"page": "Dr. Khan: Chief, a moment at the desk. I bring a story, not a problem.",
+			"lines": [
+				{
+					"say": "khan",
+					"text": "The lady in bed one asked what I do all day. I said I keep people asleep, then wake them up again.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "khan",
+					"text": "She asked if I could do it for her husband. I said only with his consent. She said she'd sign for him.",
+					"mood": "happy",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "inspector",
+			"with": "rajan",
+			"row": "Mrs. Rajan, about an inspector",
+			"page": "Mrs. Rajan: I'm on the ward. Don't look alarmed. It's only the fire inspector.",
+			"lines": [
+				{
+					"say": "rajan",
+					"text": "The fire inspector is coming. Unannounced. He's told me the date, the time, and what he'd like for lunch.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Fix it",
+							"text": "Then let's fix what he'll find.",
+							"then": [
+								{
+									"say": "rajan",
+									"text": "The exit sign on the back stairs has said EXT for four years. I'll find him an I.",
+									"mood": "calm",
+									"head": "nod",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "Lunch",
+							"text": "What does he want for lunch?",
+							"then": [
+								{
+									"say": "rajan",
+									"text": "Mutton biryani, from the place by the station. It's going to be a very thorough inspection.",
+									"mood": "happy",
+									"gesture": "wag",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "labels",
+			"with": "grace",
+			"row": "Grace, labelled",
+			"page": "Grace: Desk, Doctor. Bring your sense of humour. Mine is on a break.",
+			"lines": [
+				{
+					"say": "grace",
+					"text": "The new intern labelled every drawer on the trolley. Then labelled the labels. Then labelled me.",
+					"mood": "calm",
+					"gesture": "point",
+					"to": "you"
+				},
+				{
+					"say": "grace",
+					"text": "I'm 'Sister, do not disturb'. I've left it on. It's working beautifully.",
+					"mood": "happy",
+					"head": "nod",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "singing_cards",
+			"with": "saxena",
+			"row": "Dr. Saxena, short of sleep",
+			"page": "Dr. Saxena: Chief, is there a minute? A small one is fine.",
+			"lines": [
+				{
+					"say": "saxena",
+					"text": "Chief, is it normal to dream about the triage board? Last night all the cards were red, and they were singing.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Normal",
+							"text": "Completely normal. It stops after a year.",
+							"then": [
+								{
+									"say": "saxena",
+									"text": "A year. Okay. What did yours sing?",
+									"mood": "calm",
+									"head": "tilt",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "Go home",
+							"text": "Go home and sleep.",
+							"then": [
+								{
+									"say": "saxena",
+									"text": "I tried. My flatmate is learning the tabla. The cards are quieter.",
+									"mood": "tired",
+									"gesture": "shrug",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "fountain",
+			"with": "bhatt",
+			"row": "Dr. Bhatt, not about the fountain",
+			"page": "Dr. Bhatt: Chief, a word. It is not about the fountain.",
+			"lines": [
+				{
+					"say": "bhatt",
+					"text": "Somebody's been asking about the lobby fountain again. Not me. I want that on record. I've moved on. I've grown.",
+					"mood": "calm",
+					"gesture": "chest",
+					"to": "you"
+				},
+				{
+					"say": "bhatt",
+					"text": "Though if it did come back, I'd suggest a small statue. Not of me. Of a bone. A femur, perhaps.",
+					"mood": "happy",
+					"gesture": "explain",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "cranes",
+			"with": "priya",
+			"need": "crane",
+			"row": "Priya, and some paper birds",
+			"page": "Priya: Chief, come and see the bay. Two minutes. It's nice for once.",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "Bed three's grandson is teaching the whole bay to fold paper cranes. Even the man with the cough.",
+					"mood": "happy",
+					"gesture": "point",
+					"to": "you"
+				},
+				{
+					"say": "priya",
+					"text": "Dr. Khan walked past, stopped, told the boy his wings were the wrong way round, and walked off. Who knew.",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "cat",
+			"with": "iyer",
+			"row": "Dr. Iyer, about a cat",
+			"page": "Dr. Iyer: Desk. It's about a cat. I'm serious.",
+			"lines": [
+				{
+					"say": "iyer",
+					"text": "There's a cat in the records room. Records says it's been there since nineteen ninety-eight. Cats don't live that long.",
+					"mood": "worried",
+					"gesture": "think",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Either it's a very old cat, or it's a line of cats, and somebody keeps replacing them. I don't know which is worse.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "A line of cats",
+							"text": "A line of cats. Records has a succession plan.",
+							"then": [
+								{
+									"say": "iyer",
+									"text": "Better succession planning than the board's.",
+									"mood": "happy",
+									"head": "nod",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "Leave it",
+							"text": "Leave it. It's earned its place.",
+							"then": [
+								{
+									"say": "iyer",
+									"text": "That's what they said about the old wing's lift. It's been out of order since nineteen ninety-five.",
+									"mood": "calm",
+									"gesture": "shrug",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "who_gives",
+			"with": "rajan",
+			"need": "donor",
+			"row": "Mrs. Rajan, about the donor",
+			"page": "Mrs. Rajan: A quick word, Chief. About money we didn't ask for.",
+			"lines": [
+				{
+					"say": "rajan",
+					"text": "Accounts asked me who our anonymous donor is. As if I'd keep that from them. I would, obviously. But I don't know.",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				{
+					"say": "rajan",
+					"text": "Whoever it is understands our budget better than we do. That's either generosity or an audit.",
+					"mood": "worried",
+					"gesture": "fold_arms",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "maths_lectures",
+			"with": "khan",
+			"row": "Dr. Khan, on a break",
+			"page": "Dr. Khan: Five minutes at the desk, Chief. My tea's gone cold anyway.",
+			"lines": [
+				{
+					"say": "khan",
+					"text": "My daughter asked what anaesthesia feels like. I said it's the best sleep you'll ever have, without the dreams.",
+					"mood": "calm",
+					"gesture": "explain",
+					"to": "you"
+				},
+				{
+					"say": "khan",
+					"text": "She said that sounds like her maths lectures. I've decided to take that as a compliment.",
+					"mood": "happy",
+					"head": "nod",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "chips",
+			"with": "priya",
+			"row": "Priya, with a secret",
+			"page": "Priya: Chief. Desk. Come alone. Bring ten rupees.",
+			"lines": [
+				{
+					"say": "priya",
+					"text": "The vending machine on the ground floor is giving two packets of chips for the price of one. Nobody has reported it. Nobody will.",
+					"mood": "happy",
+					"gesture": "point",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Report it",
+							"text": "Somebody should report it.",
+							"then": [
+								{
+									"say": "priya",
+									"text": "Somebody should. Not you, Chief. You'd lose the whole building.",
+									"mood": "calm",
+									"gesture": "wag",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "Didn't hear",
+							"text": "I didn't hear that.",
+							"then": [
+								{
+									"say": "priya",
+									"text": "Hear what? Here. One for you. Officially, it doesn't exist.",
+									"mood": "happy",
+									"gesture": "offer",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "portrait",
+			"with": "bhatt",
+			"row": "Dr. Bhatt, too respected",
+			"page": "Dr. Bhatt: Chief. A personnel matter. Mine.",
+			"lines": [
+				{
+					"say": "bhatt",
+					"text": "My residents have started calling me sir in a tone I don't like. Respectful. Too respectful. Like I'm already a portrait.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"choose": [
+						{
+							"tone": "Portrait",
+							"text": "You'd make a good portrait.",
+							"then": [
+								{
+									"say": "bhatt",
+									"text": "Oils, not watercolour. And from the left.",
+									"mood": "happy",
+									"gesture": "chest",
+									"to": "you"
+								}
+							]
+						},
+						{
+							"tone": "Clamps",
+							"text": "Maybe stop throwing clamps.",
+							"then": [
+								{
+									"say": "bhatt",
+									"text": "That was once. One clamp. Tom has a very long memory and a very short book.",
+									"mood": "tired",
+									"gesture": "shrug",
+									"to": "you"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "new_girl",
+			"with": "grace",
+			"row": "Grace, briefly new",
+			"page": "Grace: Doctor. Something nice happened. Come before it wears off.",
+			"lines": [
+				{
+					"say": "grace",
+					"text": "Thirty-one years on this ward, and today a patient asked me if I was new.",
+					"mood": "happy",
+					"head": "tilt",
+					"to": "you"
+				},
+				{
+					"say": "grace",
+					"text": "I said yes. It felt lovely. I may say it again tomorrow.",
+					"mood": "happy",
+					"gesture": "chest",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "marigolds",
+			"with": "iyer",
+			"need": "room0_family",
+			"row": "Dr. Iyer, about some flowers",
+			"page": "Dr. Iyer: Desk, Chief. Somebody's been leaving flowers.",
+			"lines": [
+				{
+					"say": "iyer",
+					"text": "Somebody leaves marigolds outside that door in the basement. The one with no number. Every Thursday.",
+					"mood": "calm",
+					"gesture": "think",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Grace pretends not to know who. Grace is a terrible pretender. I've decided to be a worse noticer.",
+					"mood": "happy",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "b_flat",
+			"with": "tom",
+			"row": "Tom, defending himself",
+			"page": "Tom: Chief, settle something. Priya started it.",
+			"lines": [
+				{
+					"say": "tom",
+					"text": "Priya says I hum in theatre. I don't hum. I resonate.",
+					"mood": "calm",
+					"gesture": "chest",
+					"to": "you"
+				},
+				{
+					"say": "tom",
+					"text": "Dr. Khan says it's in B flat. Dr. Khan says everything's in B flat. Dr. Khan is a very calm man with very strange hobbies.",
+					"mood": "happy",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "the_bay",
+			"with": "malhotra",
+			"need": "hc_dev_room_bay",
+			"row": "Mr. Malhotra, off the record",
+			"page": "Mr. Malhotra: Chief. A personal matter. Two minutes. Off the record.",
+			"lines": [
+				{
+					"say": "malhotra",
+					"text": "My son says you're the doctor who put him in the bay. He says it like it was a favour.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "malhotra",
+					"text": "I've decided not to have an opinion about that. I find it very restful.",
+					"mood": "calm",
+					"head": "down",
+					"to": "you"
+				}
+			]
+		},
+		{
+			"id": "hot_water",
+			"with": "iyer",
+			"row": "Dr. Iyer, on the coffee machine",
+			"page": "Dr. Iyer: Desk, Chief. The coffee machine has made a decision.",
+			"lines": [
+				{
+					"say": "iyer",
+					"text": "The coffee machine in the lobby only makes hot water now. It still charges for coffee.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Mr. Malhotra says it's a cost-saving pilot. I said the Titanic saved on lifeboats. He circled that too.",
+					"mood": "happy",
+					"gesture": "point",
+					"to": "you"
+				}
+			]
+		}
+	]
+}
