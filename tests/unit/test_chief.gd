@@ -102,7 +102,8 @@ func test_every_day_for_two_thousand_days_is_built_from_real_pieces() -> void:
 		expect(beats.size() >= 3, "Day %d has a morning, work and a call" % day)
 		for beat: Dictionary in beats:
 			var talk := str(beat.get("talk", ""))
-			expect(chief.has(talk), "Day %d: %s is written" % [day, talk])
+			# The month's goal (1.33.0) is the rounds talk with the pick added.
+			expect(chief.has(talk) or Goals.is_talk(talk), "Day %d: %s is written" % [day, talk])
 			for name in ["after", "brief"]:
 				if beat.has(name):
 					expect(chief.has(str(beat[name])), "Day %d: %s is written" % [day, beat[name]])

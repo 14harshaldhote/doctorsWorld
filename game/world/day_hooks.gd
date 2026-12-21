@@ -166,6 +166,9 @@ static func goal_line(profile: PlayerProfile) -> String:
 			parts.append("Day %d is %s" % [milestone, "tomorrow" if milestone - profile.day == 1 else "in %d days" % (milestone - profile.day)])
 		elif ChiefDays.tier_starts(profile.day + 1):
 			parts.append("The hospital gets busier tomorrow")
+		var goal := Goals.line(profile)
+		if not goal.is_empty():
+			parts.append(goal)
 	var progress := LevelCurve.progress(profile.total_xp)
 	if int(progress["needed"]) > 0:
 		parts.append("%d XP to level %d" % [int(progress["needed"]) - int(progress["into"]), int(progress["level"]) + 1])

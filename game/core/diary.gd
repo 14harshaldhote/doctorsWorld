@@ -114,6 +114,8 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 		lines.append(_note(profile, first))
 	# A small reply inside someone's long speech (Asides): the most telling.
 	_add(lines, Asides.diary_line(profile, day))
+	# The month's goal, made or missed (1.33.0).
+	_add(lines, Goals.diary_line(profile, day))
 	# What there was to lose (1.30.0): a mark a wrong call left, a story
 	# from the Stakes, the board's vote.
 	for line: String in [Marks.diary_line(profile, day), Stakes.diary_line(profile, day), vote_line(profile, day)]:

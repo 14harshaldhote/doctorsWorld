@@ -432,6 +432,20 @@
 			"{who} talked, I nodded. Medicine is mostly that, it turns out.",
 			"Nodded at {who} so convincingly today that I nearly took the advice.",
 			"Nodded through {who}'s whole speech. I'll find out what I agreed to later."
+		],
+		"goal_made": [
+			"Made the month's goal: {goal}. Iyer said well done. I checked twice that she meant me.",
+			"The month's goal was {goal}. Done. Nobody threw a party. Malhotra moved a sticker on his chart. Same thing.",
+			"Goal made, {goal}. I'd like to say it was planning. It was mostly Grace.",
+			"Hit the month's goal, {goal}. The town noticed. The town notices everything except the potholes.",
+			"Goal made: {goal}. Celebrated with a second samosa. Living dangerously."
+		],
+		"goal_missed": [
+			"Missed the month's goal, {goal}. Iyer didn't say anything. She said it very loudly.",
+			"The goal was {goal}. Missed. Writing it down here so I can't pretend I never set it.",
+			"The month ended before the goal did. It was {goal}. Next month, maybe. Or the one after.",
+			"Didn't make it: {goal}. The paper noticed. The paper always notices the misses.",
+			"Goal missed: {goal}. Ate the samosa anyway. Grief has a menu."
 		]
 	},
 	"wall_none": [

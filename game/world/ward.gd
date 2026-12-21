@@ -990,9 +990,13 @@ func _begin_day() -> void:
 	# game was closed halfway), the career goes back to how it stood that
 	# morning, so XP, a promotion or a decision never counts twice.
 	profile.begin_day()
+	# The month's goal (1.33.0): what yesterday did for it, before the
+	# morning moves the meters.
+	Goals.before_morning(profile)
 	if ChiefDays.is_chief_day(profile.day):
 		ChiefDays.prepare(profile, profile.day)
 	Rival.begin_day(profile)
+	Goals.begin_day(profile)
 	for flag: String in DAY_FLAGS.get(profile.day, WardStory.DAY_FLAGS.get(profile.day, [])):
 		profile.set_flag(flag, false)
 	for case_id: String in DAY_CASES.get(profile.day, WardStory.DAY_CASES.get(profile.day, [])):
@@ -1339,6 +1343,8 @@ func _talk(key: String, partner: String) -> void:
 		steps = Stakes.steps(profile, key)
 	elif Codes.is_talk(key):
 		steps = Codes.steps(key)
+	elif Goals.is_talk(key):
+		steps = Goals.steps(profile)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)

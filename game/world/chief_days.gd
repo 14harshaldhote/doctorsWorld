@@ -760,7 +760,8 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 		found.append({"id": "morning", "talk": "cb_%s_morning" % id, "with": partner(day)})
 		_patient_beats(profile, day, id, (CASEBOOK[id] as Dictionary).get("puzzle", []), found)
 	else:
-		found.append({"id": "morning", "talk": "rounds_morning", "with": "iyer"})
+		# A month's first morning ends with the month's goal (1.33.0).
+		found.append({"id": "morning", "talk": Goals.TALK if Goals.picking_today(profile, day) else "rounds_morning", "with": "iyer"})
 		var walkin := walkin_for(profile, day)
 		if not walkin.is_empty():
 			_patient_beats(profile, day, walkin, rounds_puzzle_entry(profile, day, rounds_puzzle(profile, day)), found)

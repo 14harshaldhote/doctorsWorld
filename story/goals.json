@@ -1,0 +1,367 @@
+{
+	"_about": "1.33.0 monthly goals. A Chief's month is the rival race's stretch (ten days). From Day 38, on the month's first morning Dr. Iyer's rounds end with the pick: three of these goals, offered by what the hospital needs. The month is settled the next month's first morning: made or missed, the reward, a front page, Dr. Iyer's word (once each a career), a diary line. Read by Goals.",
+	"from": 38,
+	"offer": 3,
+	"order": [
+		"quiet_week",
+		"cath_lab",
+		"careplus",
+		"nurses",
+		"theatre",
+		"codes",
+		"home"
+	],
+	"goals": {
+		"quiet_week": {
+			"tone": "Nobody lost",
+			"text": "Seven days in a row without losing anyone we could have saved.",
+			"card": "Nobody lost: seven days in a row",
+			"need": 7,
+			"reward": {
+				"standing": {
+					"public": 5
+				},
+				"grief": -10
+			},
+			"picked": {
+				"say": "iyer",
+				"text": "Seven days. I'll stop saying good morning and start saying, anyone?",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"made": {
+				"say": "iyer",
+				"text": "Seven days, nobody lost. I checked the wall twice. I've never been so happy to see nothing new on it.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"missed": {
+				"say": "iyer",
+				"text": "Last month's seven days didn't happen. The wall doesn't care about goals. Try again. And eat something.",
+				"mood": "calm",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			"diary": "seven days with nobody lost"
+		},
+		"cath_lab": {
+			"tone": "The cath lab",
+			"text": "The cath lab fund. Get the money to seventy by the month's end, and we order it.",
+			"card": "The cath lab: money at 70 by the month's end",
+			"need": 70,
+			"reward": {
+				"standing": {
+					"public": 4
+				},
+				"flag": "cath_lab"
+			},
+			"picked": {
+				"say": "iyer",
+				"text": "The cath lab. Mr. Malhotra will faint with joy. Then again, when he sees the quote.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"made": {
+				"say": "iyer",
+				"text": "The cath lab money's in. Mr. Malhotra signed the order with his good pen. He has a good pen. Who knew.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"missed": {
+				"say": "iyer",
+				"text": "The cath lab fund fell short. The quote has gone up. Quotes do that while you're not looking.",
+				"mood": "calm",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			"diary": "the cath lab fund"
+		},
+		"careplus": {
+			"tone": "Beat Varun",
+			"text": "Beat Varun to this month's prize. Fairly. Mostly fairly.",
+			"card": "Beat Varun to this month's prize",
+			"need": 1,
+			"reward": {
+				"standing": {
+					"public": 3
+				},
+				"xp": 150
+			},
+			"picked": {
+				"say": "iyer",
+				"text": "Varun, then. Fine. But we beat him with patients, not with reels.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"made": {
+				"say": "iyer",
+				"text": "We beat Varun last month. He's posted a reel about the journey. The journey, apparently, is losing.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"missed": {
+				"say": "iyer",
+				"text": "Varun took last month. He's framed the certificate. The frame is bigger than the certificate.",
+				"mood": "calm",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			"diary": "beating Varun to the prize"
+		},
+		"nurses": {
+			"tone": "Keep the nurses",
+			"text": "No strike, no walkouts. Keep the staff above half, every single day.",
+			"card": "Keep the nurses: staff at 50 or more all month",
+			"need": 50,
+			"reward": {
+				"standing": {
+					"staff": 4,
+					"public": 2
+				}
+			},
+			"picked": {
+				"say": "iyer",
+				"text": "The nurses. Good. Grace will be unbearable about it. Deservedly.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"made": {
+				"say": "iyer",
+				"text": "Not one walkout last month. Priya says the nurses are suspiciously content. Don't ask her what that means.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"missed": {
+				"say": "iyer",
+				"text": "The nurses had a hard month. So did you. They noticed their half more.",
+				"mood": "calm",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			"diary": "keeping the nurses"
+		},
+		"theatre": {
+			"tone": "Clean theatre",
+			"text": "Six operations won and none lost. The simulator counts. The dummy knows.",
+			"card": "Clean theatre: six won, none lost",
+			"need": 6,
+			"reward": {
+				"standing": {
+					"public": 3,
+					"staff": 2
+				}
+			},
+			"picked": {
+				"say": "iyer",
+				"text": "Clean theatre. Tom will start wearing his lucky cap. It isn't lucky. It's just a cap.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"made": {
+				"say": "iyer",
+				"text": "A clean month in theatre. Dr. Khan bought sweets. Dr. Khan doesn't buy sweets. Mark the date.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"missed": {
+				"say": "iyer",
+				"text": "Theatre had one bad day last month. One is enough to miss a clean month. That's what clean means.",
+				"mood": "calm",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			"diary": "a clean month in theatre"
+		},
+		"codes": {
+			"tone": "Bring them back",
+			"text": "Two codes brought back this month. Breathing, and then walking out.",
+			"card": "Bring them back: two codes saved",
+			"need": 2,
+			"reward": {
+				"standing": {
+					"public": 4
+				}
+			},
+			"picked": {
+				"say": "iyer",
+				"text": "Two codes back. And then I want them walking out of here, not just breathing.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"made": {
+				"say": "iyer",
+				"text": "Two codes brought back last month. One family sent a coconut. I don't know what we do with a coconut.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"missed": {
+				"say": "iyer",
+				"text": "The codes didn't come back last month. Some don't. That isn't a goal you fail. It's a month you survive.",
+				"mood": "calm",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			"diary": "two codes brought back"
+		},
+		"home": {
+			"tone": "Call home",
+			"text": "Call home four evenings this month. My mother is keeping count anyway.",
+			"card": "Call home: four evenings",
+			"need": 4,
+			"reward": {
+				"grief": -15,
+				"xp": 50
+			},
+			"picked": {
+				"say": "iyer",
+				"text": "Your mother. Good choice. She rang the desk last week to ask if you're eating. Twice.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"made": {
+				"say": "iyer",
+				"text": "Your mother rang the desk to say you called four times. She sounded suspicious. Good work.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			"missed": {
+				"say": "iyer",
+				"text": "Your mother rang. She didn't mention the calls you made. She mentioned the ones you didn't.",
+				"mood": "calm",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			"diary": "calling home four times"
+		}
+	},
+	"ask": [
+		{
+			"say": "iyer",
+			"text": "One more thing, Chief. New month. Mr. Malhotra wants a goal on his chart. He's left a space for it. It's purple.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "New month. The board likes a Chief with a goal. The town likes one who reaches it. Pick something.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "First of the month, Chief. In my day we prayed. Now we pick a goal. Same thing, more paperwork.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "The month starts today. Pick one thing to chase. Two things is how Chiefs end up in the newspaper.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "Month's begun. Grace has already written a goal for you. I've hidden it. Choose your own.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "New month, Chief. Last month is a file now. This one is still a blank page. Try not to spill chai on it.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "First morning of the month. The canteen has a new samosa, and you have a new goal. Only one of those is optional.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "New month. One goal, Chief. Say it out loud, so I can remind you of it at the worst possible moment.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "The calendar in the nurses' room has a goat on it this month. Don't ask. Pick a goal.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "New month, Chief. What are we chasing? And please don't say Varun. Varun is busy chasing himself.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		}
+	],
+	"ask_again": {
+		"say": "iyer",
+		"text": "New month, Chief. What are we chasing?",
+		"mood": "calm",
+		"gesture": "explain",
+		"to": "you",
+		"again": true
+	},
+	"headlines": {
+		"goal_quiet_week": [
+			"Seven days, no deaths at Riverside. Chief 'just lucky', says Chief.",
+			"Riverside's quiet week: undertakers complain of slow business."
+		],
+		"goal_cath_lab": [
+			"Riverside to get a cath lab. Finance head seen smiling. Doctors concerned.",
+			"Heart lab coming to Riverside. Town's hearts 'cautiously optimistic'."
+		],
+		"goal_careplus": [
+			"Riverside's Chief beats CarePlus star to Young Doctor prize. CarePlus 'not even competing', says CarePlus.",
+			"Young Doctor prize goes to Riverside. Rival posts reel about gratitude."
+		],
+		"goal_nurses": [
+			"A month without a walkout at Riverside. Union leader 'bored'.",
+			"Riverside nurses report being happy. Investigation ordered."
+		],
+		"goal_theatre": [
+			"Riverside theatre has a perfect month. Surgeons credit 'teamwork and a lucky cap'.",
+			"Not one operation lost at Riverside this month. Even the simulator survived."
+		],
+		"goal_codes": [
+			"Two hearts restarted at Riverside this month. Both owners 'grateful, slightly sore'.",
+			"Riverside brings back the dead, twice. Priests unimpressed."
+		],
+		"goal_home": [
+			"Local doctor calls mother four times in a month. Mother 'suspicious'.",
+			"Chief of Medicine seen on the phone to Mum. Hospital stable."
+		],
+		"goal_missed": [
+			"Riverside Chief sets a goal. Month ends. Goal remains.",
+			"Hospital goal 'still in progress', says Chief, a month later.",
+			"Riverside's monthly goal missed. Board 'not surprised, just tired'.",
+			"Chief's goal for the month 'a learning experience', sources say."
+		]
+	}
+}

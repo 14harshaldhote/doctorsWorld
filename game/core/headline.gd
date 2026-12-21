@@ -18,7 +18,10 @@ const PAPER := "City Times"
 
 
 static func pools() -> Dictionary:
-	return (StoryBook.chapter(BOOK) as Dictionary).get("headlines", {})
+	var all: Dictionary = ((StoryBook.chapter(BOOK) as Dictionary).get("headlines", {}) as Dictionary).duplicate()
+	# The month's goal made or missed (1.33.0) has pages of its own.
+	all.merge(Goals.data().get("headlines", {}))
+	return all
 
 
 ## Today's front page: picks it once (noted in the record) and returns the
@@ -62,6 +65,10 @@ static func wishes(profile: PlayerProfile, day: int) -> Array:
 		var pool := str(Marks.mark(id).get("headline", ""))
 		if not pool.is_empty():
 			found.append([pool])
+	# The month's goal made or missed (1.33.0): the Chief's own news first.
+	var goal := Goals.headline(profile, day)
+	if not goal.is_empty():
+		found.append(goal)
 	for entry: Dictionary in Record.of_day(profile, day, "prize"):
 		var who := str(entry.get("x", ""))
 		if who != "tie":

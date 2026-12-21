@@ -165,6 +165,9 @@
 "A clean claim, a family that understands it, and no fraud. I may actually sleep tonight.": {
 "style": "dry"
 },
+"A clean month in theatre. Dr. Khan bought sweets. Dr. Khan doesn't buy sweets. Mark the date.": {
+"style": "lively"
+},
 "A clip applier? Are you sure, Doctor?": {
 "style": "dry"
 },
@@ -1838,6 +1841,9 @@
 "Clean run. The interns are clapping behind the glass. Don't let it go to your head.": {
 "style": "dry"
 },
+"Clean theatre. Tom will start wearing his lucky cap. It isn't lucky. It's just a cap.": {
+"style": "mock"
+},
 "Clean work. You called it early, you didn't panic, and you listened to Khan.": {
 "style": "plain"
 },
@@ -3268,6 +3274,12 @@
 "say": "[sigh] Fine. You win. I'm going to eat four gulab jamuns and process this."
 },
 "Firm pressure, no panic. The bleeding gave up before we did. Good.": {
+"style": "dry"
+},
+"First morning of the month. The canteen has a new samosa, and you have a new goal. Only one of those is optional.": {
+"style": "dry"
+},
+"First of the month, Chief. In my day we prayed. Now we pick a goal. Same thing, more paperwork.": {
 "style": "dry"
 },
 "First one you brought back. Don't make a speech. Write the time down. You'll want it later.": {
@@ -5631,6 +5643,9 @@
 "Last drill of the lot. I'm not getting sentimental. Sit down before I do.": {
 "style": "dry"
 },
+"Last month's seven days didn't happen. The wall doesn't care about goals. Try again. And eat something.": {
+"style": "soft"
+},
 "Last night I slept five hours straight. First time in a year. Turns out confessing is cheaper than sleeping pills.": {
 "style": "dry"
 },
@@ -5983,6 +5998,9 @@
 },
 "Money's tight. The cleaners have been told to use half the phenyl. The corridors know.": {
 "style": "dry"
+},
+"Month's begun. Grace has already written a goal for you. I've hidden it. Choose your own.": {
+"style": "mock"
 },
 "Monthly mortality meeting. Nobody here is on trial. Everybody here is on trial. Present the case.": {
 "style": "dry"
@@ -6485,6 +6503,21 @@
 "New font this time. It makes the money look more confident.": {
 "style": "mock"
 },
+"New month, Chief. Last month is a file now. This one is still a blank page. Try not to spill chai on it.": {
+"style": "warm"
+},
+"New month, Chief. What are we chasing?": {
+"style": "plain"
+},
+"New month, Chief. What are we chasing? And please don't say Varun. Varun is busy chasing himself.": {
+"style": "mock"
+},
+"New month. One goal, Chief. Say it out loud, so I can remind you of it at the worst possible moment.": {
+"style": "mock"
+},
+"New month. The board likes a Chief with a goal. The town likes one who reaches it. Pick something.": {
+"style": "dry"
+},
 "New practice patient. Same rule as always: the history is the diagnosis. You just have to let them tell it.": {
 "style": "dry"
 },
@@ -6836,6 +6869,9 @@
 "style": "plain"
 },
 "Not now, Ammi. Not now. Yes, I know the caterer needs an answer. I'm intubating.": {
+"style": "dry"
+},
+"Not one walkout last month. Priya says the nurses are suspiciously content. Don't ask her what that means.": {
 "style": "dry"
 },
 "Not one. I was wrong about all of it. I've never been so happy to be wrong. Don't let it go to your head.": {
@@ -7222,6 +7258,9 @@
 },
 "One more round, then.": {
 "style": "tired"
+},
+"One more thing, Chief. New month. Mr. Malhotra wants a goal on his chart. He's left a space for it. It's purple.": {
+"style": "mock"
 },
 "One more thing. Orthopaedics is a senior short this month, so Dr. Bhatt has borrowed you for tomorrow's hip list. Dr. Rao says it'll be good for you.": {
 "style": "dry"
@@ -8106,6 +8145,12 @@
 },
 "Seven days, and I haven't needed this marker once. Don't get comfortable. But don't forget it either.": {
 "style": "soft"
+},
+"Seven days, nobody lost. I checked the wall twice. I've never been so happy to see nothing new on it.": {
+"style": "warm"
+},
+"Seven days. I'll stop saying good morning and start saying, anyone?": {
+"style": "dry"
 },
 "Seven days. She counted. Mothers count. I counted too, but I'm not telling her that.": {
 "style": "dry"
@@ -9827,6 +9872,9 @@
 "The bug's still going round. Six patients, three of us, and half of them infectious. Rules on the card.": {
 "style": "dry"
 },
+"The calendar in the nurses' room has a goat on it this month. Don't ask. Pick a goal.": {
+"style": "dry"
+},
 "The cameras are back, Chief. I told them you're shy. They said shy sells.": {
 "style": "lively"
 },
@@ -9838,6 +9886,15 @@
 },
 "The cat. My niece comes on Sundays. Today is Wednesday, so I lay on the floor until the milkman came.": {
 "style": "dry"
+},
+"The cath lab fund fell short. The quote has gone up. Quotes do that while you're not looking.": {
+"style": "dry"
+},
+"The cath lab money's in. Mr. Malhotra signed the order with his good pen. He has a good pen. Who knew.": {
+"style": "mock"
+},
+"The cath lab. Mr. Malhotra will faint with joy. Then again, when he sees the quote.": {
+"style": "mock"
 },
 "The chairman will call me. And then I'll call you, {called}.": {
 "style": "dry"
@@ -9866,6 +9923,9 @@
 },
 "The clock will still be there when I finish, doctor. Your patients might not be.": {
 "style": "dry"
+},
+"The codes didn't come back last month. Some don't. That isn't a goal you fail. It's a month you survive.": {
+"style": "soft"
 },
 "The committee's back about nights. They've been very patient. They've asked me to tell you they're running out of patience.": {
 "style": "dry"
@@ -10103,6 +10163,9 @@
 "The monitor again. It beeps, you think, then you move. In that order, Doctor.": {
 "style": "dry"
 },
+"The month starts today. Pick one thing to chase. Two things is how Chiefs end up in the newspaper.": {
+"style": "dry"
+},
 "The municipal girls' school by the station. Three of your nurses were my pupils. They still call me 'Ma'am'.": {
 "style": "dry"
 },
@@ -10169,8 +10232,14 @@
 "The nurse told me. She held my hand. Where were you?": {
 "style": "dry"
 },
+"The nurses had a hard month. So did you. They noticed their half more.": {
+"style": "soft"
+},
 "The nurses' committee would like a word. Night allowance. It hasn't gone up in six years. Onions have.": {
 "style": "dry"
+},
+"The nurses. Good. Grace will be unbearable about it. Deservedly.": {
+"style": "warm"
 },
 "The old man. He was bleeding inside, from his pelvis. He's alive. Just.": {
 "style": "soft"
@@ -10435,6 +10504,9 @@
 },
 "Theatre 3 at two. I'll feed the cat on my way home. Half a tin. The good one. Obviously.": {
 "style": "dry"
+},
+"Theatre had one bad day last month. One is enough to miss a clean month. That's what clean means.": {
+"style": "plain"
 },
 "Theatre rule one. Nothing dirty touches the patient. That includes you.": {
 "style": "dry"
@@ -11281,6 +11353,12 @@
 "Two caesareans. My children are fourteen and eleven, and louder than Class Ten.": {
 "style": "dry"
 },
+"Two codes back. And then I want them walking out of here, not just breathing.": {
+"style": "plain"
+},
+"Two codes brought back last month. One family sent a coconut. I don't know what we do with a coconut.": {
+"style": "dry"
+},
 "Two codes in one day. Do you also do birthday parties?": {
 "style": "mock",
 "say": "[chuckle] Two codes in one day. Do you also do birthday parties?"
@@ -11435,9 +11513,15 @@
 "Varun stayed at the farewell because you asked. Six samosas, four CarePlus visiting cards. Lovely man.": {
 "style": "mock"
 },
+"Varun took last month. He's framed the certificate. The frame is bigger than the certificate.": {
+"style": "dry"
+},
 "Varun's boss, yes. Varun has already posted about it. Twice. Caption, it's giving takeover. With a sunglasses emoji. I had to ask Zoya what that means.": {
 "style": "dry",
 "say": "[sigh] Varun's boss, yes. Varun has already posted about it. Twice. Caption, it's giving takeover. With a sunglasses emoji. I had to ask Zoya what that means."
+},
+"Varun, then. Fine. But we beat him with patients, not with reels.": {
+"style": "dry"
 },
 "Vascular team, now. Six units of blood. And lie him flat.": {
 "style": "lively"
@@ -11556,6 +11640,9 @@
 },
 "Water with a rumour of dal. Not our fault.": {
 "style": "dry"
+},
+"We beat Varun last month. He's posted a reel about the journey. The journey, apparently, is losing.": {
+"style": "mock"
 },
 "We can't, actually. But you'll find that out.": {
 "style": "dry"
@@ -12584,11 +12671,20 @@
 "Your locker is 214. ID badge comes tomorrow, if HR remembers. They usually don't.": {
 "style": "dry"
 },
+"Your mother rang the desk to say you called four times. She sounded suspicious. Good work.": {
+"style": "warm"
+},
 "Your mother rang the ward landline. She asked if you're alive. I said mostly. She'd like that in writing.": {
 "style": "mock"
 },
+"Your mother rang. She didn't mention the calls you made. She mentioned the ones you didn't.": {
+"style": "dry"
+},
 "Your mother will ring this ward eventually. They all do. Call her first.": {
 "style": "soft"
+},
+"Your mother. Good choice. She rang the desk last week to ask if you're eating. Twice.": {
+"style": "warm"
 },
 "Your mum's rajma was gone in ten minutes. Your face when she walked in lasted longer.": {
 "style": "mock"
