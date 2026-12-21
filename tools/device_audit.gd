@@ -136,11 +136,14 @@ func _use_device(name: String) -> void:
 	_bot.physical = true
 
 
-func _audit(_view: Node = null) -> void:
+## Checks every button and list showing, or only those inside top (a modal
+## panel such as the phone, whose shade covers the rest on purpose).
+func _audit(top: Node = null) -> void:
 	_checks += 1
-	for problem: String in AutoPlayer.audit_buttons(root):
+	var inside: Node = top if top != null else root
+	for problem: String in AutoPlayer.audit_buttons(inside):
 		_note(_where, problem)
-	for problem: String in AutoPlayer.audit_scrolls(root):
+	for problem: String in AutoPlayer.audit_scrolls(inside):
 		_note(_where, problem)
 	for miss: String in _bot.misses:
 		_note(_where, miss)
@@ -895,7 +898,10 @@ func _days(last_day: int) -> void:
 				ward.hud.open_phone("chats")
 				_where = "day %d phone" % day
 				await _settle()
-				_audit()
+				# The phone is modal: its shade dims the walking HUD on purpose
+				# (a tap there puts the phone away), so only the phone's own
+				# buttons and lists must be reachable while it's up.
+				_audit(ward.hud.phone_panel())
 				ward.hud.close_phone()
 				await _settle()
 			_where = "day %d ward" % day
