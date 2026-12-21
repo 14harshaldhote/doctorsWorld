@@ -274,6 +274,17 @@ func test_nothing_in_the_game_uses_emoji() -> void:
 				break
 
 
+
+## Every voice direction names a style the acting voice can play
+## (tools/act_voice.py STYLES); an unknown one stops the voice maker.
+func test_every_voice_direction_is_a_style_the_voice_knows() -> void:
+	var styles := ["plain", "lively", "dry", "mock", "soft", "tired"]
+	var lines: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/voice_direction.json"))["lines"]
+	expect(lines.size() > 1000, "the directions are read")
+	for text: String in lines:
+		var style := str((lines[text] as Dictionary).get("style", "plain"))
+		expect(style in styles, "%s: unknown style %s" % [text, style])
+
 func _files_under(folder: String, ending: String, into: Array[String]) -> void:
 	for file in DirAccess.get_files_at(folder):
 		var plain := file.trim_suffix(".remap")
