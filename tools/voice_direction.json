@@ -671,6 +671,9 @@
 "style": "soft",
 "say": "[chuckle] Always, beti. Always difficult."
 },
+"Am I keeping you, doctor? Do tell me where you'd rather be.": {
+"style": "dry"
+},
 "Amma, rest. Don't make the doctor stand there listening to your reviews.": {
 "style": "dry"
 },
@@ -1023,6 +1026,9 @@
 },
 "Arre, careful. I bruise now. Age.": {
 "style": "dry"
+},
+"Arre, don't make that face. I'm telling you the truth.": {
+"style": "lively"
 },
 "Arre, it's nothing, just a cut. Stitch it and let me go. Lunch rush is at twelve, and Babu can't make dal to save his life.": {
 "style": "mock"
@@ -1494,6 +1500,9 @@
 "Bring your own pen, doctor, I'm not a shop. I've lent you nine this month. Today it stops.": {
 "style": "lively"
 },
+"Bro, I can see you checking the time. I'm boring, not blind.": {
+"style": "mock"
+},
 "Broadly. I see. We'll talk afterwards, Dr. Sethi.": {
 "style": "dry"
 },
@@ -1674,6 +1683,9 @@
 },
 "Check her weight against every dose.": {
 "style": "dry"
+},
+"Checking the time while I'm talking? Bold. Very bold.": {
+"style": "mock"
 },
 "Chemistry. Twenty years, three lost eyebrows. Not mine.": {
 "style": "dry"
@@ -2417,9 +2429,15 @@
 "Don't carry this one. It isn't yours to carry. Carry the ones that are. There'll be enough.": {
 "style": "soft"
 },
+"Don't do the eyebrow. My mum does the eyebrow.": {
+"style": "mock"
+},
 "Don't get up! Sit, sit. I'm bringing juice. And no, Doctor, you can't skip it.": {
 "style": "lively",
 "say": "[gasp] Don't get up! Sit, sit. I'm bringing juice. And no, Doctor, you can't skip it."
+},
+"Don't give me that eyebrow. I've had better eyebrows from interns who lasted a week.": {
+"style": "mock"
 },
 "Don't help. Last time you helped, bed six's notes ended up in bed nine's file.": {
 "style": "mock"
@@ -2432,6 +2450,9 @@
 },
 "Don't look at me like that. Elaine is kind. We go for walks. We talk about the weather. In Goa, that's love.": {
 "style": "dry"
+},
+"Don't look at me like that. Every word is true. Ask my wife. Actually, don't ask my wife.": {
+"style": "lively"
 },
 "Don't look at me like that. Glen is kind. We go for walks. We talk about the weather. In Goa, that's love.": {
 "style": "dry"
@@ -2456,6 +2477,9 @@
 "style": "tired",
 "say": "[sigh] Don't mind me. I'm hiding. Karan wants a baby. I want one full night's sleep. We're negotiating. I'm losing."
 },
+"Don't nod to please me. Nod when you understand.": {
+"style": "plain"
+},
 "Don't promise dancing. My husband promised dancing. Forty years, not one dance.": {
 "style": "dry"
 },
@@ -2469,6 +2493,9 @@
 "style": "dry"
 },
 "Don't push. Okay. You're the doctor. I'm only the cylinders.": {
+"style": "dry"
+},
+"Don't raise your eyebrows in my department. Raise your standards.": {
 "style": "dry"
 },
 "Don't say it's quiet, never say the word. Ten ambulances heard you. Every one of them heard.": {
@@ -2503,6 +2530,12 @@
 },
 "Don't thank me yet. Thank me at five hundred. I'll be retired, and I'll enjoy it more.": {
 "style": "mock"
+},
+"Don't worry, I'll finish before your next chai. Probably.": {
+"style": "mock"
+},
+"Don't worry, doctor. I'll finish before the machine does.": {
+"style": "warm"
 },
 "Don't you dare get bored and fall for some new registrar. I'll know. Grace will tell me. Grace and I talk on Sundays now. It's terrifying.": {
 "style": "mock"
@@ -3509,6 +3542,9 @@
 "Go home. Sleep. Tomorrow's full of people who need you.": {
 "style": "soft"
 },
+"Go on, look at the clock. Three times a week I sit on that machine. I know waiting, men.": {
+"style": "dry"
+},
 "Go on, then. I've heard you ask a hundred of these. Let's see if you were listening.": {
 "style": "dry"
 },
@@ -3594,6 +3630,9 @@
 },
 "Good, good. I have a board meeting about the side room. Private rooms pay, Doctor. Remember that.": {
 "style": "dry"
+},
+"Good, you're nodding. At least one of us is listening to me.": {
+"style": "warm"
 },
 "Good. A gift that's shared isn't a bribe, it's breakfast. Write that down, it'll be on the exam one day.": {
 "style": "dry"
@@ -3803,6 +3842,9 @@
 "Ha! A doctor with jokes. That's new.": {
 "style": "lively",
 "say": "[laugh] Ha! A doctor with jokes. That's new."
+},
+"Haan, haan, I know, everyone is busy. I'm almost done, na.": {
+"style": "lively"
 },
 "Half a review. Better than none. The notes are on the card. Take them home.": {
 "style": "plain"
@@ -5016,6 +5058,9 @@
 "I've filed it now. Nine days late. You told me to go home. I told myself the same thing. We were both wrong.": {
 "style": "soft"
 },
+"I've given this talk to forty residents. You're the first one to time it.": {
+"style": "dry"
+},
 "I've got the line. Don't stop for me. Push.": {
 "style": "lively"
 },
@@ -5091,6 +5136,9 @@
 "If I get four nights in a row again, I'm going to start talking to the drip stands. They're good listeners.": {
 "style": "dry"
 },
+"If I'm boring you, think of my wife. Forty years of this.": {
+"style": "dry"
+},
 "If I'm not sure what I heard, there's one thing I can do that takes three seconds. What is it?": {
 "style": "soft"
 },
@@ -5105,6 +5153,9 @@
 },
 "If my students ask, tell them I was brave.": {
 "style": "soft"
+},
+"If the clock is more interesting than me, I'll ask it to do your ward round.": {
+"style": "dry"
 },
 "If this goes badly, I'm moving into your place. I'm bringing the mehendi lady.": {
 "style": "lively"
@@ -5224,6 +5275,9 @@
 "style": "lively"
 },
 "Is that true, Kabir?": {
+"style": "dry"
+},
+"Is there a train you're catching, doctor? No? Then eyes here.": {
 "style": "dry"
 },
 "Is this still a conversation, or has it become something else? Safety first, explanations later.": {
@@ -5520,6 +5574,9 @@
 "Keep washing! There's still grit in it.": {
 "style": "lively"
 },
+"Keep watching the clock. Your appraisal is also on a clock.": {
+"style": "dry"
+},
 "Keep your coffee off my chart, that ring is not a dose. Pharmacy rang to ask me. I said, the doctor knows.": {
 "style": "lively"
 },
@@ -5709,6 +5766,9 @@
 "style": "soft"
 },
 "Look at her INR. Then look at the theatre list.": {
+"style": "dry"
+},
+"Look at that clock once more and I'll make you wind it.": {
 "style": "dry"
 },
 "Look at that. Five minutes ago you were sweating through your gown. Now you want seconds.": {
@@ -6685,6 +6745,12 @@
 "Nobody. My husband died eleven years ago. Francis lives in Pune. He phones on Sundays. Mostly.": {
 "style": "soft"
 },
+"Nodding along with me now? Careful. People will talk.": {
+"style": "mock"
+},
+"Nodding. Good. I'll remember you agreed to this.": {
+"style": "dry"
+},
 "None right. It happens to everyone once. Twice is a habit. Read the explanations.": {
 "style": "tired"
 },
@@ -6938,6 +7004,9 @@
 "Oh, I did take an aspirin this morning, for my headache. Does that matter? Nobody asked me.": {
 "style": "dry"
 },
+"Oh, doubtful? Cute. Check the points at the end of the month.": {
+"style": "mock"
+},
 "Oh. It's you. Chief. That's your chair, isn't it. And your mug. I'm keeping the mug. It's been a long day.": {
 "style": "tired",
 "say": "[sigh] Oh. It's you. Chief. That's your chair, isn't it. And your mug. I'm keeping the mug. It's been a long day."
@@ -6962,6 +7031,9 @@
 "style": "mock"
 },
 "Okay, go, go. Eat a banana at least. Bananas are fast.": {
+"style": "lively"
+},
+"Okay, okay, short version. Actually there is no short version.": {
 "style": "lively"
 },
 "Okay, okay. That one was actually good. I hate it.": {
@@ -7322,6 +7394,9 @@
 "Patients before principles. Write that on my placard, Doctor.": {
 "style": "dry"
 },
+"Patients don't check their watches while you explain things. Return the favour.": {
+"style": "plain"
+},
 "Paused? Day cases are the future.": {
 "style": "mock"
 },
@@ -7546,6 +7621,9 @@
 "Rachel is driving me. Eleven hours. Tell me what to ask them. Tell me what I'm supposed to ask.": {
 "style": "lively"
 },
+"Raise it as high as you like. I'm still right.": {
+"style": "dry"
+},
 "Raju Yadav built the new wall round the car park. He says it's crooked on purpose. For character.": {
 "style": "dry"
 },
@@ -7610,7 +7688,13 @@
 "Rejected. Read the rules, please.": {
 "style": "plain"
 },
+"Relax, yaar. That clock is slow anyway. Nobody has fixed it since I joined.": {
+"style": "lively"
+},
 "Relax. I told them you were scrubbing. You weren't even in the building, I know.": {
+"style": "mock"
+},
+"Relax. I'll be done before you think of a reply.": {
 "style": "mock"
 },
 "Relax. It says Ward 4 doctor. There are eleven of you. The other ten can dress themselves.": {
@@ -7849,6 +7933,9 @@
 "Saturday night. Green, then worse. And my belly's gone tight as a drum. Even the fan sounds hollow.": {
 "style": "tired"
 },
+"Save the eyebrow. It doesn't make you right.": {
+"style": "dry"
+},
 "Savitri Kale, from the tea stall at the bus stand. Her wrist, this time. Her son sold his autorickshaw for the course. Eleven days. Four times the price of the old one, which works just as well. I asked pharmacy.": {
 "style": "dry"
 },
@@ -7912,6 +7999,12 @@
 "Security walked them down. It'll be in tomorrow's paper, hopefully with a photo of the wrong doctor.": {
 "style": "dry"
 },
+"See, this one listens. The young ones never listen.": {
+"style": "warm"
+},
+"See, you nod, I keep talking. That's how this works.": {
+"style": "lively"
+},
 "See? Free consultation. She's brought pakoras for you. I'll freeze them. They'll be terrible.": {
 "style": "mock"
 },
@@ -7920,6 +8013,9 @@
 },
 "See? Took two minutes. Big words make doctors feel tall. Plain words make families feel safe.": {
 "style": "soft"
+},
+"See? You get it. Nobody else gets it.": {
+"style": "lively"
 },
 "Sending them in. Chief, one of the ones you held back is turning grey. Dr. Iyer's pulling them forward.": {
 "style": "dry"
@@ -8727,6 +8823,9 @@
 "style": "lively",
 "say": "[gasp] Something pulled in there. My finger jumped by itself!"
 },
+"Something to say? Say it. Or lower that eyebrow.": {
+"style": "dry"
+},
 "Sometimes true. It's also what everyone says when they don't want to look at their own hands.": {
 "style": "dry"
 },
@@ -9242,6 +9341,12 @@
 "That doesn't start with the letter. Seven years of college, and the alphabet beat you.": {
 "style": "dry"
 },
+"That eyebrow had better come with a question.": {
+"style": "dry"
+},
+"That eyebrow. Achha. Noted. Ignored.": {
+"style": "mock"
+},
 "That family asked me what you'd said. Next time, use words their grandmother knows.": {
 "style": "dry"
 },
@@ -9710,6 +9815,9 @@
 },
 "The clinic. Old patients, older stories. Yes.": {
 "style": "soft"
+},
+"The clock will still be there when I finish, doctor. Your patients might not be.": {
+"style": "dry"
 },
 "The committee's back about nights. They've been very patient. They've asked me to tell you they're running out of patience.": {
 "style": "dry"
@@ -10890,6 +10998,9 @@
 "Time. We'll take that as a no.": {
 "style": "dry"
 },
+"Timing me? Good. Most people need a full minute just to catch up.": {
+"style": "mock"
+},
 "Tired doctors are the only kind this hospital makes. But okay. I'm going. With the mug.": {
 "style": "dry"
 },
@@ -11380,6 +11491,9 @@
 "Watch it. This coat was ironed. By someone.": {
 "style": "dry"
 },
+"Watch the clock all you want. It won't put you ahead of me.": {
+"style": "mock"
+},
 "Water tablets wash it out. That makes sense. Nobody told me that. Can I ask you everything now? I have a list.": {
 "style": "lively"
 },
@@ -11558,6 +11672,9 @@
 },
 "What happened in there is on us. All of us. He's in intensive care tonight, and he will get better.": {
 "style": "plain"
+},
+"What, too much? It's a true story. Mostly.": {
+"style": "lively"
 },
 "What? I'm a nurse, Doctor. I see everything.": {
 "style": "mock"
@@ -11787,6 +11904,9 @@
 "Yes sir, right away, I said with a smile. I didn't understand a word. I've been nodding for a while.": {
 "style": "lively"
 },
+"Yes, yes, I saw you look at the time. Thirty-one years on this ward. Two more minutes won't kill you.": {
+"style": "dry"
+},
 "Yes. Find the next of kin and talk to them. The rest of the family can hear it from them.": {
 "style": "dry"
 },
@@ -11922,6 +12042,12 @@
 },
 "You didn't switch. I knew you wouldn't. I missed the target, and they've moved me to Patna. Patna in May, Doctor. That's not a transfer. That's a sentence.": {
 "style": "dry"
+},
+"You don't believe me? At my age I don't need to lie. I only forget.": {
+"style": "dry"
+},
+"You doubt me. Good. Doubt keeps doctors careful. Now listen anyway.": {
+"style": "plain"
 },
 "You eat like the food owes you money. It's weirdly attractive. I'm worried about what that says about me.": {
 "style": "lively"

@@ -1,0 +1,258 @@
+{
+	"_about": "Small replies inside long speeches (1.32.0, Asides). From the third line in a row by one person, the player may nod along, glance at the clock or raise an eyebrow without stopping them. Their face answers; now and then a line of their own (each said once in a career). Trust moves by 'trust' once a day per person who has met the doctor. The diary keeps the day's most telling one (pools aside_<kind> in diary.json).",
+	"run": 3,
+	"order": [
+		"nod",
+		"clock",
+		"brow"
+	],
+	"kinds": {
+		"nod": {
+			"label": "Nod along",
+			"trust": 1
+		},
+		"clock": {
+			"label": "Glance at the clock",
+			"trust": -1
+		},
+		"brow": {
+			"label": "Raise an eyebrow",
+			"trust": 0
+		}
+	},
+	"names": {
+		"grace": "Grace",
+		"iyer": "Dr. Iyer",
+		"priya": "Priya",
+		"malhotra": "Dr. Malhotra",
+		"tom": "Tom",
+		"varun": "Varun",
+		"lobo": "Mr. Lobo"
+	},
+	"lines": {
+		"grace": {
+			"clock": [
+				{
+					"say": "grace",
+					"text": "The clock will still be there when I finish, doctor. Your patients might not be."
+				},
+				{
+					"say": "grace",
+					"text": "Yes, yes, I saw you look at the time. Thirty-one years on this ward. Two more minutes won't kill you."
+				},
+				{
+					"say": "grace",
+					"text": "Look at that clock once more and I'll make you wind it."
+				}
+			],
+			"brow": [
+				{
+					"say": "grace",
+					"text": "Don't give me that eyebrow. I've had better eyebrows from interns who lasted a week."
+				},
+				{
+					"say": "grace",
+					"text": "Raise it as high as you like. I'm still right."
+				}
+			],
+			"nod": [
+				{
+					"say": "grace",
+					"text": "Good, you're nodding. At least one of us is listening to me."
+				}
+			]
+		},
+		"iyer": {
+			"clock": [
+				{
+					"say": "iyer",
+					"text": "Am I keeping you, doctor? Do tell me where you'd rather be."
+				},
+				{
+					"say": "iyer",
+					"text": "If the clock is more interesting than me, I'll ask it to do your ward round."
+				},
+				{
+					"say": "iyer",
+					"text": "Patients don't check their watches while you explain things. Return the favour."
+				}
+			],
+			"brow": [
+				{
+					"say": "iyer",
+					"text": "That eyebrow had better come with a question."
+				},
+				{
+					"say": "iyer",
+					"text": "You doubt me. Good. Doubt keeps doctors careful. Now listen anyway."
+				}
+			],
+			"nod": [
+				{
+					"say": "iyer",
+					"text": "Don't nod to please me. Nod when you understand."
+				}
+			]
+		},
+		"priya": {
+			"clock": [
+				{
+					"say": "priya",
+					"text": "Haan, haan, I know, everyone is busy. I'm almost done, na."
+				},
+				{
+					"say": "priya",
+					"text": "Checking the time while I'm talking? Bold. Very bold."
+				},
+				{
+					"say": "priya",
+					"text": "Don't worry, I'll finish before your next chai. Probably."
+				}
+			],
+			"brow": [
+				{
+					"say": "priya",
+					"text": "Arre, don't make that face. I'm telling you the truth."
+				},
+				{
+					"say": "priya",
+					"text": "That eyebrow. Achha. Noted. Ignored."
+				}
+			],
+			"nod": [
+				{
+					"say": "priya",
+					"text": "See, you nod, I keep talking. That's how this works."
+				}
+			]
+		},
+		"malhotra": {
+			"clock": [
+				{
+					"say": "malhotra",
+					"text": "Is there a train you're catching, doctor? No? Then eyes here."
+				},
+				{
+					"say": "malhotra",
+					"text": "I've given this talk to forty residents. You're the first one to time it."
+				},
+				{
+					"say": "malhotra",
+					"text": "Keep watching the clock. Your appraisal is also on a clock."
+				}
+			],
+			"brow": [
+				{
+					"say": "malhotra",
+					"text": "Don't raise your eyebrows in my department. Raise your standards."
+				},
+				{
+					"say": "malhotra",
+					"text": "Something to say? Say it. Or lower that eyebrow."
+				}
+			],
+			"nod": [
+				{
+					"say": "malhotra",
+					"text": "Nodding. Good. I'll remember you agreed to this."
+				}
+			]
+		},
+		"tom": {
+			"clock": [
+				{
+					"say": "tom",
+					"text": "Bro, I can see you checking the time. I'm boring, not blind."
+				},
+				{
+					"say": "tom",
+					"text": "Okay, okay, short version. Actually there is no short version."
+				},
+				{
+					"say": "tom",
+					"text": "Relax, yaar. That clock is slow anyway. Nobody has fixed it since I joined."
+				}
+			],
+			"brow": [
+				{
+					"say": "tom",
+					"text": "Don't do the eyebrow. My mum does the eyebrow."
+				},
+				{
+					"say": "tom",
+					"text": "What, too much? It's a true story. Mostly."
+				}
+			],
+			"nod": [
+				{
+					"say": "tom",
+					"text": "See? You get it. Nobody else gets it."
+				}
+			]
+		},
+		"varun": {
+			"clock": [
+				{
+					"say": "varun",
+					"text": "Timing me? Good. Most people need a full minute just to catch up."
+				},
+				{
+					"say": "varun",
+					"text": "Relax. I'll be done before you think of a reply."
+				},
+				{
+					"say": "varun",
+					"text": "Watch the clock all you want. It won't put you ahead of me."
+				}
+			],
+			"brow": [
+				{
+					"say": "varun",
+					"text": "Save the eyebrow. It doesn't make you right."
+				},
+				{
+					"say": "varun",
+					"text": "Oh, doubtful? Cute. Check the points at the end of the month."
+				}
+			],
+			"nod": [
+				{
+					"say": "varun",
+					"text": "Nodding along with me now? Careful. People will talk."
+				}
+			]
+		},
+		"lobo": {
+			"clock": [
+				{
+					"say": "lobo",
+					"text": "Go on, look at the clock. Three times a week I sit on that machine. I know waiting, men."
+				},
+				{
+					"say": "lobo",
+					"text": "If I'm boring you, think of my wife. Forty years of this."
+				},
+				{
+					"say": "lobo",
+					"text": "Don't worry, doctor. I'll finish before the machine does."
+				}
+			],
+			"brow": [
+				{
+					"say": "lobo",
+					"text": "Don't look at me like that. Every word is true. Ask my wife. Actually, don't ask my wife."
+				},
+				{
+					"say": "lobo",
+					"text": "You don't believe me? At my age I don't need to lie. I only forget."
+				}
+			],
+			"nod": [
+				{
+					"say": "lobo",
+					"text": "See, this one listens. The young ones never listen."
+				}
+			]
+		}
+	}
+}

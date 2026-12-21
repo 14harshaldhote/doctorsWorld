@@ -411,6 +411,27 @@
 			"Quiet. Too quiet. Every doctor says that, and every doctor is right.",
 			"A day with no story in it. I'll need a few of these to survive the other kind.",
 			"Very little happened today. I'll pretend it was on purpose."
+		],
+		"aside_clock": [
+			"Checked the clock while {who} was talking. {who} saw. {who} always sees.",
+			"Looked at the time in the middle of {who}'s speech. The time did not get better. Neither did the speech.",
+			"{who} talked, I watched the clock. The clock won. It usually does.",
+			"Glanced at the clock during {who}'s lecture. Felt it on the back of my neck for the rest of the shift.",
+			"Timed {who} today, by accident, on purpose."
+		],
+		"aside_brow": [
+			"Raised an eyebrow at {who} today. The cheapest argument I've ever had.",
+			"One eyebrow, at {who}. No words. My face says what I'm too tired to.",
+			"Gave {who} the eyebrow. {who} gave me the rest of the speech anyway.",
+			"An eyebrow at {who}. Somewhere, my mother felt proud.",
+			"I raised an eyebrow and {who} raised the volume. Fair trade."
+		],
+		"aside_nod": [
+			"Nodded along to {who} for a while. Some of it was even true.",
+			"Nodded at {who} until my neck had opinions.",
+			"{who} talked, I nodded. Medicine is mostly that, it turns out.",
+			"Nodded at {who} so convincingly today that I nearly took the advice.",
+			"Nodded through {who}'s whole speech. I'll find out what I agreed to later."
 		]
 	},
 	"wall_none": [

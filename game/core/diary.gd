@@ -112,6 +112,8 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 	var first := Firsts.diary_line(profile, day)
 	if not first.is_empty() and not _written(profile, first):
 		lines.append(_note(profile, first))
+	# A small reply inside someone's long speech (Asides): the most telling.
+	_add(lines, Asides.diary_line(profile, day))
 	# What there was to lose (1.30.0): a mark a wrong call left, a story
 	# from the Stakes, the board's vote.
 	for line: String in [Marks.diary_line(profile, day), Stakes.diary_line(profile, day), vote_line(profile, day)]:

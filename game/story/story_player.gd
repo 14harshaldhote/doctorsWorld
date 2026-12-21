@@ -46,6 +46,15 @@ var _give := {}
 ## when the conversation ends.
 var _music_before := ""
 var _music_changed := false
+## Who has said how many lines in a row (Asides), and whether the small
+## replies were offered in this run.
+var _run_who := ""
+var _run_count := 0
+var _run_offered := false
+## A speaker's answer to a small reply, said before the next line.
+var _answer := {}
+## Moods to put back after a moment: id -> [mood, seconds left].
+var _mood_back := {}
 
 
 func _init(story_runner: StoryRunner, conversation_ui: ConversationUi, on_stage: Node) -> void:
@@ -56,6 +65,7 @@ func _init(story_runner: StoryRunner, conversation_ui: ConversationUi, on_stage:
 	ui.chosen.connect(choose)
 	ui.syllable.connect(_on_syllable)
 	ui.typing_finished.connect(_on_typing_finished)
+	ui.aside_picked.connect(_on_aside)
 
 
 func play(steps: Array) -> void:
@@ -63,6 +73,10 @@ func play(steps: Array) -> void:
 	_playing = true
 	_busy = false
 	_just_chose = false
+	_run_who = ""
+	_run_count = 0
+	_run_offered = false
+	_answer = {}
 	_next()
 
 
@@ -177,6 +191,11 @@ func _describe(changes: Dictionary) -> String:
 
 
 func _next() -> void:
+	if _playing and not _busy and not _answer.is_empty():
+		var said := _answer
+		_answer = {}
+		_show_line(said)
+		return
 	while _playing and not _busy:
 		var event := runner.next()
 		match str(event["type"]):
@@ -211,6 +230,10 @@ func _show_line(event: Dictionary) -> void:
 		other.listening = id == listener_id
 		if rig != null and other.global_position.distance_to(rig.global_position) < 9.0:
 			other.look_at_rig(rig)
+	if rig != null and not event.get("answer", false) and _mood_back.has(speaker_id) \
+			and is_inf(float(_mood_back[speaker_id][1])):
+		rig.set_mood(int(_mood_back[speaker_id][0]))
+		_mood_back.erase(speaker_id)
 	if rig != null:
 		rig.talking = true
 		rig.listening = false
@@ -235,11 +258,14 @@ func _show_line(event: Dictionary) -> void:
 	_just_chose = false
 	_last_change = 0
 	ui.show_line(str(event["name"]), str(event["text"]), info)
+	_count_run(speaker_id)
 
 
 func _show_choice(event: Dictionary) -> void:
 	if _speaker != null and is_instance_valid(_speaker):
 		_speaker.talking = false
+	_run_who = ""
+	_run_count = 0
 	var about := str(event.get("about", ""))
 	if about.is_empty():
 		about = focus
@@ -248,6 +274,76 @@ func _show_choice(event: Dictionary) -> void:
 		you.set_gesture("think" if ui.mode == ConversationUi.Mode.TALK else "")
 		you.talking = false
 	ui.show_choices(event["options"], card_for(about))
+
+
+# --- Small replies inside long speeches (Asides) ----------------------------
+
+## Counts lines in a row by one speaker; from the third, in a talk (not a
+## cut scene), the small replies are offered once for the run.
+func _count_run(speaker_id: String) -> void:
+	if speaker_id != _run_who:
+		_run_who = speaker_id
+		_run_count = 0
+		_run_offered = false
+		ui.hide_asides()
+	_run_count += 1
+	if _run_offered or _run_count < Asides.run() or speaker_id == Speech.PLAYER:
+		return
+	if ui.mode != ConversationUi.Mode.TALK or runner.profile == null:
+		return
+	_run_offered = true
+	ui.show_asides(Asides.options())
+
+
+func _on_aside(kind: String) -> void:
+	if not _playing or _run_who.is_empty():
+		return
+	var who := _run_who
+	var profile := runner.profile
+	var you: AvatarRig = actors.get(Speech.PLAYER)
+	var them: AvatarRig = actors.get(who)
+	match kind:
+		"nod":
+			if you != null:
+				you.set_head_gesture("nod")
+			_brief_mood(who, AvatarConfig.Mood.HAPPY)
+		"clock":
+			if you != null:
+				you.set_gesture("hold", "down")
+				_timed_gestures[Speech.PLAYER] = 1.6
+			_brief_mood(who, AvatarConfig.Mood.FOCUSED)
+		"brow":
+			if you != null:
+				you.set_head_gesture("tilt")
+			_brief_mood(Speech.PLAYER, AvatarConfig.Mood.SHOCKED)
+			if them != null and not _timed_gestures.has(who):
+				them.set_gesture("shrug")
+				_timed_gestures[who] = 1.4
+	Asides.note(profile, who, runner.display_name(who), kind)
+	var change := Asides.touch_trust(profile, who, kind)
+	if who == _about():
+		ui.refresh_card(card_for(who, change))
+	var text := Asides.answer(profile, who, kind)
+	if not text.is_empty():
+		# They answer with the face they made, and keep it.
+		var face := AvatarConfig.Mood.HAPPY if kind == "nod" else AvatarConfig.Mood.FOCUSED
+		if them != null and not _mood_back.has(who):
+			_mood_back[who] = [them.mood, 0.0]
+		if _mood_back.has(who):
+			# Held until their next line: the face goes back as the speech does.
+			_mood_back[who][1] = INF
+		_answer = {"speaker": who, "name": runner.display_name(who), "text": text, "to": "",
+			"gesture": "", "head": "", "mood": face, "answer": true}
+
+
+func _brief_mood(id: String, mood: int) -> void:
+	var rig: AvatarRig = actors.get(id)
+	if rig == null or not is_instance_valid(rig):
+		return
+	if not _mood_back.has(id):
+		_mood_back[id] = [rig.mood, 0.0]
+	_mood_back[id][1] = 2.0
+	rig.set_mood(mood)
 
 
 func _on_advanced() -> void:
@@ -271,6 +367,12 @@ func _on_typing_finished() -> void:
 func _finish(skipped: bool) -> void:
 	_playing = false
 	_busy = false
+	_answer = {}
+	for id: String in _mood_back:
+		var face: AvatarRig = actors.get(id)
+		if face != null and is_instance_valid(face):
+			face.set_mood(int(_mood_back[id][0]))
+	_mood_back.clear()
 	if _music_changed:
 		_music_changed = false
 		Music.cue(_music_before)
@@ -434,6 +536,13 @@ func _update_turns(delta: float) -> void:
 
 
 func _update_gestures(delta: float) -> void:
+	for id: String in _mood_back.keys():
+		_mood_back[id][1] = float(_mood_back[id][1]) - delta
+		if float(_mood_back[id][1]) <= 0.0:
+			var rig: AvatarRig = actors.get(id)
+			if rig != null and is_instance_valid(rig):
+				rig.set_mood(int(_mood_back[id][0]))
+			_mood_back.erase(id)
 	for id: String in _timed_gestures.keys():
 		_timed_gestures[id] = float(_timed_gestures[id]) - delta
 		if float(_timed_gestures[id]) <= 0.0:

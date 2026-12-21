@@ -20,6 +20,8 @@ signal chosen(index: int)
 signal skip_requested
 signal syllable(letter: String)
 signal typing_finished
+## A small reply picked during someone's long speech (Asides): its id.
+signal aside_picked(kind: String)
 
 enum Mode { TALK, CINEMA }
 
@@ -52,6 +54,8 @@ var _sub_text: Label
 var _choices: PanelContainer
 var _choice_list: VBoxContainer
 var _skip: PanelContainer
+var _asides: PanelContainer
+var _aside_list: VBoxContainer
 var _skip_ring: Control
 
 var _line := ""
@@ -80,6 +84,7 @@ func _ready() -> void:
 	_build_subtitle()
 	_build_choices()
 	_build_skip()
+	_build_asides()
 	UiKit.keep_children_off_edges(self)
 	close()
 
@@ -232,6 +237,27 @@ func _build_skip() -> void:
 	row.add_child(UiKit.label("Hold to skip", 12, UiKit.TEXT, UiKit.heavy_font()))
 
 
+## Small replies during a long speech (Asides): bottom right, where the
+## replies column stands empty while someone talks.
+func _build_asides() -> void:
+	_asides = _panel(0.86, 14, Vector2(10, 10))
+	_asides.name = "Asides"
+	_asides.mouse_filter = Control.MOUSE_FILTER_STOP
+	_asides.anchor_left = 1.0
+	_asides.anchor_right = 1.0
+	_asides.anchor_top = 1.0
+	_asides.anchor_bottom = 1.0
+	_asides.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_asides.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_asides.offset_left = -UiKit.px(14 + 220)
+	_asides.offset_right = -UiKit.px(14)
+	_asides.offset_bottom = -UiKit.px(14)
+	add_child(_asides)
+	_aside_list = UiKit.vbox(6)
+	_asides.add_child(_aside_list)
+	_asides.visible = false
+
+
 func _draw_ring() -> void:
 	var centre := _skip_ring.size / 2.0
 	var radius := minf(centre.x, centre.y) - UiKit.px(1.5)
@@ -277,6 +303,7 @@ func show_line(speaker_name: String, text: String, info: Dictionary = {}) -> voi
 func show_choices(options: Array, card: Dictionary = {}) -> void:
 	visible = true
 	_choosing = true
+	_asides.visible = false
 	_clear_choices()
 	_choice_list.add_child(UiKit.kicker("Your reply", 11))
 	for index in options.size():
@@ -294,6 +321,60 @@ func show_choices(options: Array, card: Dictionary = {}) -> void:
 		_box.visible = true
 	if not card.is_empty():
 		_show_card(card)
+
+
+## Offers small replies while someone goes on ([{id, text}]); none of them
+## stops the speech. Gone once one is picked, or with hide_asides.
+func show_asides(options: Array) -> void:
+	for child in _aside_list.get_children():
+		child.queue_free()
+		_aside_list.remove_child(child)
+	_aside_list.add_child(UiKit.kicker("Meanwhile, you", 11))
+	for option: Dictionary in options:
+		var kind := str(option.get("id", ""))
+		var button := Button.new()
+		button.name = "Aside_" + kind
+		button.focus_mode = Control.FOCUS_NONE
+		button.text = str(option.get("text", ""))
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.add_theme_font_size_override("font_size", UiKit.scaled_text(13))
+		button.custom_minimum_size = Vector2(0, UiKit.px(40))
+		var normal := UiKit.box(Color(1, 1, 1, 0.04), 10, Color(UiKit.MINT, 0.3), 1, Vector2(10, 6))
+		var pressed := UiKit.box(Color(UiKit.MINT, 0.18), 10, UiKit.MINT, 1, Vector2(10, 6))
+		for state in ["normal", "focus"]:
+			button.add_theme_stylebox_override(state, normal)
+		button.add_theme_stylebox_override("hover", pressed)
+		button.add_theme_stylebox_override("pressed", pressed)
+		button.pressed.connect(func() -> void:
+			hide_asides()
+			aside_picked.emit(kind))
+		_aside_list.add_child(button)
+	if not _asides.visible:
+		_asides.visible = true
+		UiKit.pop_in(_asides, 0.2)
+
+
+## Shows a card again when a face or trust changes mid-line (Asides).
+func refresh_card(card: Dictionary) -> void:
+	if mode == Mode.TALK and not card.is_empty():
+		_show_card(card)
+
+
+func hide_asides() -> void:
+	_asides.visible = false
+
+
+func asides_open() -> bool:
+	return _asides.visible
+
+
+## The small reply buttons on show (for tests and the screenshot tool).
+func aside_buttons() -> Array[Button]:
+	var found: Array[Button] = []
+	for child in _aside_list.get_children():
+		if child is Button and not child.is_queued_for_deletion():
+			found.append(child)
+	return found
 
 
 ## After a reply: what the player said and what it changed.
@@ -354,6 +435,7 @@ func hide_choices() -> void:
 
 func close() -> void:
 	visible = false
+	_asides.visible = false
 	_choosing = false
 	_typing = false
 	_voice.stop()
