@@ -1116,6 +1116,12 @@ static func _wheel_problems(scroll: ScrollContainer) -> Array[String]:
 	wheel.position = point
 	wheel.global_position = point
 	viewport.push_input(wheel)
+	# A wheel turn is a press and a release, as from a real mouse: a press
+	# left hanging keeps the list holding the mouse, and the next click goes
+	# to the list instead of the button under it.
+	var lift := wheel.duplicate() as InputEventMouseButton
+	lift.pressed = false
+	viewport.push_input(lift)
 	var after_wheel := scroll.scroll_vertical
 	scroll.scroll_vertical = 0
 	var swipe := InputEventPanGesture.new()
