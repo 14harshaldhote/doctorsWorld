@@ -984,6 +984,9 @@
 "And will somebody please paint that damp patch. It's been there since the day I joined.": {
 "style": "dry"
 },
+"And yes, there's a kettle. Don't ask about the kettle.": {
+"style": "dry"
+},
 "And you asked about allergies. Half the interns I've had would've killed him with that injection.": {
 "style": "dry"
 },
@@ -1267,6 +1270,9 @@
 "Because we waited. Because I made you wait.": {
 "style": "soft"
 },
+"Because you're somebody now. Meenal wasn't. Neither was I. In this building, interns and nurses get believed last.": {
+"style": "soft"
+},
 "Bed 2 fell out of bed. Well, he got out, and then the floor got him. He's laughing. I'm not.": {
 "style": "soft"
 },
@@ -1324,6 +1330,9 @@
 },
 "Before anyone votes. The head of department has a recording. Four minutes. Shall we listen, Dr. Grover?": {
 "style": "dry"
+},
+"Before my time, the night sisters started keeping second copies. When a chart got rewritten in the morning, the nurse who was there kept what really happened. Down here.": {
+"style": "soft"
 },
 "Before the coffee, yesterday's patient. The coffee can't file a complaint.": {
 "style": "dry"
@@ -1992,6 +2001,9 @@
 "style": "dry"
 },
 "Clever. Keep it in that pocket. On the worst day, it'll be the best thing that happens to you.": {
+"style": "soft"
+},
+"Close the door behind you. It sticks. Lift, then pull. You know the trick.": {
 "style": "soft"
 },
 "Close with the job half done? That's a second anaesthetic for nothing. Finish what he agreed to.": {
@@ -3388,6 +3400,9 @@
 "Fifty-two, septic, and there's a penicillin allergy somewhere in her history, depending on whose form you believe. I'll go gently.": {
 "style": "dry"
 },
+"Fifty-two. Walked in on his own feet. Meenal phoned for help twice. These are her times, and the switchboard's. Not the ones in his file.": {
+"style": "soft"
+},
 "Fighting with the neighbours. That's the best discharge summary I've read in thirty years.": {
 "style": "soft"
 },
@@ -4540,6 +4555,9 @@
 "Her son sent me the operation videos, and the discharge letter. Known complication, the letter says. Signed by the Head of Department. The videos say something longer.": {
 "style": "mock"
 },
+"Her statement is in there too. She wrote it the night before she left, and never signed it. She was twenty-four, and frightened, and right.": {
+"style": "soft"
+},
 "Her sugar is better than yours, Doctor. I've seen what you call lunch.": {
 "style": "dry"
 },
@@ -4604,6 +4622,9 @@
 },
 "His sugar is three hundred and eighty. His pillow is a sweet shop. I'm not saying the two are connected. I'm saying it loudly.": {
 "style": "mock"
+},
+"His wife sells flowers outside the temple on Station Road. She'll want to shout. Let her. Then let her sit down.": {
+"style": "soft"
 },
 "Hm.": {
 "style": "dry"
@@ -6046,6 +6067,9 @@
 "Leave it. It's been on this ward longer than any of you. It eats the mosquitoes. It has more seniority than the registrar.": {
 "style": "dry"
 },
+"Leave the light on when you go. Somebody always comes down here after a bad night. Usually me.": {
+"style": "soft"
+},
 "Leaving my party for my ward. Correct answer. I'll cut you a big piece. Not the face.": {
 "style": "dry"
 },
@@ -7312,6 +7336,9 @@
 },
 "Not yet. Ask me again when my life has fewer lawyers in it.": {
 "style": "dry"
+},
+"Not yet. Meenal's words. Mine too, once. I'll wait. I've had practice.": {
+"style": "tired"
 },
 "Not yours. Put it down.": {
 "style": "soft"
@@ -8915,6 +8942,9 @@
 "Sign here, doctor, and here, and here, and here. You signed my leave form too. Thank you. See you next year.": {
 "style": "lively"
 },
+"Signed by the Chief. Meenal would laugh. Then she'd cry. Then she'd ask for a samosa.": {
+"style": "warm"
+},
 "Signed, and it holds. If anyone complains, I'll show them this and walk away. Very slowly.": {
 "style": "mock"
 },
@@ -9281,6 +9311,9 @@
 "style": "dry"
 },
 "So. You'll cut me open. Again. The last one left me a scar like a railway line.": {
+"style": "dry"
+},
+"So. You're the Chief. What does the Chief do with a cupboard full of things everybody knew?": {
 "style": "dry"
 },
 "So... lunch rush?": {
@@ -9696,6 +9729,9 @@
 },
 "Take out a spleen that can be saved? He'd fight infections harder for the rest of his life. Look again.": {
 "style": "dry"
+},
+"Take the folder. Bring it back when you're done. Down here, we count everything twice.": {
+"style": "soft"
 },
 "Take tissues. She cries at weather forecasts.": {
 "style": "dry"
@@ -11517,6 +11553,9 @@
 },
 "Thirty-one years of girls telling me the dog ate their homework. You know which ones I liked? The ones who said, I didn't do it, Ma'am. I'm sorry.": {
 "style": "dry"
+},
+"Thirty-one years of paper. Most of it is small. A wrong time, a missed dose, a signature that wasn't. Some of it isn't small.": {
+"style": "soft"
 },
 "Thirty-one years on Ward 4. The building got older, the doctors got younger, and the biscuits got smaller.": {
 "style": "dry"

@@ -171,6 +171,8 @@ static func items(profile: PlayerProfile) -> Array:
 	# Heads-ups from colleagues who trust the doctor, and HR's word (1.29.0).
 	found.append_array(TrustDoors.items(profile))
 	found.append_array(Families.items(profile))
+	# A few days after the night in Room 0 (1.33.0).
+	found.append_array(RoomZero.items(profile))
 	# The Ward 4 group and the gossip page, from the doctor's days (1.31.0).
 	found.append_array(WardGroup.items(profile, first, profile.day))
 	found.append_array(Confessions.items(profile, first, profile.day))

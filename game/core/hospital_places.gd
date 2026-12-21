@@ -18,7 +18,7 @@ extends RefCounted
 ## - the intercom light in the Chief's corridor: the canteen hears the office
 ##   (off once the intercom is found);
 ## - Room 0: on no plan, a keypad with four worn buttons; the code is in the
-##   locker pages.
+##   locker pages (RoomZero, 1.33.0).
 
 ## [id, name, what it's like, x, y, w, h] on a 100 x 100 plan: the roof
 ## along the top, four floors of the main block, the basement at the bottom.
@@ -103,7 +103,7 @@ static func words(profile: PlayerProfile, id: String) -> String:
 				return "Your office, the boardroom, and Mrs. Rajan's door. The intercom light is off. The canteen has gone very quiet."
 			return "Your office, the boardroom, and Mrs. Rajan's door. The little red light on your intercom never goes off."
 		"room0":
-			return "It isn't on the old plans or the new ones. A keypad, and four of its buttons worn smooth. Locked."
+			return RoomZero.words(profile)
 	for place: Array in BASE:
 		if str(place[0]) == id:
 			return str(place[2])

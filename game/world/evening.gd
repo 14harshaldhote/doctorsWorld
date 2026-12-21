@@ -156,6 +156,9 @@ func _ready() -> void:
 	# Somebody is waiting for the doctor tonight (AfterHours).
 	var waiting := AfterHours.tonight(profile, day)
 	if waiting.is_empty():
+		# The night the door with no number opens (1.33.0).
+		waiting = RoomZero.tonight(profile, day)
+	if waiting.is_empty():
 		show_menu()
 	else:
 		_start_after(waiting)
@@ -739,7 +742,10 @@ func _start_after(waiting: Dictionary) -> void:
 			_go(place, people)
 		if place != "dark":
 			steps.append({"do": "shot", "name": "talk"})
-		steps.append_array(AfterHours.steps(str(waiting.get("talk", "")), profile))
+		if waiting.has("steps"):
+			steps.append_array(waiting["steps"])
+		else:
+			steps.append_array(AfterHours.steps(str(waiting.get("talk", "")), profile))
 		_play("after", steps)
 		story.focus = who
 	_card(str(waiting.get("title", "")), str(waiting.get("sub", "")), begin, 3.4)

@@ -1,0 +1,193 @@
+{
+	"about": "Room 0 (1.33.0): the keypad on the phone's map once the last locker page is read; the code is 0638 (Room zero, bed six, Day 38 in M.K.'s pages). That night Grace shows the night sisters' second copies. RoomZero in game/core/room_zero.gd.",
+	"keypad": {
+		"title": "Room 0",
+		"sub": "Basement, past the records room",
+		"door": "A door with no number. A keypad, and four of its buttons worn smooth: 0, 3, 6 and 8. The little light is on.",
+		"dark": "A door with no number. A keypad, and four of its buttons worn smooth: 0, 3, 6 and 8. The little light is off.",
+		"wrong": [
+			"Nothing. The light blinks twice, like it's disappointed in you.",
+			"Nothing. Somewhere above you, a trolley rattles past. The light blinks twice.",
+			"Still nothing. Four buttons, and you've found an order they don't like."
+		],
+		"right": "The lock clicks. Then footsteps on the stairs, and Grace's voice: 'Not like this, Doctor. After your shift. I'll put the kettle on.'",
+		"waiting": "The lock is open. Grace said after your shift. She mentioned a kettle.",
+		"inside": "A room the size of a linen cupboard, thirty-one years of paper, and a kettle nobody admits to owning."
+	},
+	"evening": {
+		"title": "Basement · 22:10",
+		"sub": "Room 0. Somebody has left the light on.",
+		"minutes": 40,
+		"from": 1330
+	},
+	"night": [
+		{
+			"say": "grace",
+			"text": "Close the door behind you. It sticks. Lift, then pull. You know the trick.",
+			"mood": "calm",
+			"head": "nod",
+			"to": "you"
+		},
+		{
+			"say": "grace",
+			"text": "Before my time, the night sisters started keeping second copies. When a chart got rewritten in the morning, the nurse who was there kept what really happened. Down here.",
+			"mood": "calm",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "grace",
+			"text": "Thirty-one years of paper. Most of it is small. A wrong time, a missed dose, a signature that wasn't. Some of it isn't small.",
+			"mood": "worried",
+			"gesture": "open_hands",
+			"to": "you"
+		},
+		{
+			"choose": [
+				{
+					"tone": "Bed six",
+					"text": "Mr. Shetty. Bed six.",
+					"then": [
+						{
+							"say": "grace",
+							"text": "Fifty-two. Walked in on his own feet. Meenal phoned for help twice. These are her times, and the switchboard's. Not the ones in his file.",
+							"mood": "worried",
+							"gesture": "hold",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"tone": "Why now",
+					"text": "Why show me now, Grace?",
+					"then": [
+						{
+							"say": "grace",
+							"text": "Because you're somebody now. Meenal wasn't. Neither was I. In this building, interns and nurses get believed last.",
+							"mood": "calm",
+							"head": "tilt",
+							"to": "you"
+						}
+					]
+				}
+			]
+		},
+		{
+			"say": "grace",
+			"text": "Her statement is in there too. She wrote it the night before she left, and never signed it. She was twenty-four, and frightened, and right.",
+			"mood": "worried",
+			"head": "down",
+			"to": "you"
+		},
+		{
+			"say": "grace",
+			"text": "And yes, there's a kettle. Don't ask about the kettle.",
+			"mood": "happy",
+			"gesture": "wag",
+			"to": "you"
+		},
+		{
+			"say": "grace",
+			"text": "So. You're the Chief. What does the Chief do with a cupboard full of things everybody knew?",
+			"mood": "focused",
+			"gesture": "fold_arms",
+			"to": "you"
+		},
+		{
+			"choose": [
+				{
+					"tone": "The family",
+					"text": "Find the Shettys. They should hear the real times, from us.",
+					"flag": "room0_family",
+					"standing": {
+						"public": 2,
+						"money": -3
+					},
+					"trust": {
+						"grace": 4
+					},
+					"then": [
+						{
+							"say": "grace",
+							"text": "His wife sells flowers outside the temple on Station Road. She'll want to shout. Let her. Then let her sit down.",
+							"mood": "calm",
+							"gesture": "open_hands",
+							"to": "you"
+						},
+						{
+							"say": "grace",
+							"text": "Leave the light on when you go. Somebody always comes down here after a bad night. Usually me.",
+							"mood": "calm",
+							"head": "nod",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"tone": "The record",
+					"text": "Her notes go into his official file. Today. Signed by me.",
+					"flag": "room0_record",
+					"standing": {
+						"staff": 3
+					},
+					"trust": {
+						"grace": 3
+					},
+					"then": [
+						{
+							"say": "grace",
+							"text": "Signed by the Chief. Meenal would laugh. Then she'd cry. Then she'd ask for a samosa.",
+							"mood": "happy",
+							"gesture": "chest",
+							"to": "you"
+						},
+						{
+							"say": "grace",
+							"text": "Take the folder. Bring it back when you're done. Down here, we count everything twice.",
+							"mood": "calm",
+							"gesture": "offer",
+							"to": "you"
+						}
+					]
+				},
+				{
+					"tone": "Not yet",
+					"text": "Lock it again. Not yet.",
+					"flag": "room0_wait",
+					"trust": {
+						"grace": -4
+					},
+					"then": [
+						{
+							"say": "grace",
+							"text": "Not yet. Meenal's words. Mine too, once. I'll wait. I've had practice.",
+							"mood": "tired",
+							"head": "down",
+							"to": "you"
+						}
+					]
+				}
+			]
+		}
+	],
+	"texts": {
+		"room0_family": {
+			"from": "grace",
+			"after": 3,
+			"at": "13:10",
+			"text": "Mrs. Shetty came up to the ward this morning with marigolds. She didn't shout. She asked which bed. I showed her."
+		},
+		"room0_record": {
+			"from": "malhotra",
+			"after": 2,
+			"at": "11:40",
+			"text": "Legal say correcting a file that old is 'unusual'. I said the Chief is unusual. They agreed far too quickly."
+		},
+		"room0_wait": {
+			"from": "grace",
+			"after": 5,
+			"at": "23:05",
+			"text": "The kettle's still down there. So am I."
+		}
+	}
+}

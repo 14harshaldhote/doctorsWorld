@@ -466,6 +466,15 @@
 			"The lab result for {patient} came back the wrong way. Early, Iyer says. I keep repeating early, like a prayer.",
 			"Oncology sees {patient} on Monday. We found it because I stopped to look. I'm trying to count that as a win.",
 			"Bad news for {patient} from the lab. Small and early. I didn't sleep much anyway."
+		],
+		"room0_family": [
+			"Room 0. Grace, a kettle, and thirty-one years of second copies. Tomorrow I find Mr. Shetty's wife and tell her the real times. I'm not sleeping tonight anyway."
+		],
+		"room0_record": [
+			"Room 0. Meenal's notes go into Mr. Shetty's file with my name under them. Years late. Still counts. It has to count."
+		],
+		"room0_wait": [
+			"Room 0. I said not yet. Grace said she'd wait. She's very good at waiting. I'm getting good at being the reason."
 		]
 	},
 	"wall_none": [

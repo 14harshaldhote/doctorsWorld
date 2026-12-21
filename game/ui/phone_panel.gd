@@ -352,6 +352,8 @@ func _show(to: String, arg: String = "", clear_history: bool = true) -> void:
 			built = _photo_page(arg)
 		"maps":
 			built = _maps_page()
+		"room0":
+			built = _room0_page(arg)
 		"radio":
 			built = _radio_page()
 		"diary":
@@ -1266,7 +1268,82 @@ func _maps_page() -> Control:
 		words.add_child(UiKit.label(title, 9.5, colour, UiKit.heavy_font()))
 		words.add_child(_wrapped(str(place[2]), 8.5, UiKit.TEXT_LABEL, _inner_width() - UiKit.px(16)))
 		list.add_child(row)
+		# The door with no number answers a tap once its keypad is lit (1.33.0).
+		if str(place[0]) == "room0" and RoomZero.lit(profile) and not RoomZero.visited(profile):
+			_tappable(row, _go.bind("room0", ""))
 	return made[0]
+
+
+# --- Room 0 (1.33.0) -----------------------------------------------------------------
+
+## The keypad on the door with no number. arg is the digits pressed so far,
+## or "!wrong" / "!right" after four.
+func _room0_page(arg: String) -> Control:
+	var pad := RoomZero.keypad()
+	var made := _page(str(pad.get("title", "Room 0")), str(pad.get("sub", "")))
+	var list: VBoxContainer = made[1]
+	var width := _inner_width()
+	if arg == "!right":
+		list.add_child(_wrapped(str(pad.get("right", "")), 9.5, UiKit.AMBER, width, UiKit.heavy_font()))
+	else:
+		list.add_child(_wrapped(RoomZero.words(profile), 9.5, UiKit.TEXT, width))
+	if RoomZero.is_open(profile) or not RoomZero.lit(profile):
+		return made[0]
+	var entered := "" if arg.begins_with("!") else arg
+	var shown := PackedStringArray()
+	for index in 4:
+		shown.append(entered[index] if index < entered.length() else "_")
+	var display := UiKit.label(" ".join(shown), 18, UiKit.MINT, UiKit.heavy_font())
+	display.name = "Entered"
+	display.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	display.custom_minimum_size = Vector2(width, UiKit.px(30))
+	list.add_child(display)
+	if arg == "!wrong":
+		var said := _wrapped(RoomZero.wrong_line(profile), 9, UiKit.CORAL, width)
+		said.name = "Wrong"
+		said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		list.add_child(said)
+	for keys: Array in [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["", "0", "C"]]:
+		var line := UiKit.hbox(int(UiKit.px(8)))
+		line.alignment = BoxContainer.ALIGNMENT_CENTER
+		for key: String in keys:
+			line.add_child(_room0_key(key, entered))
+		list.add_child(line)
+	return made[0]
+
+
+## One key: the four worn ones paler, "C" to start again, "" a gap.
+func _room0_key(key: String, entered: String) -> Control:
+	var key_size := Vector2(UiKit.px(52), UiKit.px(40))
+	if key.is_empty():
+		var gap := Control.new()
+		gap.custom_minimum_size = key_size
+		return gap
+	var worn := key in ["0", "3", "6", "8"]
+	var key_box := PanelContainer.new()
+	key_box.name = "Key" + key
+	key_box.custom_minimum_size = key_size
+	key_box.add_theme_stylebox_override("panel", UiKit.box(Color(1, 1, 1, 0.16 if worn else 0.07), 10,
+		Color(1, 1, 1, 0.1), 1))
+	var face := UiKit.label(key, 14, UiKit.TEXT_SOFT if worn else UiKit.TEXT, UiKit.heavy_font())
+	face.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	face.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	key_box.add_child(face)
+	_tappable(key_box, _press_room0_key.bind(key, entered))
+	return key_box
+
+
+func _press_room0_key(key: String, entered: String) -> void:
+	if key == "C":
+		_show("room0", "", false)
+		return
+	var digits := entered + key
+	if digits.length() < 4:
+		_show("room0", digits, false)
+	elif RoomZero.try_code(profile, digits):
+		_show("room0", "!right", false)
+	else:
+		_show("room0", "!wrong", false)
 
 
 # --- Radio ---------------------------------------------------------------------------
