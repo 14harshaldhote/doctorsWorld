@@ -115,8 +115,12 @@ func _build_hint() -> void:
 	_hint_card = UiKit.panel(Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.88), 12, Vector2(10, 7))
 	_hint_card.name = "Hint"
 	_hint_card.custom_minimum_size = Vector2(UiKit.px(300), 0)
+	# A tap on the card goes through to the table (the cut can run under it
+	# on a phone); only the button on it takes one.
+	_hint_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_hint_card)
 	var column := UiKit.vbox(4)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint_card.add_child(column)
 	var kicker := UiKit.kicker("HINT" if _op().difficulty == "easy" else "STUCK?", 10)
 	kicker.add_theme_color_override("font_color", UiKit.AMBER)
@@ -465,9 +469,14 @@ func _sync_hint(op: OperationTask, open: bool) -> void:
 	var easy := op.difficulty == "easy"
 	var text := op.hint_text() if easy else ""
 	_hint_card.visible = open and _header.visible and ((easy and not text.is_empty()) or op.can_hint())
-	_hint_text.text = text
-	_hint_text.visible = not text.is_empty()
-	_hint_button.visible = op.can_hint()
+	var asking := op.can_hint()
+	if _hint_text.text != text or _hint_button.visible != asking:
+		_hint_text.text = text
+		_hint_text.visible = not text.is_empty()
+		_hint_button.visible = asking
+		# Shrink to the new hint: a card left at a longer hint's height
+		# covers the table for nothing.
+		_hint_card.reset_size()
 	_place_hint()
 
 

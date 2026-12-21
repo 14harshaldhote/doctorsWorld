@@ -17,7 +17,9 @@ jobs:
   game-linux:
     name: Tests and screenshots (Linux)
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    # About half an hour on a quick runner; a slow one took over forty for
+    # 1.27.1 (import and export alone twice as long).
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
