@@ -1129,10 +1129,16 @@ func _beats_for(day: int) -> Array[Dictionary]:
 		found.append(beat)
 	# After hours: who asks the doctor out, and what it costs (AfterHours).
 	found = AfterHours.with_beats(found, profile, day)
-	# The day's crisis comes before its last beat.
+	# The day's crisis comes before its last beat (before the evening's
+	# closing beats, where a day has them: "closing").
 	var crisis := Crises.beat(profile, day)
 	if not crisis.is_empty():
-		found.insert(maxi(0, found.size() - 1), crisis)
+		var at := found.size() - 1
+		for index in found.size():
+			if bool(found[index].get("closing", false)):
+				at = index
+				break
+		found.insert(maxi(0, at), crisis)
 	return _with_sign_off(found, day)
 
 
@@ -1173,6 +1179,9 @@ func _beat_open(entry: Dictionary) -> bool:
 
 ## Starts the next beat whose condition holds, or ends the day.
 func _next_beat() -> void:
+	if profile.day == Endings.DAY:
+		# Day 28's verdict reads the record as it stands (Endings).
+		Endings.judge(profile)
 	beat_index += 1
 	while beat_index < beats.size() and not _beat_open(beats[beat_index]):
 		beat_index += 1

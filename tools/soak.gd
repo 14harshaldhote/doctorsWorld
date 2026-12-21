@@ -73,6 +73,7 @@ func _run() -> void:
 	_main = Main.new()
 	_main.store = SaveStore.new(DIR + "save.json")
 	_main.settings_path = DIR + "settings.json"
+	Legacy.path = DIR + "legacy.json"
 	root.add_child(_main)
 	await process_frame
 	_new_career()
@@ -125,7 +126,10 @@ func _elapsed() -> float:
 # --- Playing ------------------------------------------------------------------------
 
 func _new_career() -> void:
-	(_main.screen as TitleScreen).new_career_pressed.emit()
+	if _main.screen is EndingScreen:
+		(_main.screen as EndingScreen).new_career_pressed.emit()
+	else:
+		(_main.screen as TitleScreen).new_career_pressed.emit()
 	var naming := _main.screen as NameScreen
 	naming.name_field.text = "Meera Joshi"
 	naming._on_name_changed(naming.name_field.text)
@@ -157,6 +161,10 @@ func _play(screen: Node) -> void:
 			Theatre.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
 	elif screen is Evening:
 		_evening(screen as Evening)
+	elif screen is EndingScreen:
+		# A career that ended (the door, CarePlus, the ward): start the next one,
+		# which finds the old diary in its locker.
+		_new_career()
 	elif screen is Ward:
 		var ward := screen as Ward
 		await _real_frames(ward)

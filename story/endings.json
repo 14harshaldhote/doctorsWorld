@@ -1,0 +1,233 @@
+{
+	"verdict_offer": [
+		{
+			"say": "kapoor",
+			"text": "Chief. Congratulations. I brought two coffees. One is a peace offering. The other is a bribe.",
+			"mood": "happy",
+			"gesture": "offer",
+			"to": "you"
+		},
+		{
+			"say": "kapoor",
+			"text": "CarePlus is opening in Pune. Two hundred beds, glass on every side, and a lift that actually goes up.",
+			"mood": "calm",
+			"gesture": "open_hands"
+		},
+		{
+			"say": "kapoor",
+			"text": "Medical Director. Double what this board pays you. A car, and a driver who doesn't sing.",
+			"mood": "calm",
+			"gesture": "explain"
+		},
+		{
+			"say": "kapoor",
+			"text": "And no night calls. We send the night calls to a call centre. Very efficient. Nobody dies on hold. Mostly.",
+			"mood": "happy",
+			"gesture": "shrug"
+		},
+		{
+			"if": "verdict_ward_ok",
+			"then": [
+				{
+					"say": "kapoor",
+					"text": "Or, I'm told, you could do the noble thing and run back to Ward 4. Grace told me. Grace tells me nothing, usually.",
+					"mood": "focused",
+					"gesture": "fold_arms"
+				}
+			]
+		},
+		{
+			"choose": [
+				{
+					"tone": "Stay",
+					"text": "No. I've had the chair one day. I'd like to sit in it before I sell it.",
+					"flag": "ending_chief",
+					"trust": {
+						"iyer": 2
+					},
+					"then": [
+						{
+							"say": "kapoor",
+							"text": "Pity. The offer stays on my desk. Desks are patient. I'm not.",
+							"mood": "calm",
+							"gesture": "shrug"
+						}
+					]
+				},
+				{
+					"tone": "Take it",
+					"text": "Double, a car and no night calls. Where do I sign?",
+					"then": [
+						{
+							"say": "kapoor",
+							"text": "Are you sure? CarePlus doesn't do take-backs. We do takeovers.",
+							"mood": "focused",
+							"gesture": "point"
+						},
+						{
+							"choose": [
+								{
+									"tone": "Sure",
+									"text": "Sure. Send the car.",
+									"flag": "ending_careplus",
+									"then": [
+										{
+											"say": "kapoor",
+											"text": "Monday, nine. Wear something that photographs well. You'll be on a hoarding by Diwali.",
+											"mood": "happy",
+											"gesture": "offer"
+										}
+									]
+								},
+								{
+									"tone": "Wait",
+									"text": "...No. Actually, no. Ask me again never.",
+									"flag": "ending_chief",
+									"then": [
+										{
+											"say": "kapoor",
+											"text": "Cold feet. Good. Cold feet, warm hands. You'll make a decent Chief. Annoyingly.",
+											"mood": "calm",
+											"gesture": "fold_arms"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"tone": "Neither",
+					"if": "verdict_ward_ok",
+					"text": "Neither. I'm giving the chair back. I'm going back to Ward 4.",
+					"then": [
+						{
+							"say": "kapoor",
+							"text": "You'd rather run six beds than two hundred? With the fridge that hums and the bed that rings? Sure?",
+							"mood": "shocked",
+							"gesture": "open_hands"
+						},
+						{
+							"choose": [
+								{
+									"tone": "Sure",
+									"text": "Six beds and Grace's handover at seven sharp. I'm sure.",
+									"flag": "ending_ward",
+									"trust": {
+										"grace": 3
+									},
+									"then": [
+										{
+											"say": "kapoor",
+											"text": "Then you're the strangest Chief I've ever met. For a day. Keep the coffee. Both of them.",
+											"mood": "calm",
+											"gesture": "offer"
+										}
+									]
+								},
+								{
+									"tone": "Wait",
+									"text": "...Not yet. Ask me again in a year.",
+									"flag": "ending_chief",
+									"then": [
+										{
+											"say": "kapoor",
+											"text": "A year. I'll put it in my diary. I'll put it in yours too, if you leave it lying about.",
+											"mood": "happy",
+											"gesture": "point"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"verdict_door": [
+		{
+			"say": "rajan",
+			"text": "Sit down, Doctor. I won't be long. I never am, when it's bad news.",
+			"mood": "calm",
+			"gesture": "open_hands",
+			"to": "you"
+		},
+		{
+			"say": "rajan",
+			"text": "The board met again this afternoon. After the photographs, before the samosas.",
+			"mood": "focused",
+			"gesture": "fold_arms"
+		},
+		{
+			"say": "rajan",
+			"text": "This time we read your file properly. The wall downstairs has names on it your file doesn't explain.",
+			"mood": "focused",
+			"gesture": "explain"
+		},
+		{
+			"say": "rajan",
+			"text": "Two families have written. So has the ministry. The ministry never writes. It sends people.",
+			"mood": "worried",
+			"gesture": "hold"
+		},
+		{
+			"say": "rajan",
+			"text": "Yesterday's vote is withdrawn. Dr. Bhatt acts as Chief from tomorrow. Your contract ends with the month.",
+			"mood": "calm",
+			"gesture": "fold_arms"
+		},
+		{
+			"choose": [
+				{
+					"tone": "Argue",
+					"text": "Withdrawn? You voted yesterday. My numbers haven't changed since yesterday.",
+					"flag": "door_argued",
+					"then": [
+						{
+							"say": "rajan",
+							"text": "No, they haven't. That's rather the point. Yesterday we just hadn't read them.",
+							"mood": "focused",
+							"gesture": "point"
+						}
+					]
+				},
+				{
+					"tone": "Accept",
+					"text": "...Fair. I'd have shown me the door too.",
+					"flag": "door_accepted",
+					"then": [
+						{
+							"say": "rajan",
+							"text": "That's the most Chief-like thing you've said all week. A little late, I'm afraid.",
+							"mood": "worried",
+							"gesture": "shrug"
+						}
+					]
+				},
+				{
+					"tone": "Patients",
+					"text": "Who sees my patients on Monday?",
+					"flag": "door_patients",
+					"then": [
+						{
+							"say": "rajan",
+							"text": "Dr. Iyer. She asked the same question, in the same voice. Go home, Doctor.",
+							"mood": "worried",
+							"gesture": "hold"
+						}
+					]
+				}
+			]
+		},
+		{
+			"flag": "ending_door"
+		},
+		{
+			"say": "rajan",
+			"text": "For what it's worth, the canteen voted for you. Unanimously. The canteen doesn't get a vote.",
+			"mood": "calm",
+			"gesture": "shrug"
+		}
+	]
+}

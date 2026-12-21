@@ -783,6 +783,7 @@ func _days(last_day: int) -> void:
 	_main = Main.new()
 	_main.store = SaveStore.new(_dir() + "save.json")
 	_main.settings_path = _dir() + "settings.json"
+	Legacy.path = _dir() + "legacy.json"
 	root.add_child(_main)
 	_where = "title"
 	await _settle()
@@ -900,6 +901,10 @@ func _days(last_day: int) -> void:
 			_where = "day %d ward" % day
 			var tones: Array = TONES.get(_main.profile.rank(), TONES[Rank.HEAD_OF_DEPARTMENT])
 			await _chunked(ward, tones, 1800.0)
+		elif screen is EndingScreen:
+			# The career ended on Day 28 (the page was audited above): that is
+			# as far as this career goes.
+			break
 		else:
 			for frame in 30:
 				await process_frame

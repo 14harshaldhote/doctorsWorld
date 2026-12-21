@@ -198,6 +198,7 @@ func _build_map() -> void:
 	var endless := {"title": "Never-ending days", "days": "Day 29 onwards", "line": Career.endless_line(profile),
 		"state": "here" if profile.day >= DayHooks.LAST_STORY_DAY else "locked", "rank": -1}
 	body.add_child(_stop_row(endless))
+	body.add_child(_stop_row(Career.endings_stop(profile)))
 
 
 func _race_card() -> Control:

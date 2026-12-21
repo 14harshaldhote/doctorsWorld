@@ -366,6 +366,10 @@ func _show(to: String, arg: String = "", clear_history: bool = true) -> void:
 			built = _casebook_page()
 		"envelope":
 			built = _envelope_page()
+		"old_diary":
+			built = _old_diary_page()
+		"old_diary_day":
+			built = _old_diary_day_page(int(arg))
 		_:
 			page = "home"
 			built = _home_page()
@@ -1488,6 +1492,14 @@ func _diary_page() -> Control:
 			" · %d new" % waiting if waiting > 0 else ""], 10.5, UiKit.AMBER, width, UiKit.heavy_font()))
 		_tappable(pages, _go.bind("locker", ""))
 		list.add_child(pages)
+	var old := _old_career()
+	if not old.is_empty():
+		var left := _row("OldDiary")
+		left.add_child(_wrapped("Also in the locker · %s's diary · %d %s" % [str(old.get("name", "A doctor")),
+			(old.get("pages", []) as Array).size(), "page" if (old.get("pages", []) as Array).size() == 1 else "pages"],
+			10.5, UiKit.AMBER, width, UiKit.heavy_font()))
+		_tappable(left, _go.bind("old_diary", ""))
+		list.add_child(left)
 	if profile.count(Envelope.GIVEN) > 0:
 		var envelope := _row("Envelope")
 		var opened := profile.count(Envelope.OPENED)
@@ -1528,6 +1540,57 @@ func _envelope_page() -> Control:
 	var list: VBoxContainer = made[1]
 	list.add_child(_wrapped(Envelope.letter(profile), 10.5, UiKit.TEXT, _inner_width()))
 	return made[0]
+
+
+## A career before this one, whose diary was left in this locker (Legacy):
+## {} when there is none.
+func _old_career() -> Dictionary:
+	if not profile.has_flag(Legacy.OLD_DIARY):
+		return {}
+	return Legacy.last_career(profile)
+
+
+## The old diary: one row a day, the way it was written.
+func _old_diary_page() -> Control:
+	var old := _old_career()
+	var made := _page("%s's diary" % str(old.get("name", "A doctor")), _old_ending_words(old))
+	var list: VBoxContainer = made[1]
+	var pages: Array = old.get("pages", [])
+	if pages.is_empty():
+		list.add_child(_empty("Every page is blank. Some doctors never write anything down. Some write it all in their heads."))
+		return made[0]
+	for entry: Variant in pages:
+		if typeof(entry) != TYPE_DICTIONARY:
+			continue
+		var day := int((entry as Dictionary).get("d", 0))
+		var row := _row("OldDay%d" % day)
+		var column := UiKit.vbox(1)
+		row.add_child(column)
+		column.add_child(UiKit.label("Day %d" % day, 10.5, UiKit.TEXT, UiKit.heavy_font()))
+		column.add_child(_wrapped(Diary.opening(str((entry as Dictionary).get("t", "")), 1), 9.5, UiKit.TEXT_SOFT, _inner_width()))
+		_tappable(row, _go.bind("old_diary_day", str(day)))
+		list.add_child(row)
+	return made[0]
+
+
+func _old_diary_day_page(day: int) -> Control:
+	var old := _old_career()
+	var text := ""
+	for entry: Variant in old.get("pages", []):
+		if typeof(entry) == TYPE_DICTIONARY and int((entry as Dictionary).get("d", -1)) == day:
+			text = str((entry as Dictionary).get("t", ""))
+	var made := _page("Day %d" % day, "%s's handwriting" % str(old.get("name", "Someone")))
+	var list: VBoxContainer = made[1]
+	list.add_child(_wrapped(text if not text.is_empty() else "This page is blank. Some days are.", 10.5, UiKit.TEXT,
+		_inner_width()))
+	return made[0]
+
+
+static func _old_ending_words(old: Dictionary) -> String:
+	var ending := str(old.get("ending", ""))
+	if ending.is_empty():
+		return "Left behind on Day %d" % int(old.get("day", 0))
+	return "%s · Day %d" % [Endings.title(ending), int(old.get("day", 0))]
 
 
 ## The pages left in the locker by the doctor who had it before.

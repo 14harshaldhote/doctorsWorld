@@ -92,6 +92,21 @@ static func goals(profile: PlayerProfile) -> Array:
 
 
 ## The line under the never-ending days, with how far in the doctor is.
+## The endings found on this device (Endings, Legacy), as a stop on the map.
+static func endings_stop(profile: PlayerProfile) -> Dictionary:
+	var seen := Legacy.endings_seen()
+	var found := PackedStringArray()
+	for id: String in Endings.ids():
+		if id in seen:
+			found.append(Endings.title(id))
+	var line := "Day 28 reads your record, and somebody is waiting at the desk. There's more than one way out of this building."
+	if not found.is_empty():
+		line = "Found: %s. %d still hidden. The next career keeps this one's diary in its locker." % [", ".join(found),
+			Endings.ids().size() - found.size()]
+	return {"title": "How it ends", "days": "%d of %d endings found" % [found.size(), Endings.ids().size()], "line": line,
+		"state": "done" if not found.is_empty() else "locked", "rank": -1}
+
+
 static func endless_line(profile: PlayerProfile) -> String:
 	if profile.day < DayHooks.LAST_STORY_DAY:
 		return "Locked. After the top: days without end. Nobody said the top was the end."

@@ -59,6 +59,7 @@ func _run() -> void:
 	var tag := _out.get_file().get_basename()
 	_main.store = SaveStore.new(DIR + "save_%s.json" % tag)
 	_main.settings_path = DIR + "settings_%s.json" % tag
+	Legacy.path = DIR + "legacy_%s.json" % tag
 	root.add_child(_main)
 	await process_frame
 	_new_career()
@@ -76,6 +77,8 @@ func _run() -> void:
 		if _main.profile.day != day:
 			_end_day(day)
 			_begin_day()
+		if _main.screen is EndingScreen:
+			break
 		if _main.screen == screen and _main.profile.day == day:
 			stuck += 1
 			if stuck >= 4:
@@ -250,6 +253,8 @@ func _play(screen: Node) -> void:
 		await _evening(screen as Evening)
 	elif screen is Ward:
 		_ward_day(screen as Ward)
+	elif screen is EndingScreen:
+		_today["ending"] = Endings.chosen(_main.profile)
 	else:
 		for frame in 30:
 			await process_frame

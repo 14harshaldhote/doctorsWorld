@@ -48,6 +48,10 @@ func _run_all() -> void:
 func _run_suite() -> bool:
 	var catcher := ErrorCatcher.new()
 	OS.add_logger(catcher)
+	# Tests never touch the endings and old diaries kept on this device.
+	Legacy.path = "user://tests_legacy.json"
+	if FileAccess.file_exists(Legacy.path):
+		DirAccess.remove_absolute(Legacy.path)
 	var only := ""
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--only="):

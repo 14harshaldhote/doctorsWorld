@@ -1,0 +1,80 @@
+{
+	"_about": "Endings (1.33.0). Day 28's verdict reads the record (Endings.judge): a careless, dangerous career is shown the door (Mrs. Rajan, talk verdict_door); any other gets Dr. Kapoor's CarePlus offer (verdict_offer), with a third answer for a doctor Ward 4 trusts. Staying keeps the chair and the Chief years go on; the other three end the career with a page written from the record, and a second career finds the old diary in its locker. Endings found are kept across careers (Legacy).",
+	"judge": {
+		"harm_you": 3,
+		"harm_wait": 1,
+		"harm_mark": 3,
+		"door_harm": 30,
+		"door_harm_cold": 18,
+		"cold_trust": 40,
+		"trust_of": [
+			"grace",
+			"priya",
+			"iyer",
+			"tom"
+		],
+		"ward_of": [
+			"grace",
+			"priya"
+		],
+		"ward_trust": 65,
+		"ward_most_you": 2
+	},
+	"order": [
+		"chief",
+		"careplus",
+		"ward",
+		"door"
+	],
+	"endings": {
+		"chief": {
+			"title": "The Chief",
+			"hint": "Take the chair, and keep it.",
+			"open": "You stayed. The chair creaked. The pager went off. You answered it."
+		},
+		"careplus": {
+			"title": "The CarePlus job",
+			"hint": "Somebody always has a better offer.",
+			"open": "You took the car, the driver who doesn't sing, and an office with glass on three sides.",
+			"later": [
+				"CarePlus Pune opened in March. The lift worked. The coffee was free. The patients were billed for both.",
+				"Grace sent one message, the first week: Bed 6 asked for you. You read it in a meeting about the new logo.",
+				"Varun has the office next door. His reels have you in the background now. You've stopped checking which side looks better."
+			],
+			"close": "They put your face on the hoarding at the highway signal, next to Varun's. Yours is bigger. He measured. You look rested. You aren't."
+		},
+		"ward": {
+			"title": "The ward doctor who said no",
+			"hint": "Some doctors are loved more by the ward than by the board.",
+			"open": "You gave the chair back the next morning. Mrs. Rajan said nobody had ever done that. She said it like a diagnosis.",
+			"later": [
+				"Dr. Iyer took the top floor. She says the view is lovely and the meetings are a war crime.",
+				"You kept six beds, one pager, and Grace's handover at seven sharp. You were never late for it again. Almost never.",
+				"Years later, new interns still ask which one is the doctor who said no. Grace points at the chair by bed 6. You're usually asleep in it."
+			],
+			"close": "The pager still went off. You still answered it. That was the whole point."
+		},
+		"door": {
+			"title": "Shown the door",
+			"hint": "A record can close a door as well as open one.",
+			"open": "You cleared the office on Sunday. It took one bag. Most of it was Grace's tiffin boxes.",
+			"later": [
+				"Dr. Bhatt kept the chair warm for eleven days. Then a man from the ministry sat in it and asked where the files were.",
+				"A small clinic by the bus stand took you on. Twelve patients a day, one fan, no board. You learnt every name.",
+				"Grace still sends a message on your old first day. Two words. Eat something."
+			],
+			"close": "Somewhere a file with your name on it is getting thicker. Somewhere a man you saved is getting older. Both are true."
+		}
+	},
+	"record": {
+		"codes": "{codes} hearts started again on your watch. You remember about half of them. They remember all of you.",
+		"casualty": "{seen} people through casualty. {right} of them got the right plan the first time. The rest got you on a better day.",
+		"wall_one": "One name on the wall downstairs was yours to carry: {name}. You still read it when you pass.",
+		"wall_many": "{deaths} names on the wall downstairs. You knew {name}'s. You still do.",
+		"wall_none": "Not one name on the wall was yours. Grace says that has never happened. Grace says a lot of things.",
+		"nick": "Ward 4 called you {nick}. Never to your face. Always to your face.",
+		"trusted": "{person} trusted you most, in the end. {person} never said so. {person} didn't have to.",
+		"varun_won": "Varun won more months than you. He has them framed.",
+		"varun_lost": "You beat Varun more months than not. He says it was the parking. It was not the parking."
+	}
+}

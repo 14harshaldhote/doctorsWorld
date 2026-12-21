@@ -129,7 +129,12 @@ func show_title() -> void:
 
 
 func _on_new_career() -> void:
+	# The career being left behind keeps its diary for the next locker.
+	if has_save and profile != null:
+		Legacy.keep_career(profile, Endings.chosen(profile) if Endings.career_over(profile) else "")
+	var old_diary := not Legacy.last_career().is_empty()
 	profile = PlayerProfile.new()
+	profile.set_flag(Legacy.OLD_DIARY, old_diary)
 	# The name box starts empty, not with the sample doctor's name.
 	profile.name = ""
 	show_name()
@@ -221,6 +226,10 @@ func welcome_back(reward: Dictionary) -> WelcomeCard:
 
 
 func _show_hospital_screen() -> void:
+	# A career that has ended (Endings) shows its last page, and nothing else.
+	if Endings.career_over(profile):
+		show_ending()
+		return
 	# The evening after a day on the ward comes before anything else.
 	if Life.evening_due(profile, profile.day - 1):
 		show_evening(profile.day - 1)
@@ -258,6 +267,15 @@ func _show_hospital_screen() -> void:
 	lobby.menu_choice.connect(_on_menu_choice)
 	lobby.day_finished.connect(_on_day_finished)
 	_swap(lobby)
+
+
+## The page a career's ending leaves (Endings): from there, a second career
+## or the title.
+func show_ending() -> void:
+	var page := EndingScreen.new(profile)
+	page.new_career_pressed.connect(_on_new_career)
+	page.title_pressed.connect(show_title)
+	_swap(page)
 
 
 ## Day 2: six training stations with Dr. Iyer, Sister Grace and Tom.
@@ -333,6 +351,16 @@ func _on_day_finished() -> void:
 ## game now never means playing the day again.
 func _close_day(finished: int) -> void:
 	if profile.day != finished:
+		return
+	if finished == Endings.DAY and not Endings.chosen(profile).is_empty():
+		Legacy.see(Endings.chosen(profile))
+	if Endings.career_over(profile):
+		# The last day of a career that has ended: its page now (there is no
+		# evening), and the diary kept for whoever has the locker next.
+		Life.day_closed(profile, finished, profile.minutes)
+		Diary.write(profile, finished)
+		Legacy.keep_career(profile, Endings.chosen(profile))
+		_save()
 		return
 	Life.day_closed(profile, finished, profile.minutes)
 	# A day with no evening after it (the first days, a night shift) has its

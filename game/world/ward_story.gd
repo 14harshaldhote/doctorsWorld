@@ -42,7 +42,7 @@ const TIME_JUMPS := {
 	24: ["Six months later", "Head of Department. Dr. Rao's old office, a door that sticks, and everybody's problems before your own."],
 }
 ## The story chapters the Ward reads conversations from, after "ward".
-const CHAPTERS := ["junior", "senior", "surgeon", "hod", "chief", "crises"]
+const CHAPTERS := ["junior", "senior", "surgeon", "hod", "chief", "crises", "endings"]
 ## Story days that are night shifts (the first week's night is Ward.NIGHT_DAY).
 const NIGHTS := [16]
 
@@ -324,7 +324,17 @@ const DAYS := {
 		{"id": "ending", "row": "The end of the day", "go": "lightbox", "at": 18 * 60 + 20,
 			"card": ["18:20", "The light through the ward windows goes orange, the way it did on your first day."],
 			"talk": "ending", "with": "iyer", "page": "Dr. Iyer: Lightbox, Chief. No films. Just come and stand here a minute.",
-			"put": [["iyer", "lightbox:left"], ["grace", "lightbox:right"]]},
+			"put": [["iyer", "lightbox:left"], ["grace", "lightbox:right"]], "put_end": [["iyer", "off"], ["grace", "off"]],
+			"closing": true},
+		# The verdict (Endings): the record decides who is waiting at the desk.
+		{"id": "verdict_door", "if": "verdict_door", "row": "Mrs. Rajan at the desk", "go": "desk", "at": 19 * 60 + 5,
+			"page": "Grace: Mrs. Rajan is waiting at the desk. She isn't smiling. Mrs. Rajan always smiles.",
+			"talk": "verdict_door", "with": "rajan", "put": [["rajan", "desk:left"]], "put_end": [["rajan", "off"]],
+			"closing": true},
+		{"id": "verdict", "if": "!verdict_door", "row": "A man in a very good suit", "go": "desk", "at": 19 * 60 + 5,
+			"page": "Grace: A man in a very good suit is waiting at the desk with two coffees. I've gone home. I hid the biscuits first.",
+			"talk": "verdict_offer", "with": "kapoor", "put": [["kapoor", "desk:left"]], "put_end": [["kapoor", "off"]],
+			"closing": true},
 	],
 }
 
