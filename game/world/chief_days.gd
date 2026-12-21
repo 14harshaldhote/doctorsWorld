@@ -121,6 +121,8 @@ const PRICE_BEATS := {
 ## A new walk-in patient on Day 37, then every WALKIN_EVERY days until the
 ## last of them has been seen.
 const WALKIN_FROM := 37
+## The walk-in operations that can find a lump nobody expected.
+const SURPRISE_IN := ["appendix", "hernia", "gallbladder"]
 const WALKIN_EVERY := 4
 
 ## Worked out once per doctor and kept: each day's call and simulator case.
@@ -812,6 +814,10 @@ static func beats(profile: PlayerProfile, day: int) -> Array[Dictionary]:
 	# A story grown from the record (1.33.0): today's scene of it.
 	for echo: Dictionary in Echoes.beats(profile, day):
 		place_by_time(found, echo)
+	# The morning after a walk-in's operation (1.33.0): the round at bed four.
+	var morning_after := Bedside.beat(profile, day)
+	if not morning_after.is_empty():
+		place_by_time(found, morning_after)
 	# A low meter's bill (1.30.0): the nurses at the gate, or the money gone.
 	var price := Standing.price_today(profile, day)
 	if PRICE_BEATS.has(price):
@@ -959,6 +965,9 @@ static func _op_beat(profile: PlayerProfile, id: String, entry: Dictionary) -> D
 		"after": "cb_%s_after_op" % id, "put_end": [[lead, "off"]] + _offs(entry.get("put_back", []))}
 	if entry.has("music"):
 		beat["music"] = entry["music"]
+	# A walk-in's lead waits at the bed to take consent (Bedside, 1.33.0).
+	if bool(entry.get("walkin", false)):
+		beat["put"] = [[lead, "bed4:foot"]]
 	return beat
 
 
@@ -1025,6 +1034,8 @@ static func casebook_setup(id: String, sim: bool = false) -> Dictionary:
 	var lead := str((entry["team"] as Array)[0])
 	if lead != "iyer" and lead != "bhatt":
 		made["lead"] = lead
+	if bool(entry.get("walkin", false)) and not sim:
+		made["extra_pool"] = extra_pool(id)
 	if sim:
 		made["theatre"] = "Simulation lab"
 		# Each ending's tellings, said in turn so none comes twice
@@ -1033,6 +1044,20 @@ static func casebook_setup(id: String, sim: bool = false) -> Dictionary:
 		made["outcome_lines"] = {"won": "A clean run, in front of the interns.", "struggled": "Through it, wobbles and all.",
 			"failed": "The simulator won this one."}
 	return made
+
+
+## What else can go wrong in a walk-in's operation (1.33.0): a lump nobody
+## knew about, inside a belly or a groin (SURPRISE_IN), and a slipped
+## breathing tube, under Dr. Khan's anaesthetic (not a hip done awake).
+static func extra_pool(id: String) -> Array:
+	var entry: Dictionary = CASEBOOK.get(id, {})
+	var procedure := str(entry.get("procedure", ""))
+	var extra := []
+	if procedure in SURPRISE_IN:
+		extra.append("surprise")
+	if str((entry.get("team", ["", "", ""]) as Array)[2]) == "khan" and procedure != "hip":
+		extra.append("airway")
+	return extra
 
 
 ## The line under the day's card.

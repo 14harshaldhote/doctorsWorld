@@ -446,6 +446,26 @@
 			"The month ended before the goal did. It was {goal}. Next month, maybe. Or the one after.",
 			"Didn't make it: {goal}. The paper noticed. The paper always notices the misses.",
 			"Goal missed: {goal}. Ate the samosa anyway. Grief has a menu."
+		],
+		"bedside_fine": [
+			"Morning round at bed four. {patient} was sitting up and complaining about breakfast. Best sign there is.",
+			"Saw {patient} the morning after. Fine. Bored, even. Boring is the dream.",
+			"{patient} walked to the window this morning and told me the view was terrible. Correct. Also, healing."
+		],
+		"bedside_honest": [
+			"{patient} heard the hard part from me before theatre, so this morning was a conversation, not an ambush.",
+			"I told {patient} the risks. One of them turned up. Nobody felt lied to, which is the whole point of telling.",
+			"The morning after with {patient}. It wasn't easy. It was honest, which turns out to be easier."
+		],
+		"bedside_short": [
+			"I told {patient} it was simple. It wasn't. This morning I heard exactly how that felt. Deserved.",
+			"{patient} quoted my own word back to me at bed four. Simple. I'm retiring that word.",
+			"Iyer didn't say I told you so. She stood at the foot of the bed and let {patient} say it for her."
+		],
+		"bedside_lump_bad": [
+			"The lab result for {patient} came back the wrong way. Early, Iyer says. I keep repeating early, like a prayer.",
+			"Oncology sees {patient} on Monday. We found it because I stopped to look. I'm trying to count that as a win.",
+			"Bad news for {patient} from the lab. Small and early. I didn't sleep much anyway."
 		]
 	},
 	"wall_none": [

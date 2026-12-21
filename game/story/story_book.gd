@@ -12,7 +12,8 @@ const RULE_BOOKS := ["cast.json", "phone.json", "patients.json", "mistakes.json"
 	"life.json", "nights.json", "after_hours.json", "physics.json", "diary.json", "corridor.json", "triggered.json", "review.json",
 	"firsts.json", "envelope.json", "doors.json", "stakes.json", "ward_group.json", "confessions.json", "night_calls.json",
 	"invitations.json", "codes.json", "teach.json",
-	"callouts.json", "asides.json", "legacy.json", "goals.json", "seasons.json", "echoes.json"]
+	"callouts.json", "asides.json", "legacy.json", "goals.json", "seasons.json", "echoes.json",
+	"bedside.json"]
 
 static var _cache := {}
 

@@ -1,0 +1,740 @@
+{
+	"about": "The Chief's walk-in operations (1.33.0): consent before theatre, and the round the morning after. Bedside in game/core/bedside.gd.",
+	"consent": {
+		"ask": {
+			"iyer": [
+				{
+					"say": "iyer",
+					"text": "Consent before we go, Chief. Your words, the patient's signature. Choose the words carefully.",
+					"mood": "focused",
+					"gesture": "explain",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "The form, Chief. Everybody signs it. Almost nobody reads it. What you say now is what they'll remember.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Consent. The lawyers want the risks in writing. I want them said out loud.",
+					"mood": "focused",
+					"gesture": "point",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Before theatre, the risks. The short version or the real one. Your name goes at the bottom either way.",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Consent form's ready. Tom has tied the pen to a string. The last three walked off.",
+					"mood": "happy",
+					"gesture": "offer",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Consent, Chief. The last time somebody rushed this, I spent a week with the hospital's lawyer. Lovely man. Never again.",
+					"mood": "tired",
+					"gesture": "wag",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Form, pen, patient. The only part of an operation where the patient gets a say. Make it count.",
+					"mood": "focused",
+					"gesture": "explain",
+					"to": "you"
+				}
+			],
+			"bhatt": [
+				{
+					"say": "bhatt",
+					"text": "The form, Chief. At eighty-three she has heard every speech about risk ever made. She'll know if you skip one.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				}
+			]
+		},
+		"ask_again": {
+			"say": "iyer",
+			"text": "Consent, Chief.",
+			"mood": "focused",
+			"head": "nod",
+			"to": "you",
+			"again": true
+		},
+		"honest": {
+			"iyer": [
+				{
+					"say": "iyer",
+					"text": "That's the conversation the lawyers like. Patients too, it turns out.",
+					"mood": "happy",
+					"head": "nod",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Good. A patient who has heard the worst forgives far more than one who was told it was nothing.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Every word of that goes in the notes. In my handwriting, so somebody can read it.",
+					"mood": "calm",
+					"head": "nod",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Honest. You'll sleep better tonight. So will they.",
+					"mood": "happy",
+					"head": "tilt",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "That's consent. The other thing is just a signature.",
+					"mood": "calm",
+					"head": "nod",
+					"to": "you"
+				}
+			],
+			"bhatt": [
+				{
+					"say": "bhatt",
+					"text": "She'll remember every word of that. Good. So will I.",
+					"mood": "calm",
+					"head": "nod",
+					"to": "you"
+				}
+			]
+		},
+		"short": {
+			"iyer": [
+				{
+					"say": "iyer",
+					"text": "Simple. Let's hope the operation heard you.",
+					"mood": "tired",
+					"head": "tilt",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Hmm. If anything surprises us in there, you'll be explaining it from scratch.",
+					"mood": "worried",
+					"gesture": "fold_arms",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Quick. I'll write 'risks explained'. Try to make that true next time.",
+					"mood": "tired",
+					"head": "shake",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Short and sweet. Patients remember the sweet. Lawyers remember the short.",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				{
+					"say": "iyer",
+					"text": "Fine. Nothing ever goes wrong in a simple operation. Said every surgeon, once.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			],
+			"bhatt": [
+				{
+					"say": "bhatt",
+					"text": "Simple. She's eighty-three, Chief. Nothing is simple at eighty-three, least of all a hip.",
+					"mood": "worried",
+					"head": "shake",
+					"to": "you"
+				}
+			]
+		},
+		"patients": {
+			"arif": {
+				"honest": "Bleeding, infection, a small scar. And if we find something we didn't expect, we'll tell you all of it after.",
+				"short": "It's the most common operation there is. Sign here, and you're back at the hostel by Friday.",
+				"reply_honest": {
+					"say": "arif",
+					"text": "Something unexpected? In me? I'm nineteen. The only unexpected thing in me is hostel food. Okay. Where do I sign?",
+					"mood": "worried",
+					"head": "tilt",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "arif",
+					"text": "Back by Friday. Perfect. I have a lab submission on Friday. Now I have the best excuse in engineering history.",
+					"mood": "happy",
+					"gesture": "point",
+					"to": "you"
+				}
+			},
+			"mohan": {
+				"honest": "Bleeding, infection, the lump coming back one day. And if we find a surprise in there, you'll hear about it from me.",
+				"short": "A quick repair, an hour at most. Sign, and your tempo will barely notice you were gone.",
+				"reply_honest": {
+					"say": "mohan",
+					"text": "Surprises, doctor-sahab, I know. Last week a cylinder hissed at me on the fourth floor. Where do I sign?",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "mohan",
+					"text": "Quick is good. Quick is very good. The traffic police are not patient people.",
+					"mood": "worried",
+					"head": "nod",
+					"to": "you"
+				}
+			},
+			"savitri": {
+				"honest": "It may leave the finger stiff. If the cut's deeper than it looks, it takes longer, and I'll tell you exactly why.",
+				"short": "Ten stitches and a bandage. You'll be back at the stall before the evening rush.",
+				"reply_honest": {
+					"say": "savitri",
+					"text": "A stiff finger. I pour tea with this hand. Fine. I'll pour slowly. Customers can wait. They always wait.",
+					"mood": "calm",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "savitri",
+					"text": "Before the evening rush. Good. The forty-two's driver owes me eleven rupees, and I'm not missing him.",
+					"mood": "happy",
+					"gesture": "wag",
+					"to": "you"
+				}
+			},
+			"usha": {
+				"honest": "Bleeding, a bile leak, sometimes something nobody saw on the scan. If we find it, you'll hear all of it.",
+				"short": "It's routine, Mrs. Krishnan. Keyhole, an hour, home tomorrow. Sign here.",
+				"reply_honest": {
+					"say": "usha",
+					"text": "Thank you for not talking down to me. Forty years I watched people explain things badly. You passed.",
+					"mood": "calm",
+					"head": "nod",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "usha",
+					"text": "Routine. That's what the inspector said about our school roof. It fell in during the monsoon. Mostly on him.",
+					"mood": "calm",
+					"gesture": "fold_arms",
+					"to": "you"
+				}
+			},
+			"rosy": {
+				"honest": "A clot, an infection, the hip slipping out again. At your age each of those is real, and I won't pretend otherwise.",
+				"short": "It's a simple fix, Mrs. Pereira. You'll be back at the piano in no time.",
+				"reply_honest": {
+					"say": "rosy",
+					"text": "A clot, an infection, a slip. At eighty-three, Doctor, every Tuesday is a risk. Where do I sign?",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "rosy",
+					"text": "No time at all. How kind. My pupils used to say that about their practice. Show me where to sign.",
+					"mood": "calm",
+					"head": "tilt",
+					"to": "you"
+				}
+			},
+			"gurdeep": {
+				"honest": "You're bleeding inside. We'll stop it, but it's serious, and if the spleen has to come out, you'll live without it.",
+				"short": "Simple job. We go in, we stop the bleeding, and you go back to your lorry.",
+				"reply_honest": {
+					"say": "gurdeep",
+					"text": "I can feel it. Just tell my brother everything you told me. In the same order. He likes things in order.",
+					"mood": "worried",
+					"gesture": "chest",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "gurdeep",
+					"text": "Simple. Okay. Okay. Twenty years on the ghat road in fog. Simple, I can do.",
+					"mood": "worried",
+					"head": "nod",
+					"to": "you"
+				}
+			},
+			"anwar": {
+				"honest": "Bleeding, infection, the hernia coming back with that cough. And if we find anything unexpected, I'll tell you straight.",
+				"short": "A small thing, Mr. Hussain. Thirty minutes, and a few quiet weeks.",
+				"reply_honest": {
+					"say": "anwar",
+					"text": "Sixty-seven years, and you're the first one who didn't call it a small thing. Thank you. Where's the pen?",
+					"mood": "calm",
+					"gesture": "chest",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "anwar",
+					"text": "A small thing. That's what my wife said about her mother moving in. That was nineteen years ago.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you"
+				}
+			},
+			"kavita": {
+				"honest": "Bleeding, a bile leak, a surprise now and then. If anything happens, you'll hear it from me, in minutes.",
+				"short": "Keyhole, quick, routine. You'll be punching tickets again before you know it.",
+				"reply_honest": {
+					"say": "kavita",
+					"text": "In minutes, then. Good. Give me the pen. Not that chewed one, na. The proper one.",
+					"mood": "calm",
+					"gesture": "offer",
+					"to": "you"
+				},
+				"reply_short": {
+					"say": "kavita",
+					"text": "Before I know it. Lovely. I've heard that from every depot manager since two thousand and three.",
+					"mood": "tired",
+					"gesture": "fold_arms",
+					"to": "you"
+				}
+			}
+		}
+	},
+	"after_surprise": [
+		{
+			"say": "iyer",
+			"text": "And the lump. A piece is on its way to the lab. We tell the patient tomorrow, together, once we know what we're telling.",
+			"mood": "focused",
+			"gesture": "explain",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "The sample's with the lab. Not a word about it to the patient until the report's back. Guessing out loud is how rumours start.",
+			"mood": "focused",
+			"gesture": "wag",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "The lump's gone to the lab, labelled in my handwriting. Tomorrow we explain it. Today the patient sleeps.",
+			"mood": "calm",
+			"gesture": "open_hands",
+			"to": "you"
+		},
+		{
+			"say": "iyer",
+			"text": "Lab's got the sample. Tomorrow morning, bed four, both of us. That conversation isn't one for the corridor.",
+			"mood": "calm",
+			"gesture": "point",
+			"to": "you"
+		}
+	],
+	"round": {
+		"row": "The morning after: {first}",
+		"at": 520,
+		"pages": [
+			"Dr. Iyer: Bed four before anything else. Yesterday's patient is awake, and so are their questions.",
+			"Dr. Iyer: Round, Chief. Bed four. Bring the face that says everything went to plan.",
+			"Dr. Iyer: Bed four. The patient has asked for you by name. Mostly politely.",
+			"Dr. Iyer: Yesterday's patient, bed four. The family's already here. They brought snacks and opinions.",
+			"Dr. Iyer: Bed four, Chief. The morning after is part of the operation.",
+			"Dr. Iyer: Bed four. The dressing's been changed. The questions haven't.",
+			"Dr. Iyer: Round at bed four. Five minutes. Patients count them.",
+			"Dr. Iyer: Bed four, please. Yesterday's patient wants the surgeon, not the brochure."
+		],
+		"open": [
+			{
+				"say": "iyer",
+				"text": "Yesterday's operation first. Let's see whether the patient agrees with your notes.",
+				"mood": "calm",
+				"gesture": "explain",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Bed four, Chief. Anybody can cut. Coming back the next morning is the actual job.",
+				"mood": "focused",
+				"gesture": "point",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Before the coffee, yesterday's patient. The coffee can't file a complaint.",
+				"mood": "happy",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Morning round. The operation is the half you remember. This is the half they remember.",
+				"mood": "calm",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Yesterday's patient has been awake since five, apparently. Rehearsing questions.",
+				"mood": "tired",
+				"head": "tilt",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Bed four. Smile, Chief. Patients can smell a surgeon who's in a hurry.",
+				"mood": "happy",
+				"gesture": "wag",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Morning. Yesterday's stitches, today's questions. In that order.",
+				"mood": "calm",
+				"head": "nod",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Round first, emails later. The emails have never once got better overnight.",
+				"mood": "tired",
+				"gesture": "shrug",
+				"to": "you"
+			}
+		],
+		"open_again": {
+			"say": "iyer",
+			"text": "Bed four, Chief. Yesterday's patient.",
+			"mood": "calm",
+			"head": "nod",
+			"to": "you",
+			"again": true
+		},
+		"crane": [
+			{
+				"say": "iyer",
+				"text": "Somebody left a paper crane on the anaesthetic machine yesterday. Folded from a blank consent form. Very neat. Not mine.",
+				"mood": "calm",
+				"gesture": "think",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Another paper crane on the machine. Tom swears it isn't him. Tom can't fold a napkin.",
+				"mood": "happy",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "A crane again. This one had a tiny smiley face on the wing. Whoever it is, they're calm. I'm not.",
+				"mood": "worried",
+				"gesture": "think",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Somebody asked stores for a fresh pad of consent forms yesterday. Not a surgeon. I'm only telling you what the register says.",
+				"mood": "calm",
+				"head": "tilt",
+				"to": "you"
+			}
+		],
+		"crane_minor": {
+			"say": "iyer",
+			"text": "No crane yesterday. The minor theatre has no anaesthetic machine. Our folder needs one, apparently.",
+			"mood": "calm",
+			"gesture": "think",
+			"to": "you"
+		},
+		"lab_clear": [
+			{
+				"say": "iyer",
+				"text": "The lab rang at seven. The lump is old scar tissue. Harmless. I've written it in capitals.",
+				"mood": "happy",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Pathology's back. Harmless. A cyst that's been minding its own business for years.",
+				"mood": "calm",
+				"head": "nod",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "The lab says benign. Best word in medicine, and nobody can spell it on a form.",
+				"mood": "happy",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Harmless, the lab says. Somebody tell the patient's face. It hasn't heard yet.",
+				"mood": "happy",
+				"gesture": "point",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Lab's back. Nothing to worry about. The best results are the boring ones.",
+				"mood": "calm",
+				"gesture": "open_hands",
+				"to": "you"
+			}
+		],
+		"lab_bad": [
+			{
+				"say": "iyer",
+				"text": "The lab's back. It isn't harmless. Small, early, and found because you stopped to look. Oncology has a slot on Monday.",
+				"mood": "worried",
+				"gesture": "hold",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Not good news from the lab. Early, though. Early is the only good word I have this morning. I've rung oncology.",
+				"mood": "worried",
+				"head": "down",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "The lab rang at seven. It's the kind of lump we hoped it wasn't. Caught small. I'll sit in when you tell the family.",
+				"mood": "worried",
+				"gesture": "chest",
+				"to": "you"
+			}
+		],
+		"healed": [
+			{
+				"say": "iyer",
+				"text": "The wound's clean. Whatever happened on the table, the healing hasn't heard about it.",
+				"mood": "calm",
+				"gesture": "open_hands",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Healing well. The patient doesn't care who finished. Only that somebody did.",
+				"mood": "calm",
+				"head": "nod",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Clean dressing, no fever. A rough operation, a smooth morning. It happens.",
+				"mood": "happy",
+				"gesture": "shrug",
+				"to": "you"
+			},
+			{
+				"say": "iyer",
+				"text": "Healing. Write it down, then forgive yourself for yesterday. In that order.",
+				"mood": "calm",
+				"gesture": "explain",
+				"to": "you"
+			}
+		],
+		"patients": {
+			"arif": {
+				"fine": {
+					"say": "arif",
+					"text": "I walked to the bathroom on my own. My friends filmed it. The group chat thinks I've climbed Everest.",
+					"mood": "happy",
+					"gesture": "cheer",
+					"to": "you"
+				},
+				"calm": {
+					"say": "arif",
+					"text": "You did say there might be surprises. I just didn't think I'd be one. Okay. Tell me everything. My mother will want it in writing.",
+					"mood": "worried",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				"upset": {
+					"say": "arif",
+					"text": "The most common operation there is, you said. Then I wake up and everyone's talking quietly near my bed. My mother has questions. So do I.",
+					"mood": "angry",
+					"gesture": "point",
+					"to": "you"
+				}
+			},
+			"mohan": {
+				"fine": {
+					"say": "mohan",
+					"text": "Doctor-sahab, I've already lifted my bag. Don't tell Dr. Iyer. Oh. She's standing right there.",
+					"mood": "happy",
+					"head": "down",
+					"to": "you"
+				},
+				"calm": {
+					"say": "mohan",
+					"text": "You told me there could be surprises. Achha. I'm a cylinder man. Things hiss sometimes. Just tell me straight.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				"upset": {
+					"say": "mohan",
+					"text": "Quick, you said. An hour, you said. Now everyone talks over my head in English, and my tempo's been towed for nothing.",
+					"mood": "angry",
+					"gesture": "wag",
+					"to": "you"
+				}
+			},
+			"savitri": {
+				"fine": {
+					"say": "savitri",
+					"text": "The finger moves. Look. I've already poured tea for the night nurse with the other hand. Sideways, but poured.",
+					"mood": "happy",
+					"gesture": "raise",
+					"to": "you"
+				},
+				"calm": {
+					"say": "savitri",
+					"text": "You warned me it could take longer. It did. Fine. A slow finger can still pour tea. Slowly.",
+					"mood": "calm",
+					"head": "nod",
+					"to": "you"
+				},
+				"upset": {
+					"say": "savitri",
+					"text": "Ten stitches and home, you said. Then a second doctor is finishing and nobody tells me why. I sell tea. I'm not stupid.",
+					"mood": "angry",
+					"gesture": "wag",
+					"to": "you"
+				}
+			},
+			"usha": {
+				"fine": {
+					"say": "usha",
+					"text": "Nine out of ten, Doctor. You lose one mark for the hospital breakfast. Not your fault. Still, marks are marks.",
+					"mood": "happy",
+					"gesture": "raise",
+					"to": "you"
+				},
+				"calm": {
+					"say": "usha",
+					"text": "You prepared me. That is all I ever asked of a student. Tell me the rest plainly, and I'll take it plainly.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				"upset": {
+					"say": "usha",
+					"text": "Routine, you said. In my school, if a child said routine and it wasn't, we called the parents. Consider them called.",
+					"mood": "angry",
+					"gesture": "point",
+					"to": "you"
+				}
+			},
+			"rosy": {
+				"fine": {
+					"say": "rosy",
+					"text": "I heard the Chopin, and then I heard the nurses. A good morning. I've ordered Clementine a cushion to celebrate.",
+					"mood": "happy",
+					"gesture": "chest",
+					"to": "you"
+				},
+				"calm": {
+					"say": "rosy",
+					"text": "Dr. Bhatt finished, they tell me. You did say it could go that way. At my age, being told is half the comfort.",
+					"mood": "calm",
+					"head": "nod",
+					"to": "you"
+				},
+				"upset": {
+					"say": "rosy",
+					"text": "A simple fix, you said. Then Dr. Bhatt's hands, not yours, and nobody explaining. I taught children for fifty years. I know when I'm being managed.",
+					"mood": "angry",
+					"gesture": "wag",
+					"to": "you"
+				}
+			},
+			"gurdeep": {
+				"fine": {
+					"say": "gurdeep",
+					"text": "My brother says I look terrible. He's never said that before. I think it means he was scared.",
+					"mood": "tired",
+					"gesture": "shrug",
+					"to": "you"
+				},
+				"calm": {
+					"say": "gurdeep",
+					"text": "Dr. Iyer had to finish. You told me it could get hard. I told my brother. He's okay. So I'm okay.",
+					"mood": "tired",
+					"head": "nod",
+					"to": "you"
+				},
+				"upset": {
+					"say": "gurdeep",
+					"text": "Simple, you said. So my brother went down for chai. When he came back, another doctor was finishing. He's still shaking.",
+					"mood": "angry",
+					"gesture": "point",
+					"to": "you"
+				}
+			},
+			"anwar": {
+				"fine": {
+					"say": "anwar",
+					"text": "The cough hasn't pushed anything out this morning. First time in a year. I'm almost disappointed.",
+					"mood": "happy",
+					"head": "tilt",
+					"to": "you"
+				},
+				"calm": {
+					"say": "anwar",
+					"text": "You said there might be surprises. Sixty-seven years, a few surprises is fair. Measure twice, tell me once.",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				"upset": {
+					"say": "anwar",
+					"text": "A small thing, you said. Now there are long faces at the foot of my bed. A tailor knows when a seam's been hidden, Doctor.",
+					"mood": "angry",
+					"gesture": "wag",
+					"to": "you"
+				}
+			},
+			"kavita": {
+				"fine": {
+					"say": "kavita",
+					"text": "Forty minutes on the table, they tell me. The forty-two would be jealous. When can I go back on my round?",
+					"mood": "happy",
+					"gesture": "point",
+					"to": "you"
+				},
+				"calm": {
+					"say": "kavita",
+					"text": "You did say it might not be simple. Fine. Tell me in minutes. How long till I'm back on my bus?",
+					"mood": "calm",
+					"gesture": "open_hands",
+					"to": "you"
+				},
+				"upset": {
+					"say": "kavita",
+					"text": "Routine, you said. Now everyone's whispering about me in the corridor, and nobody will tell me in minutes. I count in minutes, Doctor.",
+					"mood": "angry",
+					"gesture": "point",
+					"to": "you"
+				}
+			}
+		}
+	}
+}

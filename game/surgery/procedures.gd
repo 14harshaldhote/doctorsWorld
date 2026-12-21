@@ -162,6 +162,57 @@ const COMPLICATIONS := {
 		"hint": "Spilled bile is cleared with suction, held on until it's gone.",
 		"vitals": {"hr": 98.0, "sys": 112.0, "dia": 70.0, "spo2": 98.0, "rr": 14.0},
 	},
+	# The Chief's walk-ins only (1.33.0): ChiefDays.casebook_setup adds them
+	# to the procedure's pool ("extra_pool"). "lead" speaks as the operation's
+	# lead surgeon.
+	"surprise": {
+		"title": "Something nobody expected",
+		"condition": "UNEXPECTED FINDING",
+		"kind": "decide",
+		"speaker": "lead",
+		"drain": 1.0,
+		"line": "Stop a moment, {called}. Look, just there. A hard lump, stuck where nothing should be stuck. Nobody knew it was there.",
+		"options": [
+			{"id": "sample", "text": "Finish the operation. Send a piece to the lab, and tell {him} after"},
+			{"id": "take_all", "text": "Take the whole lump out while we're in"},
+			{"id": "close", "text": "Close up now. Scans first, then decide"},
+		],
+		"right": "sample",
+		"fixed": "Agreed. A small piece for the lab, the job we came for finished, and the rest is {his} decision, awake.",
+		"wrong": {
+			"take_all": [14.0, "The whole thing? We don't know what it is or how far it goes. And {he} signed for one operation, not two!"],
+			"close": [8.0, "Close with the job half done? That's a second anaesthetic for nothing. Finish what {he} agreed to."],
+		},
+		"wrong_default": [10.0, "We can't stand here admiring it. Decide."],
+		"bot_wrong": ["take_all", "close"],
+		"hint": "{He} agreed to one operation. Finish that one, take a sample of the rest, and let {him} decide the next step awake.",
+		"vitals": {"hr": 84.0, "sys": 118.0, "dia": 74.0, "spo2": 98.0, "rr": 14.0},
+		"note_failed": "The lump nobody expected was left undecided too long.",
+		"note_wrong": "surprise find",
+		"note_right": "You found something nobody expected, took a sample and kept to what {he} agreed to.",
+	},
+	"airway": {
+		"title": "The tube's slipped",
+		"condition": "OXYGEN FALLING",
+		"kind": "decide",
+		"speaker": "khan",
+		"drain": 4.0,
+		"line": "Oxygen's falling fast. The left side of the chest isn't moving. I think the breathing tube has slipped.",
+		"options": [
+			{"id": "stop", "text": "Hands off. Let the tube be fixed first"},
+			{"id": "oxygen", "text": "Turn the oxygen up and keep going"},
+			{"id": "carry_on", "text": "Finish fast, we're nearly there"},
+		],
+		"right": "stop",
+		"fixed": "Hands off... tube's back where it belongs. Both sides moving. Oxygen's climbing. Thank you for stopping.",
+		"wrong": {"oxygen": [10.0, "More oxygen down a tube in the wrong place goes nowhere. Stop, and let me fix it!"]},
+		"wrong_default": [16.0, "Nothing on that table matters until {he} can breathe. Stop!"],
+		"bot_wrong": ["oxygen", "carry_on"],
+		"hint": "Oxygen falling, and one side of the chest still: the breathing tube has moved. Stop operating so it can be put right.",
+		"vitals": {"hr": 118.0, "sys": 104.0, "dia": 66.0, "spo2": 86.0, "rr": 14.0},
+		"note_failed": "{His} breathing tube wasn't put right in time.",
+		"note_wrong": "slipped tube",
+	},
 }
 
 const TIMEOUT_TEXT := {"confirm": "Confirm", "stop": "Stop, that's wrong", "unsure": "Not sure"}
@@ -207,6 +258,7 @@ static func get_procedure(id: String) -> Dictionary:
 ##               job, what they ate, what was found inside them)
 ##   "timeout"   {row id: {field: value}} laid over the board's rows
 ##   "end_lines", "outcome_lines", "notes"   laid over the procedure's own
+##   "extra_pool"   more complications this patient's operation may roll
 ## The old patient's names are swapped everywhere first.
 static func for_patient(procedure: Dictionary, who: Dictionary) -> Dictionary:
 	var swaps: Array = []
@@ -226,6 +278,11 @@ static func for_patient(procedure: Dictionary, who: Dictionary) -> Dictionary:
 			var merged: Dictionary = (made.get(key, {}) as Dictionary).duplicate()
 			merged.merge(who[key], true)
 			made[key] = merged
+	for extra: String in who.get("extra_pool", []):
+		var pool: Array = (made.get("pool", []) as Array).duplicate()
+		if extra not in pool:
+			pool.append(extra)
+		made["pool"] = pool
 	var rows: Dictionary = who.get("timeout", {})
 	for row: Dictionary in made.get("timeout", []):
 		if rows.has(str(row.get("id", ""))):

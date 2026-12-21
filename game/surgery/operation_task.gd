@@ -1891,13 +1891,18 @@ func _write_notes() -> void:
 		else:
 			_note(false, str(said.get("wrong", "You misread it.")))
 	var decide_names: Array[String] = []
+	var right_notes: Array[String] = []
 	for which in happened:
 		var data: Dictionary = Procedures.COMPLICATIONS.get(which, {})
 		if str(data.get("kind", "")) == "decide":
 			decide_names.append(_fill(str(data.get("note_wrong", which))))
+			if data.has("note_right"):
+				right_notes.append(_fill(str(data["note_right"])))
 	var complication_wrong := decisions_wrong - step_decisions.values().count(false)
 	if complication_wrong > 0 and not decide_names.is_empty():
 		_note(false, "A wrong decision during the %s. Read the monitor, then act on what it says." % decide_names[0])
+	elif not right_notes.is_empty():
+		_note(true, right_notes[0])
 	elif not decide_names.is_empty():
 		_note(true, "You read %s's call right and acted at once." % anaesthetist_name())
 	if overfilled:
@@ -2096,7 +2101,8 @@ func _fill(line: String) -> String:
 func _say_by(who: String, line: String, warns: bool = false) -> void:
 	# With no anaesthetist in the room (an awake patient in the minor
 	# theatre), the lead surgeon watches the monitor and says it instead.
-	if who == "khan" and str(setup.get("anaesthetist", "khan")).is_empty():
+	# "lead" is whoever leads this operation.
+	if who == "lead" or (who == "khan" and str(setup.get("anaesthetist", "khan")).is_empty()):
 		who = _lead()
 	speaker = who
 	_say(_fill(line).replace("{called}", Speech.address(who, str(setup.get("called", "Doctor")))), warns)

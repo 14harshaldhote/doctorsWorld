@@ -1001,6 +1001,7 @@ func _begin_day() -> void:
 	if ChiefDays.is_chief_day(profile.day):
 		Echoes.begin_day(profile)
 		Echoes.prepare(profile)
+		Bedside.begin_day(profile)
 	for flag: String in DAY_FLAGS.get(profile.day, WardStory.DAY_FLAGS.get(profile.day, [])):
 		profile.set_flag(flag, false)
 	for case_id: String in DAY_CASES.get(profile.day, WardStory.DAY_CASES.get(profile.day, [])):
@@ -1353,9 +1354,13 @@ func _talk(key: String, partner: String) -> void:
 		steps = Seasons.steps(key)
 	elif Echoes.is_talk(key):
 		steps = Echoes.steps(key)
+	elif Bedside.is_talk(key):
+		steps = Bedside.steps(profile)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
+	# Consent before a walk-in's operation, the lump after it (Bedside).
+	steps = Bedside.wrap(profile, key, steps)
 	# A door an old answer closed (Doors): its scene instead of this one.
 	var door := Doors.swap(profile, key)
 	if not door.is_empty():
@@ -2147,7 +2152,7 @@ func _on_operation_finished(op: OperationTask) -> void:
 	var trust := {"won": 4, "struggled": 1, "failed": -3}
 	profile.change_trust(lead, int(trust[op.outcome]), story.runner.start_trust(lead))
 	if op.decisions_wrong == 0 and str(op.setup.get("anaesthetist", "khan")) == "khan" \
-			and ("pressure" in op.happened or "reaction" in op.happened):
+			and ("pressure" in op.happened or "reaction" in op.happened or "airway" in op.happened):
 		profile.change_trust("khan", 3, story.runner.start_trust("khan"))
 	if story.runner.start_trust(patient) >= 0:
 		profile.change_trust(patient, {"won": 5, "struggled": 1, "failed": -2}[op.outcome], story.runner.start_trust(patient))

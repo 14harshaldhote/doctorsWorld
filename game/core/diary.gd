@@ -118,6 +118,8 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 	_add(lines, Goals.diary_line(profile, day))
 	# A story grown from the record, the day it ends (1.33.0).
 	_add(lines, Echoes.diary_line(profile, day))
+	# The morning after a walk-in's operation (1.33.0).
+	_add(lines, Bedside.diary_line(profile, day))
 	# What there was to lose (1.30.0): a mark a wrong call left, a story
 	# from the Stakes, the board's vote.
 	for line: String in [Marks.diary_line(profile, day), Stakes.diary_line(profile, day), vote_line(profile, day)]:

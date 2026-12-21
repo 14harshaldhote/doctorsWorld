@@ -122,6 +122,14 @@ func _chief_runs(quality: String) -> void:
 			_play_theatre(quality, "", {"procedure": entry["procedure"], "difficulty": level, "lead": "iyer",
 				"scrub_nurse": "neha", "anaesthetist": "khan", "casebook": ChiefDays.casebook_setup(id, true)}, 5)
 			await process_frame
+		# A walk-in's own complications (1.33.0), each made to happen.
+		for extra: String in ChiefDays.extra_pool(id):
+			var setup := {"procedure": entry["procedure"], "difficulty": "hard", "casebook": ChiefDays.casebook_setup(id),
+				"lead": team[0], "scrub_nurse": team[1], "anaesthetist": team[2], "complication": extra}
+			for key: String in entry.get("op_flags", {}):
+				setup[key] = true
+			_play_theatre(quality, "", setup, 3)
+			await process_frame
 	for level: String in OperationTask.DIFFICULTIES:
 		for with_seed in [1, 2, 3, 4, 5, 6, 7, 8]:
 			_play_rota("chief_rota", level, with_seed, quality)
