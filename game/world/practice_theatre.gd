@@ -67,7 +67,10 @@ func _open_view(task: OperationTask) -> OperationView:
 
 func _make_operation() -> OperationTask:
 	var with_seed := next_seed if next_seed >= 0 else randi() % 100000
-	return OperationTask.new(with_seed, {"scrub": 100, "called": profile.called(), "casebook": patient(profile)}.merged(operation_setup, true))
+	var made := OperationTask.new(with_seed, {"scrub": 100, "called": profile.called(), "casebook": patient(profile)}.merged(operation_setup, true))
+	# So that what the surgeon says at the end is noted, and not said again.
+	made.profile = profile
+	return made
 
 
 func _board_text() -> String:

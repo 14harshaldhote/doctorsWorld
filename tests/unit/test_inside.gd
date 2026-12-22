@@ -545,12 +545,19 @@ func test_practice_counts_for_nothing() -> void:
 func test_the_dummys_jokes_come_once() -> void:
 	var real := _doctor()
 	var heard := []
-	for round in 6:
-		var op := OperationTask.new(1, {"casebook": PracticeTheatre.patient(real)})
-		op.profile = real
-		heard.append(op.told((op.procedure["end_lines"] as Dictionary)["won"]))
-	expect(heard[0] != heard[1] and heard[1] != heard[2] and heard[0] != heard[2])
-	expect_equal(heard[5], "Clean. Go home.", "short once the jokes run out")
+	# Three evenings, two operations in each.
+	for evening in 3:
+		real.day = 4 + evening
+		var theatre := PracticeTheatre.new(real)
+		theatre.operation_setup = {"complication": "none"}
+		add_node(theatre)
+		theatre.set_process(false)
+		for again in 2:
+			heard.append(theatre.operation.told((theatre.operation.procedure["end_lines"] as Dictionary)["won"]))
+			theatre._on_retry()
+		theatre.free()
+	expect(heard[0] != heard[1] and heard[1] != heard[2] and heard[0] != heard[2], str(heard))
+	expect_equal(heard.slice(3), ["Clean. Go home.", "Clean. Go home.", "Clean. Go home."], "short once the jokes run out")
 
 
 func test_the_first_screen_opens_practice() -> void:
