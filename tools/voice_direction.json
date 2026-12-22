@@ -4317,6 +4317,9 @@
 "He said okay, bro. So either we're friends now or I'm fired. Unclear.": {
 "style": "mock"
 },
+"He said okay. Now what do I actually want from him? He can't read my mind. He can barely read the clock.": {
+"style": "soft"
+},
 "He sat his exam a week after the operation and failed one paper. He's re-sitting it. The sweets are still good, though.": {
 "style": "dry"
 },
@@ -4348,6 +4351,9 @@
 "style": "lively"
 },
 "He sent it back stapled twice. We're at war, Chief. A very small, very stationery war.": {
+"style": "mock"
+},
+"He started calling the canteen the food court. Hurry.": {
 "style": "mock"
 },
 "He stays. He's useless, but he stays.": {
@@ -4504,14 +4510,8 @@
 "He's printed your photo on the office colour printer. His boss thinks it's a wanted poster.": {
 "style": "mock"
 },
-"He's said okay. Now what do I actually want from him? He can't read my mind. He can barely read the clock.": {
-"style": "soft"
-},
 "He's snoring. Snoring means something's in the way. What gets in the way when you're flat on your back?": {
 "style": "soft"
-},
-"He's started calling the canteen the food court. Hurry.": {
-"style": "mock"
 },
 "He's still angry. He just has better manners in the morning.": {
 "style": "dry"
