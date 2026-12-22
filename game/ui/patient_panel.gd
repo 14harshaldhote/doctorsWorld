@@ -106,6 +106,14 @@ func _ready() -> void:
 		UiKit.respond_to_press(button)
 	at_bedside(_at_bed)
 	refresh()
+	# At the bedside the card is filled in before anybody opens it, and words
+	# that have no width yet are very tall: back to the edges once they do.
+	var top := sheet.offset_top
+	var bottom := sheet.offset_bottom
+	sheet.minimum_size_changed.connect(func() -> void:
+		if sheet.size.y > size.y:
+			sheet.offset_top = top
+			sheet.offset_bottom = bottom)
 	UiKit.slide_in(sheet, Vector2(UiKit.px(60), 0), 0.24)
 
 

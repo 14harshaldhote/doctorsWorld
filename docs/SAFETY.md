@@ -2,8 +2,9 @@
 
 What can go wrong for a real person playing Doctors World, what the game does
 about it, and what it can't do. Written with 1.35.0, when the operating
-theatre started standing on people's own floors, and again with 1.36.0, when
-it started noticing what else is there and went outdoors.
+theatre started standing on people's own floors, again with 1.36.0, when it
+started noticing what else is there and went outdoors, and with 1.37.0, when
+casualty's patients followed.
 
 The guidance followed: Google's advice for AR apps
 ([Keep the user safe](https://developers.google.com/ar/design/user/safety-comfort))
@@ -25,6 +26,8 @@ and Apple's Human Interface Guidelines on augmented reality.
 | Walking backwards | A word after half a metre, a stop after a bit over one. Nothing in the operation needs a step back. |
 | Climbing on something for a better view | Phone higher than 2.05 metres: stop, and no carrying on until it's down. |
 | Walking down a step | Phone 45 cm lower than at the start while walking: stop. |
+| Kneeling for CPR | Somebody whose heart stops lies where the bed stood, on floor already known to be clear. Kneeling is asked for, slowly, and never needed: everything works standing. Compressions are a finger on the screen, so nobody leans on a phone or on the floor. The stops for walls, people and speed stay on, and wait in front of everything else. |
+| Sitting down on somebody who isn't there | A relative takes a real seat only when the player isn't by it, and gets up when they come near. |
 | A dark room | Under 60 lux for three seconds: "Put a light on before you take a step." |
 | Hurrying because a clock is running | In a real room every clock in the operation waits while the player is away from the table, and nobody hands the tool over for being slow. |
 | The phone losing its place, so the theatre drifts | The theatre goes away and the operation waits until the phone finds the floor again. |
@@ -52,7 +55,7 @@ outside, seated or no camera.
 The stops are in `game/world/room_guard.gd`, what is known about the room in
 `room_map.gd`, people and animals in `room_people.gd`, the words in
 `story/inside.json` under "safety", and the tests in
-`tests/unit/test_inside.gd` and `tests/unit/test_real_room.gd`.
+`tests/unit/test_inside.gd`, `test_real_room.gd` and `test_cubicle.gd`.
 
 ## Tried on real walks
 
@@ -81,7 +84,8 @@ play them again.
   that is written over and then deleted. People and pets are found on the
   phone itself, as a place in the picture and nothing more: not who they are,
   how old they are or how they look. The room's shape, its light and the
-  phone's movement are used on the spot and never kept.
+  phone's movement are used on the spot and never kept. That goes for the
+  sofa and the walls as well.
 - **Learning the wrong thing.** The Safety page says it's a game and not
   medical training, and gives the emergency number. The acknowledgements
   say to see a real doctor.

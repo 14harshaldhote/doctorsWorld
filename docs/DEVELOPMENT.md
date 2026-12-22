@@ -1864,6 +1864,40 @@ newer phone, so every phone plays the same game. All of it comes through
   place on the floor, and which of them are near.
 - **`DroppedTool`** (`game/physics/dropped_tool.gd`) falls onto that floor.
 
+### Casualty's patients at the bedside (1.37.0)
+
+`Ward.step_to_bedside()` makes an `InsideCubicle` (`ward.bedside`) and
+`leave_bedside()` frees it. The medicine stays the ward's: every question,
+examination and test goes through the same calls as the patient's card, for
+the same minutes, and the card itself is the chart on the bed.
+
+- **`InsideCubicle`** (`game/world/inside_cubicle.gd`) is the bed's own space:
+  the head at -x, the doctor at +z. It shares `InsideView`, `RoomGuard` and
+  `RoomKeeper` with the theatre. In a real room only layer `LAYER` is drawn,
+  so the ward's own patient is lent to it (`_mark_mine`), tucked in to the
+  waist and given back (`_give_back`) when the bed moves on.
+- **`CubicleSet`** is what stands there (bed, blanket, monitor, trolley, the
+  camp's canopy and banner), **`CubicleBar`** the signs, lists and name.
+- **Walls.** `FloorFit.head` says where the bed's head is; places with it to
+  one of `RoomMap.walls()` are tried first and win unless they are taken or
+  far from where the phone points.
+- **Seats.** `RoomMap.seats()` finds level things 33 to 58 cm up. A relative
+  walks round the bed to the nearest and gives it back to its owner.
+- **Light.** `RoomLight` borrows the scene's lamps and sky and moves them with
+  the phone's lux and kelvin. It must be given back (`give_back`) whenever the
+  usual shot returns.
+- **Sound.** `Sfx.play_at()` plays from a place, `Speech.come_from()` turns the
+  voice bus towards an ear (never all the way).
+- **CPR.** When a heart stops, `_start_cpr()` calls `kneel()`: the bed's space
+  turns and moves so that the body lies where the bed stood, `CprSpot` draws
+  the arms from the phone's own shoulders (`arms_from`), and `CprView` carries
+  on as ever. Somebody already in the bed stays on it. `stand_up()` ends it.
+
+Each remark about the player's room is made once in a career (flags
+`bedside_KIND_N`). Checks: `tests/unit/test_cubicle.gd`, the `beds` part of
+`device_audit.gd` and `tools/cubicle_look.gd` (`room`, with `home`, `outside`
+or `floor`).
+
 ### Trying it on real walks
 
 `tools/walk_check.gd` plays real walks through all this and says how far the

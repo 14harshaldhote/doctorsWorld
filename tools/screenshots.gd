@@ -685,6 +685,7 @@ func _daily_shots() -> void:
 			model.update(0.05))
 	TableView.link_override = null
 	await _inside_shots()
+	await _bedside_shots()
 
 
 ## The operating theatre from the doctor's own eyes: at the table, at Tom's
@@ -733,6 +734,68 @@ func _inside_shots() -> void:
 			theatre.update(0.0))
 		TableView.link_override = null
 		RoomGuard.outside = false
+
+
+## A casualty patient at life size: in the drawn cubicle, on a pretend floor
+## at home, and somebody whose heart has stopped on that floor.
+func _bedside_shots() -> void:
+	for name_of: String in ["162i-at-the-bedside", "162j-bed-on-your-floor", "162k-cpr-on-your-floor"]:
+		if not _wanted(name_of):
+			continue
+		var phone := FakeTableLink.new()
+		phone.said = "unsupported" if name_of == "162i-at-the-bedside" else "seeing"
+		phone.flat = Rect2(-6, -6, 12, 12)
+		phone.walls = [[Vector2(-2.0, -3.0), Vector2(-2.0, 3.0)]]
+		TableView.link_override = phone
+		RoomGuard.agreed = true
+		RoomGuard.outside = false
+		GameSettings.current.bedside = false
+		var ward := Ward.new(sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
+		await _shot(name_of, ward, func() -> void:
+			ward.set_process(false)
+			_into_casualty(ward)
+			var seen := ward.shift.make_patient("renal_colic")
+			var other := ward.shift.make_patient("heart_attack")
+			for one: ShiftPatient in [seen, other]:
+				one.age = 52
+				one.worsens = 0.0
+				ward.shift.patients.append(one)
+			ward.see_patient(seen)
+			for frame in 900:
+				if ward.panel != null:
+					break
+				ward.update(1.0 / 30.0)
+			ward.step_to_bedside()
+			var inside := ward.bedside
+			phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
+			for frame in 120:
+				phone.take(false)
+				ward.update(1.0 / 30.0)
+			if name_of != "162i-at-the-bedside":
+				inside.view.put_down()
+				var turned := Basis(Vector3.UP, inside.view.facing)
+				phone.hold_at(inside.view.anchor + turned * Vector3(0.6, 1.6, 1.6), inside.view.anchor + turned * Vector3(-0.2, 0.75, 0), true)
+			for frame in 150:
+				ward.update(1.0 / 30.0)
+			if name_of == "162k-cpr-on-your-floor":
+				var events: Array[Dictionary] = []
+				ward.shift._arrest(other, false, "nobody", events)
+				ward._on_shift_event(events[0])
+				for frame in 150:
+					phone.take(false)
+					ward.update(1.0 / 30.0)
+				var turned := Basis(Vector3.UP, inside.view.facing)
+				var chest := inside.view.anchor + turned * (inside.global_transform.affine_inverse() * ward.cpr_spot.global_position)
+				phone.hold_at(chest + turned * Vector3(0, 0.95, 0.62), chest + turned * Vector3(-0.12, 0, 0), true)
+				for frame in 60:
+					ward.update(1.0 / 30.0)
+			ward._toasts.clear()
+			ward.hud.hide_toast()
+			await process_frame
+			ward.update(0.0))
+		TableView.link_override = null
+	RoomGuard.agreed = false
+	GameSettings.current.bedside = false
 
 
 ## The cold open before convocation, the head-injury case in play, the
@@ -1687,7 +1750,9 @@ func _shot(shot_name: String, node: Node, prepare: Callable = Callable()) -> voi
 	for found in node.find_children("*", "AvatarRig", true, false):
 		var rig := found as AvatarRig
 		rig.blink_every = 0.0
-		rig.settle()
+		# A limp body lies the way it fell.
+		if rig.ragdoll == null:
+			rig.settle()
 	await process_frame
 	var path := _out.path_join("%s-%s.png" % [_prefix, shot_name])
 	root.get_viewport().get_texture().get_image().save_png(path)

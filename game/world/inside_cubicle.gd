@@ -180,6 +180,7 @@ func open() -> void:
 
 
 func shut() -> void:
+	stand_up()
 	Speech.come_from(0.0, true)
 	keeper.sunlight(false)
 	keeper.put_away()
@@ -492,11 +493,20 @@ func _tuck_in(rig: AvatarRig, yes: bool) -> void:
 	for part in hips.get_children():
 		if part is Node3D and part != rig.joint("Torso"):
 			(part as Node3D).visible = not yes
-	# The hands are under it too, and a watch is thicker than a blanket.
-	if rig.joint("Watch") != null:
-		rig.joint("Watch").visible = not yes
+	var edge := to_local(hips.global_position).x - WAIST * hips.global_basis.get_scale().y
+	# So are the arms, as far as they reach down there: elbows, knuckles and
+	# watches are thicker than a blanket.
+	for side: String in ["L", "R"]:
+		var elbow := rig.joint("Elbow" + side)
+		if elbow == null:
+			continue
+		var hand := to_local(elbow.global_transform * Vector3(0, -0.31, 0)).x
+		var over := not yes or hand < edge
+		for part in elbow.get_children():
+			if part is Node3D:
+				(part as Node3D).visible = over or ((part as Node3D).position.y > -0.2 and to_local(elbow.global_position).x < edge - 0.12)
 	if yes:
-		stage.pull_up(to_local(hips.global_position).x - WAIST * hips.global_basis.get_scale().y)
+		stage.pull_up(edge)
 
 
 ## The one before goes back to being the ward's: the bed has moved on.

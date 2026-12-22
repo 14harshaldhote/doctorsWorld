@@ -667,6 +667,30 @@ much of your life to give it.
 - No camera, no space, or a Mac? The same theatre comes with its own walls.
   Same team, same trolley, same rules about the scalpel.
 
+### The patients, up close
+
+- Open somebody's card in casualty and press At the bedside. Now you're
+  standing there. They're life size, they're lying down, and they'd like to
+  know what took two hours.
+- On an iPhone or iPad the bed stands on your own floor, with its head to
+  your own wall, the way beds have stood in every ward ever built. Talk to
+  them at the head. Lean over their chest to listen. The tests are on a
+  trolley at the foot, and the notes are on the clipboard, in your
+  handwriting, sorry.
+- Whoever came along finds your sofa and sits on it. Come over and they give
+  it back, which is how you know it's a game.
+- The light is your room's. Switch the lamp off and you're on nights. Put
+  headphones on and the monitor beeps from where the monitor is, and the
+  complaining comes from where the patient is.
+- Sometimes a heart stops in the waiting area. Then they're on your floor,
+  and you're kneeling next to them, counting. You can stay standing if your
+  knees have done their own night shifts.
+- Outdoors it's a free health camp: one bed, one canopy, one queue. The word
+  "free" is doing a lot of work in that queue.
+- Finished with one? "Who's next?" There is always a next.
+- No camera, or a Mac? The bed brings its own cubicle. Same patients, same
+  complaints.
+
 ### Your own safety, for once
 
 - The patient is made up. Your furniture isn't. Before the camera comes on,
