@@ -542,6 +542,25 @@ much of your life to give it.
   days. A door in the basement has no number. Nobody will explain any of it.
   You can work it out.
 
+### The phone talks back
+
+- Ward 4 has a group chat. It argues about whatever happened today, and
+  every few days it runs a poll: the night shift's official biscuit, what to
+  call the balcony pigeon, the best place in the hospital to cry. Your vote
+  counts, and the result happens.
+- Riverside Confessions, the gossip page, posts anonymous confessions about
+  the hospital. Every third one is a clue. Work out who is writing them and
+  you may get to say so to their face.
+- People reply to what you said. Days later, sometimes. With receipts.
+- An unknown number texts now and then. It goes quiet for one week in
+  particular. That's a clue too.
+- Mum calls. If you don't pick up, she texts, and the texts get longer.
+- At 2 AM, sometimes, it's Zoya. She can't sleep. Neither, now, can you.
+- Scrolling in bed is a trap with a real feed: one more post is fifteen more
+  minutes, and theatre at eight remembers every one of them.
+- Invitations arrive in the afternoon. Not turning up is an answer, and
+  people take it as one.
+
 ### Things that fall over
 
 - Code blue. From Day 6, somebody in casualty stops breathing while you're
