@@ -487,6 +487,34 @@ much of your life to give it.
   the wall, the patients who came back with sweets, and every name the
   ward has called you behind your back.
 
+### People who remember
+
+- The corridor talks. Walk past people and they bring up what you actually
+  did: the code you ran on Tuesday, the relatives you made Priya tell, the
+  night you left at nine and somebody else stayed. Help someone and they say
+  so. Refuse them and they also say so, in front of others.
+- Trust opens doors. A colleague who likes you texts a warning before the
+  crisis lands, covers when you're late, steps in at a code. One who doesn't
+  gives you a handover so short it counts as a threat.
+- Thirty moments that come when your record calls for them (the first name
+  on the wall, three deaths in one shift, the day you fall over and Tom
+  draws a chalk outline round the spot), and forty-eight firsts, one a day
+  at most: a monkey stealing a stethoscope, a baby given your name (the
+  middle one), a patient turning a hundred and still complaining about the
+  food, Grace humming when she thinks nobody is on the ward yet.
+- Once a month Dr. Iyer sits you down for morbidity and mortality: your
+  worst case, out loud, in front of colleagues who are relieved it isn't
+  theirs.
+- Families write back. Weeks after a death or a save, a text arrives from
+  someone you'd half forgotten. They hadn't.
+- Some patients aren't telling the truth about how they got hurt. The ones
+  who were beaten, poisoned, or wrote a letter first. You can miss it. Most
+  doctors do.
+- Early on, Dr. Iyer hands you a sealed envelope and says to open it when
+  you're Chief. What's in it was written about you on Day 3.
+- Old answers close doors. Say the wrong thing as a junior and, years later,
+  a scene you'd have had simply happens somewhere else, without you.
+
 ### Things that fall over
 
 - Code blue. From Day 6, somebody in casualty stops breathing while you're
