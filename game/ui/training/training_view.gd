@@ -42,6 +42,7 @@ var fact := ""
 var share_text := ""
 
 var _header: PanelContainer
+var _header_kicker: Label
 var _title: Label
 var _instruction: Label
 var _progress_fill: ColorRect
@@ -211,6 +212,19 @@ func _hide_controls() -> void:
 	pass
 
 
+## True when the trainer's words are shown somewhere other than the coach
+## box (beside whoever says them, in theatre).
+func _speaks_elsewhere() -> bool:
+	return false
+
+
+## The line being said now: who (a cast id) and their name, the whole text,
+## how many letters show so far, and whether it is over.
+func spoken_line() -> Dictionary:
+	return {"who": voice_id(), "name": speaker_override if not speaker_override.is_empty() else _trainer_name(),
+		"text": _shown_coach, "letters": int(_typed), "done": _typed >= _shown_coach.length() and not _coach_voice.speaking}
+
+
 ## A card of notes under the header (the exam and history views), or null.
 func _side_card() -> Control:
 	return null
@@ -332,7 +346,8 @@ func _build_header() -> void:
 	add_child(_header)
 	var column := UiKit.vbox(5)
 	_header.add_child(column)
-	column.add_child(UiKit.kicker(kicker_override if not kicker_override.is_empty() else _kicker_text()))
+	_header_kicker = UiKit.kicker(kicker_override if not kicker_override.is_empty() else _kicker_text())
+	column.add_child(_header_kicker)
 	_title = UiKit.label(task.title() if task != null else "", 17, UiKit.TEXT, UiKit.heading_font())
 	column.add_child(_title)
 	_instruction = UiKit.label("", 13, Color("#DCEDEA"), UiKit.heavy_font())
@@ -416,7 +431,7 @@ func _refresh() -> void:
 	# then steps aside (the notes already hold what was found).
 	var card := _side_card()
 	var crowded := card != null and card.visible and card.position.y + card.size.y > _coach_box.position.y - UiKit.px(6)
-	_coach_box.visible = not _shown_coach.is_empty() and not result_open() and not crowded
+	_coach_box.visible = not _shown_coach.is_empty() and not result_open() and not crowded and not _speaks_elsewhere()
 
 
 ## Who reads the coach line aloud: the trainer, or the patient speaking.

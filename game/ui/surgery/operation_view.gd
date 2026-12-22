@@ -31,6 +31,14 @@ var _hint_card: PanelContainer
 var _hint_text: Label
 var _hint_button: Button
 var _hiss_in := 0.0
+## The doctor's own eyes on the operation, while they stand in it (1.35.0).
+var inside: InsideTheatre
+var _step: Button
+var _ways: HBoxContainer
+## True in the practice theatre: it can be left, and done again.
+var practice := false
+var _delta := 0.0
+var _asked_in := false
 
 
 func _init(for_task: TrainingTask = null, in_lab: Node = null, for_profile: PlayerProfile = null) -> void:
@@ -106,7 +114,132 @@ func _build() -> void:
 	_tie.pressed.connect(tie_off)
 	add_child(_tie)
 	_build_hint()
+	_build_step()
 	_sync()
+
+
+## Between the header and the monitor: step into the theatre at life size,
+## or back out to the usual view. The choice is remembered. A practice
+## operation can also be left from here.
+func _build_step() -> void:
+	_ways = UiKit.hbox(8)
+	_ways.name = "Ways"
+	_ways.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ways.anchor_left = 1.0
+	_ways.anchor_right = 1.0
+	_ways.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_ways.offset_right = -UiKit.px(20 + MONITOR_SIZE.x)
+	_ways.offset_top = UiKit.px(12)
+	add_child(_ways)
+	_step = UiKit.chip("Step in", false, 40)
+	_step.name = "StepIn"
+	_step.pressed.connect(toggle_inside)
+	if practice:
+		var out := UiKit.chip("Leave", false, 40)
+		out.name = "LeavePractice"
+		out.toggle_mode = false
+		out.pressed.connect(func() -> void: leave_pressed.emit())
+		_ways.add_child(out)
+	_ways.add_child(_step)
+
+
+## Stands the doctor in the theatre, or takes them back out.
+func toggle_inside() -> void:
+	if inside == null:
+		step_in()
+	else:
+		step_out()
+	GameSettings.current.inside = inside != null
+	if not SettingsPanel.save_path.is_empty():
+		GameSettings.current.save_to(SettingsPanel.save_path)
+
+
+func step_in() -> void:
+	if inside != null or station() == null or not (lab is Node3D):
+		return
+	inside = InsideTheatre.new(self)
+	inside.open()
+	(station() as OperatingTable).show_hands(false)
+	_lay_out()
+
+
+func step_out() -> void:
+	if inside == null:
+		return
+	inside.shut()
+	inside = null
+	(station() as OperatingTable).show_hands(true)
+	_lay_out()
+
+
+## What moves or hides while the doctor stands in the theatre: the monitor
+## is on the machine, and the words are beside whoever says them.
+func _lay_out() -> void:
+	var within := inside != null
+	monitor.visible = not within
+	UiKit.set_chip(_step, within)
+	_step.text = "Step out" if within else "Step in"
+	_meters.offset_top = UiKit.px(12 if within else 18 + MONITOR_SIZE.y)
+	_meters.reset_size()
+	# Standing there, only what to do next stays on the glass, and the way
+	# out goes to the corner, off everybody's faces.
+	_header_kicker.visible = not within
+	_title.visible = not within
+	_header.reset_size()
+	_ways.offset_right = _meters.offset_right if within else -UiKit.px(20 + MONITOR_SIZE.x)
+	_ways.offset_top = _meters.offset_top + _meters.get_combined_minimum_size().y + UiKit.px(6) if within else UiKit.px(12)
+	_ways.reset_size()
+	if not within:
+		for part: Control in [_header, _meters, _ways]:
+			part.visible = true
+
+
+func _exit_tree() -> void:
+	super()
+	step_out()
+
+
+## While the floor is looked for, the operation and its screen wait.
+func tick(delta: float) -> void:
+	_delta = delta
+	if not _asked_in:
+		_asked_in = true
+		if GameSettings.current.inside:
+			step_in()
+	if inside == null or not inside.waits():
+		super(delta)
+	if inside == null or _ways == null:
+		return
+	inside.tick(delta)
+	var waiting := inside.waits()
+	if waiting:
+		for part: Control in [_header, _meters, _choices, _hint_card, _hold, _tie, _coach_box]:
+			part.visible = false
+	elif not result_open():
+		_header.visible = true
+		_header.reset_size()
+
+
+## The scene hands its camera over last thing every frame.
+func hold_camera(camera: FitCamera, environment: Environment, sky: Color) -> void:
+	if inside == null or environment == null:
+		return
+	inside.view.hold(camera, environment, sky)
+	inside.after_camera(_delta)
+
+
+## The parts of the screen that are taken, which nothing hung on a place in
+## the theatre may cover.
+func taken() -> Array[Rect2]:
+	var found: Array[Rect2] = []
+	for part: Control in [_header, _meters, _choices, _hint_card, _hold, _tie, _ways]:
+		if part.is_visible_in_tree():
+			found.append(part.get_global_rect())
+	return found
+
+
+func _speaks_elsewhere() -> bool:
+	return inside != null
 
 
 ## Under the header: the hint itself on an easy case, or a button that asks
@@ -270,9 +403,16 @@ const TAP_SLOP := 24.0
 var _pressed_at := Vector2.ZERO
 
 
+func world_drag(relative: Vector2) -> void:
+	if inside != null:
+		inside.drag(relative)
+
+
 func world_press(screen_point: Vector2) -> void:
 	var op := _op()
 	_pressed_at = screen_point
+	if inside != null and inside.press(screen_point):
+		return
 	if op.phase != "act":
 		return
 	match op.action:
@@ -350,6 +490,8 @@ func _suck_at(op: OperationTask, spot: Vector2) -> void:
 
 func world_tap(screen_point: Vector2) -> void:
 	var op := _op()
+	if inside != null and inside.tap(screen_point):
+		return
 	if op.phase == "act" and op.action == "stitch":
 		var spot: Variant = _skin_at(screen_point)
 		if spot != null:
@@ -446,8 +588,11 @@ func _sync() -> void:
 		_shown_call = call_key
 		ring.clear_marks()
 	var open := not result_open() and not op.finished
-	ring.visible = open and op.phase == "call"
-	_hold.visible = open and op.phase == "act" and op.action in ["hold", "fill"]
+	# In the theatre itself the instruments are on the trolley, and hands only
+	# work where they can reach.
+	var near := inside == null or inside.at_the_table()
+	ring.visible = open and op.phase == "call" and inside == null
+	_hold.visible = open and near and op.phase == "act" and op.action in ["hold", "fill"]
 	if op.action == "fill":
 		_hold.text = "%s · %d" % [op.hold_label(), int(op.fill_level)]
 		_hold_fill.anchor_right = clampf(op.fill_level / OperationTask.FILL_MAX, 0.0, 1.0)
@@ -458,7 +603,7 @@ func _sync() -> void:
 		_hold.text = op.hold_label()
 		_hold_fill.anchor_right = clampf(op.hold_time / op.hold_needed(), 0.0, 1.0)
 		_hold_fill.color = Color(1, 1, 1, 0.35)
-	_tie.visible = open and op.phase == "act" and op.action == "stitch" and not op.stitches.is_empty()
+	_tie.visible = open and near and op.phase == "act" and op.action == "stitch" and not op.stitches.is_empty()
 	_sync_choices(op, open)
 	_sync_hint(op, open)
 
@@ -618,6 +763,11 @@ func show_result(reward: String) -> void:
 	var buttons := UiKit.hbox(10)
 	buttons.alignment = BoxContainer.ALIGNMENT_END
 	column.add_child(buttons)
+	if practice:
+		var again := UiKit.ghost_button("Operate again", 42, 15)
+		again.name = "TryAgain"
+		again.pressed.connect(func() -> void: retry_pressed.emit())
+		buttons.add_child(again)
 	var done := UiKit.primary_button(done_text, 42, 16)
 	done.name = "Done"
 	done.pressed.connect(func() -> void: done_pressed.emit())
@@ -627,5 +777,6 @@ func show_result(reward: String) -> void:
 	_leave.visible = false
 	monitor.visible = false
 	_meters.visible = false
+	_ways.visible = false
 	_hide_controls()
 	_refresh()

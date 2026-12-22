@@ -280,7 +280,7 @@
 		{"say": "mate", "text": "I'll be fine. Goa's beautiful this time of year. Everybody says so.", "mood": "tired", "gesture": "wave"}
 	],
 	"ah_overdose": [
-		{"say": "priya", "text": "Found in a lodge by the bus stand. Thirty paracetamol, and half a strip of sleeping tablets. The lodge owner called it in.", "mood": "worried", "gesture": "explain"},
+		{"say": "priya", "text": "Found in a lodge by the bus stand. Tablets. The lodge owner heard a phone ring too long, and called it in.", "mood": "worried", "gesture": "explain"},
 		{"say": "priya", "text": "It's {mate}. {Mate_he} never got on the bus home. {Mate_he} checked into the lodge instead.", "mood": "worried"},
 		{"say": "mate", "text": "Sorry. Sorry about the paperwork.", "mood": "tired"},
 		{"about": "mate", "choose": [

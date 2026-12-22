@@ -9,11 +9,13 @@ uniform vec2 across = vec2(1.0, 0.0);
 uniform vec2 down = vec2(0.0, 1.0);
 uniform vec2 corner = vec2(0.0, 0.0);
 uniform bool ready = false;
+// How much of the picture shows: less than all of it only over the scene.
+uniform float show : hint_range(0.0, 1.0) = 1.0;
 
 void fragment() {
 	vec2 at = across * UV.x + down * UV.y + corner;
 	float bright = texture(luma, at).r;
 	vec2 tint = texture(chroma, at).rg - vec2(0.5);
 	vec3 seen = vec3(bright + 1.402 * tint.g, bright - 0.3441 * tint.r - 0.7141 * tint.g, bright + 1.772 * tint.r);
-	COLOR = vec4(ready ? clamp(seen, 0.0, 1.0) : vec3(0.05, 0.08, 0.09), 1.0);
+	COLOR = vec4(ready ? clamp(seen, 0.0, 1.0) : vec3(0.05, 0.08, 0.09), show);
 }

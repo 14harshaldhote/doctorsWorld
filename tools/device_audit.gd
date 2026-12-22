@@ -76,7 +76,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,table,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,table,inside,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -110,6 +110,9 @@ func _run() -> void:
 			await _faints()
 		if "table" in parts:
 			await _table()
+		if "inside" in parts:
+			await _inside()
+			await _safety_page()
 		if "days" in parts:
 			await _days(days)
 		for error: String in _errors.take():
@@ -739,6 +742,120 @@ func _table() -> void:
 			_note(_where, "Back inside didn't go back inside")
 		_audit()
 		await _drop(ward)
+
+
+# --- The operating theatre from the inside (1.35.0) ----------------------------------
+
+## The practice theatre from the first screen, played by real touches to its
+## score card, twice in a row: in the drawn theatre, and on a pretend real
+## floor with every card that can stop a player there.
+func _inside() -> void:
+	for with_phone: bool in [false, true]:
+		_where = "inside the theatre, %s" % ("a real floor" if with_phone else "drawn")
+		var phone: FakeTableLink = FakeTableLink.new() if with_phone else null
+		if with_phone:
+			phone.flat = Rect2(-6, -6, 12, 12)
+			phone.said = "seeing"
+			RoomGuard.agreed = false
+		TableView.link_override = phone
+		var doctor := PlayerProfile.new()
+		doctor.name = "Kiran Rao"
+		doctor.opening_seen = true
+		var theatre := PracticeTheatre.new(doctor)
+		root.add_child(theatre)
+		await _settle()
+		await _theatre_for(theatre, 1.0)
+		_audit()
+		if with_phone:
+			await _own_room(theatre, phone)
+		for again in 2:
+			var finished := false
+			for frame in int(500.0 * 30.0):
+				if theatre.view.result_open():
+					finished = true
+					break
+				if with_phone:
+					phone.follow((theatre.view as OperationView).inside, theatre.operation, false)
+					theatre.update(0.0)
+				_bot.step(theatre.view, 1.0 / 30.0)
+				theatre.update(1.0 / 30.0)
+				if frame % 15 == 14:
+					await process_frame
+					if _bot._last_down == Vector2.ZERO:
+						_audit()
+			await _settle()
+			_audit()
+			if not finished:
+				_note(_where, "the operation never finished")
+				break
+			if again == 0:
+				await _press_real(theatre.view, "TryAgain")
+				await _theatre_for(theatre, 1.0)
+				if theatre.view.result_open():
+					_note(_where, "Operate again didn't")
+		var left := [false]
+		theatre.day_finished.connect(func() -> void: left[0] = true)
+		await _press_real(theatre.view, "Done")
+		if not left[0]:
+			_note(_where, "Done didn't leave the practice theatre")
+		TableView.link_override = null
+		await _drop(theatre)
+
+
+## What the player is asked about their own room, and each reason to stop.
+func _own_room(theatre: Theatre, phone: FakeTableLink) -> void:
+	var inside := (theatre.view as OperationView).inside
+	if inside.card == null:
+		_note(_where, "nobody asked if the floor is clear")
+		return
+	await _press_real(inside.card, "Clear")
+	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
+	await _theatre_for(theatre, 0.5)
+	_audit()
+	await _real_tap(root.get_visible_rect().size / 2.0)
+	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 1.1, -0.2), false)
+	await _theatre_for(theatre, 1.0)
+	if inside.view.looking():
+		_note(_where, "a tap didn't put the theatre down")
+	for why: String in InsideTheatre.data()["safety"]["stops"]:
+		_where = "inside the theatre, stopped (%s)" % why
+		inside.view.guard.stopped = why
+		await _theatre_for(theatre, 0.5)
+		_audit()
+		await _press_real(inside.card, "CarryOn")
+		await _theatre_for(theatre, 0.5)
+		if inside.waits():
+			_note(_where, "Carry on didn't carry on")
+	_where = "inside the theatre, a real floor"
+
+
+func _theatre_for(theatre: Theatre, seconds: float) -> void:
+	for frame in int(seconds * 30.0):
+		theatre.update(1.0 / 30.0)
+		if frame % 10 == 0:
+			await process_frame
+
+
+## Settings, About, Safety: opened, read to the end and closed, by touch.
+func _safety_page() -> void:
+	_where = "the safety page"
+	var panel := SettingsPanel.new()
+	root.add_child(panel)
+	await _settle()
+	await panel.show_about()
+	await _settle()
+	_audit()
+	await _press_real(panel.about_row, "Safety")
+	await _settle()
+	if panel.reader == null:
+		_note(_where, "the Safety button didn't open it")
+	else:
+		_audit(panel.reader)
+		await _real_tap(panel.reader.done_button.get_global_rect().get_center())
+		await _settle()
+		if panel.reader != null:
+			_note(_where, "Done didn't close it")
+	await _drop(panel)
 
 
 ## Lets a ward run, with a real frame now and then.

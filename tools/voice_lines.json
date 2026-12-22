@@ -2948,6 +2948,10 @@
 		"who": "iyer"
 	},
 	{
+		"text": "Clean. The dummy can't thank you, so I will. Once.",
+		"who": "iyer"
+	},
+	{
 		"text": "Clean. The interns are taking notes. One of them drew a heart next to your name. I've confiscated it.",
 		"who": "iyer"
 	},
@@ -3141,6 +3145,10 @@
 	},
 	{
 		"text": "Done, not pretty. Better the dummy sees your bad day than Mrs. Somebody from bed four.",
+		"who": "iyer"
+	},
+	{
+		"text": "Done, with wobbles. Wobble here, so you don't wobble there.",
 		"who": "iyer"
 	},
 	{
@@ -4262,6 +4270,10 @@
 	{
 		"text": "Not there. Where it's spurting!",
 		"who": "iyer"
+	},
+	{
+		"who": "iyer",
+		"text": "Nothing in there but the dummy. The count was right."
 	},
 	{
 		"text": "Nothing left inside. Close it. Small, even stitches. She chops onions for a living.",
@@ -5489,6 +5501,10 @@
 	},
 	{
 		"text": "Yes. The oxygen is too low. Normal is 95% or more.",
+		"who": "iyer"
+	},
+	{
+		"text": "You asked before you touched. Good. The whole tray is yours today, and so are my eyes.",
 		"who": "iyer"
 	},
 	{
@@ -12617,6 +12633,14 @@
 	},
 	{
 		"text": "Thank you, Doctor. Patient: Shanta Kurup, sixty-four.",
+		"who": "tom"
+	},
+	{
+		"text": "Thank you, Doctor. Patient: the dummy. Rubber, all of it. Next of kin: the storeroom.",
+		"who": "tom"
+	},
+	{
+		"text": "That one's above your badge, Doctor. Ask first.",
 		"who": "tom"
 	},
 	{

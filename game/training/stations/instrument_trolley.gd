@@ -8,13 +8,18 @@ const SIZE := 1.6
 const SLOT := 0.15
 const TRAY_HEIGHT := 0.92
 
+## What is on the tray, from left to right: the eight that training teaches,
+## or an operation's own.
+var laid: Array = Instruments.ALL
 var _items := {}
 var _rings := {}
 var _flash := {}
 var _lift := {}
+var _ringed := ""
 
 
-func _init() -> void:
+func _init(for_tray: Array = Instruments.ALL) -> void:
+	laid = for_tray
 	id = "instruments"
 	name = "InstrumentTrolley"
 	spot = Vector3(0, 0, 0.85)
@@ -32,8 +37,8 @@ func _build() -> void:
 	table(trolley, Vector3(1.32, TRAY_HEIGHT - 0.02, 0.62), STEEL)
 	LowPoly.put(trolley, LowPoly.box(Vector3(1.3, 0.012, 0.6), DRAPE), Vector3(0, TRAY_HEIGHT - 0.01, 0))
 	LowPoly.put(trolley, LowPoly.box(Vector3(1.3, 0.2, 0.012), DRAPE.darkened(0.1)), Vector3(0, TRAY_HEIGHT - 0.11, 0.3))
-	for index in Instruments.ALL.size():
-		var instrument: String = Instruments.ALL[index]
+	for index in laid.size():
+		var instrument: String = laid[index]
 		var slot := LowPoly.joint(self, "Slot" + instrument.to_pascal_case(), Vector3(-SLOT * 3.5 + index * SLOT, TRAY_HEIGHT, -0.05))
 		var model := Instruments.make(instrument)
 		model.scale = Vector3.ONE * SIZE
@@ -56,14 +61,14 @@ func _build() -> void:
 
 ## The point on the tray that stands for an instrument, in the lab.
 func instrument_point(instrument: String) -> Vector3:
-	var index := Instruments.ALL.find(instrument)
+	var index := laid.find(instrument)
 	return at(Vector3(-SLOT * 3.5 + index * SLOT, TRAY_HEIGHT + 0.01, 0.02))
 
 
 ## The instrument drawn nearest a screen point, or "".
 func instrument_at(camera: Camera3D, screen_point: Vector2) -> String:
 	var points := {}
-	for instrument: String in Instruments.ALL:
+	for instrument: String in laid:
 		points[instrument] = instrument_point(instrument)
 	return nearest_on_screen(camera, screen_point, points, UiKit.px(40))
 
@@ -86,7 +91,7 @@ func show_task(task: TrainingTask, delta: float) -> void:
 	var tray := task as InstrumentTask
 	if tray == null:
 		return
-	for instrument: String in Instruments.ALL:
+	for instrument: String in laid:
 		var goal := 1.0 if tray.revealing and tray.handed == instrument else 0.0
 		var lift := move_toward(float(_lift.get(instrument, 0.0)), goal, delta * 4.0)
 		_lift[instrument] = lift
@@ -97,3 +102,23 @@ func show_task(task: TrainingTask, delta: float) -> void:
 		var left := float(_flash.get(instrument, 0.0)) - delta
 		_flash[instrument] = left
 		(_rings[instrument] as Node3D).visible = left > 0.0
+
+
+## Shows or hides an instrument (somebody is holding it).
+func show_item(instrument: String, there: bool) -> void:
+	if _items.has(instrument):
+		(_items[instrument] as Node3D).visible = there
+
+
+## Rings an instrument on the tray ("" for none): the one to pick, or a
+## wrong pick in red.
+func ring(instrument: String, colour: Color = UiKit.AMBER) -> void:
+	var wanted := instrument + colour.to_html()
+	if wanted == _ringed:
+		return
+	_ringed = wanted
+	for key: String in _rings:
+		var made := _rings[key] as MeshInstance3D
+		made.visible = key == instrument
+		if made.visible:
+			made.material_override = LowPoly.glow(colour, 1.2)

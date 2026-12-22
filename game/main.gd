@@ -125,7 +125,19 @@ func show_title() -> void:
 	save_notice = ""
 	title.new_career_pressed.connect(_on_new_career)
 	title.continue_pressed.connect(show_hospital)
+	title.practice_pressed.connect(show_practice)
 	_swap(title)
+
+
+## The practice theatre, for anybody, with or without a career. A career
+## keeps only what was said in it.
+func show_practice() -> void:
+	var practice := PracticeTheatre.new(profile if has_save else null)
+	if has_save:
+		practice.save_requested.connect(_save)
+	practice.menu_choice.connect(func(_choice: String) -> void: show_title())
+	practice.day_finished.connect(show_title)
+	_swap(practice)
 
 
 func _on_new_career() -> void:

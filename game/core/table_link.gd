@@ -47,6 +47,8 @@ var steady := false
 var spot: Variant = null
 ## How bright the room is, 1.0 for an ordinary one.
 var light := 1.0
+## The same as the phone measures it, in lux or near enough.
+var lux := 1000.0
 
 var _last := ""
 var _order := ""
@@ -114,7 +116,8 @@ func read(bytes: PackedByteArray) -> bool:
 		Vector2(bytes.decode_float(168), bytes.decode_float(172)),
 		Vector2(bytes.decode_float(176), bytes.decode_float(180)))
 	spot = _transform(bytes, 184).origin if bytes.decode_u32(28) == 1 else null
-	light = clampf(bytes.decode_float(248) / 1000.0, 0.2, 2.0)
+	lux = bytes.decode_float(248)
+	light = clampf(lux / 1000.0, 0.2, 2.0)
 	luma = _picture(luma, bytes.slice(HEADER, HEADER + bright), wide, high, Image.FORMAT_L8)
 	chroma = _picture(chroma, bytes.slice(HEADER + bright, HEADER + bright + coloured), colour_wide, colour_high,
 		Image.FORMAT_RG8)

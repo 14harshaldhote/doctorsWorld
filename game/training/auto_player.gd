@@ -650,7 +650,7 @@ func _stitch(view: StitchView) -> void:
 func _operation(view: OperationView, delta: float) -> void:
 	var op := view.task as OperationTask
 	_lift_finger(view, op)
-	if op.busy():
+	if op.busy() or _get_about(view, op):
 		return
 	match op.phase:
 		"timeout":
@@ -693,9 +693,57 @@ func _operation(view: OperationView, delta: float) -> void:
 				_tap_target(view, op, "bowel" if quality == "bad" and tries < 2 else "swab")
 
 
+## In the theatre seen from the doctor's own eyes (InsideTheatre): puts it
+## down, walks and turns to where the work is. True while there is any of
+## that to do.
+func _get_about(view: OperationView, op: OperationTask) -> bool:
+	var inside := view.inside
+	if inside == null:
+		return false
+	if inside.waits():
+		if _act():
+			if inside.card != null:
+				_press(inside.card.first(), "the card about the room")
+			else:
+				_click(view, view.size / 2.0, "the floor")
+		return true
+	if inside.view.blend < 1.0 or inside.view.on_the_way():
+		return true
+	if op.phase in ["act", "search"] and not (inside.at_the_table() and inside.in_view(InsideTheatre.WOUND)):
+		_follow_sign(view, "table")
+		return true
+	return false
+
+
+func _follow_sign(view: OperationView, which: String) -> void:
+	var button := view.inside.bar.button(which)
+	if not button.visible:
+		_miss(view, "no sign to the %s" % which)
+		view.inside._on_sign(which)
+	elif _act():
+		_press(button, "the sign \"%s\"" % button.text)
+
+
+## Fetches an instrument by hand: to the trolley, asking first when it is
+## above the doctor's badge, and a tap on the thing itself.
+func _fetch(view: OperationView, tool: String) -> void:
+	var inside := view.inside
+	if inside.asking and not inside.may_take(tool):
+		_wait = 0.0
+		_follow_sign(view, "ask")
+		return
+	var there := inside.trolley.instrument_point(tool)
+	if not inside.reaches(tool) or not inside.in_view(there):
+		_wait = 0.0
+		_follow_sign(view, "trolley")
+		return
+	_click(view, view.view_camera().unproject_position(inside.transform * there), "the %s on the trolley" % tool)
+
+
 func _op_call(view: OperationView, op: OperationTask) -> void:
 	var key := "call%s%d" % [op.step, op.calls]
-	var wrong_picks := int(_done.get(key, 0))
+	# In the theatre itself a pick takes a moment to reach the tray.
+	var wrong_picks := int(_done.get(key, 0)) if view.inside == null else op.wrong_this_call
 	match quality:
 		"shaky":
 			if op.call_time < 2.2 or not _act():
@@ -712,6 +760,9 @@ func _op_call(view: OperationView, op: OperationTask) -> void:
 		var others: Array = tray.filter(func(item: String) -> bool:
 			return item != op.wanted and item not in ["suction", "swab"])
 		pick = str(others[(wrong_picks + op.calls) % others.size()])
+	if view.inside != null:
+		_fetch(view, pick)
+		return
 	_done[key] = wrong_picks + 1
 	var button := view.ring.button_for(pick)
 	if button != null and view.ring.visible:

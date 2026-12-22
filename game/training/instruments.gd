@@ -46,6 +46,28 @@ const JOBS := {
 	"drill": "Drill a channel in bone over the wire",
 	"plate": "Hold a broken bone together while it heals",
 }
+## The rank that may pick each one up without asking (1.35.0), as in a real
+## theatre: interns hold things open and keep them dry, junior residents
+## hold, clamp, cut thread and stitch, senior residents cut and burn.
+const FROM_RANK := {
+	"retractor": Rank.INTERN,
+	"suction": Rank.INTERN,
+	"swab": Rank.INTERN,
+	"syringe": Rank.INTERN,
+	"forceps": Rank.JUNIOR_RESIDENT,
+	"needle_holder": Rank.JUNIOR_RESIDENT,
+	"scissors": Rank.JUNIOR_RESIDENT,
+	"clamp": Rank.JUNIOR_RESIDENT,
+	"camera": Rank.JUNIOR_RESIDENT,
+	"mesh": Rank.JUNIOR_RESIDENT,
+	"scalpel": Rank.SENIOR_RESIDENT,
+	"port": Rank.SENIOR_RESIDENT,
+	"clip": Rank.SENIOR_RESIDENT,
+	"hook": Rank.SENIOR_RESIDENT,
+	"wire": Rank.SENIOR_RESIDENT,
+	"drill": Rank.SENIOR_RESIDENT,
+	"plate": Rank.SENIOR_RESIDENT,
+}
 ## What a surgeon says when they need it.
 const CALLS := {
 	"scalpel": ["Right. Let's open. I need to cut.", "Skin incision, here. Go."],
@@ -65,6 +87,11 @@ const HANDLE := Color("#5F7378")
 
 static func name_of(instrument: String) -> String:
 	return str(NAMES.get(instrument, instrument.capitalize()))
+
+
+## True when a doctor of this rank may pick it up without asking.
+static func may_take(instrument: String, rank: int) -> bool:
+	return rank >= int(FROM_RANK.get(instrument, Rank.INTERN))
 
 
 static func job_of(instrument: String) -> String:

@@ -80,7 +80,8 @@ func tick(delta: float) -> void:
 	var eased := 1.0 - pow(1.0 - t, 2.4)
 	var stop := Vector3(PARKED.x - 1.2, 0, ROAD_START.z)
 	ambulance.position = ROAD_START.lerp(stop, eased)
-	var flash := int(_drive * 5.0) % 2 == 0
+	# Under three flashes a second, and none at all with Reduce motion on.
+	var flash := GameSettings.current.reduce_motion or int(_drive * 5.0) % 2 == 0
 	(_light_bar.material_override as StandardMaterial3D).emission = Color("#F07C5A") if flash else Color("#5E9FD0")
 	if _drive >= _drive_time:
 		_drive = -1.0

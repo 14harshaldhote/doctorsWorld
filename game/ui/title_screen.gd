@@ -4,6 +4,7 @@ extends Control
 
 signal new_career_pressed
 signal continue_pressed
+signal practice_pressed
 
 ## The saved doctor, or null when there is no save to continue.
 var saved: PlayerProfile
@@ -13,6 +14,7 @@ var notice := ""
 var new_button: Button
 var continue_button: Button
 var settings_button: Button
+var practice_button: Button
 var settings: SettingsPanel
 
 
@@ -109,6 +111,15 @@ func _ready() -> void:
 	settings_button.offset_top = UiKit.px(18)
 	settings_button.pressed.connect(open_settings)
 	add_child(settings_button)
+	practice_button = UiKit.ghost_button(str(InsideTheatre.data()["practice"]["button"]), 40, 15)
+	practice_button.name = "PracticeButton"
+	practice_button.anchor_left = 1.0
+	practice_button.anchor_right = 1.0
+	practice_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	practice_button.offset_right = -UiKit.px(20 + 120 + 10)
+	practice_button.offset_top = UiKit.px(18)
+	practice_button.pressed.connect(func() -> void: practice_pressed.emit())
+	add_child(practice_button)
 	Music.cue("title")
 
 	var version := UiKit.label("v%s" % ProjectSettings.get_setting("application/config/version", "0"), 11,
@@ -123,6 +134,7 @@ func _ready() -> void:
 	UiKit.keep_off_edges(column)
 	UiKit.keep_off_edges(version)
 	UiKit.keep_off_edges(settings_button)
+	UiKit.keep_off_edges(practice_button)
 
 
 func open_settings() -> SettingsPanel:

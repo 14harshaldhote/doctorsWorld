@@ -42,6 +42,9 @@ const WARD_FLOOR := Color("#D9E2DC")
 const THEATRE_WALL := Color("#CFE6E2")
 const THEATRE_FLOOR := Color("#B9CFCB")
 const TEAL := Color("#127C80")
+const SKY := Color("#A9C3C8")
+## Where the doorway starts and ends along the theatre's wall (z).
+const DOORWAY := Vector2(-1.5, 0.5)
 
 var profile: PlayerProfile
 var walk_area: WalkArea
@@ -85,6 +88,7 @@ var _next_in := -1.0
 var _next := Callable()
 var _end_in := -1.0
 var _scrub_tries := 0
+var _environment: Environment
 
 
 func _init(for_profile: PlayerProfile = null) -> void:
@@ -92,7 +96,7 @@ func _init(for_profile: PlayerProfile = null) -> void:
 
 
 func _ready() -> void:
-	StageLighting.add_to(self, Color("#A9C3C8"), Vector3(-55, 28, 0))
+	_environment = StageLighting.add_to(self, SKY, Vector3(-55, 28, 0))
 	Music.cue("hospital")
 	walk_area = WalkArea.new(Rect2(-9.6, -3.7, 10.8, 7.2), 0.28)
 	_build_rooms()
@@ -149,9 +153,12 @@ func _build_rooms() -> void:
 	LowPoly.put(self, LowPoly.box(Vector3(0.22, 3.2, 2.5), THEATRE_WALL.darkened(0.05)), Vector3(1.4, 1.6, -2.75))
 	LowPoly.put(self, LowPoly.box(Vector3(0.22, 3.2, 3.5), THEATRE_WALL.darkened(0.05)), Vector3(1.4, 1.6, 2.25))
 	LowPoly.put(self, LowPoly.box(Vector3(0.24, 0.6, 1.9), THEATRE_WALL.darkened(0.1)), Vector3(1.4, 2.9, -0.55))
+	_build_doors()
 	var door_sign := LabStation.label3d("THEATRE 2", 60, TEAL)
 	door_sign.position = Vector3(1.27, 2.45, -0.55)
 	door_sign.rotation.y = -PI / 2
+	# Only read from the ward: seen from the table it would be backwards.
+	door_sign.double_sided = false
 	add_child(door_sign)
 	var light := LowPoly.box(Vector3(0.05, 0.12, 0.32), Color("#FF6B6B"))
 	light.material_override = LowPoly.glow(Color("#FF6B6B"), 1.0)
@@ -167,6 +174,26 @@ func _build_rooms() -> void:
 	add_child(motto)
 	_build_ward()
 	_build_theatre_room()
+
+
+## The theatre's double doors, with a window in each: open on the way in,
+## shut while anybody is on the table.
+func _build_doors() -> void:
+	for side: int in [-1, 1]:
+		var leaf := LowPoly.joint(self, "DoorL" if side < 0 else "DoorR", Vector3(1.4, 0, DOORWAY.x if side < 0 else DOORWAY.y))
+		var wide := (DOORWAY.y - DOORWAY.x) / 2.0
+		var middle := -side * wide / 2.0
+		LowPoly.put(leaf, LowPoly.box(Vector3(0.06, 2.58, wide - 0.012), Color("#9CC7D9")), Vector3(0, 1.3, middle))
+		for face: int in [-1, 1]:
+			LowPoly.put(leaf, LowPoly.box(Vector3(0.012, 0.6, 0.32), Color("#E8F4F8")), Vector3(0.032 * face, 1.62, middle))
+			LowPoly.put(leaf, LowPoly.box(Vector3(0.012, 0.4, wide - 0.06), Color("#8FA1A6")), Vector3(0.032 * face, 0.24, middle))
+			LowPoly.put(leaf, LowPoly.box(Vector3(0.03, 0.34, 0.05), Color("#5E7278")), Vector3(0.045 * face, 1.1, -side * (wide - 0.1)))
+	_shut_doors(false)
+
+
+func _shut_doors(shut: bool) -> void:
+	for side: int in [-1, 1]:
+		(get_node("DoorL" if side < 0 else "DoorR") as Node3D).rotation.y = 0.0 if shut else -side * 1.62
 
 
 func _build_ward() -> void:
@@ -213,6 +240,11 @@ func _build_ward() -> void:
 	walk_area.add_blocker(Rect2(-3.3, -3.9, 0.8, 0.8))
 
 
+## What the whiteboard says.
+func _board_text() -> String:
+	return "THEATRE 2 · LIST\n1. Appendix · R. Kulkarni"
+
+
 func _build_theatre_room() -> void:
 	# Tiles up the back wall and a big clock: theatres always have a clock.
 	for row in 3:
@@ -226,7 +258,7 @@ func _build_theatre_room() -> void:
 	LowPoly.put(clock, LowPoly.box(Vector3(0.025, 0.16, 0.01), UiKit.INK), Vector3(0, 0.07, 0.035))
 	var board := LowPoly.joint(self, "Whiteboard", Vector3(3.4, 1.7, -3.86))
 	LowPoly.put(board, LowPoly.box(Vector3(1.3, 0.8, 0.03), Color("#FBFAF5")), Vector3.ZERO)
-	var lines := LabStation.label3d("THEATRE 2 · LIST\n1. Appendix · R. Kulkarni", 26, UiKit.INK, 0.0032)
+	var lines := LabStation.label3d(_board_text(), 26, UiKit.INK, 0.0032)
 	lines.position = Vector3(0, 0.05, 0.03)
 	board.add_child(lines)
 	# The instrument trolley Tom works from.
@@ -360,6 +392,7 @@ static func dress_for_theatre(rig: AvatarRig, gowned: bool = true) -> void:
 		return
 	var cap := LowPoly.sphere(0.215, Color("#7DA7D6"), 9, 5, true, "TheatreCap")
 	LowPoly.put(head, cap, Vector3(0, 0.2, 0.0), Vector3(-0.15, 0, 0), Vector3(1.0, 0.72, 1.06))
+	_tuck_hair(rig, true)
 	# Half a dome over the nose, mouth and chin, its open side towards the ears.
 	var mask := LowPoly.sphere(AvatarRig.HEAD_RADIUS * 1.1, Color("#9FC6E8"), 10, 4, true, "Mask")
 	LowPoly.put(head, mask, Vector3(0, 0.058, 0.015), Vector3(PI / 2, 0, 0), Vector3(1.12, 1.08, 0.33))
@@ -368,12 +401,21 @@ static func dress_for_theatre(rig: AvatarRig, gowned: bool = true) -> void:
 			Vector3(0.188 * side, 0.12, -0.04), Vector3(0.35, 0, 0))
 
 
+## All of it under the cap, or it pokes through. The hairline is painted on
+## the head, so nobody goes bald.
+static func _tuck_hair(rig: AvatarRig, under: bool) -> void:
+	var hair := rig.joint("Hair")
+	if hair != null and not rig.config.covers_hair():
+		hair.visible = not under
+
+
 ## Back into everyday clothes after theatre.
 static func undress_from_theatre(rig: AvatarRig) -> void:
 	if rig.outfit == "theatre":
 		rig.outfit = "doctor"
 		rig.build()
 		return
+	_tuck_hair(rig, false)
 	var head := rig.joint("Head")
 	for part_name: String in ["TheatreCap", "Mask"]:
 		if head != null and head.has_node(part_name):
@@ -671,14 +713,9 @@ func open_task(id: String) -> void:
 		_place("tom", station.at(Vector3(-1.05, 0, 0.5)), station.at(station.spot))
 	else:
 		stage = "operation"
-		operation = OperationTask.new(7 + profile.day * 3, {
-			"allergy_known": profile.has_flag("rohit_allergy_known"),
-			"delayed": profile.has_flag("rohit_delayed"),
-			"scrub": maxi(0, scrub_score),
-			"called": profile.called(),
-		}.merged(operation_setup, true))
+		operation = _make_operation()
 		task = operation
-		view = OperationView.new(task, self, profile)
+		view = _open_view(operation)
 		player.visible = false
 	view.name = "Training"
 	_layer.add_child(view)
@@ -690,6 +727,20 @@ func open_task(id: String) -> void:
 	station.reset_task(task)
 	hud.set_talking(true)
 	_camera_mode = "close"
+
+
+func _open_view(task: OperationTask) -> OperationView:
+	return OperationView.new(task, self, profile)
+
+
+## Rohit's operation, with what happened on the way to it.
+func _make_operation() -> OperationTask:
+	return OperationTask.new(7 + profile.day * 3, {
+		"allergy_known": profile.has_flag("rohit_allergy_known"),
+		"delayed": profile.has_flag("rohit_delayed"),
+		"scrub": maxi(0, scrub_score),
+		"called": profile.called(),
+	}.merged(operation_setup, true))
 
 
 func _on_task_finished(task: TrainingTask) -> void:
@@ -752,7 +803,13 @@ func _on_done() -> void:
 
 ## Into Theatre 2: everyone gowned, masked and in place, and Dr. Khan.
 func _enter_theatre() -> void:
+	_gather_team()
+	_talk("khan_intro", "khan")
+
+
+func _gather_team() -> void:
 	stage = "theatre"
+	_shut_doors(true)
 	Music.cue("theatre")
 	mode = "story"
 	overlay.fade("black", 0.01)
@@ -768,11 +825,11 @@ func _enter_theatre() -> void:
 		dress_for_theatre(rig, id != "khan")
 	_camera_mode = "theatre"
 	_refresh_hud()
-	_talk("khan_intro", "khan")
 
 
 func _after_operation() -> void:
 	stage = "after"
+	_shut_doors(false)
 	Music.cue("hospital")
 	mode = "story"
 	overlay.fade("black", 0.01)
@@ -950,6 +1007,8 @@ func _place_camera(weight: float) -> void:
 	camera.h_offset = lerpf(camera.h_offset, offset, weight)
 	camera.designed_fov = lerpf(camera.designed_fov, fov, weight)
 	camera.look_at(_camera_target)
+	if view is OperationView:
+		(view as OperationView).hold_camera(camera, _environment, SKY)
 
 
 func _update_tags() -> void:

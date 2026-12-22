@@ -1453,6 +1453,8 @@ func _after_talk(key: String) -> void:
 		"joseph_family":
 			put("maria", "bed6:chair")
 			put("peter", "bed6:other")
+		"ah_overdose":
+			_queue_toast(AboutTexts.CLOSE_TO_HOME, 3, false)
 		"review", "review_senior", "review_surgeon", "review_hod", "board_vote":
 			_promote()
 
@@ -2514,6 +2516,8 @@ func _place_camera(weight: float) -> void:
 		# The room tipping as the floor goes soft.
 		camera.rotate_object_local(Vector3(0, 0, 1), faint.roll())
 	tabletop.view.hold(camera, _environment, _sky, night and place == "ward")
+	if view is OperationView:
+		(view as OperationView).hold_camera(camera, _environment, _sky)
 	_cut_away_side(place == "ward" and (in_side_room(target) or in_side_room(player.position)), weight)
 
 

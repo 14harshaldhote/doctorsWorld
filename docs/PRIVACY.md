@@ -16,7 +16,9 @@ If your device is backed up (to iCloud or to a computer), the save goes with the
 
 Every voice you hear was recorded for the game and comes inside it. If a line has no recording, your device's own built-in voice may read it aloud, on the device. The game never uses the microphone, your contacts, your photos or your location.
 
-The camera is used for one thing, and only when you ask for it: putting Ward 4 on your own table. Your device asks you first, and if you say no the ward stands on a drawn desk instead. While the ward is on your table, your device's own table finder (Apple's ARKit) works out where the table is, and the game draws the ward over the camera's picture. Each picture is written over the last one in a temporary file, which is deleted when you put the ward away. No picture is ever kept, and none leaves your device.
+The camera is used for two things, and only when you ask for them: putting Ward 4 on your own table, and standing the operating theatre on your own floor. Your device asks you first. If you say no, the ward stands on a drawn desk and the theatre brings its own walls instead.
+
+While either is out, your device's own table and floor finder (Apple's ARKit) works out where the table or the floor is and how you're holding your device, and the game draws over the camera's picture. The theatre also uses that, and how bright the room is, to stop you before you walk into something. Each picture is written over the last one in a temporary file, which is deleted when you put the ward away or step out of the theatre. No picture is ever kept, and none leaves your device.
 
 ## Reminders
 

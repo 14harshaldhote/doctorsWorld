@@ -870,6 +870,18 @@ func tip_spot() -> Vector2:
 	return Vector2((tip.x - SKIN_ORIGIN.x) / SCALE, (tip.z - SKIN_ORIGIN.z) / SCALE)
 
 
+## Where that tip is, in this station's own space (GlovedHands' big hands
+## work where these small ones do).
+func working_tip() -> Vector3:
+	var hand: Node3D = _hand["R"]
+	return _hands.transform * (hand.transform * _tip_in_hand("R"))
+
+
+## Shows the small hands, or not while the doctor's own are in view.
+func show_hands(there: bool) -> void:
+	_hands.visible = there
+
+
 ## The thing drawn for a tap target, so it can give when touched.
 func part_for(which: String) -> Node3D:
 	if _generic_on():

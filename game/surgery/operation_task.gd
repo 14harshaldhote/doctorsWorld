@@ -125,6 +125,13 @@ var tremor := 0.0
 ## The doctor's save, in the story: end lines with several tellings are
 ## then said in turn (told). Practice has none.
 var profile: PlayerProfile = null
+## How much longer the scrub nurse waits before asking, and then handing the
+## instrument over: more than 1 when the doctor walks to the trolley for it
+## (InsideTheatre).
+var fetching := 1.0
+## How fast what drains the patient does it: less than 1 while the doctor is
+## on their way back from the trolley.
+var ease := 1.0
 var _shakes := 0
 ## Steps done so far (and complications handled), for the 3D view.
 var done_steps: Array[String] = []
@@ -801,7 +808,7 @@ func tick(delta: float) -> void:
 	if _stitch_note_left > 0.0:
 		_stitch_note_left -= delta
 	if _drain > 0.0:
-		_hurt(_drain * delta)
+		_hurt(_drain * delta * ease)
 		if finished:
 			return
 	_update_vitals(delta)
@@ -816,11 +823,11 @@ func tick(delta: float) -> void:
 					then.call()
 		"call":
 			call_time += delta
-			if call_time >= SLOW_CALL and not _slow_said:
+			if call_time >= SLOW_CALL * fetching and not _slow_said:
 				_slow_said = true
 				slow_calls += 1
 				_say_by(_scrub(), "Doctor? What do you need?", true)
-			if call_time >= HAND_OVER:
+			if call_time >= HAND_OVER * fetching:
 				handed_over += 1
 				_hand(wanted, "Here. You want the %s." % Instruments.name_of(wanted).to_lower())
 		"act":
@@ -1916,6 +1923,8 @@ func instruction() -> String:
 		"timeout":
 			return "Time-out: check the board. Confirm it, or stop the team"
 		"call":
+			if fetching > 1.0:
+				return "Fetch what %s needs from the trolley" % lead_name()
 			return "Call for what %s needs on the ring" % lead_name()
 		"act":
 			match action:
@@ -2069,7 +2078,7 @@ func condition() -> String:
 func _fill(line: String) -> String:
 	var she := str(procedure.get("pronoun", "he")) == "she"
 	var words := {
-		"{name}": patient_first(), "{Name}": patient_first(),
+		"{name}": _in_a_line(patient_first()), "{Name}": patient_first(),
 		"{he}": "she" if she else "he", "{He}": "She" if she else "He",
 		"{his}": "her" if she else "his", "{His}": "Her" if she else "His",
 		"{him}": "her" if she else "him", "{Him}": "Her" if she else "Him",
@@ -2078,6 +2087,27 @@ func _fill(line: String) -> String:
 	for key: String in words:
 		made = made.replace(key, str(words[key]))
 	return made
+
+
+## A name inside a sentence: "The dummy" loses its capital there.
+static func _in_a_line(name: String) -> String:
+	return "the " + name.substr(4) if name.begins_with("The ") else name
+
+
+## Who does what round the table: "lead", "scrub" or "anaesthetist" ("" for
+## nobody there).
+func role(which: String) -> String:
+	match which:
+		"lead":
+			return _lead()
+		"scrub":
+			return _scrub()
+	return str(setup.get("anaesthetist", "khan"))
+
+
+## Something the team says that isn't about the next step (InsideTheatre).
+func remark(who: String, line: String) -> void:
+	_say_by(who, line)
 
 
 func _say_by(who: String, line: String, warns: bool = false) -> void:

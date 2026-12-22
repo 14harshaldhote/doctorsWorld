@@ -37,6 +37,28 @@ func test_the_privacy_policy_promises_what_the_game_does() -> void:
 		expect(not everything.contains(never), "and the game really has no %s" % never)
 
 
+func test_the_safety_page_says_what_keeps_a_player_safe() -> void:
+	var words := AboutTexts.safety()
+	for promise: String in ["Clear two steps of floor", "stairs", "under 13", "seated", "a quarter of an hour", "Reduce motion",
+			"Never treat a real person", "112", "14416", "1-800-91-4416", "1098", "14490", "findahelpline.com"]:
+		expect(words.contains(promise), "the safety page says: %s" % promise)
+	expect(AboutTexts.CLOSE_TO_HOME.contains("14416"))
+	var panel := _panel()
+	var safety := panel.open_reader("Safety")
+	expect(safety.page_text().contains("Your furniture isn't"), "and it opens from the settings")
+	expect(panel.about_row.find_child("Safety", true, false) != null, "with its own button")
+
+
+func test_somebody_to_ring_after_the_hardest_scene() -> void:
+	var doctor := PlayerProfile.new()
+	doctor.name = "Kiran Rao"
+	doctor.day = 21
+	doctor.created = true
+	var ward := add_node(Ward.new(doctor)) as Ward
+	ward._after_talk("ah_overdose")
+	expect(ward.toasts_waiting().has(AboutTexts.CLOSE_TO_HOME))
+
+
 func test_the_copy_on_github_says_the_same_word_for_word() -> void:
 	var copy := FileAccess.get_file_as_string("res://docs/PRIVACY.md")
 	expect(not copy.is_empty(), "docs/PRIVACY.md exists, for the App Store")

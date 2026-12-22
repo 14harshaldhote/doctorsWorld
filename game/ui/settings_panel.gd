@@ -17,10 +17,10 @@ var sliders := {}
 var choice_rows := {}
 var done_button: Button
 var reminder_note: Label
-## The About buttons (privacy policy, acknowledgements).
+## The About buttons (safety, privacy policy, acknowledgements).
 var about_row: Control
 var scroll: ScrollContainer
-## The privacy policy or acknowledgements, while open.
+## The safety page, privacy policy or acknowledgements, while open.
 var reader: ReaderPanel
 var _values := {}
 
@@ -113,7 +113,7 @@ func _ready() -> void:
 	about.name = "About"
 	about_row = about
 	left.add_child(about)
-	for entry: Array in [["Privacy", "Privacy policy"], ["Acknowledgements", "Acknowledgements"]]:
+	for entry: Array in [["Safety", "Safety"], ["Privacy", "Privacy policy"], ["Acknowledgements", "Acknowledgements"]]:
 		var button := UiKit.ghost_button(entry[1], 40, 15)
 		button.name = entry[0]
 		button.pressed.connect(open_reader.bind(entry[0]))
@@ -253,11 +253,17 @@ func _reminder_note() -> String:
 	return "A page when patients are waiting: at most one a day, never at night, and nothing after a week away."
 
 
-## Opens the privacy policy ("Privacy") or the acknowledgements.
+## Opens the safety page, the privacy policy or the acknowledgements.
 func open_reader(which: String) -> ReaderPanel:
 	if reader != null:
 		reader.queue_free()
-	reader = ReaderPanel.privacy() if which == "Privacy" else ReaderPanel.acknowledgements()
+	match which:
+		"Safety":
+			reader = ReaderPanel.safety()
+		"Privacy":
+			reader = ReaderPanel.privacy()
+		_:
+			reader = ReaderPanel.acknowledgements()
 	reader.closed.connect(func() -> void: reader = null)
 	add_child(reader)
 	return reader

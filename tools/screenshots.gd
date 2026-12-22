@@ -684,6 +684,39 @@ func _daily_shots() -> void:
 			await process_frame
 			model.update(0.05))
 	TableView.link_override = null
+	await _inside_shots()
+
+
+## The operating theatre from the doctor's own eyes: at the table, at Tom's
+## trolley, and the card about the player's own room.
+func _inside_shots() -> void:
+	for name_of: String in ["162e-inside-table", "162f-inside-trolley", "162g-your-room"]:
+		if not _wanted(name_of):
+			continue
+		if name_of == "162g-your-room":
+			TableView.link_override = FakeTableLink.new()
+			RoomGuard.agreed = false
+		var theatre := PracticeTheatre.new(sample_profile())
+		theatre.next_seed = 3
+		theatre.operation_setup = {"complication": "none"}
+		await _shot(name_of, theatre, func() -> void:
+			theatre.set_process(false)
+			for frame in 90:
+				theatre.update(0.05)
+			if name_of == "162f-inside-trolley":
+				var view := theatre.view as OperationView
+				for frame in 400:
+					if theatre.operation.phase == "call":
+						break
+					if theatre.operation.phase == "timeout" and frame % 40 == 0:
+						view.answer(str(theatre.operation.timeout_line()["right"]))
+					theatre.update(0.05)
+				view.inside._on_sign("trolley")
+				for frame in 60:
+					theatre.update(0.05)
+			await process_frame
+			theatre.update(0.0))
+		TableView.link_override = null
 
 
 ## The cold open before convocation, the head-injury case in play, the

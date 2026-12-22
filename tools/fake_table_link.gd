@@ -13,12 +13,16 @@ const FOCAL := 362.0
 const TABLE := Rect2(-0.7, -0.45, 1.4, 0.9)
 
 var said := "looking"
+## The flat thing in the room: a table, or a floor to stand a theatre on.
+var flat := TABLE
 var at := Transform3D.IDENTITY
 var screen := Vector2(1334, 750)
 var sees_table := true
 var sure := true
 ## How far the lens looks off the middle, as real ones do a little.
 var shift := Vector2.ZERO
+## How bright the pretend room is, in lux.
+var bright := 1000.0
 var asked := 0
 var wants_table := false
 var _number := 0
@@ -47,6 +51,21 @@ func hold_at(eye: Vector3, look: Vector3, draw: bool = true) -> void:
 	take(draw)
 
 
+## Holds the phone as somebody in the operating theatre would: over the
+## floor to put it down, then wherever the work is.
+func follow(inside: InsideTheatre, op: OperationTask, draw: bool = true) -> void:
+	if inside.view.looking():
+		hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), draw)
+		return
+	var calls := op.phase == "call"
+	var stand := InsideTheatre.AT_TROLLEY if calls else InsideTheatre.YOU
+	var look := inside.trolley.instrument_point(op.wanted) if calls else InsideTheatre.WOUND
+	if inside.asking:
+		look = InsideTheatre.LEAD + Vector3(0, 1.5, 0)
+	var turned := Basis(Vector3.UP, inside.view.facing)
+	hold_at(inside.view.anchor + turned * (stand + Vector3(0, 1.6, 0)), inside.view.anchor + turned * look, draw)
+
+
 func take(draw: bool = true) -> void:
 	_number += 1
 	_held = frame(draw)
@@ -73,7 +92,7 @@ func frame(draw: bool = true) -> PackedByteArray:
 	bytes.encode_u32(24, 2 if sure else 1)
 	var ray := -at.basis.z
 	var meets: Variant = at.origin + ray * (at.origin.y / -ray.y) if ray.y < -0.01 else null
-	var found := wants_table and sees_table and meets != null and TABLE.has_point(Vector2((meets as Vector3).x, (meets as Vector3).z))
+	var found := wants_table and sees_table and meets != null and flat.has_point(Vector2((meets as Vector3).x, (meets as Vector3).z))
 	bytes.encode_u32(28, 1 if found else 0)
 	_put(bytes, 32, at.affine_inverse())
 	var aspect := screen.x / screen.y
@@ -88,7 +107,7 @@ func frame(draw: bool = true) -> PackedByteArray:
 	for entry: Array in [[160, 1.0], [164, 0.0], [168, 0.0], [172, 1.0 / shown], [176, 0.0], [180, 0.5 - 0.5 / shown]]:
 		bytes.encode_float(entry[0], entry[1])
 	_put(bytes, 184, Transform3D(Basis.IDENTITY, meets if found else Vector3.ZERO))
-	bytes.encode_float(248, 1000.0)
+	bytes.encode_float(248, bright)
 	bytes.encode_float(252, 6500.0)
 	bytes.append_array(_picture_bytes(draw))
 	return bytes
@@ -119,7 +138,7 @@ func _picture_bytes(draw: bool) -> PackedByteArray:
 			var colour := Color("#C9CFCB").lerp(Color("#8E9A9B"), clampf(-ray.y, 0.0, 1.0))
 			if ray.y < 0.0:
 				var spot := at.origin + ray * (at.origin.y / -ray.y)
-				if TABLE.has_point(Vector2(spot.x, spot.z)):
+				if flat.has_point(Vector2(spot.x, spot.z)):
 					var square := (int(floorf(spot.x * 10.0)) + int(floorf(spot.z * 10.0))) % 2 == 0
 					colour = Color("#D9C3A0") if square else Color("#CDB48D")
 				else:

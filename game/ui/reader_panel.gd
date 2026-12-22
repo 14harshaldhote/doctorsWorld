@@ -1,6 +1,6 @@
 class_name ReaderPanel
 extends Control
-## A page of reading over the settings: the privacy policy, or the
+## A page of reading over the settings: safety, the privacy policy, or the
 ## acknowledgements with their pages (thanks, Godot's parts, the licence
 ## texts) picked with chips along the top. Done closes it.
 
@@ -18,6 +18,10 @@ var page_chips: Array[Button] = []
 func _init(title: String = "", page_list: Array = []) -> void:
 	title_text = title
 	pages = page_list
+
+
+static func safety() -> ReaderPanel:
+	return ReaderPanel.new(AboutTexts.SAFETY_TITLE, [["", AboutTexts.safety]])
 
 
 static func privacy() -> ReaderPanel:

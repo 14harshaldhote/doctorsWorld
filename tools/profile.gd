@@ -5,10 +5,12 @@ extends SceneTree
 ## engine's monitors are read every frame.
 ##
 ##   xvfb-run -a godot --path . --resolution 1334x750 -s res://tools/profile.gd
-##   godot --headless --path . -s res://tools/profile.gd -- casualty,party
+##   godot --headless --path . --fixed-fps 60 -s res://tools/profile.gd -- casualty,party
 ##
 ## Scenes: lobby, ward, senses (the eyes effect on), faint, casualty, phone,
-## theatre, evening, party.
+## theatre, operation (the usual shot), inside (the same operation from the
+## doctor's own eyes), room (that in a pretend room through a pretend
+## phone), evening, party. The operations are played while they're measured.
 ##
 ## Prints one line per scene: the game code in each frame's process step
 ## (mean, 95th percentile and worst, in ms), the physics step's mean, draw
@@ -97,6 +99,9 @@ func _run() -> void:
 	if _wanted("theatre"):
 		var theatre := Theatre.new(Shots.sample_profile_on_theatre_day())
 		await _measure("theatre", theatre)
+	for label: String in ["operation", "inside", "room"]:
+		if _wanted(label):
+			await _operate(label)
 	if _wanted("evening"):
 		var evening := Shots._evening_after(5)
 		await _measure("evening", evening, func() -> void:
@@ -110,7 +115,50 @@ func _run() -> void:
 	quit()
 
 
-func _measure(label: String, node: Node, prepare: Callable = Callable()) -> void:
+## An appendix out from start to finish, at the pace of a quick player.
+func _operate(label: String) -> void:
+	if label == "room":
+		var phone := FakeTableLink.new()
+		phone.flat = Rect2(-4, -4, 8, 8)
+		phone.said = "seeing"
+		TableView.link_override = phone
+		RoomGuard.agreed = true
+	var theatre := PracticeTheatre.new(Shots.sample_profile())
+	theatre.next_seed = 3
+	theatre.operation_setup = {"complication": "none"}
+	TableView.link_override = null if label != "room" else TableView.link_override
+	var player := Player.new(theatre)
+	await _measure(label, theatre, func() -> void:
+		var view := theatre.view as OperationView
+		if label == "operation":
+			view.step_out()
+		elif label == "room":
+			(TableView.link_override as FakeTableLink).hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3))
+			theatre.update(0.1)
+			view.inside.tap(Vector2(300, 300))
+			player.phone = TableView.link_override as FakeTableLink
+		theatre.add_child(player), 2400 if DisplayServer.get_name() == "headless" else 100)
+	TableView.link_override = null
+
+
+## Plays the operation every frame, inside the time that is measured.
+class Player extends Node:
+	var bot := AutoPlayer.new()
+	var theatre: PracticeTheatre
+	var phone: FakeTableLink
+
+	func _init(for_theatre: PracticeTheatre) -> void:
+		theatre = for_theatre
+		bot.pace = 0.15
+
+	func _process(delta: float) -> void:
+		if theatre.view != null and not theatre.view.result_open():
+			if phone != null:
+				phone.follow((theatre.view as OperationView).inside, theatre.operation, false)
+			bot.step(theatre.view, delta)
+
+
+func _measure(label: String, node: Node, prepare: Callable = Callable(), frames: int = FRAMES) -> void:
 	for child in root.get_children():
 		root.remove_child(child)
 		child.queue_free()
@@ -129,7 +177,7 @@ func _measure(label: String, node: Node, prepare: Callable = Callable()) -> void
 	var times: Array[float] = []
 	var physics := 0.0
 	var draws := 0.0
-	for frame in FRAMES:
+	for frame in frames:
 		await process_frame
 		times.append((last.at - first.at) / 1000.0)
 		physics += maxf(0.0, (last.physics_at - first.physics_at) / 1000.0)

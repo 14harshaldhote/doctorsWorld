@@ -1,10 +1,50 @@
 class_name AboutTexts
 extends RefCounted
-## The words behind Settings > About: the privacy policy, and the
+## The words behind Settings > About: the safety page (playing in your own
+## room, breaks, and who to ring), the privacy policy, and the
 ## acknowledgements (thanks, the free software the game is made with, and
 ## every licence that comes with it). The privacy policy is also in
 ## docs/PRIVACY.md, word for word, for the App Store; a test keeps the two
 ## the same.
+
+const SAFETY_TITLE := "Safety"
+## [heading, [paragraphs]]
+const SAFETY := [
+	["The theatre in your own room", [
+		"On an iPhone or iPad you can walk round an operation in your own room. The patient is made up. Your " \
+			+ "furniture isn't.",
+		"Clear two steps of floor each way: wires, toys, bags, pets and small cousins. Stay away from stairs, " \
+			+ "balconies, windows, kitchens, water and roads. Put the lights on, and don't do it in socks on tiles.",
+		"Walk slowly and forwards, and look where you're going. Nothing in the theatre needs you to hurry: the " \
+			+ "clocks wait while you walk. The game shows you more of your real room the faster you move, and stops if " \
+			+ "you go too fast, backwards, too far, or up or down a step.",
+		"It can't see your furniture, your cat or your little brother. Those are your job.",
+		"If you're under 13, have a grown-up in the room. If walking about isn't for you, or there's no space, stay " \
+			+ "seated: tap a sign and the theatre comes to you. It's the same operation, for the same marks."]],
+	["Eyes, arms and breaks", [
+		"The theatre asks you to rest after a quarter of an hour on your feet. Sit down when it does, or before. If " \
+			+ "you feel sick, dizzy or tired, stop, and come back tomorrow. The hospital will still be short-staffed.",
+		"The phone can get warm with the camera on. If it does, give it a rest too.",
+		"Settings has Reduce motion, for anyone who feels ill when the picture moves, and bigger text for tired eyes. " \
+			+ "Nothing big in the game flashes more than three times a second.",
+		"Don't play while you're driving, riding or crossing a road. We've seen how that shift starts."]],
+	["It's a game, not medical training", [
+		"The illnesses and operations are simplified, and some of it is only there because it's funny. Never treat a " \
+			+ "real person with something you learned here. In a real emergency, ring your local number. In India " \
+			+ "it's 112."]],
+	["If any of this is real for you", [
+		"Some of the people in this story get hurt: by illness, by other people, and once or twice by themselves. If " \
+			+ "that's close to something in your own life, you can skip any conversation with Skip, and you can put the " \
+			+ "game down for as long as you like.",
+		"You can also talk to a real person. In India, Tele-MANAS is free, day and night: 14416 or 1-800-91-4416. " \
+			+ "Childline, for anyone under 18, is 1098. The National Commission for Women's helpline is 14490.",
+		"Anywhere else, findahelpline.com lists free helplines for your country. If you or someone else is in " \
+			+ "danger now, ring the emergency number."]],
+]
+
+## Shown quietly after the hardest scene in the story (Day 21).
+const CLOSE_TO_HOME := "If that was close to home, you can talk to somebody. In India, Tele-MANAS is free, day and night: 14416. " \
+	+ "More numbers are in Settings, under Safety."
 
 const PRIVACY_TITLE := "Privacy policy"
 const PRIVACY_UPDATED := "Last updated 24 December 2026. This policy covers Doctors World on iPhone and iPad."
@@ -23,12 +63,14 @@ const PRIVACY := [
 		"Every voice you hear was recorded for the game and comes inside it. If a line has no recording, your " \
 			+ "device's own built-in voice may read it aloud, on the device. The game never uses the microphone, " \
 			+ "your contacts, your photos or your location.",
-		"The camera is used for one thing, and only when you ask for it: putting Ward 4 on your own table. Your " \
-			+ "device asks you first, and if you say no the ward stands on a drawn desk instead. While the ward is on " \
-			+ "your table, your device's own table finder (Apple's ARKit) works out where the table is, and the game " \
-			+ "draws the ward over the camera's picture. Each picture is written over the last one in a temporary " \
-			+ "file, which is deleted when you put the ward away. No picture is ever kept, and none leaves your " \
-			+ "device."]],
+		"The camera is used for two things, and only when you ask for them: putting Ward 4 on your own table, and " \
+			+ "standing the operating theatre on your own floor. Your device asks you first. If you say no, the ward " \
+			+ "stands on a drawn desk and the theatre brings its own walls instead.",
+		"While either is out, your device's own table and floor finder (Apple's ARKit) works out where the table or " \
+			+ "the floor is and how you're holding your device, and the game draws over the camera's picture. The " \
+			+ "theatre also uses that, and how bright the room is, to stop you before you walk into something. Each " \
+			+ "picture is written over the last one in a temporary file, which is deleted when you put the ward away " \
+			+ "or step out of the theatre. No picture is ever kept, and none leaves your device."]],
 	["Reminders", [
 		"Reminders are off until you say yes. If you turn them on, the game works out what to say from your " \
 			+ "progress (for example, which patient is waiting) and asks your device to show it later. Your device's " \
@@ -90,6 +132,10 @@ static func _sections(sections: Array) -> String:
 		parts.append("[font_size=%d][b]%s[/b][/font_size]\n%s" % [UiKit.scaled_text(19), escape(str(section[0])),
 			"\n\n".join(paragraphs)])
 	return "\n\n".join(parts)
+
+
+static func safety() -> String:
+	return _sections(SAFETY)
 
 
 static func privacy() -> String:

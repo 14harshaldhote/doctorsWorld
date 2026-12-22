@@ -41,8 +41,6 @@ const BRASS := Color("#D8B04C")
 const PATIENCE := 12.0
 const SLOW_FRAME := 0.027
 const SLOW_FOR := 90
-## The camera picture is drawn behind the ward on this canvas layer.
-const BACKDROP := -10
 
 ## Tests and the screenshot tool put a fake camera here before a ward opens.
 static var link_override: TableLink
@@ -78,9 +76,7 @@ var _model: Node3D
 var _bases := {}
 var _desk: Node3D
 var _shade: MeshInstance3D
-var _behind: CanvasLayer
-var _picture: ColorRect
-var _cover: ColorRect
+var _behind: PhonePicture
 var _fingers := {}
 
 
@@ -208,7 +204,7 @@ func tick(delta: float, wanted: bool, at: String, centre: Vector3, doctor: Vecto
 ## Puts the camera where the dive has got to, over the ward's own shot.
 func hold(camera: FitCamera, environment: Environment, sky: Color, night: bool) -> void:
 	if blend <= 0.0:
-		_own_lens(camera)
+		PhonePicture.own_lens(camera)
 		environment.background_mode = Environment.BG_COLOR
 		environment.background_color = sky
 		return
@@ -220,28 +216,18 @@ func hold(camera: FitCamera, environment: Environment, sky: Color, night: bool) 
 		Basis(inside.basis.get_rotation_quaternion().slerp(_seat.basis.get_rotation_quaternion(), out)),
 		inside.origin.lerp(_seat.origin, out))
 	if drawn:
-		_own_lens(camera)
+		PhonePicture.own_lens(camera)
 		camera.fov = lerpf(camera.fov, FitCamera.fitted(LENS, camera.get_viewport().get_visible_rect().size), out)
 		environment.background_mode = Environment.BG_COLOR
 		environment.background_color = sky.lerp(NIGHT_DESK_SKY if night else DESK_SKY, out)
 		return
 	if out >= 1.0:
-		# Exactly the phone's own lens, or the ward would swim on the table.
-		camera.projection = Camera3D.PROJECTION_FRUSTUM
-		camera.size = 2.0 * camera.near / float(link.lens[1])
-		camera.frustum_offset = Vector2(float(link.lens[2]) * camera.near / float(link.lens[0]),
-			float(link.lens[3]) * camera.near / float(link.lens[1]))
+		PhonePicture.phone_lens(camera, link)
 	else:
-		_own_lens(camera)
+		PhonePicture.own_lens(camera)
 		camera.fov = lerpf(camera.fov, rad_to_deg(2.0 * atan(1.0 / float(link.lens[1]))), out)
-	environment.background_mode = Environment.BG_CANVAS
-	environment.background_canvas_max_layer = BACKDROP
-	_cover.color = Color(sky, 1.0 - out)
-
-
-static func _own_lens(camera: FitCamera) -> void:
-	if camera.projection != Camera3D.PROJECTION_PERSPECTIVE:
-		camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	PhonePicture.behind(environment)
+	_behind.cover(sky, 1.0 - out)
 
 
 ## The camera over the drawn desk.
@@ -290,14 +276,7 @@ func _tick_camera(delta: float) -> void:
 			changed.emit()
 			return
 	if link.poll():
-		var shader := _picture.material as ShaderMaterial
-		var back := link.crop.affine_inverse()
-		shader.set_shader_parameter("luma", link.luma)
-		shader.set_shader_parameter("chroma", link.chroma)
-		shader.set_shader_parameter("across", back.x)
-		shader.set_shader_parameter("down", back.y)
-		shader.set_shader_parameter("corner", back.origin)
-		shader.set_shader_parameter("ready", true)
+		_behind.show_picture(link)
 	if not placed:
 		_waited = 0.0 if can_place() else _waited + delta
 	# An older phone that can't keep up gets smaller pictures, not fewer.
@@ -372,22 +351,8 @@ func _build() -> void:
 		_bases[id] = _build_base(id)
 	_build_desk()
 	_build_shade()
-	_behind = CanvasLayer.new()
-	_behind.name = "Behind"
-	_behind.layer = BACKDROP
-	_behind.visible = false
+	_behind = PhonePicture.new()
 	add_child(_behind)
-	_picture = ColorRect.new()
-	_picture.name = "Picture"
-	var shader := ShaderMaterial.new()
-	shader.shader = load("res://game/world/table_picture.gdshader")
-	_picture.material = shader
-	_cover = ColorRect.new()
-	_cover.name = "Cover"
-	for rect: ColorRect in [_picture, _cover]:
-		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		UiKit.fill(rect)
-		_behind.add_child(rect)
 	StaticBatch.optimise(_model)
 	StaticBatch.optimise(_desk)
 	_show_base()

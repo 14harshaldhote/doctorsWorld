@@ -1,0 +1,293 @@
+{
+	"about": "The operating theatre in first person (1.35.0, game/world/inside_theatre.gd). hints, tags and safety (what the player is told about their own room, RoomCard and RoomGuard): shown on the screen, never spoken. The lists under lines are said by the team when the doctor does what each is named after: badge (reaches for a tool above their rank), nod (asks the lead for it), far (reaches from too far away), wander (walks off), close (face in the wound), and stare_* (looks at somebody, or at the monitor, for too long). Each line is said once in a career; when a list runs out the team keeps its thoughts to itself.",
+	"hints": {
+		"asking": "Your phone wants to ask you something first.",
+		"looking": "Point the phone at the floor and move it slowly. Two clear steps of floor is plenty.",
+		"slow": "No floor yet. More light helps. So does moving the laundry.",
+		"raised": "That's a table. The patient already has one. Try the floor.",
+		"far": "Nearer. Point at the floor two steps in front of you, the bit you cleared.",
+		"found": "That'll do for a theatre. Tap to put the table there.",
+		"placed": "Now walk. Lean in, turn round, look at people. The sofa is still real, so mind your knees.",
+		"lost": "Lost the floor. Look down slowly. The patient isn't going anywhere.",
+		"drawn": "Drag to look round. The round pad walks. Or tap a sign and you'll go there.",
+		"drawn_keys": "Drag to look round, W A S D to walk. Or click a sign and you'll go there.",
+		"denied": "No camera, no problem. We've lent you a theatre. It's cleaner than your room anyway.",
+		"surgeon": "At your rank you don't fetch. Look at the tool, tap it, hold out your hand.",
+		"back": "Tool's in your hand. The patient's behind you."
+	},
+	"safety": {
+		"title": "Your room is real",
+		"lines": [
+			"Clear two steps of floor each way. Wires, toys, pets, small cousins.",
+			"Not near stairs, a balcony, water or a road. Lights on.",
+			"Walk slowly, and look where you're going. Nothing in here will ever need you to hurry.",
+			"If you're under 13, keep a grown-up in the room. They can hold the retractor."
+		],
+		"clear": "The floor is clear",
+		"seated": "I'll stay seated",
+		"drawn": "No camera",
+		"seated_hint": "Stay where you are. Tap a sign and the theatre comes to you.",
+		"carry_on": "Carry on",
+		"notes": {
+			"back": "You're walking backwards. Turn round and look first.",
+			"dark": "It's dark in there. Put a light on before you take a step."
+		},
+		"stops": {
+			"fast": [
+				"Slow down",
+				"Walk, don't run. The patient is asleep, and your furniture isn't expecting you."
+			],
+			"back": [
+				"Look behind you",
+				"You've been walking backwards for a while. Turn round before the table does it for you."
+			],
+			"far": [
+				"That's far enough",
+				"The theatre ends here. Your house doesn't. Look round, then walk back the way you came."
+			],
+			"high": [
+				"Both feet on the floor",
+				"You've got taller. If you're standing on something, get down first. We have enough patients."
+			],
+			"low": [
+				"Is that a step?",
+				"You're lower than when you started. If those are stairs, stop there and come back up."
+			],
+			"rest": [
+				"Sit down for a bit",
+				"A quarter of an hour on your feet with your arms up. Put the phone down and rest your eyes. Nobody gets worse while you do."
+			]
+		}
+	},
+	"tags": {
+		"trolley": "Tom's trolley",
+		"trolley_other": "Instruments",
+		"table": "The patient",
+		"ask": "Ask %s",
+		"take": "%s · tap to take it",
+		"senior": "ASK FIRST"
+	},
+	"practice": {
+		"reward": "Practice. Nothing here counts, except the swabs.",
+		"button": "Practice theatre",
+		"done": "Back to the first screen",
+		"card": [
+			"After hours",
+			"Theatre 2 · The patient is rubber"
+		],
+		"board": "THEATRE 2 · AFTER HOURS\n1. Appendix · the dummy",
+		"patient": "The dummy",
+		"reads": "The dummy, all rubber",
+		"said": "Patient: the dummy. Rubber, all of it. Next of kin: the storeroom.",
+		"won": [
+			{
+				"say": "iyer",
+				"text": "Clean. The dummy can't thank you, so I will. Once."
+			},
+			{
+				"say": "iyer",
+				"text": "Last stitch. The dummy grows a new appendix every night. Come back and take that one too."
+			},
+			{
+				"say": "iyer",
+				"text": "Good. Do exactly that on somebody who can bleed on your shoes."
+			},
+			{
+				"say": "iyer",
+				"text": "Clean. Go home."
+			}
+		],
+		"struggled": [
+			{
+				"say": "iyer",
+				"text": "Done, with wobbles. Wobble here, so you don't wobble there."
+			},
+			{
+				"say": "iyer",
+				"text": "You got there. The dummy won't tell anyone. Tom will."
+			},
+			{
+				"say": "iyer",
+				"text": "It's closed. If the dummy had a lawyer, I'd be nervous."
+			},
+			{
+				"say": "iyer",
+				"text": "Done. Again, when you're ready."
+			}
+		],
+		"outcomes": {
+			"won": "The dummy is fine. The dummy is always fine.",
+			"struggled": "The dummy lived. It had no choice.",
+			"failed": "Dr. Iyer had to take over. The dummy has asked for her next time."
+		}
+	},
+	"lines": {
+		"badge": [
+			{
+				"say": "tom",
+				"text": "That one's above your badge, Doctor. Ask first."
+			},
+			{
+				"say": "tom",
+				"text": "Read your badge. Now read the tray. See the problem?"
+			},
+			{
+				"say": "tom",
+				"text": "Arre, I count these. I also count who touches them."
+			},
+			{
+				"say": "tom",
+				"text": "Put that down, na. It has a senior's fingerprints on it already."
+			},
+			{
+				"say": "tom",
+				"text": "Nice try. Look across the table and ask nicely."
+			},
+			{
+				"say": "tom",
+				"text": "You can take that one the day they print you a bigger badge. Or ask."
+			}
+		],
+		"nod": [
+			{
+				"say": "iyer",
+				"text": "You asked before you touched. Good. The whole tray is yours today, and so are my eyes."
+			},
+			{
+				"say": "iyer",
+				"text": "Yes, you may. Most people learn to ask after the accident."
+			},
+			{
+				"say": "iyer",
+				"text": "Go ahead. Anything on that tray. My licence is standing right behind your hands."
+			},
+			{
+				"say": "iyer",
+				"text": "Permission granted. Don't frame it. Use it."
+			},
+			{
+				"say": "iyer",
+				"text": "Take it. If this goes wrong, we both write the report."
+			},
+			{
+				"say": "iyer",
+				"text": "Fine. Help yourself until the last stitch. Then we go back to knowing our places."
+			},
+			{
+				"say": "iyer",
+				"text": "You're ready for it. I've been wrong before, so don't make it a habit."
+			},
+			{
+				"say": "iyer",
+				"text": "Take what the patient needs, not what looks good in your hand."
+			}
+		],
+		"nod_any": [
+			"Go on, then.",
+			"Yes. Carefully.",
+			"Ask me again next time. Today, yes."
+		],
+		"far": [
+			{
+				"say": "tom",
+				"text": "Closer, Doctor. I've seen long arms, and those aren't."
+			},
+			{
+				"say": "tom",
+				"text": "It won't float over to you. Walk."
+			},
+			{
+				"say": "tom",
+				"text": "Two more steps. The trolley's shy."
+			},
+			{
+				"say": "tom",
+				"text": "You point, I ignore. Come and take it."
+			}
+		],
+		"wander": [
+			{
+				"say": "khan",
+				"text": "The patient's this way, Doctor. The one lying down."
+			},
+			{
+				"say": "khan",
+				"text": "Going somewhere nice? The rest of us are operating."
+			},
+			{
+				"say": "khan",
+				"text": "If you're looking for the exit, so am I. After this."
+			},
+			{
+				"say": "khan",
+				"text": "Don't wander off. I can only keep one person asleep at a time."
+			}
+		],
+		"close": [
+			{
+				"say": "khan",
+				"text": "Any closer and you'll need a consent form of your own."
+			},
+			{
+				"say": "khan",
+				"text": "Careful, Doctor. Your cap's about to assist."
+			},
+			{
+				"say": "khan",
+				"text": "You can breathe, you know. Just not into the wound."
+			},
+			{
+				"say": "khan",
+				"text": "From that close, everything looks important."
+			}
+		],
+		"stare_monitor": [
+			{
+				"say": "khan",
+				"text": "It's a heartbeat, not a cricket score. You can look away."
+			},
+			{
+				"say": "khan",
+				"text": "That's my screen, Doctor. I've got one job. Let me have it."
+			},
+			{
+				"say": "khan",
+				"text": "Stare all you like. The numbers are shy."
+			}
+		],
+		"stare_khan": [
+			{
+				"say": "khan",
+				"text": "Why look at me? I put people to sleep for a living."
+			},
+			{
+				"say": "khan",
+				"text": "If it's about the crossword, seven across is suture."
+			}
+		],
+		"stare_iyer": [
+			{
+				"say": "iyer",
+				"text": "My face isn't the one we're operating on."
+			},
+			{
+				"say": "iyer",
+				"text": "Eyes down, Doctor. The wound isn't on my forehead."
+			},
+			{
+				"say": "iyer",
+				"text": "I'm flattered. Now work."
+			}
+		],
+		"stare_tom": [
+			{
+				"say": "tom",
+				"text": "What? Is it the cap? It's laundry day."
+			},
+			{
+				"say": "tom",
+				"text": "Smile all you like, Doctor. Nobody can see it under the mask."
+			}
+		]
+	}
+}
