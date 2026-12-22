@@ -15,6 +15,8 @@ const THOUGHT_FOR := 4.6
 const QUIET_FOR := 2.5
 ## The day after Mr. Malhotra's message about the model.
 const TOLD_FROM := 5
+## Under this, somebody in casualty thinks like a child.
+const CHILD := 13
 ## A finger this far from where it went down is a drag, not a tap.
 const DRAG := 12.0
 
@@ -180,7 +182,7 @@ func _listen(delta: float) -> void:
 	if _leant < DWELL:
 		return
 	_leant = 0.0
-	var text := next_thought(ward.profile, str(nearest["as"]))
+	var text := next_thought(ward.profile, nearest["as"])
 	if text.is_empty():
 		_quiet = QUIET_FOR
 		return
@@ -199,12 +201,32 @@ func _forget() -> void:
 		bar.think("", Vector2.ZERO)
 
 
-## The first thought of somebody's this doctor hasn't overheard, or "".
-static func next_thought(profile: PlayerProfile, who: String) -> String:
-	for text: String in (TableView.data()["thoughts"] as Dictionary).get(who, []):
-		if not profile.said.has(PlayerProfile.said_key("", text)):
-			return text
+## The first thought this doctor hasn't overheard, going through the lists
+## that fit whoever it is, or "".
+static func next_thought(profile: PlayerProfile, lists: Array) -> String:
+	for list: String in lists:
+		for text: String in (TableView.data()["thoughts"] as Dictionary).get(list, []):
+			if not profile.said.has(PlayerProfile.said_key("", text)):
+				return text
 	return ""
+
+
+## The lists for somebody waiting in casualty.
+static func lists_for(age: int, sex: String) -> Array:
+	if age < CHILD:
+		return ["child"]
+	if age < 30:
+		return ["waiting"]
+	return ["waiting_man" if sex == "m" else "waiting_woman", "waiting_grown", "waiting"]
+
+
+## The lists for somebody in one of the ward's beds: their own if they have
+## one, else by the age on their card in the cast.
+static func lists_in_bed(id: String) -> Array:
+	if (TableView.data()["thoughts"] as Dictionary).has(id):
+		return [id]
+	var age := int(str((StoryBook.cast().get(id, {}) as Dictionary).get("role", "")).get_slice("· ", 1).get_slice(",", 0))
+	return ["bed_grown", "bed"] if age >= 40 else ["bed"]
 
 
 ## Whoever is close to the camera and nearest the middle of the screen, as

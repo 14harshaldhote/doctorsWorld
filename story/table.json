@@ -21,8 +21,41 @@
 		"denied": "No camera, no problem. We've drawn you a desk. The chai isn't yours.",
 		"told": "A crate came for you. It's Ward 4, smaller, with all the same problems. It's in your Menu."
 	},
-	"_thoughts": "What people are thinking when the player leans in close to them, by who they are (bed: anyone lying in one, waiting: anyone in casualty). Each once a career, in order. Thoughts are silent, so none is voiced.",
+	"_thoughts": "What people are thinking when the player leans in close to them, by who they are (bed: anyone lying in one, bed_grown: who's forty or more; waiting: anyone in casualty over twelve, waiting_grown, waiting_man and waiting_woman: over thirty; child: under thirteen). Each once a career, in order. Thoughts are silent, so none is voiced.",
 	"thoughts": {
+		"bed_grown": [
+			"My brother-in-law says it's gas. My brother-in-law sells tyres.",
+			"They've put a tube in me and called it a 'line'. In my day a line was for the ration shop.",
+			"I told my office I'd be back on Monday. I didn't say which one.",
+			"She said 'small pinch'. I've been married thirty years. I know a lie about size.",
+			"If I get out of here, I'm calling my sister. I've been saying that since 2011.",
+			"My son is googling me. I can see his face. I'm going to hide his charger."
+		],
+		"waiting_grown": [
+			"The fan makes a sound like my scooter. My scooter is why I'm here."
+		],
+		"waiting_man": [
+			"My wife said go to the hospital. I said it's nothing. We'll see who gets to be right."
+		],
+		"waiting_woman": [
+			"My husband carried my bag in. He's never carried my bag. Now I'm really worried.",
+			"I left the rice on low. This had better be serious."
+		],
+		"child": [
+			"The needle is behind their back. Everybody thinks I can't see it.",
+			"The cat went that way. Nobody ever believes me about the cat.",
+			"This bench tastes funny.",
+			"I put a bead in my nose. I'm not telling them about the second bead.",
+			"That doctor has a torch. I want the torch.",
+			"My tooth is wobbly. It's not why we're here. It's more interesting.",
+			"When I grow up, I'm going to be a doctor. Or a bus.",
+			"It hurts less when nobody's looking at me like that."
+		],
+		"saroja": [
+			"Somebody sat down. In here, nobody ever sits down.",
+			"Venkat thinks I can't hear him worrying. I could hear him before he was born.",
+			"All these machines, and it's the tree outside the window I keep looking at."
+		],
 		"you": [
 			"Do I really walk like that?",
 			"From up there I look like I know where I'm going. Good. Keep it that way.",
@@ -138,17 +171,11 @@
 			"The man in the next bed has mangoes. I've started praying for his recovery and against his appetite.",
 			"The doctor said 'we'll see'. What will we see? When will we see it?",
 			"I've counted the ceiling tiles. A hundred and twelve. One is different. I'll tell someone when I'm better.",
-			"My brother-in-law says it's gas. My brother-in-law sells tyres.",
 			"I came in on my own two feet. I'd like that on record.",
-			"They've put a tube in me and called it a 'line'. In my day a line was for the ration shop.",
 			"Everyone who visits tells me about somebody who had this and died.",
 			"This pillow has seen things.",
 			"The doctor's very young. The doctor's very tired. Both of these are happening to me.",
-			"I told my office I'd be back on Monday. I didn't say which one.",
-			"She said 'small pinch'. I've been married thirty years. I know a lie about size.",
 			"The tea here isn't good. I've had four cups to be sure.",
-			"If I get out of here, I'm calling my sister. I've been saying that since 2011.",
-			"My son is googling me. I can see his face. I'm going to hide his charger.",
 			"At night the ward breathes. All of us together. It isn't a bad sound.",
 			"I've stopped being scared of the machine that beeps. I'm scared of it stopping.",
 			"They wrote 'comfortable' on my chart. Who did they ask?"
@@ -159,9 +186,7 @@
 			"If the pain goes away now, I'll look like a liar.",
 			"I only came to show my report. Everyone is bleeding. I feel underdressed.",
 			"My token number is my age. That can't be a good sign.",
-			"My wife said go to the hospital. I said it's nothing. We'll see who gets to be right.",
 			"Somebody's child is licking the bench. I'm not going to say anything. He's in the right place.",
-			"The fan makes a sound like my scooter. My scooter is why I'm here.",
 			"I had one question for the doctor. I've practised it so much that I've forgotten it.",
 			"There's a man here with a perfectly good arm. What's he hiding?",
 			"They asked for my pain from one to ten. I said seven. The man before me had said nine. Show-off.",

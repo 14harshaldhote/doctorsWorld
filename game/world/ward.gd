@@ -2531,26 +2531,26 @@ func hud_layer() -> CanvasLayer:
 ## Everybody showing in the room, as {rig, as}: "you", a colleague's id,
 ## "bed" (lying or sitting in one), "waiting" (in casualty) or "nurse".
 func faces() -> Array[Dictionary]:
-	var found: Array[Dictionary] = [{"rig": player, "as": "you"}]
+	var found: Array[Dictionary] = [{"rig": player, "as": ["you"]}]
 	var thinkers: Dictionary = TableView.data()["thoughts"]
 	if place == "casualty":
 		for patient in shift.patients if shift != null else []:
 			var rig := casualty.rig_of(patient)
-			if rig != null and is_instance_valid(rig) and rig.visible:
-				found.append({"rig": rig, "as": "waiting"})
+			if rig != null and is_instance_valid(rig) and rig.visible and patient.state in ["waiting", "seeing", "done"]:
+				found.append({"rig": rig, "as": WardTable.lists_for(patient.age, patient.sex())})
 	var beds: Array[AvatarRig] = []
 	if place == "ward":
 		for bed_id: String in BEDS:
 			var rig := bed(bed_id).patient
 			if rig != null and is_instance_valid(rig) and rig.visible:
 				beds.append(rig)
-				found.append({"rig": rig, "as": "bed"})
+				found.append({"rig": rig, "as": WardTable.lists_in_bed(_id_of(rig))})
 	for id: String in people:
 		var rig := rig_for(id)
 		if rig == null or not rig.visible or rig in beds or absf(rig.position.y - player.position.y) > 10.0:
 			continue
 		if thinkers.has(id):
-			found.append({"rig": rig, "as": id})
+			found.append({"rig": rig, "as": [id]})
 	return found
 
 

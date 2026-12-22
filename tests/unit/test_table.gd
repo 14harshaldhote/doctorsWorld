@@ -243,13 +243,27 @@ func test_every_thought_has_a_thinker_and_is_new() -> void:
 	var seen := {}
 	var cast := StoryBook.cast()
 	for who: String in TableView.data()["thoughts"]:
-		expect(cast.has(who) or who in ["you", "bed", "waiting", "nurse"], who)
+		expect(cast.has(who) or who in ["you", "bed", "bed_grown", "waiting", "waiting_grown", "waiting_man", "waiting_woman",
+			"child", "nurse"], who)
 		for text: String in TableView.data()["thoughts"][who]:
 			expect(not seen.has(text), "said once: " + text)
 			seen[text] = true
 	for line: String in TableView.data()["cat"]["lines"]:
 		expect(not seen.has(line))
 		seen[line] = true
+
+
+func test_people_think_like_themselves() -> void:
+	expect_equal(WardTable.lists_for(6, "m"), ["child"])
+	expect_equal(WardTable.lists_for(17, "f"), ["waiting"])
+	expect_equal(WardTable.lists_for(44, "f")[0], "waiting_woman")
+	expect_equal(WardTable.lists_in_bed("dev"), ["bed"], "fifteen")
+	expect_equal(WardTable.lists_in_bed("lakshmi"), ["bed_grown", "bed"], "fifty-eight")
+	expect_equal(WardTable.lists_in_bed("saroja"), ["saroja"], "nobody else's jokes")
+	expect_equal(WardTable.lists_in_bed("nobody"), ["bed"])
+	for lists: Array in [WardTable.lists_for(6, "f"), WardTable.lists_for(50, "m"), WardTable.lists_in_bed("bansal")]:
+		for list: String in lists:
+			expect((TableView.data()["thoughts"] as Dictionary).has(list), list)
 
 
 func test_the_cat_is_found_once_a_day() -> void:
