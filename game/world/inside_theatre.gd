@@ -14,16 +14,10 @@ extends Node3D
 ## The eyes are InsideView's, the hands GlovedHands', the words InsideBar's.
 
 const DATA := "res://story/inside.json"
-## Places round the table (its foot is the origin, the doctor's side +z).
+## Where the doctor stands (the table's foot is the origin, their side +z).
+## The rest is InsidePlaces'.
 const YOU := Vector3(0.2, 0, 0.84)
-const TROLLEY := Vector3(2.0, 0, 0.72)
-const TROLLEY_TURN := -PI / 2 + 0.2
-const AT_TROLLEY := Vector3(1.24, 0, 0.86)
 const WOUND := Vector3(0.18, OperatingTable.SKIN_Y, -0.01)
-const LEAD := Vector3(0.14, 0, -0.76)
-const ANAESTHETIST := Vector3(-1.42, 0, 0.8)
-const SCRUB := Vector3(2.72, 0, 0.5)
-const RUNNER := Vector3(1.0, 0, -0.84)
 ## Where the doctor looks first: over the wound, at whoever leads.
 const FIRST_LOOK := Vector3(0.16, 1.12, -0.3)
 ## The monitor's arm is pulled up to clear the drape between it and them,
@@ -54,8 +48,17 @@ const TOO_CLOSE := 0.36
 const FETCHING := 3.5
 const EASED := 0.35
 const NO_HURRY := 12.0
+## Seconds of looking for clear floor before the game offers another way.
+const NO_ROOM_AFTER := 14.0
 ## How long a line stays up once it has been said, when nothing hangs on it.
 const LINGER := 4.0
+## The floor that is the theatre's own, for whoever walks into it, and how
+## long before the cat is mentioned again.
+const IN_THE_THEATRE := Rect2(-1.6, -1.1, 3.2, 1.6)
+const PET_EVERY := 90.0
+const MOST_DROPPED := 4
+## How often the team looks whether they stand in the furniture.
+const SHUFFLE_EVERY := 1.5
 
 static var _data := {}
 
@@ -71,8 +74,12 @@ var asking := false
 
 ## What is being asked about the player's own room, or null.
 var card: RoomCard
+## Where the trolley and everybody stand now (InsidePlaces).
+var places := {}
+## True while something sharp is held down, because a real person is in the
+## picture. The operation waits.
+var sharps_down := false
 
-var _seated := false
 var _lab: Node3D
 var _was := {}
 var _hidden: Array[Node3D] = []
@@ -92,6 +99,14 @@ var _dwell := {}
 var _since := QUIET
 var _said_for := 0.0
 var _last_hint := ""
+var _shuffle_in := 0.0
+var _pet_said := 0.0
+var _solids: Node3D
+var _dropped: Array[Node3D] = []
+var _carried := ""
+var _taken_at := Vector3.ZERO
+var _rolled := false
+var _slips := false
 
 
 static func data() -> Dictionary:
@@ -130,11 +145,14 @@ func open() -> void:
 	position = _table().position
 	rotation = _table().rotation
 	var tray: Array = _op().procedure.get("tray", Instruments.ALL)
+	places = InsidePlaces.LAYOUTS[0].duplicate()
+	for who: String in InsidePlaces.SPOTS:
+		places[who] = InsidePlaces.SPOTS[who][0]
 	trolley = InstrumentTrolley.new(tray)
-	trolley.position = TROLLEY
-	trolley.rotation.y = TROLLEY_TURN
+	trolley.position = places["trolley"]
+	trolley.rotation.y = places["turn"]
 	add_child(trolley)
-	LowPoly.put(self, LowPoly.shadow_blob(0.8, Vector2(0.55, 0.95)), Vector3(TROLLEY.x, 0.004, TROLLEY.z))
+	LowPoly.put(trolley, LowPoly.shadow_blob(0.8, Vector2(0.95, 0.55)), Vector3(0, 0.004, 0))
 	_mark_seniors()
 	hands = GlovedHands.new()
 	add_child(hands)
@@ -142,12 +160,13 @@ func open() -> void:
 	_runner.name = "Runner"
 	add_child(_runner)
 	Theatre.dress_for_theatre(_runner, false)
-	_stand(_runner, RUNNER, Vector3(0.2, 0, 0.3))
+	_stand(_runner, places["runner"], Vector3(0.2, 0, 0.3))
 	_gather()
 	_build_walls()
 	_build_screen()
 	StaticBatch.optimise(self)
 	view = InsideView.new()
+	view.fit = FloorFit.new(InsidePlaces.NEEDS, InsidePlaces.wishes())
 	add_child(view)
 	view.ground = _ground()
 	view.changed.connect(_on_changed)
@@ -157,6 +176,7 @@ func open() -> void:
 	bar.sign_pressed.connect(_on_sign)
 	bar.take_pressed.connect(func() -> void: take(_offered))
 	bar.move_pressed.connect(view.lift)
+	bar.picture_pressed.connect(_only_a_picture)
 	view.open(YOU + Vector3(0, 0, 0.12), FIRST_LOOK)
 	if view.held:
 		var safe: Dictionary = data()["safety"]
@@ -221,6 +241,10 @@ func _build_walls() -> void:
 
 func _on_changed() -> void:
 	_walls.visible = view.drawn
+	if not view.drawn and view.placed:
+		_arrange()
+	elif view.drawn:
+		_put_everybody(InsidePlaces.LAYOUTS[0])
 	# In the player's own room the theatre leaves its walls behind.
 	_show_room(view.drawn)
 	_last_hint = ""
@@ -252,19 +276,31 @@ func _put_away_card() -> void:
 func _on_card(which: String) -> void:
 	_put_away_card()
 	match which:
-		"clear", "seated":
+		"clear":
 			view.begin()
-			if which == "seated":
-				_seated = true
+		"again":
+			view.lift()
+		"anyway":
+			view.trust()
+		"seated":
+			view.sit()
 		"drawn":
 			view.use_drawn()
 		"carry_on":
+			view.guard.carry_on()
+		"picture":
+			_only_a_picture()
 			view.guard.carry_on()
 
 
 ## Stops for a player who is about to walk into something: the theatre
 ## fades out of their way and says why. They carry on when they're ready.
 func _mind_the_room() -> void:
+	if view.looking() and card == null and not view.held and view.waited() > NO_ROOM_AFTER and view.measuring():
+		var tight: Dictionary = data()["safety"]["tight" if view.crowded() else "unseen"]
+		_ask(str(tight["title"]), tight["lines"],
+			[["again", tight["again"]], ["seated", data()["safety"]["seated"]], ["anyway", tight["anyway"]]], 0.55)
+		return
 	if view.drawn or not view.placed:
 		if card != null and card.button("carry_on") != null:
 			_put_away_card()
@@ -275,26 +311,117 @@ func _mind_the_room() -> void:
 			bar.say(str(data()["safety"]["notes"][guard.note]), 2.5)
 		return
 	if card == null:
+		if guard.stopped in ["fast", "close"]:
+			# Steel in one hand and a phone in the other: something goes.
+			drop_tool(guard.going() * 0.8)
 		var safe: Dictionary = data()["safety"]
 		var why: Array = safe["stops"][guard.stopped]
-		_ask(str(why[0]), [why[1]], [["carry_on", safe["carry_on"]]], 0.0)
+		var choices := [["carry_on", safe["carry_on"]]]
+		if guard.stopped == "visitor":
+			choices.append(["picture", safe["picture"]])
+		_ask(str(why[0]), [why[1]], choices, 0.0)
 		Sfx.play(screen, "thud", -8.0)
-	card.button("carry_on").disabled = not guard.calm(view.link.pose, view.anchor)
+	card.button("carry_on").disabled = not guard.calm(view.link.pose, view.anchor) \
+		or (guard.stopped == "visitor" and _visitor("person") != null)
 
 
 ## The team's places round the table, and where they stood before.
 func _gather() -> void:
 	var op := _op()
-	var places := {op.role("lead"): LEAD, op.role("scrub"): SCRUB, op.role("anaesthetist"): ANAESTHETIST}
-	for who: String in places:
-		var rig := _rig(who)
+	for part: String in ["lead", "scrub", "anaesthetist"]:
+		var rig := _rig(op.role(part))
 		if rig == null or not rig.visible:
 			continue
 		_was[rig] = {"at": rig.transform, "mood": rig.mood}
-		_stand(rig, places[who], YOU if who != op.role("scrub") else AT_TROLLEY)
+		_stand(rig, places[part], YOU if part != "scrub" else places["at"])
 	for child in _lab.find_children("BackTable", "Node3D", true, false):
 		_hidden.append(child as Node3D)
 		(child as Node3D).visible = false
+
+
+# --- Real people and animals ------------------------------------------------------------
+
+## Whoever real stands in the theatre: "person" or "pet", or null.
+func _visitor(kind: String) -> Variant:
+	return view.people.within(view.floor_plan(), IN_THE_THEATRE, kind)
+
+
+## Something sharp goes down while a real person is in the picture, the
+## operation waits for somebody who walks into it, and a cat gets a word.
+func _mind_the_people(delta: float) -> void:
+	_pet_said -= delta
+	if view.drawn or not view.placed or _op().finished or view.lost():
+		sharps_down = false
+		bar.picture.visible = false
+		return
+	var held := _op().in_hand if not _op().in_hand.is_empty() else _fetching
+	var there := view.people.in_picture(view.link)
+	var was := sharps_down
+	sharps_down = there and held in Instruments.SHARP and card == null
+	if sharps_down != was:
+		bar.say(str(data()["safety"]["notes"]["sharps"]) if sharps_down else "")
+	bar.picture.visible = there and card == null and view.people.may_be_a_picture(view.link)
+	if view.guard.stopped.is_empty() and card == null and _visitor("person") != null:
+		view.guard.stopped = "visitor"
+	elif _pet_said <= 0.0 and card == null and not sharps_down:
+		var pet: Variant = _visitor("pet")
+		if pet != null:
+			_pet_said = PET_EVERY
+			bar.say(str(data()["safety"]["notes"][pet["kind"]]), 6.0)
+
+
+func _only_a_picture() -> void:
+	view.people.only_pictures(view.link)
+	bar.picture.visible = false
+
+
+## Everybody finds a place on the player's own floor that is free.
+func _arrange() -> void:
+	_put_everybody(InsidePlaces.LAYOUTS[view.fit.wish])
+
+
+func _put_everybody(layout: Dictionary) -> void:
+	for part: String in layout:
+		places[part] = layout[part]
+	trolley.position = places["trolley"]
+	trolley.rotation.y = places["turn"]
+	var taken: Array[Vector3] = [places["scrub"], places["trolley"], YOU]
+	for part: String in InsidePlaces.SPOTS:
+		places[part] = InsidePlaces.SPOTS[part][0] if view.drawn \
+			else InsidePlaces.spot_for(part, view.room, view.floor_plan(), taken)
+		taken.append(places[part])
+	for part: String in ["lead", "scrub", "anaesthetist", "runner"]:
+		var rig := _runner if part == "runner" else _rig(_op().role(part))
+		if rig != null and (part == "runner" or _was.has(rig)):
+			_stand(rig, places[part], YOU if part != "scrub" else places["at"])
+	view.ground = _ground()
+
+
+## Somebody who turns out to stand in the player's sofa steps out of it.
+func _mind_the_furniture(delta: float) -> void:
+	if view.drawn or not view.placed:
+		return
+	_shuffle_in -= delta
+	if _shuffle_in <= 0.0:
+		_shuffle_in = SHUFFLE_EVERY
+		for part: String in InsidePlaces.SPOTS:
+			if InsidePlaces.trouble(places[part], view.room, view.floor_plan()) < 1.2:
+				continue
+			var taken: Array[Vector3] = [places["trolley"], view.feet()]
+			for other: String in ["lead", "scrub", "anaesthetist", "runner"]:
+				if other != part:
+					taken.append(places[other])
+			places[part] = InsidePlaces.spot_for(part, view.room, view.floor_plan(), taken)
+	for part: String in InsidePlaces.SPOTS:
+		var rig := _runner if part == "runner" else _rig(_op().role(part))
+		if rig == null or (part != "runner" and not _was.has(rig)):
+			continue
+		var to: Vector3 = places[part] if rig == _runner else transform * (places[part] as Vector3)
+		var left := Vector2(to.x - rig.position.x, to.z - rig.position.z)
+		rig.moving = move_toward(rig.moving, 1.0 if left.length() > 0.05 else 0.0, delta * 5.0)
+		if left.length() > 0.02:
+			var step := left.limit_length(delta * 0.8)
+			rig.position += Vector3(step.x, 0, step.y)
 
 
 func _stand(rig: AvatarRig, at: Vector3, facing: Vector3) -> void:
@@ -331,10 +458,11 @@ static func _runner_look() -> AvatarConfig:
 func _ground() -> WalkArea:
 	var ground := WalkArea.new(InsideView.ROOM, 0.2, 0.2)
 	ground.add_blocker(Rect2(-1.05, -0.32, 2.1, 0.64))
-	ground.add_blocker(Rect2(TROLLEY.x - 0.36, TROLLEY.z - 0.68, 0.72, 1.36))
+	ground.add_blocker(InsidePlaces._round(places["trolley"], places["turn"], InsidePlaces.TROLLEY).grow(-0.02))
 	ground.add_blocker(Rect2(-1.68, -0.85, 0.75, 0.6))
 	ground.add_blocker(Rect2(-1.1, 0.4, 0.1, 0.1))
-	for at: Vector3 in [LEAD, ANAESTHETIST, SCRUB, RUNNER]:
+	for part: String in ["lead", "scrub", "anaesthetist", "runner"]:
+		var at := places[part] as Vector3
 		ground.add_blocker(Rect2(at.x - 0.16, at.z - 0.16, 0.32, 0.32))
 	return ground
 
@@ -481,6 +609,73 @@ func take(tool: String) -> void:
 	Sfx.play(screen, "tap", -8.0)
 
 
+## What the doctor holds slips out of their hand and falls, on this floor or
+## the player's own. The scrub nurse has another.
+func drop_tool(push: Vector2) -> void:
+	var tool := _op().in_hand
+	if tool.is_empty() or _op().finished or hands.fumbling():
+		return
+	_build_solids()
+	var body := DroppedTool.new(tool)
+	add_child(body)
+	body.transform = hands.tool_place()
+	var along := push if view.drawn else push.rotated(view.facing)
+	body.linear_velocity = Vector3(along.x, 0.5, along.y).limit_length(2.5)
+	body.angular_velocity = Vector3(4.0, 2.5, -3.0)
+	hands.fumble()
+	_dropped.append(body)
+	if _dropped.size() > MOST_DROPPED:
+		(_dropped.pop_front() as Node3D).queue_free()
+	var line := _next("dropped", _op().role("scrub"))
+	if line.is_empty():
+		bar.say(str(data()["hints"]["dropped"]), 4.0)
+	else:
+		_remark(_op().role("scrub"), line)
+
+
+## The floor, the table, the trolley and whatever the phone has seen in the
+## room, for things to fall on. Built when something falls.
+func _build_solids() -> void:
+	if _solids != null:
+		_solids.queue_free()
+	_solids = Node3D.new()
+	_solids.name = "Solids"
+	add_child(_solids)
+	PhysicsWorld.floor_slab(_solids, 0.0, Rect2(-8, -8, 16, 16))
+	PhysicsWorld.box(_solids, Vector3(0, 0.45, 0), Vector3(2.0, 0.9, 0.6), "Table")
+	var tray := PhysicsWorld.box(_solids, (places["trolley"] as Vector3) + Vector3(0, 0.45, 0), Vector3(1.32, 0.9, 0.62), "Tray")
+	tray.rotation.y = places["turn"]
+	if view.drawn:
+		PhysicsWorld.walls(_solids, 0.0, InsideView.ROOM)
+		return
+	var plan := view.floor_plan()
+	for run in view.room.rows_near(Vector2(view.anchor.x, view.anchor.z), 3.2):
+		var middle := plan.affine_inverse() * run.get_center()
+		var solid := PhysicsWorld.box(_solids, Vector3(middle.x, 0.5, middle.y), Vector3(run.size.x, 1.0, run.size.y), "Real")
+		solid.rotation.y = -view.facing
+
+
+## Tired hands drop things, once in an operation at most, on the way back
+## from the trolley.
+func _mind_the_grip() -> void:
+	var op := _op()
+	if op.in_hand == _carried:
+		if _slips and op.phase == "act" and not at_the_table() and _far_enough():
+			_slips = false
+			drop_tool(Vector2.ZERO)
+		return
+	_carried = op.in_hand
+	_taken_at = view.feet()
+	if not _carried.is_empty() and not _rolled and op.tremor >= Spills.TIRED_FROM:
+		_rolled = true
+		_slips = hash("grip|%d|%s" % [screen.profile.day if screen.profile != null else 0, _carried]) % 100 < 100.0 * Spills.chance(op.tremor)
+
+
+func _far_enough() -> bool:
+	var here := view.feet()
+	return Vector2(here.x - _taken_at.x, here.z - _taken_at.z).length() > 0.25
+
+
 ## The hand has reached the tray (or the scrub nurse's has reached you).
 func _tick_fetch(delta: float) -> void:
 	_wrong_left = maxf(0.0, _wrong_left - delta)
@@ -525,7 +720,7 @@ func _remark(who: String, line: String) -> void:
 ## True while the floor is being looked for or was lost, or the player has been stopped
 ## or asked something about their room: the operation waits.
 func waits() -> bool:
-	return view != null and (view.looking() or view.lost() or card != null or not view.guard.stopped.is_empty())
+	return view != null and (view.looking() or view.lost() or card != null or not view.guard.stopped.is_empty() or sharps_down)
 
 
 ## True when the doctor stands where they can work on the wound.
@@ -537,7 +732,7 @@ func at_the_table() -> bool:
 ## True for a point on the skin, near enough to touch, while there is work
 ## to do there. The operation gets those touches; the rest turn the head.
 func on_the_skin(point: Vector2) -> bool:
-	return at_the_table() and _op().phase in ["act", "search"] and _table().skin_point(_camera(), point) != null
+	return not hands.fumbling() and at_the_table() and _op().phase in ["act", "search"] and _table().skin_point(_camera(), point) != null
 
 
 func _middle_tool() -> String:
@@ -551,9 +746,21 @@ func in_view(place: Vector3) -> bool:
 	return not camera.is_position_behind(there) and Rect2(Vector2.ZERO, screen.size).grow(-UiKit.px(24)).has_point(camera.unproject_position(there))
 
 
+## True for a touch on a real person, which does nothing to anybody.
+func _on_somebody(point: Vector2) -> bool:
+	if view.drawn or not view.placed or card != null or not view.people.on_person(view.link, point / screen.size):
+		return false
+	if not sharps_down:
+		bar.say(str(data()["safety"]["notes"]["person"]), 5.0)
+	return true
+
+
 ## Each of these is true when the touch was the theatre's, not the wound's.
 func press(point: Vector2) -> bool:
 	_press_at = point
+	if _on_somebody(point):
+		_turning = true
+		return true
 	_turning = not on_the_skin(point)
 	return _turning
 
@@ -565,6 +772,8 @@ func drag(by: Vector2) -> bool:
 
 
 func tap(point: Vector2) -> bool:
+	if _on_somebody(point):
+		return true
 	if waits():
 		if card == null and view.put_down():
 			Sfx.play(screen, "thud", -10.0)
@@ -593,14 +802,23 @@ func _on_sign(which: String) -> void:
 			if reaches(_middle_tool()):
 				view.face(trolley.instrument_point(_middle_tool()))
 			else:
-				view.go_to(AT_TROLLEY, trolley.instrument_point(_middle_tool()))
+				_walk_to(places["at"], trolley.instrument_point(_middle_tool()))
 		"table":
 			if at_the_table():
 				view.face(WOUND)
 			else:
-				view.go_to(YOU, WOUND)
+				_walk_to(YOU, WOUND)
 		"ask":
 			ask()
+
+
+## The doctor goes there by themselves, except across the player's own
+## floor: there the table stays where it is, and the legs are the player's.
+func _walk_to(at: Vector3, look: Vector3) -> void:
+	if view.drawn:
+		view.go_to(at, look)
+	else:
+		bar.say(str(data()["hints"]["walk"]), 3.0)
 
 
 # --- Every frame -----------------------------------------------------------------------------
@@ -610,16 +828,21 @@ func tick(delta: float) -> void:
 	view.tick(delta)
 	bar.tick(delta)
 	_mind_the_room()
+	_mind_the_people(delta)
+	_mind_the_furniture(delta)
 	_say_hint()
 	var op := _op()
 	if waits():
 		bar.speak("", "", 0, Vector2.ZERO, [], delta)
+		if sharps_down:
+			_tick_hands(delta)
 		return
 	# Nobody hurries across a real floor: there the clocks wait for them.
 	op.ease = 1.0 if at_the_table() or op.finished else (EASED if view.drawn else 0.0)
 	if _rank() < Rank.SURGEON:
 		op.fetching = FETCHING if view.drawn else NO_HURRY
 	_tick_fetch(delta)
+	_mind_the_grip()
 	_look_about()
 	_tick_hands(delta)
 	if _monitor != null:
@@ -655,12 +878,12 @@ func after_camera(delta: float) -> void:
 	var tray := trolley.instrument_point(_middle_tool())
 	var fetch := calling and not asking and (not reaches(_middle_tool()) or not in_view(tray))
 	bar.point("trolley", str(tags["trolley" if op.role("scrub") == "tom" else "trolley_other"]) if fetch else "", _camera(),
-		transform * (TROLLEY + Vector3(0, 1.05, 0)), clear)
+		transform * ((places["trolley"] as Vector3) + Vector3(0, 1.05, 0)), clear)
 	var back := open and op.phase in ["act", "search"] and (not at_the_table() or not in_view(WOUND))
 	bar.point("table", str(tags["table"]) if back else "", _camera(), transform * (WOUND + Vector3(0, 0.12, 0)), clear)
 	var lead := _rig(op.role("lead"))
 	bar.point("ask", str(tags["ask"]) % op.lead_name() if calling and asking else "", _camera(),
-		lead.face_point() + Vector3(0, 0.32, 0) if lead != null else transform * (LEAD + Vector3(0, 1.8, 0)), clear)
+		lead.face_point() + Vector3(0, 0.32, 0) if lead != null else transform * ((places["lead"] as Vector3) + Vector3(0, 1.8, 0)), clear)
 	for which: String in ["trolley", "table", "ask", "take"]:
 		var button := bar.button(which)
 		if button.visible:
@@ -717,6 +940,7 @@ func _tick_hands(delta: float) -> void:
 	for tool: String in trolley.laid:
 		trolley.show_item(tool, tool != op.in_hand)
 	hands.take(op.in_hand)
+	hands.lower = sharps_down
 	var work: Variant = null
 	if at_the_table() and view.placed and not op.finished and op.phase in ["act", "beat", "search"] and view.blend >= 1.0:
 		work = _table().working_tip()
@@ -777,7 +1001,7 @@ func _say_hint() -> void:
 		bar.say("")
 	elif hint == "drawn" and OS.get_name() == "macOS":
 		bar.say(str(hints["drawn_keys"]), 7.0)
-	elif hint == "placed" and _seated:
+	elif hint.begins_with("drawn") and view.seated:
 		bar.say(str(data()["safety"]["seated_hint"]), 7.0)
 	elif hint in ["placed", "drawn"]:
 		bar.say(str(hints[hint]), 7.0)

@@ -2,13 +2,14 @@
 extends EditorExportPlugin
 ## On an iOS export, adds table_ios.cpp to the Xcode project's generated C++
 ## file and links the frameworks it uses: ARKit finds the table and says
-## where the phone is, AVFoundation asks for the camera, CoreVideo hands the
-## picture over. The game talks to that code through three environment
-## variables and one temporary file (see TableLink), so it needs no engine
-## headers and builds with any Godot version.
+## where the phone is, Vision whether somebody is in the picture,
+## AVFoundation asks for the camera, CoreVideo hands the picture over. The
+## game talks to that code through three environment variables and one
+## temporary file (see TableLink), so it needs no engine headers and builds
+## with any Godot version.
 
 const SOURCE := "res://addons/dw_table/table_ios.cpp"
-const FRAMEWORKS := ["ARKit", "AVFoundation", "CoreVideo", "CoreGraphics"]
+const FRAMEWORKS := ["ARKit", "AVFoundation", "CoreVideo", "CoreGraphics", "Vision"]
 
 
 func _get_name() -> String:

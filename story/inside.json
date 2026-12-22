@@ -6,6 +6,10 @@
 		"slow": "No floor yet. More light helps. So does moving the laundry.",
 		"raised": "That's a table. The patient already has one. Try the floor.",
 		"far": "Nearer. Point at the floor two steps in front of you, the bit you cleared.",
+		"measuring": "Move the phone slowly over the floor. Amber hasn't been looked at yet.",
+		"crowded": "Something of yours stands there. Show me a clearer bit of floor.",
+		"dropped": "That one's on the floor now. You've been handed a clean one.",
+		"walk": "These are your own legs, doctor. It's two steps.",
 		"found": "That'll do for a theatre. Tap to put the table there.",
 		"placed": "Now walk. Lean in, turn round, look at people. The sofa is still real, so mind your knees.",
 		"lost": "Lost the floor. Look down slowly. The patient isn't going anywhere.",
@@ -23,16 +27,49 @@
 			"Walk slowly, and look where you're going. Nothing in here will ever need you to hurry.",
 			"If you're under 13, keep a grown-up in the room. They can hold the retractor."
 		],
+		"tight": {
+			"title": "No room for a table here",
+			"lines": [
+				"I can see furniture wherever a bed would go. A patient takes about two metres by one, plus you.",
+				"Move something, try another room, or stay in your chair and I'll bring a theatre."
+			],
+			"again": "Look again",
+			"anyway": "There is room"
+		},
+		"unseen": {
+			"title": "I can't see enough floor",
+			"lines": [
+				"More light helps, and moving the phone slowly from side to side. Plain shiny floors are hard for a phone.",
+				"A phone can't see glass or a plain white wall at all. You can, so only say there's room if there is."
+			],
+			"again": "Look again",
+			"anyway": "There is room"
+		},
 		"clear": "The floor is clear",
 		"seated": "I'll stay seated",
 		"drawn": "No camera",
-		"seated_hint": "Stay where you are. Tap a sign and the theatre comes to you.",
+		"seated_hint": "Stay in your chair. Turn the phone to look round, lean in, tap a sign to walk.",
 		"carry_on": "Carry on",
 		"notes": {
 			"back": "You're walking backwards. Turn round and look first.",
+			"close": "Something real is right in front of you.",
+			"sharps": "Sharps down. That's a real person, and they haven't signed anything.",
+			"person": "That one's real. If they're unwell, they need a real doctor.",
+			"cat": "There's a cat in your theatre. It hasn't scrubbed, and it doesn't plan to.",
+			"dog": "There's a dog in your theatre. Very good boy, not very sterile. Mind your step.",
+			"blind": "I haven't seen the floor there. Look down before you step.",
 			"dark": "It's dark in there. Put a light on before you take a step."
 		},
+		"picture": "It's only a picture",
 		"stops": {
+			"visitor": [
+				"Somebody real has walked in",
+				"They can't see any of this, so to them you're waving a phone at nothing. Let them pass first."
+			],
+			"close": [
+				"That one's real",
+				"There's something of yours in front of you. Go round it. Nobody in here can stitch a real shin."
+			],
 			"fast": [
 				"Slow down",
 				"Walk, don't run. The patient is asleep, and your furniture isn't expecting you."
@@ -204,6 +241,12 @@
 				"say": "tom",
 				"text": "You point, I ignore. Come and take it."
 			}
+		],
+		"dropped": [
+			{"say": "tom", "text": "That's on the floor now, and the floor isn't sterile. Here's a clean one."},
+			{"say": "tom", "text": "Gravity one, surgeon nil. Take the new one."},
+			{"say": "tom", "text": "Don't even look at it. The five second rule is for biscuits."},
+			{"say": "tom", "text": "I count these, remember? One of them is under the table. Here."}
 		],
 		"wander": [
 			{

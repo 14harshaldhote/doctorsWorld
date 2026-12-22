@@ -46,6 +46,9 @@ const JOBS := {
 	"drill": "Drill a channel in bone over the wire",
 	"plate": "Hold a broken bone together while it heals",
 }
+## What cuts, pricks or burns: never held up while a real person is in the
+## picture (1.36.0).
+const SHARP := ["scalpel", "scissors", "needle_holder", "syringe", "port", "hook", "wire", "drill", "clamp", "forceps"]
 ## The rank that may pick each one up without asking (1.35.0), as in a real
 ## theatre: interns hold things open and keep them dry, junior residents
 ## hold, clamp, cut thread and stitch, senior residents cut and burn.

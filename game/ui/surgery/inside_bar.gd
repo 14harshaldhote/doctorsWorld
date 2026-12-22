@@ -9,10 +9,12 @@ extends Control
 signal sign_pressed(which: String)
 signal take_pressed
 signal move_pressed
+signal picture_pressed
 
 const PAD := 92.0
 
 var move: Button
+var picture: Button
 var _hint: PanelContainer
 var _hint_text: Label
 var _hint_time := 0.0
@@ -88,6 +90,12 @@ func _ready() -> void:
 	move.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	move.pressed.connect(func() -> void: move_pressed.emit())
 	column.add_child(move)
+	picture = UiKit.chip("It's only a picture", false, 44)
+	picture.name = "Picture"
+	picture.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	picture.pressed.connect(func() -> void: picture_pressed.emit())
+	picture.visible = false
+	column.add_child(picture)
 
 
 func _sign() -> Button:

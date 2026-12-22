@@ -46,20 +46,42 @@ var reason := ""
 var held := false
 ## Watches how they walk about their own room.
 var guard := RoomGuard.new()
+## What the phone has seen of the room, and where in it a bed fits.
+var room := RoomMap.new()
+var fit := FloorFit.new([Rect2(-1.1, -0.4, 2.2, 0.8)])
+## True for a player in a chair: the phone turns the head in the drawn one.
+var seated := false
+var _seat_pose: Variant = null
+var _seat_yaw := 0.0
+var _lean := Vector3.ZERO
+## Real people and animals in the room.
+var people := RoomPeople.new()
+## True once the player has said themselves that there is room.
+var trusted := false
 ## How high the phone was when the theatre was put down.
 var tall := 1.5
 var _through := 0.0
+## Seconds since the last picture from the phone.
+var _since := 0.0
+var _plan_in := 0.0
 var _lost := 0.0
+## True once the phone is sure how high the floor is.
+var _sure := false
 ## 0 in the usual shot, 1 behind the doctor's own eyes.
 var blend := 0.0
 ## Where the doctor stands (x, z) and where they look, on the drawn floor.
 var spot := Vector3.ZERO
 var yaw := 0.0
 var pitch := 0.0
-## In a real room: where the theatre stands, which way it faces, how far a
-## tap on a sign has moved the doctor in it, and how much it was raised.
-var anchor := Vector3.ZERO
-var facing := 0.0
+## In a real room: where the theatre stands and which way it faces, how far
+## a tap on a sign has moved the doctor in it, and how much it was raised.
+var stands := RoomAnchor.new()
+var anchor: Vector3:
+	get:
+		return stands.at
+var facing: float:
+	get:
+		return stands.facing
 var slide := Vector3.ZERO
 var raised := 0.0
 ## Where the furniture and the people let the doctor walk.
@@ -74,6 +96,9 @@ var _waited := 0.0
 var _slow := 0
 var _half := false
 var _behind: PhonePicture
+var _plan: FloorPlan
+var _mask := -1
+var _masked: Camera3D
 
 
 func _init() -> void:
@@ -97,6 +122,7 @@ func open(at: Vector3, look: Vector3) -> void:
 	slide = Vector3.ZERO
 	raised = 0.0
 	_waited = 0.0
+	_look_afresh()
 	stand(at, look)
 	if not drawn:
 		if _behind == null:
@@ -117,9 +143,26 @@ func begin() -> void:
 		changed.emit()
 
 
+## The floor the theatre stands on, from its own places to the room's.
+func floor_plan() -> Transform2D:
+	return FloorFit.plan(Vector2(anchor.x, anchor.z), facing)
+
+
+## For whoever stays in their chair: the theatre with its own walls, and the
+## phone is a window into it. Turning and leaning with it looks round; the
+## signs do the walking.
+func sit() -> void:
+	RoomGuard.agreed = true
+	use_drawn()
+	seated = true
+	_seat_pose = null
+	_start_camera()
+
+
 ## The theatre with its own walls after all.
 func use_drawn() -> void:
 	held = false
+	seated = false
 	link.stop()
 	drawn = true
 	placed = true
@@ -133,6 +176,7 @@ func shut() -> void:
 	if not on:
 		return
 	on = false
+	_only_the_plan(_masked, false)
 	link.stop()
 	stop_walking()
 	if _behind != null:
@@ -146,8 +190,19 @@ func lift() -> void:
 		placed = false
 		slide = Vector3.ZERO
 		_waited = 0.0
+		_look_afresh()
 		_start_camera()
 		changed.emit()
+
+
+func _look_afresh() -> void:
+	_sure = false
+	trusted = false
+	stands.forget()
+	fit.forget()
+	if _plan == null and not drawn:
+		_plan = FloorPlan.new(fit.needs)
+		add_child(_plan)
 
 
 ## True while a clear bit of floor is being looked for: the operation waits.
@@ -163,7 +218,8 @@ func lost() -> bool:
 
 ## True when the phone points at something flat that is a table, not a floor.
 func on_a_table() -> bool:
-	return looking() and link.steady and link.spot != null and link.pose.origin.y - (link.spot as Vector3).y < FLOOR_FROM
+	return looking() and link.steady and link.spot != null and (link.pose.origin.y - (link.spot as Vector3).y < FLOOR_FROM
+		or RoomMap.is_raised(link, link.spot))
 
 
 ## True when the floor it points at is across the room: the theatre would
@@ -173,8 +229,33 @@ func too_far() -> bool:
 		and Vector2(link.pose.origin.x - (link.spot as Vector3).x, link.pose.origin.z - (link.spot as Vector3).z).length() > PLACE_WITHIN
 
 
-func can_place() -> bool:
+func _floor_ahead() -> bool:
 	return looking() and link.steady and link.spot != null and not on_a_table() and not too_far()
+
+
+## True while the phone sees a floor and is still working out how high it is
+## and how far it goes.
+func measuring() -> bool:
+	return _floor_ahead() and not can_place()
+
+
+## True when the floor is seen, and something stands wherever a bed would.
+func crowded() -> bool:
+	return measuring() and _sure and fit.crowded()
+
+
+func can_place() -> bool:
+	return _floor_ahead() and _sure and (fit.good() or (trusted and fit.ready))
+
+
+## Seconds a floor has been looked for, for whoever has to help.
+func waited() -> float:
+	return _waited
+
+
+## The player has looked for themselves and there is room.
+func trust() -> void:
+	trusted = true
 
 
 ## Stands the operating table where the phone points, the doctor's side
@@ -189,12 +270,14 @@ func put_down() -> bool:
 	return true
 
 
+## Where the bed would stand: where the phone points, or as near to that as
+## there is room for it.
 func _aim_at_floor() -> void:
-	anchor = link.spot
-	var back := link.pose.origin - anchor
-	facing = atan2(back.x, back.z)
-	raised = maxf(0.0, LOWEST - back.y)
-	tall = back.y
+	stands.aim(link)
+	if fit.ready:
+		stands.stand(Vector3(fit.at.x, stands.at.y, fit.at.y), fit.facing)
+	tall = link.pose.origin.y - anchor.y
+	raised = maxf(0.0, LOWEST - tall)
 
 
 ## What to say about the floor or how to get about (story/inside.json).
@@ -213,6 +296,8 @@ func hint() -> String:
 		return "raised"
 	if too_far():
 		return "far"
+	if measuring():
+		return "crowded" if crowded() else "measuring"
 	return "looking" if _waited < TableView.PATIENCE else "slow"
 
 
@@ -224,9 +309,9 @@ func eyes() -> Transform3D:
 		var bob := 0.0 if GameSettings.current.reduce_motion else walking
 		var sway := Vector3(sin(steps * PI) * 0.012, (absf(sin(steps * PI)) - 0.6) * 0.028, 0) * bob
 		var turned := Basis.from_euler(Vector3(pitch, yaw, sin(steps * PI) * 0.008 * bob))
-		return Transform3D(turned, spot + Vector3(0, EYES, 0) + Basis(Vector3.UP, yaw) * sway)
+		return Transform3D(turned, spot + _lean + Vector3(0, EYES, 0) + Basis(Vector3.UP, yaw) * sway)
 	if not placed:
-		if not can_place():
+		if not _floor_ahead():
 			# No floor yet: look at nothing, so only the player's room shows.
 			return Transform3D(Basis.IDENTITY, Vector3(0, 900, 0))
 		_aim_at_floor()
@@ -255,6 +340,8 @@ func turn(by: Vector2, screen: Vector2) -> void:
 	if not drawn:
 		return
 	_look = null
+	if seated:
+		_seat_yaw -= by.x / maxf(screen.y, 1.0) * PI * 0.55
 	yaw = wrapf(yaw - by.x / maxf(screen.y, 1.0) * PI * 0.55, -PI, PI)
 	pitch = clampf(pitch - by.y / maxf(screen.y, 1.0) * PI * 0.45, LOOK_DOWN, LOOK_UP)
 
@@ -343,8 +430,12 @@ func tick(delta: float) -> void:
 		blend = move_toward(blend, goal, delta / DIVE)
 	if not on:
 		return
+	if seated:
+		_tick_seat()
 	if not drawn:
 		_tick_camera(delta)
+	if _plan != null:
+		_plan.visible = looking() and _floor_ahead()
 	if not _path.is_empty():
 		var from := feet()
 		var at := Vector2(from.x, from.z)
@@ -379,6 +470,7 @@ func hold(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	var usual := camera.global_transform.translated_local(Vector3(camera.h_offset, 0, 0))
 	var seat := global_transform * eyes()
 	camera.h_offset = 0.0
+	_only_the_plan(camera, looking() and not can_place())
 	camera.global_transform = Transform3D(
 		Basis(usual.basis.get_rotation_quaternion().slerp(seat.basis.get_rotation_quaternion(), out)),
 		usual.origin.lerp(seat.origin, out) if placed else seat.origin)
@@ -395,6 +487,19 @@ func hold(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	_behind.cover(sky, 1.0 - out)
 
 
+## While there is no room for the bed yet only the squares on the floor are
+## drawn, so the player looks at their floor.
+func _only_the_plan(camera: Camera3D, yes: bool) -> void:
+	if yes and _mask < 0:
+		_masked = camera
+		_mask = camera.cull_mask
+		camera.cull_mask = 1 << (FloorPlan.LAYER - 1)
+	elif not yes and _mask >= 0:
+		if is_instance_valid(_masked):
+			_masked.cull_mask = _mask
+		_mask = -1
+
+
 ## Gives the camera and the background back.
 static func let_go(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	PhonePicture.own_lens(camera)
@@ -405,7 +510,25 @@ static func let_go(camera: FitCamera, environment: Environment, sky: Color) -> v
 
 func _start_camera() -> void:
 	link.start(get_viewport().get_visible_rect().size * maxf(1.0, get_viewport().get_stretch_transform().get_scale().x),
-		2 if _half else 1, not placed)
+		2 if _half or seated else 1, not placed, anchor)
+
+
+## The phone in the hands of somebody sitting down: it turns their head,
+## and leans it a little.
+func _tick_seat() -> void:
+	if not link.poll() or not link.steady:
+		return
+	var turned := link.pose.basis.get_euler()
+	if _seat_pose == null or not _path.is_empty() or _look != null:
+		# A sign has taken them somewhere: the phone goes on from there.
+		_seat_pose = link.pose
+		_seat_yaw = yaw - turned.y
+		if _path.is_empty() and _look == null:
+			pitch = clampf(turned.x, LOOK_DOWN, LOOK_UP)
+		return
+	yaw = wrapf(_seat_yaw + turned.y, -PI, PI)
+	pitch = clampf(turned.x, LOOK_DOWN, LOOK_UP)
+	_lean = (Basis(Vector3.UP, _seat_yaw) * (link.pose.origin - (_seat_pose as Transform3D).origin)).limit_length(0.45)
 
 
 func _tick_camera(delta: float) -> void:
@@ -416,12 +539,32 @@ func _tick_camera(delta: float) -> void:
 		reason = "denied" if link.state() == "denied" else ""
 		use_drawn()
 		return
+	_since += delta
 	if link.poll():
 		_behind.show_picture(link)
+		if placed:
+			stands.follow(link, _since)
+			room.learn(link, anchor.y)
+			if link.steady:
+				room.trod(RoomGuard.standing(link.pose))
+		else:
+			_sure = stands.sure(link, _since)
+			if _floor_ahead():
+				room.learn(link, (link.spot as Vector3).y)
+				room.trod(RoomGuard.standing(link.pose))
+				var spot_now := link.spot as Vector3
+				var back := link.pose.origin - spot_now
+				fit.think(room, Vector2(spot_now.x, spot_now.z), atan2(back.x, back.z))
+				_plan_in -= _since
+				if _plan_in <= 0.0:
+					_plan_in = 0.15
+					_aim_at_floor()
+					_plan.show_floor(room, FloorFit.plan(Vector2(anchor.x, anchor.z), facing))
+		_since = 0.0
 	if not placed:
 		_waited = 0.0 if can_place() else _waited + delta
 	elif guard.stopped.is_empty():
-		guard.tick(link.pose, anchor, tall, link.lux, link.steady, delta)
+		guard.tick(link.pose, anchor, tall, link.lux, link.steady, delta, room)
 	else:
 		guard.watch(link.pose, link.steady, delta)
 	_lost = 0.0 if link.steady or not placed else _lost + delta
@@ -430,7 +573,8 @@ func _tick_camera(delta: float) -> void:
 	if placed:
 		through = 1.0 if lost() else guard.see_through()
 	_through = move_toward(_through, through, delta * (6.0 if through > _through else 1.6))
-	_behind.see_through(link, _through)
+	people.watch(link, delta, anchor.y if placed else -INF)
+	_behind.see_through(link, _through, people.shown(link) if placed else ([] as Array[Rect2]))
 	_slow = _slow + 1 if delta > TableView.SLOW_FRAME and FrameBudget.target() > 30 else maxi(0, _slow - 2)
 	if _slow > TableView.SLOW_FOR and not _half:
 		_half = true

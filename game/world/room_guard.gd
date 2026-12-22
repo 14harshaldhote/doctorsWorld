@@ -3,9 +3,9 @@ extends RefCounted
 ## Looks after whoever is walking about their own room with the theatre
 ## round them (1.35.0). A phone held up hides what's behind it, so while the
 ## real camera is on this watches how the phone moves and says when to stop:
-## walking fast or backwards, leaving the clear bit of floor, climbing on
-## something, going down a step, a dark room, or a quarter of an hour on
-## their feet. The theatre then gets out of the way (InsideTheatre) and the
+## walking fast or backwards, walking up to a wall or a chair (RoomMap),
+## leaving the clear bit of floor, climbing on something, going down a step,
+## a dark room, or a quarter of an hour on their feet. The theatre then gets out of the way (InsideTheatre) and the
 ## operation waits until they say they're ready.
 ##
 ## Only the phone's place and its light reading are used, and nothing about
@@ -38,6 +38,26 @@ const REST := 900.0
 ## its place again.
 const JUMP := 6.0
 
+## Metres between them and something real ahead, while walking: when it
+## starts to show, gets a word, and stops them. The phone goes ARMS in front
+## of them, so it gets there first, and the faster they go the more room
+## they need: "SOON" seconds of it.
+const SHOW := 1.3
+const CLOSE_SAY := 0.75
+const CLOSE_STOP := 0.45
+const SOON := 0.4
+const CLOSE_FOR := 0.1
+## How far ahead it looks.
+const LOOK_AHEAD := 2.0
+## Walking as fast as this the room starts to show through, and as fast as
+## this it shows as much as it ever does.
+const SHOW_FROM := 0.6
+const SHOW_ALL := 1.3
+## A note is not said again for this long.
+const SAID_FOR := 20.0
+## Nobody has looked at the floor this far ahead of them.
+const BLIND := 0.6
+
 ## True once the player has said the floor is clear, until the game closes.
 static var agreed := false
 ## Seconds in a real room since the last rest, whichever operation.
@@ -49,17 +69,22 @@ var stopped := ""
 var note := ""
 ## How fast they go across the floor, metres a second.
 var speed := 0.0
+## Metres to something real in front of them, up to LOOK_AHEAD.
+var ahead := LOOK_AHEAD
 
 var _was: Variant = null
 var _going := Vector2.ZERO
 var _backwards := 0.0
 var _times := {}
+var _said := {}
 
 
 ## The phone's place now, in the room's own metres. middle: the middle of
 ## the theatre on the floor, and tall: how high the phone was at the start.
-func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: bool, delta: float) -> void:
+func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: bool, delta: float, room: RoomMap = null) -> void:
 	note = ""
+	for what: String in _said:
+		_said[what] = float(_said[what]) - delta
 	if delta <= 0.0:
 		return
 	on_feet += delta
@@ -78,7 +103,13 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 	var back := -_going.dot(facing(pose))
 	_backwards = _backwards + back * delta if back > BACK else maxf(0.0, _backwards - delta * 0.8)
 	var height := pose.origin.y - middle.y
-	if _long("fast", speed > FAST, FAST_FOR, delta):
+	ahead = LOOK_AHEAD
+	if room != null and speed > 0.2:
+		ahead = room.room_ahead(at, _going, LOOK_AHEAD)
+	var needs := speed * SOON
+	if _long("close", ahead < CLOSE_STOP + needs and speed > 0.3, CLOSE_FOR, delta):
+		stopped = "close"
+	elif _long("fast", speed > FAST, FAST_FOR, delta):
 		stopped = "fast"
 	elif _backwards > BACK_STOP:
 		stopped = "back"
@@ -93,9 +124,22 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 	if not stopped.is_empty():
 		return
 	if _backwards > BACK_SAY:
-		note = "back"
+		_mention("back")
+	elif _long("close_say", ahead < CLOSE_SAY + needs, 0.2, delta):
+		_mention("close")
 	elif _long("dark", lux < DARK, DARK_FOR, delta):
-		note = "dark"
+		_mention("dark")
+	elif room != null and at.distance_to(Vector2(middle.x, middle.z)) > 1.6 and _long("blind", speed > 0.3
+			and room.what(at + _going.normalized() * BLIND) == RoomMap.UNSEEN
+			and room.what(at + _going.normalized() * (BLIND + 0.3)) == RoomMap.UNSEEN, 0.5, delta):
+		_mention("blind")
+
+
+## Says something without stopping, unless it was said a moment ago.
+func _mention(what: String) -> void:
+	if float(_said.get(what, 0.0)) <= 0.0:
+		_said[what] = SAID_FOR
+		note = what
 
 
 ## Which way they face, on the floor (x, z). A phone looking straight down
@@ -120,6 +164,11 @@ func watch(pose: Transform3D, sure: bool, delta: float) -> void:
 	note = ""
 
 
+## Which way they go across the floor, and how fast.
+func going() -> Vector2:
+	return _going
+
+
 func _long(what: String, true_now: bool, enough: float, delta: float) -> bool:
 	_times[what] = float(_times.get(what, 0.0)) + delta if true_now else 0.0
 	return float(_times[what]) >= enough
@@ -141,7 +190,11 @@ func carry_on() -> void:
 	_times.clear()
 
 
-## How much of the real room shows through the theatre: none standing
-## still, more the faster they go, all of it when stopped.
+## How much of the real room shows through the theatre: none for somebody
+## strolling round the table, more the faster they go or the nearer they
+## come to something real, all of it when stopped.
 func see_through() -> float:
-	return 1.0 if not stopped.is_empty() else clampf((speed - 0.3) / 0.7, 0.0, 1.0) * 0.6
+	if not stopped.is_empty():
+		return 1.0
+	return maxf(clampf(inverse_lerp(SHOW_FROM, SHOW_ALL, speed), 0.0, 1.0) * 0.6,
+		clampf(inverse_lerp(SHOW, CLOSE_STOP, ahead), 0.0, 1.0) * 0.85)

@@ -50,6 +50,13 @@ func _step(theatre: Theatre, seconds: float) -> void:
 		theatre.update(STEP)
 
 
+## Holds the phone still for a while, with a new picture every frame.
+func _see(theatre: Theatre, phone: FakeTableLink, seconds: float) -> void:
+	for frame in int(seconds / STEP):
+		phone.take(false)
+		theatre.update(STEP)
+
+
 func _inside(theatre: Theatre) -> InsideTheatre:
 	return (theatre.view as OperationView).inside
 
@@ -235,7 +242,7 @@ func _put_down() -> Array:
 	var phone := _phone()
 	var theatre := _practice()
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
-	_step(theatre, 0.1)
+	_see(theatre, phone, 1.4)
 	_inside(theatre).tap(Vector2(300, 300))
 	_step(theatre, 1.0)
 	return [theatre, phone]
@@ -349,7 +356,7 @@ func test_the_theatre_stands_where_the_floor_was_cleared() -> void:
 	expect(inside.view.looking(), "not across the room")
 	expect_equal(inside.bar.saying(), str(InsideTheatre.data()["hints"]["far"]))
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
-	_step(theatre, 0.2)
+	_see(theatre, phone, 1.4)
 	inside.tap(Vector2(300, 300))
 	expect(not inside.view.looking(), "two steps away is fine")
 
@@ -414,7 +421,7 @@ func test_playing_from_the_sofa() -> void:
 	var phone := _phone()
 	var theatre := _practice()
 	phone.hold_at(Vector3(0, 0.95, 1.2), Vector3(0, 0, 0.2))
-	_step(theatre, 0.1)
+	_see(theatre, phone, 1.4)
 	var inside := _inside(theatre)
 	inside.tap(Vector2(300, 300))
 	expect(not inside.waits())

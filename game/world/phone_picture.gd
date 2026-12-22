@@ -55,12 +55,21 @@ func show_picture(link: TableLink) -> void:
 
 ## Lets the real room show through whatever the game has put in it: 0 not
 ## at all, 1 nothing but the room.
-func see_through(link: TableLink, amount: float) -> void:
-	var there := visible and amount > 0.01
+## people: where real people are on the screen, as shares of it. They are
+## never hidden behind the theatre.
+func see_through(link: TableLink, amount: float, people: Array[Rect2] = []) -> void:
+	var there := visible and (amount > 0.01 or not people.is_empty())
 	if there and not _front.visible:
 		_show_on(_through.material as ShaderMaterial, link)
 	_front.visible = there
-	(_through.material as ShaderMaterial).set_shader_parameter("show", clampf(amount, 0.0, 1.0))
+	var shader := _through.material as ShaderMaterial
+	shader.set_shader_parameter("show", clampf(amount, 0.0, 1.0))
+	var places := PackedVector4Array()
+	for rect in people.slice(0, 4):
+		places.append(Vector4(rect.get_center().x, rect.get_center().y, rect.size.x / 2.0, rect.size.y / 2.0))
+	shader.set_shader_parameter("how_many", places.size())
+	places.resize(4)
+	shader.set_shader_parameter("people", places)
 
 
 func _show_on(shader: ShaderMaterial, link: TableLink) -> void:

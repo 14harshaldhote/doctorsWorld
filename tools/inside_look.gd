@@ -138,7 +138,7 @@ func _play() -> void:
 	inside.ask()
 	await _run(1.5)
 	await _shot("05_asked")
-	inside.view.go_to(InsideTheatre.AT_TROLLEY, inside.trolley.instrument_point(op.wanted))
+	inside.view.go_to(inside.places["at"], inside.trolley.instrument_point(op.wanted))
 	await _run(1.2)
 	inside.take(op.wanted)
 	await _run(0.25)

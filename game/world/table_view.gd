@@ -61,7 +61,10 @@ var tilt := deg_to_rad(40.0)
 var near := 1.0
 var size := 1.0
 ## Where the model stands on a real table, in the phone's metres.
-var anchor := Vector3.ZERO
+var stands := RoomAnchor.new()
+var anchor: Vector3:
+	get:
+		return stands.at
 ## Why the drawn desk is out when the phone could have done better: "denied".
 var reason := ""
 var room := "ward"
@@ -70,6 +73,7 @@ var room_at := Vector3.ZERO
 var _seat := Transform3D.IDENTITY
 var _focus := Vector3.ZERO
 var _waited := 0.0
+var _since := 0.0
 var _slow := 0
 var _half := false
 var _model: Node3D
@@ -148,11 +152,10 @@ func can_place() -> bool:
 func put_down() -> bool:
 	if not can_place():
 		return false
-	anchor = link.spot
+	stands.aim(link)
 	# The open front towards whoever is holding the phone.
-	turn = _towards(link.pose.origin - anchor)
+	turn = stands.facing
 	placed = true
-	# No need to look for more tables: the phone only follows from here.
 	_start_camera()
 	changed.emit()
 	return true
@@ -261,7 +264,7 @@ static func _towards(direction: Vector3) -> float:
 
 func _start_camera() -> void:
 	link.start(get_viewport().get_visible_rect().size * maxf(1.0, get_viewport().get_stretch_transform().get_scale().x),
-		2 if _half else 1, not placed)
+		2 if _half else 1, not placed, anchor)
 
 
 func _tick_camera(delta: float) -> void:
@@ -275,8 +278,14 @@ func _tick_camera(delta: float) -> void:
 			_show_base()
 			changed.emit()
 			return
+	_since += delta
 	if link.poll():
 		_behind.show_picture(link)
+		if placed:
+			var was := stands.facing
+			stands.follow(link, _since)
+			turn = wrapf(turn + stands.facing - was, -PI, PI)
+		_since = 0.0
 	if not placed:
 		_waited = 0.0 if can_place() else _waited + delta
 	# An older phone that can't keep up gets smaller pictures, not fewer.

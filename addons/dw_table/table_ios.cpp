@@ -13,11 +13,15 @@
 // the game reads it:
 //
 //   DW_TABLE        written by the game, read here four times a second:
-//                     DW1 look WIDTH HEIGHT SCALE FILE   (find a table)
-//                     DW1 on WIDTH HEIGHT SCALE FILE     (found: just follow)
+//                     DW1 look WIDTH HEIGHT SCALE X Y Z FILE   (find a table)
+//                     DW1 on WIDTH HEIGHT SCALE X Y Z FILE     (found: hold it)
 //                     DW1 off
 //                   WIDTH and HEIGHT are the screen's, in pixels. SCALE is 1
-//                   for whole pictures, 2 for half of them each way.
+//                   for whole pictures, 2 for half of them each way. X, Y and
+//                   Z are where the model was put down, in millimetres: the
+//                   phone keeps hold of that spot from then on, because it
+//                   goes on correcting its idea of the room, and of how high
+//                   the floor is, while somebody walks about.
 //   DW_TABLE_STATE  written here: "unsupported", "off", "asking", "denied",
 //                   "looking" or "seeing".
 //   DW_TABLE_FRAME  written here: the number of the last picture, ten digits.
@@ -31,6 +35,7 @@
 #include <dispatch/dispatch.h>
 #include <dlfcn.h>
 #include <fcntl.h>
+#include <math.h>
 #include <objc/message.h>
 #include <objc/objc.h>
 #include <objc/runtime.h>
@@ -56,15 +61,61 @@ struct Header {
 	uint32_t colour_width; // 16
 	uint32_t colour_height; // 20
 	uint32_t tracking; // 24: 0 not at all, 1 unsure, 2 sure
-	uint32_t found; // 28: 1 when the middle of the screen is on a table
+	uint32_t found; // 28: the middle of the screen is on a table: 1 a guess, 2 measured
 	float view[16]; // 32: from the room to the phone, column by column
 	float lens[16]; // 96: the projection for this screen
 	float crop[6]; // 160: from the picture to the screen
-	float spot[16]; // 184: the place on the table
+	float spot[3]; // 184: the place on the table, or where the held spot is now
+	float turn; // 196: how far the held spot has turned since it was put down
+	float floor; // 200: how high the measured table or floor is there now
+	uint32_t known; // 204: 1 the held spot is followed, 2 its height is measured, 3 both
+	float spare[10]; // 208
 	float brightness; // 248: about 1000 in an ordinary room
 	float warmth; // 252: the light's colour temperature
 };
 static_assert(sizeof(Header) == 256, "the game reads this many bytes");
+
+// What the phone knows about the room, after the header and before the
+// picture (RoomMap and RoomPeople in the game use it): the flat things it
+// has measured, the loose points it follows on everything else, and any
+// people, cats and dogs in the picture. None of it needs a LiDAR scanner.
+static const long FLATS = 24;
+static const long EDGE = 12;
+static const long POINTS = 400;
+static const long SEEN = 8;
+
+struct Flat {
+	uint32_t kind; // 1 level, 2 upright
+	uint32_t count;
+	float edge[EDGE][3]; // Its outline, in the room.
+};
+
+struct Somebody {
+	uint32_t kind; // 1 a person, 2 a cat, 3 a dog
+	float sure;
+	float left; // On the screen, as shares of it, from the top left.
+	float top;
+	float width;
+	float height;
+};
+
+struct Room {
+	uint32_t number; // 0: goes up whenever the flats and points are new
+	uint32_t flats; // 4
+	uint32_t points; // 8
+	uint32_t seen; // 12
+	uint32_t looked; // 16: goes up whenever somebody was looked for
+	float battery; // 20: 0 to 1, below 0 when not known
+	uint32_t heat; // 24: 0 fine to 3 far too hot
+	uint32_t spare; // 28
+	float seen_from[16]; // 32: "view" when that picture was taken
+	Somebody somebody[SEEN]; // 96
+	Flat flat[FLATS]; // 288
+	float point[POINTS][3]; // 3936
+	uint32_t point_number[POINTS]; // 8736
+};
+static_assert(sizeof(Room) == 10336, "the game reads this many bytes");
+static const size_t BEFORE_PICTURE = sizeof(Header) + sizeof(Room);
 
 static const uint32_t MAGIC = 0x31545744;
 
@@ -76,6 +127,22 @@ static double screen_width = 0.0;
 static double screen_height = 0.0;
 static size_t shrink = 1;
 static std::string path;
+
+// The spot the model stands on, once it has been put down.
+static simd_float3 put_at = { 0.0f, 0.0f, 0.0f };
+static id held = nullptr; // The phone's own mark there (an ARAnchor).
+static float height = 0.0f; // The last measured height there.
+static bool height_known = false;
+static unsigned int since_measured = 0;
+static bool watching_planes = false;
+
+static Room room; // The newest of everything, copied over with each picture.
+static unsigned int since_room = 0;
+static dispatch_queue_t finder = nullptr;
+static bool finding_people = false;
+static double next_find = 0.0;
+static unsigned int finds = 0;
+static uint32_t round_of_finding = 0;
 
 static dispatch_source_t slow_timer = nullptr;
 static dispatch_source_t fast_timer = nullptr;
@@ -212,11 +279,19 @@ static void copy_layer(CVPixelBufferRef picture, size_t layer, size_t parts, siz
 
 // --- One picture ---------------------------------------------------------------
 
+static id object_at(id list, long index) {
+	return ((id(*)(id, SEL, unsigned long))objc_msgSend)(list, selector("objectAtIndex:"), (unsigned long)index);
+}
+
+static simd_float4x4 place_of(id thing, const char *name) {
+	return ((simd_float4x4(*)(id, SEL))objc_msgSend)(thing, selector(name));
+}
+
 // The table under the middle of the screen: one the phone has already
-// measured if there is one, or its best guess.
-static bool find_spot(id frame, simd_float4x4 *spot) {
+// measured if there is one (2), or its best guess (1). 0 for neither.
+static uint32_t find_spot(id frame, simd_float4x4 *spot) {
 	if (!responds(frame, "raycastQueryFromPoint:allowingTarget:alignment:")) {
-		return false;
+		return 0;
 	}
 	CGPoint middle = CGPointMake(0.5, 0.5);
 	const long targets[2] = { 0, 2 }; // existing plane geometry, estimated plane
@@ -228,12 +303,312 @@ static bool find_spot(id frame, simd_float4x4 *spot) {
 		}
 		id results = ((id(*)(id, SEL, id))objc_msgSend)(session, selector("raycast:"), query);
 		if (results != nullptr && message_long(results, "count") > 0) {
-			id best = ((id(*)(id, SEL, unsigned long))objc_msgSend)(results, selector("objectAtIndex:"), 0UL);
-			*spot = ((simd_float4x4(*)(id, SEL))objc_msgSend)(best, selector("worldTransform"));
+			*spot = place_of(object_at(results, 0), "worldTransform");
+			return index == 0 ? 2 : 1;
+		}
+	}
+	return 0;
+}
+
+static void let_go() {
+	if (held != nullptr) {
+		if (session != nullptr) {
+			((void (*)(id, SEL, id))objc_msgSend)(session, selector("removeAnchor:"), held);
+		}
+		message(held, "release");
+		held = nullptr;
+	}
+	height_known = false;
+	since_measured = 0;
+}
+
+// Marks the spot the model was put down on, so the phone moves the mark
+// along whenever it corrects its idea of the room.
+static void take_hold() {
+	let_go();
+	id kind = class_named("ARAnchor");
+	if (kind == nullptr || session == nullptr) {
+		return;
+	}
+	simd_float4x4 place = matrix_identity_float4x4;
+	place.columns[3] = simd_make_float4(put_at.x, put_at.y, put_at.z, 1.0f);
+	held = ((id(*)(id, SEL, simd_float4x4))objc_msgSend)(message(kind, "alloc"), selector("initWithTransform:"), place);
+	((void (*)(id, SEL, id))objc_msgSend)(session, selector("addAnchor:"), held);
+}
+
+// Where the mark is now. The phone hands out a new copy of it every time it
+// moves, so it is known by its number.
+static bool find_held(id frame, simd_float4x4 *place) {
+	if (held == nullptr) {
+		return false;
+	}
+	id number_of_it = message(held, "identifier");
+	id all = message(frame, "anchors");
+	long count = all == nullptr ? 0 : message_long(all, "count");
+	for (long index = count - 1; index >= 0; index--) {
+		id one = object_at(all, index);
+		if (((BOOL(*)(id, SEL, id))objc_msgSend)(message(one, "identifier"), selector("isEqual:"), number_of_it)) {
+			*place = place_of(one, "transform");
 			return true;
 		}
 	}
 	return false;
+}
+
+// How high the table or floor is under the mark, by the phone's latest
+// measurement: straight down, and of everything flat there the one nearest
+// to where the model already stands.
+static void measure_height(simd_float3 at) {
+	const float reach = 0.35f;
+	id kind = class_named("ARRaycastQuery");
+	if (kind == nullptr) {
+		return;
+	}
+	simd_float3 from = at;
+	from.y += reach;
+	simd_float3 down = { 0.0f, -1.0f, 0.0f };
+	id query = ((id(*)(id, SEL, simd_float3, simd_float3, long, long))objc_msgSend)(message(kind, "alloc"),
+			selector("initWithOrigin:direction:allowingTarget:alignment:"), from, down, 0L, 0L);
+	if (query == nullptr) {
+		return;
+	}
+	id results = ((id(*)(id, SEL, id))objc_msgSend)(session, selector("raycast:"), query);
+	long count = results == nullptr ? 0 : message_long(results, "count");
+	float about = height_known ? height : at.y;
+	float nearest = reach;
+	for (long index = 0; index < count; index++) {
+		float y = place_of(object_at(results, index), "worldTransform").columns[3].y;
+		float off = fabsf(y - about);
+		if (off < nearest) {
+			nearest = off;
+			height = y;
+			height_known = true;
+		}
+	}
+	message(query, "release");
+}
+
+// --- The room --------------------------------------------------------------------
+
+static bool is_a(id thing, const char *kind) {
+	return ((BOOL(*)(id, SEL, id))objc_msgSend)(thing, selector("isKindOfClass:"), class_named(kind));
+}
+
+// Copies the outline of every flat thing the phone has measured, the ones
+// nearest to it first when there are too many, and the loose points.
+static void note_room(id frame, simd_float3 eye) {
+	id all = message(frame, "anchors");
+	long count = all == nullptr ? 0 : message_long(all, "count");
+	float away[FLATS];
+	room.flats = 0;
+	for (long index = 0; index < count; index++) {
+		id one = object_at(all, index);
+		if (!is_a(one, "ARPlaneAnchor")) {
+			continue;
+		}
+		id shape = message(one, "geometry");
+		long corners = shape == nullptr ? 0 : message_long(shape, "boundaryVertexCount");
+		const simd_float3 *corner = shape == nullptr ? nullptr
+													 : ((const simd_float3 *(*)(id, SEL))objc_msgSend)(shape, selector("boundaryVertices"));
+		if (corners < 3 || corner == nullptr) {
+			continue;
+		}
+		simd_float4x4 place = place_of(one, "transform");
+		simd_float3 low = corner[0];
+		simd_float3 high = corner[0];
+		for (long at = 1; at < corners; at++) {
+			low = simd_min(low, corner[at]);
+			high = simd_max(high, corner[at]);
+		}
+		if (high.x - low.x < 0.15f || high.z - low.z < 0.15f) {
+			continue;
+		}
+		simd_float3 middle = (low + high) / 2.0f;
+		simd_float4 there = simd_mul(place, simd_make_float4(middle.x, middle.y, middle.z, 1.0f));
+		float far = simd_distance(eye, simd_make_float3(there.x, there.y, there.z)) - (high.x - low.x + high.z - low.z) / 4.0f;
+		long slot = room.flats;
+		if (slot == FLATS) {
+			slot = 0;
+			for (long other = 1; other < FLATS; other++) {
+				slot = away[other] > away[slot] ? other : slot;
+			}
+			if (away[slot] <= far) {
+				continue;
+			}
+		} else {
+			room.flats++;
+		}
+		away[slot] = far;
+		Flat &flat = room.flat[slot];
+		flat.kind = message_long(one, "alignment") == 1 ? 2 : 1;
+		flat.count = (uint32_t)(corners < EDGE ? corners : EDGE);
+		for (uint32_t at = 0; at < flat.count; at++) {
+			simd_float3 from = corner[corners <= EDGE ? at : at * corners / EDGE];
+			simd_float4 to = simd_mul(place, simd_make_float4(from.x, from.y, from.z, 1.0f));
+			flat.edge[at][0] = to.x;
+			flat.edge[at][1] = to.y;
+			flat.edge[at][2] = to.z;
+		}
+	}
+	id cloud = message(frame, "rawFeaturePoints");
+	long loose = cloud == nullptr ? 0 : message_long(cloud, "count");
+	room.points = (uint32_t)(loose < POINTS ? loose : POINTS);
+	if (loose > 0) {
+		const simd_float3 *point = ((const simd_float3 *(*)(id, SEL))objc_msgSend)(cloud, selector("points"));
+		const uint64_t *names = ((const uint64_t *(*)(id, SEL))objc_msgSend)(cloud, selector("identifiers"));
+		for (uint32_t index = 0; index < room.points; index++) {
+			long from = loose <= POINTS ? (long)index : (long)index * loose / POINTS;
+			room.point[index][0] = point[from].x;
+			room.point[index][1] = point[from].y;
+			room.point[index][2] = point[from].z;
+			room.point_number[index] = (uint32_t)(names[from] ^ (names[from] >> 32));
+		}
+	}
+	id device = message(class_named("UIDevice"), "currentDevice");
+	if (device != nullptr) {
+		((void (*)(id, SEL, BOOL))objc_msgSend)(device, selector("setBatteryMonitoringEnabled:"), YES);
+		room.battery = ((float (*)(id, SEL))objc_msgSend)(device, selector("batteryLevel"));
+	} else {
+		room.battery = -1.0f;
+	}
+	id process = message(class_named("NSProcessInfo"), "processInfo");
+	room.heat = responds(process, "thermalState") ? (uint32_t)message_long(process, "thermalState") : 0;
+	room.number++;
+}
+
+// --- People, cats and dogs ----------------------------------------------------------
+
+// Where a part of the upright picture is on the screen. "box" is as Apple's
+// finder gives it: shares of the picture, from its bottom left.
+static Somebody on_screen(CGRect box, long way, CGAffineTransform crop) {
+	double x[2] = { box.origin.x, box.origin.x + box.size.width };
+	double y[2] = { 1.0 - box.origin.y, 1.0 - box.origin.y - box.size.height };
+	double left = 1e9, right = -1e9, top = 1e9, bottom = -1e9;
+	for (int index = 0; index < 2; index++) {
+		// Back to the camera's own way up, whichever way the phone is held.
+		CGPoint at = way == 4 ? CGPointMake(1.0 - x[index], 1.0 - y[index])
+				: way == 1	  ? CGPointMake(y[index], 1.0 - x[index])
+				: way == 2	  ? CGPointMake(1.0 - y[index], x[index])
+							  : CGPointMake(x[index], y[index]);
+		CGPoint to = CGPointApplyAffineTransform(at, crop);
+		left = fmin(left, to.x);
+		right = fmax(right, to.x);
+		top = fmin(top, to.y);
+		bottom = fmax(bottom, to.y);
+	}
+	Somebody one;
+	one.kind = 1;
+	one.sure = 1.0f;
+	one.left = (float)left;
+	one.top = (float)top;
+	one.width = (float)(right - left);
+	one.height = (float)(bottom - top);
+	return one;
+}
+
+static float sureness(id one) {
+	return ((float (*)(id, SEL))objc_msgSend)(one, selector("confidence"));
+}
+
+struct Finding {
+	Somebody somebody[SEEN];
+	uint32_t count;
+};
+
+// Looks for people a few times a second, and for cats and dogs now and
+// then, off the main thread. The phone only says that somebody is there and
+// where in the picture; the picture itself goes nowhere.
+static void find_people(CVPixelBufferRef picture, long way, CGAffineTransform crop, simd_float4x4 view, double now) {
+	if (finding_people || now < next_find) {
+		return;
+	}
+	id people = class_named("VNDetectHumanRectanglesRequest");
+	if (people == nullptr) {
+		dlopen("/System/Library/Frameworks/Vision.framework/Vision", RTLD_LAZY);
+		people = class_named("VNDetectHumanRectanglesRequest");
+	}
+	if (people == nullptr) {
+		next_find = now + 3600.0;
+		return;
+	}
+	if (finder == nullptr) {
+		finder = dispatch_queue_create("dw_table.finder", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_UTILITY, 0));
+	}
+	finding_people = true;
+	bool pets = finds++ % 4 == 0;
+	uint32_t round = round_of_finding;
+	CVPixelBufferRetain(picture);
+	dispatch_async(finder, ^{
+		id pool = message(message(class_named("NSAutoreleasePool"), "alloc"), "init");
+		double from = CFAbsoluteTimeGetCurrent();
+		Finding *found = new Finding;
+		found->count = 0;
+		// The camera's picture lies on its side unless the phone does.
+		const uint32_t turned = way == 4 ? 3 : way == 1 ? 6 : way == 2 ? 8 : 1;
+		id nothing = message(class_named("NSDictionary"), "dictionary");
+		id handler = ((id(*)(id, SEL, CVPixelBufferRef, uint32_t, id))objc_msgSend)(message(class_named("VNImageRequestHandler"), "alloc"),
+				selector("initWithCVPixelBuffer:orientation:options:"), picture, turned, nothing);
+		id person = message(message(people, "alloc"), "init");
+		id wanted = message(class_named("NSMutableArray"), "array");
+		((void (*)(id, SEL, id))objc_msgSend)(wanted, selector("addObject:"), person);
+		id animal = pets ? class_named("VNRecognizeAnimalsRequest") : nullptr;
+		animal = animal == nullptr ? nullptr : message(message(animal, "alloc"), "init");
+		if (animal != nullptr) {
+			((void (*)(id, SEL, id))objc_msgSend)(wanted, selector("addObject:"), animal);
+		}
+		((BOOL(*)(id, SEL, id, id *))objc_msgSend)(handler, selector("performRequests:error:"), wanted, nullptr);
+		for (int which = 0; which < 2; which++) {
+			id request = which == 0 ? person : animal;
+			id results = request == nullptr ? nullptr : message(request, "results");
+			long all = results == nullptr ? 0 : message_long(results, "count");
+			for (long index = 0; index < all && found->count < (uint32_t)SEEN; index++) {
+				id one = object_at(results, index);
+				CGRect box = ((CGRect(*)(id, SEL))objc_msgSend)(one, selector("boundingBox"));
+				Somebody somebody = on_screen(box, way, crop);
+				somebody.sure = sureness(one);
+				if (which == 1) {
+					id labels = message(one, "labels");
+					if (labels == nullptr || message_long(labels, "count") == 0) {
+						continue;
+					}
+					const char *name = ((const char *(*)(id, SEL))objc_msgSend)(message(object_at(labels, 0), "identifier"), selector("UTF8String"));
+					somebody.kind = name != nullptr && strcmp(name, "Dog") == 0 ? 3 : 2;
+				}
+				found->somebody[found->count++] = somebody;
+			}
+		}
+		if (animal != nullptr) {
+			message(animal, "release");
+		}
+		message(person, "release");
+		message(handler, "release");
+		message(pool, "drain");
+		CVPixelBufferRelease(picture);
+		double took = CFAbsoluteTimeGetCurrent() - from;
+		dispatch_async(dispatch_get_main_queue(), ^{
+			if (round == round_of_finding) {
+				// Pets keep their place between the looks that look for them.
+				uint32_t kept = 0;
+				Somebody old[SEEN];
+				for (uint32_t index = 0; index < room.seen && !pets; index++) {
+					if (room.somebody[index].kind != 1) {
+						old[kept++] = room.somebody[index];
+					}
+				}
+				room.seen = found->count;
+				memcpy(room.somebody, found->somebody, sizeof(Somebody) * found->count);
+				for (uint32_t index = 0; index < kept && room.seen < (uint32_t)SEEN; index++) {
+					room.somebody[room.seen++] = old[index];
+				}
+				memcpy(room.seen_from, &view, sizeof(room.seen_from));
+				room.looked++;
+			}
+			delete found;
+			finding_people = false;
+			// An older phone looks less often, so the game never waits for it.
+			next_find = last_time + fmax(0.18, took * 3.0);
+		});
+	});
 }
 
 static void hand_over(id frame) {
@@ -255,9 +630,9 @@ static void hand_over(id frame) {
 	header.colour_height = (uint32_t)(CVPixelBufferGetHeightOfPlane(picture, 1) / shrink);
 	size_t bright = (size_t)header.bright_width * header.bright_height;
 	size_t colour = (size_t)header.colour_width * header.colour_height * 2;
-	if (open_file(sizeof(Header) + bright + colour)) {
-		copy_layer(picture, 0, 1, shrink, header.bright_width, header.bright_height, shared + sizeof(Header));
-		copy_layer(picture, 1, 2, shrink, header.colour_width, header.colour_height, shared + sizeof(Header) + bright);
+	if (open_file(BEFORE_PICTURE + bright + colour)) {
+		copy_layer(picture, 0, 1, shrink, header.bright_width, header.bright_height, shared + BEFORE_PICTURE);
+		copy_layer(picture, 1, 2, shrink, header.colour_width, header.colour_height, shared + BEFORE_PICTURE + bright);
 		long way = orientation();
 		CGSize screen = CGSizeMake(screen_width, screen_height);
 		header.tracking = (uint32_t)message_long(camera, "trackingState");
@@ -275,12 +650,32 @@ static void hand_over(id frame) {
 		header.crop[4] = (float)crop.tx;
 		header.crop[5] = (float)crop.ty;
 		simd_float4x4 spot = matrix_identity_float4x4;
-		header.found = finding && header.tracking == 2 && find_spot(frame, &spot) ? 1 : 0;
-		memcpy(header.spot, &spot, sizeof(header.spot));
+		if (finding) {
+			header.found = header.tracking == 2 ? find_spot(frame, &spot) : 0;
+		} else if (find_held(frame, &spot)) {
+			header.known |= 1;
+			header.turn = atan2f(spot.columns[2].x, spot.columns[2].z);
+			if (header.tracking == 2 && since_measured++ % 10 == 0) {
+				measure_height(simd_make_float3(spot.columns[3].x, spot.columns[3].y, spot.columns[3].z));
+			}
+		}
+		if (!finding && height_known) {
+			header.known |= 2;
+			header.floor = height;
+		}
+		header.spot[0] = spot.columns[3].x;
+		header.spot[1] = spot.columns[3].y;
+		header.spot[2] = spot.columns[3].z;
 		id light = message(frame, "lightEstimate");
 		header.brightness = light != nullptr ? (float)message_double(light, "ambientIntensity") : 1000.0f;
 		header.warmth = light != nullptr ? (float)message_double(light, "ambientColorTemperature") : 6500.0f;
+		if (header.tracking == 2 && since_room++ % 15 == 0) {
+			simd_float4 eye = place_of(camera, "transform").columns[3];
+			note_room(frame, simd_make_float3(eye.x, eye.y, eye.z));
+		}
+		find_people(picture, way, crop, view, last_time);
 		memcpy(shared, &header, sizeof(header));
+		memcpy(shared + sizeof(Header), &room, sizeof(room));
 		number++;
 		char text[16];
 		snprintf(text, sizeof(text), "%010u", number);
@@ -308,11 +703,18 @@ static void look() {
 
 // --- Starting and stopping ---------------------------------------------------------
 
-// Runs the table finder, or carries on without looking for more tables once
-// the model has been put down (easier on the battery).
+// Runs the table finder. It goes on measuring once the model has been put
+// down, because its first idea of a floor is often a hand's breadth out and
+// the model would slide about on the real one. A phone that can't keep up
+// (it gets half pictures) stops measuring then.
 static void run(bool fresh) {
+	bool planes = finding || shrink == 1;
+	if (!fresh && planes == watching_planes) {
+		return;
+	}
+	watching_planes = planes;
 	id settings = message(message(class_named("ARWorldTrackingConfiguration"), "alloc"), "init");
-	((void (*)(id, SEL, unsigned long))objc_msgSend)(settings, selector("setPlaneDetection:"), finding ? 1UL : 0UL);
+	((void (*)(id, SEL, unsigned long))objc_msgSend)(settings, selector("setPlaneDetection:"), planes ? 3UL : 0UL); // level and upright
 	unsigned long options = fresh ? (1UL << 0) | (1UL << 1) : 0UL; // start tracking again, forget old tables
 	((void (*)(id, SEL, id, unsigned long))objc_msgSend)(session, selector("runWithConfiguration:options:"), settings, options);
 	message(settings, "release");
@@ -325,6 +727,10 @@ static void begin() {
 	}
 	session = message(message(class_named("ARSession"), "alloc"), "init");
 	last_time = -1.0;
+	memset(&room, 0, sizeof(room));
+	since_room = 0;
+	next_find = 0.0;
+	round_of_finding++;
 	run(true);
 	set_state("looking");
 	fast_timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
@@ -341,6 +747,7 @@ static void end() {
 		dispatch_release(fast_timer);
 		fast_timer = nullptr;
 	}
+	let_go();
 	if (session != nullptr) {
 		message(session, "pause");
 		message(session, "release");
@@ -382,21 +789,31 @@ static void obey(const std::string &order) {
 	unsigned int width = 0;
 	unsigned int height = 0;
 	unsigned int scale = 1;
+	int x = 0;
+	int y = 0;
+	int z = 0;
 	int read = 0;
-	int parts = sscanf(order.c_str(), "DW1 %7s %u %u %u %n", word, &width, &height, &scale, &read);
+	int parts = sscanf(order.c_str(), "DW1 %7s %u %u %u %d %d %d %n", word, &width, &height, &scale, &x, &y, &z, &read);
 	bool look_for_one = strcmp(word, "look") == 0;
-	if (parts == 4 && (look_for_one || strcmp(word, "on") == 0) && width > 0 && height > 0 && read > 0) {
+	if (parts == 7 && (look_for_one || strcmp(word, "on") == 0) && width > 0 && height > 0 && read > 0) {
 		std::string to = order.substr((size_t)read);
 		if (to != path) {
 			close_file();
 			path = to;
 		}
 		wanted = true;
+		bool moved = finding && !look_for_one;
 		finding = look_for_one;
+		put_at = simd_make_float3(x / 1000.0f, y / 1000.0f, z / 1000.0f);
 		screen_width = width;
 		screen_height = height;
 		shrink = scale == 2 ? 2 : 1;
 		ask_and_begin();
+		if (finding) {
+			let_go();
+		} else if (moved || held == nullptr) {
+			take_hold();
+		}
 		return;
 	}
 	wanted = false;

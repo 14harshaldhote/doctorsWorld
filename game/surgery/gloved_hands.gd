@@ -28,8 +28,16 @@ var held := ""
 ## 0 resting, 1 at the wound; and how far out to the trolley.
 var working := 0.0
 var reaching := 0.0
+## 1 while the right hand is held down at the doctor's side: nothing sharp
+## is held up at a real person.
+var lowered := 0.0
+var lower := false
+
+## Seconds of an empty hand after something slipped out of it.
+const EMPTY_FOR := 1.6
 
 var _hand := {}
+var _empty := 0.0
 var _tool: Node3D
 var _trail := Basis.IDENTITY
 var _trailing := false
@@ -97,6 +105,23 @@ func _hold(down: float) -> void:
 	_tool.position = Vector3(0.022, lerpf(-0.022, -0.012, down), lerpf(-0.13, -0.158, down))
 
 
+## Something has slipped out: the hand is empty until it is given another.
+func fumble() -> void:
+	_empty = EMPTY_FOR
+	if _tool != null:
+		_tool.visible = false
+
+
+func fumbling() -> bool:
+	return _empty > 0.0
+
+
+## Where the thing in the hand is, in the theatre's own places.
+func tool_place() -> Transform3D:
+	var hand := (_hand["R"] as Node3D).transform
+	return Transform3D(hand.basis.orthonormalized(), hand * (_tool.position if _tool != null else FINGERTIPS))
+
+
 ## Where the working tip is in the right hand's own space.
 func _tip() -> Vector3:
 	if _tool == null:
@@ -114,8 +139,14 @@ func follow(eyes: Transform3D, steps: float, walking: float, at_wound: Variant, 
 	var seat := Transform3D(facing.slerp(_trail, 0.3), eyes.origin)
 	var calm := 0.0 if GameSettings.current.reduce_motion else walking
 	var sway := Vector3(sin(steps * PI) * 0.006, absf(sin(steps * PI)) * 0.008, 0) * calm
+	if _empty > 0.0:
+		_empty -= delta
+		if _empty <= 0.0 and _tool != null:
+			_tool.visible = true
 	working = move_toward(working, 1.0 if at_wound != null else 0.0, delta * 4.0)
 	reaching = move_toward(reaching, 1.0 if on_tray != null else 0.0, delta * 3.2)
+	# Down at once, and up again without hurry.
+	lowered = move_toward(lowered, 1.0 if lower else 0.0, delta * (7.0 if lower else 2.0))
 	var work := smoothstep(0.0, 1.0, working)
 	var reach := smoothstep(0.0, 1.0, reaching)
 	_hold(maxf(work, reach))
@@ -137,6 +168,10 @@ func follow(eyes: Transform3D, steps: float, walking: float, at_wound: Variant, 
 		var round_by := atan2(-way.x, -way.z) if Vector2(way.x, way.z).length() > 0.05 else 0.0
 		var turned := (Basis(Vector3.UP, round_by) * Basis.from_euler(WORK_TURN)).scaled(Vector3.ONE * WORK_SIZE)
 		right = right.interpolate_with(Transform3D(turned, _last_wound - turned * _tip()), work)
+	if lowered > 0.0:
+		var down := smoothstep(0.0, 1.0, lowered)
+		right = Transform3D(right.basis * Basis.from_euler(Vector3(-0.9 * down, 0, 0)), right.origin
+			+ Vector3(0, -0.34, 0) * down + facing * Vector3(0.06, 0, 0.1) * down)
 	(_hand["R"] as Node3D).transform = right
 	var ahead := Vector3(facing.z.x, 0, facing.z.z)
 	var level := Basis(Vector3.UP, atan2(ahead.x, ahead.z)) if ahead.length() > 0.05 else Basis.IDENTITY

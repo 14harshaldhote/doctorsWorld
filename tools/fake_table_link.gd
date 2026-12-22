@@ -24,6 +24,22 @@ var shift := Vector2.ZERO
 ## How bright the pretend room is, in lux.
 var bright := 1000.0
 var asked := 0
+## What the phone thinks it knows about the room, for the tests: how far its
+## floor is out, and how far its idea of the whole room has moved and turned
+## since the spot was put down.
+var wrong_floor := 0.0
+var moved := Vector3.ZERO
+var spun := 0.0
+var guessing := false
+var put_at := Vector3.ZERO
+## What else is in the pretend room: boxes standing on the floor, walls
+## (from, to) and whoever the phone sees: [kind, how sure, where on the
+## screen as shares of it].
+var things: Array[AABB] = []
+var walls: Array = []
+var who: Array = []
+var charge := 0.8
+var hot := 0
 var wants_table := false
 var _number := 0
 var _held := PackedByteArray()
@@ -37,8 +53,9 @@ func state() -> String:
 	return said
 
 
-func start(for_screen: Vector2, scale: int = 1, finding: bool = true) -> void:
-	super.start(for_screen, scale, finding)
+func start(for_screen: Vector2, scale: int = 1, finding: bool = true, where: Vector3 = Vector3.ZERO) -> void:
+	super.start(for_screen, scale, finding, where)
+	put_at = where
 	screen = for_screen
 	asked = scale
 	wants_table = finding
@@ -58,10 +75,10 @@ func follow(inside: InsideTheatre, op: OperationTask, draw: bool = true) -> void
 		hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), draw)
 		return
 	var calls := op.phase == "call"
-	var stand := InsideTheatre.AT_TROLLEY if calls else InsideTheatre.YOU
+	var stand := inside.places["at"] as Vector3 if calls else InsideTheatre.YOU
 	var look := inside.trolley.instrument_point(op.wanted) if calls else InsideTheatre.WOUND
 	if inside.asking:
-		look = InsideTheatre.LEAD + Vector3(0, 1.5, 0)
+		look = (inside.places["lead"] as Vector3) + Vector3(0, 1.5, 0)
 	var turned := Basis(Vector3.UP, inside.view.facing)
 	hold_at(inside.view.anchor + turned * (stand + Vector3(0, 1.6, 0)), inside.view.anchor + turned * look, draw)
 
@@ -91,9 +108,9 @@ func frame(draw: bool = true) -> PackedByteArray:
 	bytes.encode_u32(20, HIGH / 2)
 	bytes.encode_u32(24, 2 if sure else 1)
 	var ray := -at.basis.z
-	var meets: Variant = at.origin + ray * (at.origin.y / -ray.y) if ray.y < -0.01 else null
+	var meets: Variant = at.origin + ray * ((at.origin.y - wrong_floor) / -ray.y) if ray.y < -0.01 else null
 	var found := wants_table and sees_table and meets != null and flat.has_point(Vector2((meets as Vector3).x, (meets as Vector3).z))
-	bytes.encode_u32(28, 1 if found else 0)
+	bytes.encode_u32(28, 0 if not found else 1 if guessing else 2)
 	_put(bytes, 32, at.affine_inverse())
 	var aspect := screen.x / screen.y
 	var wide_lens := 2.0 * FOCAL / WIDE
@@ -106,11 +123,67 @@ func frame(draw: bool = true) -> PackedByteArray:
 	var shown := (float(WIDE) / HIGH) / aspect
 	for entry: Array in [[160, 1.0], [164, 0.0], [168, 0.0], [172, 1.0 / shown], [176, 0.0], [180, 0.5 - 0.5 / shown]]:
 		bytes.encode_float(entry[0], entry[1])
-	_put(bytes, 184, Transform3D(Basis.IDENTITY, meets if found else Vector3.ZERO))
+	var place := meets as Vector3 if found else Vector3.ZERO
+	if not wants_table and _number > 0:
+		place = Basis(Vector3.UP, spun) * put_at + moved
+		bytes.encode_float(196, spun)
+		bytes.encode_float(200, wrong_floor + moved.y)
+		bytes.encode_u32(204, 3 if sure else 1)
+	for part in 3:
+		bytes.encode_float(184 + part * 4, place[part])
 	bytes.encode_float(248, bright)
 	bytes.encode_float(252, 6500.0)
+	bytes.append_array(_room_bytes())
 	bytes.append_array(_picture_bytes(draw))
 	return bytes
+
+
+## The Room part of the file: the floor, the walls and the boxes' tops as
+## outlines, loose points all over the boxes, and who is there.
+func _room_bytes() -> PackedByteArray:
+	var bytes := PackedByteArray()
+	bytes.resize(ROOM)
+	var outlines := [[1, [Vector3(flat.position.x, 0, flat.position.y), Vector3(flat.end.x, 0, flat.position.y),
+		Vector3(flat.end.x, 0, flat.end.y), Vector3(flat.position.x, 0, flat.end.y)]]]
+	var loose := PackedVector3Array()
+	for box in things:
+		for step in 180:
+			var turn := step % 36 / 36.0 * TAU
+			var side := Vector3(clampf(cos(turn) * 0.75, -0.5, 0.5), step / 36 / 5.0 - 0.3, clampf(sin(turn) * 0.75, -0.5, 0.5))
+			loose.append(box.get_center() + side * box.size)
+	for wall: Array in walls:
+		var from := wall[0] as Vector2
+		var to := wall[1] as Vector2
+		outlines.append([2, [Vector3(from.x, 0.2, from.y), Vector3(to.x, 0.2, to.y), Vector3(to.x, 1.8, to.y), Vector3(from.x, 1.8, from.y)]])
+	bytes.encode_u32(0, _number)
+	bytes.encode_u32(4, outlines.size())
+	bytes.encode_u32(8, mini(loose.size(), POINTS))
+	bytes.encode_u32(12, who.size())
+	bytes.encode_u32(16, _number)
+	bytes.encode_float(20, charge)
+	bytes.encode_u32(24, hot)
+	_put(bytes, 32, at.affine_inverse())
+	for index in who.size():
+		var from := 96 + index * 24
+		var where := who[index][2] as Rect2
+		bytes.encode_u32(from, ["person", "cat", "dog"].find(who[index][0]) + 1)
+		for part in 5:
+			bytes.encode_float(from + 4 + part * 4, [who[index][1], where.position.x, where.position.y, where.size.x, where.size.y][part])
+	for index in outlines.size():
+		var from := 288 + index * (8 + EDGE * 12)
+		bytes.encode_u32(from, outlines[index][0])
+		bytes.encode_u32(from + 4, (outlines[index][1] as Array).size())
+		for corner in (outlines[index][1] as Array).size():
+			_put_point(bytes, from + 8 + corner * 12, (outlines[index][1][corner] as Vector3) + Vector3(0, wrong_floor, 0))
+	for index in mini(loose.size(), POINTS):
+		_put_point(bytes, 3936 + index * 12, loose[index])
+		bytes.encode_u32(8736 + index * 4, index + 1)
+	return bytes
+
+
+static func _put_point(bytes: PackedByteArray, from: int, point: Vector3) -> void:
+	for part in 3:
+		bytes.encode_float(from + part * 4, point[part])
 
 
 static func _put(bytes: PackedByteArray, from: int, matrix: Transform3D) -> void:
