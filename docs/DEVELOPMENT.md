@@ -1895,8 +1895,9 @@ the same minutes, and the card itself is the chart on the bed.
 
 Each remark about the player's room is made once in a career (flags
 `bedside_KIND_N`). Checks: `tests/unit/test_cubicle.gd`, the `beds` part of
-`device_audit.gd` and `tools/cubicle_look.gd` (`room`, with `home`, `outside`
-or `floor`).
+`device_audit.gd`, `tools/cubicle_look.gd` (`room`, with `home`, `outside`
+or `floor`) and `profile.gd -- bedside,home`: about 1 ms a frame of the game's
+own code, drawn or in a real room.
 
 ### Trying it on real walks
 
