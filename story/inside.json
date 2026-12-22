@@ -20,6 +20,107 @@
 		"back": "Tool's in your hand. The patient's behind you."
 	},
 	"safety": {
+		"at_bedside": {
+			"where": {
+				"title": "Where are you?",
+				"lines": [
+					"Inside or outside? Your phone can't tell. To a camera, a tube light and the sun are close relatives.",
+					"In a car, a bus or a train, stay seated. The hospital can't tell your steps from the driver's."
+				],
+				"inside": "Inside",
+				"outside": "Outside"
+			},
+			"lines": [
+				"Clear two steps of floor each way. Wires, toys, pets, small cousins.",
+				"Not near stairs, a balcony, water or a road. Lights on.",
+				"Walk slowly, and look where you're going. Nothing in here will ever need you to hurry.",
+				"If you're under 13, keep a grown-up in the room. They can play the worried relative."
+			],
+			"tight": {
+				"title": "No room for a bed here",
+				"lines": [
+					"I can see furniture wherever a bed would go. A patient takes about two metres by one, plus you.",
+					"Move something, try another room, or stay in your chair and I'll bring a cubicle."
+				],
+				"again": "Look again",
+				"anyway": "There is room"
+			},
+			"hints": {
+				"raised": "That's a table. The patient was hoping for a bed. Try the floor.",
+				"found": "That'll do for a bed. Tap to put it there.",
+				"placed": "Now walk. Talk at the head, lean over to listen, tests are on the trolley. The sofa is still real, so mind your knees.",
+				"drawn": "Drag to look round. The round pad walks. Tap a sign, the patient or anything on the trolley.",
+				"drawn_keys": "Drag to look round, W A S D to walk. Click a sign, the patient or anything on the trolley.",
+				"denied": "No camera, no problem. The cubicle comes with its own walls."
+			},
+			"notes": {
+				"cat": "There's a cat in your cubicle. No complaints, many opinions.",
+				"dog": "There's a dog in your cubicle. Vitals excellent. Mind your step."
+			},
+			"stops": {
+				"busy": [
+					"It's busy here",
+					"That's the third time somebody has walked through. Even casualty gives people a curtain. A quieter spot would be kinder to everyone."
+				],
+				"fast": [
+					"Slow down",
+					"Walk, don't run. Nobody in this bed is going anywhere, and your furniture isn't expecting you."
+				],
+				"far": [
+					"That's far enough",
+					"The hospital ends here. Your house doesn't. Look round, then walk back the way you came."
+				]
+			},
+			"outside": {
+				"lines": [
+					"Find flat, hard ground and clear two steps each way. A lawn looks flat until a bed stands on it.",
+					"No road, water, steps, open drain or terrace edge nearby. If a ball could roll into it, so could you.",
+					"Stay in the shade, and not alone in the dark. Take somebody along who isn't looking at a phone.",
+					"Walk slowly. If you're under 13, that somebody is a grown-up. They can manage the queue."
+				],
+				"tight": {
+					"title": "No room for a camp here",
+					"lines": [
+						"Something stands wherever a bed would go, or the ground drops. A patient takes about two metres by one, plus you.",
+						"Try a clearer spot, or sit down somewhere and I'll bring a cubicle."
+					],
+					"again": "Look again",
+					"anyway": "There is room"
+				},
+				"uneven": {
+					"title": "This isn't flat",
+					"lines": [
+						"I can see the ground at two different heights here. The bed has wheels, and so does bad luck.",
+						"Paving or bare, level ground works best. Or sit down somewhere and I'll bring a cubicle."
+					],
+					"again": "Look again",
+					"anyway": "It is flat"
+				},
+				"hints": {
+					"raised": "That's a bench, or thinks it is. Try the ground.",
+					"found": "Good spot for a health camp. Tap to put the bed there.",
+					"placed": "Your camp is open. Talk at the head, lean over to listen, tests are on the trolley. The kerb is still real, so mind your step."
+				},
+				"notes": {
+					"cat": "There's a cat at your health camp. It didn't register.",
+					"dog": "There's a dog at your health camp. First in the queue, no symptoms. Mind your step."
+				},
+				"stops": {
+					"busy": [
+						"It's busy here",
+						"That's the third time somebody has walked through your camp, and not one of them took a token. A quieter spot would be kinder to everyone."
+					],
+					"fast": [
+						"Slow down",
+						"Walk, don't run. The queue will wait. It has had practice."
+					],
+					"far": [
+						"That's far enough",
+						"The camp ends here. The world doesn't. Look round, then walk back the way you came."
+					]
+				}
+			}
+		},
 		"where": {
 			"title": "Where are you?",
 			"lines": [
@@ -201,6 +302,37 @@
 				"A quarter of an hour on your feet with your arms up. Put the phone down and rest your eyes. Nobody gets worse while you do."
 			]
 		}
+	},
+	"bedside": {
+		"about": "A patient's bedside in the player's own room (1.37.0, game/world/inside_cubicle.gd): shown on the screen, never spoken.",
+		"banner": "RIVERSIDE CITY HOSPITAL\nFree health camp",
+		"step_in": "At the bedside",
+		"tags": {
+			"ask": "Ask %s",
+			"listen": "Examine · %d min",
+			"kit": "Tests",
+			"notes": "Notes and plan",
+			"plan": "Choose the plan",
+			"lab": "The lab rang",
+			"item": "%s · %d min · tap to send",
+			"sent": "%s · back %s",
+			"back": "%s · it's in the notes"
+		},
+		"questions": "What do you want to know?",
+		"enough": "That's enough for now",
+		"found": "What you find",
+		"listening": "Hold still. You're listening.",
+		"lean": "Lean the phone in over their chest, or tap Examine.",
+		"nearer": "Come closer to the bed first.",
+		"reach": "Go to the trolley first. It's at the foot of the bed.",
+		"sent": "%s sent. It's back at %s.",
+		"result": "%s is back. %s",
+		"next": "Who's next?",
+		"nobody": "Nobody's waiting. Enjoy it while it's true.",
+		"full": "The cubicles are full. Finish with one of these first.",
+		"waiting": "%d min",
+		"seen": "in cubicle %d",
+		"news": "results in"
 	},
 	"tags": {
 		"trolley": "Tom's trolley",

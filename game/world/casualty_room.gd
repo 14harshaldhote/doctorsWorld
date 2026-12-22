@@ -37,6 +37,7 @@ const DESK := Vector3(-4.6, 0, 2.3)
 ## Where the doctor stands to go back through the door, and where they come in.
 const DOOR := Vector3(6.55, 0, 0.6)
 const WALK_SPEED := 1.3
+const SEAT_HIGH := 0.45
 
 var walk_area: WalkArea
 var trolleys: Array[WardBed] = []
@@ -347,6 +348,7 @@ static func body_for(patient: ShiftPatient) -> AvatarRig:
 	var look := PatientLook.make(patient.person, patient.age, patient.look_seed, patient.triage())
 	var rig := AvatarRig.new(look["config"])
 	rig.name = "Patient%d" % patient.id
+	rig.scale = Vector3.ONE * PatientLook.size_at(patient.age)
 	rig.outfit = str(look["outfit"])
 	rig.mood = int(look["mood"])
 	rig.voice_pitch = 1.0
@@ -378,7 +380,8 @@ func _seat(entry: Dictionary) -> void:
 	rig.moving = 0.0
 	rig.rotation = Vector3.ZERO
 	if seat >= 0:
-		rig.position = SEATS[seat]
+		# Short legs hang off a bench.
+		rig.position = SEATS[seat] + Vector3(0, SEAT_HIGH * (1.0 - rig.scale.y), 0)
 		rig.sitting = true
 	else:
 		rig.position = Vector3(3.4, 0, 3.0)
@@ -625,10 +628,8 @@ func clear_all() -> void:
 		remove_watcher(rig)
 
 
-## The family member who stays while the doctor runs the day's different
-## code (1.32.0, Codes): standing back over the doctor's shoulder, nearer the
-## middle of the room, watching. Null if the patient came alone.
-func add_watcher(patient: ShiftPatient, there: Vector3) -> AvatarRig:
+## Whoever came with a patient, or null: they look alike.
+static func company_of(patient: ShiftPatient) -> AvatarRig:
 	var with: Dictionary = patient.company
 	if with.is_empty():
 		return null
@@ -637,7 +638,18 @@ func add_watcher(patient: ShiftPatient, there: Vector3) -> AvatarRig:
 	var look := PatientLook.make(person, int(with.get("age", 40)), absi(patient.look_seed + 17), "green")
 	var rig := AvatarRig.new(look["config"])
 	rig.name = "Watcher%d" % patient.id
+	rig.scale = Vector3.ONE * PatientLook.size_at(int(with.get("age", 40)))
 	rig.outfit = str(look["outfit"])
+	return rig
+
+
+## The family member who stays while the doctor runs the day's different
+## code (1.32.0, Codes): standing back over the doctor's shoulder, nearer the
+## middle of the room, watching. Null if the patient came alone.
+func add_watcher(patient: ShiftPatient, there: Vector3) -> AvatarRig:
+	var rig := company_of(patient)
+	if rig == null:
+		return null
 	rig.mood = AvatarConfig.Mood.SHOCKED
 	add_child(rig)
 	var middle := middle_point()

@@ -4,7 +4,7 @@ extends Node
 ## it (1.37.0): the cards before the camera and when something has to stop,
 ## the words about the floor, real people and animals who walk in, a hot
 ## phone, the sun. The operating theatre (InsideTheatre) and a patient's
-## bedside (Bedside) each have one, so the same things are noticed and said
+## bedside (InsideCubicle) each have one, so the same things are noticed and said
 ## in both. The words are in story/inside.json under "safety".
 
 ## The player gave up on something: how fast they were going (for whatever
@@ -104,7 +104,10 @@ func ask(title: String, lines: Array, choices: Array, shade: float) -> void:
 	# The way out stays in reach over it, except for the long card at the
 	# start, which has its own.
 	if _ways != null:
-		_over.move_child(_ways, -1)
+		var part: Node = _ways
+		while part.get_parent() != _over:
+			part = part.get_parent()
+		_over.move_child(part, -1)
 		_ways.visible = not view.held
 	card.chosen.connect(_on_card)
 

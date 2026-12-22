@@ -40,10 +40,15 @@ static func wishes() -> Array:
 ## The best free place for somebody, out of theirs and away from the others.
 ## Nobody has to vanish: with no place free they take their usual one.
 static func spot_for(who: String, room: RoomMap, plan: Transform2D, taken: Array[Vector3]) -> Vector3:
-	var best := SPOTS[who][0] as Vector3
+	return best_of(SPOTS[who], room, plan, taken)
+
+
+## The best of these places, the first of them best of all.
+static func best_of(spots: Array, room: RoomMap, plan: Transform2D, taken: Array[Vector3]) -> Vector3:
+	var best := spots[0] as Vector3
 	var least := INF
-	for index in (SPOTS[who] as Array).size():
-		var at := SPOTS[who][index] as Vector3
+	for index in spots.size():
+		var at := spots[index] as Vector3
 		var cost := trouble(at, room, plan) + index * 0.03
 		for other in taken:
 			cost += 2.0 if at.distance_to(other) < 0.5 else 0.0

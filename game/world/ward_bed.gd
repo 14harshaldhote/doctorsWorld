@@ -16,6 +16,8 @@ const BLANKET := Color("#9CC7D9")
 const MATTRESS_TOP := 0.69
 ## Where a lying patient's feet are, and how high their back sits.
 const LIE_AT := Vector3(0, MATTRESS_TOP + 0.12, 0.95)
+## How long somebody grown-up lies there.
+const PERSON := 1.66
 const SIT_AT := Vector3(0.36, 0.2, 0.15)
 
 var label := ""
@@ -122,7 +124,8 @@ func lay_down(rig: AvatarRig) -> void:
 	rig.sitting = false
 	rig.lying = true
 	rig.moving = 0.0
-	rig.position = at(LIE_AT)
+	# A child's head is on the pillow too; their feet end sooner.
+	rig.position = at(LIE_AT - Vector3(0, 0.12 * (1.0 - rig.scale.y), PERSON * (1.0 - rig.scale.y)))
 	rig.rotation = Vector3(-PI / 2, rotation.y, 0)
 	_blanket_flat.visible = false
 	_blanket_up.visible = true

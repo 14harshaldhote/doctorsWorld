@@ -31,6 +31,8 @@ var colour_safe := false
 var quick_talk := false
 ## Operations open from the doctor's own eyes, standing in the theatre (1.35).
 var inside := false
+## See casualty's patients at life size, from the doctor's own eyes (1.37.0).
+var bedside := false
 var graphics := "smooth"
 ## Characters read their lines aloud (see Speech).
 var read_aloud := true
@@ -74,7 +76,7 @@ func set_volume(bus: String, value: float) -> void:
 
 func to_dict() -> Dictionary:
 	return {"music": music, "effects": effects, "voices": voices, "text_size": text_size,
-		"reduce_motion": reduce_motion, "colour_safe": colour_safe, "quick_talk": quick_talk, "inside": inside,
+		"reduce_motion": reduce_motion, "colour_safe": colour_safe, "quick_talk": quick_talk, "inside": inside, "bedside": bedside,
 		"graphics": graphics,
 		"read_aloud": read_aloud, "speech_speed": speech_speed, "reminders": reminders,
 		"reminders_asked": reminders_asked, "play_hours": play_hours.duplicate()}
@@ -100,7 +102,7 @@ static func from_dict(data: Variant) -> GameSettings:
 		for hour: Variant in raw["play_hours"]:
 			if typeof(hour) in [TYPE_INT, TYPE_FLOAT]:
 				made.play_hours.append(clampi(int(hour), 0, 23))
-	for toggle: String in ["reduce_motion", "colour_safe", "read_aloud", "reminders", "quick_talk", "inside"]:
+	for toggle: String in ["reduce_motion", "colour_safe", "read_aloud", "reminders", "quick_talk", "inside", "bedside"]:
 		if typeof(raw.get(toggle)) == TYPE_BOOL:
 			made.set(toggle, raw[toggle])
 	if str(raw.get("graphics", "")) in GRAPHICS:

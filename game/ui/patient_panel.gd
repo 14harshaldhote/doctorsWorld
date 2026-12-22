@@ -38,6 +38,8 @@ var _note_bad := false
 ## The lab's call has been put in front of the doctor once (the card
 ## scrolls up to it the first time).
 var _lab_call_shown := false
+## True while the doctor stands at the bed and this is the chart on it.
+var _at_bed := false
 
 
 func _init(for_patient: ShiftPatient = null, now: int = 0) -> void:
@@ -85,7 +87,7 @@ func _ready() -> void:
 	close_button = UiKit.ghost_button("Step away", 44, 16)
 	close_button.name = "StepAway"
 	close_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	close_button.pressed.connect(func() -> void: acted.emit("close", ""))
+	close_button.pressed.connect(func() -> void: acted.emit("hide" if _at_bed else "close", ""))
 	footer.add_child(close_button)
 	confirm_button = UiKit.primary_button("Go with this plan", 44, 16)
 	confirm_button.name = "Confirm"
@@ -102,8 +104,17 @@ func _ready() -> void:
 	for button: Button in [close_button, confirm_button, done_button]:
 		button.focus_mode = Control.FOCUS_NONE
 		UiKit.respond_to_press(button)
+	at_bedside(_at_bed)
 	refresh()
 	UiKit.slide_in(sheet, Vector2(UiKit.px(60), 0), 0.24)
+
+
+## Says whether this is the chart on the bed the doctor stands at (1.37.0),
+## or the card in the usual view.
+func at_bedside(yes: bool) -> void:
+	_at_bed = yes
+	if close_button != null:
+		close_button.text = "Back to the bed" if yes else "Step away"
 
 
 ## Redraws the card from the patient as they are now.
@@ -150,7 +161,21 @@ func _fill_header() -> void:
 	var kicker := UiKit.kicker("%s · %s · waited %s" % [where, TRIAGE_WORDS.get(patient.triage(), "Green"),
 		_minutes_text(patient.waited(minute))], 11)
 	kicker.add_theme_color_override("font_color", TRIAGE_COLOURS.get(patient.triage(), UiKit.MINT))
-	_header.add_child(kicker)
+	if _at_bed or not _result.is_empty():
+		_header.add_child(kicker)
+	else:
+		# The way to the bed itself, where all of this can be done by hand.
+		var row := UiKit.hbox(8)
+		kicker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		kicker.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		kicker.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(kicker)
+		var step := UiKit.ghost_button(str(InsideCubicle.words()["step_in"]), 40, 14)
+		step.name = "Bedside"
+		step.focus_mode = Control.FOCUS_NONE
+		step.pressed.connect(func() -> void: acted.emit("bedside", ""))
+		row.add_child(step)
+		_header.add_child(row)
 	var name_label := UiKit.heading("%s, %d" % [patient.full_name(), patient.age], 21)
 	name_label.name = "Name"
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

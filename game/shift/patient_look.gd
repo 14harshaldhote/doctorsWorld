@@ -53,6 +53,15 @@ static func make(person: Dictionary, age: int, look_seed: int, triage: String = 
 	return {"config": config, "outfit": outfit, "mood": mood_for(triage)}
 
 
+## How tall somebody is next to a grown-up: children are children's size.
+static func size_at(age: int) -> float:
+	const HEIGHTS := [[0, 0.4], [1, 0.45], [3, 0.56], [5, 0.64], [8, 0.75], [10, 0.81], [12, 0.88], [14, 0.95], [16, 1.0]]
+	for index in HEIGHTS.size() - 1:
+		if age < int(HEIGHTS[index + 1][0]):
+			return lerpf(HEIGHTS[index][1], HEIGHTS[index + 1][1], inverse_lerp(HEIGHTS[index][0], HEIGHTS[index + 1][0], age))
+	return 1.0
+
+
 ## How they look to be feeling: the sick look worried, the rest tired.
 static func mood_for(triage: String) -> int:
 	match triage:

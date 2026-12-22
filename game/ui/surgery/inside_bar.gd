@@ -26,6 +26,8 @@ var _bubble_at := Vector2.INF
 var _signs := {}
 var _take: Button
 var pad: WalkPad
+## The signs this place has.
+var signs: Array[String] = ["trolley", "table", "ask"]
 ## In sunlight a phone's screen is mostly a mirror: everything on it is
 ## bigger, solid and outlined (1.36.0).
 var sunlit := false:
@@ -56,7 +58,7 @@ func _ready() -> void:
 	words.add_child(_bubble_text)
 	_bubble.visible = false
 	add_child(_bubble)
-	for which: String in ["trolley", "table", "ask"]:
+	for which: String in signs:
 		var made := _sign()
 		made.name = "Sign" + which.capitalize()
 		made.pressed.connect(func() -> void: sign_pressed.emit(which))
@@ -124,8 +126,7 @@ func _dress() -> void:
 	UiKit.set_text_size(_hint_text, 16 if sunlit else 14)
 	_hint_text.add_theme_color_override("font_color", Color.WHITE if sunlit else UiKit.TEXT)
 	_hint_text.add_theme_font_override("font", UiKit.heavy_font() if sunlit else UiKit.body_font())
-	var signs: Array = _signs.values() + [_take]
-	for made: Button in signs:
+	for made: Button in _signs.values() + [_take]:
 		made.custom_minimum_size.y = UiKit.px(46 if sunlit else 38)
 		UiKit.set_text_size(made, 17 if sunlit else 14)
 		for state: String in ["normal", "hover", "focus", "pressed", "hover_pressed"]:
@@ -217,8 +218,14 @@ func place(big: Vector2, wanted: Vector2, clear: Array[Rect2]) -> Vector2:
 					Vector2(at.x, rect.position.y - big.y - 2.0), Vector2(at.x, rect.end.y + 2.0)]:
 				if way.x < least.x - 0.5 or way.y < least.y - 0.5 or way.x > most.x + 0.5 or way.y > most.y + 0.5:
 					continue
-				if way.distance_to(at) < nearest:
-					nearest = way.distance_to(at)
+				# Out from under one thing and not under the next, if it can be.
+				var far := way.distance_to(at)
+				for other in clear:
+					if Rect2(way, big).intersects(other):
+						far += size.x
+						break
+				if far < nearest:
+					nearest = far
 					best = way
 			if nearest < INF:
 				at = best

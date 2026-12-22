@@ -336,6 +336,10 @@ var _shot_offset := 0.0
 var _shot_fov := 42.0
 ## The ward as a model on the player's table (1.34.0).
 var tabletop: WardTable
+## The day's patients at life size, from the doctor's own eyes (1.37.0), or
+## null while the doctor sees them the usual way.
+var bedside: InsideCubicle
+var _step := 0.0
 ## The side room's front wall and its sign: see _cut_away_side.
 var _side_front: Array[GeometryInstance3D] = []
 var _camera_mode := "follow"
@@ -1489,7 +1493,7 @@ func _back_to_walking() -> void:
 	mode = "walk"
 	active = ""
 	_camera_mode = "follow"
-	hud.set_talking(false)
+	hud.set_talking(bedside != null and bedside.showing())
 	_refresh_hud()
 
 
@@ -1576,6 +1580,9 @@ func tap(screen_point: Vector2) -> void:
 		overlay.skip_end_card()
 		return
 	if tabletop.tap(screen_point):
+		return
+	if bedside != null and bedside.showing():
+		bedside.tap(screen_point)
 		return
 	if faint != null and faint.tap():
 		# In time: sit down on the floor before the floor comes up.
@@ -2043,6 +2050,8 @@ func _go_to_place(where: String) -> void:
 		return
 	var was := place
 	place = where
+	if where != "casualty":
+		_shut_bedside()
 	if where == "ward" and player != null and player.position.y < -1.0:
 		# Back up from the theatre or the seminar room: the doctor comes out
 		# by the nurses' station, not still sitting far below the ward.
@@ -2274,6 +2283,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if tabletop.input(event, _press_at, _pressed):
 		return
+	if bedside != null and bedside.input(event):
+		return
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
@@ -2314,8 +2325,11 @@ func update(delta: float) -> void:
 		# The game waits while the menu, the settings or the career map is open:
 		# no patient gets worse behind it.
 		return
+	_step = delta
 	tabletop.tick(delta)
-	if tabletop.waits():
+	if bedside != null:
+		bedside.tick(delta)
+	if tabletop.waits() or (bedside != null and bedside.waits()):
 		# Looking for a table to stand on: the hospital waits, the phone doesn't.
 		_place_camera(0.0)
 		return
@@ -2518,6 +2532,8 @@ func _place_camera(weight: float) -> void:
 	tabletop.view.hold(camera, _environment, _sky, night and place == "ward")
 	if view is OperationView:
 		(view as OperationView).hold_camera(camera, _environment, _sky)
+	if bedside != null:
+		bedside.hold(camera, _step)
 	_cut_away_side(place == "ward" and (in_side_room(target) or in_side_room(player.position)), weight)
 
 
@@ -2603,7 +2619,7 @@ func _update_tags() -> void:
 		var point := _tag_point(key)
 		var screen := camera.unproject_position(point) if not camera.is_position_behind(point) else _behind_point(point)
 		hud.set_tag("place_" + key, _tag_text(key), screen, walking and key == place, true, true)
-	_update_casualty_tags(walking)
+	_update_casualty_tags(walking and not (bedside != null and bedside.showing()))
 
 
 ## A point behind the camera, put where it would be on screen if the camera
@@ -4213,6 +4229,8 @@ func enter_casualty() -> void:
 		_toast_in = 0.0
 	_refresh_hud()
 	settle_camera()
+	if GameSettings.current.bedside:
+		step_to_bedside(false)
 
 
 ## Back through the door to Ward 4.
@@ -4305,7 +4323,7 @@ func _open_panel() -> void:
 	panel.acted.connect(_on_panel)
 	_layer.add_child(panel)
 	_layer.move_child(panel, overlay.get_index())
-	_fit_toast_to_panel()
+	show_card(bedside == null or bedside.reading)
 	if not get_viewport().size_changed.is_connected(_fit_toast_to_panel):
 		get_viewport().size_changed.connect(_fit_toast_to_panel)
 
@@ -4314,6 +4332,9 @@ func _open_panel() -> void:
 # the window changes size, on a Mac).
 func _fit_toast_to_panel() -> void:
 	if panel == null or hud == null:
+		return
+	if not panel.visible:
+		hud.set_toast_span(0.0, 1.0)
 		return
 	var screen := get_viewport().get_visible_rect().size.x
 	hud.set_toast_span(0.0, 1.0 - (-panel.sheet.offset_left + UiKit.px(24)) / maxf(1.0, screen))
@@ -4381,6 +4402,11 @@ func _on_panel(kind: String, value: String) -> void:
 			if result.has("run"):
 				_run_due = seeing
 				_run_going = str(result["run"])
+		"bedside":
+			step_to_bedside()
+		"hide":
+			if bedside != null:
+				bedside.read(false)
 		"close", "done":
 			var due := _run_due
 			_run_due = null
@@ -4460,6 +4486,8 @@ func _speak_answer(text: String) -> void:
 	if seeing == null or seeing.voice.is_empty() or text.strip_edges().is_empty():
 		return
 	var rig: AvatarRig = casualty.rig_of(seeing) if seeing.speaker == "self" else null
+	if bedside != null:
+		rig = bedside.mouth()
 	_answer_line = Speech.say(text, seeing.voice, Callable(), func(_end: int) -> void:
 		if rig != null and is_instance_valid(rig):
 			rig.say_syllable("a", false))
@@ -4483,6 +4511,88 @@ func _spend(minutes: int) -> void:
 	_catch_up()
 	if panel != null:
 		panel.refresh(profile.minutes)
+
+
+# --- At the bedside (1.37.0) -------------------------------------------------------------
+
+## Stands the doctor beside the patient, at life size. The choice is
+## remembered, unless it is only being followed.
+func step_to_bedside(chosen: bool = true) -> void:
+	if chosen:
+		_remember_bedside(true)
+	if bedside != null or place != "casualty" or shift == null:
+		return
+	_routes.erase("you")
+	heading = ""
+	bedside = InsideCubicle.new(self)
+	bedside.open()
+
+
+## Back to seeing them the usual way.
+func leave_bedside() -> void:
+	_remember_bedside(false)
+	_shut_bedside()
+	show_card(true)
+	hud.set_talking(mode not in ["walk", "approach"])
+	_refresh_hud()
+	settle_camera()
+
+
+func _shut_bedside() -> void:
+	if bedside != null:
+		var leaving := bedside
+		bedside = null
+		leaving.shut()
+
+
+func _remember_bedside(yes: bool) -> void:
+	GameSettings.current.bedside = yes
+	if not SettingsPanel.save_path.is_empty():
+		GameSettings.current.save_to(SettingsPanel.save_path)
+
+
+## True while nothing else has the doctor: no code, no talk, no faint.
+func bedside_free() -> bool:
+	return mode in ["walk", "approach", "patient"] and view == null and faint == null and fall == null \
+		and code_patient == null and family == null and wall == null and not story.is_playing() \
+		and feelings.moment_card() == null
+
+
+## The patient's card shows, or waits unseen at the foot of the bed.
+func show_card(yes: bool) -> void:
+	if panel == null:
+		return
+	panel.at_bedside(bedside != null)
+	panel.visible = yes
+	_fit_toast_to_panel()
+
+
+## The next patient is brought to the bed the doctor stands at.
+func see_at_bedside(patient: ShiftPatient) -> void:
+	if patient == null:
+		return
+	if panel != null:
+		_on_panel("close", "")
+	if not see_patient(patient):
+		return
+	_routes.erase("you")
+	player.position = casualty.doctor_spot(patient.cubicle)
+	if panel == null:
+		_arrive_heading()
+
+
+## Lays something of the bedside's over the ward and under everything else.
+func add_under_card(control: Control) -> void:
+	_layer.add_child(control)
+	_layer.move_child(control, hud.get_index())
+
+
+func room_environment() -> Environment:
+	return _environment
+
+
+func room_sky() -> Color:
+	return _sky
 
 
 ## The task list becomes casualty's board: who's waiting, sickest first,

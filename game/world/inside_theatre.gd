@@ -867,8 +867,11 @@ func _look_about() -> void:
 
 
 func _keys() -> Vector2:
-	if screen.result_open() or waits():
-		return Vector2.ZERO
+	return Vector2.ZERO if screen.result_open() or waits() else keys_pushed()
+
+
+## Which way the walking keys push, on a Mac.
+static func keys_pushed() -> Vector2:
 	var push := Vector2.ZERO
 	for entry: Array in [[KEY_W, Vector2.UP], [KEY_UP, Vector2.UP], [KEY_S, Vector2.DOWN], [KEY_DOWN, Vector2.DOWN],
 			[KEY_A, Vector2.LEFT], [KEY_LEFT, Vector2.LEFT], [KEY_D, Vector2.RIGHT], [KEY_RIGHT, Vector2.RIGHT]]:

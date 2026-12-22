@@ -27,9 +27,12 @@ const BODY := [[-0.52, 0.205, 0.2], [-0.36, 0.215, 0.22], [-0.18, 0.18, 0.21], [
 ## The sheet as one mesh: the top in one colour, the sides in another and
 ## the hem in a third. top: how high the table is; window: the skin's place
 ## on it (x, z), kept clear at "flat" metres high.
-static func sheet(top: float, window: Rect2, flat: float, colours: Array[Color]) -> MeshInstance3D:
+## start: how far up the body it comes (a blanket stops at the waist), and
+## hem: how far down the sides. feet: how much higher over them (shoes).
+static func sheet(top: float, window: Rect2, flat: float, colours: Array[Color], start: float = FROM, hem: float = HEM,
+		feet: float = 0.0) -> MeshInstance3D:
 	var made := ArrayMesh.new()
-	var lines := _lines(top, window, flat)
+	var lines := _lines(top, window, flat, start, hem, feet)
 	var over := ACROSS.size() * 2 - 1
 	for part in 3:
 		var tool := SurfaceTool.new()
@@ -64,19 +67,19 @@ static func _part(step: int, over: int) -> int:
 
 ## The sheet's points: for every place along the table a line over it, from
 ## one hem to the other.
-static func _lines(top: float, window: Rect2, flat: float) -> Array:
+static func _lines(top: float, window: Rect2, flat: float, start: float, hem: float, feet: float) -> Array:
 	var out := []
 	for column in COLUMNS + 1:
-		var x := lerpf(FROM, TO, float(column) / COLUMNS)
+		var x := lerpf(start, TO, float(column) / COLUMNS)
 		var line := PackedVector3Array()
 		for step in range(DOWN, 0, -1):
-			line.append(_hanging(x, -1.0, float(step) / DOWN, top))
+			line.append(_hanging(x, -1.0, float(step) / DOWN, top, hem))
 		for index in range(ACROSS.size() - 1, 0, -1):
-			line.append(Vector3(x, top + _height(x, -ACROSS[index], window, flat), -ACROSS[index]))
+			line.append(Vector3(x, top + _height(x, -ACROSS[index], window, flat, feet), -ACROSS[index]))
 		for across: float in ACROSS:
-			line.append(Vector3(x, top + _height(x, across, window, flat), across))
+			line.append(Vector3(x, top + _height(x, across, window, flat, feet), across))
 		for step in range(1, DOWN + 1):
-			line.append(_hanging(x, 1.0, float(step) / DOWN, top))
+			line.append(_hanging(x, 1.0, float(step) / DOWN, top, hem))
 		out.append(line)
 	# Over the foot of the table it hangs too.
 	var last := out[-1] as PackedVector3Array
@@ -85,21 +88,21 @@ static func _lines(top: float, window: Rect2, flat: float) -> Array:
 		var share := float(step) / DOWN
 		for index in last.size():
 			var from := last[index]
-			var low := top - HEM * share + 0.012 * sin(from.z * 31.0 + 1.0) * share
+			var low := top - hem * share + 0.012 * sin(from.z * 31.0 + 1.0) * share
 			line.append(Vector3(TO + 0.02 + (0.035 + 0.02 * sin(from.z * 27.0)) * share, minf(from.y, low), from.z))
 		out.append(line)
 	return out
 
 
 ## The edge of the sheet hanging down, further out where it folds.
-static func _hanging(x: float, side: float, share: float, top: float) -> Vector3:
+static func _hanging(x: float, side: float, share: float, top: float, hem: float) -> Vector3:
 	var fold := sin(x * 23.0 + side) * 0.6 + sin(x * 41.0 + side * 2.0) * 0.4
 	var out := HALF + 0.018 + (0.012 + 0.026 * fold) * smoothstep(0.0, 0.8, share)
-	return Vector3(x + 0.008 * sin(x * 37.0) * share, top - HEM * share + 0.014 * sin(x * 11.0 + side) * share, out * side)
+	return Vector3(x + 0.008 * sin(x * 37.0) * share, top - hem * share + 0.014 * sin(x * 11.0 + side) * share, out * side)
 
 
 ## How high the sheet lies over the table.
-static func _height(x: float, across: float, window: Rect2, flat: float) -> float:
+static func _height(x: float, across: float, window: Rect2, flat: float, feet: float) -> float:
 	var high := 0.0
 	var wide := 0.0
 	for index in BODY.size() - 1:
@@ -110,6 +113,9 @@ static func _height(x: float, across: float, window: Rect2, flat: float) -> floa
 			high = lerpf(from[1], to[1], share)
 			wide = lerpf(from[2], to[2], share)
 			break
+	var at_feet := smoothstep(0.84, 0.92, x) * (1.0 - smoothstep(1.035, 1.06, x)) if feet > 0.0 else 0.0
+	high += feet * at_feet
+	wide += 0.05 * at_feet
 	# Two legs, with a dip between them.
 	var legs := smoothstep(0.52, 0.7, x)
 	var out := absf(across)

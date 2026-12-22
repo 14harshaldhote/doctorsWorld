@@ -41,6 +41,12 @@ const ROOM := Rect2(-3.6, -2.7, 7.4, 6.0)
 
 ## True while the player stands in the theatre.
 var on := false
+## True while something else has the screen for a moment (a code blue, a
+## call): the eyes go back to the usual shot, and the floor is kept.
+var aside := false
+## What the camera draws in a real room: everything, or only these layers,
+## for a place that is a small part of a bigger scene.
+var only := 0
 ## True without a camera: the theatre has walls, and a pad to walk with.
 var drawn := true
 ## True once the theatre stands on a real floor.
@@ -190,7 +196,7 @@ func shut() -> void:
 	if not on:
 		return
 	on = false
-	_only_the_plan(_masked, false)
+	_show_only(_masked, 0)
 	link.stop()
 	stop_walking()
 	if _behind != null:
@@ -453,7 +459,7 @@ func _turn_to(point: Vector3, share: float) -> void:
 # --- Every frame ------------------------------------------------------------------
 
 func tick(delta: float) -> void:
-	var goal := 1.0 if on else 0.0
+	var goal := 1.0 if on and not aside else 0.0
 	if GameSettings.current.reduce_motion:
 		blend = goal
 	else:
@@ -500,7 +506,13 @@ func hold(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	var usual := camera.global_transform.translated_local(Vector3(camera.h_offset, 0, 0))
 	var seat := global_transform * eyes()
 	camera.h_offset = 0.0
-	_only_the_plan(camera, looking() and not can_place())
+	var plan := 1 << (FloorPlan.LAYER - 1)
+	if looking() and not can_place():
+		# While there is no room for the bed yet only the squares on the
+		# floor are drawn, so the player looks at their floor.
+		_show_only(camera, plan)
+	else:
+		_show_only(camera, only | plan if only != 0 and not drawn else 0)
 	camera.global_transform = Transform3D(
 		Basis(usual.basis.get_rotation_quaternion().slerp(seat.basis.get_rotation_quaternion(), out)),
 		usual.origin.lerp(seat.origin, out) if placed else seat.origin)
@@ -517,17 +529,23 @@ func hold(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	_behind.cover(sky, 1.0 - out)
 
 
-## While there is no room for the bed yet only the squares on the floor are
-## drawn, so the player looks at their floor.
-func _only_the_plan(camera: Camera3D, yes: bool) -> void:
-	if yes and _mask < 0:
-		_masked = camera
-		_mask = camera.cull_mask
-		camera.cull_mask = 1 << (FloorPlan.LAYER - 1)
-	elif not yes and _mask >= 0:
+## Draws only these layers, or everything again (0).
+func _show_only(camera: Camera3D, layers: int) -> void:
+	if layers != 0:
+		if _mask < 0:
+			_masked = camera
+			_mask = camera.cull_mask
+		camera.cull_mask = layers
+	elif _mask >= 0:
 		if is_instance_valid(_masked):
 			_masked.cull_mask = _mask
 		_mask = -1
+
+
+## Gives the scene its own shot back while this stands aside.
+func rest(camera: FitCamera, environment: Environment, sky: Color) -> void:
+	_show_only(camera, 0)
+	let_go(camera, environment, sky)
 
 
 ## Half the picture is plenty for a phone that is hot or slow.
