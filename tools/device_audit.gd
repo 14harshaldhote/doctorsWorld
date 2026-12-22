@@ -708,12 +708,34 @@ func _faints() -> void:
 			continue
 		await _settle()
 		_audit()
+		# What the fall sets off comes first, one card at a time and on screen
+		# like any other: the family of a patient who died while the doctor was
+		# down, or the ward's moment (Tom's chalk outline). Then the buttons.
+		for opened in 6:
+			var moment: MomentCard = ward.feelings.moment_card() if ward.feelings != null else null
+			if ward.family_card() != null:
+				ward.family_card().choose(str(Fates.TELLINGS[0]))
+				await _settle()
+				_audit()
+				ward.family_card().done_button.pressed.emit()
+			elif moment != null:
+				var choices := moment.find_children("Choose_*", "Button", true, false)
+				if choices.is_empty():
+					_note(_where, "a moment card with nothing to choose")
+					break
+				(choices[0] as Button).pressed.emit()
+				await _settle()
+				_audit()
+				moment.done_button.pressed.emit()
+			else:
+				break
+			await _settle()
 		var wanted: Array = ["warn", "sit"] if way == "sat" else ["warn", "out", "eyes", "lying", "rising", "after"]
 		for stage: String in wanted:
 			if not seen.has(stage):
 				_note(_where, "never saw the %s stage" % stage)
 		if ward.mode != "walk" or ward.hud.is_talking():
-			_note(_where, "not back walking with the buttons back (%s)" % ward.mode)
+			_note(_where, "not back walking with the buttons back (%s%s)" % [ward.mode, ", the wall is open" if ward.wall != null else ""])
 	# And in casualty, where the triage nurse comes over.
 	_where = "a faint in casualty"
 	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
