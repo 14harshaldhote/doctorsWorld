@@ -3819,6 +3819,9 @@
 "He says when he grows up he'll be a doctor, or a bus. He hasn't decided. Either one is better than administration.": {
 "style": "dry"
 },
+"He started calling the canteen the food court. Hurry.": {
+"style": "mock"
+},
 "He stays. He's useless, but he stays.": {
 "style": "dry"
 },
@@ -3953,9 +3956,6 @@
 "style": "dry"
 },
 "He's printed your photo on the office colour printer. His boss thinks it's a wanted poster.": {
-"style": "mock"
-},
-"He's started calling the canteen the food court. Hurry.": {
 "style": "mock"
 },
 "He's still angry. He just has better manners in the morning.": {
