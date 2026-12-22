@@ -1,0 +1,317 @@
+{
+	"about": "Ward 4 on your table (1.34.0, game/world/table_view.gd): the words round the model. plates: the brass plate on the front of each room's base, and the cardboard on the back that nobody was meant to see. hints: what the bar says while a table is looked for and once the model is out. Shown, never spoken.",
+	"plates": {
+		"ward": {
+			"front": "WARD 4 · SCALE 1:40 · BUDGET 1:400",
+			"back": "IF YOU CAN READ THIS,\nGO BACK TO YOUR PATIENTS."
+		},
+		"casualty": {
+			"front": "CASUALTY · ACTUAL SIZE OF THE BUDGET",
+			"back": "STAFF TOILET\n(PLANNED 1994)"
+		}
+	},
+	"hints": {
+		"asking": "Your phone wants to ask you something first.",
+		"looking": "Move the phone slowly over a table. It's looking for something flat. No, not the ECG.",
+		"slow": "Nothing flat yet. More light helps. So does an actual table.",
+		"found": "That'll do. Tap to put Ward 4 down. Gently, they've had a long week.",
+		"placed": "Walk round it. Lean in. Drag to turn it, pinch to size it.",
+		"lost": "Lost the table. Look back at it slowly. The ward will wait, it's had practice.",
+		"drawn": "Drag to look round. Pinch or scroll to lean in.",
+		"denied": "No camera, no problem. We've drawn you a desk. The chai isn't yours."
+	},
+	"_thoughts": "What people are thinking when the player leans in close to them, by who they are (bed: anyone lying in one, waiting: anyone in casualty). Each once a career, in order. Thoughts are silent, so none is voiced.",
+	"thoughts": {
+		"you": [
+			"Do I really walk like that?",
+			"From up there I look like I know where I'm going. Good. Keep it that way.",
+			"Somebody is watching me. In a hospital, that's called training.",
+			"If I stand very still, nobody will give me a file.",
+			"Is that my hair? Is that what my hair does all day?",
+			"I came in here for something. A patient. It was definitely a patient.",
+			"Smile. Walk faster. Hold a paper. That's half the degree.",
+			"When did I last drink water? Water is for patients.",
+			"One day somebody will build a model of this place, and I'll be the one looking lost.",
+			"My mother thinks I sit down all day."
+		],
+		"iyer": [
+			"That intern is holding the chart upside down. I'll wait. I want to see how long.",
+			"All these years, and the coffee has never once been hot when I got to it.",
+			"If I say 'good' now, they'll relax. Nobody relaxes on my ward.",
+			"I should take a holiday. I should also be six feet tall.",
+			"They're better than I was. They will hear this from me never.",
+			"My knees have started predicting the rains. The department should publish them."
+		],
+		"grace": [
+			"Three doctors at my desk and not one of them has a pen. I'm counting that as a diagnosis.",
+			"Somebody has moved my stapler. Somebody is going to have a very long week.",
+			"Bed two isn't sleeping. Bed two is listening. I know the difference.",
+			"Thirty-one years. The beds have changed four times. The questions haven't.",
+			"He says he hasn't eaten. There's a banana peel under his pillow.",
+			"I'm not tired. I'm resting my face."
+		],
+		"priya": [
+			"Eleven steps to the desk, nine if I'm angry.",
+			"If that bell rings one more time, I'm going to answer it as a patient.",
+			"I have four pens. I came with one. I regret nothing.",
+			"He asked if I was a real nurse. I asked if he was a real patient. We're both thinking about it.",
+			"My feet have filed a complaint. HR has lost it.",
+			"Doctor's coming. Look busy. I am busy. Look busier."
+		],
+		"tom": [
+			"They said come up to the ward for five minutes. In theatre we count things. I should've counted this.",
+			"It's too bright up here, and everybody's awake.",
+			"Swabs, ten. Clamps, eight. Patience, one.",
+			"I'll hum quietly. Nobody ever says it's quiet.",
+			"I left the canteen for this."
+		],
+		"khan": [
+			"Everyone on this ward is talking. My patients never do that.",
+			"That man's snoring at fourteen a minute. Lovely. I'd charge for that.",
+			"They call me when it's too late, and then they ask why I look like this.",
+			"He told me he only smokes at weddings. He must know a great many couples.",
+			"One day off a month, and I spend it dreaming about monitors."
+		],
+		"malhotra": [
+			"One, two, three, four... that light bulb is new. Who approved that light bulb?",
+			"If they stood closer together, we could fit another bed.",
+			"They all go quiet when I walk in. I choose to call it respect.",
+			"Six beds, one sink, and somebody has bought the good biscuits.",
+			"I used to know the patients' names. Now I know their room rates. When did that happen?"
+		],
+		"sethi": [
+			"Is the good side of my face towards the ward? Yes. Carry on.",
+			"I didn't sleep. I'll say I was reading. Nobody checks what.",
+			"That was my diagnosis. I'd have said it in another minute. Or two.",
+			"If I walk past quickly, bed four can't ask me about the bill.",
+			"Everybody thinks I don't care. It's much less work than explaining."
+		],
+		"rao": [
+			"I painted this wall myself, my first year here. Nobody has ever thanked me for the colour.",
+			"The young ones run. The good ones walk quickly. The great ones are already there.",
+			"My wife says retire. She has seen me at home. She'll change her mind.",
+			"I've forgotten that boy's name. I'll call him 'Doctor'. It always works."
+		],
+		"varun": [
+			"Our lobby has a waterfall. It has never cured anyone. Neither have I, this week.",
+			"It smells like a real hospital in here. I'd forgotten."
+		],
+		"zoya": [
+			"Don't ask me. Don't ask me. Don't ask me. Oh no, he's asking me.",
+			"I looked it up. It says ask a senior. I looked up who the senior is. It's us.",
+			"If I faint, I'll do it near the oxygen.",
+			"I wrote it on my hand, and then I washed my hands. Forty times. For hygiene.",
+			"Ma thinks I'm eating. The canteen thinks I'm eating. I'm holding a samosa for morale."
+		],
+		"bhatt": [
+			"Why is everybody whispering? The bone can't hear you.",
+			"Tap, tap, tap. That's a nice solid door frame. Good stock.",
+			"They call it physiotherapy. I call it cheating."
+		],
+		"neha": [
+			"The ward is a mess. In theatre, a thing has a place, and it's in it.",
+			"He put a scalpel in his pocket. A clean one. I've aged a year.",
+			"If I fold my arms, no one can hand me anything."
+		],
+		"bose": [
+			"Seven letters, 'sleepless'. I've got the clue. I've also got the condition.",
+			"Fourteen across is 'morphine'. I'm not allowed to enjoy that.",
+			"They want me here to say he's fit for surgery. He's not fit for breakfast."
+		],
+		"rajan": [
+			"That tile has been cracked since the last inspection. It passed the last inspection.",
+			"My late husband was in bed three. I count to three when I come in, and then I get on with it."
+		],
+		"saxena": [
+			"Is it always this loud, or is it louder because I'm new?",
+			"I said 'stat' today. Nobody laughed. I said it again to be sure.",
+			"My stethoscope is still shiny. I dropped it on purpose this morning. It bounced.",
+			"The senior doctor looked at me. Either I did well, or there's rice on my collar."
+		],
+		"nurse": [
+			"Whoever invented the fitted sheet never met a patient.",
+			"I do nights because the ghosts say thank you."
+		],
+		"bed": [
+			"If I look asleep, will they skip the injection? They won't. I've tried it twice.",
+			"The man in the next bed has mangoes. I've started praying for his recovery and against his appetite.",
+			"The doctor said 'we'll see'. What will we see? When will we see it?",
+			"I've counted the ceiling tiles. A hundred and twelve. One is different. I'll tell someone when I'm better.",
+			"My brother-in-law says it's gas. My brother-in-law sells tyres.",
+			"I came in on my own two feet. I'd like that on record.",
+			"They've put a tube in me and called it a 'line'. In my day a line was for the ration shop.",
+			"Everyone who visits tells me about somebody who had this and died.",
+			"This pillow has seen things.",
+			"The doctor's very young. The doctor's very tired. Both of these are happening to me.",
+			"I told my office I'd be back on Monday. I didn't say which one.",
+			"She said 'small pinch'. I've been married thirty years. I know a lie about size.",
+			"The tea here isn't good. I've had four cups to be sure.",
+			"If I get out of here, I'm calling my sister. I've been saying that since 2011.",
+			"My son is googling me. I can see his face. I'm going to hide his charger.",
+			"At night the ward breathes. All of us together. It isn't a bad sound.",
+			"I've stopped being scared of the machine that beeps. I'm scared of it stopping.",
+			"They wrote 'comfortable' on my chart. Who did they ask?"
+		],
+		"waiting": [
+			"I got here before that man. If he goes first, I'm going to get worse on purpose.",
+			"The board says ten minutes. The board has been saying ten minutes since breakfast.",
+			"If the pain goes away now, I'll look like a liar.",
+			"I only came to show my report. Everyone is bleeding. I feel underdressed.",
+			"My token number is my age. That can't be a good sign.",
+			"My wife said go to the hospital. I said it's nothing. We'll see who gets to be right.",
+			"Somebody's child is licking the bench. I'm not going to say anything. He's in the right place.",
+			"The fan makes a sound like my scooter. My scooter is why I'm here.",
+			"I had one question for the doctor. I've practised it so much that I've forgotten it.",
+			"There's a man here with a perfectly good arm. What's he hiding?",
+			"They asked for my pain from one to ten. I said seven. The man before me had said nine. Show-off.",
+			"I should've worn better socks.",
+			"The nurse smiled at me. That's what they do when it's bad.",
+			"The samosas next door are to blame. I'd still go back.",
+			"Every time that door opens, we all sit up, like it's a wedding."
+		]
+	},
+	"cat": {
+		"about": "The cat from records walks round the model: one place a day (spots, by room), and what the bar says each time she's found. Her coat is a little different every few weeks. Nobody says why.",
+		"spots": {
+			"ward": [
+				{
+					"at": [
+						-6.4,
+						-0.1,
+						-4.52
+					],
+					"face": 90
+				},
+				{
+					"at": [
+						4.3,
+						3.2,
+						-4.1
+					],
+					"face": 90
+				},
+				{
+					"at": [
+						-9.1,
+						3.2,
+						1.6
+					],
+					"face": 0
+				},
+				{
+					"at": [
+						1.9,
+						0.0,
+						-2.7
+					],
+					"face": 200
+				},
+				{
+					"at": [
+						1.1,
+						0.0,
+						0.75
+					],
+					"face": 30
+				},
+				{
+					"at": [
+						9.0,
+						0.0,
+						-3.5
+					],
+					"face": 320
+				},
+				{
+					"at": [
+						6.2,
+						-0.1,
+						4.42
+					],
+					"face": 100
+				},
+				{
+					"at": [
+						11.6,
+						-0.1,
+						3.2
+					],
+					"face": 250
+				},
+				{
+					"at": [
+						-8.3,
+						0.0,
+						3.1
+					],
+					"face": 140
+				}
+			],
+			"casualty": [
+				{
+					"at": [
+						-4.6,
+						-0.1,
+						-4.52
+					],
+					"face": 270
+				},
+				{
+					"at": [
+						-7.3,
+						3.2,
+						0.8
+					],
+					"face": 0
+				},
+				{
+					"at": [
+						3.4,
+						0.0,
+						-3.3
+					],
+					"face": 160
+				},
+				{
+					"at": [
+						8.6,
+						-0.1,
+						3.4
+					],
+					"face": 300
+				},
+				{
+					"at": [
+						-3.8,
+						-0.1,
+						4.42
+					],
+					"face": 80
+				}
+			]
+		},
+		"lines": [
+			"You found the cat. She found you first. She just didn't say anything.",
+			"The cat again. She isn't on the staff list. She's never been late, either.",
+			"The cat looked at you, looked at your shoes and decided against both.",
+			"Cat found. She was asleep on a file marked URGENT. It's still urgent.",
+			"The cat has no appointment. The cat has never needed one.",
+			"She lets you look for four seconds. That's the consultation.",
+			"Seven times you've found the cat. She has now found you boring.",
+			"Was she always this grey?",
+			"The cat's been in every room of this hospital, including the ones that are locked.",
+			"She moved a paw. Somewhere, a file went missing.",
+			"You found the cat. She'd like it known that she let you.",
+			"Someone's been leaving her milk. It's not in anyone's budget. Mr. Malhotra has looked.",
+			"She blinked slowly. In cat, that's love. In triage, that's a head injury.",
+			"Same spot as the last cat, says the clerk. Then he says, 'the last time', and goes for tea.",
+			"She's sitting on the one warm pipe in the building. Engineering has been looking for it since March.",
+			"The cat doesn't purr. She hums. Tom denies teaching her.",
+			"You're getting good at this. It isn't on the syllabus.",
+			"She's got a new collar. No name on it, just a date. It's rubbed out.",
+			"Twenty finds, nearly. A patient would've been discharged by now.",
+			"Twenty times. She came to you this time. Don't tell anyone, they'll want it in writing."
+		],
+		"later": "The cat, found {n} times. She's stopped pretending it's a surprise."
+	}
+}

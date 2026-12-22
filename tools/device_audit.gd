@@ -15,7 +15,8 @@ extends SceneTree
 ## no porter, an easy corridor and a busy one), cricket (car-park cricket
 ## nights), faints (fainting on the ward: a real tap in time sits the doctor
 ## down, then one all the way through with a tap that skips the waking, and
-## one in casualty) and days (a career played from the title to day DAYS,
+## one in casualty), table (Ward 4 on your table, on the drawn desk and
+## through a pretend phone's camera) and days (a career played from the title to day DAYS,
 ## 30 if left out, evenings and parties included). Ends with PASS, or FAIL
 ## and every problem with where it happened.
 
@@ -75,7 +76,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,table,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -107,6 +108,8 @@ func _run() -> void:
 				await _cricket(day)
 		if "faints" in parts:
 			await _faints()
+		if "table" in parts:
+			await _table()
 		if "days" in parts:
 			await _days(days)
 		for error: String in _errors.take():
@@ -637,6 +640,103 @@ func _tap_card(evening: Evening, what: String) -> bool:
 			break
 		evening.update(1.0 / 60.0)
 	return evening.phase != "card"
+
+
+## "Ward 4 on your table" (1.34.0), on the drawn desk and through a pretend
+## phone's camera: brought out from the menu, tapped, dragged and put away
+## with real touches.
+func _table() -> void:
+	for with_phone: bool in [false, true]:
+		var phone: FakeTableLink = FakeTableLink.new() if with_phone else null
+		TableView.link_override = phone
+		var doctor := PlayerProfile.new()
+		doctor.name = "Kiran Rao"
+		doctor.day = 12
+		doctor.created = true
+		doctor.opening_seen = true
+		doctor.total_xp = 800
+		doctor.set_count("hospital_seed", 4242)
+		for flag: String in ["op_rohit_done", "op_rohit_won", "casualty_intro"]:
+			doctor.set_flag(flag)
+		var ward := Ward.new(doctor)
+		root.add_child(ward)
+		TableView.link_override = null
+		await process_frame
+		_where = "the model on %s" % ("a real table" if with_phone else "the drawn desk")
+		ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+		await process_frame
+		await _press_real(ward.hud, "Menu")
+		_audit(ward.hud.find_child("Menu", false, false))
+		await _press_real(ward.hud, "Table")
+		if not ward.tabletop.on():
+			_note(_where, "the menu's button didn't bring the model out")
+			await _drop(ward)
+			continue
+		var screen := root.get_visible_rect().size
+		if with_phone:
+			phone.hold_at(Vector3(0.0, 0.5, 0.7), Vector3(0.0, 0.6, -1.0), false)
+			await _seconds(ward, 1.5)
+			_audit()
+			phone.hold_at(Vector3(0.0, 0.5, 0.7), Vector3(0.02, 0.0, 0.0), false)
+			await _seconds(ward, 0.5)
+			_audit()
+			await _real_tap(screen / 2.0)
+			await _seconds(ward, 0.5)
+			if ward.tabletop.waits():
+				_note(_where, "a tap didn't put the model down")
+		await _seconds(ward, 2.0)
+		_audit()
+		# The hidden cat, if it can be seen from here.
+		var cat := ward.tabletop.cat
+		if cat != null and cat.visible and not cat.found and not ward.tabletop._hidden(cat.middle()):
+			await _real_tap(ward.camera.unproject_position(cat.middle()))
+			if not cat.found:
+				_note(_where, "a tap on the cat didn't find it")
+			await _seconds(ward, 1.0)
+			_audit()
+		# A walk, by tapping the model's floor.
+		var goal := Vector3(0.4, 0.0, 2.6)
+		await _real_tap(ward.camera.unproject_position(goal))
+		await _seconds(ward, 8.0)
+		if ward.mode == "walk" and Vector2(ward.player.position.x - goal.x, ward.player.position.z - goal.z).length() > 0.7:
+			_note(_where, "a tap on the model's floor sent the doctor to %s" % ward.player.position)
+		var turned := ward.tabletop.view.turn
+		AutoPlayer.push_mouse(root, screen * Vector2(0.45, 0.6), true)
+		var move := InputEventMouseMotion.new()
+		move.button_mask = MOUSE_BUTTON_MASK_LEFT
+		move.position = screen * Vector2(0.6, 0.6)
+		move.relative = screen * Vector2(0.15, 0.0)
+		root.push_input(move, true)
+		AutoPlayer.push_mouse(root, move.position, false)
+		if ward.mode == "walk" and is_equal_approx(turned, ward.tabletop.view.turn):
+			_note(_where, "a drag didn't turn the model")
+		await _seconds(ward, 0.5)
+		_audit()
+		await _press_real(ward.tabletop.bar, "Back")
+		await _seconds(ward, 1.5)
+		if ward.tabletop.on() or ward.tabletop.view.blend > 0.0:
+			_note(_where, "Back inside didn't go back inside")
+		_audit()
+		await _drop(ward)
+
+
+## Lets a ward run, with a real frame now and then.
+func _seconds(ward: Ward, seconds: float) -> void:
+	for frame in int(seconds * 30.0):
+		ward.update(1.0 / 30.0)
+		if frame % 10 == 0:
+			await process_frame
+
+
+## A real press on the middle of a button.
+func _press_real(inside: Node, button_name: String) -> void:
+	for found in inside.find_children(button_name, "Button", true, false):
+		var button := found as Button
+		if button.is_visible_in_tree():
+			await _real_tap(button.get_global_rect().get_center())
+			await process_frame
+			return
+	_note(_where, "no button called %s" % button_name)
 
 
 # --- Faints (1.27.0) ---------------------------------------------------------------

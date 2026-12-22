@@ -14,6 +14,18 @@ extends Control
 signal menu_choice(choice: String)
 
 var profile: PlayerProfile
+## True where the ward can be put on a table (WardTable), and while it is.
+var can_table := false:
+	set(value):
+		can_table = value
+		_show_table_button()
+var table_out := false:
+	set(value):
+		table_out = value
+		_show_table_button()
+		_show_hint()
+## True while something else sits where the hint does (a song's words).
+var hint_taken := false
 
 var _level_label: Label
 var _xp_fill: ColorRect
@@ -32,6 +44,7 @@ var _crowd: Array[Rect2] = []
 var _bubbles := {}
 var _talking := false
 var _menu: PanelContainer
+var _table_button: Button
 var _settings: SettingsPanel
 var _career: CareerMap
 var _career_badge: Label
@@ -346,12 +359,33 @@ func _build_menu() -> void:
 	var column := UiKit.vbox(10)
 	_menu.add_child(column)
 	column.add_child(UiKit.heading("Paused", 20))
-	for entry: Array in [["Back to work", "resume", true], ["Change my name", "name", false],
-			["Change my look", "look", false], ["Settings", "settings", false], ["Title screen", "title", false]]:
-		var button := UiKit.primary_button(entry[0], 46, 16) if entry[2] else UiKit.ghost_button(entry[0], 46, 16)
+	var back := UiKit.primary_button("Back to work", 46, 16)
+	back.name = "Resume"
+	back.pressed.connect(_on_menu_choice.bind("resume"))
+	column.add_child(back)
+	# Only where there's a ward to put on a table (1.34.0).
+	_table_button = UiKit.ghost_button("", 46, 16)
+	_table_button.name = "Table"
+	_table_button.pressed.connect(_on_menu_choice.bind("table"))
+	column.add_child(_table_button)
+	_show_table_button()
+	var rest := UiKit.grid(2, 10)
+	rest.name = "Rest"
+	column.add_child(rest)
+	for entry: Array in [["Change my name", "name"], ["Change my look", "look"], ["Settings", "settings"],
+			["Title screen", "title"]]:
+		var button := UiKit.ghost_button(entry[0], 46, 16)
 		button.name = str(entry[1]).capitalize()
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.x = UiKit.px(160)
 		button.pressed.connect(_on_menu_choice.bind(entry[1]))
-		column.add_child(button)
+		rest.add_child(button)
+
+
+func _show_table_button() -> void:
+	if _table_button != null:
+		_table_button.visible = can_table
+		_table_button.text = "Put the ward back" if table_out else "Ward 4 on your table"
 
 
 func _build_toast() -> void:
@@ -582,8 +616,15 @@ func buttons_rect() -> Rect2:
 ## Hides the line at the bottom left while something sits in its place (a
 ## song's words), and brings it back.
 func set_hint_hidden(hidden: bool) -> void:
+	hint_taken = hidden
+	_show_hint()
+
+
+## The hint steps aside for a talk, for a song's words, and for the model's
+## own buttons.
+func _show_hint() -> void:
 	if _hint != null:
-		_hint.visible = not hidden
+		_hint.visible = not hint_taken and not table_out and not _talking
 
 
 ## Puts a toast away early (a colleague who said they were coming has come).
@@ -786,7 +827,7 @@ func _keep_on_screen(spot: Vector2, box: Vector2) -> Vector2:
 ## True when a floating tag or bubble would slide under one of the HUD panels.
 func _covered(box: Rect2) -> bool:
 	var panels: Array[Control] = [_today, _pager, _buttons, get_node("Badge") as Control, get_node("Clock") as Control]
-	if not hint_text().is_empty():
+	if not hint_text().is_empty() and not table_out:
 		panels.append(_hint)
 	if _banner != null:
 		panels.append(_banner)
@@ -805,8 +846,9 @@ func set_talking(talking: bool) -> void:
 		_hide_banner()
 		if not ringing.is_empty():
 			_miss_call()
-	for quiet: Control in [_hint, _buttons, get_node("Badge") as Control, get_node("Clock") as Control]:
+	for quiet: Control in [_buttons, get_node("Badge") as Control, get_node("Clock") as Control]:
 		quiet.visible = not talking
+	_show_hint()
 	_pager.visible = _pager_shown()
 	_today.visible = not talking and _tasks.get_child_count() > 1
 	if talking:
@@ -1127,12 +1169,16 @@ func _on_call_ended(_call_id: String) -> void:
 	refresh_phone_badge()
 
 
-## P brings the phone up or puts it away; Esc puts it away, or pauses.
+## P brings the phone up or puts it away, T the model of the ward; Esc puts
+## the phone away, or pauses.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 	if event.is_action_pressed(&"phone"):
 		toggle_phone()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed(&"table") and can_table and not _talking and not menu_open() and not phone_open():
+		_on_menu_choice("table")
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"ui_cancel"):
 		if phone_open():

@@ -202,6 +202,7 @@ const DAY_CASES := {
 const WALL := Color("#EEF2EC")
 const FLOOR := Color("#D9E2DC")
 const TEAL := Color("#127C80")
+const DAY_SKY := Color("#A9C3C8")
 const NIGHT_SKY := Color("#16222E")
 
 var profile: PlayerProfile
@@ -320,12 +321,21 @@ var run_patient: ShiftPatient
 
 var _layer: CanvasLayer
 var _environment: Environment
+var _sky := DAY_SKY
 var _lamps: Array[Node3D] = []
 var _routes := {}
 var _leaving := {}
 var _press_at := Vector2.ZERO
 var _pressed := false
 var _camera_target := Vector3.ZERO
+## The shot inside the room, eased every frame: where the camera is, how far
+## it's set to one side and how wide it sees. TableView moves the camera on
+## from there while the model is out.
+var _shot_at := Vector3.ZERO
+var _shot_offset := 0.0
+var _shot_fov := 42.0
+## The ward as a model on the player's table (1.34.0).
+var tabletop: WardTable
 ## The side room's front wall and its sign: see _cut_away_side.
 var _side_front: Array[GeometryInstance3D] = []
 var _camera_mode := "follow"
@@ -345,7 +355,7 @@ func _init(for_profile: PlayerProfile = null) -> void:
 
 
 func _ready() -> void:
-	_environment = StageLighting.add_to(self, Color("#A9C3C8"), Vector3(-55, 28, 0))
+	_environment = StageLighting.add_to(self, DAY_SKY, Vector3(-55, 28, 0))
 	walk_area = WalkArea.new(Rect2(-8.55, -3.75, 17.6, 7.3), 0.28)
 	_build_room()
 	_build_stations()
@@ -394,6 +404,7 @@ func _ready() -> void:
 	feelings = WardFeelings.new(self)
 	feelings.setup()
 	passing = WardTalk.new(self)
+	tabletop = WardTable.new(self)
 	_begin_day()
 	StaticBatch.optimise(self)
 	_place_camera(1.0)
@@ -1562,6 +1573,8 @@ func tap(screen_point: Vector2) -> void:
 	if mode == "end":
 		overlay.skip_end_card()
 		return
+	if tabletop.tap(screen_point):
+		return
 	if faint != null and faint.tap():
 		# In time: sit down on the floor before the floor comes up.
 		if faint.stage == "sit":
@@ -2200,7 +2213,8 @@ func _set_night(on: bool) -> void:
 ## The light: the ward by day or at night. The theatre and the seminar room
 ## always have their own lights on.
 func _light(on: bool) -> void:
-	_environment.background_color = NIGHT_SKY if on else Color("#A9C3C8")
+	_sky = NIGHT_SKY if on else DAY_SKY
+	_environment.background_color = _sky
 	_environment.ambient_light_color = Color("#8FA6C8") if on else Color("#DDE8F0")
 	_environment.ambient_light_energy = 0.26 if on else 0.42
 	var sun := get_node_or_null("Sun") as DirectionalLight3D
@@ -2256,6 +2270,8 @@ func on_line(speaker: String, _listener: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if hud.menu_open():
 		return
+	if tabletop.input(event, _press_at, _pressed):
+		return
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
@@ -2278,7 +2294,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_menu_choice(choice: String) -> void:
-	if choice != "resume":
+	if choice == "table":
+		tabletop.toggle()
+	elif choice != "resume":
 		menu_choice.emit(choice)
 
 
@@ -2293,6 +2311,11 @@ func update(delta: float) -> void:
 	if hud != null and hud.menu_open():
 		# The game waits while the menu, the settings or the career map is open:
 		# no patient gets worse behind it.
+		return
+	tabletop.tick(delta)
+	if tabletop.waits():
+		# Looking for a table to stand on: the hospital waits, the phone doesn't.
+		_place_camera(0.0)
 		return
 	overlay.tick(delta)
 	if _clear_in > 0.0:
@@ -2375,7 +2398,9 @@ func settle_camera() -> void:
 
 func _place_camera(weight: float) -> void:
 	if faint != null and faint.eyes() and fall != null and fall.doll != null and is_instance_valid(fall.doll):
+		tabletop.cut()
 		_place_eyes()
+		tabletop.view.hold(camera, _environment, _sky, false)
 		return
 	if active == "run" and _camera_mode == "close":
 		# Riding with the trolley: no easing, or the corridor swims.
@@ -2478,14 +2503,55 @@ func _place_camera(weight: float) -> void:
 			# the doctor, so they sit lower on the screen, clear of it.
 			target.z -= 0.8
 	_camera_target = _camera_target.lerp(target, weight) if weight < 1.0 else target
-	camera.position = camera.position.lerp(goal, weight) if weight < 1.0 else goal
-	camera.h_offset = lerpf(camera.h_offset, offset, weight)
-	camera.designed_fov = lerpf(camera.designed_fov, fov, weight)
+	_shot_at = _shot_at.lerp(goal, weight) if weight < 1.0 else goal
+	_shot_offset = lerpf(_shot_offset, offset, weight)
+	_shot_fov = lerpf(_shot_fov, fov, weight)
+	camera.position = _shot_at
+	camera.h_offset = _shot_offset
+	camera.designed_fov = _shot_fov
 	camera.look_at(_camera_target)
 	if faint != null and not GameSettings.current.reduce_motion:
 		# The room tipping as the floor goes soft.
 		camera.rotate_object_local(Vector3(0, 0, 1), faint.roll())
+	tabletop.view.hold(camera, _environment, _sky, night and place == "ward")
 	_cut_away_side(place == "ward" and (in_side_room(target) or in_side_room(player.position)), weight)
+
+
+## True while the camera would follow the doctor about, with no talk, task
+## or card that needs a close shot (TableView shows the model then).
+func wide_shot() -> bool:
+	return _camera_mode == "follow" and mode in ["walk", "approach", "story"] and faint == null and fall == null \
+		and seeing == null and view == null
+
+
+func hud_layer() -> CanvasLayer:
+	return _layer
+
+
+## Everybody showing in the room, as {rig, as}: "you", a colleague's id,
+## "bed" (lying or sitting in one), "waiting" (in casualty) or "nurse".
+func faces() -> Array[Dictionary]:
+	var found: Array[Dictionary] = [{"rig": player, "as": "you"}]
+	var thinkers: Dictionary = TableView.data()["thoughts"]
+	if place == "casualty":
+		for patient in shift.patients if shift != null else []:
+			var rig := casualty.rig_of(patient)
+			if rig != null and is_instance_valid(rig) and rig.visible:
+				found.append({"rig": rig, "as": "waiting"})
+	var beds: Array[AvatarRig] = []
+	if place == "ward":
+		for bed_id: String in BEDS:
+			var rig := bed(bed_id).patient
+			if rig != null and is_instance_valid(rig) and rig.visible:
+				beds.append(rig)
+				found.append({"rig": rig, "as": "bed"})
+	for id: String in people:
+		var rig := rig_for(id)
+		if rig == null or not rig.visible or rig in beds or absf(rig.position.y - player.position.y) > 10.0:
+			continue
+		if thinkers.has(id):
+			found.append({"rig": rig, "as": id})
+	return found
 
 
 ## True for a point inside the side room (behind its glass and front wall).
@@ -3668,6 +3734,9 @@ func _place_eyes() -> void:
 		var towards := helper.global_position - eye
 		towards.y = 0.0
 		up = (along - towards.normalized() * 1.6).normalized()
+	_shot_at = eye
+	_shot_offset = 0.0
+	_shot_fov = EYES_FOV
 	camera.h_offset = 0.0
 	camera.designed_fov = EYES_FOV
 	camera.position = eye

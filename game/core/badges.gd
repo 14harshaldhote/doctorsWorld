@@ -33,6 +33,8 @@ const ALL := [
 	["streak_seven", "Shows up", "Seven days running in the hospital. The canteen knows your order.", "Open the game seven days running.", ["count", "day_streak", 7]],
 	["chief", "The big chair", "Chief of Medicine. You now have an office, a nameplate and everyone's problems.", "Become Chief of Medicine.", ["rank", 5]],
 	["day_fifty", "Fifty days", "Fifty days in. The hospital hasn't fallen down, and you're taking the credit.", "Reach Day 50.", ["day", 50]],
+	["cat_seven", "Cat person", "You've found the hospital cat seven times. She'd like some privacy.", "Find the cat round the ward's model on seven days.", ["count", "table_cats", 7]],
+	["eavesdropper", "Bad manners", "Twenty-five private thoughts overheard. Theirs, mostly. Leaning in is a clinical skill now.", "Lean in to the ward's model and overhear 25 thoughts.", ["count", "thoughts_heard", 25]],
 	["day_hundred", "A hundred days", "A hundred days. The interns think you were born here.", "Reach Day 100.", ["day", 100]],
 ]
 

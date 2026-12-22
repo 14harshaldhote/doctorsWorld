@@ -107,6 +107,14 @@ static func nearest_on_screen(camera: Camera3D, screen_point: Vector2, points: D
 static func ray_to_height(camera: Camera3D, screen_point: Vector2, height: float) -> Variant:
 	var origin := camera.project_ray_origin(screen_point)
 	var direction := camera.project_ray_normal(screen_point)
+	if camera.projection == Camera3D.PROJECTION_FRUSTUM:
+		# A phone's own lens looks a little off the middle (TableView), and
+		# the engine leaves that out of its rays.
+		var screen := camera.get_viewport().get_visible_rect().size
+		var across := camera.size * screen.x / screen.y
+		direction = camera.global_transform.basis * Vector3(
+			(screen_point.x / screen.x - 0.5) * across + camera.frustum_offset.x,
+			(0.5 - screen_point.y / screen.y) * camera.size + camera.frustum_offset.y, -camera.near).normalized()
 	if absf(direction.y) < 0.0001:
 		return null
 	var distance := (height - origin.y) / direction.y

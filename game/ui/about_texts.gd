@@ -7,7 +7,7 @@ extends RefCounted
 ## the same.
 
 const PRIVACY_TITLE := "Privacy policy"
-const PRIVACY_UPDATED := "Last updated 15 November 2026. This policy covers Doctors World on iPhone and iPad."
+const PRIVACY_UPDATED := "Last updated 24 December 2026. This policy covers Doctors World on iPhone and iPad."
 const CONTACT := "github.com/14harshaldhote/doctorsWorld/issues"
 ## [heading, [paragraphs]]
 const PRIVACY := [
@@ -21,8 +21,14 @@ const PRIVACY := [
 			+ "account. Deleting the game deletes all of it."]],
 	["Voices, microphone and camera", [
 		"Every voice you hear was recorded for the game and comes inside it. If a line has no recording, your " \
-			+ "device's own built-in voice may read it aloud, on the device. The game never uses the microphone, the " \
-			+ "camera, your contacts, your photos or your location."]],
+			+ "device's own built-in voice may read it aloud, on the device. The game never uses the microphone, " \
+			+ "your contacts, your photos or your location.",
+		"The camera is used for one thing, and only when you ask for it: putting Ward 4 on your own table. Your " \
+			+ "device asks you first, and if you say no the ward stands on a drawn desk instead. While the ward is on " \
+			+ "your table, your device's own table finder (Apple's ARKit) works out where the table is, and the game " \
+			+ "draws the ward over the camera's picture. Each picture is written over the last one in a temporary " \
+			+ "file, which is deleted when you put the ward away. No picture is ever kept, and none leaves your " \
+			+ "device."]],
 	["Reminders", [
 		"Reminders are off until you say yes. If you turn them on, the game works out what to say from your " \
 			+ "progress (for example, which patient is waiting) and asks your device to show it later. Your device's " \

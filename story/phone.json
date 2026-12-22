@@ -1136,6 +1136,34 @@
 			"when": "credit_let_go"
 		},
 		{
+			"id": "d4_malhotra_model",
+			"chat": "malhotra",
+			"from": "malhotra",
+			"day": 4,
+			"at": "14:10",
+			"text": "Dear Doctor, The board has paid for a scale model of Ward 4. It is in your Menu, under 'Ward 4 on your table'. Kindly keep chai away from it. It cost more than the chai machine. Regards, V. Malhotra, Administrator",
+			"reply": [
+				"There's a chai ring on it already, sir.",
+				"Does the model have enough beds, sir?"
+			]
+		},
+		{
+			"id": "d4_malhotra_model_a",
+			"chat": "malhotra",
+			"from": "malhotra",
+			"answer_to": "d4_malhotra_model",
+			"text": "Dear Doctor, That is not from my cup. Regards.",
+			"pick": 0
+		},
+		{
+			"id": "d4_malhotra_model_b",
+			"chat": "malhotra",
+			"from": "malhotra",
+			"answer_to": "d4_malhotra_model",
+			"text": "Dear Doctor, It is accurate. Regards.",
+			"pick": 1
+		},
+		{
 			"id": "d12_malhotra",
 			"chat": "malhotra",
 			"from": "malhotra",

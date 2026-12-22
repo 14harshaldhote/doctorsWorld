@@ -1,6 +1,6 @@
 # Doctors World privacy policy
 
-Last updated 15 November 2026. This policy covers Doctors World on iPhone and iPad.
+Last updated 24 December 2026. This policy covers Doctors World on iPhone and iPad.
 
 ## The short version
 
@@ -14,7 +14,9 @@ If your device is backed up (to iCloud or to a computer), the save goes with the
 
 ## Voices, microphone and camera
 
-Every voice you hear was recorded for the game and comes inside it. If a line has no recording, your device's own built-in voice may read it aloud, on the device. The game never uses the microphone, the camera, your contacts, your photos or your location.
+Every voice you hear was recorded for the game and comes inside it. If a line has no recording, your device's own built-in voice may read it aloud, on the device. The game never uses the microphone, your contacts, your photos or your location.
+
+The camera is used for one thing, and only when you ask for it: putting Ward 4 on your own table. Your device asks you first, and if you say no the ward stands on a drawn desk instead. While the ward is on your table, your device's own table finder (Apple's ARKit) works out where the table is, and the game draws the ward over the camera's picture. Each picture is written over the last one in a temporary file, which is deleted when you put the ward away. No picture is ever kept, and none leaves your device.
 
 ## Reminders
 
