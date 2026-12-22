@@ -4,7 +4,8 @@ extends Control
 ## never-ending days with where the doctor stands and what the next stop
 ## needs, the race against Dr. Varun Khanna, and the wall of letters from
 ## the people they looked after; today's 60-second case and this week's
-## mystery; and the badges. Back to work closes it.
+## mystery; the team and what they think of the doctor; and the badges. Back
+## to work closes it.
 
 signal closed
 
@@ -14,6 +15,7 @@ var close_button: Button
 var map_chip: Button
 var letters_chip: Button
 var today_chip: Button
+var team_chip: Button
 var badges_chip: Button
 ## The 60-second case while it's being played, over the card.
 var case_view: CrisisView
@@ -89,7 +91,7 @@ func _ready() -> void:
 	close_button.pressed.connect(close)
 	header.add_child(close_button)
 
-	# The pages, on a row of their own: four chips and a name don't fit
+	# The pages, on a row of their own: five chips and a name don't fit
 	# beside each other on a phone.
 	var chips := UiKit.hbox(10)
 	chips.name = "Pages"
@@ -109,6 +111,11 @@ func _ready() -> void:
 	today_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	today_chip.pressed.connect(show_page.bind("today"))
 	chips.add_child(today_chip)
+	team_chip = UiKit.chip("Team", false, 40)
+	team_chip.name = "TeamChip"
+	team_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	team_chip.pressed.connect(show_page.bind("team"))
+	chips.add_child(team_chip)
 	badges_chip = UiKit.chip("Badges", false, 40)
 	badges_chip.name = "BadgesChip"
 	badges_chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -153,7 +160,7 @@ static func today_open(profile: PlayerProfile) -> bool:
 	return profile.has_flag("met_iyer") or profile.day >= Ward.FIRST_DAY
 
 
-## "map", "letters", "today" or "badges", as a tap on its chip does.
+## "map", "letters", "today", "team" or "badges", as a tap on its chip does.
 func show_page(which: String) -> void:
 	if which == page:
 		return
@@ -161,6 +168,7 @@ func show_page(which: String) -> void:
 	UiKit.set_chip(map_chip, which == "map")
 	UiKit.set_chip(letters_chip, which == "letters")
 	UiKit.set_chip(today_chip, which == "today")
+	UiKit.set_chip(team_chip, which == "team")
 	UiKit.set_chip(badges_chip, which == "badges")
 	for child in body.get_children():
 		body.remove_child(child)
@@ -170,6 +178,8 @@ func show_page(which: String) -> void:
 			_build_letters()
 		"today":
 			_build_today()
+		"team":
+			_build_team()
 		"badges":
 			_build_badges()
 		_:
@@ -600,6 +610,52 @@ func _badge_card(badge: Array) -> Control:
 	title.name = "Title"
 	top.add_child(title)
 	column.add_child(_wrapped(str(badge[2]) if won else str(badge[3]), 12, UiKit.TEXT if won else UiKit.TEXT_SOFT, "Line"))
+	return card
+
+
+# --- The team ----------------------------------------------------------------
+
+func _build_team() -> void:
+	body.add_child(_wrapped(str(Team.data()["heading"]), 13, UiKit.TEXT_SOFT, "TeamHint"))
+	var grid := UiKit.grid(3, 10)
+	grid.name = "TeamWall"
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(grid)
+	for entry: Dictionary in Team.met(profile):
+		grid.add_child(_team_card(entry))
+	var strangers := Team.unmet_text(profile)
+	if not strangers.is_empty():
+		body.add_child(_wrapped(strangers, 13, UiKit.TEXT_SOFT, "TeamUnmet"))
+
+
+func _team_card(entry: Dictionary) -> Control:
+	var value := int(entry["trust"])
+	var sure := Team.band(value) == 2
+	var card := UiKit.panel(Color(UiKit.MINT, 0.12) if sure else Color(1, 1, 1, 0.05), 14, Vector2(12, 10))
+	card.name = "Team_" + str(entry["id"])
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var column := UiKit.vbox(3)
+	card.add_child(column)
+	column.add_child(_wrapped(str(entry["name"]), 14, UiKit.TEXT, "Name", true))
+	column.add_child(_wrapped(str(entry["role"]), 11, UiKit.TEXT_SOFT, "Role", true))
+	var row := UiKit.hbox(8)
+	row.name = "Trust"
+	column.add_child(row)
+	var track := ProgressBar.new()
+	track.name = "Track"
+	track.show_percentage = false
+	track.value = value
+	track.custom_minimum_size = Vector2(0, UiKit.px(7))
+	track.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	track.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	track.add_theme_stylebox_override("background", UiKit.box(Color(1, 1, 1, 0.16), 4))
+	track.add_theme_stylebox_override("fill", UiKit.box(UiKit.CORAL if Team.band(value) == 0 else UiKit.MINT, 4))
+	row.add_child(track)
+	var number := UiKit.label("Trust %d" % value, 11, UiKit.TEXT, UiKit.heavy_font())
+	number.name = "Value"
+	row.add_child(number)
+	column.add_child(_wrapped(str(entry["line"]), 12, UiKit.TEXT, "Line"))
 	return card
 
 

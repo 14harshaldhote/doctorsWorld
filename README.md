@@ -606,6 +606,12 @@ much of your life to give it.
 - Quiet days have small scenes now: a kettle that keeps disappearing, a cat
   in records that has been there since 1998, a coffee machine that only
   makes hot water and still charges for coffee.
+- The Team button opens the team: everybody you've met, how far they trust
+  you, and what they say about you once you've left the room. It changes as
+  you do. You weren't supposed to see it.
+- Every answer you give comes back somewhere, including the ones you hoped
+  nobody heard. And no two strangers at Riverside share a name any more,
+  which is statistically suspicious and much easier on the nurses.
 
 ### Things that fall over
 

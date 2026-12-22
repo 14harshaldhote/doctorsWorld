@@ -376,11 +376,7 @@ func _on_corner_button(which: String) -> void:
 	if which == "Menu":
 		_menu.visible = true
 		return
-	if which == "Career":
-		open_career()
-		return
-	var unlocks := {"Team": "You'll meet the whole team on your first ward round."}
-	toast(unlocks.get(which, ""))
+	open_career("team" if which == "Team" else "map")
 
 
 func _on_menu_choice(choice: String) -> void:

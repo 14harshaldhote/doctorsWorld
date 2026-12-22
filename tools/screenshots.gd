@@ -653,6 +653,9 @@ func _daily_shots() -> void:
 			["daily_cases_perfect", 3], ["op_streak_best", 6], ["rival_won", 1]]:
 		proud.set_count(str(counter[0]), int(counter[1]))
 	await _shot("162-badges", CareerMap.new(proud, "badges"))
+	for trust: Array in [["priya", 88], ["iyer", 58], ["malhotra", 22], ["varun", 34], ["grace", 76]]:
+		proud.relationships[str(trust[0])] = int(trust[1])
+	await _shot("162b-team", CareerMap.new(proud, "team"))
 	DailyReward.today_override = ""
 
 

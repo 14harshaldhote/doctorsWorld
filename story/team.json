@@ -1,0 +1,88 @@
+{
+	"about": "The Team page (1.33.0, game/core/team.gd, on the career map): the people the doctor works with, once they've met, with their trust and what they'd say if the doctor weren't in the room. from: the day they first turn up. lines: [cold, getting there, sure], picked by trust (bands). Read on a page, never spoken. Nothing here may give a mystery away.",
+	"bands": [40, 70],
+	"heading": "What they'd say if you weren't in the room. You weren't supposed to see this.",
+	"unmet": ["One more colleague you haven't met. They've heard about you.", "{n} more colleagues you haven't met. They've heard about you."],
+	"people": [
+		{"id": "iyer", "from": 1, "lines": [
+			"She has started writing things down when you talk. That isn't a compliment.",
+			"She corrects you in front of people now. With Dr. Iyer, that's progress.",
+			"She once called you adequate. Somebody asked her to repeat it. She refused."
+		]},
+		{"id": "grace", "from": 1, "lines": [
+			"She counts the swabs twice when it's you.",
+			"She saves you a chair at the desk. Not the good one.",
+			"There's a tiffin with your name on it. She'd deny it under oath."
+		]},
+		{"id": "tom", "from": 2, "lines": [
+			"He hands you instruments without humming. The humming was the friendly part.",
+			"He hums while you operate. Old songs, slightly flat. You've been accepted.",
+			"He keeps you a chair in the canteen. He wiped it once."
+		]},
+		{"id": "khan", "from": 3, "lines": [
+			"She checks the drip. Then you check it. Then she checks it again.",
+			"She says 'fine' about you in the voice she uses for blood pressures.",
+			"She'd put you to sleep for free. From Dr. Khan, that's family rates."
+		]},
+		{"id": "priya", "from": 4, "lines": [
+			"She answers with 'as you say, Doctor'. It's never as you say.",
+			"She laughs at about half your jokes. She says it's the correct half.",
+			"She covers for you, argues with you and steals your pens. All three are love."
+		]},
+		{"id": "malhotra", "from": 4, "lines": [
+			"He has a file on you. The file has tabs.",
+			"He knows what you cost per day. He says it with something like respect.",
+			"He signed your last request without reading it. He has told no one."
+		]},
+		{"id": "mani", "from": 4, "lines": [
+			"Your chai comes last. It isn't an accident.",
+			"He knows your order and how little you slept. He comments on both.",
+			"He puts your samosas on the staff account. There is no staff account."
+		]},
+		{"id": "sethi", "from": 6, "lines": [
+			"He smiles at you with all his teeth. Read your handover twice.",
+			"He says the two of you are so similar. Try not to think about it.",
+			"He trusts you. It surprised him more than it surprised you."
+		]},
+		{"id": "rao", "from": 7, "lines": [
+			"He calls you Doctor, in full, slowly. It's how he shouts.",
+			"He nods when you pass. He once didn't nod at a minister.",
+			"He told his wife about you. She has now heard it four times."
+		]},
+		{"id": "varun", "from": 7, "lines": [
+			"He tells people you're his competition. Then he tells them who's winning.",
+			"He likes your hospital's old posts at one in the morning. By mistake, he says.",
+			"If it all went wrong, he'd call you first. He'd say he dialled by accident."
+		]},
+		{"id": "zoya", "from": 14, "lines": [
+			"She has stopped asking you things. She asks the internet, which is kinder.",
+			"She writes down what you say. Also how you say it, for the group.",
+			"She tells the new ones to ask you. She also tells them which days not to."
+		]},
+		{"id": "bhatt", "from": 15, "lines": [
+			"He calls you 'the enthusiastic one'. He doesn't mean it kindly.",
+			"He offers you half his samosa. The smaller half. He measured.",
+			"He'd lend you the good drill. He has never lent anyone the good drill."
+		]},
+		{"id": "neha", "from": 19, "lines": [
+			"The instruments land in your palm a little harder than they need to.",
+			"She passes the right thing before you ask. Sometimes before you know.",
+			"She tells the students to watch your hands. In the good way."
+		]},
+		{"id": "bose", "from": 19, "lines": [
+			"He asks how long you'll take. Then he adds an hour, out loud.",
+			"He lets you pick the music on short cases. Only the short ones.",
+			"He does his crossword while you operate. An anaesthetist has no higher praise."
+		]},
+		{"id": "rajan", "from": 23, "lines": [
+			"She reads your numbers first and your name second.",
+			"She remembers your name. Also your overtime.",
+			"She said your name in a board meeting and nobody flinched."
+		]},
+		{"id": "saxena", "from": 28, "lines": [
+			"She nods at everything you say, and then she asks Priya.",
+			"She has copied your handwriting. Now nobody can read hers either.",
+			"She wants to be you one day. You should probably talk to her about that."
+		]}
+	]
+}
