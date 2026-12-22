@@ -114,7 +114,8 @@ func poll() -> bool:
 	return true
 
 
-## The measured floor at a place: the one nearest to "about", or the top one.
+## The measured floor at a place: the one nearest to "about", or the top one
+## that isn't a seat or a table (they would point beside it).
 func _floor_at(at: Vector2, about: Variant) -> Variant:
 	var best: Variant = null
 	for index: float in _frames[frame][4]:
@@ -123,7 +124,8 @@ func _floor_at(at: Vector2, about: Variant) -> Variant:
 		if not Geometry2D.is_point_in_polygon(at, plane[2]):
 			continue
 		if about == null:
-			best = y if best == null else maxf(best, y)
+			if not RoomMap.is_raised(self, Vector3(at.x, y, at.y)):
+				best = y if best == null else maxf(best, y)
 		elif absf(y - float(about)) < REACH and (best == null or absf(y - float(about)) < absf(float(best) - float(about))):
 			best = y
 	return best

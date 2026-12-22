@@ -5,6 +5,9 @@ extends RefCounted
 ## Every primitive is converted to a faceted mesh (one normal per triangle),
 ## so light catches each face separately. Materials are shared per colour.
 
+const SHADOW := 0.16
+const SHADOW_IN_SUN := 0.34
+
 static var _materials := {}
 
 
@@ -105,13 +108,18 @@ static func shadow_blob(radius: float, stretch: Vector2 = Vector2.ONE, part_name
 	return holder
 
 
+## How dark the contact shadows are: the sun's are darker than a tube light's.
+static func in_sunlight(sun: bool) -> void:
+	_shadow_material().albedo_color.a = SHADOW_IN_SUN if sun else SHADOW
+
+
 static func _shadow_material() -> StandardMaterial3D:
 	if _materials.has("shadow"):
 		return _materials["shadow"]
 	var made := StandardMaterial3D.new()
 	made.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	made.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	made.albedo_color = Color(0.08, 0.14, 0.16, 0.16)
+	made.albedo_color = Color(0.08, 0.14, 0.16, SHADOW)
 	made.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	_materials["shadow"] = made
 	return made

@@ -2,13 +2,15 @@ class_name FloorPlan
 extends MultiMeshInstance3D
 ## The squares drawn on the player's floor while a place for the bed is
 ## looked for (1.36.0): mint where the phone has seen clear floor, amber
-## where it still has to look, coral where something stands. Drawn alone, on
+## where it still has to look, coral where something stands or the ground
+## drops. Drawn alone, on
 ## a layer of its own, so the player looks at their floor and not at a
 ## theatre that isn't there yet.
 
 const LAYER := 20
 const SQUARE := 0.2
-const COLOURS := {RoomMap.FLOOR: UiKit.MINT, RoomMap.UNSEEN: UiKit.AMBER, RoomMap.THING: UiKit.CORAL}
+const COLOURS := {RoomMap.FLOOR: UiKit.MINT, RoomMap.UNSEEN: UiKit.AMBER, RoomMap.THING: UiKit.CORAL,
+	RoomMap.DROP: UiKit.CORAL}
 
 var _places := PackedVector2Array()
 

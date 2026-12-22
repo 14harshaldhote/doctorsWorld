@@ -1,5 +1,5 @@
 {
-	"about": "The operating theatre in first person (1.35.0, game/world/inside_theatre.gd). hints, tags and safety (what the player is told about their own room, RoomCard and RoomGuard): shown on the screen, never spoken. The lists under lines are said by the team when the doctor does what each is named after: badge (reaches for a tool above their rank), nod (asks the lead for it), far (reaches from too far away), wander (walks off), close (face in the wound), and stare_* (looks at somebody, or at the monitor, for too long). Each line is said once in a career; when a list runs out the team keeps its thoughts to itself.",
+	"about": "The operating theatre in first person (1.35.0, game/world/inside_theatre.gd). hints, tags and safety (what the player is told about their own room, RoomCard and RoomGuard): shown on the screen, never spoken. safety.where asks where they are, and what safety.outside has is said instead of the rest when they are outdoors. The lists under lines are said by the team when the doctor does what each is named after: badge (reaches for a tool above their rank), nod (asks the lead for it), far (reaches from too far away), outside (stands in the open air), wander (walks off), close (face in the wound), and stare_* (looks at somebody, or at the monitor, for too long). Each line is said once in a career; when a list runs out the team keeps its thoughts to itself.",
 	"hints": {
 		"asking": "Your phone wants to ask you something first.",
 		"looking": "Point the phone at the floor and move it slowly. Two clear steps of floor is plenty.",
@@ -20,6 +20,95 @@
 		"back": "Tool's in your hand. The patient's behind you."
 	},
 	"safety": {
+		"where": {
+			"title": "Where are you?",
+			"lines": [
+				"Inside or outside? Your phone can't tell. To a camera, a tube light and the sun are close relatives.",
+				"In a car, a bus or a train, stay seated. The theatre can't tell your steps from the driver's."
+			],
+			"inside": "Inside",
+			"outside": "Outside"
+		},
+		"outside": {
+			"title": "The world is real too",
+			"lines": [
+				"Find flat, hard ground and clear two steps each way. A lawn looks flat until a table stands on it.",
+				"No road, water, steps, open drain or terrace edge nearby. If a ball could roll into it, so could you.",
+				"Stay in the shade, and not alone in the dark. Take somebody along who isn't looking at a phone.",
+				"Walk slowly. If you're under 13, that somebody is a grown-up. They can hold the retractor."
+			],
+			"clear": "It's flat and clear",
+			"hints": {
+				"looking": "Point the phone at the ground and move it slowly. Two clear steps of flat ground is plenty.",
+				"slow": "No ground yet. Paving works best. Grass keeps its secrets.",
+				"raised": "That's a bench, or thinks it is. Try the ground.",
+				"far": "Nearer. Point at the ground two steps in front of you, the bit you cleared.",
+				"measuring": "Move the phone slowly over the ground. Amber hasn't been looked at yet.",
+				"crowded": "Something's in the way there, or the ground drops. Show me a clearer bit.",
+				"uneven": "It isn't flat there, and the patient would roll. Try paving, or bare level ground.",
+				"dropped": "That one's on the ground now. You've been handed a clean one.",
+				"placed": "Now walk. Lean in, turn round, look at people. The kerb is still real, so mind your step.",
+				"lost": "Lost the ground. Look down slowly. The patient isn't going anywhere."
+			},
+			"tight": {
+				"title": "No room for a table here",
+				"lines": [
+					"Something stands wherever a bed would go, or the ground drops. A patient takes about two metres by one, plus you.",
+					"Try a clearer spot, or sit down somewhere and I'll bring a theatre."
+				],
+				"again": "Look again",
+				"anyway": "There is room"
+			},
+			"unseen": {
+				"title": "I can't see enough ground",
+				"lines": [
+					"Move the phone slowly from side to side. Wet ground and bright white ground are hard for a phone.",
+					"It can't see glass, wires or an open drain at all. You can, so only say there's room if there is."
+				],
+				"again": "Look again",
+				"anyway": "There is room"
+			},
+			"uneven": {
+				"title": "This isn't flat",
+				"lines": [
+					"I can see the ground at two different heights here. The table would slide about, and so might you.",
+					"Paving or bare, level ground works best. Or sit down somewhere and I'll bring a theatre."
+				],
+				"again": "Look again",
+				"anyway": "It is flat"
+			},
+			"notes": {
+				"blind": "I haven't seen the ground there. Look down before you step.",
+				"edge": "The ground drops in front of you.",
+				"dark": "It's dark out here. Find a light before you take a step."
+			},
+			"stops": {
+				"close": [
+					"That one's real",
+					"There's something in front of you. Go round it. Nobody in here can stitch a real shin."
+				],
+				"edge": [
+					"The ground drops there",
+					"A kerb, a step or a drain. Go round it, and look at your feet while you do."
+				],
+				"fast": [
+					"Slow down",
+					"Walk, don't run. The patient is asleep, and nobody out here is expecting you."
+				],
+				"far": [
+					"That's far enough",
+					"The theatre ends here. The world doesn't. Look round, then walk back the way you came."
+				],
+				"low": [
+					"Is that a step?",
+					"You're lower than when you started. If that was a kerb, look both ways and come back up."
+				],
+				"rest": [
+					"Find some shade",
+					"Ten minutes in the open with your arms up. Put the phone down, drink some water, rest your eyes. Nobody gets worse while you do."
+				]
+			}
+		},
 		"title": "Your room is real",
 		"lines": [
 			"Clear two steps of floor each way. Wires, toys, pets, small cousins.",
@@ -53,6 +142,10 @@
 		"notes": {
 			"back": "You're walking backwards. Turn round and look first.",
 			"close": "Something real is right in front of you.",
+			"edge": "The floor drops in front of you.",
+			"battery": "Your phone is nearly out of battery. Find a charger before it flatlines.",
+			"warm": "Your phone is warming up. Some shade would help it, and you.",
+			"hot": "Your phone is hot, so its picture is simpler for now. Give it a rest soon.",
 			"sharps": "Sharps down. That's a real person, and they haven't signed anything.",
 			"person": "That one's real. If they're unwell, they need a real doctor.",
 			"cat": "There's a cat in your theatre. It hasn't scrubbed, and it doesn't plan to.",
@@ -61,7 +154,20 @@
 			"dark": "It's dark in there. Put a light on before you take a step."
 		},
 		"picture": "It's only a picture",
+		"move": "Somewhere quieter",
 		"stops": {
+			"edge": [
+				"The floor stops there",
+				"It's lower in front of you: a step, or stairs. Go round, and look at your feet while you do."
+			],
+			"busy": [
+				"It's busy here",
+				"That's the third time somebody has walked through. Real theatres have doors for this. A quieter spot would be kinder to everyone."
+			],
+			"hot": [
+				"Your phone is too hot",
+				"It wants to lie down, and it has a point. Out of the sun, screen off, five minutes. The patient will wait."
+			],
 			"visitor": [
 				"Somebody real has walked in",
 				"They can't see any of this, so to them you're waving a phone at nothing. Let them pass first."
@@ -247,6 +353,14 @@
 			{"say": "tom", "text": "Gravity one, surgeon nil. Take the new one."},
 			{"say": "tom", "text": "Don't even look at it. The five second rule is for biscuits."},
 			{"say": "tom", "text": "I count these, remember? One of them is under the table. Here."}
+		],
+		"outside": [
+			{ "say": "khan", "text": "An operation in the open air. My insurance has just hung up on me." },
+			{ "say": "tom", "text": "They told me sterile field. They didn't say an actual field." },
+			{ "say": "iyer", "text": "No roof, no walls, no excuses. Begin." },
+			{ "say": "khan", "text": "If it rains, the patient stays covered. Everyone else is staff." },
+			{ "say": "tom", "text": "If a pigeon lands on my tray, I'm counting it as an instrument." },
+			{ "say": "iyer", "text": "Fresh air. That's one thing our own theatre has never been accused of." }
 		],
 		"wander": [
 			{

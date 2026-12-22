@@ -808,17 +808,32 @@ func _own_room(theatre: Theatre, phone: FakeTableLink) -> void:
 	if inside.card == null:
 		_note(_where, "nobody asked if the floor is clear")
 		return
+	_where = "inside the theatre, outdoors"
+	await _press_real(inside.card, "Outside")
+	await _theatre_for(theatre, 0.3)
+	_audit()
 	await _press_real(inside.card, "Clear")
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
-	await _theatre_for(theatre, 0.5)
+	for tight: String in ["tight", "unseen", "uneven"]:
+		_where = "inside the theatre, no room (%s)" % tight
+		inside.no_room(tight)
+		await _theatre_for(theatre, 0.3)
+		_audit()
+		await _press_real(inside.card, "Again")
+	for picture in 60:
+		phone.take(false)
+		theatre.update(1.0 / 30.0)
 	_audit()
 	await _real_tap(root.get_visible_rect().size / 2.0)
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 1.1, -0.2), false)
 	await _theatre_for(theatre, 1.0)
 	if inside.view.looking():
 		_note(_where, "a tap didn't put the theatre down")
-	for why: String in InsideTheatre.data()["safety"]["stops"]:
-		_where = "inside the theatre, stopped (%s)" % why
+	var stops: Array = InsideTheatre.data()["safety"]["stops"].keys()
+	for index in stops.size() * 2:
+		var why: String = stops[index % stops.size()]
+		RoomGuard.outside = index < stops.size()
+		_where = "inside the theatre, stopped (%s, %s)" % [why, "outside" if RoomGuard.outside else "inside"]
 		inside.view.guard.stopped = why
 		await _theatre_for(theatre, 0.5)
 		_audit()

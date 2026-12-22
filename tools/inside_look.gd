@@ -85,6 +85,20 @@ func _own_room(inside: InsideTheatre) -> void:
 		await _run(0.2)
 
 
+## The table from a few steps away, from its foot and close by.
+func _round_the_table(inside: InsideTheatre) -> void:
+	var from := {"far": [Vector3(1.5, 1.6, 2.1), Vector3(0.1, 0.7, 0)], "foot": [Vector3(1.9, 1.5, 0.5), Vector3(0, 0.9, 0)],
+		"low": [Vector3(0.6, 1.0, 1.7), Vector3(0.1, 0.7, 0)], "near": [Vector3(0.2, 1.55, 0.85), Vector3(0.2, 1.0, 0.0)]}
+	for name: String in from:
+		if _link != null:
+			var turned := Basis(Vector3.UP, inside.view.facing)
+			_hold_phone(inside.view.anchor + turned * (from[name][0] as Vector3), inside.view.anchor + turned * (from[name][1] as Vector3))
+		else:
+			inside.view.stand(from[name][0], from[name][1])
+		await _run(0.4)
+		await _shot("table_" + name)
+
+
 func _play() -> void:
 	var doctor := PlayerProfile.new()
 	doctor.name = "Kabir Mehta"
@@ -105,14 +119,22 @@ func _play() -> void:
 	var inside := _view().inside
 	if _link != null:
 		await _shot("00_is_the_floor_clear")
+		inside.card.button("outside" if "outside" in OS.get_cmdline_user_args() else "inside").pressed.emit()
+		await _run(0.2)
+		await _shot("00_the_list")
 		inside.card.button("clear").pressed.emit()
 		_link.said = "seeing"
 		_hold_phone(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3))
-		await _run(1.0)
+		await _run(0.2)
 		await _shot("00_find_the_floor")
+		await _walk(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), 1.6)
 		_tap(root.get_visible_rect().size / 2.0)
 		_hold_phone(Vector3(0.0, 1.62, 1.5), Vector3(0.0, 1.2, -0.2))
 	await _run(1.2)
+	if "table" in OS.get_cmdline_user_args():
+		await _round_the_table(inside)
+		quit()
+		return
 	if _safety:
 		await _own_room(inside)
 		quit()

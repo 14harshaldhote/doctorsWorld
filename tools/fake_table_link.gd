@@ -38,6 +38,9 @@ var put_at := Vector3.ZERO
 var things: Array[AABB] = []
 var walls: Array = []
 var who: Array = []
+## Other ground: [where (x, z), how much higher (metres)]. A kerb's road is
+## lower, and one under the floor makes that the uneven kind.
+var ground: Array = []
 var charge := 0.8
 var hot := 0
 var wants_table := false
@@ -145,6 +148,11 @@ func _room_bytes() -> PackedByteArray:
 	bytes.resize(ROOM)
 	var outlines := [[1, [Vector3(flat.position.x, 0, flat.position.y), Vector3(flat.end.x, 0, flat.position.y),
 		Vector3(flat.end.x, 0, flat.end.y), Vector3(flat.position.x, 0, flat.end.y)]]]
+	for patch: Array in ground:
+		var where := patch[0] as Rect2
+		var up := float(patch[1])
+		outlines.append([1, [Vector3(where.position.x, up, where.position.y), Vector3(where.end.x, up, where.position.y),
+			Vector3(where.end.x, up, where.end.y), Vector3(where.position.x, up, where.end.y)]])
 	var loose := PackedVector3Array()
 	for box in things:
 		for step in 180:

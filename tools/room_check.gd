@@ -26,9 +26,10 @@ func _initialize() -> void:
 		var took := 0
 		while walk.next():
 			walk.poll()
+			walk.spot = RoomMap.settle(walk)
 			if walk.floor_really != null:
 				height = walk.floor_really
-			elif walk.spot != null and walk.measured and (height == null or (walk.spot as Vector3).y < float(height)):
+			elif walk.spot != null and walk.measured:
 				height = (walk.spot as Vector3).y
 			if height == null:
 				continue

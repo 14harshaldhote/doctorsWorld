@@ -24,19 +24,42 @@ const TO := 1.95
 const ENOUGH := 5
 ## A flat thing this far over the floor is furniture, not the same floor.
 const RAISED := 0.2
+## One this far under it is a step, a kerb or the road, where there is no
+## floor over it.
+const LOWER := 0.13
+const LOWEST := 4.0
+## A shiny floor has a second one in it, upside down and lower: a lower thing
+## with this much of it under the floor is that, and not a step.
+const REFLECTED := 0.12
+## Only what is this near the phone is noted, in squares.
+const REACH := 50
+## Two level things under the same place, this far apart and no further, are
+## the phone's two ideas of one bit of ground: it isn't flat. They count
+## when they are at least this large (square metres).
+const UNEVEN := 0.12
+const UNEVEN_MOST := 0.4
+const UNEVEN_FROM := 1.0
+## No table or bed is larger than this (square metres).
+const FURNITURE := 5.0
+## How far over the floor somebody standing holds a phone, children too.
+const HELD_FROM := 0.85
+const HELD_TO := 1.9
 ## The edge of a measured floor is drawn a little too far by the phone.
 const EDGE_OUT := 0.06
 const MOST_POINTS := 6000
 ## How much is worked through with each picture.
 const POINTS_AT_ONCE := 50
-const FLATS_AT_ONCE := 3
+const FLATS_AT_ONCE := 2
 
-enum {UNSEEN, FLOOR, THING}
+enum {UNSEEN, FLOOR, THING, DROP}
 
 var floor_at := 0.0
+## What stopped room_ahead: THING or DROP.
+var hit := THING
 
 var _floor := {}
 var _things := {}
+var _drops := {}
 var _count := {}
 var _where := {}
 var _order := PackedInt64Array()
@@ -50,6 +73,9 @@ var _from := 0
 var _flats: Array = []
 var _new_floor := {}
 var _new_things := {}
+var _new_drops := {}
+var _low: Array = []
+var _around := Rect2i()
 
 
 static func cell(at: Vector2) -> Vector2i:
@@ -75,6 +101,9 @@ func learn(link: TableLink, height: float) -> void:
 			_flats.append([edge, false])
 		_new_floor = {}
 		_new_things = {}
+		_new_drops = {}
+		_low = []
+		_around = Rect2i(cell(Vector2(link.pose.origin.x, link.pose.origin.z)), Vector2i.ZERO).grow(REACH)
 	if not _points.is_empty():
 		for index in range(_from, mini(_from + POINTS_AT_ONCE, _points.size())):
 			_note_point(_numbers[index], _points[index])
@@ -83,13 +112,20 @@ func learn(link: TableLink, height: float) -> void:
 			_points = PackedVector3Array()
 	for one in mini(FLATS_AT_ONCE, _flats.size()):
 		var flat := _flats.pop_back() as Array
-		if flat[1]:
+		if flat[1] is int:
+			_drop(flat[0])
+		elif flat[1]:
 			_lay(flat[0])
 		else:
 			_stand(flat[0])
-		if _flats.is_empty():
+		if _flats.is_empty() and not _low.is_empty():
+			# What is lower than the floor waits until the floor is known.
+			_flats = _low
+			_low = []
+		elif _flats.is_empty():
 			_floor = _new_floor
 			_things = _new_things
+			_drops = _new_drops
 
 
 ## Somebody stands here, so it is floor, whatever the phone thinks.
@@ -104,36 +140,105 @@ func trod(at: Vector2) -> void:
 				_trod[here + Vector2i(x, y)] = true
 
 
-## True when a level thing the phone points at is a seat or a table top: a
-## good piece of floor lies well under it.
+## True when a level thing the phone points at is a seat or a table top: it
+## is no larger than one, they don't stand on it, and a good piece of floor
+## lies well under it.
 static func is_raised(link: TableLink, at: Vector3) -> bool:
+	var stands := RoomGuard.standing(link.pose)
+	var lower := false
 	for edge in link.level_flats:
-		var middle := Vector3.ZERO
-		var low := Vector2(INF, INF)
-		var high := -low
-		for corner in edge:
-			middle += corner / edge.size()
-			low = low.min(Vector2(corner.x, corner.z))
-			high = high.max(Vector2(corner.x, corner.z))
-		var under := at.y - middle.y
-		if under > 0.25 and under < 1.2 and (high.x - low.x) * (high.y - low.y) > 0.9 \
-				and Rect2(low, high - low).grow(0.6).has_point(Vector2(at.x, at.z)):
-			return true
-	return false
+		var flat := _flat(edge)
+		if absf(flat["height"] - at.y) < 0.06 and _holds(flat, at) \
+				and (flat["size"] > FURNITURE or Geometry2D.is_point_in_polygon(stands, flat["edge"])):
+			return false
+		var under: float = at.y - flat["height"]
+		lower = lower or (under > 0.25 and under < 1.2 and (flat["box"] as Rect2).get_area() > 0.9 \
+			and (flat["box"] as Rect2).grow(0.6).has_point(Vector2(at.x, at.z)))
+	return lower
 
 
-## What is known about a place: floor, something standing there, or nothing.
+## Where the phone points at the floor. It sometimes has two of them, one
+## over the other, and hands over the upper one; when nobody could be
+## standing on that with a phone in their hand, it is the next one down.
+static func settle(link: TableLink) -> Variant:
+	if link.spot == null:
+		return null
+	var at := link.spot as Vector3
+	var eye := link.pose.origin
+	if eye.y - at.y >= HELD_FROM or is_raised(link, at):
+		return at
+	var best := -INF
+	for edge in link.level_flats:
+		var flat := _flat(edge)
+		if flat["size"] >= UNEVEN_FROM and eye.y - flat["height"] >= HELD_FROM and eye.y - flat["height"] < HELD_TO and _holds(flat, at):
+			best = maxf(best, flat["height"])
+	return at if best == -INF else eye + (at - eye) * ((best - eye.y) / (at.y - eye.y))
+
+
+## An outline as seen from above: its height, size (square metres), edge and
+## the box round it.
+static func _flat(edge: PackedVector3Array) -> Dictionary:
+	var height := 0.0
+	var seen := PackedVector2Array()
+	var size := 0.0
+	for index in edge.size():
+		var corner := Vector2(edge[index].x, edge[index].z)
+		var next := edge[(index + 1) % edge.size()]
+		height += edge[index].y / edge.size()
+		size += corner.cross(Vector2(next.x, next.z)) / 2.0
+		seen.append(corner)
+	var box := Rect2(seen[0], Vector2.ZERO)
+	for corner in seen:
+		box = box.expand(corner)
+	return {"height": height, "size": absf(size), "edge": seen, "box": box}
+
+
+static func _holds(flat: Dictionary, at: Vector3) -> bool:
+	return Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), flat["edge"])
+
+
+## True when this isn't one flat piece of ground: a slope, long grass, a heap
+## of leaves. A table stood there slides about.
+static func is_uneven(link: TableLink, at: Vector3) -> bool:
+	return unevenness(link, at) > UNEVEN
+
+
+## How far apart the phone's ideas of how high the ground is right here are
+## (metres). A larger one further down is the floor's own reflection.
+static func unevenness(link: TableLink, at: Vector3) -> float:
+	var low := at.y
+	var high := at.y
+	var size := 0.0
+	for edge in link.level_flats:
+		var flat := _flat(edge)
+		if absf(flat["height"] - at.y) < 0.02 and _holds(flat, at):
+			size = maxf(size, flat["size"])
+	for edge in link.level_flats:
+		var flat := _flat(edge)
+		if absf(flat["height"] - at.y) > UNEVEN_MOST or flat["size"] < UNEVEN_FROM or not _holds(flat, at):
+			continue
+		if flat["height"] < at.y and flat["size"] > size:
+			continue
+		low = minf(low, flat["height"])
+		high = maxf(high, flat["height"])
+	return high - low
+
+
+## What is known about a place: floor, something standing there, ground that
+## is lower than the floor, or nothing.
 func what(at: Vector2) -> int:
 	var here := cell(at)
 	if _trod.has(here):
 		return FLOOR
 	if _things.has(here) or int(_count.get(here, 0)) >= ENOUGH:
 		return THING
-	return FLOOR if _floor.has(here) else UNSEEN
+	if _floor.has(here):
+		return FLOOR
+	return DROP if _drops.has(here) else UNSEEN
 
 
-## How much of a turned rectangle, its edges too, on the floor has been seen as floor (0 to
-## 1), and how much of it something stands in.
+## How much of a turned rectangle on the floor, its edges too, has been seen
+## as floor (0 to 1), and how much of it something stands in or drops away.
 func share(place: Transform2D, rect: Rect2, step: float = CELL) -> Vector2:
 	var seen := 0
 	var taken := 0
@@ -143,7 +248,7 @@ func share(place: Transform2D, rect: Rect2, step: float = CELL) -> Vector2:
 		for y in down:
 			var here := what(place * (rect.position + Vector2(x / (across - 1.0), y / (down - 1.0)) * rect.size))
 			seen += 1 if here == FLOOR else 0
-			taken += 1 if here == THING else 0
+			taken += 1 if here >= THING else 0
 	return Vector2(seen, taken) / float(across * down)
 
 
@@ -157,26 +262,16 @@ func room_ahead(from: Vector2, way: Vector2, most: float) -> float:
 	var gone := 0.15
 	while gone < most:
 		var hits := 0
+		var drops := 0
 		for off: Vector2 in [Vector2.ZERO, side, -side]:
-			hits += 1 if what(from + ahead * gone + off) == THING else 0
+			var here := what(from + ahead * gone + off)
+			hits += 1 if here >= THING else 0
+			drops += 1 if here == DROP else 0
 		if hits >= 2:
+			hit = DROP if drops >= 2 else THING
 			return gone
 		gone += CELL
 	return most
-
-
-## The nearest thing round a place, or null.
-func nearest(from: Vector2, within: float) -> Variant:
-	var best: Variant = null
-	var reach := ceili(within / CELL)
-	var middle := cell(from)
-	for x in range(-reach, reach + 1):
-		for y in range(-reach, reach + 1):
-			var here := (Vector2(middle + Vector2i(x, y)) + Vector2(0.5, 0.5)) * CELL
-			if here.distance_to(from) <= within and what(here) == THING \
-					and (best == null or here.distance_to(from) < (best as Vector2).distance_to(from)):
-				best = here
-	return best
 
 
 ## Everything that stands round a place, as rows of squares, for the physics.
@@ -241,10 +336,23 @@ func _lay(edge: PackedVector3Array) -> void:
 	var middle := 0.0
 	for corner in edge:
 		middle += corner.y / edge.size()
-	if absf(middle - floor_at) < RAISED * 0.75:
+	if middle < floor_at + RAISED and middle > floor_at - LOWER:
 		_fill(edge, _new_floor, EDGE_OUT)
-	elif middle > floor_at + RAISED and middle < floor_at + TO:
+	elif middle >= floor_at + RAISED and middle < floor_at + TO:
 		_fill(edge, _new_things, 0.0)
+	elif middle < floor_at - LOWER and middle > floor_at - LOWEST:
+		_low.append([edge, 0])
+
+
+## Lower ground, unless it is the floor's own reflection.
+func _drop(edge: PackedVector3Array) -> void:
+	var here := {}
+	_fill(edge, here, 0.0)
+	var under := 0
+	for square: Vector2i in here:
+		under += 1 if _new_floor.has(square) else 0
+	if under < here.size() * REFLECTED:
+		_new_drops.merge(here)
 
 
 ## Marks every square whose middle is inside an outline, a little in from
@@ -256,7 +364,8 @@ func _fill(edge: PackedVector3Array, into: Dictionary, inwards: float) -> void:
 	for corner in edge:
 		low = minf(low, corner.z)
 		high = maxf(high, corner.z)
-	for y in range(ceili((low + inwards) / CELL - 0.5), floori((high - inwards) / CELL - 0.5) + 1):
+	for y in range(maxi(ceili((low + inwards) / CELL - 0.5), _around.position.y),
+			mini(floori((high - inwards) / CELL - 0.5) + 1, _around.end.y)):
 		var line := (y + 0.5) * CELL
 		var crossed := PackedFloat32Array()
 		var from := edge[edge.size() - 1]
@@ -266,7 +375,8 @@ func _fill(edge: PackedVector3Array, into: Dictionary, inwards: float) -> void:
 			from = to
 		crossed.sort()
 		for pair in range(0, crossed.size() - 1, 2):
-			for x in range(ceili((crossed[pair] + inwards) / CELL - 0.5), floori((crossed[pair + 1] - inwards) / CELL - 0.5) + 1):
+			for x in range(maxi(ceili((crossed[pair] + inwards) / CELL - 0.5), _around.position.x),
+					mini(floori((crossed[pair + 1] - inwards) / CELL - 0.5) + 1, _around.end.x)):
 				into[Vector2i(x, y)] = true
 
 

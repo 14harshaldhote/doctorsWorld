@@ -3,10 +3,15 @@ extends RefCounted
 ## Looks after whoever is walking about their own room with the theatre
 ## round them (1.35.0). A phone held up hides what's behind it, so while the
 ## real camera is on this watches how the phone moves and says when to stop:
-## walking fast or backwards, walking up to a wall or a chair (RoomMap),
-## leaving the clear bit of floor, climbing on something, going down a step,
-## a dark room, or a quarter of an hour on their feet. The theatre then gets out of the way (InsideTheatre) and the
+## walking fast or backwards, walking up to a wall or a chair (RoomMap) or to
+## where the ground drops away, leaving the clear bit of floor, climbing on
+## something, going down a step, a dark room, or a quarter of an hour on
+## their feet. The theatre then gets out of the way (InsideTheatre) and the
 ## operation waits until they say they're ready.
+##
+## Outdoors is the same with less patience: the phone can't tell where it is
+## (its light reading is much the same under a lamp and under the sun), so
+## the player is asked, and "outside" says what they answered.
 ##
 ## Only the phone's place and its light reading are used, and nothing about
 ## them is kept.
@@ -34,6 +39,8 @@ const DARK := 60.0
 const DARK_FOR := 3.0
 ## Seconds on their feet before a rest.
 const REST := 900.0
+## Outdoors there is the sun as well.
+const REST_OUTSIDE := 600.0
 ## Faster than this between two pictures isn't walking: the phone has found
 ## its place again.
 const JUMP := 6.0
@@ -47,6 +54,10 @@ const CLOSE_SAY := 0.75
 const CLOSE_STOP := 0.45
 const SOON := 0.4
 const CLOSE_FOR := 0.1
+## Slower than this somebody edging past a chair only gets a word, and the
+## room showing through. Where the ground drops they stop sooner.
+const CLOSE_FROM := 0.55
+const EDGE_FROM := 0.35
 ## How far ahead it looks.
 const LOOK_AHEAD := 2.0
 ## Walking as fast as this the room starts to show through, and as fast as
@@ -60,6 +71,8 @@ const BLIND := 0.6
 
 ## True once the player has said the floor is clear, until the game closes.
 static var agreed := false
+## True when they said they are outdoors.
+static var outside := false
 ## Seconds in a real room since the last rest, whichever operation.
 static var on_feet := 0.0
 
@@ -107,8 +120,9 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 	if room != null and speed > 0.2:
 		ahead = room.room_ahead(at, _going, LOOK_AHEAD)
 	var needs := speed * SOON
-	if _long("close", ahead < CLOSE_STOP + needs and speed > 0.3, CLOSE_FOR, delta):
-		stopped = "close"
+	var hurry := EDGE_FROM if room != null and room.hit == RoomMap.DROP else CLOSE_FROM
+	if _long("close", ahead < CLOSE_STOP + needs and speed > hurry, CLOSE_FOR, delta):
+		stopped = "edge" if room.hit == RoomMap.DROP else "close"
 	elif _long("fast", speed > FAST, FAST_FOR, delta):
 		stopped = "fast"
 	elif _backwards > BACK_STOP:
@@ -119,14 +133,14 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 		stopped = "high"
 	elif _long("low", height < tall - DOWN and speed > 0.3, FOR, delta):
 		stopped = "low"
-	elif on_feet > REST:
+	elif on_feet > (REST_OUTSIDE if outside else REST):
 		stopped = "rest"
 	if not stopped.is_empty():
 		return
 	if _backwards > BACK_SAY:
 		_mention("back")
 	elif _long("close_say", ahead < CLOSE_SAY + needs, 0.2, delta):
-		_mention("close")
+		_mention("edge" if room.hit == RoomMap.DROP else "close")
 	elif _long("dark", lux < DARK, DARK_FOR, delta):
 		_mention("dark")
 	elif room != null and at.distance_to(Vector2(middle.x, middle.z)) > 1.6 and _long("blind", speed > 0.3

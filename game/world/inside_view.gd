@@ -30,6 +30,12 @@ const FLOOR_FROM := 0.55
 const PLACE_WITHIN := 2.4
 ## Seconds without its place in the room before the theatre makes way.
 const LOST_FOR := 0.4
+## Outdoors the ground is looked at this long before a table goes on it, and
+## for a while afterwards: a phone finds out late that a lawn isn't flat
+## (seconds).
+const LOOK_OUTSIDE := 2.5
+const BUMPS_SHOW_BY := 20.0
+const BUMPY_FOR := 0.6
 ## The drawn theatre's floor to walk on.
 const ROOM := Rect2(-3.6, -2.7, 7.4, 6.0)
 
@@ -67,6 +73,14 @@ var _plan_in := 0.0
 var _lost := 0.0
 ## True once the phone is sure how high the floor is.
 var _sure := false
+## True while it has two ideas of how high the ground is, and for how long
+## it has looked at it (seconds).
+var _uneven := false
+var _looked := 0.0
+## Seconds the ground under the table has been two heights, and seconds
+## since the table was put there.
+var _bumps := 0.0
+var _stood := 0.0
 ## 0 in the usual shot, 1 behind the doctor's own eyes.
 var blend := 0.0
 ## Where the doctor stands (x, z) and where they look, on the drawn floor.
@@ -197,6 +211,10 @@ func lift() -> void:
 
 func _look_afresh() -> void:
 	_sure = false
+	_uneven = false
+	_looked = 0.0
+	_bumps = 0.0
+	_stood = 0.0
 	trusted = false
 	stands.forget()
 	fit.forget()
@@ -244,8 +262,20 @@ func crowded() -> bool:
 	return measuring() and _sure and fit.crowded()
 
 
+## True when they are outdoors and the ground there is a slope, long grass
+## or a heap of leaves: a table wouldn't stand still on it.
+func uneven() -> bool:
+	return RoomGuard.outside and measuring() and _uneven
+
+
+## True when the ground turned out not to be flat after all, soon after the
+## table was put on it.
+func bumpy() -> bool:
+	return placed and not drawn and not trusted and _bumps >= BUMPY_FOR
+
+
 func can_place() -> bool:
-	return _floor_ahead() and _sure and (fit.good() or (trusted and fit.ready))
+	return _floor_ahead() and _sure and ((fit.good() and not (_uneven and RoomGuard.outside)) or (trusted and fit.ready))
 
 
 ## Seconds a floor has been looked for, for whoever has to help.
@@ -297,7 +327,7 @@ func hint() -> String:
 	if too_far():
 		return "far"
 	if measuring():
-		return "crowded" if crowded() else "measuring"
+		return "crowded" if crowded() else "uneven" if _sure and uneven() else "measuring"
 	return "looking" if _waited < TableView.PATIENCE else "slow"
 
 
@@ -500,6 +530,13 @@ func _only_the_plan(camera: Camera3D, yes: bool) -> void:
 		_mask = -1
 
 
+## Half the picture is plenty for a phone that is hot or slow.
+func halve() -> void:
+	if not _half:
+		_half = true
+		_start_camera()
+
+
 ## Gives the camera and the background back.
 static func let_go(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	PhonePicture.own_lens(camera)
@@ -545,14 +582,20 @@ func _tick_camera(delta: float) -> void:
 		if placed:
 			stands.follow(link, _since)
 			room.learn(link, anchor.y)
+			_stood += _since
+			if RoomGuard.outside and _stood < BUMPS_SHOW_BY:
+				_bumps = _bumps + _since if RoomMap.is_uneven(link, anchor) else 0.0
 			if link.steady:
 				room.trod(RoomGuard.standing(link.pose))
 		else:
-			_sure = stands.sure(link, _since)
+			link.spot = RoomMap.settle(link)
+			_sure = stands.sure(link, _since) and (_looked >= LOOK_OUTSIDE or not RoomGuard.outside)
 			if _floor_ahead():
+				_looked += _since
 				room.learn(link, (link.spot as Vector3).y)
 				room.trod(RoomGuard.standing(link.pose))
 				var spot_now := link.spot as Vector3
+				_uneven = RoomMap.is_uneven(link, spot_now)
 				var back := link.pose.origin - spot_now
 				fit.think(room, Vector2(spot_now.x, spot_now.z), atan2(back.x, back.z))
 				_plan_in -= _since
@@ -576,6 +619,5 @@ func _tick_camera(delta: float) -> void:
 	people.watch(link, delta, anchor.y if placed else -INF)
 	_behind.see_through(link, _through, people.shown(link) if placed else ([] as Array[Rect2]))
 	_slow = _slow + 1 if delta > TableView.SLOW_FRAME and FrameBudget.target() > 30 else maxi(0, _slow - 2)
-	if _slow > TableView.SLOW_FOR and not _half:
-		_half = true
-		_start_camera()
+	if _slow > TableView.SLOW_FOR:
+		halve()

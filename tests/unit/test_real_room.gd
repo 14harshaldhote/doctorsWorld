@@ -11,11 +11,13 @@ func cleanup() -> void:
 	super.cleanup()
 	TableView.link_override = null
 	RoomGuard.agreed = false
+	RoomGuard.outside = false
 	RoomGuard.on_feet = 0.0
 
 
-func _phone() -> FakeTableLink:
+func _phone(outside: bool = false) -> FakeTableLink:
 	RoomGuard.agreed = true
+	RoomGuard.outside = outside
 	RoomGuard.on_feet = 0.0
 	var phone := FakeTableLink.new()
 	phone.flat = Rect2(-4, -4, 8, 8)
@@ -55,6 +57,8 @@ func _walk(theatre: Theatre, phone: FakeTableLink, to: Vector3, look: Vector3, s
 	for frame in frames:
 		phone.hold_at(from.lerp(to, (frame + 1.0) / frames), look, false)
 		theatre.update(STEP)
+		if not _inside(theatre).view.guard.stopped.is_empty():
+			return
 
 
 ## True when no part of the bed, or of the doctor's strip beside it, stands
@@ -212,11 +216,11 @@ func test_a_real_wall_stops_whoever_walks_into_it() -> void:
 
 ## A theatre on a real floor, with something in the doctor's hand, looking
 ## across it.
-func _with(tool: String, tremor: float = 0.0) -> Array:
-	var phone := _phone()
+func _with(tool: String, tremor: float = 0.0, outside: bool = false) -> Array:
+	var phone := _phone(outside)
 	var theatre := _theatre(tremor)
 	var inside := _inside(theatre)
-	_see(theatre, phone, 1.6)
+	_see(theatre, phone, 3.4 if outside else 1.6)
 	inside.tap(Vector2(300, 300))
 	_walk(theatre, phone, Vector3(0, 1.6, 1.4), Vector3(0, 1.25, -1.0), 1.5)
 	theatre.operation.in_hand = tool
@@ -282,7 +286,7 @@ func test_a_photo_on_the_wall_is_only_a_picture() -> void:
 	var theatre := made[0] as Theatre
 	var phone := made[1] as FakeTableLink
 	var inside := made[2] as InsideTheatre
-	phone.who = [["person", 0.9, Rect2(0.8, 0.05, 0.06, 0.12)]]
+	phone.who = [["person", 0.9, Rect2(0.8, 0.05, 0.08, 0.16)]]
 	_see(theatre, phone, 1.0)
 	expect(inside.sharps_down and not inside.bar.picture.visible)
 	_see(theatre, phone, 3.0)
@@ -290,7 +294,7 @@ func test_a_photo_on_the_wall_is_only_a_picture() -> void:
 	inside.bar.picture.pressed.emit()
 	_see(theatre, phone, 1.0)
 	expect(not inside.sharps_down, "and it is left alone from then on")
-	phone.who = [["person", 0.9, Rect2(0.8, 0.05, 0.06, 0.12)], ["person", 0.9, Rect2(0.2, 0.1, 0.2, 0.6)]]
+	phone.who = [["person", 0.9, Rect2(0.8, 0.05, 0.08, 0.16)], ["person", 0.9, Rect2(0.3, 0.1, 0.1, 0.24)]]
 	_see(theatre, phone, 0.3)
 	expect(inside.sharps_down, "but a real one still counts")
 
@@ -353,3 +357,177 @@ func test_tired_hands_drop_things_once() -> void:
 		dropped += 1 if inside.find_child("DroppedSwab", false, false) != null else 0
 		theatre.free()
 	expect(dropped > 3 and dropped < 12, "mostly, on four hours' sleep: %d of 12" % dropped)
+
+
+# --- Outdoors -------------------------------------------------------------------------
+
+func test_the_phone_cannot_tell_so_the_player_is_asked() -> void:
+	var phone := _phone()
+	RoomGuard.agreed = false
+	var inside := _inside(_theatre())
+	expect(inside.card != null and inside.waits())
+	expect_equal(phone.asked, 0, "the camera isn't on yet")
+	inside.card.button("outside").pressed.emit()
+	expect(RoomGuard.outside and inside.card != null and phone.asked == 0, "there is a list for outdoors")
+	var said := " ".join(InsideTheatre.words(["lines"]))
+	for danger: String in ["road", "water", "steps", "drain", "terrace", "shade", "alone"]:
+		expect(danger in said.to_lower(), danger)
+	inside.card.button("clear").pressed.emit()
+	expect(phone.asked > 0 and inside.card == null, "then the camera")
+
+
+func test_outdoors_nobody_mentions_the_sofa() -> void:
+	RoomGuard.outside = true
+	var safe: Dictionary = InsideTheatre.data()["safety"]
+	var said := []
+	for hint: String in InsideTheatre.data()["hints"]:
+		if hint not in ["drawn", "drawn_keys", "denied"]:
+			said.append(InsideTheatre.hint_words(hint))
+	for note: String in safe["notes"]:
+		said.append(InsideTheatre.words(["notes", note]))
+	for stop: String in safe["stops"]:
+		said.append(" ".join(InsideTheatre.words(["stops", stop])))
+	for card: String in ["tight", "unseen", "uneven"]:
+		said.append(" ".join(InsideTheatre.words([card, "lines"])))
+	for line: String in said:
+		for word: String in ["sofa", "laundry", "furniture", "your house", "another room", "of yours", "floor"]:
+			expect(word not in line.to_lower() or line.begins_with("Both feet"), "'%s' in: %s" % [word, line])
+	for key: String in (safe["outside"]["stops"] as Dictionary).keys():
+		expect((safe["stops"] as Dictionary).has(key), key)
+
+
+func test_a_slope_is_no_place_for_a_table() -> void:
+	# The phone's two ideas of one bit of ground, as in the leafy yard.
+	for outside: bool in [true, false]:
+		var phone := _phone(outside)
+		phone.ground = [[Rect2(-3, -3, 6, 6), -0.19]]
+		var theatre := _theatre()
+		var inside := _inside(theatre)
+		_see(theatre, phone, 4.0)
+		expect_equal(inside.view.can_place(), not outside, "a floor with a cellar's reflection in it is still a floor")
+		if outside:
+			expect_equal(inside.view.hint(), "uneven")
+			_see(theatre, phone, 12.0)
+			expect(inside.card != null)
+			inside.card.button("anyway").pressed.emit()
+			_see(theatre, phone, 0.5)
+			expect(inside.view.can_place(), "the player may know better")
+		theatre.free()
+
+
+func test_bumps_the_phone_finds_out_about_later() -> void:
+	for outside: bool in [true, false]:
+		var phone := _phone(outside)
+		var theatre := _theatre()
+		var inside := _inside(theatre)
+		_see(theatre, phone, 3.5)
+		inside.tap(Vector2(300, 300))
+		_see(theatre, phone, 1.0)
+		expect(inside.view.placed and inside.card == null)
+		phone.ground = [[Rect2(-3, -3, 6, 6), -0.19]]
+		_see(theatre, phone, 1.5)
+		expect_equal(inside.card != null, outside, "only the ground outdoors is ever bumpy")
+		if outside:
+			expect(inside.waits(), "nobody operates on a slope")
+			inside.card.button("anyway").pressed.emit()
+			_see(theatre, phone, 2.0)
+			expect(inside.card == null and inside.view.placed, "said once")
+			inside.view.lift()
+			_see(theatre, phone, 3.5)
+			expect(not inside.view.can_place(), "another place is looked at afresh")
+		theatre.free()
+
+
+func test_the_edge_of_a_kerb_stops_them() -> void:
+	for outside: bool in [true, false]:
+		var phone := _phone(outside)
+		phone.flat = Rect2(-3, -3, 5, 6)
+		phone.ground = [[Rect2(1.9, -3, 5, 6), -0.16]]
+		var theatre := _theatre()
+		var inside := _inside(theatre)
+		_see(theatre, phone, 3.5)
+		inside.tap(Vector2(300, 300))
+		_see(theatre, phone, 0.5)
+		expect(inside.view.placed and _bed_is_clear(inside, phone), "the bed keeps off the road")
+		_walk(theatre, phone, Vector3(2.4, 1.6, 1.2), Vector3(5.0, 0.6, 1.2), 3.6)
+		expect_equal(inside.view.guard.stopped, "edge")
+		expect(RoomGuard.standing(phone.at).x < 1.95, "before the kerb")
+		theatre.free()
+
+
+func test_somebody_at_the_far_end_of_the_park() -> void:
+	var made := _with("scalpel", 0.0, true)
+	var theatre := made[0] as Theatre
+	var phone := made[1] as FakeTableLink
+	var inside := made[2] as InsideTheatre
+	phone.who = [["person", 0.9, Rect2(0.7, 0.3, 0.02, 0.06)]]
+	_see(theatre, phone, 1.0)
+	expect(not inside.sharps_down and not inside.waits(), "is no reason to stop")
+	phone.who = [["person", 0.9, Rect2(0.7, 0.1, 0.09, 0.2)]]
+	_see(theatre, phone, 0.4)
+	expect(inside.sharps_down, "but somebody a few steps away is")
+
+
+func test_a_place_where_everybody_walks_through() -> void:
+	var made := _with("swab", 0.0, true)
+	var theatre := made[0] as Theatre
+	var phone := made[1] as FakeTableLink
+	var inside := made[2] as InsideTheatre
+	for time in 3:
+		phone.who = [["person", 0.9, Rect2(0.35, 0.0, 0.3, 0.9)]]
+		_see(theatre, phone, 0.8)
+		expect_equal(inside.view.guard.stopped, "visitor" if time < 2 else "busy")
+		phone.who = []
+		_see(theatre, phone, 1.6)
+		if time < 2:
+			inside.card.button("carry_on").pressed.emit()
+			_see(theatre, phone, 5.0)
+	inside.card.button("move").pressed.emit()
+	expect(inside.view.looking() and inside.view.guard.stopped.is_empty(), "somewhere quieter, then")
+
+
+func test_rest_comes_sooner_in_the_sun() -> void:
+	for outside: bool in [true, false]:
+		var made := _with("swab", 0.0, outside)
+		RoomGuard.on_feet = 605.0
+		_see(made[0], made[1], 0.2)
+		expect_equal((made[2] as InsideTheatre).view.guard.stopped, "rest" if outside else "")
+		(made[0] as Theatre).free()
+
+
+func test_a_phone_that_has_had_enough() -> void:
+	var made := _with("swab", 0.0, true)
+	var theatre := made[0] as Theatre
+	var phone := made[1] as FakeTableLink
+	var inside := made[2] as InsideTheatre
+	var notes: Dictionary = InsideTheatre.data()["safety"]["notes"]
+	inside.bar.say("")
+	phone.hot = 1
+	_see(theatre, phone, 0.2)
+	expect_equal(inside.bar.saying(), str(notes["warm"]))
+	_see(theatre, phone, 7.0)
+	phone.hot = 2
+	_see(theatre, phone, 0.2)
+	expect_equal(inside.bar.saying(), str(notes["hot"]))
+	expect_equal(phone.asked, 2, "half the picture is less work")
+	_see(theatre, phone, 7.0)
+	phone.charge = 0.07
+	_see(theatre, phone, 0.2)
+	expect_equal(inside.bar.saying(), str(notes["battery"]))
+	phone.hot = 3
+	_see(theatre, phone, 0.3)
+	expect(inside.card != null and inside.card.button("carry_on").disabled)
+	phone.hot = 2
+	_see(theatre, phone, 0.2)
+	expect(not inside.card.button("carry_on").disabled)
+
+
+func test_the_team_has_opinions_about_the_open_air() -> void:
+	for outside: bool in [true, false]:
+		var made := _with("", 0.0, outside)
+		var inside := made[2] as InsideTheatre
+		_see(made[0], made[1], 20.0)
+		var pool: Array = InsideTheatre.data()["lines"]["outside"]
+		var told := pool.filter(func(entry: Dictionary) -> bool: return inside.screen.profile.said.has(PlayerProfile.said_key("", str(entry["text"]))))
+		expect_equal(told.size(), 1 if outside else 0, "once an operation")
+		(made[0] as Theatre).free()

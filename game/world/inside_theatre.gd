@@ -57,6 +57,17 @@ const LINGER := 4.0
 const IN_THE_THEATRE := Rect2(-1.6, -1.1, 3.2, 1.6)
 const PET_EVERY := 90.0
 const MOST_DROPPED := 4
+## This many times somebody walks in within so many seconds, and it's the
+## place that is wrong.
+const BUSY := 3
+const VISITS_WITHIN := 240.0
+## How the phone is: a share of its battery, and how hot it says it is
+## (0 fine, 1 warm, 2 hot, 3 about to stop).
+const NEARLY_FLAT := 0.1
+const HOT := 2
+const FAR_TOO_HOT := 3
+## Seconds in the open air before somebody has to say something about it.
+const OUT_THERE := 7.0
 ## How often the team looks whether they stand in the furniture.
 const SHUFFLE_EVERY := 1.5
 
@@ -107,6 +118,9 @@ var _carried := ""
 var _taken_at := Vector3.ZERO
 var _rolled := false
 var _slips := false
+var _visits: Array[float] = []
+var _phone_said := {}
+var _out_there := 0.0
 
 
 static func data() -> Dictionary:
@@ -179,13 +193,23 @@ func open() -> void:
 	bar.picture_pressed.connect(_only_a_picture)
 	view.open(YOU + Vector3(0, 0, 0.12), FIRST_LOOK)
 	if view.held:
-		var safe: Dictionary = data()["safety"]
-		_ask(str(safe["title"]), safe["lines"], [["clear", safe["clear"]], ["seated", safe["seated"]], ["drawn", safe["drawn"]]], 0.55)
+		var where: Dictionary = data()["safety"]["where"]
+		_ask(str(where["title"]), where["lines"], [["inside", where["inside"]], ["outside", where["outside"]]] + _ways_out(), 0.55)
 	_op().fetching = FETCHING if _rank() < Rank.SURGEON else 1.0
+
+
+## Outdoors the signs are bolder and the shadows darker, so that both can be
+## seen in the sun.
+func _sunlight(sun: bool) -> void:
+	if bar.sunlit != sun:
+		bar.sunlit = sun
+		LowPoly.in_sunlight(sun)
 
 
 ## Everything back where the theatre had it.
 func shut() -> void:
+	if bar != null:
+		_sunlight(false)
 	if view != null:
 		view.shut()
 		var environment := _environment()
@@ -265,6 +289,30 @@ func _ask(title: String, lines: Array, choices: Array, shade: float) -> void:
 	card.chosen.connect(_on_card)
 
 
+## What the game says about where the player really is: in other words
+## outdoors, where there is no sofa and no laundry. path: into "safety".
+static func words(path: Array) -> Variant:
+	for from: Dictionary in ([data()["safety"]["outside"], data()["safety"]] if RoomGuard.outside else [data()["safety"]]):
+		var here: Variant = from
+		for key: String in path:
+			here = (here as Dictionary).get(key) if here is Dictionary else null
+		if here != null:
+			return here
+	return null
+
+
+## How to hold the phone, indoors or out.
+static func hint_words(hint: String) -> String:
+	var said: Variant = words(["hints", hint])
+	return str(said if said != null else data()["hints"].get(hint, ""))
+
+
+## For whoever would rather not walk about.
+func _ways_out() -> Array:
+	var safe: Dictionary = data()["safety"]
+	return [["seated", safe["seated"]], ["drawn", safe["drawn"]]]
+
+
 func _put_away_card() -> void:
 	if card != null:
 		card.hide()
@@ -276,8 +324,14 @@ func _put_away_card() -> void:
 func _on_card(which: String) -> void:
 	_put_away_card()
 	match which:
+		"inside", "outside":
+			RoomGuard.outside = which == "outside"
+			_ask(str(words(["title"])), words(["lines"]), [["clear", words(["clear"])]] + _ways_out(), 0.55)
 		"clear":
 			view.begin()
+		"move":
+			view.guard.carry_on()
+			view.lift()
 		"again":
 			view.lift()
 		"anyway":
@@ -297,32 +351,47 @@ func _on_card(which: String) -> void:
 ## fades out of their way and says why. They carry on when they're ready.
 func _mind_the_room() -> void:
 	if view.looking() and card == null and not view.held and view.waited() > NO_ROOM_AFTER and view.measuring():
-		var tight: Dictionary = data()["safety"]["tight" if view.crowded() else "unseen"]
-		_ask(str(tight["title"]), tight["lines"],
-			[["again", tight["again"]], ["seated", data()["safety"]["seated"]], ["anyway", tight["anyway"]]], 0.55)
+		no_room("tight" if view.crowded() else "uneven" if view.uneven() else "unseen")
 		return
 	if view.drawn or not view.placed:
 		if card != null and card.button("carry_on") != null:
 			_put_away_card()
 		return
 	var guard := view.guard
+	if card == null and view.bumpy():
+		no_room("uneven")
+		return
 	if guard.stopped.is_empty():
 		if not guard.note.is_empty():
-			bar.say(str(data()["safety"]["notes"][guard.note]), 2.5)
+			bar.say(str(words(["notes", guard.note])), 2.5)
 		return
 	if card == null:
-		if guard.stopped in ["fast", "close"]:
+		if guard.stopped in ["fast", "close", "edge"]:
 			# Steel in one hand and a phone in the other: something goes.
 			drop_tool(guard.going() * 0.8)
 		var safe: Dictionary = data()["safety"]
-		var why: Array = safe["stops"][guard.stopped]
+		var why: Array = words(["stops", guard.stopped])
 		var choices := [["carry_on", safe["carry_on"]]]
-		if guard.stopped == "visitor":
+		if guard.stopped == "busy":
+			choices.append(["move", safe["move"]])
+		if guard.stopped in ["visitor", "busy"]:
 			choices.append(["picture", safe["picture"]])
 		_ask(str(why[0]), [why[1]], choices, 0.0)
 		Sfx.play(screen, "thud", -8.0)
-	card.button("carry_on").disabled = not guard.calm(view.link.pose, view.anchor) \
-		or (guard.stopped == "visitor" and _visitor("person") != null)
+	var go_on := card.button("carry_on")
+	if go_on == null:
+		return
+	go_on.disabled = not guard.calm(view.link.pose, view.anchor) \
+		or (guard.stopped in ["visitor", "busy"] and _visitor("person") != null) \
+		or (guard.stopped == "hot" and view.link.heat >= FAR_TOO_HOT)
+
+
+## There is no place for a table: why ("tight", "unseen" or "uneven"), and
+## the other ways to go on.
+func no_room(why: String) -> void:
+	var said: Dictionary = words([why])
+	_ask(str(said["title"]), said["lines"],
+		[["again", said["again"]], ["seated", data()["safety"]["seated"]], ["anyway", said["anyway"]]], 0.55)
 
 
 ## The team's places round the table, and where they stood before.
@@ -350,6 +419,8 @@ func _visitor(kind: String) -> Variant:
 ## operation waits for somebody who walks into it, and a cat gets a word.
 func _mind_the_people(delta: float) -> void:
 	_pet_said -= delta
+	for index in _visits.size():
+		_visits[index] += delta
 	if view.drawn or not view.placed or _op().finished or view.lost():
 		sharps_down = false
 		bar.picture.visible = false
@@ -362,12 +433,32 @@ func _mind_the_people(delta: float) -> void:
 		bar.say(str(data()["safety"]["notes"]["sharps"]) if sharps_down else "")
 	bar.picture.visible = there and card == null and view.people.may_be_a_picture(view.link)
 	if view.guard.stopped.is_empty() and card == null and _visitor("person") != null:
-		view.guard.stopped = "visitor"
+		_visits = _visits.filter(func(ago: float) -> bool: return ago < VISITS_WITHIN)
+		_visits.append(0.0)
+		view.guard.stopped = "busy" if _visits.size() >= BUSY else "visitor"
 	elif _pet_said <= 0.0 and card == null and not sharps_down:
 		var pet: Variant = _visitor("pet")
 		if pet != null:
 			_pet_said = PET_EVERY
 			bar.say(str(data()["safety"]["notes"][pet["kind"]]), 6.0)
+
+
+## A phone that is nearly flat gets a word, a hot one a simpler picture,
+## and one that is far too hot a rest. In the sun the word comes earlier.
+func _mind_the_phone() -> void:
+	if view.drawn or not view.placed or card != null or not view.guard.stopped.is_empty():
+		return
+	var link := view.link
+	if link.heat >= FAR_TOO_HOT:
+		view.guard.stopped = "hot"
+		return
+	if link.heat >= HOT:
+		view.halve()
+	for what: Array in [["hot", link.heat >= HOT], ["warm", link.heat == HOT - 1 and RoomGuard.outside],
+			["battery", link.battery >= 0.0 and link.battery < NEARLY_FLAT]]:
+		if what[1] and not _phone_said.has(what[0]) and bar.saying().is_empty():
+			_phone_said[what[0]] = true
+			bar.say(str(words(["notes", what[0]])), 6.0)
 
 
 func _only_a_picture() -> void:
@@ -628,7 +719,7 @@ func drop_tool(push: Vector2) -> void:
 		(_dropped.pop_front() as Node3D).queue_free()
 	var line := _next("dropped", _op().role("scrub"))
 	if line.is_empty():
-		bar.say(str(data()["hints"]["dropped"]), 4.0)
+		bar.say(hint_words("dropped"), 4.0)
 	else:
 		_remark(_op().role("scrub"), line)
 
@@ -829,6 +920,7 @@ func tick(delta: float) -> void:
 	bar.tick(delta)
 	_mind_the_room()
 	_mind_the_people(delta)
+	_mind_the_phone()
 	_mind_the_furniture(delta)
 	_say_hint()
 	var op := _op()
@@ -864,6 +956,7 @@ func after_camera(delta: float) -> void:
 	var open := not waits() and view.blend >= 1.0 and not screen.result_open() and not op.finished
 	bar.visible = not screen.result_open()
 	bar.pad.visible = view.drawn and open
+	_sunlight(RoomGuard.outside and not view.drawn)
 	bar.move.visible = not view.drawn and view.placed and open
 	var clear := screen.taken()
 	if bar.pad.visible:
@@ -984,11 +1077,10 @@ func _keys() -> Vector2:
 
 
 func _say_hint() -> void:
-	var hints: Dictionary = data()["hints"]
 	if view.held or card != null:
 		return
 	if not view.reason.is_empty():
-		bar.say(str(hints[view.reason]), 6.0)
+		bar.say(hint_words(view.reason), 6.0)
 		view.reason = ""
 		_last_hint = "drawn"
 		return
@@ -1000,13 +1092,13 @@ func _say_hint() -> void:
 	if hint == "placed" and was == "lost":
 		bar.say("")
 	elif hint == "drawn" and OS.get_name() == "macOS":
-		bar.say(str(hints["drawn_keys"]), 7.0)
+		bar.say(hint_words("drawn_keys"), 7.0)
 	elif hint.begins_with("drawn") and view.seated:
 		bar.say(str(data()["safety"]["seated_hint"]), 7.0)
 	elif hint in ["placed", "drawn"]:
-		bar.say(str(hints[hint]), 7.0)
+		bar.say(hint_words(hint), 7.0)
 	else:
-		bar.say(str(hints.get(hint, "")))
+		bar.say(hint_words(hint))
 
 
 # --- The team notices --------------------------------------------------------------------------
@@ -1016,6 +1108,15 @@ func _say_hint() -> void:
 func _sense(delta: float) -> void:
 	_since += delta
 	var op := _op()
+	if RoomGuard.outside and not view.drawn and _out_there >= 0.0:
+		_out_there += delta
+		if _out_there > OUT_THERE and _since > OUT_THERE and op.active_complication.is_empty() and bool(screen.spoken_line()["done"]):
+			_out_there = -1.0
+			for part: String in ["anaesthetist", "scrub", "lead"]:
+				var line := _next("outside", op.role(part))
+				if not line.is_empty():
+					_remark(op.role(part), line)
+					return
 	var doing := _doing() if op.phase == "act" and not op.holding and not op.tracing and op.pull.is_empty() else ""
 	for key: String in PATIENCE:
 		_dwell[key] = float(_dwell.get(key, 0.0)) + delta if key == doing else 0.0

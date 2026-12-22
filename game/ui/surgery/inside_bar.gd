@@ -12,6 +12,7 @@ signal move_pressed
 signal picture_pressed
 
 const PAD := 92.0
+const DARK := Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.9)
 
 var move: Button
 var picture: Button
@@ -25,6 +26,13 @@ var _bubble_at := Vector2.INF
 var _signs := {}
 var _take: Button
 var pad: WalkPad
+## In sunlight a phone's screen is mostly a mirror: everything on it is
+## bigger, solid and outlined (1.36.0).
+var sunlit := false:
+	set(value):
+		sunlit = value
+		if _hint != null:
+			_dress()
 
 
 func _init() -> void:
@@ -76,7 +84,7 @@ func _ready() -> void:
 	column.offset_top = -UiKit.px(16) - insets.z
 	column.offset_bottom = column.offset_top
 	add_child(column)
-	_hint = UiKit.panel(Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.9), 14, Vector2(14, 9))
+	_hint = UiKit.panel(DARK, 14, Vector2(14, 9))
 	_hint.name = "Hint"
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(_hint)
@@ -85,17 +93,18 @@ func _ready() -> void:
 	_hint_text.custom_minimum_size = Vector2(UiKit.px(260), 0)
 	_hint.add_child(_hint_text)
 	_hint.visible = false
-	move = UiKit.chip("Move it", false, 44)
+	move = UiKit.ghost_button("Move it", 44, 15)
 	move.name = "Move"
 	move.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	move.pressed.connect(func() -> void: move_pressed.emit())
 	column.add_child(move)
-	picture = UiKit.chip("It's only a picture", false, 44)
+	picture = UiKit.ghost_button("It's only a picture", 44, 15)
 	picture.name = "Picture"
 	picture.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	picture.pressed.connect(func() -> void: picture_pressed.emit())
 	picture.visible = false
 	column.add_child(picture)
+	_dress()
 
 
 func _sign() -> Button:
@@ -103,6 +112,30 @@ func _sign() -> Button:
 	made.visible = false
 	add_child(made)
 	return made
+
+
+## How strongly everything is drawn, for a room or for the sun.
+func _dress() -> void:
+	_bubble.add_theme_stylebox_override("panel", UiKit.box(Color(1, 1, 1, 1.0 if sunlit else 0.96), 16, UiKit.INK,
+		2.5 if sunlit else 0.0, Vector2(12, 7)))
+	UiKit.set_text_size(_bubble_text, 17 if sunlit else 15)
+	_hint.add_theme_stylebox_override("panel", UiKit.box(Color(DARK, 1.0) if sunlit else DARK, 14, Color.WHITE,
+		2.5 if sunlit else 0.0, Vector2(14, 9)))
+	UiKit.set_text_size(_hint_text, 16 if sunlit else 14)
+	_hint_text.add_theme_color_override("font_color", Color.WHITE if sunlit else UiKit.TEXT)
+	_hint_text.add_theme_font_override("font", UiKit.heavy_font() if sunlit else UiKit.body_font())
+	var signs: Array = _signs.values() + [_take]
+	for made: Button in signs:
+		made.custom_minimum_size.y = UiKit.px(46 if sunlit else 38)
+		UiKit.set_text_size(made, 17 if sunlit else 14)
+		for state: String in ["normal", "hover", "focus", "pressed", "hover_pressed"]:
+			var style := made.get_theme_stylebox(state) as StyleBoxFlat
+			if style == null:
+				continue
+			style = style.duplicate()
+			style.shadow_color = UiKit.INK if sunlit else UiKit.AMBER_EDGE
+			style.shadow_size = int(UiKit.px(3)) if sunlit else 0
+			made.add_theme_stylebox_override(state, style)
 
 
 # --- The line about how to hold it --------------------------------------------------

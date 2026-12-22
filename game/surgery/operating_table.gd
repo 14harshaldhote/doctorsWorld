@@ -141,25 +141,35 @@ func _build() -> void:
 
 
 func _build_table() -> void:
-	LowPoly.put(self, LowPoly.box(Vector3(2.0, 0.08, 0.56), STEEL_DARK), Vector3(0, TABLE_TOP - 0.06, 0))
-	LowPoly.put(self, LowPoly.box(Vector3(1.96, 0.05, 0.52), Color("#2E3A40")), Vector3(0, TABLE_TOP - 0.005, 0))
-	LowPoly.put(self, LowPoly.cylinder(0.12, 0.14, TABLE_TOP - 0.15, 8, STEEL_DARK), Vector3(0, (TABLE_TOP - 0.15) / 2.0 + 0.05, 0))
-	LowPoly.put(self, LowPoly.box(Vector3(0.9, 0.08, 0.5), STEEL_DARK.darkened(0.2)), Vector3(0, 0.04, 0))
-	LowPoly.put(self, LowPoly.shadow_blob(1.2, Vector2(1.0, 0.4)), Vector3.ZERO)
+	var black := Color("#2E3A40")
+	# The top: a frame, a mattress in three parts, and a rail down each side.
+	LowPoly.put(self, LowPoly.box(Vector3(2.0, 0.05, 0.5), STEEL_DARK), Vector3(0, TABLE_TOP - 0.085, 0))
+	for part: Array in [[-0.83, 0.32], [-0.18, 0.94], [0.65, 0.68]]:
+		LowPoly.put(self, LowPoly.box(Vector3(part[1], 0.075, 0.54), black), Vector3(part[0], TABLE_TOP - 0.022, 0))
+	for side: int in [-1, 1]:
+		LowPoly.put(self, LowPoly.box(Vector3(1.9, 0.03, 0.012), STEEL), Vector3(0, TABLE_TOP - 0.085, 0.268 * side))
+	# The column in its two sleeves, on a base with a foot at each corner.
+	LowPoly.put(self, LowPoly.box(Vector3(0.62, 0.05, 0.34), STEEL_DARK.darkened(0.25)), Vector3(0, TABLE_TOP - 0.135, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(0.26, 0.34, 0.24), STEEL), Vector3(0, TABLE_TOP - 0.32, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(0.32, 0.36, 0.3), STEEL_DARK), Vector3(0, 0.3, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(1.02, 0.07, 0.44), STEEL_DARK.darkened(0.2)), Vector3(0.02, 0.085, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(1.04, 0.02, 0.46), TEAL), Vector3(0.02, 0.055, 0))
+	for x: float in [-0.44, 0.48]:
+		for z: float in [-0.19, 0.19]:
+			LowPoly.put(self, LowPoly.cylinder(0.035, 0.045, 0.05, 8, black), Vector3(x, 0.025, z))
+	LowPoly.put(self, LowPoly.shadow_blob(1.24, Vector2(1.0, 0.42)), Vector3.ZERO)
+	LowPoly.put(self, LowPoly.shadow_blob(0.62, Vector2(1.0, 0.5), "Under"), Vector3(0.02, 0.002, 0))
 
 
 ## Rohit under the drapes: a draped body, his head and cap at the far end
 ## behind the screen, and the window of skin.
 func _build_patient() -> void:
 	var body := LowPoly.joint(self, "Patient", Vector3.ZERO)
-	# Legs, then the belly and chest, all under blue drapes that hang over the sides.
-	LowPoly.put(body, LowPoly.box(Vector3(1.0, 0.12, 0.5), BLUE), Vector3(0.52, TABLE_TOP + 0.08, 0))
-	LowPoly.put(body, LowPoly.box(Vector3(0.7, 0.18, 0.56), BLUE), Vector3(-0.2, TABLE_TOP + 0.1, 0))
-	for side: int in [-1, 1]:
-		LowPoly.put(body, LowPoly.box(Vector3(1.9, 0.42, 0.02), BLUE_DARK), Vector3(0.0, TABLE_TOP - 0.1, 0.29 * side))
 	# The drape around the window, with the iodine-stained skin inside.
 	var window := Vector3(SKIN.x * SCALE, 0, SKIN.y * SCALE)
 	var centre := SKIN_ORIGIN + window / 2.0
+	body.add_child(DrapedBody.sheet(TABLE_TOP, Rect2(SKIN_ORIGIN.x, SKIN_ORIGIN.z, window.x, window.z), SKIN_Y - TABLE_TOP - 0.024,
+		[BLUE, BLUE.lerp(BLUE_DARK, 0.55), BLUE.lightened(0.16)]))
 	# Under the skin, which SurgeryPhysics draws (it dents, so this sits a
 	# little lower, out of the way of the deepest dent).
 	LowPoly.put(body, LowPoly.box(Vector3(window.x + 0.02, 0.01, window.z + 0.02), IODINE), Vector3(centre.x, SKIN_Y - 0.013, centre.z))
@@ -168,6 +178,12 @@ func _build_patient() -> void:
 			[Vector3(0.07, 0.03, window.z), Vector3(SKIN_ORIGIN.x - 0.035, SKIN_Y, centre.z)],
 			[Vector3(0.07, 0.03, window.z), Vector3(SKIN_ORIGIN.x + window.x + 0.035, SKIN_Y, centre.z)]]:
 		LowPoly.put(body, LowPoly.box(edge[0], BLUE.lightened(0.06)), edge[1])
+	# A towel clip holds each corner of it.
+	for x: float in [SKIN_ORIGIN.x - 0.04, SKIN_ORIGIN.x + window.x + 0.04]:
+		for z: float in [SKIN_ORIGIN.z - 0.04, SKIN_ORIGIN.z + window.z + 0.04]:
+			LowPoly.put(body, LowPoly.torus(0.008, 0.014, STEEL, 8, 4), Vector3(x, SKIN_Y + 0.017, z))
+			LowPoly.put(body, LowPoly.box(Vector3(0.008, 0.008, 0.05), STEEL), Vector3(x, SKIN_Y + 0.019, z + (0.03 if z > centre.z else -0.03)),
+				Vector3(0, 0.35 if x > centre.x else -0.35, 0))
 	# The anaesthetic screen across his chest, and his head beyond it.
 	var screen := LowPoly.joint(self, "Screen", Vector3(-0.5, TABLE_TOP, 0))
 	LowPoly.put(screen, LowPoly.box(Vector3(0.02, 0.62, 0.9), BLUE.lightened(0.1)), Vector3(0, 0.5, 0))

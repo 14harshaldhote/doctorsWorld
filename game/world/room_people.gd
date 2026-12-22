@@ -6,7 +6,8 @@ extends RefCounted
 ##
 ## They matter for three things. Nothing sharp is held or used while a
 ## person is in the picture; whoever is there is always drawn in front of
-## the theatre; and when they walk into it the operation waits.
+## the theatre; and when they walk into it the operation waits. Somebody at
+## the far end of a park is none of these: they are behind the theatre.
 
 ## How sure the phone has to be.
 const SURE := 0.45
@@ -22,6 +23,10 @@ const PET := 0.32
 const LOW := 0.4
 ## The same somebody, if they are found again this near the same line.
 const SAME := 0.35
+## Further from the phone than this they are passing by, in metres. It is a
+## guess from how large they look, so it leaves room for a wrong one.
+const NEAR := 6.0
+const FURTHEST := 30.0
 ## A picture on the wall is left alone this far round it (radians).
 const PICTURE := 0.2
 ## Standing still this long, it may be a photo or the television.
@@ -55,7 +60,7 @@ func watch(link: TableLink, delta: float, ground: float = -INF) -> void:
 			there.remove_at(index)
 
 
-## True while a real person is in the picture.
+## True while a real person is in the picture, and near.
 func in_picture(link: TableLink) -> bool:
 	return not _shown(link, true).is_empty()
 
@@ -86,7 +91,8 @@ func within(plan: Transform2D, floor_there: Rect2, kind: String) -> Variant:
 ## a photo on the wall, and only the player can tell.
 func may_be_a_picture(link: TableLink) -> bool:
 	for one in there:
-		if one["kind"] == "person" and float(one["still"]) > STILL_FOR and on_screen(link, one["at"], one["half"]).has_area():
+		if one["kind"] == "person" and float(one["still"]) > STILL_FOR and near(link, one) \
+				and on_screen(link, one["at"], one["half"]).has_area():
 			return true
 	return false
 
@@ -97,6 +103,10 @@ func only_pictures(link: TableLink) -> void:
 		if there[index]["kind"] == "person" and on_screen(link, there[index]["at"], there[index]["half"]).has_area():
 			pictures.append(there[index]["at"])
 			there.remove_at(index)
+
+
+static func near(link: TableLink, one: Dictionary) -> bool:
+	return link.pose.origin.distance_to(one["at"]) < NEAR
 
 
 ## Where something of that size in the room is on the screen now, or an
@@ -113,7 +123,7 @@ static func on_screen(link: TableLink, at: Vector3, half: Vector2) -> Rect2:
 func _shown(link: TableLink, only_people: bool) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	for one in there:
-		if only_people and one["kind"] != "person":
+		if (only_people and one["kind"] != "person") or not near(link, one):
 			continue
 		var rect := on_screen(link, one["at"], one["half"])
 		if rect.get_area() > 0.0004:
@@ -141,7 +151,7 @@ func _note(link: TableLink, kind: String, rect: Rect2, ground: float) -> void:
 	var away := (WIDE if kind == "person" else PET) / maxf(size.x, 0.02)
 	if kind == "person" and rect.position.y > 0.02 and rect.end.y < 0.98:
 		away = minf(away, TALL / maxf(size.y, 0.02))
-	away = clampf(away, 0.35, 9.0)
+	away = clampf(away, 0.35, FURTHEST)
 	var way := (from.basis * Vector3(middle.x, middle.y, -1.0))
 	# Nobody is under the floor, however small they look.
 	var over := ground + (LOW if kind == "person" else 0.05)

@@ -3,10 +3,11 @@ extends SceneTree
 ## things, and says two things: how far the table slid over the real floor,
 ## and when the game would have stopped them and why.
 ##
-##   godot --headless --path . -s res://tools/walk_check.gd -- FOLDER [again=N]
+##   godot --headless --path . -s res://tools/walk_check.gd -- FOLDER [again=N] [outside]
 ##
 ## FOLDER holds the walks (docs/DEVELOPMENT.md says how to make them).
 ## again=N plays each walk back and forth N times, for a longer operation.
+## outside plays them as walks outdoors, where the ground has to be flat.
 
 var _walks: PackedStringArray
 var _again := 1
@@ -17,6 +18,8 @@ func _initialize() -> void:
 	for word in OS.get_cmdline_user_args():
 		if word.begins_with("again="):
 			_again = int(word.trim_prefix("again="))
+		elif word == "outside":
+			RoomGuard.outside = true
 		else:
 			folder = word
 	for file in DirAccess.get_files_at(folder):
@@ -52,17 +55,24 @@ func _run() -> void:
 		var said := {}
 		var eye: Variant = null
 		var put := 0.0
+		var waits := {}
 		while walk.next():
 			var delta := maxf(walk.seconds() - was, 0.001)
 			was = walk.seconds()
 			view.tick(delta)
 			if view.looking():
+				view.trusted = false
+				if view.uneven():
+					waits["uneven"] = int(waits.get("uneven", 0)) + 1
+					continue
 				# These people walked round a chair or a bike, right where the
 				# table goes: they say themselves that there is room.
 				view.trust()
 				if view.put_down():
 					put = was
 					first = view.anchor
+				else:
+					waits[view.hint()] = int(waits.get(view.hint(), 0)) + 1
 				continue
 			seconds += delta
 			var at := RoomGuard.standing(walk.pose)
@@ -75,7 +85,11 @@ func _run() -> void:
 				said[view.guard.note] = true
 			if not view.guard.stopped.is_empty():
 				stops[view.guard.stopped] = int(stops.get(view.guard.stopped, 0)) + 1
-				said["STOP " + view.guard.stopped] = true
+				var what := "STOP " + view.guard.stopped
+				if not said.has(what):
+					said[what] = true
+					print("%s stopped (%s) at %.1f s, %.2f m from it, going %s at %.1f m/s, facing %s" % [walk.title, view.guard.stopped,
+						was, view.guard.ahead, view.guard.going().normalized(), view.guard.speed, RoomGuard.facing(walk.pose)])
 				view.guard.carry_on()
 			if walk.floor_really != null and walk.steady:
 				# The bit of real floor the table's foot is drawn on, now and
@@ -94,7 +108,7 @@ func _run() -> void:
 			never += 1
 		var line := "%-18s %4.1f s" % [walk.title, walk.length()]
 		if first == null:
-			line += "  never put down"
+			line += "  never put down: %s" % waits
 		else:
 			line += "  put down at %3.1f s" % put
 			if walk.floor_really != null:
