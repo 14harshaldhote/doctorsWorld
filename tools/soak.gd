@@ -178,7 +178,8 @@ func _play(screen: Node) -> void:
 
 
 ## A few seconds of the day through the real frame loop, as a player would
-## see them: walking about, and on every other day the phone open a while.
+## see them: walking about, on every other day the phone open a while, and on
+## every third the ward on a table.
 func _real_frames(ward: Ward) -> void:
 	for frame in 90:
 		await process_frame
@@ -190,6 +191,15 @@ func _real_frames(ward: Ward) -> void:
 			ward.hud.close_phone()
 		for frame in 10:
 			await process_frame
+	if _main.profile.day % 3 == 0:
+		# The ward as a model, leaning in (1.34.0). Every sixth day it stays
+		# out while the rest of the day is played.
+		ward.tabletop.toggle()
+		ward.tabletop.view.near = TableView.NEAREST
+		for frame in 90:
+			await process_frame
+		if _main.profile.day % 6 != 0 and is_instance_valid(ward) and ward.tabletop.on():
+			ward.tabletop.toggle()
 
 
 func _lobby_talk(lobby: Lobby, id: String) -> void:
