@@ -2,7 +2,8 @@
 
 What can go wrong for a real person playing Doctors World, what the game does
 about it, and what it can't do. Written with 1.35.0, when the operating
-theatre started standing on people's own floors.
+theatre started standing on people's own floors, and again with 1.36.0, when
+it started noticing what else is there and went outdoors.
 
 The guidance followed: Google's advice for AR apps
 ([Keep the user safe](https://developers.google.com/ar/design/user/safety-comfort))
@@ -14,7 +15,12 @@ and Apple's Human Interface Guidelines on augmented reality.
 | --- | --- |
 | Tripping on something on the floor | A card before the camera starts: clear two steps each way, wires, toys, pets, small cousins. It comes up once each time the game is opened, and the camera stays off until it's answered. |
 | Stairs, balconies, water, roads | The same card. The theatre can only be put down within 2.4 metres, not across the room or through a door. More than 3 metres from its middle, the game stops. |
-| Walking into furniture or a person the theatre is drawn over | The real room shows through as soon as the player walks, more the faster they go, and it's all they see when the game stops. |
+| A step or a kerb down | Ground more than 13 cm lower ahead counts as an edge: the game stops before it. |
+| A bed standing in a wall or a sofa | The bed goes only where the phone has seen clear floor, a doctor's width beside it included, and turns or moves over to find it. Amber squares are floor nobody has looked at, coral ones are taken. With no room, the seated version is offered. |
+| Walking into furniture the theatre is drawn over | The real room shows through as soon as the player walks, more the faster they go. Within 1.3 metres of something real it shows through anyway, and a fast enough step towards it (0.55 metres a second) stops the game before they get there. |
+| Walking into a real person | A person is always drawn in front of the theatre, never behind it. If one walks into it, the operation waits. |
+| Pointing something sharp at a real person | Scalpel, scissors and needle go down while there's a person in the picture (within about six metres outdoors). Nothing in the game can be used on a real person: a tap on one does nothing but earn a remark. |
+| Stepping where nobody has looked | A word at the edge of the floor the phone has seen. |
 | Running | Over 1.5 metres a second for a third of a second, the game stops. |
 | Walking backwards | A word after half a metre, a stop after a bit over one. Nothing in the operation needs a step back. |
 | Climbing on something for a better view | Phone higher than 2.05 metres: stop, and no carrying on until it's down. |
@@ -23,11 +29,48 @@ and Apple's Human Interface Guidelines on augmented reality.
 | Hurrying because a clock is running | In a real room every clock in the operation waits while the player is away from the table, and nobody hands the tool over for being slow. |
 | The phone losing its place, so the theatre drifts | The theatre goes away and the operation waits until the phone finds the floor again. |
 | Tired arms, tired eyes, feeling sick | A rest after a quarter of an hour on their feet. Reduce motion takes the head-bob away. |
+| A hot phone, or a flat one | A word when it's warm outdoors or under a tenth full. When it's hot the picture gets lighter to draw, and when it's far too hot the game stops until it has cooled. |
 | A child on their own | The card asks for a grown-up in the room under 13. |
 | Somebody who can't walk about, or has no space | "I'll stay seated": tapping a sign moves the theatre instead of the player. "No camera" gives the drawn theatre. Both are the same operation for the same marks. |
 
-The stops are in `game/world/room_guard.gd`, the words in `story/inside.json`
-under "safety", and the tests in `tests/unit/test_inside.gd`.
+## Outdoors
+
+A phone can't tell that it is outside, so the game asks first: inside,
+outside, seated or no camera.
+
+| What can happen | What the game does |
+| --- | --- |
+| Roads, water, open drains, terrace edges | Its own checklist: if a ball could roll into it, so could you. |
+| A slope, a lawn, a heap of leaves | The ground is looked at for longer, and has to be one flat piece. If it turns out bumpy later, the game says so and offers to move. |
+| Passers-by | Sharp things go down only for people within six metres. Three visits in four minutes, and it suggests somewhere quieter. |
+| Sun on the screen | Bigger, solid signs with an outline, and darker shadows. |
+| Heat | A rest after ten minutes, not fifteen, and a word when the phone is warm. |
+| Being alone in the dark | The checklist, and the same stop for darkness. |
+| Being sent somewhere | Never. Everything is within three metres of the bed, and the game doesn't know where the player is. |
+| Playing in a car, bus or train | The first card says to stay seated. |
+
+The stops are in `game/world/room_guard.gd`, what is known about the room in
+`room_map.gd`, people and animals in `room_people.gd`, the words in
+`story/inside.json` under "safety", and the tests in
+`tests/unit/test_inside.gd` and `tests/unit/test_real_room.gd`.
+
+## Tried on real walks
+
+The numbers above were set on 60 recordings of people walking round a chair
+or a bicycle with an iPhone, seven of them in streets and yards (Google's
+[Objectron](https://github.com/google-research-datasets/Objectron), filmed
+with the same floor finder the game uses). `docs/DEVELOPMENT.md` says how to
+play them again.
+
+- **Does the bed stay where it was put?** Of the 12 filmed walks where the
+  real floor's height can be worked out, the middle one slid 1.5 cm and 11
+  were 4 cm or less. The twelfth was a yard full of leaves (28 cm), which the
+  outdoor rule now turns down until the ground reads as flat.
+- **Do the stops come at the right moment?** 4 of the 50 people who got a bed
+  were stopped: three with something close ahead, one too far away. The real
+  room showed through a sixth of the time.
+- **Does it notice things?** 48 of 51 chairs and bicycles, half of them in about
+  a second.
 
 ## Everything else
 
@@ -35,8 +78,10 @@ under "safety", and the tests in `tests/unit/test_inside.gd`.
   still with Reduce motion on), a car alarm (2) and the monitor's alarm
   (1.7). Three a second is the usual limit.
 - **Privacy.** The camera's picture stays on the phone in one temporary file
-  that is written over and then deleted. The room's light and the phone's
-  movement are used on the spot and never kept.
+  that is written over and then deleted. People and pets are found on the
+  phone itself, as a place in the picture and nothing more: not who they are,
+  how old they are or how they look. The room's shape, its light and the
+  phone's movement are used on the spot and never kept.
 - **Learning the wrong thing.** The Safety page says it's a game and not
   medical training, and gives the emergency number. The acknowledgements
   say to see a real doctor.
@@ -61,8 +106,12 @@ Checked in December 2026. Check them again before each big release.
 
 ## What this can't do
 
-- The game can't see furniture, glass doors, pets or people. It knows where
-  the phone is, how it moves and how bright the room is, and nothing else.
-- The limits above (speed, height, light, distance) were chosen by reasoning
-  and tried on a pretend phone. They haven't been tuned on a real one yet.
-  Whoever tries it first should walk slowly and say what felt wrong.
+- The game works out furniture from what an ordinary phone camera can follow.
+  It misses glass, mirrors, wires, plain white walls, water and open drains,
+  and anything it hasn't been pointed at. It misses some people too, above
+  all from behind, close up or in the dark. The cards say so.
+- It finds cats and dogs. Not cows.
+- The recordings are of people walking round one thing. Nobody has yet
+  played a whole operation on a real phone with these numbers, and none of
+  the recordings is on grass or in rain. Whoever tries it first should walk
+  slowly and say what felt wrong.

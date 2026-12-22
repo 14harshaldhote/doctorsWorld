@@ -646,6 +646,13 @@ much of your life to give it.
 - On an iPhone or iPad the theatre stands on your own floor. Point the
   camera, tap, and walk round it. Lean in and you lean in. Turn round and
   there's the heart monitor. Your sofa is also there. It has not scrubbed.
+- The bed looks for its own space. Not in the wall, not in the sofa, not
+  where nobody has looked. The team and the trolley do the same, which is
+  more than can be said for visiting hours.
+- Drop a tool and it lands on your real floor, bounces, and stays there. Tom
+  hands you a clean one. Tom also counts.
+- It works outdoors. Paving is good, a lawn is not, and everyone on the team
+  has something to say about operating under a tree.
 - Nobody hands an intern anything. Dr. Iyer says what she needs, and you go
   to the trolley and get it. What you're allowed to touch depends on what it
   says on your badge: an intern gets the retractor, the suction and the
@@ -670,8 +677,17 @@ much of your life to give it.
   or up or down a step, and the theatre gets out of the way and waits. So
   does the patient. No clock in the game ever needs you to hurry across a
   real floor.
-- After a quarter of an hour on your feet it tells you to sit down. Listen to
-  it. It is the only thing in this hospital that will ever say that.
+- Walk up to a real cupboard and it shows you the cupboard. Keep walking and
+  it stops you. It has seen what comes into casualty after that.
+- A real person in the picture, and everything sharp goes down. You can't
+  operate on your brother. You can't even point. If somebody wanders into the
+  theatre, the whole operation waits for them to leave, like in a real one.
+  The cat gets a warning.
+- Outside it asks for flat ground, stops you before a kerb, and suggests
+  somewhere quieter if half the street keeps walking through your patient.
+- After a quarter of an hour on your feet it tells you to sit down. Ten
+  minutes in the sun. Listen to it. It is the only thing in this hospital
+  that will ever say that.
 - Settings has a Safety page: your room, your eyes, breaks, what this game
   won't teach you, and who to ring if any of the story is close to home.
   That last part has no jokes in it. The long version of how it all works is

@@ -51,7 +51,7 @@ func _ready() -> void:
 	back.name = "Back"
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	row.add_child(back)
-	move = UiKit.chip("Move it", false, 44)
+	move = UiKit.ghost_button("Move it", 44, 15)
 	move.name = "Move"
 	move.pressed.connect(func() -> void: move_pressed.emit())
 	row.add_child(move)

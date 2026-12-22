@@ -85,10 +85,11 @@ func _own_room(inside: InsideTheatre) -> void:
 		await _run(0.2)
 
 
-## The table from a few steps away, from its foot and close by.
+## The table from a few steps away, from its foot and head, and close by.
 func _round_the_table(inside: InsideTheatre) -> void:
 	var from := {"far": [Vector3(1.5, 1.6, 2.1), Vector3(0.1, 0.7, 0)], "foot": [Vector3(1.9, 1.5, 0.5), Vector3(0, 0.9, 0)],
-		"low": [Vector3(0.6, 1.0, 1.7), Vector3(0.1, 0.7, 0)], "near": [Vector3(0.2, 1.55, 0.85), Vector3(0.2, 1.0, 0.0)]}
+		"low": [Vector3(0.6, 1.0, 1.7), Vector3(0.1, 0.7, 0)], "near": [Vector3(0.2, 1.55, 0.85), Vector3(0.2, 1.0, 0.0)],
+		"head": [Vector3(-1.0, 1.65, 0.75), Vector3(-0.72, 1.0, 0.0)]}
 	for name: String in from:
 		if _link != null:
 			var turned := Basis(Vector3.UP, inside.view.facing)

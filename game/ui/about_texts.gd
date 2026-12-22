@@ -17,12 +17,20 @@ const SAFETY := [
 			+ "balconies, windows, kitchens, water and roads. Put the lights on, and don't do it in socks on tiles.",
 		"Walk slowly and forwards, and look where you're going. Nothing in the theatre needs you to hurry: the " \
 			+ "clocks wait while you walk. The game shows you more of your real room the faster you move, and stops if " \
-			+ "you go too fast, backwards, too far, or up or down a step.",
-		"It can't see your furniture, your cat or your little brother. Those are your job.",
+			+ "you go too fast, backwards, too far, too close to something, or towards a step down.",
+		"It notices most furniture, people, cats and dogs. It misses glass, wires, water, plain white walls and " \
+			+ "anything you haven't pointed it at. Those are still your job, and so is your little brother.",
+		"Scalpels, scissors and needles go down when a real person is in the picture. They're for the patient, who " \
+			+ "is made up. Your friends aren't.",
 		"If you're under 13, have a grown-up in the room. If walking about isn't for you, or there's no space, stay " \
 			+ "seated: tap a sign and the theatre comes to you. It's the same operation, for the same marks."]],
+	["Outdoors", [
+		"Tell the game you're outside, so it can be stricter. Pick flat, hard ground in the shade: paving or " \
+			+ "concrete, not a lawn. Keep well away from roads, water, open drains, steps and terrace edges.",
+		"Don't play alone in the dark, and don't hold a phone up at strangers. Take somebody along who isn't looking " \
+			+ "at a screen. The game never sends you anywhere: everything is within three steps of the bed."]],
 	["Eyes, arms and breaks", [
-		"The theatre asks you to rest after a quarter of an hour on your feet. Sit down when it does, or before. If " \
+		"The theatre asks you to rest after a quarter of an hour on your feet, or ten minutes outdoors. Sit down when it does, or before. If " \
 			+ "you feel sick, dizzy or tired, stop, and come back tomorrow. The hospital will still be short-staffed.",
 		"The phone can get warm with the camera on. If it does, give it a rest too.",
 		"Settings has Reduce motion, for anyone who feels ill when the picture moves, and bigger text for tired eyes. " \
@@ -68,7 +76,9 @@ const PRIVACY := [
 			+ "stands on a drawn desk and the theatre brings its own walls instead.",
 		"While either is out, your device's own table and floor finder (Apple's ARKit) works out where the table or " \
 			+ "the floor is and how you're holding your device, and the game draws over the camera's picture. The " \
-			+ "theatre also uses that, and how bright the room is, to stop you before you walk into something. Each " \
+			+ "theatre also uses that, how bright the room is, and your device's own finder of people, cats and dogs " \
+			+ "(Apple's Vision), to stop you before you walk into something and to keep sharp things away from real " \
+			+ "people. It only learns that somebody is there and where in the picture, not who. Each " \
 			+ "picture is written over the last one in a temporary file, which is deleted when you put the ward away " \
 			+ "or step out of the theatre. No picture is ever kept, and none leaves your device."]],
 	["Reminders", [

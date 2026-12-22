@@ -18,7 +18,7 @@ Every voice you hear was recorded for the game and comes inside it. If a line ha
 
 The camera is used for two things, and only when you ask for them: putting Ward 4 on your own table, and standing the operating theatre on your own floor. Your device asks you first. If you say no, the ward stands on a drawn desk and the theatre brings its own walls instead.
 
-While either is out, your device's own table and floor finder (Apple's ARKit) works out where the table or the floor is and how you're holding your device, and the game draws over the camera's picture. The theatre also uses that, and how bright the room is, to stop you before you walk into something. Each picture is written over the last one in a temporary file, which is deleted when you put the ward away or step out of the theatre. No picture is ever kept, and none leaves your device.
+While either is out, your device's own table and floor finder (Apple's ARKit) works out where the table or the floor is and how you're holding your device, and the game draws over the camera's picture. The theatre also uses that, how bright the room is, and your device's own finder of people, cats and dogs (Apple's Vision), to stop you before you walk into something and to keep sharp things away from real people. It only learns that somebody is there and where in the picture, not who. Each picture is written over the last one in a temporary file, which is deleted when you put the ward away or step out of the theatre. No picture is ever kept, and none leaves your device.
 
 ## Reminders
 

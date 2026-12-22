@@ -135,7 +135,7 @@ func _build_step() -> void:
 	_step.name = "StepIn"
 	_step.pressed.connect(toggle_inside)
 	if practice:
-		var out := UiKit.chip("Leave", false, 40)
+		var out := UiKit.ghost_button("Leave", 40, 15)
 		out.name = "LeavePractice"
 		out.toggle_mode = false
 		out.pressed.connect(func() -> void: leave_pressed.emit())

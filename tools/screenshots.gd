@@ -688,13 +688,15 @@ func _daily_shots() -> void:
 
 
 ## The operating theatre from the doctor's own eyes: at the table, at Tom's
-## trolley, and the card about the player's own room.
+## trolley, the first card about where they are, and on a pretend street.
 func _inside_shots() -> void:
-	for name_of: String in ["162e-inside-table", "162f-inside-trolley", "162g-your-room"]:
+	for name_of: String in ["162e-inside-table", "162f-inside-trolley", "162g-your-room", "162h-outdoors"]:
 		if not _wanted(name_of):
 			continue
-		if name_of == "162g-your-room":
-			TableView.link_override = FakeTableLink.new()
+		var phone := FakeTableLink.new()
+		if name_of in ["162g-your-room", "162h-outdoors"]:
+			phone.flat = Rect2(-4, -4, 8, 8)
+			TableView.link_override = phone
 			RoomGuard.agreed = false
 		var theatre := PracticeTheatre.new(sample_profile())
 		theatre.next_seed = 3
@@ -714,9 +716,23 @@ func _inside_shots() -> void:
 				view.inside._on_sign("trolley")
 				for frame in 60:
 					theatre.update(0.05)
+			if name_of == "162h-outdoors":
+				var inside := (theatre.view as OperationView).inside
+				inside.card.button("outside").pressed.emit()
+				inside.card.button("clear").pressed.emit()
+				phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
+				for frame in 90:
+					phone.take(false)
+					theatre.update(0.05)
+				inside.view.put_down()
+				var turned := Basis(Vector3.UP, inside.view.facing)
+				phone.hold_at(inside.view.anchor + turned * Vector3(1.4, 1.6, 2.0), inside.view.anchor + turned * Vector3(0.1, 0.7, 0), true)
+				for frame in 10:
+					theatre.update(0.05)
 			await process_frame
 			theatre.update(0.0))
 		TableView.link_override = null
+		RoomGuard.outside = false
 
 
 ## The cold open before convocation, the head-injury case in play, the

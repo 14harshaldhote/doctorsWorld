@@ -1844,9 +1844,49 @@ worsens while the doctor is away from the table; and `role()`).
 Anything new in it has to work drawn and on a real floor, and never need the
 player to step back or hurry.
 
-Checks: `tests/unit/test_inside.gd`, the `inside` part of `device_audit.gd`,
-`tools/inside_look.gd` (pictures, drawn or `room`, and `safety` for the
-cards) and `profile.gd -- operation,inside,room`: about 0.9 ms a frame of the
+### What it knows about the room (1.36.0)
+
+An ordinary iPhone gives level and upright outlines, loose points with
+numbers, light, tracking, heat and battery (ARKit), and where people, cats
+and dogs are in the picture (Vision). Nothing here needs a depth sensor or a
+newer phone, so every phone plays the same game. All of it comes through
+`TableLink` with each picture; `addons/dw_table/table_ios.cpp` writes it.
+
+- **`RoomAnchor`** keeps the bed still: it waits until the measured floor
+  holds, then settles with it along the line it is looked at.
+- **`RoomMap`** keeps 10 cm squares: floor, a thing, ground that is lower, or
+  not seen. `settle()` picks the floor when the phone has several (a shiny
+  one has its reflection as well), `is_uneven()` is for outdoors.
+- **`FloorFit`** looks for a place for the bed and a strip beside it a few
+  tries at a time; **`FloorPlan`** draws the squares.
+- **`InsidePlaces`** stands the team and the trolley on clear floor.
+- **`RoomPeople`** turns what Vision found into people and animals with a
+  place on the floor, and which of them are near.
+- **`DroppedTool`** (`game/physics/dropped_tool.gd`) falls onto that floor.
+
+### Trying it on real walks
+
+`tools/walk_check.gd` plays real walks through all this and says how far the
+bed slid and when the game would have stopped people. `tools/room_check.gd`
+says which things were noticed, and how soon. Both take a folder of walks:
+
+    godot --headless --path . -s res://tools/walk_check.gd -- FOLDER [outside]
+    godot --headless --path . -s res://tools/room_check.gd -- FOLDER
+
+The walks are recordings from Google's Objectron set (`geometry.pbdata` in
+its chair and bike folders, under the Computational Use of Data Agreement).
+They aren't in this repository. Each needs two files, `NAME.json` (how the
+phone moved, its tracking, its light and the level planes in every frame) and
+`NAME.room` (the outlines and points every few frames); `tools/real_walk.gd`
+reads them and shows what goes where. "floor" is the real floor's height
+where it could be worked out from the film alone, and null elsewhere.
+
+`tests/ios/table_bridge_test.mm` runs the iPhone part on a Mac: the numbers
+it writes, and Vision's finder on real photos.
+
+Checks: `tests/unit/test_inside.gd` and `test_real_room.gd`, the `inside` part of `device_audit.gd`,
+`tools/inside_look.gd` (pictures, drawn or `room`, `outside`, `table` for
+the table from every side, and `safety` for the cards) and `profile.gd -- operation,inside,room`: about 0.9 ms a frame of the
 game's own code in a real room, 0.3 for the usual view.
 
 ## Performance

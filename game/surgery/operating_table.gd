@@ -188,12 +188,39 @@ func _build_patient() -> void:
 	var screen := LowPoly.joint(self, "Screen", Vector3(-0.5, TABLE_TOP, 0))
 	LowPoly.put(screen, LowPoly.box(Vector3(0.02, 0.62, 0.9), BLUE.lightened(0.1)), Vector3(0, 0.5, 0))
 	LowPoly.put(screen, LowPoly.cylinder(0.012, 0.012, 0.95, 6, STEEL), Vector3(0, 0.82, 0), Vector3(PI / 2, 0, 0))
-	LowPoly.put(body, LowPoly.box(Vector3(0.26, 0.06, 0.34), WHITE), Vector3(-0.8, TABLE_TOP + 0.04, 0))
-	LowPoly.put(body, LowPoly.sphere(0.1, SKIN_TONE, 8, 6), Vector3(-0.78, TABLE_TOP + 0.15, 0))
-	LowPoly.put(body, LowPoly.sphere(0.104, Color("#7DA7D6"), 8, 5, true), Vector3(-0.8, TABLE_TOP + 0.16, 0), Vector3(0, 0, PI / 2 + 0.3))
-	# A breathing tube to the machine.
-	LowPoly.put(body, LowPoly.cylinder(0.012, 0.012, 0.5, 6, Color("#BFD8E6")), Vector3(-0.98, TABLE_TOP + 0.2, -0.05),
-		Vector3(0, 0, PI / 2 - 0.4))
+	_build_head(body)
+
+
+## His head on its pillow, asleep, for whoever walks round the screen: a cap,
+## eyes taped shut, and Dr. Khan's mask with its tube to the machine. He
+## lies on his back, so his face is up and his feet are at +x.
+func _build_head(body: Node3D) -> void:
+	var gown := Color("#CFE0EA")
+	LowPoly.put(body, LowPoly.sphere(0.2, gown, 10, 6), Vector3(-0.57, TABLE_TOP + 0.075, 0), Vector3.ZERO, Vector3(0.62, 0.52, 1.02))
+	LowPoly.put(body, LowPoly.cylinder(0.052, 0.062, 0.14, 8, SKIN_TONE.darkened(0.06)), Vector3(-0.69, TABLE_TOP + 0.125, 0),
+		Vector3(0, 0, PI / 2 - 0.12))
+	LowPoly.put(body, LowPoly.box(Vector3(0.3, 0.05, 0.42), WHITE), Vector3(-0.835, TABLE_TOP + 0.04, 0))
+	LowPoly.put(body, LowPoly.box(Vector3(0.24, 0.02, 0.35), WHITE.darkened(0.05)), Vector3(-0.835, TABLE_TOP + 0.07, 0))
+	var head := LowPoly.joint(body, "Head", Vector3(-0.83, TABLE_TOP + 0.185, 0))
+	LowPoly.put(head, LowPoly.sphere(0.12, SKIN_TONE, 10, 7), Vector3.ZERO, Vector3.ZERO, Vector3(1.1, 0.98, 0.92))
+	LowPoly.put(head, LowPoly.sphere(0.128, Color("#7DA7D6"), 10, 6, true), Vector3(-0.028, 0.0, 0), Vector3(0, 0, PI / 2 + 0.16),
+		Vector3(0.98, 0.95, 0.96))
+	for side: int in [-1, 1]:
+		LowPoly.put(head, LowPoly.sphere(0.024, SKIN_TONE.darkened(0.08), 6, 4), Vector3(0.012, -0.004, 0.11 * side), Vector3.ZERO, Vector3(1.2, 1.0, 0.5))
+		LowPoly.put(head, LowPoly.box(Vector3(0.007, 0.004, 0.036), Color("#2B1B14")), Vector3(0.004, 0.115, 0.042 * side), Vector3(0.28 * side, 0, 0))
+		LowPoly.put(head, LowPoly.box(Vector3(0.03, 0.004, 0.05), Color("#F2F0E6")), Vector3(0.03, 0.113, 0.044 * side), Vector3(0.36 * side, 0, -0.2))
+	LowPoly.put(head, LowPoly.box(Vector3(0.036, 0.026, 0.024), SKIN_TONE.darkened(0.05)), Vector3(0.044, 0.118, 0), Vector3(0, 0, -0.3))
+	# The mask and its tube.
+	var mask := Color("#BFD8E6")
+	LowPoly.put(head, LowPoly.cylinder(0.026, 0.05, 0.05, 8, mask), Vector3(0.078, 0.112, 0), Vector3(0, 0, -0.55), Vector3(1.0, 1.0, 0.86))
+	LowPoly.put(head, LowPoly.torus(0.04, 0.054, mask.darkened(0.25), 10, 4), Vector3(0.066, 0.092, 0), Vector3(0, 0, -0.55), Vector3(1.0, 1.0, 0.86))
+	var bends := [Vector3(0.09, 0.134, 0), Vector3(0.1, 0.2, -0.02), Vector3(0.03, 0.235, -0.09), Vector3(-0.1, 0.16, -0.2),
+		Vector3(-0.25, 0.05, -0.32)]
+	for index in bends.size() - 1:
+		var along := (bends[index + 1] as Vector3) - (bends[index] as Vector3)
+		var piece := LowPoly.cylinder(0.013, 0.013, along.length() + 0.012, 6, mask)
+		LowPoly.put(head, piece, (bends[index] as Vector3) + along / 2.0)
+		piece.basis = Basis(Quaternion(Vector3.UP, along.normalized()))
 
 
 ## Dr. Khan's anaesthetic machine and the monitor on its arm.

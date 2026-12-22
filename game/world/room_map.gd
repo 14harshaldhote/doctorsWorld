@@ -31,6 +31,9 @@ const LOWEST := 4.0
 ## A shiny floor has a second one in it, upside down and lower: a lower thing
 ## with this much of it under the floor is that, and not a step.
 const REFLECTED := 0.12
+## Pictures from one look at the whole room to the next: a room doesn't
+## change faster than that, and the phone has a theatre to draw.
+const REST := 6
 ## Only what is this near the phone is noted, in squares.
 const REACH := 50
 ## Two level things under the same place, this far apart and no further, are
@@ -64,6 +67,7 @@ var _count := {}
 var _where := {}
 var _order := PackedInt64Array()
 var _looks := -1
+var _rest := 0
 var _trod := {}
 var _trod_last := Vector2i(1 << 20, 0)
 # What is still to be worked through.
@@ -89,9 +93,11 @@ func learn(link: TableLink, height: float) -> void:
 		floor_at = height
 		_recount()
 	if _flats.is_empty() and _points.is_empty():
-		if link.looks == _looks:
+		_rest -= 1
+		if link.looks == _looks or _rest > 0:
 			return
 		_looks = link.looks
+		_rest = REST
 		_points = link.points
 		_numbers = link.point_numbers
 		_from = 0
