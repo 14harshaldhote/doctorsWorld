@@ -94,7 +94,7 @@ how you know you're winning.
 **On a Mac.** Every change to the game builds a fresh Mac app. Open the
 [latest successful build](../../actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess),
 scroll to the bottom and download **DoctorsWorld-mac** (you need to be signed
-in to GitHub, and it's about 200 MB, most of it people talking). Then:
+in to GitHub, and it's about 400 MB, most of it people talking). Then:
 
 1. Unzip it, then unzip what comes out (GitHub zips the zip, as a treat), and
    drag **Doctors World.app** into Applications.
