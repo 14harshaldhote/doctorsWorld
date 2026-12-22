@@ -561,6 +561,25 @@ much of your life to give it.
 - Invitations arrive in the afternoon. Not turning up is an answer, and
   people take it as one.
 
+### Hands that learn
+
+- Codes stop being the same code. A family watching from the doorway. A
+  three-year-old, with smaller hands and a different count. A signed form
+  that says stop, which is the hardest instruction in the building. And one
+  morning, someone you know.
+- Drills come from your own week. Get a plan wrong on Tuesday and Dr. Iyer
+  brings the case back on Sunday, step by step, in a tone you'll remember.
+  Zoya asks you to teach her six things. The plastic patient in the skills
+  lab is never quite where you left it.
+- The trolley run changes by the day: in the dark, through a strike, through
+  a crowd, at night. Varun's weekly time is pinned in the group chat.
+- Casualty shows instead of telling: a patient going downhill slumps, the
+  alarm goes, a nurse waves. Get three right calls in a row and Priya
+  notices.
+- Small replies. When someone talks too long, you can nod along, glance at
+  the clock or raise an eyebrow. They notice. They answer. They remember.
+- A quick-talk setting for people who read faster than doctors speak.
+
 ### Things that fall over
 
 - Code blue. From Day 6, somebody in casualty stops breathing while you're
