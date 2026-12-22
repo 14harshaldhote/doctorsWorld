@@ -83,6 +83,13 @@ const HEARD_KEEP := 400
 ## snapshot: a day that starts over hears its own lines again anyway, since
 ## only lines from earlier days are skipped.
 var said := {}
+## The names casualty's strangers have had, by a short key, and the day each
+## was last used, so nobody new walks in as somebody met before (ShiftSim).
+## Not in the morning snapshot, like said: a day that starts over only minds
+## the names of earlier days.
+var names := {}
+## The most names kept (the oldest go first): about nine months of strangers.
+const NAMES_KEEP := 3000
 
 const DAY_START := 7 * 60
 ## The words of the sample name, which old versions put in the name box.
@@ -252,6 +259,7 @@ func to_dict() -> Dictionary:
 		"diary": diary.duplicate(true),
 		"heard": heard.duplicate(true),
 		"said": said.duplicate(),
+		"names": names.duplicate(),
 	}
 
 
@@ -322,6 +330,7 @@ static func from_dict(data: Variant) -> PlayerProfile:
 	profile.diary = Diary.clean(data.get("diary"))
 	profile.heard = clean_heard(data.get("heard"))
 	profile.said = clean_said(data.get("said"))
+	profile.names = clean_names(data.get("names"))
 	return profile
 
 
@@ -339,6 +348,15 @@ static func clean_said(data: Variant) -> Dictionary:
 
 
 const SAID_KEY_SIZE := 12
+
+
+## Saved names read safely: the newest NAMES_KEEP of them.
+static func clean_names(data: Variant) -> Dictionary:
+	var clean := clean_said(data)
+	var keys := clean.keys()
+	for index in maxi(keys.size() - NAMES_KEEP, 0):
+		clean.erase(keys[index])
+	return clean
 
 
 ## A line's key in said: its words only, so the same words from anyone

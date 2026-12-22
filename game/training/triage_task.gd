@@ -268,10 +268,6 @@ func tag(which: String) -> void:
 	_say(fill_who(str(said.get(which, "Tagged.")), str(entry.get("short", "them"))))
 
 
-func all_tagged() -> bool:
-	return tags.size() >= casualties.size()
-
-
 ## How a tag sits against the truth: "right", "guessed", "over", "under",
 ## "black" (written off but could live) or "untagged".
 func verdict(casualty_id: String) -> String:

@@ -80,9 +80,10 @@ static func goals(profile: PlayerProfile) -> Array:
 				"done": false})
 	elif profile.day >= DayHooks.LAST_STORY_DAY:
 		var report := ChiefDays.days_to_report(profile.day)
-		found.append({"text": "Board report today" if report == 0 else "Board report in %d days" % report, "done": false})
+		found.append({"text": "Board report %s" % ("today" if report == 0 else ("tomorrow" if report == 1 else "in %d days" % report)), "done": false})
 		var milestone := ChiefDays.next_milestone(profile.day)
-		found.append({"text": "Day %d is a milestone (%d days away)" % [milestone, milestone - profile.day], "done": false})
+		found.append({"text": "Day %d is a milestone (%s)" % [milestone,
+			"tomorrow" if milestone - profile.day == 1 else "%d days away" % (milestone - profile.day)], "done": false})
 	var best := profile.count("op_streak_best")
 	if best > 0:
 		found.append({"text": "Best run: %d operations won in a row. Beat it." % best, "done": false})

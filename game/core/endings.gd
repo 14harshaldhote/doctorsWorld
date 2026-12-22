@@ -120,18 +120,17 @@ static func _from_record(profile: PlayerProfile) -> Array[String]:
 	var found: Array[String] = []
 	var codes := profile.count("codes_saved")
 	if codes > 0:
-		found.append(_fill(words, "codes", {"codes": codes}))
+		found.append(_fill(words, "codes" if codes > 1 else "codes_one", {"codes": codes}))
 	var seen := profile.count("casualty_seen")
 	if seen > 0:
 		found.append(_fill(words, "casualty", {"seen": seen, "right": profile.count("casualty_right")}))
 	var mine := profile.wall.filter(func(entry: Dictionary) -> bool: return str(entry.get("fault", "")) == "you")
-	if profile.wall.is_empty():
+	if mine.is_empty():
 		found.append(_fill(words, "wall_none", {}))
 	elif mine.size() == 1:
 		found.append(_fill(words, "wall_one", {"name": str(mine[0].get("full", ""))}))
 	else:
-		var named: Dictionary = mine[0] if not mine.is_empty() else profile.wall[0]
-		found.append(_fill(words, "wall_many", {"deaths": profile.wall.size(), "name": str(named.get("full", ""))}))
+		found.append(_fill(words, "wall_many", {"deaths": profile.wall.size(), "name": str(mine[0].get("full", ""))}))
 	var nick := Nickname.current(profile)
 	if not nick.is_empty():
 		found.append(_fill(words, "nick", {"nick": nick}))
@@ -143,8 +142,18 @@ static func _from_record(profile: PlayerProfile) -> Array[String]:
 		found.append(_fill(words, "trusted", {"person": short_name(best)}))
 	var won := profile.count("rival_won")
 	var lost := profile.count("rival_lost")
-	if won + lost > 0:
+	if won != lost:
 		found.append(_fill(words, "varun_won" if lost > won else "varun_lost", {}))
+	# One small thing only this career did, and what was said at the door.
+	var odd: Dictionary = words.get("odd", {})
+	for counter: String in odd:
+		if profile.count(counter) > 0:
+			found.append(str(odd[counter]))
+			break
+	var answers: Dictionary = words.get("answers", {})
+	for flag: String in answers:
+		if profile.has_flag(flag):
+			found.append(str(answers[flag]))
 	return found
 
 

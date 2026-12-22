@@ -241,10 +241,6 @@ func cubicle_tag_point(cubicle: int) -> Vector3:
 	return world(trolleys[cubicle].at(Vector3(0, 1.75, 0.2)))
 
 
-func seat_point(seat: int) -> Vector3:
-	return world(SEATS[seat])
-
-
 func door_tag_point() -> Vector3:
 	return world(DOOR + Vector3(0.45, 2.1, 0))
 

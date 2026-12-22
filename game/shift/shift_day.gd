@@ -70,6 +70,7 @@ static func make(profile: PlayerProfile, day: int, start_minute: int) -> ShiftSi
 	sim.day = day
 	sim.hospital = hospital_seed(profile)
 	sim.past = past(profile, day)
+	sim.names = names_used(profile)
 	if day == FIRST_DAY:
 		sim.first_arrivals = FIRST_ARRIVALS.duplicate(true)
 	sim.director = Director.new(seed_for(profile, day))
@@ -82,6 +83,17 @@ static func make(profile: PlayerProfile, day: int, start_minute: int) -> ShiftSi
 	sim.special = Codes.special(profile, day)
 	sim.plan_fates()
 	return sim
+
+
+## The names strangers have had in this career (the profile's own list, so
+## the day's new ones are kept). People on the wall and in the records are
+## on it too: a career from before 1.33.0 starts with those.
+static func names_used(profile: PlayerProfile) -> Dictionary:
+	for entry: Dictionary in profile.wall + profile.patients:
+		var key := ShiftSim.name_key(str(entry.get("full", "")))
+		if not profile.names.has(key):
+			profile.names[key] = int(entry.get("day", 0))
+	return profile.names
 
 
 static func end_minute(night: bool) -> int:

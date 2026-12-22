@@ -96,8 +96,3 @@ func _show() -> void:
 		return
 	_who.text = ", ".join(names) if not names.is_empty() else "Home"
 	_time.text = "%02d:%02d" % [int(seconds) / 60, int(seconds) % 60]
-
-
-## What the bar says, for tests.
-func bar_text() -> String:
-	return "%s %s" % [_who.text, _time.text] if _who != null else ""

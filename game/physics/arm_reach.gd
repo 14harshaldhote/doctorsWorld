@@ -76,11 +76,6 @@ func let_go() -> void:
 		hold = maxf(time - rise, 0.0)
 
 
-## Whether the hand is on its way back (or back).
-func going_back() -> bool:
-	return hold >= 0.0 and time >= rise + hold
-
-
 ## How far out the hand is, 0 to 1.
 func share() -> float:
 	if time < rise:

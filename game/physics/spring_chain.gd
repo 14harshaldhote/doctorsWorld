@@ -55,11 +55,6 @@ func reset() -> void:
 			link.node.rotation = link.rest
 
 
-## Forgets joints that are gone (the character was rebuilt).
-func prune() -> void:
-	links = links.filter(func(link: Link) -> bool: return is_instance_valid(link.node))
-
-
 ## One step. accel: how the body's motion changes (world, m/s²); speed:
 ## how fast it walks (m/s), for the drag.
 func step(delta: float, accel: Vector3, speed: float) -> void:

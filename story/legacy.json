@@ -75,6 +75,18 @@
 		"nick": "Ward 4 called you {nick}. Never to your face. Always to your face.",
 		"trusted": "{person} trusted you most, in the end. {person} never said so. {person} didn't have to.",
 		"varun_won": "Varun won more months than you. He has them framed.",
-		"varun_lost": "You beat Varun more months than not. He says it was the parking. It was not the parking."
+		"varun_lost": "You beat Varun more months than not. He says it was the parking. It was not the parking.",
+		"codes_one": "One heart started again on your watch. You were there when it did. So, thanks to you, was its owner.",
+		"answers": {
+			"door_argued": "You argued to the last line. Mrs. Rajan let you finish. It's the only page of the minutes anybody has read twice.",
+			"door_accepted": "You told the board you'd have shown you the door too. It's the shortest entry in the minutes, and the only honest one.",
+			"door_patients": "Your last question as Chief was about Monday's patients. Dr. Iyer saw them all. She sent you the list afterwards, with ticks."
+		},
+		"odd": {
+			"codes_allowed": "Once, you let a heart stop because she'd asked you to. You stood there with your hands still. Nobody teaches that one.",
+			"grab_saves": "A wet floor tried to take you down in front of the whole ward. You caught a rail and called it stretching.",
+			"faints_sat": "You learnt to sit down before the floor made the decision for you. Dr. Iyer calls that judgement. Tom calls it a tea break.",
+			"monsoon_slips": "The monsoon got your feet at least once, right beside the wet floor sign. The sign was very clear. You were very late."
+		}
 	}
 }

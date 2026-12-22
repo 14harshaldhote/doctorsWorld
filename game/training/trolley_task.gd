@@ -320,15 +320,6 @@ func is_wet() -> bool:
 	return false
 
 
-## The trolley's touching circles, in the corridor.
-func body_points() -> Array[Vector2]:
-	var points: Array[Vector2] = []
-	var forward := Vector2(sin(heading), cos(heading))
-	for along: float in BODY:
-		points.append(at + forward * along)
-	return points
-
-
 # --- The corridor ------------------------------------------------------------------
 
 ## Puts the day's people and things along the corridor. hard: 0 (a quiet

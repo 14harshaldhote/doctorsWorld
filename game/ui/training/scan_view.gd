@@ -99,11 +99,6 @@ func answer_button(answer_id: String) -> Button:
 	return _answer_buttons.get(answer_id)
 
 
-## The film's object, in screen pixels (for taps from tests and the robot).
-func object_on_screen() -> Vector2:
-	return film.global_position + film.object_centre()
-
-
 func _tick(_delta: float) -> void:
 	_sync()
 

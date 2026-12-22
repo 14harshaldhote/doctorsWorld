@@ -280,15 +280,3 @@ func _hide_controls() -> void:
 
 func _side_card() -> Control:
 	return _card
-
-
-func casualty_button(casualty_id: String) -> Button:
-	return _rows.get(casualty_id)
-
-
-func check_button(what: String) -> Button:
-	return _checks.get(what)
-
-
-func tag_button(which: String) -> Button:
-	return _tags.get(which)

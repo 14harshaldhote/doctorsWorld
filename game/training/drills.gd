@@ -37,11 +37,6 @@ static func before_day(day: int) -> String:
 	return str(ORDER[(day - FIRST_BEFORE) % ORDER.size()])
 
 
-## True when a drill waits between the end of one day and the next.
-static func due_before(day: int) -> bool:
-	return not before_day(day).is_empty()
-
-
 ## How many times the station has come round by this drill (Day 2's own
 ## training counts as the first visit).
 static func visit(day: int) -> int:

@@ -778,13 +778,6 @@ func set_bubble(id: String, text: String, at: Vector2, shown: bool) -> void:
 		and not _covered(Rect2(bubble.position, bubble.size))
 
 
-func bubble_text(id: String) -> String:
-	var bubble: PanelContainer = _bubbles.get(id)
-	if bubble == null or not bubble.visible:
-		return ""
-	return (bubble.get_node("Text") as Label).text
-
-
 func _on_screen(at: Vector2) -> bool:
 	return Rect2(Vector2.ZERO, size).grow(-UiKit.px(4)).has_point(at)
 

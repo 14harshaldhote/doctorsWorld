@@ -187,6 +187,36 @@ func test_the_same_day_brings_the_same_people_whatever_you_do() -> void:
 		expect_equal(_arrived(ShiftBot.play(again, EIGHT + 6 * 60)), busy_arrived, "seed %d: a replay is identical" % seed_value)
 
 
+func test_no_stranger_ever_has_a_name_somebody_else_had() -> void:
+	var doctor := PlayerProfile.new()
+	doctor.set_count("hospital_seed", 4242)
+	doctor.wall = [{"full": "Ramesh Kale", "age": 61, "day": 3, "what": "Sepsis", "fault": "you"}]
+	var had := {"Ramesh Kale": 3}
+	var strangers := 0
+	for day in range(ShiftDay.FIRST_DAY, 100):
+		doctor.day = day
+		var sim := ShiftDay.make(doctor, day, EIGHT)
+		sim.advance_to(EIGHT_PM)
+		for patient in sim.patients:
+			if not patient.known_id.is_empty():
+				continue
+			strangers += 1
+			var full := patient.full_name()
+			if had.has(full):
+				expect(false, "Day %d: %s was here on Day %d" % [day, full, had[full]])
+			had[full] = day
+		if day == 60:
+			# The day started again (the game was closed): the same people.
+			var again := ShiftDay.make(doctor, day, EIGHT)
+			again.advance_to(EIGHT_PM)
+			expect_equal(again.patients.map(func(each: ShiftPatient) -> String: return each.full_name()),
+				sim.patients.map(func(each: ShiftPatient) -> String: return each.full_name()), "Day 60 again: the same names")
+			# And a save in between changes nothing.
+			doctor = PlayerProfile.from_dict(JSON.parse_string(JSON.stringify(doctor.to_dict())))
+	expect(strangers > 700, "a hundred busy days (%d strangers)" % strangers)
+	expect(doctor.names.size() >= strangers, "every name is kept in the save")
+
+
 func test_casualty_is_as_busy_as_the_hour() -> void:
 	var total := 0
 	var expected := 0.0

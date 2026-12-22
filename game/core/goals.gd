@@ -289,7 +289,7 @@ static func line(profile: PlayerProfile) -> String:
 	var need := int(entry.get("need", 1))
 	var got := progress(profile, id)
 	var left := month_end(profile.day) - profile.day
-	var tail := " · last day" if left == 0 else " · %d days left" % left
+	var tail := " · last day" if left == 0 else (" · 1 day left" if left == 1 else " · %d days left" % left)
 	match id:
 		"quiet_week":
 			return "Goal: nobody lost · best run %d of %d days%s" % [mini(got, need), need, tail]

@@ -331,6 +331,25 @@ func test_the_office_leaks_until_the_intercom_is_found() -> void:
 		expect(Stakes.leak(doctor, day).is_empty(), "Day %d: the intercom is fixed" % day)
 
 
+## Varun has a word the morning after, about what the doctor chose: one
+## text for each story, whichever answer it was.
+func test_varun_answers_every_answer() -> void:
+	var choices := {"stakes_transfer": ["fx_called", "fx_noted", "fx_posted"],
+		"stakes_varun_call": ["vc_owned", "vc_blamed", "vc_thanked", "vc_sundays"]}
+	var heard := {}
+	for talk: String in choices:
+		for flag: String in choices[talk]:
+			var doctor := _doctor(50)
+			doctor.set_count(Stakes.DONE[talk], 50)
+			doctor.set_flag(flag)
+			if flag == "vc_sundays":
+				doctor.set_flag("vc_owned")
+			var texts := Stakes.items(doctor, 1, 60)
+			expect_equal(texts.size(), 1, "%s: one text" % flag)
+			heard[JSON.stringify(texts)] = true
+	expect_equal(heard.size(), 7, "all different")
+
+
 # --- The hospital opens up ----------------------------------------------------------
 
 func test_the_hospital_opens_up_as_you_rise() -> void:

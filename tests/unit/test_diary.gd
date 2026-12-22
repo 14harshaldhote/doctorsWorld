@@ -136,6 +136,60 @@ func test_a_day_played_over_starts_its_record_again() -> void:
 	expect_equal(doctor.record.size(), 0, "the morning snapshot holds the record too")
 
 
+## Answers remembered another way than by name: a story that ends on its
+## other answer's line, a payoff days later, or a pattern in the code.
+const ECHOED := ["echo_", "papers_", "nc_", "ending_"]
+## Saying goodbye to Varun without a word about his Sundays: nothing to say.
+const NOTHING_TO_SAY := ["vc_left_it"]
+
+
+## Every answer the story asks for comes back somewhere: another scene, a
+## text, the diary, the ending page. A choice nobody remembers isn't one.
+func test_no_answer_is_ever_forgotten() -> void:
+	var written := {}
+	var all := PackedStringArray()
+	for file in DirAccess.get_files_at("res://story"):
+		if not file.ends_with(".json"):
+			continue
+		var text := FileAccess.get_file_as_string("res://story/" + file)
+		all.append(text)
+		_answer_flags(JSON.parse_string(text), written)
+	var folders := ["res://game"]
+	while not folders.is_empty():
+		var folder: String = folders.pop_back()
+		for sub in DirAccess.get_directories_at(folder):
+			folders.append(folder + "/" + sub)
+		for file in DirAccess.get_files_at(folder):
+			if file.ends_with(".gd"):
+				all.append(FileAccess.get_file_as_string(folder + "/" + file))
+	var whole := "\n".join(all)
+	expect(written.size() > 350, "the story asks a lot (%d answers)" % written.size())
+	# How often each answer's name is quoted or tested, besides where it's given.
+	var word := RegEx.create_from_string("(\"(?:flag|unflag)\":\\s*)?[\"!&|]([a-z][a-z0-9_]+)(?=[\"&|])")
+	var read := {}
+	for found in word.search_all(whole):
+		if found.get_string(1).is_empty():
+			read[found.get_string(2)] = true
+	for flag: String in written:
+		if flag in NOTHING_TO_SAY or ECHOED.any(func(prefix: String) -> bool: return flag.begins_with(prefix)):
+			continue
+		expect(read.has(flag), "%s is remembered somewhere" % flag)
+
+
+## The flags the replies of a story set.
+func _answer_flags(item: Variant, found: Dictionary) -> void:
+	if item is Dictionary:
+		var step: Dictionary = item
+		for option: Variant in (step["choose"] if step.get("choose") is Array else []):
+			if option is Dictionary and (option as Dictionary).has("flag"):
+				found[str(option["flag"])] = true
+		for value: Variant in step.values():
+			_answer_flags(value, found)
+	elif item is Array:
+		for value: Variant in item:
+			_answer_flags(value, found)
+
+
 func test_a_saved_record_and_diary_are_read_safely() -> void:
 	var record := Record.clean([{"d": 3, "k": "day", "s": 4, "zz": 1}, {"d": "x", "k": "day"}, "junk",
 		{"d": 4, "k": "death", "n": "A".repeat(500)}, {"d": 5, "k": ""}])

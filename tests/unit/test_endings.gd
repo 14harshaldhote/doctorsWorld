@@ -153,6 +153,25 @@ func test_an_ending_leaves_a_page_from_the_record() -> void:
 	expect(not Endings.title("ward").is_empty() and not Endings.hint("door").is_empty())
 
 
+func test_the_page_counts_like_a_person_and_remembers_the_door() -> void:
+	var doctor := _doctor()
+	doctor.set_count("codes_saved", 1)
+	doctor.wall = [{"full": "Saroja Raman", "age": 78, "day": 5, "what": "Heart failure", "fault": "nobody"}]
+	doctor.set_count("rival_won", 1)
+	doctor.set_count("rival_lost", 1)
+	doctor.set_count("faints_sat", 2)
+	doctor.set_flag("door_accepted")
+	var whole := "\n".join(Endings.epilogue(doctor, "door"))
+	expect(whole.contains("One heart") and not whole.contains("1 hearts"), "one heart, not 1 hearts")
+	expect(whole.contains("Not one name on the wall was yours") and not whole.contains("1 names"), "a wall that wasn't their doing")
+	expect(not whole.contains("Varun"), "level with Varun: nobody won")
+	expect(whole.contains("sit down before the floor"), "one odd thing this career did")
+	expect(whole.contains("the only honest one"), "what was said at the door")
+	doctor.set_flag("door_accepted", false)
+	doctor.set_flag("door_patients")
+	expect("\n".join(Endings.epilogue(doctor, "door")).contains("with ticks"), "the other answer")
+
+
 func test_legacy_keeps_endings_and_old_diaries() -> void:
 	_clear()
 	expect(Legacy.endings_seen().is_empty())

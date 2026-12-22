@@ -172,6 +172,7 @@ static func items(profile: PlayerProfile, first: int, last: int) -> Array:
 		for flag: String in texts:
 			if profile.has_flag(flag) and ((talk == "stakes_transfer") == flag.begins_with("fx_")):
 				found.append(PhoneWriter.message("stake_%s" % flag, "varun", "varun", str(texts[flag]), on + 1, 8 * 60 + 50))
+				break
 	return found
 
 

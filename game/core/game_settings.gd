@@ -105,10 +105,6 @@ static func from_dict(data: Variant) -> GameSettings:
 	return made
 
 
-func duplicate_settings() -> GameSettings:
-	return GameSettings.from_dict(to_dict())
-
-
 ## The graphics mode a device starts with. Older iPhones (before the iPhone
 ## 11) and iPads (before the 8th generation) start on Battery saver. model
 ## is OS.get_model_name(), such as "iPhone12,1".

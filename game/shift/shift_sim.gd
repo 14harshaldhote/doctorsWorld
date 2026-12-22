@@ -114,6 +114,12 @@ var recent: Array = []
 var day := 9999
 var hospital := 0
 var past: Array = []
+## Names strangers had on other days, by name_key, with the day (the
+## profile's names; ShiftDay fills it in). New ones are added as they're made.
+var names := {}
+## How many other names are tried before an old one may come round again.
+const NAME_TRIES := 60
+var _names_today := {}
 var _start_minute := 0
 ## Records that have come back today, by id.
 var _came_back := {}
@@ -357,7 +363,7 @@ func _special_arrival(events: Array[Dictionary]) -> void:
 	elif ages.size() == 2:
 		patient.age = _codes_rng.next_int_in(int(ages[0]), int(ages[1]))
 		var sex := str(spec.get("sex", ""))
-		patient.person = NameMaker.make(_codes_rng, sex if sex in ["m", "f"] else patient.sex(), patient.age)
+		patient.person = _new_name(NameMaker.make(_codes_rng, sex if sex in ["m", "f"] else patient.sex(), patient.age), patient.age)
 	if spec.has("look"):
 		patient.look_seed = int(spec["look"])
 	var relations: Array = spec.get("company", [])
@@ -481,7 +487,7 @@ func make_patient(condition_id: String = "", known: Dictionary = {}) -> ShiftPat
 	var rolled_person := NameMaker.make(arrivals, str(base.get("sex", "")), rolled_age)
 	if known.is_empty():
 		patient.age = rolled_age
-		patient.person = rolled_person
+		patient.person = _new_name(rolled_person, rolled_age)
 	else:
 		patient.age = known_age
 		patient.person = {}
@@ -505,6 +511,39 @@ func make_patient(condition_id: String = "", known: Dictionary = {}) -> ShiftPat
 	var order := [0, 1, 2, 3]
 	patient.plan_order = arrivals.shuffled(order.slice(0, (case.get("plans", []) as Array).size()))
 	return patient
+
+
+static func name_key(full: String) -> String:
+	return PlayerProfile.said_key("", full)
+
+
+## A stranger's name nobody in this career has had: the one rolled, or
+## another from the same community, or from any. It has its own dice, so the
+## day's arrivals never move. When every name tried is taken, the one used
+## longest ago comes round again.
+func _new_name(person: Dictionary, age: int) -> Dictionary:
+	var stream := SeededRandom.new(absi(hash("name|%d|%d|%s" % [hospital, day, person["full"]])) % 1000003 + 1)
+	var best := person
+	var oldest := day
+	var made := person
+	for attempt in NAME_TRIES:
+		var key := name_key(str(made["full"]))
+		if not _names_today.has(key):
+			var used := int(names.get(key, day))
+			if used >= day:
+				best = made
+				break
+			if used < oldest:
+				oldest = used
+				best = made
+		var near := attempt < NAME_TRIES / 2
+		made = NameMaker.make(stream, str(person["sex"]), age, str(person["community"]) if near else "")
+		if near:
+			made["home"] = person["home"]
+	var chosen := name_key(str(best["full"]))
+	_names_today[chosen] = true
+	names[chosen] = day
+	return best
 
 
 ## Sometimes a patient from an earlier day comes back instead of a

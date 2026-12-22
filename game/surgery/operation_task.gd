@@ -227,17 +227,6 @@ func _init(with_seed: int = 1, with_setup: Dictionary = {}) -> void:
 	_next_timeout_line()
 
 
-## The appendectomy's step titles, for anything without a task to ask.
-static func title_of_step(which: String) -> String:
-	for entry: Dictionary in Procedures.get_procedure("appendix")["steps"]:
-		if str(entry["id"]) == which:
-			return str(entry["title"])
-	var known: Dictionary = Procedures.COMPLICATIONS.get(which, {})
-	if known.has("title"):
-		return str(known["title"]).replace("{He}", "He")
-	return {"count": "The count", "timeout": "Time-out"}.get(which, which.capitalize())
-
-
 ## This operation's title for a step or complication.
 func step_title(which: String) -> String:
 	var data := _data(which)
@@ -325,13 +314,6 @@ func _closing_step() -> String:
 		if str(_data(steps[index]).get("act", "")) == "stitch":
 			return steps[index]
 	return ""
-
-
-func _has_act(act: String) -> bool:
-	for entry: Dictionary in procedure["steps"]:
-		if str(entry.get("act", "")) == act:
-			return true
-	return false
 
 
 # --- Setting up the case -------------------------------------------------------
