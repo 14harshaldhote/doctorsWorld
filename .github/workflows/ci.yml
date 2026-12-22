@@ -114,8 +114,11 @@ jobs:
 
   ios-macos:
     name: iOS and Mac builds (macOS)
-    runs-on: macos-15
-    timeout-minutes: 45
+    # An Intel Mac: GitHub has machines of this kind free at once, while its
+    # Apple silicon ones have been short since November 2026 and a job there
+    # can wait until it is cancelled. The same Xcode builds the same app.
+    runs-on: macos-15-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
 
@@ -151,6 +154,23 @@ jobs:
           if [ -z "$XCODE" ]; then echo "No Xcode 26 on this runner"; exit 1; fi
           sudo xcode-select -s "$XCODE"
           xcodebuild -version
+
+      - name: The phone camera part does what it should
+        # Everything in addons/dw_table but ARKit itself: a pretend session
+        # hands it photos with a person and a cat (both free pictures from
+        # scikit-image), and Apple's own finder has to see them.
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/photos && cd /tmp/photos
+          python3 -m pip download scikit-image==0.22.0 --no-deps --only-binary :all: \
+            --python-version 3.11 --platform manylinux_2_17_x86_64 -d . -q
+          unzip -q -j ./*.whl skimage/data/astronaut.png skimage/data/chelsea.png -d .
+          cd "$GITHUB_WORKSPACE"
+          clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class -Wno-deprecated-declarations \
+            -o /tmp/table_bridge tests/ios/table_bridge_test.mm addons/dw_table/table_ios.cpp \
+            -framework Foundation -framework CoreVideo -framework CoreGraphics -framework ImageIO \
+            -framework Vision -framework AppKit
+          /tmp/table_bridge /tmp/photos/astronaut.png /tmp/photos/chelsea.png /tmp/frames
 
       - name: Import the project
         run: ~/godot/Godot.app/Contents/MacOS/Godot --headless --path . --import

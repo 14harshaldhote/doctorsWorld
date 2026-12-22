@@ -6,7 +6,7 @@
 // pictures are real photographs, and Apple's own finder (Vision, which Macs
 // have too) looks for the person and the cat in them.
 //
-//   clang++ -std=c++17 -fblocks -fno-objc-arc -o bridge \
+//   clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class -o bridge \
 //     tests/ios/table_bridge_test.mm addons/dw_table/table_ios.cpp \
 //     -framework Foundation -framework CoreVideo -framework CoreGraphics \
 //     -framework ImageIO -framework Vision -framework AppKit
@@ -256,13 +256,20 @@ static uint64_t names[60];
 }
 @end
 
-@interface AVCaptureDevice : NSObject
+// A Mac has a camera class of its own, which would ask somebody for leave.
+// Here the answer is always yes: the build gives the code dw_class instead of
+// objc_getClass, and it hands over this one.
+@interface PretendCamera : NSObject
 @end
-@implementation AVCaptureDevice
+@implementation PretendCamera
 + (NSInteger)authorizationStatusForMediaType:(NSString *)type {
 	return [type isEqualToString:@"vide"] ? 3 : 2;
 }
 @end
+
+extern "C" id dw_class(const char *name) {
+	return strcmp(name, "AVCaptureDevice") == 0 ? (id)[PretendCamera class] : (id)NSClassFromString(@(name));
+}
 
 @interface UIDevice : NSObject
 @property(nonatomic, getter=isBatteryMonitoringEnabled) BOOL batteryMonitoringEnabled;
@@ -400,6 +407,10 @@ int main(int count, const char **words) {
 		expect(runs == 1 && planes_wanted == 3, "level and upright planes");
 		NSData *now = handed();
 		expect(now.length == 256 + 10336 + 1920 * 1440 * 3 / 2, "the file's size", now.length, 256 + 10336 + 1920 * 1440 * 3 / 2);
+		if (now.length == 0) {
+			printf("Nothing to read: it is \"%s\".\n", getenv("DW_TABLE_STATE"));
+			return 1;
+		}
 		expect(count_at(now, 24) == 2 && count_at(now, 28) == 2, "sure, and a measured floor");
 		float down = 0.8f;
 		near_to(number_at(now, 188), -1.40, "the floor's height");
