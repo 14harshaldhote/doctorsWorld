@@ -189,6 +189,8 @@ func open() -> void:
 func shut() -> void:
 	if keeper != null:
 		keeper.sunlight(false)
+	screen.monitor.stands = null
+	Speech.come_from(0.0, true)
 	if view != null:
 		view.shut()
 		var environment := _environment()
@@ -367,6 +369,8 @@ func _build_screen() -> void:
 		return
 	_was_monitor = monitor.transform
 	_monitor_arm = monitor
+	# Its beep comes from there too.
+	screen.monitor.stands = monitor
 	monitor.position += MONITOR_OUT + Vector3(0, MONITOR_UP, 0)
 	var seen_from := YOU + Vector3(0, InsideView.EYES, 0) - transform.affine_inverse() * monitor.global_position
 	monitor.global_basis = global_basis * Basis.looking_at(-seen_from.normalized()) * Basis.from_scale(Vector3.ONE * MONITOR_SIZE)
@@ -797,6 +801,7 @@ func _speak(open: bool, clear: Array[Rect2], delta: float) -> void:
 	var rig := _rig(str(line["who"]))
 	var camera := _camera()
 	var at := Vector2(screen.size.x / 2.0, screen.size.y)
+	Speech.come_from(Sfx.ear(camera, rig.face_point()) if rig != null and rig.visible and not bool(line["done"]) else 0.0)
 	if rig != null and rig.visible:
 		var chest := rig.face_point() - Vector3(0, 0.36, 0)
 		if camera.is_position_behind(chest):

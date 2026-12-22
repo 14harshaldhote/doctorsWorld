@@ -78,6 +78,8 @@ static var on_feet := 0.0
 
 ## Why the theatre has stopped, a key of "stops" in story/inside.json, or "".
 var stopped := ""
+## True while they kneel by somebody on the floor: low is where they belong.
+var kneeling := false
 ## Something to mention without stopping, a key of "notes", or "".
 var note := ""
 ## How fast they go across the floor, metres a second.
@@ -131,7 +133,7 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 		stopped = "far"
 	elif _long("high", height > maxf(HIGH, tall + 0.3), FOR, delta):
 		stopped = "high"
-	elif _long("low", height < tall - DOWN and speed > 0.3, FOR, delta):
+	elif _long("low", not kneeling and height < tall - DOWN and speed > 0.3, FOR, delta):
 		stopped = "low"
 	elif on_feet > (REST_OUTSIDE if outside else REST):
 		stopped = "rest"

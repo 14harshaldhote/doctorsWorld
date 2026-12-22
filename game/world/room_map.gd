@@ -47,6 +47,15 @@ const FURNITURE := 5.0
 ## How far over the floor somebody standing holds a phone, children too.
 const HELD_FROM := 0.85
 const HELD_TO := 1.9
+## An upright flat thing at least this wide that goes up this far is a wall,
+## or as good as one to put a bed's head to (metres).
+const WALL_WIDE := 0.9
+const WALL_HIGH := 1.0
+## A level thing this high over the floor and at least this large can be sat
+## on: a sofa, a chair, the side of a bed.
+const SEAT_FROM := 0.33
+const SEAT_TO := 0.58
+const SEAT_SIZE := 0.09
 ## The edge of a measured floor is drawn a little too far by the phone.
 const EDGE_OUT := 0.06
 const MOST_POINTS := 6000
@@ -386,6 +395,68 @@ func _fill(edge: PackedVector3Array, into: Dictionary, inwards: float) -> void:
 				into[Vector2i(x, y)] = true
 
 
+## The two ends of an upright flat thing, seen from above.
+static func _ends(edge: PackedVector3Array) -> Array:
+	var ends := [Vector2(edge[0].x, edge[0].z), Vector2(edge[0].x, edge[0].z)]
+	for one in edge:
+		for other in edge:
+			if Vector2(one.x, one.z).distance_to(Vector2(other.x, other.z)) > (ends[0] as Vector2).distance_to(ends[1]):
+				ends = [Vector2(one.x, one.z), Vector2(other.x, other.z)]
+	return ends
+
+
+## The walls the phone knows: [one end, the other, the way into the room],
+## all seen from above.
+static func walls(link: TableLink, height: float) -> Array:
+	var out := []
+	for edge in link.upright_flats:
+		var low := INF
+		var high := -INF
+		for corner in edge:
+			low = minf(low, corner.y)
+			high = maxf(high, corner.y)
+		var ends := _ends(edge)
+		var from := ends[0] as Vector2
+		var to := ends[1] as Vector2
+		if from.distance_to(to) < WALL_WIDE or high < height + WALL_HIGH or low > height + 1.2:
+			continue
+		var way := (to - from).orthogonal().normalized()
+		if way.dot(Vector2(link.pose.origin.x, link.pose.origin.z) - from) < 0.0:
+			way = -way
+		out.append([from, to, way])
+	return out
+
+
+## Real things to sit on, seen from somewhere on the floor: [where (the
+## height too), the way they would face], nearest first. Whoever sits there
+## sits on the edge, towards that place.
+static func seats(link: TableLink, height: float, from: Vector2, within: float) -> Array:
+	var out := []
+	for edge in link.level_flats:
+		var flat := _flat(edge)
+		var over: float = flat["height"] - height
+		if over < SEAT_FROM or over > SEAT_TO or flat["size"] < SEAT_SIZE or flat["size"] > FURNITURE:
+			continue
+		var outline := flat["edge"] as PackedVector2Array
+		if Geometry2D.is_point_in_polygon(from, outline):
+			continue
+		var nearest := Vector2.INF
+		for index in outline.size():
+			var at := Geometry2D.get_closest_point_to_segment(from, outline[index], outline[(index + 1) % outline.size()])
+			if at.distance_to(from) < nearest.distance_to(from):
+				nearest = at
+		if nearest.distance_to(from) > within:
+			continue
+		var way := (from - nearest).normalized()
+		var at := nearest - way * 0.17
+		if not Geometry2D.is_point_in_polygon(at, outline):
+			continue
+		out.append([Vector3(at.x, flat["height"], at.y), way])
+	out.sort_custom(func(one: Array, other: Array) -> bool:
+		return Vector2(one[0].x, one[0].z).distance_to(from) < Vector2(other[0].x, other[0].z).distance_to(from))
+	return out
+
+
 ## Marks the squares an upright flat thing stands on: a wall, a wardrobe.
 func _stand(edge: PackedVector3Array) -> void:
 	var low := INF
@@ -395,11 +466,7 @@ func _stand(edge: PackedVector3Array) -> void:
 		high = maxf(high, corner.y)
 	if high < floor_at + 0.3 or low > floor_at + TO:
 		return
-	var ends := [Vector2(edge[0].x, edge[0].z), Vector2(edge[0].x, edge[0].z)]
-	for one in edge:
-		for other in edge:
-			if Vector2(one.x, one.z).distance_to(Vector2(other.x, other.z)) > (ends[0] as Vector2).distance_to(ends[1]):
-				ends = [Vector2(one.x, one.z), Vector2(other.x, other.z)]
+	var ends := _ends(edge)
 	var steps := ceili((ends[0] as Vector2).distance_to(ends[1]) / (CELL * 0.5))
 	for step in steps + 1:
 		_new_things[cell((ends[0] as Vector2).lerp(ends[1], float(step) / maxf(steps, 1.0)))] = true

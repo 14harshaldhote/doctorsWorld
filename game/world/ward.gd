@@ -3866,6 +3866,8 @@ func _start_cpr() -> void:
 	view.done_pressed.connect(_on_done)
 	view.task_finished.connect(_on_task_finished)
 	cpr_spot.reset_task(task)
+	if bedside != null:
+		bedside.kneel(cpr_spot, doll, _code_watcher)
 	player.visible = false
 	hud.hide_toast()
 	hud.set_talking(true)
@@ -3895,6 +3897,8 @@ func _on_code_finished(cpr: CprTask) -> void:
 func _end_code() -> void:
 	var patient := code_patient
 	code_patient = null
+	if bedside != null:
+		bedside.stand_up()
 	cpr_spot.visible = false
 	cpr_spot.ragdoll = null
 	var stand := cpr_spot.global_transform * Vector3(0, 0, 0.55)

@@ -395,6 +395,11 @@ func _build_coach() -> void:
 	column.add_child(_coach_text)
 
 
+## How far up the coach's words reach from the bottom of the screen.
+func coach_height() -> float:
+	return _coach_box.size.y + UiKit.px(6) if _coach_box != null and _coach_box.is_visible_in_tree() else 0.0
+
+
 func _build_leave() -> void:
 	_leave = UiKit.ghost_button("Leave", 40, 14)
 	_leave.name = "Leave"

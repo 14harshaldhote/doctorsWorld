@@ -41,7 +41,7 @@ func _init(what: String) -> void:
 
 func _on_hit(_what: Node) -> void:
 	if not landed or linear_velocity.length() > 0.8:
-		Sfx.play(self, "thud" if tool == "swab" else "clatter", -14.0 if landed else -8.0)
+		Sfx.play_at(self, "thud" if tool == "swab" else "clatter", -14.0 if landed else -8.0)
 	landed = true
 
 

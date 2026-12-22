@@ -20,6 +20,7 @@ var ragdoll: Ragdoll
 var _hands: Node3D
 var _pads: Node3D
 var _jolt_clock := 0.0
+var _limbs: Array = []
 
 
 func _init() -> void:
@@ -46,10 +47,11 @@ func _build() -> void:
 	# either side of the eyes) down to the hands: they come in from the
 	# bottom of the picture, the way your own arms do.
 	for side: int in [-1, 1]:
-		var wrist := Vector3(0.035 * side, 0.07, 0.04)
-		var shoulder := close_from + Vector3(0.19 * side, -0.32, -0.12)
-		_hands.add_child(_limb(wrist, wrist.lerp(shoulder, 0.14), 0.03, GLOVE, "Wrist"))
-		_hands.add_child(_limb(wrist.lerp(shoulder, 0.12), shoulder, 0.048, SLEEVE, "Sleeve"))
+		for part: Array in [[0.0, 0.14, 0.03, GLOVE, "Wrist"], [0.12, 1.0, 0.048, SLEEVE, "Sleeve"]]:
+			var made := _limb(part[2], part[3], part[4])
+			_hands.add_child(made)
+			_limbs.append([made, side, part[0], part[1]])
+	arms_from(Transform3D(Basis.IDENTITY, close_from))
 	_pads = Node3D.new()
 	_pads.name = "Pads"
 	_pads.visible = false
@@ -59,17 +61,28 @@ func _build() -> void:
 	LowPoly.put(_pads, LowPoly.box(Vector3(0.1, 0.006, 0.13), PAD), Vector3(0.13, 0.004, 0.06), Vector3(0, 0.4, 0))
 
 
-## A cylinder from one point to another (in the hands' space).
-func _limb(from: Vector3, to: Vector3, radius: float, colour: Color, part_name: String) -> MeshInstance3D:
-	var length := from.distance_to(to)
-	var made := LowPoly.cylinder(radius, radius * 0.9, length, 8, colour, part_name)
-	var up := (to - from).normalized()
-	var across := up.cross(Vector3.RIGHT)
-	if across.length() < 0.01:
-		across = up.cross(Vector3.FORWARD)
-	across = across.normalized()
-	made.transform = Transform3D(Basis(up.cross(across).normalized(), up, across), (from + to) / 2.0)
-	return made
+## A piece of an arm, a metre long until arms_from() puts it in place.
+func _limb(radius: float, colour: Color, part_name: String) -> MeshInstance3D:
+	return LowPoly.cylinder(radius, radius * 0.9, 1.0, 8, colour, part_name)
+
+
+## The arms come from the shoulders of whoever's eyes these are (in this
+## spot's own space): the usual ones, or a phone's in a real room.
+func arms_from(eyes: Transform3D) -> void:
+	var flat := Vector3(eyes.basis.x.x, 0, eyes.basis.x.z)
+	var right := flat.normalized() if flat.length() > 0.01 else Vector3.RIGHT
+	for limb: Array in _limbs:
+		var side := int(limb[1])
+		var wrist := Vector3(0.035 * side, 0.07, 0.04)
+		var shoulder := eyes.origin + right * 0.19 * side + Vector3(0, -0.32, 0) + Vector3.UP.cross(right) * 0.12
+		var from := wrist.lerp(shoulder, limb[2])
+		var to := wrist.lerp(shoulder, limb[3])
+		var up := (to - from).normalized()
+		var across := up.cross(Vector3.RIGHT)
+		if across.length() < 0.01:
+			across = up.cross(Vector3.FORWARD)
+		across = across.normalized()
+		(limb[0] as Node3D).transform = Transform3D(Basis(up.cross(across).normalized(), up * from.distance_to(to), across), (from + to) / 2.0)
 
 
 ## Kneels beside a body: the chest, and the side the doctor kneels on.

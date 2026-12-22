@@ -64,6 +64,8 @@ var level: Variant = null
 var light := 1.0
 ## The same as the phone measures it, in lux or near enough.
 var lux := 1000.0
+## The colour of that light, in kelvin: a bulb is about 2,700, day 6,500.
+var warmth := 6500.0
 
 ## What the phone knows about the room itself, for RoomMap: the outlines of
 ## the flat things it has measured (level ones, then upright ones) and the
@@ -164,6 +166,7 @@ func read(bytes: PackedByteArray) -> bool:
 	level = bytes.decode_float(200) if known & 2 else null
 	lux = bytes.decode_float(248)
 	light = clampf(lux / 1000.0, 0.2, 2.0)
+	warmth = bytes.decode_float(252)
 	_read_room(bytes)
 	var picture := HEADER + ROOM
 	luma = _picture(luma, bytes.slice(picture, picture + bright), wide, high, Image.FORMAT_L8)

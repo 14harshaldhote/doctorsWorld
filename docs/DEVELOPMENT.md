@@ -1888,7 +1888,7 @@ apps.
 
 Checks: `tests/unit/test_inside.gd` and `test_real_room.gd`, the `inside` part of `device_audit.gd`,
 `tools/inside_look.gd` (pictures, drawn or `room`, `outside`, `table` for
-the table from every side, and `safety` for the cards) and `profile.gd -- operation,inside,room`: about 0.9 ms a frame of the
+the table from every side, and `safety` for the cards) and `profile.gd -- operation,inside,room`: about 1.2 ms a frame of the
 game's own code in a real room, 0.3 for the usual view.
 
 ## Performance

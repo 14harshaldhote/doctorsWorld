@@ -51,6 +51,7 @@ const NOVELTY := [
 ## The bus recorded lines play on: it sends to Voices, and keeps their
 ## pitch when the speed setting plays them faster or slower.
 const RECORDED_BUS := &"Spoken"
+const MOST_TO_ONE_SIDE := 0.7
 ## Extra time allowed past a recording's length before it counts as over,
 ## for the gaps between its parts.
 const RECORDED_SLACK := 0.3
@@ -264,6 +265,28 @@ static func _ensure_recorded_bus() -> void:
 	AudioServer.set_bus_send(index, &"Voices")
 	AudioServer.add_bus_effect(index, AudioEffectPitchShift.new())
 	AudioServer.set_bus_effect_enabled(index, 0, false)
+	AudioServer.add_bus_effect(index, AudioEffectPanner.new())
+	AudioServer.set_bus_effect_enabled(index, 1, false)
+
+
+## Where the recorded voice comes from, -1 the left ear to 1 the right (0
+## the middle, as ever). Never all in one ear: that is not how rooms sound.
+static func come_from(side: float, at_once: bool = false) -> void:
+	var index := AudioServer.get_bus_index(RECORDED_BUS)
+	if index < 0 or AudioServer.get_bus_effect_count(index) < 2:
+		return
+	var panner := AudioServer.get_bus_effect(index, 1) as AudioEffectPanner
+	var now := move_toward(panner.pan, clampf(side, -1.0, 1.0) * MOST_TO_ONE_SIDE, 2.0 if at_once else 0.08)
+	if is_equal_approx(now, panner.pan):
+		return
+	panner.pan = now
+	AudioServer.set_bus_effect_enabled(index, 1, absf(now) > 0.01)
+
+
+## How far to one side the recorded voice is now, for tests.
+static func side() -> float:
+	var index := AudioServer.get_bus_index(RECORDED_BUS)
+	return (AudioServer.get_bus_effect(index, 1) as AudioEffectPanner).pan if index >= 0 and AudioServer.get_bus_effect_count(index) > 1 else 0.0
 
 
 ## Playing faster raises the pitch; the bus's pitch shift puts it back.

@@ -130,9 +130,7 @@ func _build_monitor() -> void:
 	LowPoly.put(monitor, LowPoly.cylinder(0.018, 0.022, 1.3, 8, FRAME), Vector3(0, 0.73, 0))
 	LowPoly.put(monitor, LowPoly.box(Vector3(0.22, 0.12, 0.16), FRAME), Vector3(0, 0.95, 0.02))
 	var head := LowPoly.joint(monitor, "Head", Vector3(0, SCREEN.y, 0))
-	# Turned to where the doctor stands.
-	var towards := Vector3(0.1, InsideView.EYES, 0.95) - SCREEN
-	head.basis = Basis.looking_at(-towards.normalized())
+	stand_monitor(SCREEN)
 	LowPoly.put(head, LowPoly.box(Vector3(SCREEN_SIZE.x + 0.05, SCREEN_SIZE.y + 0.05, 0.06), Color("#E9EFF0")), Vector3.ZERO)
 	LowPoly.put(head, LowPoly.box(Vector3(SCREEN_SIZE.x + 0.015, SCREEN_SIZE.y + 0.015, 0.01), Color("#16292E")), Vector3(0, 0, 0.028))
 	var glass := MeshInstance3D.new()
@@ -142,6 +140,14 @@ func _build_monitor() -> void:
 	glass.mesh = plane
 	head.add_child(glass)
 	glass.position.z = 0.0345
+
+
+## Puts the monitor somewhere (its height stays), its screen turned to
+## where the doctor stands.
+func stand_monitor(at: Vector3) -> void:
+	monitor.position = Vector3(at.x, 0, at.z)
+	var towards := Vector3(0.1, InsideView.EYES, 0.95) - Vector3(at.x, SCREEN.y, at.z)
+	(monitor.get_node("Head") as Node3D).basis = Basis.looking_at(-towards.normalized())
 
 
 ## The monitor's picture needs a screen of its own, once this is in the tree.
@@ -154,6 +160,9 @@ func _ready() -> void:
 	_screen.theme = UiKit.theme()
 	_screen.size = Vector2(_screen_port.size)
 	_screen_port.add_child(_screen)
+	_screen.beeping = true
+	_screen.stands = monitor
+	_screen.loud = -26.0
 	var lit := StandardMaterial3D.new()
 	lit.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	lit.albedo_texture = _screen_port.get_texture()

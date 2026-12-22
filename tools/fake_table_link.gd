@@ -23,6 +23,8 @@ var sure := true
 var shift := Vector2.ZERO
 ## How bright the pretend room is, in lux.
 var bright := 1000.0
+## The colour of its lamps, in kelvin.
+var lamp := 6500.0
 var asked := 0
 ## What the phone thinks it knows about the room, for the tests: how far its
 ## floor is out, and how far its idea of the whole room has moved and turned
@@ -135,7 +137,7 @@ func frame(draw: bool = true) -> PackedByteArray:
 	for part in 3:
 		bytes.encode_float(184 + part * 4, place[part])
 	bytes.encode_float(248, bright)
-	bytes.encode_float(252, 6500.0)
+	bytes.encode_float(252, lamp)
 	bytes.append_array(_room_bytes())
 	bytes.append_array(_picture_bytes(draw))
 	return bytes
@@ -203,6 +205,32 @@ static func _put(bytes: PackedByteArray, from: int, matrix: Transform3D) -> void
 		bytes.encode_float(from + column * 16 + 12, 1.0 if column == 3 else 0.0)
 
 
+## The pretend room's walls and furniture, as the camera would see them.
+func _standing_there(ray: Vector3, behind: Color) -> Color:
+	var colour := behind
+	var nearest := INF
+	for wall: Array in walls:
+		var from := wall[0] as Vector2
+		var along := (wall[1] as Vector2) - from
+		var way := along.orthogonal()
+		var into := way.dot(Vector2(ray.x, ray.z))
+		if absf(into) < 0.0001:
+			continue
+		var far := way.dot(from - Vector2(at.origin.x, at.origin.z)) / into
+		var hit := at.origin + ray * far
+		var share := (Vector2(hit.x, hit.z) - from).dot(along) / along.length_squared()
+		if far > 0.0 and far < nearest and share >= 0.0 and share <= 1.0 and hit.y > 0.0 and hit.y < 2.6:
+			nearest = far
+			colour = Color("#7E8F86") if hit.y < 0.1 else Color("#C6D2C4")
+	for box in things:
+		var hit: Variant = box.intersects_ray(at.origin, ray)
+		if hit != null and at.origin.distance_to(hit) < nearest * ray.length():
+			nearest = at.origin.distance_to(hit) / ray.length()
+			var up: float = hit.y
+			colour = Color("#B0674F") if up > box.end.y - 0.01 else Color("#8F4F3D")
+	return colour
+
+
 func _picture_bytes(draw: bool) -> PackedByteArray:
 	var bright := PackedByteArray()
 	var tint := PackedByteArray()
@@ -224,6 +252,7 @@ func _picture_bytes(draw: bool) -> PackedByteArray:
 					colour = Color("#D9C3A0") if square else Color("#CDB48D")
 				else:
 					colour = Color("#6E5B4B")
+			colour = _standing_there(ray, colour)
 			var y_value := 0.299 * colour.r + 0.587 * colour.g + 0.114 * colour.b
 			bright[y * WIDE + x] = clampi(roundi(y_value * 255.0), 0, 255)
 			if x % 2 == 0 and y % 2 == 0:

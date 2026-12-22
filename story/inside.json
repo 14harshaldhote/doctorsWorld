@@ -332,7 +332,16 @@
 		"full": "The cubicles are full. Finish with one of these first.",
 		"waiting": "%d min",
 		"seen": "in cubicle %d",
-		"news": "results in"
+		"news": "results in",
+		"kneel": "Kneel if your knees allow. One of you has already collapsed.",
+		"push": "Hold the screen to push, lift to let it rise.",
+		"remarks": {
+			"wall": ["Head to the wall, like every ward since wards began. This place looks official now.", "The bed found a wall. Sensible bed."],
+			"sofa": ["%s has found somewhere to sit. Put a relative anywhere on earth and they'll find the chair.", "%s sits down. Nobody offered. Nobody ever has to.",
+				"%s has taken your seat. Visiting hours are a lifestyle."],
+			"yours": ["%s gives you your seat back. In a real hospital this has never happened.", "%s gets up for you. Somebody was brought up properly."],
+			"dim": ["It's dim in here. Congratulations, you're on nights."]
+		}
 	},
 	"tags": {
 		"trolley": "Tom's trolley",

@@ -36,6 +36,9 @@ var status := ""
 var status_colour := ALARM
 ## Beep with each heartbeat (in operations and examinations).
 var beeping := false
+## Where the beep comes from, for a monitor the doctor walks round.
+var stands: Node3D
+var loud := -17.0
 ## Beeps so far, for tests.
 var beeps := 0
 var _time := 0.0
@@ -54,9 +57,15 @@ func tick(delta: float) -> void:
 		_since_beat = fmod(_since_beat, period)
 		if beeping and is_visible_in_tree():
 			beeps += 1
-			var player := Sfx.play(self, "beep", -20.0)
-			if player != null:
-				player.pitch_scale = 0.72 + 0.28 * clampf((vitals.spo2 - 80) / 18.0, 0.0, 1.0)
+			var pitch := 0.72 + 0.28 * clampf((vitals.spo2 - 80) / 18.0, 0.0, 1.0)
+			if stands != null and is_instance_valid(stands):
+				var there := Sfx.play_at(stands, "beep", loud)
+				if there != null:
+					there.pitch_scale = pitch
+			else:
+				var player := Sfx.play(self, "beep", -20.0)
+				if player != null:
+					player.pitch_scale = pitch
 	queue_redraw()
 
 

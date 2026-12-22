@@ -19,6 +19,8 @@ var picture: Button
 var _hint: PanelContainer
 var _hint_text: Label
 var _hint_time := 0.0
+## How much of the bottom somebody else's words take: the hint sits on them.
+var over := 0.0
 var _bubble: PanelContainer
 var _bubble_who: Label
 var _bubble_text: Label
@@ -160,7 +162,7 @@ func tick(delta: float) -> void:
 	# The hint sits above the pad, not on it.
 	var column := _hint.get_parent() as Control
 	var room := UiKit.px(PAD + 10) if pad.visible else 0.0
-	column.offset_top = -UiKit.px(16) - UiKit.safe_insets().z - room
+	column.offset_top = -UiKit.px(16) - UiKit.safe_insets().z - maxf(room, over)
 	column.offset_bottom = column.offset_top
 
 

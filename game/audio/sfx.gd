@@ -49,6 +49,33 @@ static func play(parent: Node, sound: String, volume_db: float = 0.0) -> AudioSt
 	return player
 
 
+## Plays a sound once from where something is: louder nearby, and in the
+## ear it is on. For the places seen with the doctor's own eyes.
+static func play_at(place: Node3D, sound: String, volume_db: float = 0.0) -> AudioStreamPlayer3D:
+	if not Voice.enabled or place == null or not place.is_inside_tree() or GameSettings.current.effects <= 0.0:
+		return null
+	GameSettings.ensure_buses()
+	var player := AudioStreamPlayer3D.new()
+	player.name = "SfxHere"
+	player.stream = stream(sound)
+	player.volume_db = volume_db
+	player.bus = &"Effects"
+	player.unit_size = 1.6
+	player.panning_strength = 1.8
+	player.attenuation_filter_db = 0.0
+	place.add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
+	return player
+
+
+## Which ear something is on for whoever looks through this camera, -1 the
+## left to 1 the right. Right in front of the nose it is both.
+static func ear(camera: Camera3D, place: Vector3) -> float:
+	var there := camera.global_transform.affine_inverse() * place
+	return clampf(there.x / maxf(there.length(), 0.7), -1.0, 1.0)
+
+
 ## Plays a sound on the host (when there is one), for interface sounds.
 static func ui(sound: String, volume_db: float = 0.0) -> AudioStreamPlayer:
 	if host == null or not is_instance_valid(host):

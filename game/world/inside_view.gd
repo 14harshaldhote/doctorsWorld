@@ -66,6 +66,8 @@ var seated := false
 var _seat_pose: Variant = null
 var _seat_yaw := 0.0
 var _lean := Vector3.ZERO
+## Lights the theatre the way the room is lit.
+var lamps := RoomLight.new()
 ## Real people and animals in the room.
 var people := RoomPeople.new()
 ## True once the player has said themselves that there is room.
@@ -127,6 +129,7 @@ func _init() -> void:
 
 
 func _exit_tree() -> void:
+	lamps.give_back()
 	link.stop()
 
 
@@ -196,6 +199,7 @@ func shut() -> void:
 	if not on:
 		return
 	on = false
+	lamps.give_back()
 	_show_only(_masked, 0)
 	link.stop()
 	stop_walking()
@@ -517,6 +521,7 @@ func hold(camera: FitCamera, environment: Environment, sky: Color) -> void:
 		Basis(usual.basis.get_rotation_quaternion().slerp(seat.basis.get_rotation_quaternion(), out)),
 		usual.origin.lerp(seat.origin, out) if placed else seat.origin)
 	if drawn:
+		lamps.give_back()
 		PhonePicture.own_lens(camera)
 		camera.fov = lerpf(camera.fov, FitCamera.fitted(LENS, camera.get_viewport().get_visible_rect().size), out)
 		return
@@ -526,7 +531,15 @@ func hold(camera: FitCamera, environment: Environment, sky: Color) -> void:
 		PhonePicture.own_lens(camera)
 		camera.fov = lerpf(camera.fov, rad_to_deg(2.0 * atan(1.0 / float(link.lens[1]))), out)
 	PhonePicture.behind(environment)
+	lamps.borrow(_whole_scene(), environment)
 	_behind.cover(sky, 1.0 - out)
+
+
+func _whole_scene() -> Node:
+	var out: Node = self
+	while out.get_parent() is Node3D:
+		out = out.get_parent()
+	return out
 
 
 ## Draws only these layers, or everything again (0).
@@ -545,6 +558,7 @@ func _show_only(camera: Camera3D, layers: int) -> void:
 ## Gives the scene its own shot back while this stands aside.
 func rest(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	_show_only(camera, 0)
+	lamps.give_back()
 	let_go(camera, environment, sky)
 
 
@@ -597,6 +611,7 @@ func _tick_camera(delta: float) -> void:
 	_since += delta
 	if link.poll():
 		_behind.show_picture(link)
+		lamps.follow(link, _since)
 		if placed:
 			stands.follow(link, _since)
 			room.learn(link, anchor.y)
@@ -615,6 +630,8 @@ func _tick_camera(delta: float) -> void:
 				var spot_now := link.spot as Vector3
 				_uneven = RoomMap.is_uneven(link, spot_now)
 				var back := link.pose.origin - spot_now
+				if not is_nan(fit.head):
+					fit.walls = RoomMap.walls(link, spot_now.y)
 				fit.think(room, Vector2(spot_now.x, spot_now.z), atan2(back.x, back.z))
 				_plan_in -= _since
 				if _plan_in <= 0.0:
