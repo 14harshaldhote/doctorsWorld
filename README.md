@@ -487,6 +487,99 @@ much of your life to give it.
   the wall, the patients who came back with sweets, and every name the
   ward has called you behind your back.
 
+### People who remember
+
+- The corridor talks. Walk past people and they bring up what you actually
+  did: the code you ran on Tuesday, the relatives you made Priya tell, the
+  night you left at nine and somebody else stayed. Help someone and they say
+  so. Refuse them and they also say so, in front of others.
+- Trust opens doors. A colleague who likes you texts a warning before the
+  crisis lands, covers when you're late, steps in at a code. One who doesn't
+  gives you a handover so short it counts as a threat.
+- Thirty moments that come when your record calls for them (the first name
+  on the wall, three deaths in one shift, the day you fall over and Tom
+  draws a chalk outline round the spot), and forty-eight firsts, one a day
+  at most: a monkey stealing a stethoscope, a baby given your name (the
+  middle one), a patient turning a hundred and still complaining about the
+  food, Grace humming when she thinks nobody is on the ward yet.
+- Once a month Dr. Iyer sits you down for morbidity and mortality: your
+  worst case, out loud, in front of colleagues who are relieved it isn't
+  theirs.
+- Families write back. Weeks after a death or a save, a text arrives from
+  someone you'd half forgotten. They hadn't.
+- Some patients aren't telling the truth about how they got hurt. The ones
+  who were beaten, poisoned, or wrote a letter first. You can miss it. Most
+  doctors do.
+- Early on, Dr. Iyer hands you a sealed envelope and says to open it when
+  you're Chief. What's in it was written about you on Day 3.
+- Old answers close doors. Say the wrong thing as a junior and, years later,
+  a scene you'd have had simply happens somewhere else, without you.
+
+### Something to lose
+
+- The race. Varun keeps score, so now the game does too: points for right
+  calls in casualty, codes brought back, crises handled, operations won and
+  families told in plain words, and points off for every death. A named
+  prize each month (a parking spot, the Goa conference, a fellowship), and
+  from Day 35 a rival whose Monday reels give away more than he means to.
+- The hospital has three meters: the staff, the money and the public. They
+  drift. Leave one low for two mornings and it sends a bill: the nurses at
+  the gate, the town on the morning news and then at your gate, or Mr.
+  Malhotra asking you to bring a chair because the account is empty.
+- From Day 58 the board votes on you every thirty days. Lose and you are out
+  for ten days while Dr. Bhatt sits in your chair. His first decision is
+  always the lobby fountain. Win the next vote and you come back to whatever
+  he did.
+- Wrong calls in a crisis leave marks that people remember on the days that
+  matter.
+- The City Times prints your hospital's week on its front page, and never
+  the same story twice.
+- Things go wrong once each and stay gone: a transfer that shouldn't happen,
+  a call from Varun's past, an intercom that leaks, a generator on the third
+  Thursday.
+- The map has secrets. The roof chair is always warm. One shelf in records
+  is dusted and nothing else is. The old wing smells of diesel on certain
+  days. A door in the basement has no number. Nobody will explain any of it.
+  You can work it out.
+
+### The phone talks back
+
+- Ward 4 has a group chat. It argues about whatever happened today, and
+  every few days it runs a poll: the night shift's official biscuit, what to
+  call the balcony pigeon, the best place in the hospital to cry. Your vote
+  counts, and the result happens.
+- Riverside Confessions, the gossip page, posts anonymous confessions about
+  the hospital. Every third one is a clue. Work out who is writing them and
+  you may get to say so to their face.
+- People reply to what you said. Days later, sometimes. With receipts.
+- An unknown number texts now and then. It goes quiet for one week in
+  particular. That's a clue too.
+- Mum calls. If you don't pick up, she texts, and the texts get longer.
+- At 2 AM, sometimes, it's Zoya. She can't sleep. Neither, now, can you.
+- Scrolling in bed is a trap with a real feed: one more post is fifteen more
+  minutes, and theatre at eight remembers every one of them.
+- Invitations arrive in the afternoon. Not turning up is an answer, and
+  people take it as one.
+
+### Hands that learn
+
+- Codes stop being the same code. A family watching from the doorway. A
+  three-year-old, with smaller hands and a different count. A signed form
+  that says stop, which is the hardest instruction in the building. And one
+  morning, someone you know.
+- Drills come from your own week. Get a plan wrong on Tuesday and Dr. Iyer
+  brings the case back on Sunday, step by step, in a tone you'll remember.
+  Zoya asks you to teach her six things. The plastic patient in the skills
+  lab is never quite where you left it.
+- The trolley run changes by the day: in the dark, through a strike, through
+  a crowd, at night. Varun's weekly time is pinned in the group chat.
+- Casualty shows instead of telling: a patient going downhill slumps, the
+  alarm goes, a nurse waves. Get three right calls in a row and Priya
+  notices.
+- Small replies. When someone talks too long, you can nod along, glance at
+  the clock or raise an eyebrow. They notice. They answer. They remember.
+- A quick-talk setting for people who read faster than doctors speak.
+
 ### Things that fall over
 
 - Code blue. From Day 6, somebody in casualty stops breathing while you're
