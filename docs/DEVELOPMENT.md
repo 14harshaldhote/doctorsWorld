@@ -1882,7 +1882,9 @@ reads them and shows what goes where. "floor" is the real floor's height
 where it could be worked out from the film alone, and null elsewhere.
 
 `tests/ios/table_bridge_test.mm` runs the iPhone part on a Mac: the numbers
-it writes, and Vision's finder on real photos.
+it writes, and Vision's finder on real photos. CI runs it on every push, on
+an Intel Mac (`macos-15-intel`), where it also builds the iPhone and Mac
+apps.
 
 Checks: `tests/unit/test_inside.gd` and `test_real_room.gd`, the `inside` part of `device_audit.gd`,
 `tools/inside_look.gd` (pictures, drawn or `room`, `outside`, `table` for

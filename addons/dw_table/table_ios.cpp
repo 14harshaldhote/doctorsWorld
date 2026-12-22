@@ -162,6 +162,15 @@ static SEL selector(const char *name) {
 	return sel_registerName(name);
 }
 
+// A big answer (a place, a lens, a box) is handed over differently on an
+// Intel processor. No iPhone has one, but a simulator on an old Mac does, and
+// so do the Macs that run this file's test.
+#if defined(__x86_64__)
+#define BIG_ANSWER objc_msgSend_stret
+#else
+#define BIG_ANSWER objc_msgSend
+#endif
+
 static id message(id target, const char *name) {
 	return ((id(*)(id, SEL))objc_msgSend)(target, selector(name));
 }
@@ -284,7 +293,7 @@ static id object_at(id list, long index) {
 }
 
 static simd_float4x4 place_of(id thing, const char *name) {
-	return ((simd_float4x4(*)(id, SEL))objc_msgSend)(thing, selector(name));
+	return ((simd_float4x4(*)(id, SEL))BIG_ANSWER)(thing, selector(name));
 }
 
 // The table under the middle of the screen: one the phone has already
@@ -563,7 +572,7 @@ static void find_people(CVPixelBufferRef picture, long way, CGAffineTransform cr
 			long all = results == nullptr ? 0 : message_long(results, "count");
 			for (long index = 0; index < all && found->count < (uint32_t)SEEN; index++) {
 				id one = object_at(results, index);
-				CGRect box = ((CGRect(*)(id, SEL))objc_msgSend)(one, selector("boundingBox"));
+				CGRect box = ((CGRect(*)(id, SEL))BIG_ANSWER)(one, selector("boundingBox"));
 				Somebody somebody = on_screen(box, way, crop);
 				somebody.sure = sureness(one);
 				if (which == 1) {
@@ -636,10 +645,10 @@ static void hand_over(id frame) {
 		long way = orientation();
 		CGSize screen = CGSizeMake(screen_width, screen_height);
 		header.tracking = (uint32_t)message_long(camera, "trackingState");
-		simd_float4x4 view = ((simd_float4x4(*)(id, SEL, long))objc_msgSend)(camera, selector("viewMatrixForOrientation:"), way);
-		simd_float4x4 lens = ((simd_float4x4(*)(id, SEL, long, CGSize, double, double))objc_msgSend)(camera,
+		simd_float4x4 view = ((simd_float4x4(*)(id, SEL, long))BIG_ANSWER)(camera, selector("viewMatrixForOrientation:"), way);
+		simd_float4x4 lens = ((simd_float4x4(*)(id, SEL, long, CGSize, double, double))BIG_ANSWER)(camera,
 				selector("projectionMatrixForOrientation:viewportSize:zNear:zFar:"), way, screen, 0.01, 100.0);
-		CGAffineTransform crop = ((CGAffineTransform(*)(id, SEL, long, CGSize))objc_msgSend)(frame,
+		CGAffineTransform crop = ((CGAffineTransform(*)(id, SEL, long, CGSize))BIG_ANSWER)(frame,
 				selector("displayTransformForOrientation:viewportSize:"), way, screen);
 		memcpy(header.view, &view, sizeof(header.view));
 		memcpy(header.lens, &lens, sizeof(header.lens));
