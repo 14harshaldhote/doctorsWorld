@@ -10,9 +10,9 @@ extends RefCounted
 const SAFETY_TITLE := "Safety"
 ## [heading, [paragraphs]]
 const SAFETY := [
-	["The theatre in your own room", [
-		"On an iPhone or iPad you can walk round an operation in your own room. The patient is made up. Your " \
-			+ "furniture isn't.",
+	["The hospital in your own room", [
+		"On an iPhone or iPad you can walk round an operation in your own room, or round Ward 4 on your own table. " \
+			+ "The patients are made up. Your furniture isn't.",
 		"Clear two steps of floor each way: wires, toys, bags, pets and small cousins. Stay away from stairs, " \
 			+ "balconies, windows, kitchens, water and roads. Put the lights on, and don't do it in socks on tiles.",
 		"Walk slowly and forwards, and look where you're going. Nothing in the theatre needs you to hurry: the " \

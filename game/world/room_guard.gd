@@ -11,6 +11,10 @@ extends RefCounted
 ## Only the phone's place and its light reading are used, and nothing about
 ## them is kept.
 
+## How far in front of whoever holds it a phone is. They are what matters:
+## somebody turning round on the spot swings the phone about but goes
+## nowhere.
+const ARMS := 0.4
 ## Metres a second: an easy stroll is about 1.
 const FAST := 1.5
 const FAST_FOR := 0.3
@@ -43,7 +47,7 @@ static var on_feet := 0.0
 var stopped := ""
 ## Something to mention without stopping, a key of "notes", or "".
 var note := ""
-## How fast the phone goes across the floor, metres a second.
+## How fast they go across the floor, metres a second.
 var speed := 0.0
 
 var _was: Variant = null
@@ -59,27 +63,26 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 	if delta <= 0.0:
 		return
 	on_feet += delta
+	var at := standing(pose)
 	if not sure or _was == null:
-		_was = pose.origin if sure else null
+		_was = at if sure else null
 		speed = move_toward(speed, 0.0, delta * 2.0)
 		return
-	var moved := pose.origin - (_was as Vector3)
-	_was = pose.origin
-	var step := Vector2(moved.x, moved.z) / delta
+	var step := (at - (_was as Vector2)) / delta
+	_was = at
 	if step.length() > JUMP:
 		_going = Vector2.ZERO
 		return
 	_going = _going.lerp(step, clampf(delta * 8.0, 0.0, 1.0))
 	speed = _going.length()
-	var ahead := Vector2(-pose.basis.z.x, -pose.basis.z.z)
-	var back := _going.dot(-ahead.normalized()) if ahead.length() > 0.3 else 0.0
+	var back := -_going.dot(facing(pose))
 	_backwards = _backwards + back * delta if back > BACK else maxf(0.0, _backwards - delta * 0.8)
 	var height := pose.origin.y - middle.y
 	if _long("fast", speed > FAST, FAST_FOR, delta):
 		stopped = "fast"
 	elif _backwards > BACK_STOP:
 		stopped = "back"
-	elif _long("far", Vector2(pose.origin.x - middle.x, pose.origin.z - middle.z).length() > EDGE, FOR, delta):
+	elif _long("far", at.distance_to(Vector2(middle.x, middle.z)) > EDGE, FOR, delta):
 		stopped = "far"
 	elif _long("high", height > maxf(HIGH, tall + 0.3), FOR, delta):
 		stopped = "high"
@@ -93,6 +96,18 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 		note = "back"
 	elif _long("dark", lux < DARK, DARK_FOR, delta):
 		note = "dark"
+
+
+## Which way they face, on the floor (x, z). A phone looking straight down
+## still has a top edge, and that points forwards.
+static func facing(pose: Transform3D) -> Vector2:
+	var ahead := -pose.basis.z + pose.basis.y * maxf(0.0, pose.basis.z.y)
+	return Vector2(ahead.x, ahead.z).normalized()
+
+
+## Where they stand, on the floor (x, z).
+static func standing(pose: Transform3D) -> Vector2:
+	return Vector2(pose.origin.x, pose.origin.z) - facing(pose) * ARMS
 
 
 ## While stopped: only how fast they still go.
@@ -114,7 +129,7 @@ func _long(what: String, true_now: bool, enough: float, delta: float) -> bool:
 ## the floor is clear.
 func calm(pose: Transform3D, middle: Vector3) -> bool:
 	return speed < 0.3 and (stopped != "far"
-		or Vector2(pose.origin.x - middle.x, pose.origin.z - middle.z).length() < EDGE - 0.2) \
+		or standing(pose).distance_to(Vector2(middle.x, middle.z)) < EDGE - 0.2) \
 		and (stopped != "high" or pose.origin.y - middle.y < HIGH)
 
 

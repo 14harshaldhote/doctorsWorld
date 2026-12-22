@@ -291,6 +291,25 @@ func test_an_easy_walk_stops_nobody() -> void:
 	expect_equal(inside.view.guard.see_through(), 0.0, "standing still, the theatre is all there")
 
 
+func test_turning_round_on_the_spot_is_not_running() -> void:
+	var made := _put_down()
+	var theatre := made[0] as Theatre
+	var phone := made[1] as FakeTableLink
+	var guard := _inside(theatre).view.guard
+	var stand := Vector3(0, 1.6, 1.7)
+	for half in 4:
+		# Right round in under a second and a half, with the phone held out.
+		for frame in 22:
+			var way := Vector3.FORWARD.rotated(Vector3.UP, PI * (half + (frame + 1.0) / 22.0))
+			phone.hold_at(stand + way * RoomGuard.ARMS, stand + way * 3.0 + Vector3(0, -0.8, 0), false)
+			theatre.update(STEP)
+		expect_equal(guard.stopped, "", "half turn %d" % (half + 1))
+	expect(guard.speed < 0.2, "they've gone nowhere: %.2f" % guard.speed)
+	for tilt: float in [-0.2, -0.8, -1.4]:
+		var look := Transform3D(Basis.from_euler(Vector3(tilt, 0.7, 0)), stand)
+		expect(RoomGuard.facing(look).distance_to(Vector2(-sin(0.7), -cos(0.7))) < 0.01, "looking down still faces forwards")
+
+
 func test_the_theatre_stops_for_somebody_about_to_get_hurt() -> void:
 	for risk: Array in [
 			["fast", Vector3(1.6, 1.6, 1.4), Vector3(4, 1.4, 1.4), 0.8],

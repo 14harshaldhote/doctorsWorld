@@ -167,7 +167,11 @@ func _play(screen: Node) -> void:
 		_new_career()
 	elif screen is Ward:
 		var ward := screen as Ward
+		# Every other day's operations are done from the inside (1.35.0).
+		GameSettings.current.inside = _main.profile.day % 2 == 1
 		await _real_frames(ward)
+		if _main.profile.day % 4 == 0:
+			await _practice()
 		var tones: Array = TONES.get(_main.profile.rank(), TONES[Rank.HEAD_OF_DEPARTMENT])
 		ward.play_until(func() -> bool: return _main.screen != ward, Ward.pick_tones(tones), AutoPlayer.new(), 1800.0)
 		if ward.body != null:
@@ -200,6 +204,39 @@ func _real_frames(ward: Ward) -> void:
 			await process_frame
 		if _main.profile.day % 6 != 0 and is_instance_valid(ward) and ward.tabletop.on():
 			ward.tabletop.toggle()
+
+
+## An evening in the practice theatre: two operations in a row, every other
+## time on a pretend real floor.
+func _practice() -> void:
+	var phone: FakeTableLink = FakeTableLink.new() if _main.profile.day % 8 == 0 else null
+	if phone != null:
+		phone.flat = Rect2(-6, -6, 12, 12)
+		phone.said = "seeing"
+	TableView.link_override = phone
+	var theatre := PracticeTheatre.new(_main.profile)
+	root.add_child(theatre)
+	var bot := AutoPlayer.new()
+	for again in 2:
+		for frame in 12000:
+			if theatre.view.result_open():
+				break
+			if phone != null:
+				phone.follow((theatre.view as OperationView).inside, theatre.operation, false)
+				theatre.update(0.0)
+			bot.step(theatre.view, 1.0 / 30.0)
+			theatre.update(1.0 / 30.0)
+			if frame % 60 == 0:
+				await process_frame
+		if not theatre.view.result_open():
+			_problems.append("the practice theatre never finished on day %d" % _main.profile.day)
+			break
+		if again == 0:
+			theatre._on_retry()
+	TableView.link_override = null
+	theatre.free()
+	for frame in 10:
+		await process_frame
 
 
 func _lobby_talk(lobby: Lobby, id: String) -> void:

@@ -1813,6 +1813,42 @@ a table; set `TableView.link_override` before making the ward. The real
 camera only runs on a real phone: CI compiles the C++ and checks that the
 app carries ARKit and the camera sentence, nothing more.
 
+## The theatre from the inside (1.35.0)
+
+The same operation, stood in. `OperationView` owns it all: `step_in()` makes
+an `InsideTheatre`, `step_out()` frees it and puts everything back. The
+operation task doesn't know, apart from three numbers it is handed
+(`fetching`, how much slower a call gives up; `ease`, how fast the patient
+worsens while the doctor is away from the table; and `role()`).
+
+- **`InsideTheatre`** (`game/world/inside_theatre.gd`) is a child of the
+  scene at the operating table's place: table foot at the origin, the
+  patient along x, the doctor's side +z. It places the team, the
+  `InstrumentTrolley` and the raised monitor, and holds the rules by rank
+  (`may_take`, `ask`), the signs, and what the team says about how you
+  behave (`story/inside.json`, once each a career).
+- **`InsideView`** (`game/world/inside_view.gd`) is the eyes. `drawn`: a
+  floor with a walk area, a pad, WASD and drags, inside the theatre's own
+  walls. Otherwise the phone's pose through `TableLink`, with the theatre at
+  `anchor`; a sign then moves the theatre (`slide`) and not the player.
+  `hold()` takes the scene's camera over last thing in each frame, so every
+  tap still projects through one camera.
+- **`GlovedHands`** are the hands, **`InsideBar`** the bubbles, signs, pad
+  and hints.
+- **`RoomGuard`** (`game/world/room_guard.gd`) watches the phone in a real
+  room and says when to stop; `RoomCard` is what it says. `waits()` holds the
+  operation. See [SAFETY.md](SAFETY.md).
+- **`PracticeTheatre`** (`game/world/practice_theatre.gd`) is the one on the
+  title screen: a copy of the save that shares only what has been said.
+
+Anything new in it has to work drawn and on a real floor, and never need the
+player to step back or hurry.
+
+Checks: `tests/unit/test_inside.gd`, the `inside` part of `device_audit.gd`,
+`tools/inside_look.gd` (pictures, drawn or `room`, and `safety` for the
+cards) and `profile.gd -- operation,inside,room`: about 0.9 ms a frame of the
+game's own code in a real room, 0.3 for the usual view.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

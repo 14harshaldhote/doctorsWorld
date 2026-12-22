@@ -123,6 +123,7 @@ every phone gets exactly the same game.
 | Pick a reply | Click it, or press 1 to 9 | Tap it |
 | Get your phone out | P, or the Phone button | Swipe up from the bottom, or the Phone button |
 | Put Ward 4 on your table | T, or the button in the Menu | The button in the Menu |
+| Stand in the theatre yourself | Step in, during an operation. Drag to look, WASD to walk | Step in, during an operation. Then walk |
 | Pause | Esc, or the Menu button | The Menu button |
 
 ## Everything in it
@@ -634,6 +635,47 @@ much of your life to give it.
   same cat, same thoughts. That's what a Mac gets too.
 - What the camera sees never leaves your phone and is never kept. Neither
   are most doctors.
+
+### The theatre, from the inside
+
+- Press Step in during an operation and you're standing in it. Life size,
+  first person, your own gloved hands in front of you. The patient on the
+  table, Dr. Iyer across from you, Tom at his trolley, Dr. Khan behind the
+  drape with his crossword. The doors shut before anybody is cut
+  open, because this is a hospital and not a bus.
+- On an iPhone or iPad the theatre stands on your own floor. Point the
+  camera, tap, and walk round it. Lean in and you lean in. Turn round and
+  there's the heart monitor. Your sofa is also there. It has not scrubbed.
+- Nobody hands an intern anything. Dr. Iyer says what she needs, and you go
+  to the trolley and get it. What you're allowed to touch depends on what it
+  says on your badge: an intern gets the retractor, the suction and the
+  swabs. Anything sharper, you ask first. Reach for the scalpel in your first
+  week and the room goes very quiet, briefly, before it gets funny.
+- Get to Surgeon and it goes the other way. You look at a thing, tap it, hold
+  out your hand, and somebody else does the walking. This is what
+  all those years were for.
+- Practice theatre, on the first screen. Theatre 2 after hours, a rubber
+  patient, the full team, a different operation every time. Nothing counts.
+  Dr. Iyer still minds.
+- No camera, no space, or a Mac? The same theatre comes with its own walls.
+  Same team, same trolley, same rules about the scalpel.
+
+### Your own safety, for once
+
+- The patient is made up. Your furniture isn't. Before the camera comes on,
+  the game asks you to clear two steps of floor, stay away from stairs and
+  balconies, and put a light on. You can also stay seated, and the theatre
+  comes to you.
+- Walk and your real room shows through. Walk fast, or backwards, or too far,
+  or up or down a step, and the theatre gets out of the way and waits. So
+  does the patient. No clock in the game ever needs you to hurry across a
+  real floor.
+- After a quarter of an hour on your feet it tells you to sit down. Listen to
+  it. It is the only thing in this hospital that will ever say that.
+- Settings has a Safety page: your room, your eyes, breaks, what this game
+  won't teach you, and who to ring if any of the story is close to home.
+  That last part has no jokes in it. The long version of how it all works is
+  in [docs/SAFETY.md](docs/SAFETY.md).
 
 ### Things that fall over
 
