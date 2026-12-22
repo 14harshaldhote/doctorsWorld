@@ -816,7 +816,7 @@ func _own_room(theatre: Theatre, phone: FakeTableLink) -> void:
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
 	for tight: String in ["tight", "unseen", "uneven"]:
 		_where = "inside the theatre, no room (%s)" % tight
-		inside.no_room(tight)
+		inside.keeper.no_room(tight)
 		await _theatre_for(theatre, 0.3)
 		_audit()
 		await _press_real(inside.card, "Again")

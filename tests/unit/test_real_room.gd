@@ -369,7 +369,7 @@ func test_the_phone_cannot_tell_so_the_player_is_asked() -> void:
 	expect_equal(phone.asked, 0, "the camera isn't on yet")
 	inside.card.button("outside").pressed.emit()
 	expect(RoomGuard.outside and inside.card != null and phone.asked == 0, "there is a list for outdoors")
-	var said := " ".join(InsideTheatre.words(["lines"]))
+	var said := " ".join(RoomKeeper.words(["lines"]))
 	for danger: String in ["road", "water", "steps", "drain", "terrace", "shade", "alone"]:
 		expect(danger in said.to_lower(), danger)
 	inside.card.button("clear").pressed.emit()
@@ -382,13 +382,13 @@ func test_outdoors_nobody_mentions_the_sofa() -> void:
 	var said := []
 	for hint: String in InsideTheatre.data()["hints"]:
 		if hint not in ["drawn", "drawn_keys", "denied"]:
-			said.append(InsideTheatre.hint_words(hint))
+			said.append(RoomKeeper.hint_words(hint))
 	for note: String in safe["notes"]:
-		said.append(InsideTheatre.words(["notes", note]))
+		said.append(RoomKeeper.words(["notes", note]))
 	for stop: String in safe["stops"]:
-		said.append(" ".join(InsideTheatre.words(["stops", stop])))
+		said.append(" ".join(RoomKeeper.words(["stops", stop])))
 	for card: String in ["tight", "unseen", "uneven"]:
-		said.append(" ".join(InsideTheatre.words([card, "lines"])))
+		said.append(" ".join(RoomKeeper.words([card, "lines"])))
 	for line: String in said:
 		for word: String in ["sofa", "laundry", "furniture", "your house", "another room", "of yours", "floor"]:
 			expect(word not in line.to_lower() or line.begins_with("Both feet"), "'%s' in: %s" % [word, line])
