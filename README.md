@@ -580,6 +580,33 @@ much of your life to give it.
   the clock or raise an eyebrow. They notice. They answer. They remember.
 - A quick-talk setting for people who read faster than doctors speak.
 
+### The Chief years
+
+- Day 28 reads your record. A careless, dangerous career is shown the door
+  by Mrs. Rajan. Any other gets Dr. Kapoor's offer from a shiny private
+  chain, and a doctor the ward trusts gets a third answer: going back to
+  Ward 4. Stay, and the Chief years go on. Go, and the career ends with a
+  page written from what you did, and the next doctor finds your old diary
+  in the locker.
+- Monthly goals. On the first morning of each month Dr. Iyer asks what the
+  hospital should be better at by the next one. She checks.
+- A Chief's year: the rains, an outbreak, the festival, exam season, the
+  inspectors, an election. Each season opens with a scene at your desk, new
+  every year for three years.
+- Stories from your record: a family's complaint that grows into a hearing,
+  Dev Malhotra back with a plan, Dr. Saxena's first operation read against
+  yours.
+- Operations that go wrong in new ways. A lump nobody expected. A tube that
+  slips. Before theatre you ask for consent, and how honestly you ask is
+  remembered the next morning at bed four, along with the lab result.
+- The door with no number in the basement opens, if you have read the right
+  pages and can count. What Grace keeps down there is worth the trip.
+- Somebody keeps giving the hospital money. Green ink, no name. The clues
+  add up. Nobody will ever say who it is.
+- Quiet days have small scenes now: a kettle that keeps disappearing, a cat
+  in records that has been there since 1998, a coffee machine that only
+  makes hot water and still charges for coffee.
+
 ### Things that fall over
 
 - Code blue. From Day 6, somebody in casualty stops breathing while you're
