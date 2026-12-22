@@ -3901,8 +3901,9 @@ func _end_code() -> void:
 		bedside.stand_up()
 	cpr_spot.visible = false
 	cpr_spot.ragdoll = null
-	var stand := cpr_spot.global_transform * Vector3(0, 0, 0.55)
-	player.position = Vector3(stand.x, CASUALTY_AT.y, stand.z)
+	var knelt := cpr_spot.global_transform * Vector3(0, 0, 0.55)
+	var stand := casualty.walk_area.closest_walkable(Vector2(knelt.x, knelt.z))
+	player.position = Vector3(stand.x, CASUALTY_AT.y, stand.y)
 	_face(player, cpr_spot.global_position)
 	if shift != null and patient != null:
 		for event in shift.resolve_arrest(patient, _code_survived):

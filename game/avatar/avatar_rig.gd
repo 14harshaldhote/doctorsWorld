@@ -839,7 +839,7 @@ func set_pose(phase: float, walk: float, breath: float = 0.0) -> void:
 	if hips == null:
 		return
 	var swing := sin(phase)
-	_j_shadow.visible = not sitting and not lying
+	_j_shadow.visible = not sitting and not lying and ragdoll == null
 	if sitting:
 		_j_hip_l.rotation.x = -1.5
 		_j_hip_r.rotation.x = -1.5

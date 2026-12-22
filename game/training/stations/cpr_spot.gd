@@ -21,6 +21,10 @@ var _hands: Node3D
 var _pads: Node3D
 var _jolt_clock := 0.0
 var _limbs: Array = []
+## In a real room the hands are on the chest while the eyes are this near
+## it (standing up counts) and turned to it within this many radians.
+const ARMS_REACH := 1.8
+const ARMS_SEEN := 0.85
 
 
 func _init() -> void:
@@ -51,7 +55,7 @@ func _build() -> void:
 			var made := _limb(part[2], part[3], part[4])
 			_hands.add_child(made)
 			_limbs.append([made, side, part[0], part[1]])
-	arms_from(Transform3D(Basis.IDENTITY, close_from))
+	arms_from(usual_eyes())
 	_pads = Node3D.new()
 	_pads.name = "Pads"
 	_pads.visible = false
@@ -61,6 +65,11 @@ func _build() -> void:
 	LowPoly.put(_pads, LowPoly.box(Vector3(0.1, 0.006, 0.13), PAD), Vector3(0.13, 0.004, 0.06), Vector3(0, 0.4, 0))
 
 
+## Where the doctor's eyes are in the usual shot, kneeling at the chest.
+func usual_eyes() -> Transform3D:
+	return Transform3D(Basis.IDENTITY, close_from).looking_at(close_at)
+
+
 ## A piece of an arm, a metre long until arms_from() puts it in place.
 func _limb(radius: float, colour: Color, part_name: String) -> MeshInstance3D:
 	return LowPoly.cylinder(radius, radius * 0.9, 1.0, 8, colour, part_name)
@@ -68,7 +77,12 @@ func _limb(radius: float, colour: Color, part_name: String) -> MeshInstance3D:
 
 ## The arms come from the shoulders of whoever's eyes these are (in this
 ## spot's own space): the usual ones, or a phone's in a real room.
+## Somebody who has walked off, or looks elsewhere, has taken them along.
 func arms_from(eyes: Transform3D) -> void:
+	var to_chest := -eyes.origin
+	var here := to_chest.length() < ARMS_REACH and (-eyes.basis.z).angle_to(to_chest) < ARMS_SEEN
+	for part in _hands.get_children():
+		(part as Node3D).visible = here
 	var flat := Vector3(eyes.basis.x.x, 0, eyes.basis.x.z)
 	var right := flat.normalized() if flat.length() > 0.01 else Vector3.RIGHT
 	for limb: Array in _limbs:

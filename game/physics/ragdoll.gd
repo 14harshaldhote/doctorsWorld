@@ -87,6 +87,9 @@ func take(target: AvatarRig) -> void:
 	rig = target
 	_scale = rig.global_transform.basis.get_scale().x * rig.joint("Hips").get_parent_node_3d().scale.x
 	rig.ragdoll = self
+	if rig.joint("Shadow") != null:
+		# It stays behind where they stood: a body on the floor has its own.
+		rig.joint("Shadow").visible = false
 	rig.unconscious = true
 	# The torso joint sits on the hips: straight, unscaled, so the torso
 	# body carries both.

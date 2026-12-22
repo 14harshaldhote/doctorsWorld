@@ -543,6 +543,11 @@ func kneel(spot: CprSpot, doll: Ragdoll, watcher: AvatarRig) -> bool:
 		var at := chest - global_basis * ON_THE_FLOOR
 		global_position = Vector3(at.x, ward.casualty.floor_y(), at.z)
 		spot.kneel_by(doll, global_basis.z) if doll != null else spot.place_at(chest, global_basis.z)
+	if watcher != null:
+		# Whoever won't leave stands where a relative would, on clear floor.
+		var stand := to_global(places["relative"])
+		watcher.global_position = Vector3(stand.x, ward.casualty.floor_y(), stand.z)
+		watcher.look_at_from_position(watcher.global_position, Vector3(spot.global_position.x, watcher.global_position.y, spot.global_position.z), Vector3.UP, true)
 	kneeling = true
 	visible = true
 	screen.visible = true
@@ -576,7 +581,7 @@ func stand_up() -> void:
 	if not view.drawn:
 		view.blend = 0.0
 	view.rest(ward.camera, ward.room_environment(), ward.room_sky())
-	ward.cpr_spot.arms_from(Transform3D(Basis.IDENTITY, ward.cpr_spot.close_from))
+	ward.cpr_spot.arms_from(ward.cpr_spot.usual_eyes())
 	if ward.view != null:
 		ward.view.visible = true
 	for one in _floored:

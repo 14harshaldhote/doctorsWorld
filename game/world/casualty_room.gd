@@ -40,6 +40,8 @@ const WALK_SPEED := 1.3
 const SEAT_HIGH := 0.45
 
 var walk_area: WalkArea
+## The furniture's own places on the floor (x, z).
+var _things: Array[Rect2] = []
 var trolleys: Array[WardBed] = []
 ## Loose things standing on the floor that the doctor's body can walk into
 ## (a drip stand parked between the middle cubicles).
@@ -112,6 +114,7 @@ func _build_cubicles() -> void:
 		trolleys.append(trolley)
 		for rect in trolley.blockers():
 			walk_area.add_blocker(rect)
+			_things.append(rect)
 		var number := LabStation.label3d(str(index + 1), 54, TEAL, 0.005)
 		number.position = Vector3(x, 2.35, ROOM.position.y + 0.03)
 		add_child(number)
@@ -147,6 +150,7 @@ func _build_benches() -> void:
 		# Further back than front, so someone getting up steps out forwards,
 		# not through the backrest.
 		walk_area.add_blocker(Rect2(middle - 1.2, z - 0.32, 2.4, 0.5))
+		_things.append(Rect2(middle - 1.15, z - 0.25, 2.3, 0.5))
 
 
 func _build_desk() -> void:
@@ -159,6 +163,7 @@ func _build_desk() -> void:
 	label.position = Vector3(0, 0.75, 0.36)
 	desk.add_child(label)
 	walk_area.add_blocker(Rect2(DESK.x - 1.15, DESK.z - 0.35, 2.3, 0.7))
+	_things.append(Rect2(DESK.x - 1.15, DESK.z - 0.35, 2.3, 0.7))
 	# A stack of files and a steel tray at either end of the desk.
 	for entry: Array in [["files", Vector3(-0.8, 1.045, 0.16)], ["tray", Vector3(0.85, 1.03, 0.14)]]:
 		var prop := LooseProp.make(str(entry[0]))
@@ -529,20 +534,28 @@ func clear_spot(doll: Ragdoll) -> Array:
 	return [walk_area.closest_walkable(here), fell]
 
 
-## The side to kneel on beside someone lying flat: the one with floor to
-## kneel on, towards the room's middle when both have.
+## The side to kneel on beside someone lying flat: the one with nothing
+## between the doctor and them (a bench, for whoever fell off it), towards
+## the room's middle when both are clear.
 func kneel_side(doll: Ragdoll) -> Vector3:
 	var along := doll.lying_along()
 	var across := Vector3(-along.z, 0.0, along.x)
 	var chest := doll.chest_point()
-	var to_middle := middle_point() - chest
-	if across.dot(to_middle) < 0.0:
+	if across.dot(middle_point() - chest) < 0.0:
 		across = -across
-	var here := Vector2(chest.x, chest.z)
-	if not walk_area.is_walkable(here + Vector2(across.x, across.z) * 0.6) \
-			and walk_area.is_walkable(here - Vector2(across.x, across.z) * 0.6):
-		across = -across
-	return across
+	return across if _in_the_way(chest, across, along) <= _in_the_way(chest, -across, along) else -across
+
+
+## How much stands where a doctor would kneel and look from, on that side.
+func _in_the_way(chest: Vector3, across: Vector3, along: Vector3) -> int:
+	var found := 0
+	for far: float in [0.3, 0.45, 0.6, 0.75]:
+		for by: float in [-0.5, -0.2, 0.0, 0.2]:
+			var place := chest - global_position + across * far + along * by
+			var at := Vector2(place.x, place.z)
+			if not ROOM.has_point(at) or _things.any(func(thing: Rect2) -> bool: return thing.has_point(at)):
+				found += 1
+	return found
 
 
 func _lies_clear(middle: Vector2, axis: Vector2, reach: Vector2) -> bool:

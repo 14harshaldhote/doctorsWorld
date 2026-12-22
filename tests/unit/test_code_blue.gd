@@ -328,3 +328,32 @@ func test_no_code_blue_away_from_casualty() -> void:
 	_frames(ward, 3.0)
 	expect(ward.mode != "code" and ward.code_patient == null, "the doctor is on the ward")
 	expect(patient.outcome in ["crashed", "died"], "the crash team (%s)" % patient.outcome)
+
+
+func test_no_bench_between_the_doctor_and_whoever_fell_off_it() -> void:
+	var ward := _ward()
+	_in_casualty(ward)
+	var room := ward.casualty
+	var benches := []
+	for middle: float in CasualtyRoom.BENCH_X:
+		benches.append(Rect2(middle - 1.15, CasualtyRoom.SEATS[0].z - 0.25, 2.3, 0.5))
+	for index in 6:
+		var patient := _adult(ward.shift)
+		patient.worsens = 0.0
+		_until(ward, func() -> bool: return room.seat_of(patient) >= 0, 20.0)
+		var events: Array[Dictionary] = []
+		ward.shift._arrest(patient, false, "nobody", events)
+		room.sync(ward.shift, 0.0, [ward.player])
+		var doll := room.ragdoll_of(patient)
+		if doll == null:
+			continue
+		# In front of the bench, where the fall leaves them.
+		var seat := room.world(CasualtyRoom.SEATS[index])
+		doll.lay_flat(room.floor_y(), Vector2(seat.x, seat.z + 0.75), Vector2(1, 0))
+		var side := room.kneel_side(doll)
+		var eyes := doll.chest_point() + side * 0.7
+		expect(not benches.any(func(bench: Rect2) -> bool: return bench.has_point(Vector2(eyes.x, eyes.z))),
+			"seat %d: kneeling in the bench" % index)
+		expect(CasualtyRoom.ROOM.has_point(Vector2(eyes.x, eyes.z)), "or in the wall")
+		patient.state = "gone"
+		room.sync(ward.shift, 0.0, [ward.player])

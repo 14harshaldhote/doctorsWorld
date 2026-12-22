@@ -388,6 +388,7 @@ func test_cpr_is_on_the_players_own_floor() -> void:
 	expect(Vector2(chest.x, chest.z).length() < 0.6, "where the bed stood: that floor is clear")
 	expect(absf(doll.lying_along().dot(inside.global_basis.x)) > 0.98, "lying as somebody in the bed would")
 	expect((ward.cpr_spot.global_basis.z).dot(inside.global_basis.z) > 0.98, "with the player on the open side")
+	expect(doll.rig.joint("Shadow") == null or not doll.rig.joint("Shadow").visible, "their shadow isn't left behind")
 	var here := 1 << (InsideCubicle.LAYER - 1)
 	for root: Node in [doll.rig, ward.cpr_spot]:
 		var parts := root.find_children("*", "VisualInstance3D", true, false)
@@ -429,6 +430,31 @@ func test_cpr_is_on_the_players_own_floor() -> void:
 		expect((node as VisualInstance3D).layers & here == 0, "no hands left behind")
 
 
+func test_a_relative_who_will_not_leave_stands_on_clear_floor() -> void:
+	var ward := _ward()
+	var phone := _phone()
+	var child := _somebody(ward, "asthma", true)
+	child.age = 7
+	child.special = "child"
+	_until(ward, func() -> bool: return ward.casualty.seat_of(child) >= 0, 20.0)
+	var inside := _at_the_bedside(ward, phone)
+	var spot := inside.places["relative"] as Vector3
+	var events: Array[Dictionary] = []
+	ward.shift._arrest(child, false, "nobody", events)
+	ward._on_shift_event(events[0])
+	expect(_until(ward, func() -> bool: return ward.view is CprView or ward.mode == "story", 6.0, phone))
+	if ward.mode == "story":
+		ward.play_until(func() -> bool: return ward.view is CprView, Ward.pick_tones(["Honest", "Calm", "Let her stay", "Stay"]))
+	var watcher := ward._code_watcher
+	expect(watcher != null, "somebody won't leave")
+	if watcher != null:
+		expect(inside.kneeling, "kneeling")
+		expect((inside.to_local(watcher.global_position) - spot).length() < 0.05, "where a relative stands")
+		var way := watcher.global_basis.z
+		var chest := ward.cpr_spot.global_position - watcher.global_position
+		expect(way.dot(Vector3(chest.x, 0, chest.z).normalized()) > 0.95, "facing them")
+
+
 func test_cpr_on_the_bed_they_never_left() -> void:
 	var ward := _ward()
 	var phone := _phone()
@@ -466,11 +492,18 @@ func test_the_arms_come_from_the_shoulders() -> void:
 	var sleeves := spot._limbs.filter(func(limb: Array) -> bool: return is_equal_approx(limb[3], 1.0)).map(
 		func(limb: Array) -> Node3D: return limb[0])
 	expect_equal(sleeves.size(), 2)
-	for eyes: Vector3 in [Vector3(0, 0.98, 0.78), Vector3(0.3, 1.5, 1.0)]:
-		spot.arms_from(Transform3D(Basis.IDENTITY, eyes))
+	for eyes: Vector3 in [Vector3(0, 0.98, 0.78), Vector3(0.2, 1.4, 0.8)]:
+		spot.arms_from(Transform3D(Basis.IDENTITY, eyes).looking_at(Vector3.ZERO))
 		for sleeve: Node3D in sleeves:
 			var top := maxf((sleeve.transform * Vector3(0, 0.5, 0)).y, (sleeve.transform * Vector3(0, -0.5, 0)).y)
 			expect_near(top, eyes.y - 0.32, 0.01, "just under the eyes")
+			expect(sleeve.visible)
+	spot.arms_from(Transform3D(Basis.IDENTITY, Vector3(0, 1.5, 1.0)).looking_at(Vector3(3, 1.2, 1.5)))
+	expect(not (sleeves[0] as Node3D).visible, "whoever looks round has taken their hands along")
+	spot.arms_from(Transform3D(Basis.IDENTITY, Vector3(0, 1.6, 2.0)).looking_at(Vector3.ZERO))
+	expect(not (sleeves[0] as Node3D).visible, "and so has whoever has walked off")
+	spot.arms_from(spot.usual_eyes())
+	expect((sleeves[0] as Node3D).visible, "kneeling at the chest they are there")
 
 
 # --- The words ------------------------------------------------------------------------------------

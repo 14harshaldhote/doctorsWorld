@@ -10,7 +10,8 @@ extends SceneTree
 ## Scenes: lobby, ward, senses (the eyes effect on), faint, casualty, phone,
 ## theatre, operation (the usual shot), inside (the same operation from the
 ## doctor's own eyes), room (that in a pretend room through a pretend
-## phone), evening, party. The operations are played while they're measured.
+## phone), bedside (a casualty patient at life size), home (that in a pretend
+## room with a wall and a sofa), evening, party. The operations are played while they're measured.
 ##
 ## Prints one line per scene: the game code in each frame's process step
 ## (mean, 95th percentile and worst, in ms), the physics step's mean, draw
@@ -102,6 +103,9 @@ func _run() -> void:
 	for label: String in ["operation", "inside", "room"]:
 		if _wanted(label):
 			await _operate(label)
+	for label: String in ["bedside", "home"]:
+		if _wanted(label):
+			await _at_a_bed(label)
 	if _wanted("evening"):
 		var evening := Shots._evening_after(5)
 		await _measure("evening", evening, func() -> void:
@@ -139,6 +143,52 @@ func _operate(label: String) -> void:
 			player.phone = TableView.link_override as FakeTableLink
 		theatre.add_child(player), 2400 if DisplayServer.get_name() == "headless" else 100)
 	TableView.link_override = null
+
+
+## A patient seen from beside the bed, the phone never quite still.
+func _at_a_bed(label: String) -> void:
+	var phone := FakeTableLink.new()
+	phone.flat = Rect2(-6, -6, 12, 12)
+	phone.said = "seeing" if label == "home" else "unsupported"
+	phone.walls = [[Vector2(-2.0, -3.0), Vector2(-2.0, 3.0)]]
+	phone.ground = [[Rect2(0.3, -2.15, 1.7, 0.65), 0.45]]
+	TableView.link_override = phone
+	RoomGuard.agreed = true
+	var ward := Ward.new(Shots.sample_profile_on_ward(20, ["beds_checked", "casualty_intro"]))
+	ward.profile.set_count("hospital_seed", 2026)
+	await _measure(label, ward, func() -> void:
+		Shots._into_casualty(ward)
+		ward.see_patient(ward.shift.waiting()[0])
+		for frame in 900:
+			if ward.panel != null:
+				break
+			ward.update(1.0 / 30.0)
+		ward.step_to_bedside()
+		if label == "home":
+			phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3))
+			for frame in 120:
+				phone.take(false)
+				ward.update(1.0 / 30.0)
+			ward.bedside.view.put_down()
+			ward.add_child(Hand.new(phone)), 1200 if DisplayServer.get_name() == "headless" else 100)
+	TableView.link_override = null
+
+
+## A hand that holds a phone, thirty pictures a second.
+class Hand extends Node:
+	var phone: FakeTableLink
+	var clock := 0.0
+	var since := 0.0
+
+	func _init(held: FakeTableLink) -> void:
+		phone = held
+
+	func _process(delta: float) -> void:
+		clock += delta
+		since += delta
+		if since >= 1.0 / 30.0:
+			since = 0.0
+			phone.hold_at(Vector3(sin(clock) * 0.2, 1.6, 1.4), Vector3(0, 0.8, 0), false)
 
 
 ## Plays the operation every frame, inside the time that is measured.
