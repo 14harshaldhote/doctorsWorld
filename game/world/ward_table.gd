@@ -166,10 +166,12 @@ func _listen(delta: float) -> void:
 		if ward.camera.is_position_behind(head):
 			bar.think("", Vector2.ZERO)
 		else:
-			bar.think(_thought, ward.camera.unproject_position(head))
+			bar.think(_thought, ward.camera.unproject_position(head),
+				ward.hud.toast_rect().end.y + UiKit.px(6) if ward.hud.toast_showing() else 0.0)
 		return
 	_quiet = maxf(0.0, _quiet - delta)
-	if _quiet > 0.0:
+	# One thing to read at a time.
+	if _quiet > 0.0 or ward.hud.toast_showing():
 		return
 	var nearest := _in_the_middle()
 	if nearest.is_empty():

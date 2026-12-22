@@ -82,6 +82,11 @@ func thinking() -> String:
 	return _bubble_text.text if _bubble.visible else ""
 
 
+## Where the thought is, for tests.
+func thought_rect() -> Rect2:
+	return _bubble.get_global_rect()
+
+
 func tick(delta: float) -> void:
 	if _hint_time > 0.0:
 		_hint_time -= delta
@@ -89,8 +94,9 @@ func tick(delta: float) -> void:
 			_hint.visible = false
 
 
-## A thought over somebody's head ("" for none), kept on the screen.
-func think(text: String, at: Vector2) -> void:
+## A thought over somebody's head ("" for none), kept on the screen and
+## below "under" (a message at the top).
+func think(text: String, at: Vector2, under: float = 0.0) -> void:
 	_bubble.visible = not text.is_empty()
 	if text.is_empty():
 		return
@@ -100,8 +106,11 @@ func think(text: String, at: Vector2) -> void:
 		var font := _bubble_text.get_theme_font("font")
 		var long := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, _bubble_text.get_theme_font_size("font_size")).x
 		_bubble_text.custom_minimum_size.x = minf(UiKit.px(230), long + 2.0)
-		_bubble.reset_size()
+		# Its lines are counted at the width it has now, not the last thought's.
+		_bubble_text.size.x = _bubble_text.custom_minimum_size.x
+		_bubble_text.update_minimum_size()
+	_bubble.reset_size()
 	var edge := UiKit.px(10)
 	var most := size - _bubble.size - Vector2(edge, edge)
 	var wanted := at - Vector2(_bubble.size.x / 2.0, _bubble.size.y + UiKit.px(12))
-	_bubble.position = Vector2(clampf(wanted.x, edge, maxf(edge, most.x)), clampf(wanted.y, edge, maxf(edge, most.y)))
+	_bubble.position = Vector2(clampf(wanted.x, edge, maxf(edge, most.x)), clampf(wanted.y, maxf(edge, under), maxf(maxf(edge, under), most.y)))

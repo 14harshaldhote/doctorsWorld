@@ -229,10 +229,15 @@ func test_leaning_in_overhears_a_thought_once() -> void:
 	ward.tabletop.view.near = TableView.NEAREST
 	var heard := {}
 	for frame in 700:
+		# Messages end by the clock on the wall, which a test hasn't got.
+		ward.hud.hide_toast()
 		ward.update(0.05)
 		var thought := ward.tabletop.bar.thinking()
 		if not thought.is_empty():
 			heard[thought] = true
+			var box := ward.tabletop.bar.thought_rect()
+			if box.size.y > UiKit.px(120) or not ward.tabletop.bar.get_global_rect().encloses(box):
+				expect(false, "the thought fits: %s, %s" % [thought, box])
 	expect(heard.size() >= 2, "one thought after another (%d)" % heard.size())
 	expect_equal(ward.profile.count("thoughts_heard"), heard.size(), "and none twice")
 	for thought: String in heard:

@@ -694,6 +694,23 @@ func _table() -> void:
 				_note(_where, "a tap on the cat didn't find it")
 			await _seconds(ward, 1.0)
 			_audit()
+		if not with_phone:
+			# Leaning in, until somebody thinks something.
+			ward.tabletop.view.near = TableView.NEAREST
+			for tries in 8:
+				ward.hud.hide_toast()
+				await _seconds(ward, 1.0)
+				if not ward.tabletop.bar.thinking().is_empty():
+					break
+			await process_frame
+			var thought := ward.tabletop.bar.thought_rect()
+			if ward.tabletop.bar.thinking().is_empty():
+				_note(_where, "nobody thought anything")
+			elif thought.size.y > UiKit.px(120) or not root.get_visible_rect().encloses(thought):
+				_note(_where, "a thought doesn't fit: %s" % thought)
+			_audit()
+			ward.tabletop.view.near = 1.0
+			await _seconds(ward, 0.2)
 		# A walk, by tapping the model's floor.
 		var goal := Vector3(0.4, 0.0, 2.6)
 		await _real_tap(ward.camera.unproject_position(goal))
@@ -712,6 +729,10 @@ func _table() -> void:
 			_note(_where, "a drag didn't turn the model")
 		await _seconds(ward, 0.5)
 		_audit()
+		if ward.mode != "walk":
+			# Somebody had something to say on the way.
+			ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+			await _seconds(ward, 2.0)
 		await _press_real(ward.tabletop.bar, "Back")
 		await _seconds(ward, 1.5)
 		if ward.tabletop.on() or ward.tabletop.view.blend > 0.0:

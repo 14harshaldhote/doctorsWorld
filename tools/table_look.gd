@@ -73,7 +73,12 @@ func _run() -> void:
 	await _shot("table-2-behind")
 	view.turn = -0.5
 	view.near = 0.36
-	_step(ward, 4.0)
+	for tries in 60:
+		ward.hud.hide_toast()
+		_step(ward, 0.2)
+		if not ward.tabletop.bar.thinking().is_empty():
+			break
+	ward.hud.hide_toast()
 	await _shot("table-3-lean")
 	ward.enter_casualty()
 	view.turn = 0.25

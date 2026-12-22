@@ -195,9 +195,10 @@ func tick(delta: float, wanted: bool, at: String, centre: Vector3, doctor: Vecto
 		blend = goal
 	else:
 		blend = move_toward(blend, goal, delta / DIVE)
-	# Close up, the drawn desk's camera keeps with the doctor.
+	# Close up, the drawn desk's camera keeps with the doctor's face, so
+	# leaning in on somebody is enough to hear them.
 	var close := clampf(inverse_lerp(1.0, 0.45, near), 0.0, 1.0)
-	var target := Vector3(1.0 if room == "ward" else 0.6, 0.4, 0.0).lerp(doctor - room_at, close)
+	var target := Vector3(1.0 if room == "ward" else 0.6, 0.4, 0.0).lerp(doctor - room_at + Vector3(0, 1.3, 0), close)
 	_focus = _focus.lerp(target, minf(1.0, delta * 3.0)) if delta > 0.0 else target
 	visible = blend > 0.0
 	if _behind != null:
