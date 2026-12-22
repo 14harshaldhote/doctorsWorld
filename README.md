@@ -515,6 +515,33 @@ much of your life to give it.
 - Old answers close doors. Say the wrong thing as a junior and, years later,
   a scene you'd have had simply happens somewhere else, without you.
 
+### Something to lose
+
+- The race. Varun keeps score, so now the game does too: points for right
+  calls in casualty, codes brought back, crises handled, operations won and
+  families told in plain words, and points off for every death. A named
+  prize each month (a parking spot, the Goa conference, a fellowship), and
+  from Day 35 a rival whose Monday reels give away more than he means to.
+- The hospital has three meters: the staff, the money and the public. They
+  drift. Leave one low for two mornings and it sends a bill: the nurses at
+  the gate, the town on the morning news and then at your gate, or Mr.
+  Malhotra asking you to bring a chair because the account is empty.
+- From Day 58 the board votes on you every thirty days. Lose and you are out
+  for ten days while Dr. Bhatt sits in your chair. His first decision is
+  always the lobby fountain. Win the next vote and you come back to whatever
+  he did.
+- Wrong calls in a crisis leave marks that people remember on the days that
+  matter.
+- The City Times prints your hospital's week on its front page, and never
+  the same story twice.
+- Things go wrong once each and stay gone: a transfer that shouldn't happen,
+  a call from Varun's past, an intercom that leaks, a generator on the third
+  Thursday.
+- The map has secrets. The roof chair is always warm. One shelf in records
+  is dusted and nothing else is. The old wing smells of diesel on certain
+  days. A door in the basement has no number. Nobody will explain any of it.
+  You can work it out.
+
 ### Things that fall over
 
 - Code blue. From Day 6, somebody in casualty stops breathing while you're
