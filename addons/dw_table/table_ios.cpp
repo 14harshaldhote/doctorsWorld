@@ -29,6 +29,7 @@
 #include <CoreGraphics/CoreGraphics.h>
 #include <CoreVideo/CoreVideo.h>
 #include <dispatch/dispatch.h>
+#include <dlfcn.h>
 #include <fcntl.h>
 #include <objc/message.h>
 #include <objc/objc.h>
@@ -119,6 +120,12 @@ static void set_state(const char *value) {
 
 static bool supported() {
 	id kind = class_named("ARWorldTrackingConfiguration");
+	if (kind == nullptr) {
+		// Linked with the app, but if a build tool ever leaves it out, it is
+		// on the phone all the same.
+		dlopen("/System/Library/Frameworks/ARKit.framework/ARKit", RTLD_LAZY);
+		kind = class_named("ARWorldTrackingConfiguration");
+	}
 	return kind != nullptr && ((BOOL(*)(id, SEL))objc_msgSend)(kind, selector("isSupported"));
 }
 
