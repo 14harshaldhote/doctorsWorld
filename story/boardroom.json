@@ -177,7 +177,7 @@
 				],
 				[
 					{"say": "rajan", "text": "Still not, Doctor. Two numbers are where Dr. Bhatt left them. Another ten days.", "mood": "worried", "to": "you"},
-					{"say": "iyer", "text": "He's started calling the canteen the food court. Hurry.", "mood": "worried", "to": "you"}
+					{"say": "iyer", "text": "He started calling the canteen the food court. Hurry.", "mood": "worried", "to": "you"}
 				]
 			], "else": [
 				{"say": "rajan", "text": "Not yet. Another ten days, Doctor.", "mood": "worried", "to": "you", "again": true}
