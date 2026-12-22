@@ -4,7 +4,9 @@ extends SceneTree
 ##
 ##   godot --headless --path . -s res://tests/run_tests.gd
 ##
-## Pass "-- --only=avatar" to run only the files whose name contains "avatar".
+## Pass "-- --only=avatar" to run only the files whose name contains "avatar",
+## or "-- --part=2/3" for the second third of the files (each part needs an
+## XDG_DATA_HOME of its own to run beside the others).
 
 const UNIT_DIR := "res://tests/unit"
 
@@ -53,9 +55,12 @@ func _run_suite() -> bool:
 	if FileAccess.file_exists(Legacy.path):
 		DirAccess.remove_absolute(Legacy.path)
 	var only := ""
+	var part := PackedStringArray(["1", "1"])
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--only="):
 			only = argument.trim_prefix("--only=")
+		elif argument.begins_with("--part="):
+			part = argument.trim_prefix("--part=").split("/")
 
 	var files := DirAccess.get_files_at(UNIT_DIR)
 	var names: Array[String] = []
@@ -63,6 +68,14 @@ func _run_suite() -> bool:
 		if file.begins_with("test_") and file.ends_with(".gd") and (only.is_empty() or file.contains(only)):
 			names.append(file)
 	names.sort()
+	if part.size() != 2 or int(part[1]) < 1 or int(part[0]) < 1 or int(part[0]) > int(part[1]):
+		printerr("--part wants something like 2/3")
+		return false
+	var all_names := names
+	names = []
+	for index in all_names.size():
+		if index % int(part[1]) == int(part[0]) - 1:
+			names.append(all_names[index])
 
 	var total := 0
 	var failed: Array[String] = []

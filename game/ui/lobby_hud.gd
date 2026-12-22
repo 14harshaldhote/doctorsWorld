@@ -553,6 +553,10 @@ func _fit_toast() -> void:
 	_toast.offset_right = 0.0
 
 
+func toast_showing() -> bool:
+	return _toast.visible
+
+
 ## The toast's rectangle on screen, for tests.
 func toast_rect() -> Rect2:
 	return _toast.get_global_rect()

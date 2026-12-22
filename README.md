@@ -122,6 +122,7 @@ every phone gets exactly the same game.
 | Move a conversation on | Click, Space or Return | Tap |
 | Pick a reply | Click it, or press 1 to 9 | Tap it |
 | Get your phone out | P, or the Phone button | Swipe up from the bottom, or the Phone button |
+| Put Ward 4 on your table | T, or the button in the Menu | The button in the Menu |
 | Pause | Esc, or the Menu button | The Menu button |
 
 ## Everything in it
@@ -612,6 +613,27 @@ much of your life to give it.
 - Every answer you give comes back somewhere, including the ones you hoped
   nobody heard. And no two strangers at Riverside share a name any more,
   which is statistically suspicious and much easier on the nurses.
+
+### Ward 4 on your table
+
+- The board has bought a scale model of Ward 4. On an iPhone or iPad, point
+  the camera at a real table and the hospital stands on it, the size of a
+  chessboard, with everybody still working. Walk round it. Lean over it.
+  You are now management.
+- It isn't a photo of the game. It is the game. Tap the tiny floor and the
+  tiny you walks there. Patients still get worse, at one fortieth of the
+  size and none of the discount.
+- Lean in close to somebody and you hear what they're thinking. All of them.
+  Dr. Iyer, the man in bed two, yourself. You will wish you hadn't.
+- Look at the back of the model. Somebody left a note there, for people who
+  look at the back of things.
+- There's a cat in it. It is never in the same place two days running. It
+  has opinions about being found.
+- No camera, or no intention of giving a hospital your camera? The model
+  stands on a drawn desk instead, with chai that isn't yours. Same model,
+  same cat, same thoughts. That's what a Mac gets too.
+- What the camera sees never leaves your phone and is never kept. Neither
+  are most doctors.
 
 ### Things that fall over
 

@@ -13,6 +13,8 @@ const MIDDLE := 0.24
 const DWELL := 0.7
 const THOUGHT_FOR := 4.6
 const QUIET_FOR := 2.5
+## The day after Mr. Malhotra's message about the model.
+const TOLD_FROM := 5
 ## A finger this far from where it went down is a drag, not a tap.
 const DRAG := 12.0
 
@@ -69,6 +71,7 @@ func _wanted() -> bool:
 
 func tick(delta: float) -> void:
 	if not view.on and view.blend <= 0.0:
+		_tell()
 		return
 	var at := ward.place if TableView.BASES.has(ward.place) else view.room
 	var centre := Vector3.ZERO if at == "ward" else Ward.CASUALTY_AT
@@ -85,6 +88,17 @@ func tick(delta: float) -> void:
 	_listen(delta)
 
 
+## A doctor who has never had the model out (a career from before it came)
+## hears where it is, once.
+func _tell() -> void:
+	if ward.profile.day < TOLD_FROM or ward.profile.has_flag("table_told") or WardFeelings.hold:
+		return
+	if ward.mode != "walk" or not ward.wide_shot() or ward.hud.toast_showing():
+		return
+	ward.profile.set_flag("table_told")
+	ward.hud.toast(str(TableView.data()["hints"]["told"]), 6.0)
+
+
 ## Straight back into the room (a faint, the doctor's own eyes).
 func cut() -> void:
 	view.blend = 0.0
@@ -93,6 +107,8 @@ func cut() -> void:
 
 func _on_changed() -> void:
 	ward.hud.table_out = view.on
+	if view.on:
+		ward.profile.set_flag("table_told")
 	if view.on and bar == null:
 		bar = TableBar.new()
 		ward.hud_layer().add_child(bar)

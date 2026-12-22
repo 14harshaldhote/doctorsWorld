@@ -18,7 +18,8 @@
 		"placed": "Walk round it. Lean in. Drag to turn it, pinch to size it.",
 		"lost": "Lost the table. Look back at it slowly. The ward will wait, it's had practice.",
 		"drawn": "Drag to look round. Pinch or scroll to lean in.",
-		"denied": "No camera, no problem. We've drawn you a desk. The chai isn't yours."
+		"denied": "No camera, no problem. We've drawn you a desk. The chai isn't yours.",
+		"told": "A crate came for you. It's Ward 4, smaller, with all the same problems. It's in your Menu."
 	},
 	"_thoughts": "What people are thinking when the player leans in close to them, by who they are (bed: anyone lying in one, waiting: anyone in casualty). Each once a career, in order. Thoughts are silent, so none is voiced.",
 	"thoughts": {

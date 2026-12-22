@@ -21,8 +21,15 @@ func _ward(day: int = 5) -> Ward:
 	return ward
 
 
-func after_each() -> void:
+## What other tests had these at, put back afterwards.
+var _held := [WardFeelings.hold, WardTalk.hold]
+
+
+func cleanup() -> void:
 	TableView.link_override = null
+	WardFeelings.hold = _held[0]
+	WardTalk.hold = _held[1]
+	super()
 
 
 func _step(ward: Ward, seconds: float) -> void:
@@ -280,6 +287,30 @@ func test_the_cat_is_found_once_a_day() -> void:
 	ward.tabletop.cat = null
 	ward.tabletop.toggle()
 	expect(hidden or ward.tabletop.cat == null, "one a day")
+
+
+func test_an_older_career_hears_about_the_model_once() -> void:
+	var words := str(TableView.data()["hints"]["told"])
+	var early := _ward(4)
+	WardFeelings.hold = false
+	_step(early, 0.2)
+	expect(not early.profile.has_flag("table_told"), "Day 4 has Mr. Malhotra's message")
+	WardFeelings.hold = true
+	var ward := _ward(9)
+	ward.hud.hide_toast()
+	WardFeelings.hold = false
+	ward.tabletop.tick(0.05)
+	WardFeelings.hold = true
+	expect(ward.hud.toast_showing())
+	expect_equal(ward.hud._toast_label.text, words)
+	ward.hud.hide_toast()
+	WardFeelings.hold = false
+	ward.tabletop.tick(0.05)
+	WardFeelings.hold = true
+	expect(not ward.hud.toast_showing(), "never twice")
+	var found := _ward(9)
+	found.tabletop.toggle()
+	expect(found.profile.has_flag("table_told"), "nor to somebody who found it alone")
 
 
 func test_a_faint_ends_in_the_doctors_own_eyes() -> void:

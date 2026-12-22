@@ -1771,6 +1771,48 @@ grief, the locker, the nickname, the wall and the phone),
 `tests/unit/test_life.gd` (the page at bedtime). `tools/playthrough.gd`
 writes the career's diary, nickname and grief into its JSON.
 
+## Ward 4 on your table (1.34.0)
+
+The same ward, seen from outside. Nothing in the simulation knows about it:
+only the camera changes, so taps, walking, talks and tasks work as they are.
+
+- **`TableView`** (`game/world/table_view.gd`) owns the model's base and
+  plates, the drawn desk, the walls that step aside, and the camera. The
+  ward's metres are the table's times `SCALE` (40): the real camera sits at
+  `anchor.inverse() * pose` scaled up, so the model is about 45 cm wide.
+  `blend` flies between the ward's own shot and the table's; `hold()` sets
+  the environment, sky and lens each frame; `phone_seat()` is the phone's
+  pose, `drawn_seat()` an orbit (drag, pinch, wheel) round the drawn desk.
+  Story shots, tasks and the doctor's own eyes take the camera back, and
+  `cut()` drops the table at once for a faint.
+- **`WardTable`** (`game/world/ward_table.gd`) is the glue: the buttons
+  (`TableBar`), `_listen()` (thoughts from `story/table.json` when the
+  camera is within `LEAN` metres of a face for `DWELL` seconds, once each a
+  career, silent), the cat (`TableCat`: 14 places by day and
+  `hospital_seed`) and the drags that turn the model instead of tapping it.
+- **`TableLink`** (`game/core/table_link.gd`) talks to the iPhone side,
+  `addons/dw_table/table_ios.cpp`, the same way the reminders do: orders go
+  out in the environment variable `DW_TABLE` ("DW1 look 1688 780 2 FILE",
+  "DW1 on ...", "DW1 off"), the state comes back in `DW_TABLE_STATE`
+  and the pose in `DW_TABLE_FRAME`. The camera's picture is a small file in
+  the caches folder (a 256-byte header, then brightness, then colour) that
+  is written over many times a second and deleted when the model goes away.
+  ARKit is reached through the Objective-C runtime, so there is no
+  third-party plugin and iOS 15 still works. `export_plugin.gd` links it in.
+- No ARKit, no camera, or permission refused: `TableView.reason` becomes
+  "denied" (or nothing) and the drawn desk is used. The game must never be
+  different for it.
+
+An iPhone's lens isn't quite centred, so the phone's camera is a `FRUSTUM`
+one. Godot's `project_ray_*` ignore the offset; `LabStation.ray_to_height()`
+corrects for it. Use it for anything tapped on a floor.
+
+Checks: `tests/unit/test_table.gd`, the `table` part of `device_audit.gd`
+and `tools/table_look.gd`. `FakeTableLink` pretends to be a phone held over
+a table; set `TableView.link_override` before making the ward. The real
+camera only runs on a real phone: CI compiles the C++ and checks that the
+app carries ARKit and the camera sentence, nothing more.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

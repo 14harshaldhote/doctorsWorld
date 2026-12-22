@@ -657,6 +657,33 @@ func _daily_shots() -> void:
 		proud.relationships[str(trust[0])] = int(trust[1])
 	await _shot("162b-team", CareerMap.new(proud, "team"))
 	DailyReward.today_override = ""
+	# Ward 4 on a drawn desk, and through a pretend phone over a table.
+	for with_phone: bool in [false, true]:
+		var name_of := "162d-table-phone" if with_phone else "162c-table"
+		if not _wanted(name_of):
+			continue
+		var phone: FakeTableLink = FakeTableLink.new() if with_phone else null
+		if with_phone:
+			phone.screen = root.get_visible_rect().size
+		TableView.link_override = phone
+		var model := Ward.new(sample_profile_on_ward(12, ["beds_checked"]))
+		await _shot(name_of, model, func() -> void:
+			model.set_process(false)
+			model.play_until(func() -> bool: return model.mode == "walk", Ward.pick_tones(["Calm"]))
+			model.tabletop.toggle()
+			if with_phone:
+				phone.hold_at(Vector3(0.0, 0.5, 0.7), Vector3.ZERO)
+			for frame in 30:
+				model.update(0.05)
+			if with_phone:
+				model.tap(Vector2(100, 100))
+				phone.hold_at(Vector3(-0.4, 0.38, 0.5), Vector3.ZERO)
+			for frame in 40:
+				model.update(0.05)
+			model.hud.hide_toast()
+			await process_frame
+			model.update(0.05))
+	TableView.link_override = null
 
 
 ## The cold open before convocation, the head-injury case in play, the
