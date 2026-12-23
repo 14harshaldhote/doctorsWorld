@@ -124,6 +124,8 @@ func _init(for_profile: PlayerProfile = null) -> void:
 
 
 func _ready() -> void:
+	add_to_group(TwoFingers.COVERS)
+	add_to_group(TwoFingers.PRESSED)
 	theme = UiKit.theme()
 	UiKit.fill(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -462,6 +464,11 @@ func settings_panel() -> SettingsPanel:
 
 func menu_open() -> bool:
 	return _menu.visible or _settings != null or _career != null
+
+
+## Two fingers are the menu's while it is up, or the phone's (TwoFingers).
+func covers() -> bool:
+	return menu_open() or phone_open()
 
 
 ## Opens the career map (the road, the race, the letters) over the game.
@@ -1182,6 +1189,8 @@ func _on_banner_input(event: InputEvent) -> void:
 	var button := event as InputEventMouseButton
 	if button == null or button.button_index != MOUSE_BUTTON_LEFT or button.pressed or not ringing.is_empty():
 		return
+	if not Rect2(Vector2.ZERO, _banner.size).has_point(button.position):
+		return
 	var chat := _banner_chat
 	_hide_banner()
 	open_phone("chats" if chat.is_empty() else "", chat)
@@ -1265,6 +1274,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			return
 		get_viewport().set_input_as_handled()
+
+
+## The finger was one of two (TwoFingers): no swipe.
+func let_go() -> void:
+	_swipe_from = Vector2(-1, -1)
 
 
 ## A swipe up from the bottom of the screen brings the phone up.

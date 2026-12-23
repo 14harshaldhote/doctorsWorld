@@ -366,6 +366,7 @@ func _init(for_profile: PlayerProfile = null) -> void:
 
 
 func _ready() -> void:
+	add_to_group(TwoFingers.PRESSED)
 	_environment = StageLighting.add_to(self, DAY_SKY, Vector3(-55, 28, 0))
 	walk_area = WalkArea.new(Rect2(-8.55, -3.75, 17.6, 7.3), 0.28)
 	_build_room()
@@ -2334,12 +2335,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if bedside != null and bedside.input(event) or rounds != null and rounds.input(event):
 		return
-	if view is OperationView and (view as OperationView).two_fingers(event):
-		if _pressed:
-			view.world_release(_press_at)
-		_pressed = false
-		_press_at = Vector2.INF
-		return
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
@@ -2348,7 +2343,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if view != null and not view.result_open():
 				view.heard += 1
 				view.world_press(button.position)
-		else:
+		elif _pressed:
 			_pressed = false
 			if view != null and not view.result_open():
 				view.world_release(button.position)
@@ -2359,6 +2354,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if motion != null and _pressed and view != null and not view.result_open():
 		view.world_move(motion.position)
 		view.world_drag(motion.relative)
+
+
+## Two fingers hold what stands there: the first one was no tap, and no cut
+## (TwoFingers).
+func let_go() -> void:
+	if _pressed and view != null and not view.result_open():
+		view.world_release(_press_at)
+	_pressed = false
+	_press_at = Vector2.INF
 
 
 func _on_menu_choice(choice: String) -> void:

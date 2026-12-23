@@ -542,6 +542,10 @@ func read(open_it: bool) -> void:
 	_sync_card()
 
 
+func covers() -> bool:
+	return reading
+
+
 func _sync_card() -> void:
 	if ward.panel != null:
 		ward.show_card(reading)

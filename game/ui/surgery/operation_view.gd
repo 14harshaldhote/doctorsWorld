@@ -58,6 +58,7 @@ func _init(for_task: TrainingTask = null, in_lab: Node = null, for_profile: Play
 	super(for_task, in_lab)
 	profile = for_profile
 	trainer = "iyer"
+	add_to_group(TwoFingers.COVERS)
 	done_text = "Continue"
 
 
@@ -159,10 +160,9 @@ func _build_step() -> void:
 	_ways.add_child(_step)
 
 
-## Two fingers on what stands in the player's own room: larger, smaller,
-## round and along. True while they are at it.
-func two_fingers(event: InputEvent) -> bool:
-	return inside != null and not inside.waits() and not result_open() and inside.view.finger(event)
+## Two fingers are the score card's once it is up (TwoFingers).
+func covers() -> bool:
+	return result_open()
 
 
 ## Stands the doctor in the theatre, or takes them back out.

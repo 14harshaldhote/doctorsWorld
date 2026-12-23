@@ -21,7 +21,13 @@ var _space_down := false
 var _shown_phase := ""
 
 
+## Pressing a chest takes two hands, and those are no pinch (TwoFingers).
+func covers() -> bool:
+	return is_visible_in_tree()
+
+
 func _build() -> void:
+	add_to_group(TwoFingers.COVERS)
 	_leave.visible = false
 	_panel = _right_panel(280)
 	_panel.name = "Cpr"

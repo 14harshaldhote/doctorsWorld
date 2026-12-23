@@ -81,9 +81,11 @@ const FITS_WITHIN := 0.05
 ## after this long it comes small by itself (seconds).
 const TIGHT_FOR := 1.6
 const TABLE_FOR := 0.7
-## What two fingers can make of it: a matchbox, or as large as life.
+## What two fingers can make of it: a matchbox, or half as large again as
+## life. And how far off they can push it (metres).
 const TINY := 24.0
-const HUGE := 1.0
+const HUGE := 0.66
+const SLIDES_TO := 2.4
 ## A floor under the phone further than this from the one the bed stands on
 ## is another one, or a mistake (metres).
 const SAME_FLOOR := 0.15
@@ -306,38 +308,55 @@ func _exit_tree() -> void:
 # --- Two fingers ------------------------------------------------------------------
 
 ## Two fingers hold what stands there: larger, smaller, round and along, in
-## every place it can be. True while two of them are down.
-func finger(event: InputEvent) -> bool:
-	if not on or drawn or not placed or blend < 1.0:
-		_two.clear()
-		return false
-	# A pinch on an iPad's trackpad. (Its scrolling, or a mouse's wheel, is
-	# about the lists on the screen.)
-	var wheel := TwoFingers.wheel(event) if event is InputEventMagnifyGesture else 1.0
-	if wheel != 1.0:
-		_by_hand = true
-		_make(wheel)
-		return true
-	return _two.read(event, _handle)
+## every place it can be, and on its way there too.
+func _input(event: InputEvent) -> void:
+	_two.listen(self, event, on and not drawn and not held and showing and blend >= 1.0, _handle)
 
 
-func _handle(from: Array[Vector2], to: Array[Vector2]) -> void:
+func _handle() -> void:
 	_by_hand = true
 	_in_hand()
-	var move: Variant = TwoFingers.on_the_table(link, _pose, anchor.y, get_viewport().get_visible_rect().size, from, to)
-	if move == null:
-		_make(TwoFingers.apart(from, to))
+	if placed:
+		var way: Variant = _two.along(link, _pose, anchor.y, get_viewport().get_visible_rect().size)
+		var there := Vector2(anchor.x, anchor.z)
+		if way != null:
+			there = TwoFingers.within(there + (way as Vector2), there, _pose.origin, SLIDES_TO * size)
+		if way != null or _two.turned != 0.0:
+			stands.stand(Vector3(there.x, anchor.y, there.y), wrapf(facing - _two.turned, -PI, PI))
+			_slip = Vector3.ZERO
+			_slip_turn = 0.0
+	_make(_two.larger)
+	_two.click(_two.turned, size <= HUGE or size >= TINY)
+
+
+## Once the fingers are off it: what they made as large as life is no model
+## any more, but people to stand among, and "small" is the other way round
+## again. It stays where it is, as large as they made it.
+func _settle_by_hand() -> void:
+	if not _by_hand or not small or not placed or size > LEAST_LIFE or _two.holding():
 		return
-	var hold := move as Transform2D
-	var by := hold.get_scale().x
-	var could := size / clampf(size / by, HUGE, TINY)
-	hold = hold.scaled_local(Vector2.ONE * (could / by))
-	var there := hold * Vector2(anchor.x, anchor.z)
-	stands.stand(Vector3(there.x, anchor.y, there.y), wrapf(facing - hold.get_rotation(), -PI, PI))
-	_slip = Vector3.ZERO
-	_slip_turn = 0.0
-	_make(could)
-	_two.click(hold.get_rotation(), size <= HUGE or size >= TINY)
+	life = size
+	_life_wants = life
+	fit.smaller = life
+	sits = false
+	by_room = false
+	guessed = false
+	_unchecked = false
+	_scale_by(link.resize(1.0))
+	tall = _pose.origin.y - anchor.y
+	_mark = anchor
+	_put_from = RoomGuard.standing(_pose)
+	changed.emit()
+
+
+## Where the phone is in metres of the player's own.
+func real_pose() -> Transform3D:
+	return Transform3D(link.pose.basis, link.pose.origin / link.bigger)
+
+
+## How many times smaller than life it stands there.
+func scaled_down() -> float:
+	return size if small else life
 
 
 ## So many times larger, where it stands.
@@ -350,6 +369,7 @@ func _make(by: float) -> void:
 ## What is as large as life becomes a model of that size, on the same spot:
 ## that is what a hand can take hold of.
 func _in_hand() -> void:
+	_asks = false
 	if small:
 		return
 	sits = true
@@ -505,7 +525,8 @@ func _forget_the_room() -> void:
 	placed = false
 	_squeezed = false
 	_as_tall_as(HELD)
-	life = _life_wants
+	if not _by_hand:
+		life = _life_wants
 	_waited = 0.0
 	_lost = 0.0
 	shown_for = 0.0
@@ -766,6 +787,8 @@ func _as_tall_as(high: float) -> void:
 
 ## A step towards that. It grows and shrinks where it stands.
 func _live(pace: float) -> void:
+	if _by_hand:
+		_life_wants = life
 	if absf(_life_wants / life - 1.0) >= FITS_WITHIN or pace >= 1.0:
 		life = lerpf(life, _life_wants, UiKit.motion_weight(pace))
 	fit.smaller = _life_wants
@@ -965,6 +988,7 @@ func _move_to(where: Vector3, turned: float, pace: float = GLIDE) -> void:
 ## Every picture once the bed is down. It stays put: only its height is put
 ## right, once, as the phone learns it.
 func _keep_it_there() -> void:
+	_settle_by_hand()
 	if small:
 		if link.there and guessed:
 			var desk := DeskTop.under(link, _deep())

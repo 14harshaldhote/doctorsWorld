@@ -770,13 +770,9 @@ CPU, so it is done ahead of time into a holding folder and brought in with
 one full `make_voices.py` run (never `--only`, which deletes clips other
 characters' takes still use), then `check_voices.py --retake` until all pass.
 
-Some characters' whole story lines are recorded with ElevenLabs instead:
-Mr. Nair, Leela and Aarav Thomas, and the doctor's family (Mum, Dad, Anu),
-the first voices a player hears at length; and the voices that stayed
-samey after the acting pass: Neha (all 131 lines, so a theatre scene never
-switches voice halfway), Dr. Bose, Maria and Peter Fernandes, Rubina Ali,
-the three complaint relatives (relative_a, relative_b, relative_c) and the
-casualty boy. A recording sits in
+Two characters' whole story lines are recorded with ElevenLabs instead:
+Neha (all 131 lines, so a theatre scene never switches voice halfway) and
+Dr. Bose. A recording sits in
 `tools/voice_eleven/<who>/<first 12 of the sha1 of the line as written>.ogg`
 and `make_voices.py` plays it in place of the acting voice's take (same
 trim, room and level); pieces (numbers, the words around a name) stay with
@@ -787,7 +783,19 @@ word; otherwise Whisper's word times place it), every cut heard again on
 its own. The checker
 holds them to everything but the likeness (they are a different voice from
 the Kokoro sample), and never retakes one: a failure is listed for a person
-to listen to. The About screen credits ElevenLabs.
+to listen to. The About screen credits ElevenLabs. The doctor's family, Mr.
+Nair, the Thomases, the Fernandes family, Rubina Ali, the complaint
+relatives and the casualty boy were ElevenLabs voices until 1.38.2.
+
+**How natural it sounds.** Right words aren't enough. Two models trained on
+what listeners said about recordings, UTMOS and Microsoft's DistillMOS, give
+every clip a mark out of five for sounding like a person. Most characters
+sit at 4.3 to 4.5. In 1.38.2 all 12,692 recordings were marked: whatever
+both put low was performed again, and of several takes the one that both
+liked best, with all its words right and its tune still alive, was kept
+(`tools/voice_takes.json`). The family's ElevenLabs lines were the lowest in
+the game, so they moved to the acting voice. A line that sounded dull in
+every voice was rewritten.
 
 **One take for back-to-back lines.** When one character says two or three
 lines in a row, made one at a time they could come out as two people
@@ -1962,10 +1970,18 @@ theatre, casualty's beds, Ward 4's beds and the ward on the table alike.
   facing the way it faced. Only its height is still put right (`_keep_it_there`),
   and a bed that turns out to stand in a cupboard moves over in the first six
   seconds, unless they have walked. Only the player moves it from then on.
-- **Two fingers** (`TwoFingers`) make every scene larger or smaller, turn it
-  and slide it: the bits of table under the fingers stay under them. What was as
-  large as life becomes a model of that size on the same spot (`_in_hand()`),
-  and a size made by hand is kept.
+- **Two fingers** (`TwoFingers`) make every scene larger or smaller where it
+  stands, turn it and slide it. They are read in `_input()`, before any button,
+  list or talk box: on a real iPhone every control keeps the touches that land
+  on it, and at a ward bed the talk box covers the whole screen. Whoever had
+  begun to press something is told to `let_go()` (group `pressed`), and whoever
+  lies over everything says so with `covers()` (group `covers`): a menu, a card,
+  a chart, the score, and CPR, which takes two hands. A pinch is never straight,
+  so it turns and slides nothing until the fingers clearly mean it (`ROUND`,
+  `ALONG`). What was as large as life becomes a model while they hold it
+  (`_in_hand()`) and people to stand among again when it is near life size as
+  they let go (`_settle_by_hand()`). A size made by hand is kept. Tests send
+  fingers the way a phone does: `AutoPlayer.push_fingers()`.
 - **Nothing of ours that isn't there.** No walls, no floor, no box, and
   nothing that hangs from a ceiling: `TableView.leave_out_the_shell()` for the
   ward, `OperatingTable.lamps` and `InsideTheatre`'s standing lamp for the

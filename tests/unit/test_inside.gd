@@ -258,25 +258,10 @@ func _walk(theatre: Theatre, phone: FakeTableLink, to: Vector3, look: Vector3, s
 		theatre.update(STEP)
 
 
-## Two fingers on the glass, from two places to two others.
+## Two fingers on the glass, from two places to two others, the way a phone
+## sends them.
 func _pinch(theatre: Theatre, from: Array[Vector2], to: Array[Vector2]) -> void:
-	for finger in 2:
-		var down := InputEventScreenTouch.new()
-		down.index = finger
-		down.position = from[finger]
-		down.pressed = true
-		theatre._unhandled_input(down)
-	for step in 20:
-		for finger in 2:
-			var drag := InputEventScreenDrag.new()
-			drag.index = finger
-			drag.position = from[finger].lerp(to[finger], (step + 1) / 20.0)
-			theatre._unhandled_input(drag)
-	for finger in 2:
-		var up := InputEventScreenTouch.new()
-		up.index = finger
-		up.position = to[finger]
-		theatre._unhandled_input(up)
+	AutoPlayer.push_fingers(theatre.get_viewport(), from, to, 20)
 
 
 ## Like a line in Apple's Measure: they walk all the way round it and look at

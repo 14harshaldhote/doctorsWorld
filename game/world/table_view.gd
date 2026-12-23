@@ -36,6 +36,8 @@ const SMALLEST := 0.45
 const LARGEST := 5.0
 const TINY := 0.25
 const HUGE := SCALE
+## How far off two fingers can push it (metres).
+const SLIDES_TO := 1.5
 const DESK_SKY := Color("#2A3B40")
 const NIGHT_DESK_SKY := Color("#141E22")
 const WOOD := Color("#A9744A")
@@ -593,37 +595,32 @@ func pinch(by: float) -> void:
 	size = clampf(size * by, TINY, HUGE)
 
 
-## Two fingers on the glass hold the table under them: apart makes the model
-## larger, round turns it, along slides it over the table.
-func _handle(from: Array[Vector2], to: Array[Vector2]) -> void:
+## Two fingers make the model larger and smaller where it stands, turn it
+## and push it over the table.
+func _input(event: InputEvent) -> void:
+	_two.listen(self, event, on and blend >= 0.5, _handle)
+
+
+func _handle() -> void:
+	pinch(_two.larger)
 	if drawn or not placed:
-		pinch(TwoFingers.apart(from, to))
 		return
-	var move: Variant = TwoFingers.on_the_table(link, _pose, anchor.y, get_viewport().get_visible_rect().size, from, to)
-	if move == null:
-		pinch(TwoFingers.apart(from, to))
-		return
-	var was := size
-	var hold := move as Transform2D
-	pinch(hold.get_scale().x)
-	hold = hold.scaled_local(Vector2.ONE * (size / was / hold.get_scale().x))
-	var there := hold * Vector2(anchor.x, anchor.z)
-	stands.stand(Vector3(there.x, anchor.y, there.y), stands.facing)
-	turn = wrapf(turn - hold.get_rotation(), -PI, PI)
-	_two.click(hold.get_rotation(), size <= TINY or size >= HUGE)
+	var way: Variant = _two.along(link, _pose, anchor.y, get_viewport().get_visible_rect().size)
+	if way != null:
+		var here := Vector2(anchor.x, anchor.z)
+		var there := TwoFingers.within(here + (way as Vector2), here, _pose.origin, SLIDES_TO)
+		stands.stand(Vector3(there.x, anchor.y, there.y), stands.facing)
+	turn = wrapf(turn - _two.turned, -PI, PI)
+	_two.click(_two.turned, size <= TINY or size >= HUGE)
 
 
-## Takes the touches and wheels that belong to the model. True when two
-## fingers are at work, so the first one isn't taken for a drag.
-func finger(event: InputEvent) -> bool:
-	if not on or blend < 0.5:
-		_two.clear()
+## A mouse's wheel, or two fingers along a trackpad. True when it was one.
+func wheel(event: InputEvent) -> bool:
+	var by := TwoFingers.wheel(event)
+	if not on or blend < 0.5 or by == 1.0:
 		return false
-	var wheel := TwoFingers.wheel(event)
-	if wheel != 1.0:
-		pinch(wheel)
-		return true
-	return _two.read(event, _handle)
+	pinch(by)
+	return true
 
 
 # --- The model, the desk and the picture behind them ---------------------------------

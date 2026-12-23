@@ -24,6 +24,7 @@ var _place: Callable
 var _spent: PackedFloat32Array = []
 var _clock := 0.0
 var _since := 0.0
+var _saving := -1
 
 
 func _ready() -> void:
@@ -123,8 +124,21 @@ func _shot(shot_name: String) -> void:
 	_panel.visible = false
 	await RenderingServer.frame_post_draw
 	var picture := get_viewport().get_texture().get_image()
-	WorkerThreadPool.add_task(func() -> void: picture.save_jpg("user://tour/%s.jpg" % shot_name, 0.85))
+	_wait_for_pictures()
+	_saving = WorkerThreadPool.add_task(func() -> void: picture.save_jpg("user://tour/%s.jpg" % shot_name, 0.85))
 	_panel.visible = not _words.text.is_empty()
+
+
+## A picture still being written when the app closes takes the app down with
+## it (an iPhone did that on 23 December 2026), so each one is waited for.
+func _wait_for_pictures() -> void:
+	if _saving >= 0:
+		WorkerThreadPool.wait_for_task_completion(_saving)
+		_saving = -1
+
+
+func _exit_tree() -> void:
+	_wait_for_pictures()
 
 
 ## Something to do for a while, with a picture halfway and one at the end.

@@ -72,6 +72,8 @@ var _pressed := false
 
 func _init(for_ward: Ward) -> void:
 	ward = for_ward
+	add_to_group(TwoFingers.PRESSED)
+	add_to_group(TwoFingers.COVERS)
 
 
 static func words() -> Dictionary:
@@ -451,11 +453,6 @@ func showing() -> bool:
 func input(event: InputEvent) -> bool:
 	if not _shown:
 		return false
-	if view.finger(event):
-		# Two fingers hold the bed: the first one was no tap.
-		_pressed = false
-		_press_at = Vector2.INF
-		return true
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
@@ -476,6 +473,17 @@ func input(event: InputEvent) -> bool:
 
 func tap(_point: Vector2) -> void:
 	pass
+
+
+## True while something to read lies over the bed (TwoFingers).
+func covers() -> bool:
+	return false
+
+
+## Two fingers hold the bed: the first one was no tap (TwoFingers).
+func let_go() -> void:
+	_pressed = false
+	_press_at = Vector2.INF
 
 
 func _keys() -> Vector2:

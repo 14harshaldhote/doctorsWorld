@@ -693,6 +693,8 @@ func _table() -> void:
 			await _seconds(ward, 0.5)
 			if ward.tabletop.waits():
 				_note(_where, "a tap didn't put the model down")
+			await _seconds(ward, 1.0)
+			await _pinch(ward.tabletop.view, func() -> void: await _seconds(ward, 1.0))
 		await _seconds(ward, 2.0)
 		_audit()
 		# The hidden cat, if it can be seen from here.
@@ -835,6 +837,7 @@ func _own_room(theatre: Theatre, phone: FakeTableLink) -> void:
 	await _theatre_for(theatre, 1.0)
 	if inside.view.looking():
 		_note(_where, "a tap didn't put the theatre down")
+	await _pinch(inside.view, func() -> void: await _theatre_for(theatre, 1.0))
 	var stops: Array = InsideTheatre.data()["safety"]["stops"].keys()
 	for index in stops.size() * 2:
 		var why: String = stops[index % stops.size()]
@@ -921,6 +924,8 @@ func _beds() -> void:
 				_note(_where, "a tap didn't put the bed down")
 		await _look_at_bed(ward, phone, 1.5)
 		_audit()
+		if phone != null:
+			await _pinch(inside.view, func() -> void: await _look_at_bed(ward, phone, 1.0))
 		for turn in 2:
 			await _see_one(ward, phone)
 			if inside.bar.other.is_visible_in_tree():
@@ -993,6 +998,28 @@ func _see_one(ward: Ward, phone: FakeTableLink) -> void:
 		inside.read(false)
 	await _look_at_bed(ward, phone, 0.5)
 	_audit()
+
+
+## Two fingers make what stands in the room larger, then smaller again, on
+## the free glass and wherever a panel lies too. wait lets the scene run.
+func _pinch(view: Node3D, wait: Callable) -> void:
+	var screen := root.get_visible_rect().size
+	for at: Vector2 in [Vector2(0.5, 0.5), Vector2(0.3, 0.6), Vector2(0.7, 0.6), Vector2(0.5, 0.35), Vector2(0.5, 0.85)]:
+		for wider: bool in [false, true]:
+			var middle := screen * at
+			var near: Array[Vector2] = [middle - Vector2(screen.x * 0.07, 0), middle + Vector2(screen.x * 0.07, 0)]
+			var far: Array[Vector2] = [middle - Vector2(screen.x * 0.14, 0), middle + Vector2(screen.x * 0.14, 0)]
+			var was := _scale_of(view)
+			AutoPlayer.push_fingers(root, near if wider else far, far if wider else near)
+			await wait.call()
+			var by := _scale_of(view) / was
+			if absf(by - 1.0) < 0.2:
+				_note(_where, "two fingers at %s did nothing (%.2f)" % [at, by])
+
+
+## How large it stands there, life size being 1.
+func _scale_of(view: Node3D) -> float:
+	return (view as TableView).size / TableView.SCALE if view is TableView else 1.0 / (view as InsideView).scaled_down()
 
 
 func _look_at_bed(ward: Ward, phone: FakeTableLink, seconds: float) -> void:
@@ -1086,6 +1113,8 @@ func _rounds() -> void:
 				_note(_where, "a tap didn't put the bed down")
 		await _look_at_bed(ward, phone, 1.5)
 		_audit()
+		if phone != null:
+			await _pinch(inside.view, func() -> void: await _look_at_bed(ward, phone, 1.0))
 		await _press_real(inside.bar, "SignSit")
 		await _look_at_bed(ward, phone, 0.5)
 		_audit()

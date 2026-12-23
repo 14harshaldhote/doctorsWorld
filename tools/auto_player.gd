@@ -1062,6 +1062,34 @@ static func push_mouse(viewport: Viewport, point: Vector2, pressed: bool) -> voi
 	viewport.push_input(event, true)
 
 
+## Two fingers on the glass from two points to two others, sent the way a
+## phone sends them: through the engine's front door, where the first finger
+## also becomes a mouse, so whatever lies on top gets its say.
+static func push_fingers(viewport: Viewport, from: Array[Vector2], to: Array[Vector2], steps: int = 12) -> void:
+	var glass := viewport.get_final_transform()
+	for index in 2:
+		_push_finger(index, true, glass * from[index])
+	for step in steps:
+		for index in 2:
+			var drag := InputEventScreenDrag.new()
+			drag.index = index
+			drag.position = glass * from[index].lerp(to[index], (step + 1.0) / steps)
+			drag.relative = drag.position - glass * from[index].lerp(to[index], float(step) / steps)
+			Input.parse_input_event(drag)
+			Input.flush_buffered_events()
+	for index in 2:
+		_push_finger(index, false, glass * to[index])
+
+
+static func _push_finger(index: int, down: bool, at: Vector2) -> void:
+	var touch := InputEventScreenTouch.new()
+	touch.index = index
+	touch.pressed = down
+	touch.position = at
+	Input.parse_input_event(touch)
+	Input.flush_buffered_events()
+
+
 ## The control a pointer at this point lands on (it moves the pointer there).
 static func control_at(viewport: Viewport, point: Vector2) -> Control:
 	var motion := InputEventMouseMotion.new()

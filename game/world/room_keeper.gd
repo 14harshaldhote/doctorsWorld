@@ -254,7 +254,7 @@ func _mind_the_room() -> void:
 	var go_on := card.button("carry_on")
 	if go_on == null:
 		return
-	go_on.disabled = not guard.calm(view.link.pose, view.anchor) \
+	go_on.disabled = not guard.calm(view.real_pose(), view.anchor / view.link.bigger) \
 		or (guard.stopped in ["visitor", "busy"] and visitor("person") != null) \
 		or (guard.stopped == "hot" and view.link.heat >= FAR_TOO_HOT)
 

@@ -348,21 +348,6 @@ func test_drags_turn_and_pinches_size() -> void:
 	expect_equal(view.size, TableView.HUGE, "as large as life, if they like")
 
 
-func _touch(ward: Ward, finger: int, at: Vector2, down: bool) -> void:
-	var event := InputEventScreenTouch.new()
-	event.index = finger
-	event.position = at
-	event.pressed = down
-	ward._unhandled_input(event)
-
-
-func _slide(ward: Ward, finger: int, at: Vector2) -> void:
-	var event := InputEventScreenDrag.new()
-	event.index = finger
-	event.position = at
-	ward._unhandled_input(event)
-
-
 ## Like a line in Apple's Measure: once it is down they walk round it, look at
 ## other tables and lean in, and it stays where it is, as large as it is,
 ## facing the way it faces.
@@ -394,8 +379,8 @@ func test_what_is_down_stays_down() -> void:
 	expect_equal(view.middle, was[3])
 
 
-## The bits of table under two fingers stay under them.
-func test_two_fingers_hold_the_table() -> void:
+## A ward on a real table, seen from a chair.
+func _on_a_table() -> Array:
 	var made := _phone()
 	var ward := made[0] as Ward
 	var phone := made[1] as FakeTableLink
@@ -404,25 +389,81 @@ func test_two_fingers_hold_the_table() -> void:
 	ward.tabletop.toggle()
 	phone.hold_at(Vector3(0, 0.5, 0.6), Vector3.ZERO, false)
 	_see(ward, phone, 3.0)
+	return made
+
+
+## Two fingers as a phone sends them, by so much round the middle.
+func _fingers(ward: Ward, from: Array[Vector2], to: Array[Vector2]) -> void:
+	var middle := ward.get_viewport().get_visible_rect().size / 2.0
+	var first: Array[Vector2] = [middle + from[0], middle + from[1]]
+	var last: Array[Vector2] = [middle + to[0], middle + to[1]]
+	AutoPlayer.push_fingers(ward.get_viewport(), first, last, 20)
+
+
+## Apart makes it larger, on the same spot, as nobody pinches quite straight.
+func test_two_fingers_make_the_ward_larger_where_it_stands() -> void:
+	var made := _on_a_table()
+	var ward := made[0] as Ward
 	var view := ward.tabletop.view
-	var size := view.size
-	var middle := phone.screen / 2.0
-	var from: Array[Vector2] = [middle + Vector2(-120, 30), middle + Vector2(120, -10)]
-	var to: Array[Vector2] = [middle + Vector2(-260, 90), middle + Vector2(270, -70)]
-	var places: Array[Variant] = [LabStation.ray_to_height(ward.camera, from[0], 0.0), LabStation.ray_to_height(ward.camera, from[1], 0.0)]
-	for finger in 2:
-		_touch(ward, finger, from[finger], true)
-	for step in 20:
-		for finger in 2:
-			_slide(ward, finger, from[finger].lerp(to[finger], (step + 1) / 20.0))
-	for finger in 2:
-		_touch(ward, finger, to[finger], false)
-	_see(ward, phone, 0.2)
-	expect(view.size > size * 1.6, "larger: %.2f, then %.2f" % [size, view.size])
-	for finger in 2:
-		var now := ward.camera.unproject_position(places[finger])
-		expect(now.distance_to(to[finger]) < 4.0, "under finger %d: %s, the finger is at %s" % [finger, now, to[finger]])
+	var was := [view.anchor, view.turn, view.size]
+	_fingers(ward, [Vector2(-120, 30), Vector2(120, -10)], [Vector2(-260, 60), Vector2(240, -50)])
+	_see(ward, made[1], 0.5)
+	expect(view.size > float(was[2]) * 1.8, "larger: %.2f, then %.2f" % [was[2], view.size])
+	expect(view.anchor.distance_to(was[0]) < 0.001 and is_equal_approx(view.turn, was[1]), "and it went nowhere")
 	expect(ward.mode == "walk" and not ward.is_walking("you"), "and it was no tap")
+	_fingers(ward, [Vector2(-260, 60), Vector2(240, -50)], [Vector2(-120, 30), Vector2(120, -10)])
+	_see(ward, made[1], 0.5)
+	expect_near(view.size, was[2], 0.1, "and back")
+
+
+func test_two_fingers_push_and_turn_the_ward() -> void:
+	var made := _on_a_table()
+	var ward := made[0] as Ward
+	var view := ward.tabletop.view
+	var was := [view.anchor, view.turn, view.size]
+	_fingers(ward, [Vector2(-100, 0), Vector2(100, 0)], [Vector2(100, 0), Vector2(300, 0)])
+	_see(ward, made[1], 0.5)
+	expect(view.anchor.x > (was[0] as Vector3).x + 0.05, "pushed to the right: %s, then %s" % [was[0], view.anchor])
+	expect_near(view.size, was[2], 0.05, "as large as it was")
+	var at := view.anchor
+	_fingers(ward, [Vector2(-150, 0), Vector2(150, 0)], [Vector2(0, -150), Vector2(0, 150)])
+	_see(ward, made[1], 0.5)
+	expect(absf(wrapf(view.turn - float(was[1]), -PI, PI)) > 1.0, "turned: %.2f, then %.2f" % [was[1], view.turn])
+	expect(view.anchor.distance_to(at) < 0.02, "on the spot")
+
+
+## On a real phone everything on the screen gets a touch first. None of it
+## keeps one of two fingers, and a button under one of them isn't pressed.
+func test_no_button_takes_one_of_two_fingers() -> void:
+	var made := _on_a_table()
+	var ward := made[0] as Ward
+	var view := ward.tabletop.view
+	var over := Button.new()
+	over.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var pressed := [0]
+	over.pressed.connect(func() -> void: pressed[0] += 1)
+	var glass := CanvasLayer.new()
+	glass.add_child(over)
+	add_node(glass)
+	var was := view.size
+	_fingers(ward, [Vector2(-100, 0), Vector2(100, 0)], [Vector2(-220, 0), Vector2(220, 0)])
+	expect(view.size > was * 1.8, "larger: %.2f, then %.2f" % [was, view.size])
+	expect_equal(pressed[0], 0, "and nothing pressed")
+	var middle := ward.get_viewport().get_visible_rect().size / 2.0
+	AutoPlayer.push_mouse(ward.get_viewport(), middle, true)
+	AutoPlayer.push_mouse(ward.get_viewport(), middle, false)
+	expect_equal(pressed[0], 1, "one finger still presses it")
+	# Two fingers up from the bottom edge are no swipe for the phone.
+	glass.hide()
+	was = view.size
+	var low := ward.get_viewport().get_visible_rect().size.y / 2.0 - 20.0
+	_fingers(ward, [Vector2(-100, low), Vector2(100, low)], [Vector2(-50, low - 200), Vector2(50, low - 200)])
+	expect(not ward.hud.phone_open() and view.size < was, "smaller, and no phone")
+	# A menu keeps its fingers.
+	was = view.size
+	(ward.hud.find_child("Menu", false, false) as Control).show()
+	_fingers(ward, [Vector2(-220, 0), Vector2(220, 0)], [Vector2(-100, 0), Vector2(100, 0)])
+	expect_equal(view.size, was, "nothing moves behind the menu")
 
 
 ## In one picture everybody is about twice as large as in a row, and nobody

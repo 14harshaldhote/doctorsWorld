@@ -23,7 +23,13 @@ func _init(title: String, lines: Array, choices: Array, shade: float) -> void:
 	_shade = shade
 
 
+## Two fingers are the card's while it is up (TwoFingers).
+func covers() -> bool:
+	return is_visible_in_tree()
+
+
 func _ready() -> void:
+	add_to_group(TwoFingers.COVERS)
 	UiKit.fill(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var dark := ColorRect.new()

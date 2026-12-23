@@ -357,14 +357,13 @@ func _in_the_middle() -> Dictionary:
 
 # --- Fingers ------------------------------------------------------------------------
 
-## Takes the pinches, wheels and drags meant for the model. True when the
+## Takes the wheels and drags meant for the model. True when the
 ## event has been used.
 func input(event: InputEvent, pressed_at: Vector2, pressed: bool) -> bool:
 	if not out():
 		_dragging = false
 		return false
-	if view.finger(event):
-		_dragging = true
+	if view.wheel(event):
 		return true
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT and button.pressed:

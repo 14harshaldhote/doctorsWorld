@@ -97,6 +97,7 @@ var _goal_trust := -1.0
 
 
 func _ready() -> void:
+	add_to_group(TwoFingers.PRESSED)
 	theme = UiKit.theme()
 	UiKit.fill(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -744,6 +745,15 @@ func _gui_input(event: InputEvent) -> void:
 		_skip_ring.queue_redraw()
 		if not was_hold and not (_dragging and elsewhere):
 			tap()
+
+
+## The finger was one of two, which hold what stands in the room
+## (TwoFingers): no tap.
+func let_go() -> void:
+	_pressing = false
+	_dragging = false
+	_held = 0.0
+	_skip_ring.queue_redraw()
 
 
 ## A keyboard (the Mac): Space or Return does what a tap does, and 1 to 9

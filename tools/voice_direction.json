@@ -3689,7 +3689,7 @@
 "style": "lively"
 },
 "For life. I'll write it in my diary. In red.": {
-"style": "dry"
+"style": "plain"
 },
 "For real this time. You said that like a diagnosis. Okay, Doctor. Okay.": {
 "style": "tired"
@@ -4323,7 +4323,7 @@
 "style": "dry"
 },
 "He cried. In the car. Twice.": {
-"style": "mock"
+"style": "soft"
 },
 "He did say that. I have it in writing.": {
 "style": "dry"
@@ -12820,7 +12820,7 @@
 "style": "dry"
 },
 "Well. You asked. Write that down somewhere.": {
-"style": "dry"
+"style": "plain"
 },
 "Well. You listened. That's more than most of them do. Suresh will hear good things.": {
 "style": "dry"
@@ -13038,7 +13038,7 @@
 "say": "Write it on the wall. And write it on your hand, Dr. Qureshi. [chuckle] I've seen you do it."
 },
 "Write it. With the time.": {
-"style": "dry"
+"style": "plain"
 },
 "Write the time on everything. If it isn't written, it didn't happen. If it isn't timed, it happened whenever the lawyer says.": {
 "style": "dry"
@@ -13887,6 +13887,15 @@
 "style": "dry"
 },
 "Operation: keyhole removal of the appendix.": {
+"style": "plain"
+},
+"Can I have it back after?": {
+"style": "dry"
+},
+"A battery? From the remote? Oh God. Aarav!": {
+"style": "soft"
+},
+"Now. Yes. Okay. Aarav, hold my hand.": {
 "style": "plain"
 }
 }

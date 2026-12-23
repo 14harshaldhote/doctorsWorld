@@ -1,4 +1,32 @@
 {
+ "anu\tEmergency. Not medical. Worse. College fest is next week and Mum says I should just wear something from your cupboard.": {
+  "where": "evenings/vc_anu_fest",
+  "who": "anu",
+  "lines": [
+   "Emergency. Not medical. Worse. College fest is next week and Mum says I should just wear something from your cupboard.",
+   "Your cupboard is ninety percent scrubs. I'm not going to my fest dressed as a ward. Huge respect. Not the vibe."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "a1707f692b35fc4b",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "anu\tMum went to your hospital? Like, physically? With a tiffin? I'm screaming.": {
+  "where": "evenings/vc_after_visit",
+  "who": "anu",
+  "lines": [
+   "Mum went to your hospital? Like, physically? With a tiffin? I'm screaming.",
+   "She's told the whole building it's a five star hospital. She also said one of the nurses was very strict. Which one?"
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "d355e443ef28d3e1",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
  "banerjee\tBeta! Look at you! A white coat with your name stitched on it. In gold!": {
   "where": "chief/cb_banerjee_arrive",
   "who": "banerjee",
@@ -49,6 +77,34 @@
    "Somebody's been asking about the lobby fountain again, not me. I want that on record. I've moved on. I've grown.",
    "Though if it did come back, I'd suggest a small statue. Not of me. Of a bone. A femur, perhaps."
   ]
+ },
+ "dad\tDid you get my forward? The one about turmeric curing everything. It has a doctor in it. A real one. With a coat.": {
+  "where": "evenings/vc_forwards",
+  "who": "dad",
+  "lines": [
+   "Did you get my forward? The one about turmeric curing everything. It has a doctor in it. A real one. With a coat.",
+   "Seventy-two thousand people forwarded it. They can't all be wrong."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "420eae4c1de90792",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "dad\tHello? Surgeon? It's your father. I'm just checking how the word sounds out loud.": {
+  "where": "phone/calls/lines",
+  "who": "dad",
+  "lines": [
+   "Hello? Surgeon? It's your father. I'm just checking how the word sounds out loud.",
+   "...It sounds good. Okay. That's all. Your mother is saying eat. Eat. Bye."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "23c7ab44972b8638",
+  "ok": true,
+  "tried": [],
+  "heard": []
  },
  "dev\tI got into the entrance coaching. The hard one. Dad drove me there and didn't say a word the whole way. Then he bought me a stethoscope.": {
   "where": "echoes/arcs/dev/stages/lines",
@@ -3658,6 +3714,94 @@
    "Normal,\" she said, so, my heartburn waited for a brick layer."
   ]
  },
+ "mum\tHello? Beta? Can you hear me? I'm on speaker. Your father is also here, pretending he's not listening.": {
+  "where": "phone/calls/lines",
+  "who": "mum",
+  "lines": [
+   "Hello? Beta? Can you hear me? I'm on speaker. Your father is also here, pretending he's not listening.",
+   "So? Did you find the place? Is it big? Did anybody shout at you yet?"
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "9881e453a69868a1",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "mum\tNot yet means soon. Smile at the nurses. Nurses run hospitals. Doctors only think they do.": {
+  "where": "phone/calls/after/0",
+  "who": "mum",
+  "lines": [
+   "Not yet means soon. Smile at the nurses. Nurses run hospitals. Doctors only think they do.",
+   "Okay, go, go. Eat a banana at least. Bananas are fast."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "f799b894b13eaaf5",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "mum\tThere you are! No call for days. Days! I thought, either you're very busy or very dead. So I came to check which.": {
+  "where": "evenings/lf_mum_visit",
+  "who": "mum",
+  "lines": [
+   "There you are! No call for days. Days! I thought, either you're very busy or very dead. So I came to check which.",
+   "I brought rajma. Hot. In the steel dabba. Don't make that face. Everybody can see you making that face."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "6954c39d2f471cc9",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "mum\tWhat did you eat today? And don't say chai. Chai is not food. Chai is a feeling.": {
+  "where": "evenings/vc_food",
+  "who": "mum",
+  "lines": [
+   "What did you eat today? And don't say chai. Chai is not food. Chai is a feeling.",
+   "I'm sending a parcel with Gupta uncle's son. Thepla, pickle, and the laddoos you pretend you don't like."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "6e629695c9c52dd6",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "mum\tYou're quiet. You're never quiet on the phone. You were quiet when you were six and broke the mixie.": {
+  "where": "evenings/vc_loss",
+  "who": "mum",
+  "lines": [
+   "You're quiet. You're never quiet on the phone. You were quiet when you were six and broke the mixie.",
+   "Somebody didn't make it today, na. You don't have to tell me. I can hear it."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "c361e43737abe2cf",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "nair\tSince six. My knee is the size of a coconut, and nobody's asked me a thing.": {
+  "where": "day1/nair/choose1.then",
+  "who": "nair",
+  "lines": [
+   "Since six. My knee is the size of a coconut, and nobody's asked me a thing.",
+   "Well. You asked. Write that down somewhere."
+  ],
+  "style": "lively",
+  "ok": false,
+  "tried": [
+   {
+    "take": 4,
+    "why": [
+     "the lines sound better one by one"
+    ]
+   }
+  ]
+ },
  "priya\tA bus lost its brakes at the toll plaza. It went through the queue of motorbikes like skittles.": {
   "where": "chief/cb_salim_triage_arrive",
   "who": "priya",
@@ -4791,6 +4935,48 @@
    "Venukurop already knows. You told him last night. Good. That decides the easy part.",
    "I'd like to tell her the rest myself. With you beside me, or without you, which?"
   ]
+ },
+ "relative_a\tMy father waited nine hours in your admissions bay with a broken wrist. Nine hours, on a plastic chair. He's seventy-four.": {
+  "where": "chief/hc_family_complaint/then",
+  "who": "relative_a",
+  "lines": [
+   "My father waited nine hours in your admissions bay with a broken wrist. Nine hours, on a plastic chair. He's seventy-four.",
+   "I've spoken to a lawyer. I'd rather speak to you."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "7c1554fc23cd9277",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "relative_b\tMy mother was sent home at midnight in a taxi, alone, in the rain, with a drip mark still bleeding. She's eighty.": {
+  "where": "chief/hc_family_complaint/then",
+  "who": "relative_b",
+  "lines": [
+   "My mother was sent home at midnight in a taxi, alone, in the rain, with a drip mark still bleeding. She's eighty.",
+   "I've spoken to a lawyer. I'd rather speak to you."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "da07311846712261",
+  "ok": true,
+  "tried": [],
+  "heard": []
+ },
+ "relative_c\tNobody told us my brother's operation was cancelled. We sat outside theatre for six hours. We found out from the cleaner.": {
+  "where": "chief/hc_family_complaint/then",
+  "who": "relative_c",
+  "lines": [
+   "Nobody told us my brother's operation was cancelled. We sat outside theatre for six hours. We found out from the cleaner.",
+   "I've spoken to a lawyer. I'd rather speak to you."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "d1b6999acc39a0c3",
+  "ok": true,
+  "tried": [],
+  "heard": []
  },
  "rj\tDoctor, doctor, your handwriting's a crime. The chemist needs a priest every time.": {
   "where": "songs/songs/roast/lines",
