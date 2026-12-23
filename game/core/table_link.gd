@@ -44,11 +44,18 @@ const FLATS := 24
 const EDGE := 12
 const POINTS := 400
 const SEEN := 8
+## How far away somebody's outline can say they are, in metres.
+const NEAREST := 0.15
+const FURTHEST := 12.0
 
 ## The last picture's brightness and colour, as two textures the table's
 ## shader puts together, and how the phone's screen crops it.
 var luma: ImageTexture
 var chroma: ImageTexture
+## The outline of the real people in it, the player's own hands too, for
+## InFront: who is there, and how far away. Null when nobody is, or when the
+## phone takes it easy.
+var near: ImageTexture
 var crop := Transform2D.IDENTITY
 ## Where the phone is and how its lens sees, in metres, from wherever it was
 ## when the camera started.
@@ -113,6 +120,7 @@ var bigger := 1.0
 
 var _last := ""
 var _order := ""
+var _outline: ImageTexture
 
 
 func supported() -> bool:
@@ -172,6 +180,7 @@ func stop() -> void:
 	spot = null
 	held = null
 	level = null
+	near = null
 	steady = false
 	there = false
 	sight = 0.5
@@ -211,7 +220,8 @@ func read(bytes: PackedByteArray, file: FileAccess = null) -> bool:
 	var colour_high := bytes.decode_u32(20)
 	var bright := wide * high
 	var coloured := colour_wide * colour_high * 2
-	var picture := HEADER + ROOM + (bright + coloured) * mini(bytes.decode_u32(208), 1)
+	var kept := mini(bytes.decode_u32(228), 1 << 20)
+	var picture := HEADER + ROOM + (bright + coloured + kept) * mini(bytes.decode_u32(208), 1)
 	if wide == 0 or colour_wide == 0 or (bytes.size() if file == null else file.get_length()) < picture + bright + coloured:
 		return false
 	steady = bytes.decode_u32(24) == 2
@@ -251,6 +261,16 @@ func read(bytes: PackedByteArray, file: FileAccess = null) -> bool:
 		Image.FORMAT_L8)
 	chroma = _picture(chroma, file.get_buffer(coloured) if file != null else bytes.slice(picture + bright, picture + bright + coloured),
 		colour_wide, colour_high, Image.FORMAT_RG8)
+	var near_wide := bytes.decode_u32(220)
+	var near_high := bytes.decode_u32(224)
+	var points := near_wide * near_high * 2
+	near = null
+	if points > 0 and points <= kept:
+		var from := picture + bright + coloured
+		var outline := file.get_buffer(points) if file != null else bytes.slice(from, from + points)
+		if outline.size() == points:
+			_outline = _picture(_outline, outline, near_wide, near_high, Image.FORMAT_RG8)
+			near = _outline
 	return true
 
 

@@ -175,6 +175,7 @@ jobs:
             -o /tmp/feel_bridge tests/ios/feel_bridge_test.mm addons/dw_feel/feel_ios.cpp \
             -framework Foundation -framework CoreHaptics
           /tmp/feel_bridge
+          xcrun -sdk iphoneos clang -fsyntax-only -Werror -arch arm64 -miphoneos-version-min=15.0 tests/ios/sdk_check.m
 
       - name: Import the project
         run: ~/godot/Godot.app/Contents/MacOS/Godot --headless --path . --import

@@ -45,6 +45,12 @@ var put_at := Vector3.ZERO
 var things: Array[AABB] = []
 var walls: Array = []
 var who: Array = []
+## Real people and hands with their outline: [from, to, how thick], in the
+## room. "held" ones ([..., true]) are measured from the phone, like the
+## player's own arm.
+var bodies: Array = []
+## How fine that outline is (a real phone's is 256 by 192).
+var outline := Vector2i(64, 48)
 ## Other ground: [where (x, z), how much higher (metres)]. A kerb's road is
 ## lower, and one under the floor makes that the uneven kind.
 var ground: Array = []
@@ -164,9 +170,55 @@ func frame(draw: bool = true) -> PackedByteArray:
 	bytes.encode_float(216, 0.005 if finger else 0.2)
 	bytes.encode_float(248, bright)
 	bytes.encode_float(252, lamp)
+	var near_bytes := _outline_bytes()
+	if not bodies.is_empty():
+		bytes.encode_u32(220, outline.x)
+		bytes.encode_u32(224, outline.y)
+		bytes.encode_u32(228, near_bytes.size())
 	bytes.append_array(_room_bytes())
 	bytes.append_array(_picture_bytes(draw))
+	bytes.append_array(near_bytes)
 	return bytes
+
+
+## Who is there and how far away, as the phone's own finder says it.
+func _outline_bytes() -> PackedByteArray:
+	var bytes := PackedByteArray()
+	if bodies.is_empty():
+		return bytes
+	bytes.resize(outline.x * outline.y * 2)
+	for y in outline.y:
+		for x in outline.x:
+			var far := _body_at(_ray((x + 0.5) / outline.x, (y + 0.5) / outline.y))
+			var past := far
+			# The distance goes on for one point past the outline.
+			for step: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				if past == INF:
+					past = _body_at(_ray((x + step.x + 0.5) / outline.x, (y + step.y + 0.5) / outline.y))
+			var at_point := (y * outline.x + x) * 2
+			bytes[at_point] = 255 if far < INF else 0
+			bytes[at_point + 1] = 0 if past == INF else clampi(roundi(1.0 + 254.0 * log(past / NEAREST) / log(FURTHEST / NEAREST)), 1, 255)
+	return bytes
+
+
+## Out through a point of the picture (shares of it), one metre deep.
+func _ray(across: float, down: float) -> Vector3:
+	return at.basis * Vector3((across - 0.5) * WIDE / FOCAL, -(down - 0.5) * HIGH / FOCAL, -1.0)
+
+
+## How far in front of the phone somebody is along that ray, or INF.
+func _body_at(ray: Vector3) -> float:
+	var nearest := INF
+	for body: Array in bodies:
+		var from := body[0] as Vector3
+		var to := body[1] as Vector3
+		if body.size() > 3:
+			from = at * from
+			to = at * to
+		var ends := Geometry3D.get_closest_points_between_segments(at.origin, at.origin + ray * 20.0, from, to)
+		if ends[0].distance_to(ends[1]) < float(body[2]):
+			nearest = minf(nearest, (ends[0] - at.origin).dot(-at.basis.z))
+	return nearest
 
 
 ## The Room part of the file: the floor, the walls and the boxes' tops as
@@ -256,6 +308,8 @@ func _standing_there(ray: Vector3, behind: Color) -> Color:
 			nearest = at.origin.distance_to(hit) / ray.length()
 			var up: float = hit.y
 			colour = Color("#B0674F") if up > box.end.y - 0.01 else Color("#8F4F3D")
+	if _body_at(ray) < nearest:
+		colour = Color("#C98F6B")
 	return colour
 
 

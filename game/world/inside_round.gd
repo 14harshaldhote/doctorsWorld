@@ -176,6 +176,7 @@ func _come_to(which: String) -> void:
 
 
 func _leave_bed() -> void:
+	roll.stand()
 	if bed != null:
 		_take_bed(false)
 	bed = null
@@ -821,6 +822,7 @@ func tick(delta: float) -> void:
 		if view.drawn:
 			view.stand(_you(), _at())
 		_on_changed()
+		_wheel_in()
 	var wanted := _wanted()
 	if wanted != _shown:
 		_show(wanted)
@@ -845,8 +847,9 @@ func tick(delta: float) -> void:
 	view.tick(delta)
 	bar.tick(delta)
 	keeper.tick(delta)
+	_tick_roll(delta)
 	_look_in -= delta
-	if _look_in <= 0.0:
+	if _look_in <= 0.0 and not roll.rolling():
 		_look_in = LOOK_AGAIN
 		_place_people()
 		_mind_the_seat()
@@ -860,8 +863,8 @@ func tick(delta: float) -> void:
 	if waits():
 		return
 	var lying := body() != null and body().lying
-	stage.blanket.visible = lying and not _bare()
-	_folded.visible = not stage.blanket.visible
+	stage.blanket.visible = lying and not _bare() and roll.way != "out"
+	_folded.visible = not stage.blanket.visible and roll.way != "out"
 	_chair.visible = view.drawn or (relative != null and _seat.is_empty())
 	_chair.position = to_local(bed.mark("chair"))
 	_chair.rotation.y = 0.0
@@ -870,7 +873,7 @@ func tick(delta: float) -> void:
 	_look_about()
 	_turn_to_speaker(delta)
 	var exam := ward.view.task as ExamTask if ward.view is ExamView else null
-	stage.monitor.visible = exam != null and exam.has_vitals
+	stage.bring_monitor(exam != null and exam.has_vitals, delta)
 	if exam != null and exam.has_vitals:
 		var weak := exam.stability < 60.0
 		stage.watch(exam.vitals, "BLEEDING" if exam.bleeding() else "WEAK" if weak else "STABLE", exam.bleeding() or weak, delta)

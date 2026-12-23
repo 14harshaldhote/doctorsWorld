@@ -441,6 +441,12 @@ func _walk_in(entry: Dictionary, walkers: Array) -> void:
 	entry["route"] = {"path": path, "speed": WALK_SPEED}
 
 
+## Whoever is still on their way to the trolley lies on it now.
+func lie_now(patient: ShiftPatient) -> void:
+	if patient != null and bodies.has(patient.id) and bodies[patient.id]["state"] in ["seat", "walk_seat", "walk_in"]:
+		_lie(bodies[patient.id])
+
+
 ## Lies down on their cubicle's trolley.
 func _lie(entry: Dictionary) -> void:
 	var patient: ShiftPatient = entry["patient"]

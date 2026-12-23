@@ -207,6 +207,72 @@ func test_the_next_patient() -> void:
 	expect_equal(inside.view.placed, true, "which hasn't moved")
 
 
+func test_the_next_bed_is_wheeled_in_with_somebody_in_it() -> void:
+	var ward := _ward()
+	var phone := _phone()
+	var inside := _at_the_bedside(ward, phone)
+	var next := _somebody(ward, "appendicitis")
+	var bed := inside.stage.bed
+	expect(not inside.roll.rolling() and is_zero_approx(bed.position.x), "the first one stands there")
+	inside.bar.other.pressed.emit()
+	_run(ward, 1.0, phone)
+	ward.see_patient(next)
+	for frame in 300:
+		if inside.patient == next:
+			break
+		_run(ward, 1.0 / 30.0, phone)
+	expect_equal(inside.roll.way, "out", "the empty one goes first")
+	var rig := inside.body()
+	expect(rig.lying and not rig.visible, "nobody walks through the wall, and nobody floats")
+	_run(ward, 0.5, phone)
+	expect(absf(bed.position.x) > 0.8, "on its way out: %.2f" % bed.position.x)
+	expect(not inside.bar.button("ask").visible, "nobody can be asked yet")
+	_run(ward, 0.6, phone)
+	expect_equal(inside.roll.way, "in")
+	expect(rig.visible, "somebody is in this one")
+	var lies := inside.to_local(rig.global_position).x - bed.position.x
+	expect(absf(bed.position.x) > 0.1, "not there yet")
+	_run(ward, 2.0, phone)
+	expect(not inside.roll.rolling() and is_zero_approx(bed.position.x), "there")
+	expect_near(inside.to_local(rig.global_position).x, lies, 0.001, "they lay in it the whole way")
+	expect(inside.bar.button("ask").visible, "and can be asked")
+
+
+func test_a_bed_on_its_way_stands_when_the_doctor_leaves() -> void:
+	var ward := _ward()
+	var phone := _phone()
+	var inside := _at_the_bedside(ward, phone)
+	var next := _somebody(ward, "appendicitis")
+	inside.bar.other.pressed.emit()
+	_run(ward, 1.0, phone)
+	ward.see_patient(next)
+	for frame in 300:
+		if inside.roll.way == "in":
+			break
+		_run(ward, 1.0 / 30.0, phone)
+	var rig := inside.body()
+	var trolley := ward.casualty.trolleys[next.cubicle]
+	ward.leave_bedside()
+	expect(rig.visible, "they are seen")
+	expect(rig.position.distance_to(trolley.position) < 1.3, "on their own trolley: %.2f" % rig.position.distance_to(trolley.position))
+
+
+func test_with_less_motion_nothing_rolls() -> void:
+	var was := GameSettings.current.reduce_motion
+	GameSettings.current.reduce_motion = true
+	var ward := _ward()
+	var phone := _phone()
+	var inside := _at_the_bedside(ward, phone)
+	var next := _somebody(ward, "appendicitis")
+	inside.bar.other.pressed.emit()
+	_run(ward, 1.0, phone)
+	ward.see_patient(next)
+	var there := _until(ward, func() -> bool: return inside.patient == next, 10.0, phone)
+	GameSettings.current.reduce_motion = was
+	expect(there and not inside.roll.rolling())
+	expect(inside.body() != null and inside.body().lying, "in the bed at once")
+
+
 # --- The room ---------------------------------------------------------------------------------
 
 func test_the_head_of_the_bed_finds_a_wall() -> void:

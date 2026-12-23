@@ -472,6 +472,7 @@ func use_drawn() -> void:
 	guard.carry_on()
 	if _behind != null:
 		_behind.see_through(link, 0.0)
+		_behind.among(link, false)
 	changed.emit()
 
 
@@ -486,6 +487,7 @@ func shut() -> void:
 	stop_walking()
 	if _behind != null:
 		_behind.see_through(link, 0.0)
+		_behind.among(link, false)
 	changed.emit()
 
 
@@ -1409,6 +1411,9 @@ func _tick_camera(delta: float) -> void:
 		through = 1.0 if lost() else maxf(guard.see_through(), UNSURE_SHOWS if drifting() else 0.0)
 	_through = move_toward(_through, through, delta * (6.0 if through > _through else 1.6))
 	people.watch(link, delta, anchor.y if placed else -INF)
-	_behind.see_through(link, _through, people.shown(link) if placed and not small else ([] as Array[Rect2]))
+	# Those the phone has an outline of are in the scene itself. For the
+	# others, cats and dogs too, a round window where they are has to do.
+	_behind.among(link, placed and blend >= 1.0 and _through < 1.0, link.bigger)
+	_behind.see_through(link, _through, people.shown(link, link.near == null) if placed and not small else ([] as Array[Rect2]))
 	if _pace.tick(delta, link):
 		_start_camera()

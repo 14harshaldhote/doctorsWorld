@@ -68,6 +68,8 @@ var _on_seat := false
 var _dim_for := 0.0
 var _press_at := Vector2.ZERO
 var _pressed := false
+## The bed on its wheels, in the player's own room.
+var roll := BedRoll.new()
 
 
 func _init(for_ward: Ward) -> void:
@@ -135,6 +137,28 @@ func _put_back() -> void:
 
 
 # --- The bed and who is in it ----------------------------------------------------------------
+
+## The next bed is wheeled in with somebody in it, once the one that stands
+## there is out of the way. In the drawn hospital the doctor goes to them.
+func _wheel_in(company: AvatarRig = null) -> void:
+	if view.drawn or not view.placed or view.blend < 1.0 or GameSettings.current.reduce_motion or body() == null:
+		return
+	var plan := view.floor_plan()
+	var most := BedRoll.AWAY / view.smaller()
+	var free := func(end: float) -> float: return view.room.room_ahead(plan * Vector2(end, 0), plan.basis_xform(Vector2(end, 0)), most)
+	var side := 1.0 if float(free.call(1.0)) >= float(free.call(-1.0)) else -1.0
+	# The blanket is laid over them while they are still in their place.
+	_mark_mine()
+	roll.start(stage.bed, body(), body().get_parent_node_3d().global_basis.inverse() * global_basis.x, side, true, company)
+
+
+func _tick_roll(delta: float) -> void:
+	match roll.tick(delta):
+		"in":
+			Sfx.play(screen, "wheels", -7.0)
+		"there":
+			Sfx.play(screen, "thud", -16.0)
+
 
 ## Whoever is in the bed, or null.
 func body() -> AvatarRig:

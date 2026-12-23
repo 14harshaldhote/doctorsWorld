@@ -65,9 +65,10 @@ func in_picture(link: TableLink) -> bool:
 	return not _shown(link, true).is_empty()
 
 
-## Where everybody is on the screen, as shares of it, to be drawn in front.
-func shown(link: TableLink) -> Array[Rect2]:
-	return _shown(link, false)
+## Where everybody is on the screen, as shares of it, to be drawn in front:
+## with their outline known, only the pets.
+func shown(link: TableLink, with_people: bool = true) -> Array[Rect2]:
+	return _shown(link, false, with_people)
 
 
 ## True for a point on the screen (a share of it) that is on a person.
@@ -120,10 +121,10 @@ static func on_screen(link: TableLink, at: Vector3, half: Vector2) -> Rect2:
 	return Rect2(middle - size / 2.0, size).intersection(Rect2(0, 0, 1, 1))
 
 
-func _shown(link: TableLink, only_people: bool) -> Array[Rect2]:
+func _shown(link: TableLink, only_people: bool, with_people: bool = true) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	for one in there:
-		if (only_people and one["kind"] != "person") or not near(link, one):
+		if (only_people and one["kind"] != "person") or (not with_people and one["kind"] == "person") or not near(link, one):
 			continue
 		var rect := on_screen(link, one["at"], one["half"])
 		if rect.get_area() > 0.0004:

@@ -16,6 +16,7 @@ var _picture: ColorRect
 var _cover: ColorRect
 var _front: CanvasLayer
 var _through: ColorRect
+var _people := InFront.new()
 
 
 func _init() -> void:
@@ -38,6 +39,7 @@ func _init() -> void:
 	_through.material = shader.duplicate()
 	UiKit.fill(_through)
 	_front.add_child(_through)
+	add_child(_people)
 	_cover = ColorRect.new()
 	_cover.name = "Cover"
 	for rect: ColorRect in [_picture, _cover]:
@@ -51,6 +53,13 @@ func show_picture(link: TableLink) -> void:
 	_show_on(_picture.material as ShaderMaterial, link)
 	if _front.visible:
 		_show_on(_through.material as ShaderMaterial, link)
+
+
+## Real people and hands stand in the scene, before and behind what is in it
+## (InFront). on: the scene is where the camera is. bigger: how many of its
+## metres one of the room's is.
+func among(link: TableLink, on: bool, bigger: float = 1.0) -> void:
+	_people.follow(link, visible and on, bigger)
 
 
 ## Lets the real room show through whatever the game has put in it: 0 not

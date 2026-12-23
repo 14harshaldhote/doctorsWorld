@@ -526,6 +526,7 @@ func _tick_camera(delta: float) -> void:
 			# No camera, no problem: the drawn desk.
 			reason = "denied" if link.state() == "denied" else ""
 			link.stop()
+			_behind.among(link, false)
 			CameraPace.end()
 			drawn = true
 			placed = true
@@ -550,6 +551,7 @@ func _tick_camera(delta: float) -> void:
 			stands.follow(link, _since)
 			turn = wrapf(turn + stands.facing - was, -PI, PI)
 		_since = 0.0
+	_behind.among(link, placed and blend >= 1.0, SCALE / size)
 	_covered_for = _covered_for + delta if link.covered() else 0.0
 	var settling := UiKit.motion_weight(1.0 - exp(-delta * GLIDE))
 	_slip = _slip.lerp(Vector3.ZERO, settling)

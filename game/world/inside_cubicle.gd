@@ -110,6 +110,7 @@ func open() -> void:
 
 
 func shut() -> void:
+	roll.stand()
 	stand_up()
 	_put_back()
 	_show(false)
@@ -232,6 +233,7 @@ func _ground() -> WalkArea:
 
 ## The next patient is in the bed, or nobody is (null).
 func _bring(who: ShiftPatient) -> void:
+	roll.stand()
 	_empty_bed()
 	patient = who
 	reading = false
@@ -256,6 +258,10 @@ func _bring(who: ShiftPatient) -> void:
 		relative.mood = AvatarConfig.Mood.WORRIED
 		add_child(relative)
 		_get_up()
+	if not view.drawn and view.placed:
+		# Nobody walks through the player's wall to get to this bed.
+		ward.casualty.lie_now(patient)
+	_wheel_in(relative)
 	if patient.alert_open():
 		read(true)
 	else:
@@ -651,6 +657,7 @@ func _show(yes: bool) -> void:
 	if _shown == yes:
 		return
 	_shown = yes
+	roll.stand()
 	visible = yes
 	screen.visible = yes
 	if is_instance_valid(_walls):
@@ -694,8 +701,9 @@ func tick(delta: float) -> void:
 	view.tick(delta)
 	bar.tick(delta)
 	keeper.tick(delta)
+	_tick_roll(delta)
 	_look_in -= delta
-	if _look_in <= 0.0:
+	if _look_in <= 0.0 and not roll.rolling():
 		_look_in = LOOK_AGAIN
 		_mind_the_queue()
 		_mind_the_seat()
@@ -708,7 +716,7 @@ func tick(delta: float) -> void:
 	ward.hud.visible = not waits()
 	if waits():
 		return
-	stage.blanket.visible = _somebody_lies_here()
+	stage.blanket.visible = _somebody_lies_here() and roll.way != "out"
 	if not _after.is_empty() and not view.on_the_way():
 		var what := _after
 		_after = ""
@@ -716,7 +724,7 @@ func tick(delta: float) -> void:
 			listen()
 		elif what.begins_with("order "):
 			order(what.trim_prefix("order "))
-	if patient != null:
+	if patient != null and not roll.rolling():
 		_tick_lean(delta)
 	if patient != null:
 		_tick_listening(delta)
@@ -793,7 +801,7 @@ func hold(camera: FitCamera, delta: float) -> void:
 		ward.cpr_spot.arms_from(ward.cpr_spot.global_transform.affine_inverse() * global_transform * view.eyes())
 	if not _shown:
 		return
-	var open := not waits() and view.blend >= 1.0
+	var open := not waits() and view.blend >= 1.0 and not roll.rolling()
 	keeper.sunlight(RoomGuard.outside and not view.drawn)
 	bar.pad.visible = view.drawn and open and not reading
 	bar.move.visible = not view.drawn and view.placed and open and not reading

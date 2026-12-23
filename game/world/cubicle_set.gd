@@ -34,11 +34,15 @@ const ITEMS := {
 }
 ## How far over its thing a test's name is shown.
 const TAG_OVER := 0.06
+## Seconds for the monitor's stand to be pushed in, or out.
+const MONITOR_COMES := 0.8
 
 var bed: Node3D
 var kit: Node3D
 var monitor: Node3D
 var canopy: Node3D
+var _monitor_at := Vector3.ZERO
+var _monitor_in := 1.0
 var chart: Node3D
 var pillow: Node3D
 var blanket: Node3D
@@ -148,9 +152,26 @@ func _build_monitor() -> void:
 ## Puts the monitor somewhere (its height stays), its screen turned to
 ## where the doctor stands.
 func stand_monitor(at: Vector3) -> void:
-	monitor.position = Vector3(at.x, 0, at.z)
+	_monitor_at = Vector3(at.x, 0, at.z)
+	_place_monitor()
 	var towards := Vector3(0.1, InsideView.EYES, 0.95) - Vector3(at.x, SCREEN.y, at.z)
 	(monitor.get_node("Head") as Node3D).basis = Basis.looking_at(-towards.normalized())
+
+
+## Its stand has wheels too (1.40.0): it is pushed in from behind the head
+## of the bed when it is wanted, and pushed back out.
+func bring_monitor(yes: bool, delta: float) -> void:
+	var goal := 1.0 if yes else 0.0
+	if _monitor_in == goal and monitor.visible == yes:
+		return
+	_monitor_in = goal if GameSettings.current.reduce_motion else move_toward(_monitor_in, goal, delta / MONITOR_COMES)
+	monitor.visible = _monitor_in > 0.0
+	_place_monitor()
+
+
+func _place_monitor() -> void:
+	var left := pow(1.0 - _monitor_in, 2.0)
+	monitor.position = _monitor_at + Vector3(-1.6, 0, -1.1) * left
 
 
 ## The monitor's picture needs a screen of its own, once this is in the tree.

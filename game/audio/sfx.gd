@@ -14,12 +14,13 @@ extends RefCounted
 ## and a drip landing in a bucket. For the doctor's own body: the soft
 ## brush of two shoulders in a corridor. For what the doctor's own body
 ## hears (1.27.0): a heartbeat in the ears and the high ring of a faint
-## coming on. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
+## coming on. And four castors over a floor, one of them never oiled
+## (1.40.0). No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
 	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge",
-	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "cloth", "heartbeat", "ringing"]
+	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "cloth", "heartbeat", "ringing", "wheels"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -315,6 +316,23 @@ static func _samples(sound: String) -> PackedFloat32Array:
 				var time := index / rate
 				soft = soft * 0.7 + rng.randf_range(-1.0, 1.0) * 0.3
 				out[index] = soft * 0.5 * sin(PI * time / 0.22) * exp(-time * 6.0)
+		"wheels":
+			# A bed being pushed in: castors rumbling, one of them ticking
+			# round and squeaking, slower towards the end.
+			out.resize(int(rate * 1.35))
+			var rumble := 0.0
+			var turned := 0.0
+			var squeak := 0.0
+			for index in out.size():
+				var time := index / rate
+				var pace := 1.0 - 0.72 * pow(time / 1.35, 1.4)
+				turned += pace * 7.5 / rate
+				rumble = rumble * 0.965 + rng.randf_range(-1.0, 1.0) * 0.035
+				squeak += TAU * (1180.0 + 90.0 * sin(turned * TAU)) * (0.8 + 0.2 * pace) / rate
+				var tick := exp(-fmod(turned, 1.0) * 26.0)
+				var wheel := rumble * 5.2 * (0.55 + 0.45 * pace) + tick * rng.randf_range(-0.3, 0.3) * pace
+				wheel += sin(squeak) * 0.035 * pow(maxf(0.0, sin(turned * TAU)), 6.0) * pace
+				out[index] = wheel * minf(1.0, time / 0.08) * clampf((1.35 - time) / 0.12, 0.0, 1.0) * 0.8
 		"heartbeat":
 			# Your own heart, heard from inside: lub, then a softer dub, both
 			# low and dull (felt more than heard), no click at the start.

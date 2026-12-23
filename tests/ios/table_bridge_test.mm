@@ -133,6 +133,28 @@ static void order(const std::string &what) {
 }
 
 static const size_t ROOM = 256;
+// The outline of real people behind each picture.
+static const size_t OUTLINE = 256 * 192 * 2;
+
+// Somebody's hand, a box from the left edge of the picture: what the phone's
+// own finder hands over.
+static void put_a_hand(float metres) {
+	CVPixelBufferCreate(nullptr, 256, 192, kCVPixelFormatType_OneComponent8, nullptr, &the_outline);
+	CVPixelBufferCreate(nullptr, 256, 192, kCVPixelFormatType_DepthFloat32, nullptr, &the_distance);
+	CVPixelBufferLockBaseAddress(the_outline, 0);
+	CVPixelBufferLockBaseAddress(the_distance, 0);
+	for (int y = 0; y < 192; y++) {
+		uint8_t *line = (uint8_t *)CVPixelBufferGetBaseAddress(the_outline) + y * CVPixelBufferGetBytesPerRow(the_outline);
+		float *far = (float *)((uint8_t *)CVPixelBufferGetBaseAddress(the_distance) + y * CVPixelBufferGetBytesPerRow(the_distance));
+		for (int x = 0; x < 256; x++) {
+			bool hand = x < 100 && y >= 60 && y < 120;
+			line[x] = hand ? 255 : 0;
+			far[x] = hand ? metres : 0.0f;
+		}
+	}
+	CVPixelBufferUnlockBaseAddress(the_distance, 0);
+	CVPixelBufferUnlockBaseAddress(the_outline, 0);
+}
 
 // Waits until somebody has looked at the newest picture a few times.
 static NSData *looked() {
@@ -173,7 +195,9 @@ int main(int count, const char **words) {
 		expect(strcmp(getenv("DW_TABLE_STATE"), "seeing") == 0, "seeing");
 		expect(runs == 1 && planes_wanted == 3, "level and upright planes");
 		NSData *now = handed();
-		expect(now.length == 256 + 10336 + 1920 * 1440 * 3, "the file has room for two pictures", now.length, 256 + 10336 + 1920 * 1440 * 3);
+		expect(now.length == 256 + 10336 + 1920 * 1440 * 3 + OUTLINE * 2, "the file has room for two pictures", now.length,
+				256 + 10336 + 1920 * 1440 * 3 + OUTLINE * 2);
+		expect(outlines_wanted == 3 && count_at(now, 220) == 0 && count_at(now, 228) == OUTLINE, "nobody's outline yet");
 		if (now.length == 0) {
 			printf("Nothing to read: it is \"%s\".\n", getenv("DW_TABLE_STATE"));
 			return 1;
@@ -257,7 +281,8 @@ int main(int count, const char **words) {
 		wait_for(1.0);
 		now = handed();
 		expect(runs == 1 && planes_wanted == 3, "a slow phone goes on measuring", runs, 1);
-		expect(now.length == 256 + 10336 + 960 * 720 * 3, "and gets half pictures", now.length, 256 + 10336 + 960 * 720 * 3);
+		expect(now.length == 256 + 10336 + 960 * 720 * 3 + OUTLINE * 2, "and gets half pictures", now.length,
+				256 + 10336 + 960 * 720 * 3 + OUTLINE * 2);
 		// Four points of the picture are one of the half: their average.
 		CVPixelBufferLockBaseAddress(person, kCVPixelBufferLock_ReadOnly);
 		the_picture = person;
@@ -265,7 +290,7 @@ int main(int count, const char **words) {
 		now = handed();
 		const uint8_t *big = (const uint8_t *)CVPixelBufferGetBaseAddressOfPlane(person, 0);
 		size_t big_row = CVPixelBufferGetBytesPerRowOfPlane(person, 0);
-		const uint8_t *halved = (const uint8_t *)now.bytes + 256 + 10336 + count_at(now, 208) * (size_t)(960 * 720 * 3 / 2);
+		const uint8_t *halved = (const uint8_t *)now.bytes + 256 + 10336 + count_at(now, 208) * (size_t)(960 * 720 * 3 / 2 + OUTLINE);
 		int off = 0;
 		for (int y = 0; y < 720; y++) {
 			for (int x = 0; x < 960; x++) {
@@ -276,10 +301,26 @@ int main(int count, const char **words) {
 		CVPixelBufferUnlockBaseAddress(person, kCVPixelBufferLock_ReadOnly);
 		expect(off == 0, "every point is the average of its four", off, 0);
 		the_picture = empty;
+		// A hand in front of the camera, 40 cm away.
+		put_a_hand(0.4f);
+		wait_for(0.4);
+		now = handed();
+		expect(count_at(now, 220) == 256 && count_at(now, 224) == 192, "a hand has an outline", count_at(now, 220), 256);
+		const uint8_t *outline = (const uint8_t *)now.bytes + 256 + 10336 + 960 * 720 * 3 / 2 +
+				count_at(now, 208) * (size_t)(960 * 720 * 3 / 2 + OUTLINE);
+		size_t in_hand = (90 * 256 + 50) * 2, beside = (90 * 256 + 100) * 2, corner = (59 * 256 + 100) * 2, clear = (90 * 256 + 102) * 2;
+		expect(outline[in_hand] == 255 && outline[beside] == 0 && outline[clear] == 0, "somebody, and nobody beside them");
+		near_to(0.15 * exp((outline[in_hand + 1] - 1) / 254.0 * log(12.0 / 0.15)), 0.4, "how far away it is", 0.01);
+		expect(outline[beside + 1] == outline[in_hand + 1] && outline[corner + 1] == outline[in_hand + 1] && outline[clear + 1] == 0,
+				"the distance goes on for one point past the edge");
+		[now writeToFile:[folder stringByAppendingPathComponent:@"hand.frame"] atomically:YES];
 		order("DW1 on 2436 1125 3 100 -1400 -1300");
 		wait_for(1.0);
 		now = handed();
 		expect(runs == 2 && planes_wanted == 0, "a phone that has had enough stops measuring", runs, 2);
+		expect(outlines_wanted == 0 && count_at(now, 220) == 0, "and draws no outlines", outlines_wanted, 0);
+		the_outline = nullptr;
+		the_distance = nullptr;
 		near_to(number_at(now, 184), 0.15, "still held");
 		[now writeToFile:[folder stringByAppendingPathComponent:@"held.frame"] atomically:YES];
 		order("DW1 again 2436 1125 3 0 0 0");
