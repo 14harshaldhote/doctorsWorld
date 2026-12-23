@@ -10,6 +10,8 @@ const ACROSS := 44.0
 const DRAWN := 36.0
 ## Times bigger in the sun.
 const IN_THE_SUN := 1.2
+## The room for an arrow beside the words, as a share of its height.
+const ARROW := 0.36
 ## How fast the words come out and go in.
 const UNFOLDS := 6.5
 
@@ -97,11 +99,11 @@ func _measure() -> void:
 
 ## How much of it is taken before its words, and after them.
 func _before() -> float:
-	return _tall() * ((0.4 if kind.is_empty() else 0.92) + (0.3 if off < 0 else 0.0))
+	return _tall() * ((0.4 if kind.is_empty() else 0.92) + (ARROW if off < 0 else 0.0))
 
 
 func _after() -> float:
-	return _tall() * (0.4 + (0.3 if off > 0 else 0.0))
+	return _tall() * (0.4 + (ARROW if off > 0 else 0.0))
 
 
 func _tall() -> float:
@@ -143,7 +145,7 @@ func _lay() -> void:
 	_icon.custom_minimum_size = Vector2.ONE * across
 	_icon.size = _icon.custom_minimum_size
 	# Off to the left, the arrow comes before the picture.
-	var before := _tall() * 0.3 * eased if off < 0 else 0.0
+	var before := _tall() * ARROW * eased if off < 0 else 0.0
 	_icon.position = Vector2(_gap() + before + (_tall() - across) / 2.0, (_folded() - across) / 2.0 - (0.0 if quiet else UiKit.px(1)))
 	queue_redraw()
 
@@ -182,7 +184,7 @@ func _draw() -> void:
 ## Which way to turn: inside it with its words out, on its rim without.
 func _arrow(on: Rect2, ink: Color) -> void:
 	var big := on.size.y * 0.15
-	var inside := on.size.y * 0.42
+	var inside := on.size.y * 0.38
 	var at := on.get_center()
 	var shown := ink
 	if _out > 0.5:

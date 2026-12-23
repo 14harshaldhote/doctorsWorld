@@ -746,7 +746,7 @@ func _inside_shots() -> void:
 ## A casualty patient at life size: in the drawn cubicle, on a pretend floor
 ## at home, and somebody whose heart has stopped on that floor.
 func _bedside_shots() -> void:
-	for name_of: String in ["162i-at-the-bedside", "162j-bed-on-your-floor", "162k-cpr-on-your-floor"]:
+	for name_of: String in ["162i-at-the-bedside", "162j-bed-on-your-floor", "162k-cpr-on-your-floor", "162p-across-your-room"]:
 		if not _wanted(name_of):
 			continue
 		var phone := FakeTableLink.new()
@@ -782,6 +782,18 @@ func _bedside_shots() -> void:
 				inside.view.put_down()
 				phone.hold_at(inside.view.in_room(Vector3(0.6, 1.6, 1.6)), inside.view.in_room(Vector3(-0.2, 0.75, 0)), true)
 			for frame in 150:
+				ward.update(1.0 / 30.0)
+			if name_of == "162p-across-your-room":
+				# A step back: what stands on the floor, and a real arm that is
+				# in front of the foot of the bed.
+				phone.hold_at(inside.view.in_room(Vector3(0.7, 1.55, 2.0)), inside.view.in_room(Vector3(0.1, 0.2, 0)), true)
+				for frame in 60:
+					phone.take(true)
+					ward.update(1.0 / 30.0)
+				phone.outline = Vector2i(256, 192)
+				phone.bodies = [[Vector3(0.9, -0.55, -0.7), Vector3(0.34, -0.2, -0.75), 0.05, true],
+					[Vector3(0.34, -0.2, -0.75), Vector3(0.24, -0.13, -0.8), 0.035, true]]
+				phone.take(true)
 				ward.update(1.0 / 30.0)
 			if name_of == "162k-cpr-on-your-floor":
 				var events: Array[Dictionary] = []

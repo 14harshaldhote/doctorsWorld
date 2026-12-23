@@ -114,9 +114,9 @@ func _ready() -> void:
 	_hint.name = "Hint"
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(_hint)
-	_hint_text = UiKit.label("", 14, UiKit.TEXT)
+	_hint_text = UiKit.label("", 15, UiKit.TEXT)
 	_hint_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_hint_text.custom_minimum_size = Vector2(UiKit.px(260), 0)
+	_hint_text.custom_minimum_size = Vector2(UiKit.px(272), 0)
 	_hint.add_child(_hint_text)
 	_hint.visible = false
 	here = UiKit.primary_button("Start here", 48, 16)
@@ -155,7 +155,7 @@ func _dress() -> void:
 	UiKit.set_text_size(_bubble_text, 17 if sunlit else 15)
 	_hint.add_theme_stylebox_override("panel", UiKit.box(Color(DARK, 1.0) if sunlit else DARK, 14, Color.WHITE,
 		2.5 if sunlit else 0.0, Vector2(14, 9)))
-	UiKit.set_text_size(_hint_text, 16 if sunlit else 14)
+	UiKit.set_text_size(_hint_text, 17 if sunlit else 15)
 	_hint_text.add_theme_color_override("font_color", Color.WHITE if sunlit else UiKit.TEXT)
 	_hint_text.add_theme_font_override("font", UiKit.heavy_font() if sunlit else UiKit.body_font())
 	for made: Mark in marks():

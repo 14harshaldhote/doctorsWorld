@@ -2169,6 +2169,32 @@ marks too.
 Checks: `test_threads.gd`, `test_case_files.gd`, `test_bookmark.gd`,
 `test_daily_reward.gd`.
 
+## It really stands in the room (1.40.0)
+
+What the camera scenes had left of a sticker:
+
+- **Real things in front** (`InFront`, `in_front.gdshader`): with every picture
+  the phone sends the outline of the people and hands in it and how far away
+  each point of them is (`TableLink.near`, 256 x 192, from ARKit's person
+  segmentation with depth). One sheet, drawn before everything else, puts the
+  camera's own picture of them back at that distance and writes the depth, so a
+  hand over the bed covers it and somebody behind the bed is covered. Nothing is
+  kept. On a hot or slow phone (`easy`) it is off and people get the oval window
+  they had before. `tools/fake_table_link.gd` pretends them (`bodies`);
+  `tests/ios/sdk_check.m` lets GitHub's Mac check Apple's numbers.
+- **Beds are wheeled in** (`BedRoll`): the one before goes, the next comes with
+  whoever lies in it, the relative walks beside it and the monitor is pushed up.
+  No signs while it rolls. With less motion it is simply there.
+- **Shadows** (`GroundShadow`, `assets/shadows`): what a room's lamps leave under
+  the bed, the trolley, the chairs and the people, worked out beforehand by
+  `tools/make_shadows.gd`. Run that again when one of them changes its shape.
+- **Marks** (`Mark`, `InsideBar`): a sign over a thing is a small round picture.
+  Its words come out while they are new, one sign after the other, and then only
+  for the one in the middle of the view. The card about the patient becomes their
+  name after six seconds. How to get about is explained twice in a player's life
+  (`GameSettings.explained`) and after that only to somebody who stands there and
+  does nothing.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

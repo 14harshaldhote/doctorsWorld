@@ -53,7 +53,7 @@ const MOMENTS := {
 	"alarm": [[0, 0, 0.9, 0.7], [150, 0, 0.9, 0.7], [300, 0, 0.9, 0.7]],
 	# The hospital in the player's own room (InsideView, TableView).
 	"place": [[0, 0, 0.7, 0.5]],
-	"wheels": [[0, 1100, 0.22, 0.35], [1330, 0, 0.75, 0.3]],
+	"wheels": [[0, 0, 0.5, 0.3], [60, 1000, 0.2, 0.35]],
 	"limit": [[0, 0, 0.55, 0.95]],
 	"quarter": [[0, 0, 0.45, 1.0]],
 }
