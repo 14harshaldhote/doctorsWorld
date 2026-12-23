@@ -192,7 +192,7 @@ func _pick(offered: Array, where: String, talk: String) -> int:
 	match _persona:
 		"good":
 			var tones: Array = Soak.TONES.get(_main.profile.rank(), Soak.TONES[Rank.HEAD_OF_DEPARTMENT])
-			index = int(Ward.pick_tones(tones).call(offered))
+			index = int(Autoplay.pick_tones(tones).call(offered))
 		"first":
 			index = 0
 		"last":
@@ -244,7 +244,7 @@ func _play(screen: Node) -> void:
 	elif screen is Theatre:
 		var theatre := screen as Theatre
 		var frames := [0]
-		theatre.play_until(func() -> bool:
+		Autoplay.until(theatre, func() -> bool:
 			frames[0] += 1
 			return _main.screen != theatre,
 			_picker("theatre", func() -> String: return "day3"), AutoPlayer.new(), 900.0)
@@ -277,22 +277,22 @@ func _lobby_talk(lobby: Lobby, id: String) -> void:
 
 
 func _training_day(lab: SkillsLab) -> void:
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	for id: String in TrainingTask.IDS:
 		if id == "iv":
 			for frame in 150:
 				lab.update(1.0 / 30.0)
-			lab.talk_through()
+			Autoplay.talk_through(lab)
 			for frame in 60:
 				lab.update(1.0 / 30.0)
-		if lab.go_to_task(id) and lab.play_task():
+		if Autoplay.go_to_task(lab, id) and Autoplay.play_task(lab):
 			(_today["tasks"] as Array).append({"task": id, "where": "lab"})
 			lab.view.done_pressed.emit()
 		for frame in 15:
 			lab.update(1.0 / 30.0)
 	for frame in 150:
 		lab.update(1.0 / 30.0)
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	lab.go_home()
 	for frame in 900:
 		if _main.screen != lab:
@@ -314,7 +314,7 @@ func _drill(lab: SkillsLab) -> void:
 		lab.drill_card.skip_button.pressed.emit()
 		return
 	lab.drill_card.start_button.pressed.emit()
-	lab.play_task()
+	Autoplay.play_task(lab)
 	lab.view.done_pressed.emit()
 
 
@@ -387,7 +387,7 @@ func _evening_until_menu(evening: Evening) -> void:
 		if evening.ui.is_choosing():
 			evening.story.choose(_pick(evening.story.runner.offered(), "evening", evening.where))
 		elif evening.game != null:
-			evening.game.auto_step(0.7)
+			Autoplay.game_step(evening.game, 0.7)
 		elif evening.phase == "card":
 			evening.overlay.skip_end_card()
 		evening.update(step)

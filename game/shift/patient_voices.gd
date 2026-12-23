@@ -60,13 +60,6 @@ static func pick(rng: SeededRandom, sex: String, age: int, tones: Array) -> Stri
 	return str(rng.pick(liked))
 
 
-## How the phone's own voice reads a patient voice when a clip is missing,
-## shaped like a cast.json entry for Speech.
-static func cast_entry(who: String) -> Dictionary:
-	var voice: Dictionary = PatientParts.voices().get(who, {})
-	return {"gender": "female" if str(voice.get("sex", "m")) == "f" else "male", "voice": float(voice.get("voice", 1.0))}
-
-
 ## Who can be heard answering for an illness: the sexes and the ages of the
 ## speaker (the patient, a child's parent, or the workmate who brought them).
 static func speakers_for(condition: Dictionary) -> Dictionary:

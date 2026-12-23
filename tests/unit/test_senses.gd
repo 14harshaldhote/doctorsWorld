@@ -20,7 +20,7 @@ func _ward(day: int = 12) -> Ward:
 	doctor.total_xp = 900
 	doctor.set_count("hospital_seed", 4242)
 	var ward := add_node(Ward.new(doctor)) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward._toasts.clear()
 	return ward
 

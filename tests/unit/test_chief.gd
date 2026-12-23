@@ -45,7 +45,7 @@ func _play_day(ward: Ward, tones: Array = CAREFUL, quality: String = "good") -> 
 	ward.day_finished.connect(func() -> void: finished[0] = true)
 	var bot := AutoPlayer.new()
 	bot.quality = quality
-	return ward.play_until(func() -> bool: return finished[0], Ward.pick_tones(tones), bot, 1800.0)
+	return Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones(tones), bot, 1800.0)
 
 
 # --- Playing the days --------------------------------------------------------

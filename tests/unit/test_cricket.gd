@@ -65,7 +65,7 @@ func _play(innings: CricketMatch, skill: float) -> void:
 		if innings.can_swing() and innings.ideal >= 0.0:
 			var index := innings.history.size()
 			if not plans.has(index):
-				plans[index] = CricketGame.plan(innings, skill, index)
+				plans[index] = Autoplay.cricket_shot(innings, skill, index)
 			var shot: Dictionary = plans[index]
 			if not shot.is_empty() and innings.since_release() >= float(shot["at"]):
 				innings.swing(float(shot["angle"]), float(shot["power"]))
@@ -459,7 +459,7 @@ func _cricket_evening() -> Evening:
 func test_cricket_on_the_canteens_list_and_a_whole_match() -> void:
 	var evening := _cricket_evening()
 	expect(evening != null, "a cricket night")
-	evening.play_until(func() -> bool: return evening.phase == "menu", 0, 0.8, 300.0)
+	Autoplay.until(evening, func() -> bool: return evening.phase == "menu", 0, 0.8, 300.0)
 	expect("cricket" in Array(evening.panel.row_ids()), "on the list: %s" % str(evening.panel.row_ids()))
 	var minutes := evening.minutes
 	evening.choose("cricket")
@@ -467,15 +467,15 @@ func test_cricket_on_the_canteens_list_and_a_whole_match() -> void:
 	expect_equal(evening.phase, "card", "the rules first")
 	var park := evening.current_set.car_park
 	expect(park != null, "with a pitch")
-	expect(evening.play_until(func() -> bool: return evening.game is CricketGame, 0, 0.8, 30.0), "then the match")
+	expect(Autoplay.until(evening, func() -> bool: return evening.game is CricketGame, 0, 0.8, 30.0), "then the match")
 	var cricket := evening.game as CricketGame
 	var bowler := cricket.innings.bowler
 	for id: String in [bowler] + CricketNights.fielders(bowler):
 		expect(park.rigs.has(id), "%s is playing" % id)
 	expect(park.rigs.has("you") and (park.rigs["you"] as AvatarRig).held() == "bat", "you have the bat")
 	expect(not evening.ui.visible, "nothing else on screen")
-	expect(evening.play_until(func() -> bool: return evening.game == null, 0, 0.8, 400.0), "it's played out")
-	expect(evening.play_until(func() -> bool: return evening.phase == "menu", 0, 0.8, 60.0), "back to the menu")
+	expect(Autoplay.until(evening, func() -> bool: return evening.game == null, 0, 0.8, 400.0), "it's played out")
+	expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu", 0, 0.8, 60.0), "back to the menu")
 	expect_equal(evening.where, "canteen", "back in the canteen")
 	expect(evening.panel.visible and not evening.ui.visible, "with the menu to tap, not an empty talk box over it")
 	expect_equal(evening.minutes, minutes + 45, "forty-five minutes")

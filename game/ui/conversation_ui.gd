@@ -8,17 +8,16 @@ extends Control
 ## panel only when the player has to choose, and "hold to skip".
 ##
 ## Lines are read aloud by the speaker's voice (see Speech) and appear word
-## by word as they are said. Where the device can't speak, they appear
-## letter by letter with a murmur instead. Either way each syllable is
-## announced through the syllable signal so the speaker's mouth keeps time
-## (reading_aloud() says whether the murmur should sound). A tap shows the
-## whole line, the next tap moves on. Time only passes through tick(), which
+## by word as they are said. A line with no recording appears letter by
+## letter, in silence. Either way each syllable is announced through the
+## syllable signal so the speaker's mouth keeps time. A tap shows the whole
+## line, the next tap moves on. Time only passes through tick(), which
 ## the owning scene calls, so tests can drive it.
 
 signal advanced
 signal chosen(index: int)
 signal skip_requested
-signal syllable(letter: String)
+signal syllable
 signal typing_finished
 ## A small reply picked during someone's long speech (Asides): its id.
 signal aside_picked(kind: String)
@@ -27,6 +26,8 @@ signal dragged(by: Vector2)
 
 enum Mode { TALK, CINEMA }
 
+## A short card stays this long (seconds).
+const BRIEFLY := 5.0
 const TYPE_SPEED := 46.0
 const HOLD_TO_SKIP := 0.9
 ## A press that moves this far is a drag, not a tap.
@@ -50,6 +51,12 @@ var elsewhere := false:
 var _card: PanelContainer
 var _card_name: Label
 var _card_mood: Label
+## True at a bed in the player's own room: the card says its news, and then
+## only the most important of it stays.
+var brief := false
+var _card_told := ""
+var _card_for := 0.0
+var _card_small := false
 var _card_role: Label
 var _trust_row: HBoxContainer
 var _trust_value: Label
@@ -74,7 +81,7 @@ var _line := ""
 ## The voice reading the line on show.
 var _voice := SpokenLine.new()
 var _voice_words := 0
-## True when the line on show is read aloud (rather than murmured).
+## True when the line on show is read aloud (rather than only shown).
 var _heard := false
 var _typed := 0.0
 var _typing := false
@@ -475,8 +482,7 @@ func is_typing() -> bool:
 	return _typing
 
 
-## True while the line on show is being read aloud by a voice (so the
-## speaker's mouth moves without the murmur).
+## True while the line on show is being read aloud by a voice.
 func reading_aloud() -> bool:
 	return _heard and not _voice.failed
 
@@ -614,6 +620,13 @@ func _show_card(card: Dictionary) -> void:
 	_card.visible = not card.is_empty()
 	if card.is_empty():
 		return
+	var told := str(card)
+	if told != _card_told:
+		_card_told = told
+		_card_for = BRIEFLY
+	_card_small = false
+	_card.custom_minimum_size.x = UiKit.px(220)
+	_card_role.visible = true
 	_card_name.text = str(card.get("name", ""))
 	var mood := int(card.get("mood", -1))
 	_card_mood.get_parent().visible = mood >= 0
@@ -637,6 +650,20 @@ func _show_card(card: Dictionary) -> void:
 	_layout_trust()
 
 
+# In the player's own room the card says everything when something is new, and
+# then keeps to a name and the trust, so that it covers little of the bed.
+func _tick_card(delta: float) -> void:
+	_card_for = maxf(0.0, _card_for - delta)
+	var small := brief and _card_for <= 0.0
+	if small == _card_small:
+		return
+	_card_small = small
+	_card_role.visible = not small
+	_card_mood.get_parent().visible = not small and not _card_mood.text.is_empty()
+	_card.custom_minimum_size.x = UiKit.px(170 if small else 220)
+	_card.size = Vector2.ZERO
+
+
 func _layout_trust() -> void:
 	var width := _trust_track.size.x if _trust_track.size.x > 0.0 else UiKit.px(192)
 	_trust_fill.size = Vector2(width * clampf(_shown_trust / 100.0, 0.0, 1.0), UiKit.px(7))
@@ -647,6 +674,7 @@ func _layout_trust() -> void:
 func tick(delta: float) -> void:
 	if not visible:
 		return
+	_tick_card(delta)
 	var voiced := _voice.speaking
 	if _typing:
 		var before := _visible_count()
@@ -672,7 +700,7 @@ func tick(delta: float) -> void:
 			_voice.advance(delta, _line.length())
 			if _voice.words > _voice_words:
 				_voice_words = _voice.words
-				syllable.emit("a")
+				syllable.emit()
 		if not _choosing and auto_advance >= 0.0 and not _line.is_empty() and _voice.is_done():
 			_read_time += delta
 			# A line that was heard needs less reading time.
@@ -778,4 +806,4 @@ func _maybe_syllable(index: int) -> void:
 	if _since_syllable < 0.075:
 		return
 	_since_syllable = 0.0
-	syllable.emit(letter)
+	syllable.emit()

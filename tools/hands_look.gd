@@ -83,7 +83,7 @@ func _process(delta: float) -> bool:
 		"start":
 			if _clock < 0.5:
 				return false
-			_ward.play_until(func() -> bool: return _ward.mode == "walk", Ward.pick_tones(CAREFUL))
+			Autoplay.until(_ward, func() -> bool: return _ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 			_ward._toasts.clear()
 			_ward.player.global_position = Ward.DOOR + Vector3(-2.6, 0, 0.1)
 			_ward.player.rotation.y = PI / 2

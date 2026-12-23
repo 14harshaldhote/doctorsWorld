@@ -56,7 +56,7 @@ func test_day_two_opens_with_a_title_card_and_a_welcome() -> void:
 	_run(lab, 3.0)
 	expect(lab.story.is_playing(), "Dr. Iyer and Sister Grace say hello")
 	expect_equal(lab.conversation, "welcome")
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	expect(lab.profile.has_flag("lab_welcome"), "the welcome is not repeated")
 	expect(lab.mode == "walk", "then the doctor is free to walk")
 	expect(lab.overlay.fade_amount() < 0.05, "the card has faded away")
@@ -73,7 +73,7 @@ func test_tapping_a_station_walks_there_and_the_trainer_explains_it() -> void:
 	_run(lab, 8.0)
 	expect(lab.story.is_playing(), "the trainer explains the station first")
 	expect_equal(lab.conversation, "scrub_intro")
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	expect(lab.in_task(), "then the task opens")
 	expect(lab.view is ScrubView, "with the sink's own screen")
 	expect(not lab.player.visible, "seen through the doctor's own eyes")
@@ -85,10 +85,10 @@ func test_every_station_can_be_played_well_to_at_least_two_stars() -> void:
 	var lab := _lab()
 	var xp := lab.profile.total_xp
 	for id: String in SkillsLab.NEEDED:
-		expect(lab.go_to_task(id), "%s opens" % id)
+		expect(Autoplay.go_to_task(lab, id), "%s opens" % id)
 		if not lab.in_task():
 			continue
-		expect(lab.play_task(), "%s finishes" % id)
+		expect(Autoplay.play_task(lab), "%s finishes" % id)
 		var task := lab.view.task
 		expect(task.finished and lab.view.result_open(), "%s shows its score card" % id)
 		expect(task.stars() >= 2, "%s: good play earns two or three stars (got %d, %d points)" % [id, task.stars(), task.score()])
@@ -105,15 +105,15 @@ func test_every_station_can_be_played_well_to_at_least_two_stars() -> void:
 	expect(lab.mode == "story", "the four theatre needs done: Dr. Iyer has news")
 	_run(lab, 5.0)
 	expect_equal(lab.conversation, "done")
-	lab.talk_through(1)
+	Autoplay.talk_through(lab, 1)
 	expect(lab.profile.has_flag("training_done"), "training is over")
 	expect(lab.profile.has_flag("nervous_before_theatre"), "the honest reply is remembered")
 	expect(lab.can_go_home(), "IV lines and stitching are extra: home is open")
 	_run(lab, 3.0)
 	for id: String in ["iv", "stitch"]:
-		expect(lab.go_to_task(id), "the extra %s still opens" % id)
+		expect(Autoplay.go_to_task(lab, id), "the extra %s still opens" % id)
 		if lab.in_task():
-			expect(lab.play_task(), "%s finishes" % id)
+			expect(Autoplay.play_task(lab), "%s finishes" % id)
 			lab.view.done_pressed.emit()
 			_run(lab, 0.5)
 	expect_equal(lab.trained_count(), 6, "all six, for the keen")
@@ -122,7 +122,7 @@ func test_every_station_can_be_played_well_to_at_least_two_stars() -> void:
 
 func test_the_score_card_offers_another_try_and_rewards_improvement_only() -> void:
 	var lab := _lab()
-	lab.go_to_task("history")
+	Autoplay.go_to_task(lab, "history")
 	var history := lab.view as HistoryView
 	history.ask("cricket")
 	history.ask("onset")
@@ -138,7 +138,7 @@ func test_the_score_card_offers_another_try_and_rewards_improvement_only() -> vo
 	lab.view.retry_pressed.emit()
 	expect(lab.in_task() and not lab.view.result_open(), "a fresh try opens straight away")
 	expect(not lab.story.is_playing(), "no second introduction")
-	lab.play_task()
+	Autoplay.play_task(lab)
 	expect(lab.profile.best_score("history") > first_score, "a better score replaces the best")
 	expect(lab.profile.total_xp > xp, "more stars earn a little more XP")
 	var best := lab.profile.best_score("history")
@@ -153,7 +153,7 @@ func test_the_score_card_offers_another_try_and_rewards_improvement_only() -> vo
 
 func test_leaving_a_task_scores_nothing() -> void:
 	var lab := _lab()
-	lab.go_to_task("scrub")
+	Autoplay.go_to_task(lab, "scrub")
 	(lab.view as ScrubView).press("water")
 	lab.view.leave_pressed.emit()
 	expect(not lab.in_task(), "back in the lab")
@@ -164,7 +164,7 @@ func test_leaving_a_task_scores_nothing() -> void:
 
 func test_scrub_screen_holds_to_scrub_and_warns_out_of_order() -> void:
 	var lab := _lab()
-	lab.go_to_task("scrub")
+	Autoplay.go_to_task(lab, "scrub")
 	var view := lab.view as ScrubView
 	var scrub := view.task as ScrubTask
 	view.press("soap")
@@ -184,7 +184,7 @@ func test_scrub_screen_holds_to_scrub_and_warns_out_of_order() -> void:
 
 func test_monitor_screen_learns_then_quizzes_without_red_numbers() -> void:
 	var lab := _lab()
-	lab.go_to_task("monitor")
+	Autoplay.go_to_task(lab, "monitor")
 	var view := lab.view as MonitorView
 	var monitor := view.task as MonitorTask
 	for kind: String in Vitals.KINDS:
@@ -207,7 +207,7 @@ func test_monitor_screen_learns_then_quizzes_without_red_numbers() -> void:
 
 func test_history_screen_gives_verdicts_and_fills_the_case_notes() -> void:
 	var lab := _lab()
-	lab.go_to_task("history")
+	Autoplay.go_to_task(lab, "history")
 	var view := lab.view as HistoryView
 	expect_equal(view.speaker_override, "Mr. Ravi Kumar", "the patient answers")
 	view.ask("allergy")
@@ -223,7 +223,7 @@ func test_history_screen_gives_verdicts_and_fills_the_case_notes() -> void:
 
 func test_instrument_tray_and_ring_pick_what_was_asked() -> void:
 	var lab := _lab()
-	lab.go_to_task("instruments")
+	Autoplay.go_to_task(lab, "instruments")
 	var view := lab.view as InstrumentView
 	var tray := view.task as InstrumentTask
 	var trolley := lab.station_for("instruments") as InstrumentTrolley
@@ -240,7 +240,7 @@ func test_instrument_tray_and_ring_pick_what_was_asked() -> void:
 
 func test_iv_screen_picks_a_vein_sets_the_angle_and_steadies() -> void:
 	var lab := _lab()
-	lab.go_to_task("iv")
+	Autoplay.go_to_task(lab, "iv")
 	var view := lab.view as IvView
 	var iv := view.task as IvTask
 	var arm := lab.station_for("iv") as ArmPad
@@ -260,7 +260,7 @@ func test_iv_screen_picks_a_vein_sets_the_angle_and_steadies() -> void:
 
 func test_stitch_pad_turns_taps_into_pad_positions() -> void:
 	var lab := _lab()
-	lab.go_to_task("stitch")
+	Autoplay.go_to_task(lab, "stitch")
 	var view := lab.view as StitchView
 	var pad := lab.station_for("stitch") as SuturePad
 	for spot: Vector2 in [Vector2(2, 4), Vector2(6, 4.5), Vector2(10, 3.5)]:

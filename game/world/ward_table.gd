@@ -19,11 +19,24 @@ const TOLD_FROM := 5
 const CHILD := 13
 ## A finger this far from where it went down is a drag, not a tap.
 const DRAG := 12.0
+## In the ring, from the desk: the family's chairs and the light box.
+const FAMILY_BY := Vector3(3.0, 0, 1.15)
+const SCAN_BY := Vector3(-2.9, 0, 0.9)
+## In casualty's: where its desk comes to, and from there the benches and the
+## way out.
+const CASUALTY_DESK := Vector3(0, 0, 0.6)
+const BENCH_BY := Vector3(2.75, 0, 1.15)
+const BENCH_TURNED := 0.55
+const DOOR_BY := Vector3(3.9, 0, -0.2)
+const TALL := 1.7
 
 var ward: Ward
 var view: TableView
 var bar: TableBar
 var cat: TableCat
+var ring: WardRing
+## The room the ring was made for.
+var _round := "ward"
 
 var _last_hint := ""
 var _leaning := ""
@@ -40,11 +53,20 @@ func _init(for_ward: Ward) -> void:
 	view = TableView.new()
 	ward.add_child(view)
 	view.changed.connect(_on_changed)
+	view.arrived.connect(_on_arrived)
 	ward.hud.can_table = true
+	ring = WardRing.new(ward, [view, ward.casualty, ward.corridor, ward.seminar, ward.theatre_set, ward.table])
+	ward.add_child(ring)
 
 
 func on() -> bool:
 	return view.on
+
+
+## Their own table is there: the ward's walls fall away, and it stands on it.
+func _on_arrived() -> void:
+	Crossing.begin(ward, Crossing.IN)
+	Sfx.play(ward, "cloth", -4.0)
 
 
 ## Brings the model out, or puts it away.
@@ -73,21 +95,98 @@ func _wanted() -> bool:
 
 func tick(delta: float) -> void:
 	if not view.on and view.blend <= 0.0:
+		if ring.bounds.has_area():
+			_stand_round(delta, view.room)
 		_tell()
 		return
 	var at := ward.place if TableView.BASES.has(ward.place) else view.room
 	var centre := Vector3.ZERO if at == "ward" else Ward.CASUALTY_AT
+	_stand_round(delta, at)
 	view.tick(delta, _wanted(), at, centre, ward.player.position)
+	ring.share = smoothstep(0.0, 1.0, view.blend) if view.on and not view.drawn else 0.0
 	if cat != null:
 		cat.visible = view.blend > 0.0 and (cat.visible if cat.found else cat.room == at)
 		cat.tick(delta)
 	if bar == null:
 		return
 	bar.visible = view.on and (waits() or out()) and not ward.hud.hint_taken
-	ward.hud.visible = not waits()
+	bar.here.visible = waits() and view.asks()
+	ward.hud.visible = not waits() or not view.came
+	ward.hud.quiet = out() and not view.drawn
+	ward.hud.tags_over = _top() if ward.hud.quiet and ring.share > 0.5 else INF
 	_say_hint()
 	bar.tick(delta)
 	_listen(delta)
+
+
+## On a real table the beds gather round the desk (WardRing), in casualty
+## too. The side room and the trolley stand with them only while somebody
+## needs them: with nobody in them and no walls, they look like beds that
+## somebody lost.
+func _stand_round(delta: float, at: String) -> void:
+	var there := view.on and not view.drawn and TableView.BASES.has(at)
+	var row := []
+	for bed_id: String in ["trolley", "bed1", "bed2", "bed3", "bed4", "bed5", "bed6", "side"]:
+		var bed := ward.bed(bed_id)
+		var used := bed_id.begins_with("bed") or bed.patient != null or ward.hud.tag_showing("place_" + bed_id)
+		bed.visible = used or not there or at != "ward" or not view.came
+		if used:
+			row.append([bed_id, bed.transform])
+	if not there:
+		if not ring.bounds.has_area():
+			return
+		ring.clear()
+		ring.bounds = Rect2()
+		view.take_ground(TableView.BASES[view.room], true)
+		return
+	if at != _round:
+		_round = at
+		var roots: Array[Node3D] = [ward]
+		if at == "casualty":
+			roots.append(ward.casualty)
+		ring.move_to(roots, 0.0 if at == "ward" else Ward.CASUALTY_AT.y)
+	var afresh := not ring.bounds.has_area()
+	if at == "ward":
+		ring.arrange(row, _corners(), Ward.DESK, delta)
+	else:
+		row = ward.casualty.trolleys.map(func(trolley: WardBed) -> Array: return [trolley.id, trolley.transform])
+		ring.arrange(row, _casualty_corners(), CASUALTY_DESK, delta)
+	view.take_ground(ring.bounds, afresh)
+
+
+## Where the model ends in the picture, heads and drips included.
+func _top() -> float:
+	var highest := INF
+	var ground := view.footprint.grow(-0.6)
+	var floor_y := 0.0 if _round == "ward" else Ward.CASUALTY_AT.y
+	for x: float in [0.0, 0.25, 0.5, 0.75, 1.0]:
+		for z: float in [0.0, 1.0]:
+			var there := Vector3(ground.position.x + ground.size.x * x, floor_y + TALL, ground.position.y + ground.size.y * z)
+			if not ward.camera.is_position_behind(there):
+				highest = minf(highest, ward.camera.unproject_position(there).y)
+	return maxf(highest, UiKit.px(44))
+
+
+## What isn't a bed, and where it goes in the ring: the desk stays, the
+## family's chairs and the light box come up to its two ends.
+func _corners() -> Array:
+	var desk := Transform3D(Basis.IDENTITY, Ward.DESK)
+	return [["desk", desk, desk],
+		["family", Transform3D(Basis.IDENTITY, Ward.FAMILY), Transform3D(Basis(Vector3.UP, -0.5), Ward.DESK + FAMILY_BY)],
+		["scan", Transform3D(Basis(Vector3.UP, PI / 2.0), Ward.LIGHTBOX), Transform3D(Basis(Vector3.UP, 0.9), Ward.DESK + SCAN_BY)]]
+
+
+## And in casualty: the triage desk comes to the middle, a bench to each of
+## its ends, and the way back to Ward 4 beside the last cubicle.
+func _casualty_corners() -> Array:
+	var out := [["desk", Transform3D(Basis.IDENTITY, CasualtyRoom.DESK), Transform3D(Basis.IDENTITY, CASUALTY_DESK)],
+		["door", Transform3D(Basis.IDENTITY, CasualtyRoom.DOOR), Transform3D(Basis.IDENTITY, CASUALTY_DESK + DOOR_BY)]]
+	for side in 2:
+		var bench := Vector3(CasualtyRoom.BENCH_X[side], 0, CasualtyRoom.SEATS[0].z)
+		var way := side * 2 - 1
+		out.append(["bench%d" % side, Transform3D(Basis.IDENTITY, bench),
+			Transform3D(Basis(Vector3.UP, -way * BENCH_TURNED), CASUALTY_DESK + Vector3(way * BENCH_BY.x, 0, BENCH_BY.z))])
+	return out
 
 
 ## A doctor who has never had the model out (a career from before it came)
@@ -111,11 +210,15 @@ func _on_changed() -> void:
 	ward.hud.table_out = view.on
 	if view.on:
 		ward.profile.set_flag("table_told")
+	if view.on and not view.drawn:
+		for place: Node3D in [ward, ward.casualty]:
+			view.leave_out_the_shell(place)
 	if view.on and bar == null:
 		bar = TableBar.new()
 		ward.hud_layer().add_child(bar)
 		bar.back_pressed.connect(view.shut)
 		bar.move_pressed.connect(view.lift)
+		bar.here_pressed.connect(view.put_down)
 	if view.on and cat == null and ward.profile.count("table_cat_day") != ward.profile.day:
 		cat = TableCat.make(ward.profile.day, ward.profile.count("hospital_seed"))
 		ward.add_child(cat)
@@ -123,6 +226,8 @@ func _on_changed() -> void:
 		bar.move.visible = not view.drawn and view.placed
 	if not view.on:
 		ward.hud.visible = true
+		ward.hud.quiet = false
+		ward.hud.tags_over = INF
 		_forget()
 		if bar != null:
 			bar.visible = false
@@ -137,11 +242,13 @@ func _say_hint() -> void:
 		_last_hint = "drawn"
 		return
 	var hint := view.hint()
+	if waits() and view.showing and not view.asks():
+		return
 	if hint == _last_hint:
 		return
 	var was := _last_hint
 	_last_hint = hint
-	if hint == "placed" and was == "lost":
+	if hint == "placed" and was in ["lost", "covered"]:
 		bar.say("")
 	elif hint in ["placed", "drawn"]:
 		# How to hold it, for a few seconds.
@@ -162,7 +269,7 @@ func _listen(delta: float) -> void:
 			_forget()
 			_quiet = QUIET_FOR
 			return
-		var head := _thinker.face_point() + Vector3(0, 0.3, 0)
+		var head := ring.seen(_thinker.face_point() + Vector3(0, 0.3, 0))
 		if ward.camera.is_position_behind(head):
 			bar.think("", Vector2.ZERO)
 		else:
@@ -238,7 +345,7 @@ func _in_the_middle() -> Dictionary:
 	var best := {}
 	var least := screen.y * MIDDLE
 	for entry: Dictionary in ward.faces():
-		var head := (entry["rig"] as AvatarRig).face_point()
+		var head := ring.seen((entry["rig"] as AvatarRig).face_point())
 		if ward.camera.is_position_behind(head) or ward.camera.global_position.distance_to(head) > LEAN:
 			continue
 		var away := ward.camera.unproject_position(head).distance_to(screen / 2.0)
@@ -282,9 +389,11 @@ func tap(point: Vector2) -> bool:
 	if _dragging:
 		_dragging = false
 		return true
-	if cat == null or cat.found or not cat.visible or ward.camera.is_position_behind(cat.middle()):
+	if cat == null or cat.found or not cat.visible:
 		return false
-	if ward.camera.unproject_position(cat.middle()).distance_to(point) > UiKit.px(22) or _hidden(cat.middle()):
+	var there := ring.seen(cat.middle())
+	if ward.camera.is_position_behind(there) or ward.camera.unproject_position(there).distance_to(point) > UiKit.px(22) \
+			or _hidden(there):
 		return false
 	_find_cat()
 	return true

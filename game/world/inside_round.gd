@@ -377,6 +377,13 @@ func face_point() -> Vector3:
 	return super()
 
 
+func heads() -> Array[Vector3]:
+	var out := super()
+	for id: String in _stands:
+		out.append(ward.rig_for(id).face_point())
+	return out
+
+
 func _tuck_in(rig: AvatarRig, yes: bool) -> void:
 	super(rig, yes and not _bare())
 
@@ -403,11 +410,11 @@ func _at() -> Vector3:
 
 
 func _on_changed() -> void:
-	stage.canopy.visible = RoomGuard.outside and not view.drawn
+	stage.canopy.visible = RoomGuard.outside and not view.indoors()
 	var by_wall := view.fit.by_wall and not view.drawn
 	stage.stand_monitor(InsideCubicle.MONITOR_BY_WALL if by_wall else InsideCubicle.MONITOR)
-	_round.visible = view.drawn
-	_walls.visible = view.drawn and _shown
+	_round.visible = view.indoors()
+	_walls.visible = view.indoors() and _shown
 	_stands.clear()
 	_get_up()
 	view.ground = _ground()
@@ -582,7 +589,7 @@ func way_in() -> Variant:
 ## counts.
 func sit_down(yes: bool) -> void:
 	if not view.drawn:
-		if view.raised > 0.2:
+		if view.small or view.stays_put():
 			_noticed()
 		else:
 			bar.say(str(said()["sit_on"]), 6.0)
@@ -623,8 +630,8 @@ func _tick_sitting(delta: float) -> void:
 	var down := view.sunk > STOOL * 0.8
 	if not view.drawn:
 		var high := view.eyes().origin.y
-		down = high < SITTING or high - view.raised < view.tall - DOWN_BY
-		down = down and _flat(view.feet(), Vector3(CHEST.x, 0, 0)) < SIT_NEAR
+		down = high < SITTING or high < view.tall * view.smaller() - DOWN_BY
+		down = view.small or down and _flat(view.feet(), Vector3(CHEST.x, 0, 0)) < SIT_NEAR
 	_down_for = _down_for + delta if down else 0.0
 	if _down_for >= SIT_FOR:
 		_noticed()
@@ -711,7 +718,7 @@ func _tick_lean(delta: float) -> void:
 			continue
 		var place := to_local(point as Vector3)
 		var off := (-eyes.basis.z).angle_to(place - eyes.origin)
-		if off < least and eyes.origin.distance_to(place) < LEAN:
+		if off < least and (view.leans_in(place, InsideCubicle.LEAN_SMALL) if view.small else view.away_from(place) < LEAN):
 			least = off
 			nearest = id
 	var was := float(_leant.get(nearest, 0.0))
@@ -773,7 +780,7 @@ func _show(yes: bool) -> void:
 	_shown = yes
 	visible = yes
 	screen.visible = yes
-	_walls.visible = yes and view.drawn
+	_walls.visible = yes and view.indoors()
 	view.aside = not yes
 	# A cut either way: everybody has changed sides of the bed.
 	view.blend = 1.0 if yes else 0.0
@@ -790,6 +797,8 @@ func _show(yes: bool) -> void:
 		sit_down(false) if view.drawn else null
 		view.sunk = 0.0
 		ward.talk_ui.elsewhere = false
+		ward.talk_ui.brief = false
+		ward.hud.toasts_wait = false
 		ward.talk_ui.make_room(0.0, 0.0)
 		if ward.view != null:
 			ward.view.elsewhere = false
@@ -990,6 +999,8 @@ func hold(camera: FitCamera, _delta: float) -> void:
 		bar.choose("", [])
 	var left := bar.pad.size.x + UiKit.px(12) if bar.pad.visible else bar.move.size.x + UiKit.px(12) if bar.move.visible else 0.0
 	ward.talk_ui.elsewhere = open and not _line.is_empty()
+	ward.talk_ui.brief = not view.drawn
+	ward.hud.toasts_wait = not view.drawn and ward.is_talking()
 	ward.talk_ui.make_room(UiKit.px(52), left)
 	bar.over = ward.talk_ui.line_height()
 	if ward.view != null:
@@ -1007,6 +1018,8 @@ func hold(camera: FitCamera, _delta: float) -> void:
 		clear.append_array(ward.talk_ui.taken())
 	if ward.view != null:
 		clear.append_array(ward.view.taken())
+	if not view.indoors():
+		clear.append_array(bar.faces(camera, heads()))
 	var tag := ""
 	if open and not over and _can_sit() and (view.drawn or _down_for <= 0.0):
 		tag = str(said()["stand" if seated else "sit"])
@@ -1032,8 +1045,7 @@ func tap(point: Vector2) -> void:
 		bar.say(str(keeper.says(["notes", "person"])), 5.0)
 		return
 	if waits():
-		if keeper.card == null and view.put_down():
-			Sfx.play(screen, "thud", -10.0)
+		keeper.start_here()
 		return
 	if ward.view != null and not ward.view.result_open():
 		ward.view.heard += 1

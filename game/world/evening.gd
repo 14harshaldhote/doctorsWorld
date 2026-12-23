@@ -1106,32 +1106,3 @@ func _update_camera(delta: float) -> void:
 	# A slow drift, so a still evening still breathes.
 	var drift := Vector3(sin(_shot_t * 0.21) * 0.08, sin(_shot_t * 0.17) * 0.03, 0.0)
 	camera.look_at_from_position(current_set.to_global(from + drift), current_set.to_global(at))
-
-
-# --- For tests and the screenshot tool --------------------------------------------------
-
-## Plays forward until a condition holds: replies are picked (number
-## choose_reply), lines read through, games played at skill (0 to 1) and
-## cards tapped away. Menu choices are the caller's (choose()). Returns
-## true if the condition was met.
-func play_until(condition: Callable, choose_reply: int = 0, skill: float = 0.7, seconds: float = 300.0) -> bool:
-	var step := 1.0 / 30.0
-	var elapsed := 0.0
-	var reading := ui.auto_advance
-	ui.auto_advance = 0.0
-	while elapsed < seconds:
-		if bool(condition.call()):
-			ui.auto_advance = reading
-			return true
-		if phase == "done":
-			break
-		if ui.is_choosing():
-			story.choose(clampi(choose_reply, 0, ui.choice_buttons().size() - 1))
-		elif game != null:
-			game.auto_step(skill)
-		elif phase == "card":
-			overlay.skip_end_card()
-		update(step)
-		elapsed += step
-	ui.auto_advance = reading
-	return bool(condition.call())

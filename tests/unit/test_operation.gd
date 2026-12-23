@@ -10,7 +10,7 @@ func _theatre(flags: Array = [], setup: Dictionary = {}, scrub: int = 90) -> The
 	doctor.opening_seen = true
 	var theatre := add_node(Theatre.new(doctor)) as Theatre
 	theatre.operation_setup = setup
-	theatre.skip_to("operation", flags, scrub)
+	Autoplay.skip_to(theatre, "operation", flags, scrub)
 	return theatre
 
 

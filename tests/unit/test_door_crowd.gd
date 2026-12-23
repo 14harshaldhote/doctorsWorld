@@ -210,24 +210,24 @@ func _doctor(day: int, xp: int = 6000) -> PlayerProfile:
 
 func test_the_ward_on_the_crowd_day() -> void:
 	var ward := add_node(Ward.new(_doctor(24))) as Ward
-	ward.play_until(func() -> bool: return ward.door_crowd != null, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.door_crowd != null, Autoplay.pick_tones(CAREFUL))
 	var crowd := ward.door_crowd
 	expect(crowd != null, "the crowd is at the door")
 	if crowd == null:
 		return
 	expect_equal(crowd.figures.size(), DoorCrowd.EXTRAS + 1, "six of the colony and the guard")
-	ward.play_until(func() -> bool: return ward.view is CrisisView, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.view is CrisisView, Autoplay.pick_tones(CAREFUL))
 	expect(ward.view is CrisisView, "the card opens")
-	ward.play_until(func() -> bool: return ward._camera_mode == "crowd", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward._camera_mode == "crowd", Autoplay.pick_tones(CAREFUL))
 	expect_equal(ward._camera_mode, "crowd", "after the card the camera looks at the door")
 	expect(not crowd.outcome.is_empty(), "and it went one way or the other (%s)" % crowd.outcome)
-	ward.play_until(func() -> bool: return crowd.push.leaving, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return crowd.push.leaving, Autoplay.pick_tones(CAREFUL))
 	expect(crowd.push.leaving, "after the talk they leave")
-	ward.play_until(func() -> bool: return crowd.push.all_gone(), Ward.pick_tones(CAREFUL), null, 60.0)
+	Autoplay.until(ward, func() -> bool: return crowd.push.all_gone(), Autoplay.pick_tones(CAREFUL), null, 60.0)
 	expect(crowd.push.all_gone(), "and are gone")
 
 
 func test_no_crowd_on_other_days() -> void:
 	var ward := add_node(Ward.new(_doctor(23))) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "end", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "end", Autoplay.pick_tones(CAREFUL))
 	expect(ward.door_crowd == null, "nobody at the door on Day 23")

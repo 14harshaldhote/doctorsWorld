@@ -15,6 +15,7 @@ func cleanup() -> void:
 	GameSettings.current.bedside = _said_hold
 	RoomGuard.agreed = false
 	RoomGuard.outside = false
+	RoomGuard.sitting = false
 	RoomGuard.on_feet = 0.0
 	Speech.come_from(0.0, true)
 	super()
@@ -77,7 +78,7 @@ func _ward(day: int, beat: String, flags: Array = []) -> Ward:
 	GameSettings.current.bedside = false
 	var ward := add_node(Ward.new(doctor)) as Ward
 	ward.set_process(false)
-	ward.skip_to(beat)
+	Autoplay.skip_to(ward, beat)
 	_run(ward, 0.3)
 	expect_equal(str(ward.beat().get("id", "")), beat)
 	if ward.mode == "walk":
@@ -93,6 +94,7 @@ func _at_the_bed(ward: Ward, phone: FakeTableLink = null) -> InsideRound:
 	var inside := ward.rounds
 	expect(inside != null and inside.showing(), "at the bed")
 	if phone != null:
+		phone.straight_in(inside.view)
 		_run(ward, 4.0, phone)
 		expect(inside.view.can_place(), "there is floor for a bed")
 		inside.tap(Vector2(400, 200))
@@ -103,12 +105,11 @@ func _at_the_bed(ward: Ward, phone: FakeTableLink = null) -> InsideRound:
 
 func _go(ward: Ward, phone: FakeTableLink, at: Vector3, look: Vector3) -> void:
 	var inside := ward.rounds
-	var turned := Basis(Vector3.UP, inside.view.facing)
 	var from := phone.at.origin
-	var to := inside.view.anchor + turned * at
+	var to := inside.view.in_room(at)
 	var frames := maxi(1, int(from.distance_to(to) / 0.6 / STEP))
 	for frame in frames:
-		phone.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.anchor + turned * look, false)
+		phone.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.in_room(look), false)
 		ward.update(STEP)
 
 
@@ -161,10 +162,8 @@ func test_the_bed_stands_on_the_players_own_floor() -> void:
 	expect(inside.waits(), "first the floor")
 	var line := str(ward.talk_ui.spoken_line()["text"])
 	expect(not ward.talk_ui.visible or not ward.talk_ui.is_open() or ward.talk_ui.modulate.a < 0.1 or inside._hushed, "no talk over an empty floor")
-	inside.tap(Vector2(400, 200))
-	_run(ward, 3.0, phone)
-	inside.tap(Vector2(400, 200))
-	expect(inside.view.placed, "down it goes")
+	_run(ward, 4.0, phone)
+	expect(inside.view.placed, "down it goes, by itself")
 	_run(ward, 0.5, phone)
 	expect_equal(str(ward.talk_ui.spoken_line()["text"]), line, "nobody talked to the wallpaper meanwhile")
 	expect(not inside.waits(), "and now there is a patient to talk to")
@@ -211,7 +210,7 @@ func test_the_story_brings_the_doctor_to_the_bed_by_itself() -> void:
 	var ward := _ward(4, "rohit")
 	_through_the_talk(ward)
 	GameSettings.current.bedside = true
-	ward.skip_to("lakshmi")
+	Autoplay.skip_to(ward, "lakshmi")
 	_run(ward, 0.3)
 	ward.player.position = ward.bed(ward._go_place()).mark("side")
 	ward.go_to(ward._go_place())
@@ -226,15 +225,14 @@ func test_nobody_starts_talking_before_there_is_a_bed() -> void:
 	_through_the_talk(ward)
 	var phone := _phone()
 	GameSettings.current.bedside = true
-	ward.skip_to("lakshmi")
+	Autoplay.skip_to(ward, "lakshmi")
 	_run(ward, 0.3, phone)
 	ward.player.position = ward.bed(ward._go_place()).mark("side")
 	ward.go_to(ward._go_place())
 	expect(_until(ward, func() -> bool: return ward.rounds != null and ward.rounds.waits(), 20.0, phone), "looking for a floor")
-	_run(ward, 4.0, phone)
+	_run(ward, 0.6, phone)
 	expect(not ward.story.is_playing(), "Priya holds her line")
-	ward.rounds.tap(Vector2(400, 200))
-	_run(ward, 1.0, phone)
+	_run(ward, 4.0, phone)
 	expect(ward.rounds.view.placed and ward.story.is_playing(), "and says it once there is somebody to say it about")
 
 
@@ -484,6 +482,24 @@ func test_a_line_finds_a_free_corner() -> void:
 			var at := inside.bar.place(big, all * Vector2(across, down) / Vector2(8, 7), clear)
 			for rect in clear:
 				expect(not Rect2(at, big).intersects(rect), "wanted %d %d, got %s over %s" % [across, down, at, rect])
+
+
+func test_the_take_button_never_covers_the_tool() -> void:
+	_no_camera()
+	var ward := _ward(5, "kunal")
+	var inside := _at_the_bed(ward)
+	var camera := inside.bar.get_viewport().get_camera_3d()
+	var there := camera.global_position - camera.global_transform.basis.z * 2.0
+	var tool_at := camera.unproject_position(there)
+	# On the longest screens the instructions came right under the tool, and
+	# the button went up over it.
+	for below: float in [6.0, 20.0, 40.0, 70.0]:
+		var clear: Array[Rect2] = [Rect2(0, tool_at.y + below, inside.bar.size.x, inside.bar.size.y)]
+		inside.bar.offer("Take the retractor", camera, there, clear)
+		var button := inside.bar.button("take").get_rect()
+		expect(not button.has_point(tool_at), "%d under it: %s over %s" % [below, button, tool_at])
+		expect(not button.intersects(clear[0]), "and off the instructions: %s" % button)
+		expect_equal(clear.size(), 1, "the list it was given is left alone")
 
 
 func test_a_banner_keeps_off_the_patients_card_and_waits_for_answers() -> void:

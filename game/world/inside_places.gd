@@ -21,7 +21,7 @@ const LAYOUTS := [
 ## Where the others may stand, best first.
 const SPOTS := {
 	"lead": [Vector3(0.14, 0, -0.76), Vector3(-0.35, 0, -0.76), Vector3(0.66, 0, -0.76), Vector3(-0.66, 0, 0.74), Vector3(1.36, 0, -0.15)],
-	"anaesthetist": [Vector3(-1.42, 0, 0.8), Vector3(-1.5, 0, 0.2), Vector3(-0.92, 0, 0.78), Vector3(-0.6, 0, -0.78)],
+	"anaesthetist": [Vector3(-1.5, 0, 0.2), Vector3(-1.42, 0, 0.8), Vector3(-0.92, 0, 0.78), Vector3(-1.02, 0, -0.74), Vector3(-0.6, 0, -0.78)],
 	"runner": [Vector3(1.0, 0, -0.84), Vector3(1.4, 0, -0.5), Vector3(-0.8, 0, -0.84)],
 }
 ## How much floor somebody takes, and a trolley (its long side along x).

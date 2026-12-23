@@ -78,12 +78,11 @@ func _go(at: Vector3, look: Vector3, seconds: float = 0.6) -> void:
 		inside.view.stand(at, look)
 		await _run(seconds)
 		return
-	var turned := Basis(Vector3.UP, inside.view.facing)
 	var from := _link.at.origin
-	var to := inside.view.anchor + turned * Vector3(at.x, 1.6 if at.y == 0.0 else at.y, at.z)
+	var to := inside.view.in_room(Vector3(at.x, 1.6 if at.y == 0.0 else at.y, at.z))
 	var frames := int(maxf(seconds, from.distance_to(to) / 0.7) / STEP)
 	for frame in frames:
-		_link.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.anchor + turned * look, frame > frames - 3)
+		_link.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.in_room(look), frame > frames - 3)
 		_ward.update(STEP)
 	await _run(0.3)
 	if inside.keeper.card != null:
@@ -99,7 +98,8 @@ func _put_down() -> void:
 		await _shot("where")
 		_press(inside.keeper.card.button("outside" if "outside" in _args else "inside"))
 		await _run(0.2)
-		_press(inside.keeper.card.button("clear"))
+		if inside.keeper.card != null:
+			_press(inside.keeper.card.button("clear"))
 	_link.said = "seeing"
 	for frame in 110:
 		_link.hold_at(Vector3(sin(frame * 0.1) * 0.05, 1.6, 1.6), Vector3(0, 0, 0.3), frame > 105)
@@ -181,7 +181,7 @@ func _play_beat() -> void:
 	root.add_child(_ward)
 	_ward.set_process(false)
 	await process_frame
-	_ward.skip_to(_beat)
+	Autoplay.skip_to(_ward, _beat)
 	await _run(0.3)
 	if _ward.mode == "walk":
 		_ward.player.position = _ward.bed(_ward._go_place()).mark("side")

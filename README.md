@@ -61,18 +61,22 @@ shift ends, technically, and your mother wants to know if you've eaten.
 
 ## Put the hospital in your home
 
-Got an iPhone or iPad and a bit of clear floor? Then you don't have to look at
-the hospital. You can stand in it.
+Got an iPhone or iPad? Point it at your bed, your desk or a bit of clear floor.
+The hospital is there now. Walk round it. It stays put, unlike your
+batchmates.
 
 - **On your table.** All of Ward 4, the size of a chessboard, with everybody
   still working. Lean in close and you'll hear what they're thinking. You'll
   wish you hadn't.
 - **On your floor.** The operating theatre at life size, with your own gloved
-  hands in front of you. Drop a tool and it lands on your real floor.
+  hands in front of you. On a desk it comes small, and two fingers make it
+  larger. Drop a tool and it lands on your real floor.
 - **By the bed.** Patients lie in your room and their families stand round
   them. Lean in to examine. Pull up a real chair and see what they do.
 - **In the garden.** It works outside too. The team has views on operating
   under a tree.
+- **In your hand.** On an iPhone you feel it: the stitch going through, a heart
+  in trouble, and the shock. Most of all the shock.
 
 It keeps the bed out of your walls, stops you before you walk into the sofa,
 and puts every sharp thing down when a real person gets in the way. Yes,

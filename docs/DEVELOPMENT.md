@@ -138,11 +138,11 @@ game/core/              Rules with no visuals: profile (best training scores, th
                         walkable floor and paths, patient vitals, GameSettings
 game/avatar/            LowPoly mesh helpers, AvatarRig (the jointed, animated
                         character with gestures, gaze and lip movement), Props
-                        (things people hold), AvatarSheet (a line-up of looks),
+                        (things people hold),
                         StaticBatch (merges meshes that never change)
-game/audio/             Voice murmurs and sound effects, synthesised in code,
+game/audio/             Sound effects, synthesised in code,
                         Music (crossfading tracks, the fanfare, ducking) and
-                        Speech (lines read aloud with the device's voices)
+                        Speech (plays the recorded lines, and nothing else)
 game/ui/                UiKit (colours, fonts, buttons, text size, safe area,
                         animations), title, name and avatar creator screens,
                         settings, lobby HUD, conversation screen, story overlay
@@ -156,8 +156,7 @@ game/ui/surgery/        OperationView: the operation screen (monitor, team meter
                         instrument ring, time-out board, decisions, score card)
 game/training/          The training tasks' rules and scoring (no visuals), the
                         instruments, ExamTask (examining a patient) and ScanTask
-                        (reading an X-ray), and AutoPlayer (plays any task well, or
-                        badly, for tests and screenshots)
+                        (reading an X-ray)
 game/training/stations/ The six stations in 3D: sink, monitor bed, history chair,
                         instrument trolley, practice arm, suture pad
 game/surgery/           Procedures (every operation as data), OperationTask (plays
@@ -184,7 +183,10 @@ assets/fonts/           Fredoka and Nunito (SIL Open Font License)
 assets/music/           The music, made by tools/make_music.py
 assets/voices/          Recorded voices, made by tools/make_voices.py (Chatterbox Turbo, MIT)
 tests/                  The test runner and unit tests
-tools/                  Screenshot tool used by CI, the music and voice makers
+tools/                  What plays the game by itself for the tests (Autoplay,
+                        AutoPlayer, ShiftBot), the screenshot tool used by CI,
+                        the checks, the music, voice and icon makers. Neither
+                        tests/ nor tools/ goes into the app
 ```
 
 ## Writing story
@@ -682,13 +684,15 @@ dips it under spoken lines (`Music.duck_for_speech()`, a gain effect on the
 Music bus). A ward beat can name its own music (`"music": "emergency"` for a
 crash call), which plays until the beat ends, and a conversation can change
 the music for as long as it lasts with `{"do": "music", "track": "sad"}`.
-Sound effects (`Sfx`) and the fallback murmur are made in code at run time.
+Sound effects (`Sfx`) are made in code at run time.
 
 ## Spoken lines
 
-Every line is read aloud. Almost all of them play from recordings made ahead
-of time with natural voices; the few without one are read by the device's own
-text-to-speech. Both are free, offline, and nothing leaves the device.
+Every line is read aloud from recordings made ahead of time with natural
+voices. Nobody ever speaks with a computer's voice: a line that has no
+recording yet is typed out in silence, the mouth moves, and that is all. The
+device's own text-to-speech is switched off in the project settings and
+nothing asks for it.
 
 ### Recorded voices
 
@@ -879,7 +883,7 @@ At run time `Speech.say()` asks `VoiceBank.find()` first and plays the parts
 through a `RecordedVoice` on the "Spoken" bus, which sends to Voices. The speed
 setting plays the clip faster or slower and a pitch shift on that bus keeps
 the voice's pitch. Words are reached on a clock from each clip's word times,
-so the text and the lips keep pace with it, as with the device's voices.
+so the text and the lips keep pace with it.
 `test_recorded_voices.gd` checks every story line has a recording, and
 `test_task_voices.gd` that every training line has one whole recording, that
 `tools/task_lines.json` matches the code, and that the first two days, played
@@ -891,41 +895,29 @@ made each sentence on its own with a slightly different pace and pitch and
 joined them with pauses (`PAUSES`, `MOODS`). It still sounded read, not
 acted, which is why the game's lines are now made with Chatterbox Turbo.
 
-### The device's voices
+### Who speaks, and when
 
-Lines with no recording use the device's text-to-speech (Godot's
-`DisplayServer.tts_*`, which on iOS is `AVSpeechSynthesizer`; it needs
-`audio/general/text_to_speech` in the project settings).
-
-- `Speech` picks the voices: English ones only, clearer (enhanced or premium)
-  before standard, Indian English before other accents, never the joke voices.
-  They are split into higher and lower voices by name. Each cast member has a
-  `gender` (and `child`, `pace`) in `story/cast.json`; they share out the
-  voices of their kind in cast order, and their
-  `voice` level sets the pitch on top, so people sharing a voice still sound
-  apart. `Speech.prepare()` turns the shown text into what is said ("Dr." is
-  "Doctor", "120/80" is "120 over 80", shouted capitals are words) and keeps a
-  map back to the shown letters.
-- `SpokenLine` paces one typed line to its voice: the engine reports each
-  word it reaches and the text shows up to the end of that word, so it never
-  runs ahead. If the engine gives no word marks the text creeps on at about
-  speaking pace; if the voice never starts, the line is typed as before.
+- `Speech` plays one line at a time; a new one cuts off the one before.
+- `SpokenLine` paces one typed line to its recording, word by word, so the
+  text never runs ahead. A line without a recording is typed at reading pace,
+  and `AvatarRig.say_syllable()` moves the lips.
 - `ConversationUi` and `TrainingView` (coach lines, patients answering in
   exams and histories) use it.
-- The player's doctor is never voiced: `Speech.say()` returns 0 for `you`,
-  a chosen reply is only shown, and the player's own lines move their lips
-  without the murmur (`StoryPlayer._on_syllable`).
-- Lobby banter stays a murmur, and only up close: `Lobby.banter_volume()`
+- The player's doctor is never voiced: `Speech.say()` returns 0 for `you`, a
+  chosen reply is only shown.
+- Chatter in the lobby has recordings of its own (`banter_lines()` in
+  `tools/make_voices.py`) and is only heard up close: `Lobby.banter_volume()`
   sets it from the player's distance to the speaker, soft within
   `BANTER_NEAR`, fading out by `BANTER_FAR`, silent beyond (mouths still
-  move), and softer again while the player is in a conversation.
-- Where a line has no recording and the device has no English voice (and in
-  headless tests), lines fall back to the murmur. Tests use a fake engine (`tests/unit/fake_speech.gd`)
-  that sends the same events as the real one. The screenshot tool turns
-  speech off (`Speech.enabled`) so shots don't wait on voices.
-- Better voices: on an iPhone, Settings > Accessibility > Spoken Content >
-  Voices > English, where the enhanced voices can be downloaded; the game
-  prefers them by itself.
+  move), and softer again while the player is in a conversation. The crowd at
+  the door is `assets/voices/crowd.ogg` (`tools/make_crowd.py`), real recorded
+  voices laid over each other until no word can be made out.
+- Tests put a stand-in in the recordings' place (`Speech.use_stand_in()`,
+  `tests/unit/fake_speech.gd`) that keeps time for any line. The screenshot
+  tool turns speech off (`Speech.enabled`) so shots don't wait on voices.
+- `test_recorded_voices.gd` fails when a line that should have a recording
+  has none. New lines for a character whose voice can't be made right now stay
+  silent; they never get another voice.
 
 ## Casualty and the clock
 
@@ -1481,7 +1473,7 @@ New sounds: `snap` (a stitch tearing) and `gurgle` (suction). Checks:
 delayed appendectomy: the dent under the blade, the pus, a finger on the
 suction, stitches pulled and one torn) and the `ops` part of the device
 audit, whose robot now pulls every other stitch and holds the suction with
-a finger (`AutoPlayer.physical`) on every screen shape.
+a finger (`AutoPlayer.physical`, in tools/) on every screen shape.
 
 ### Monsoon (stage 33)
 
@@ -1787,7 +1779,7 @@ only the camera changes, so taps, walking, talks and tasks work as they are.
 - **`TableView`** (`game/world/table_view.gd`) owns the model's base and
   plates, the drawn desk, the walls that step aside, and the camera. The
   ward's metres are the table's times `SCALE` (40): the real camera sits at
-  `anchor.inverse() * pose` scaled up, so the model is about 45 cm wide.
+  `anchor.inverse() * pose` scaled up, so the drawn model is about 45 cm wide.
   `blend` flies between the ward's own shot and the table's; `hold()` sets
   the environment, sky and lens each frame; `phone_seat()` is the phone's
   pose, `drawn_seat()` an orbit (drag, pinch, wheel) round the drawn desk.
@@ -1838,7 +1830,9 @@ worsens while the doctor is away from the table; and `role()`).
 - **`InsideView`** (`game/world/inside_view.gd`) is the eyes. `drawn`: a
   floor with a walk area, a pad, WASD and drags, inside the theatre's own
   walls. Otherwise the phone's pose through `TableLink`, with the theatre at
-  `anchor`; a sign then moves the theatre (`slide`) and not the player.
+  `anchor` and `life` or `size` times smaller than life (see "It has to feel
+  like their own room"). Go through `in_room()`, `eyes()` and `floor_plan()`
+  between its places and the room's; never add to `anchor` by hand.
   `hold()` takes the scene's camera over last thing in each frame, so every
   tap still projects through one camera.
 - **`GlovedHands`** are the hands, **`InsideBar`** the bubbles, signs, pad
@@ -1945,6 +1939,138 @@ Checks: `tests/unit/test_round.gd`, the `rounds` part of `device_audit.gd`,
 `iphone`, `quick`, `all`) and `profile.gd -- round`: about 1.4 ms a frame of the
 game's own code, the talk included.
 
+### It has to feel like their own room (1.38.1)
+
+The first person to try all this on a real iPhone sat at a desk, held it up to
+a wall and saw a wall. These are the rules since then. They hold for the
+theatre, casualty's beds, Ward 4's beds and the ward on the table alike.
+
+- **Something is there from the first picture on**, small enough to be seen
+  whole, gliding along with where they look (`_ask()`).
+- **It stands on one real thing, or it doesn't stand yet.** A desk, a bed or a
+  bench: it lands there as a model. A floor (0.85 m or more under the phone):
+  it grows as large as life first (`on_their_feet()`). Nothing lands by itself
+  on a guess (`lands()`); "Start here" is there for whoever doesn't want to
+  wait, and then the scene goes to the real surface along their line of sight,
+  growing as it goes, so that nothing is seen to move (`_land_on()`).
+- **Surfaces within seconds.** ARKit takes 4 to 15 seconds to call something a
+  table. `LooseLevel` (`TableLink.loose`) finds level things from the loose
+  points it sees long before that. The camera keeps the room for three seconds
+  after "off" (`KEEP_FOR`), so the next scene knows it at once.
+- **Once down it stays, like a line in Apple's Measure.** They walk round it,
+  look elsewhere and come back, and it is on the same spot, as large as it was,
+  facing the way it faced. Only its height is still put right (`_keep_it_there`),
+  and a bed that turns out to stand in a cupboard moves over in the first six
+  seconds, unless they have walked. Only the player moves it from then on.
+- **Two fingers** (`TwoFingers`) make every scene larger or smaller, turn it
+  and slide it: the bits of table under the fingers stay under them. What was as
+  large as life becomes a model of that size on the same spot (`_in_hand()`),
+  and a size made by hand is kept.
+- **Nothing of ours that isn't there.** No walls, no floor, no box, and
+  nothing that hangs from a ceiling: `TableView.leave_out_the_shell()` for the
+  ward, `OperatingTable.lamps` and `InsideTheatre`'s standing lamp for the
+  theatre. AR runs on iPhones and iPads only.
+- **On their desk when they sit, round them when they stand.** `small` is a
+  model on a desk: `DeskTop` finds the desk, a clear spot on it and how big
+  that is, `size` is `TableLink.bigger`, the number of times bigger the room is
+  taken to be, so everything else can go on in metres. In a room too tight for
+  the whole theatre everybody first stands closer (`_squeezed`), then it comes
+  small.
+- **On a table the ward gathers round its desk** (`WardRing`). Ward 4 is twenty
+  metres of beds in a row, and in one picture everybody in it was the size of a
+  match. In the ring they are about twice as large, and casualty does the same.
+  Nothing in the ward knows: the nodes are moved over just before a picture is
+  drawn (`gather()`) and back right after it (`scatter()`), before the day, the
+  walking or the physics look. `seen()` says where something in the ward shows,
+  `meant()` which place on its floor a tap is for. Name tags stand over the
+  whole of it on thin lines (`LobbyHud.tags_over`).
+- **Everything the usual screen says is there too**, on one card at the top
+  left (`OperationView`, `InsideBar`), which shrinks when nothing on it is new.
+  Signs and bubbles keep off faces (`InsideBar.faces`).
+- **In and out** is one move, `Crossing`; coming back starts afresh
+  (`start_over`) after a call or another app.
+
+**Viewing angle.** A phone is held at the chest and pointed a little down, and
+its window is only 31 to 41 degrees high. So a scene to stand in is as many
+times smaller than life as the phone is lower than the doctor's eyes (`life`,
+1.0 to 1.6): the phone is then exactly where the eyes would be, and the floor
+stays the floor. A model on a desk has its middle 30 to 45 degrees down
+(`DeskTop.clear_spot`). `tools/angle_check.gd` measures it for every scene, at
+six heights and on two screen shapes, and says what is out of the limits:
+
+    godot --headless --path . -s res://tools/angle_check.gd -- theatre
+    godot --headless --path . -s res://tools/angle_check.gd -- casualty
+    godot --headless --path . -s res://tools/angle_check.gd -- round
+
+**The camera's picture** is copied on a thread of its own, into the half of the
+file the game isn't reading, 16 points at a time (`halve_rows`). `CameraPace`
+hands over less of it when the phone is hot or can't keep up: the whole
+picture, half of it, or half of it 30 times a second.
+
+**What can happen, and what the game does about it:**
+
+| | |
+|---|---|
+| Camera not allowed, or no AR on this device | the drawn theatre or ward, with a word about Settings |
+| Camera slow to start | the usual view stays until there is a picture |
+| No floor or desk seen, a wall, a ceiling, a dark room | the scene is there in front of them, small, and "Start here" plays it |
+| A desk too small, a room too tight | smaller, then a model; "Move it" tries again |
+| Things on the desk or the floor | a clear spot beside them |
+| Phone unsure of its place | their room shows through; after a while it waits |
+| The phone's map jumps | the scene goes along with it, unseen |
+| The floor turns out higher or lower | it settles along the line of sight |
+| Finger over the camera, phone laid down | it says so and waits (`covered()`) |
+| A call, another app, the phone in a pocket | everything starts afresh where they are |
+| Walking fast, backwards, too far, towards something | it stops, the room shows, a card says why |
+| People, cats, dogs | drawn in front of the scene; sharp things go down |
+| Hot phone, flat battery, slow phone | a simpler picture, a word, a rest |
+| Turned away from it | a sign at the edge of the screen points back |
+| Outdoors | bolder signs, darker shadows, and the ground has to be flat |
+
+### What the hand feels
+
+`Feel` (`game/core/feel.gd`) says what every moment feels like on an iPhone's
+haptic engine: a crisp tick for a button, a snap for a stitch, two dull beats
+for a heart, the charge that builds up and the jolt after it. `Feel.MOMENTS`
+holds them as beats of [when, for how long, how hard, how crisp].
+
+- `Sfx.play()` brings the feel of the same name along, softer when the sound is
+  turned down, and with the sound off too.
+- `Feel.play("place")` is for what makes no sound, or feels different from how
+  it sounds. Of two things at the same moment only the harder one is felt.
+- `Feel.hold()`, every picture, is for what goes on under the finger: the
+  blade, the thread, the suction. `OperationFeel` does that in an operation.
+
+Only what the player's own hand does is felt, and what matters right now. Rain,
+sirens and other people's talk never are, and nothing long: it gets tiring.
+Settings > Comfort > Vibration turns it off, and Reduce motion makes it softer.
+An iPad and a Mac have nothing to move and play the same game without it.
+
+The phone's side is `addons/dw_feel/feel_ios.cpp` (Core Haptics, in plain C++
+like the table's). Orders go through the environment variable `DW_FEEL`, and
+`DW_FEEL_STATE` says how it is: `none`, or `engine`/`taps`, how many were played
+and how many went wrong. `tests/ios/feel_bridge_test.mm` runs it on a Mac with
+a pretend engine and Apple's own patterns.
+
+### The app's icon
+
+`tools/make_icon.gd` draws all of them (normal, dark, tinted, and the Mac's
+with its rounded corners) from the same shapes, so they can be made again:
+
+    xvfb-run -a godot --path . -s res://tools/make_icon.gd
+
+### Trying it on a real iPhone
+
+`tests/ios/phone_tour.gd` plays the four scenes by itself while somebody holds
+the phone for two minutes (they are asked to walk round the ward, look
+away and stretch it), then leaves the game to them. It writes how
+smooth each second was, the phone's heat, what the lens sees and what stands
+where to `user://tour/log.txt`, with a few pictures. It is never part of the
+game: make a copy of the project, copy it to `game/`, copy
+`tools/autoplay.gd` and `tools/auto_player.gd` there too, add it to
+`[autoload]`, and give the copy a name and bundle id of its own. (A simulated
+iPhone is no help: its ARKit has no camera, and it draws a frame in seconds.)
+
 ### Trying it on real walks
 
 `tools/walk_check.gd` plays real walks through all this and says how far the
@@ -1959,7 +2085,9 @@ its chair and bike folders, under the Computational Use of Data Agreement).
 They aren't in this repository. Each needs two files, `NAME.json` (how the
 phone moved, its tracking, its light and the level planes in every frame) and
 `NAME.room` (the outlines and points every few frames); `tools/real_walk.gd`
-reads them and shows what goes where. "floor" is the real floor's height
+reads them and shows what goes where. With 1.38.1, 56 of 60 walks found a
+place for the bed; of the 12 whose real floor is known, the middle one slid
+2.5 cm and 11 less than 7. "floor" is the real floor's height
 where it could be worked out from the film alone, and null elsewhere.
 
 `tests/ios/table_bridge_test.mm` runs the iPhone part on a Mac: the numbers
@@ -2067,9 +2195,10 @@ be tested without drawing anything:
   the close-up camera, and how the task's state looks;
 - the screen (`game/ui/training/`): buttons and panels that call the rules.
 
-Time only moves through `tick()`, so `AutoPlayer` and the tests can play every
-station start to finish in a fraction of a second. `Ward.play_until()` and
-`Theatre.play_until()` do the same for whole days, and
+Time only moves through `tick()`, so the tests can play every station start to
+finish in a fraction of a second. What plays by itself lives in `tools/` and
+never goes into the app: `AutoPlayer` plays any task, well or badly,
+`Autoplay` whole days, evenings and party games, `ShiftBot` casualty, and
 `test_a_whole_career_from_new_game_to_junior_resident` plays from the title
 screen to the promotion in a few seconds.
 

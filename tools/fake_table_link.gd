@@ -13,12 +13,15 @@ const FOCAL := 362.0
 const TABLE := Rect2(-0.7, -0.45, 1.4, 0.9)
 
 var said := "looking"
-## The flat thing in the room: a table, or a floor to stand a theatre on.
+## The flat thing in the room: a table, or a floor to stand a theatre on, or
+## nothing yet (no size).
 var flat := TABLE
 var at := Transform3D.IDENTITY
 var screen := Vector2(1334, 750)
 var sees_table := true
 var sure := true
+## True when it has no idea at all where it is: a hand over the camera.
+var blind := false
 ## How far the lens looks off the middle, as real ones do a little.
 var shift := Vector2.ZERO
 ## How bright the pretend room is, in lux.
@@ -33,6 +36,8 @@ var wrong_floor := 0.0
 var moved := Vector3.ZERO
 var spun := 0.0
 var guessing := false
+## True with a finger over the camera.
+var finger := false
 var put_at := Vector3.ZERO
 ## What else is in the pretend room: boxes standing on the floor, walls
 ## (from, to) and whoever the phone sees: [kind, how sure, where on the
@@ -46,8 +51,11 @@ var ground: Array = []
 var charge := 0.8
 var hot := 0
 var wants_table := false
+## How often the game has asked it to forget the room and start over.
+var starts_afresh := 0
 var _number := 0
 var _held := PackedByteArray()
+var _measured_there := false
 
 
 func supported() -> bool:
@@ -58,9 +66,10 @@ func state() -> String:
 	return said
 
 
-func start(for_screen: Vector2, scale: int = 1, finding: bool = true, where: Vector3 = Vector3.ZERO) -> void:
-	super.start(for_screen, scale, finding, where)
-	put_at = where
+func start(for_screen: Vector2, scale: int = 1, finding: bool = true, where: Vector3 = Vector3.ZERO, afresh: bool = false) -> void:
+	super.start(for_screen, scale, finding, where, afresh)
+	starts_afresh += 1 if afresh else 0
+	put_at = where / bigger
 	screen = for_screen
 	asked = scale
 	wants_table = finding
@@ -71,6 +80,17 @@ func start(for_screen: Vector2, scale: int = 1, finding: bool = true, where: Vec
 func hold_at(eye: Vector3, look: Vector3, draw: bool = true) -> void:
 	at = Transform3D(Basis.IDENTITY, eye).looking_at(look)
 	take(draw)
+
+
+## Skips the way in for a test that is about something else: the room is
+## there at the next picture, and the bed waits to be put down by hand.
+func straight_in(view: InsideView) -> void:
+	view.not_before = 0.0
+	view.by_itself = false
+	view.blend = 1.0
+	view.arrive_at_once()
+	if flat.has_area() and at.origin.y > RoomMap.HELD_FROM:
+		view.on_their_feet()
 
 
 ## Holds the phone as somebody in the operating theatre would: over the
@@ -84,8 +104,7 @@ func follow(inside: InsideTheatre, op: OperationTask, draw: bool = true) -> void
 	var look := inside.trolley.instrument_point(op.wanted) if calls else InsideTheatre.WOUND
 	if inside.asking:
 		look = (inside.places["lead"] as Vector3) + Vector3(0, 1.5, 0)
-	var turned := Basis(Vector3.UP, inside.view.facing)
-	hold_at(inside.view.anchor + turned * (stand + Vector3(0, 1.6, 0)), inside.view.anchor + turned * look, draw)
+	hold_at(inside.view.in_room(stand + Vector3(0, 1.6, 0)), inside.view.in_room(look), draw)
 
 
 func take(draw: bool = true) -> void:
@@ -97,8 +116,8 @@ func _env(name: String) -> String:
 	return "%010d" % _number if name == FRAME and _number > 0 else ""
 
 
-func _bytes() -> PackedByteArray:
-	return _held
+func _read_newest() -> bool:
+	return read(_held)
 
 
 ## The file as the phone would write it (HEADER in table_ios.cpp).
@@ -111,10 +130,10 @@ func frame(draw: bool = true) -> PackedByteArray:
 	bytes.encode_u32(12, HIGH)
 	bytes.encode_u32(16, WIDE / 2)
 	bytes.encode_u32(20, HIGH / 2)
-	bytes.encode_u32(24, 2 if sure else 1)
+	bytes.encode_u32(24, 0 if blind else 2 if sure else 1)
 	var ray := -at.basis.z
 	var meets: Variant = at.origin + ray * ((at.origin.y - wrong_floor) / -ray.y) if ray.y < -0.01 else null
-	var found := wants_table and sees_table and meets != null and flat.has_point(Vector2((meets as Vector3).x, (meets as Vector3).z))
+	var found := wants_table and sees_table and sure and not blind and meets != null and flat.has_point(Vector2((meets as Vector3).x, (meets as Vector3).z))
 	bytes.encode_u32(28, 0 if not found else 1 if guessing else 2)
 	_put(bytes, 32, at.affine_inverse())
 	var aspect := screen.x / screen.y
@@ -133,9 +152,16 @@ func frame(draw: bool = true) -> PackedByteArray:
 		place = Basis(Vector3.UP, spun) * put_at + moved
 		bytes.encode_float(196, spun)
 		bytes.encode_float(200, wrong_floor + moved.y)
-		bytes.encode_u32(204, 3 if sure else 1)
+		# The phone only looks so far up and down from where it was put.
+		if sure and flat.has_point(Vector2(put_at.x, put_at.z)) and absf(put_at.y - wrong_floor) < 0.35:
+			_measured_there = true
+		bytes.encode_u32(204, 3 if sure and _measured_there else 1)
+	else:
+		_measured_there = false
 	for part in 3:
 		bytes.encode_float(184 + part * 4, place[part])
+	bytes.encode_float(212, 0.02 if finger else 0.5)
+	bytes.encode_float(216, 0.005 if finger else 0.2)
 	bytes.encode_float(248, bright)
 	bytes.encode_float(252, lamp)
 	bytes.append_array(_room_bytes())
@@ -148,8 +174,10 @@ func frame(draw: bool = true) -> PackedByteArray:
 func _room_bytes() -> PackedByteArray:
 	var bytes := PackedByteArray()
 	bytes.resize(ROOM)
-	var outlines := [[1, [Vector3(flat.position.x, 0, flat.position.y), Vector3(flat.end.x, 0, flat.position.y),
-		Vector3(flat.end.x, 0, flat.end.y), Vector3(flat.position.x, 0, flat.end.y)]]]
+	var outlines := []
+	if flat.has_area():
+		outlines.append([1, [Vector3(flat.position.x, 0, flat.position.y), Vector3(flat.end.x, 0, flat.position.y),
+			Vector3(flat.end.x, 0, flat.end.y), Vector3(flat.position.x, 0, flat.end.y)]])
 	for patch: Array in ground:
 		var where := patch[0] as Rect2
 		var up := float(patch[1])

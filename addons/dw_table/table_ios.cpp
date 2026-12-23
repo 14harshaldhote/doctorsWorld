@@ -9,15 +9,20 @@
 //
 // The game and this code share three environment variables (see TableLink in
 // game/core/table_link.gd). The game sets and reads them on the main thread,
-// where all of this code runs too, so a picture is never half written when
-// the game reads it:
+// where this code does too. Only the picture itself is copied on a thread of
+// its own, because the main thread also draws the game. The file has room
+// for two pictures: the game reads the one that is finished while the next
+// is written into the other, so a picture is never half written when the
+// game reads it.
 //
 //   DW_TABLE        written by the game, read here four times a second:
 //                     DW1 look WIDTH HEIGHT SCALE X Y Z FILE   (find a table)
 //                     DW1 on WIDTH HEIGHT SCALE X Y Z FILE     (found: hold it)
 //                     DW1 off
 //                   WIDTH and HEIGHT are the screen's, in pixels. SCALE is 1
-//                   for whole pictures, 2 for half of them each way. X, Y and
+//                   for whole pictures, 2 for half of them each way, 3 for
+//                   half of them, 30 a second, and no more measuring once
+//                   the model is down (a hot or an old phone). X, Y and
 //                   Z are where the model was put down, in millimetres: the
 //                   phone keeps hold of that spot from then on, because it
 //                   goes on correcting its idea of the room, and of how high
@@ -45,14 +50,19 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/mman.h>
+#include <time.h>
 #include <unistd.h>
+#if defined(__ARM_NEON)
+#include <arm_neon.h>
+#endif
 
 #include <string>
 
 namespace dw_table {
 
-// What the file starts with, before the picture's brightness (one byte a
-// point) and colour (two bytes a point). TableLink.read reads the same.
+// What the file starts with, before the room and the two pictures: each one's
+// brightness (one byte a point) and then its colour (two bytes a point).
+// TableLink reads the same.
 struct Header {
 	uint32_t magic; // 0: "DWT1"
 	uint32_t number; // 4
@@ -69,7 +79,10 @@ struct Header {
 	float turn; // 196: how far the held spot has turned since it was put down
 	float floor; // 200: how high the measured table or floor is there now
 	uint32_t known; // 204: 1 the held spot is followed, 2 its height is measured, 3 both
-	float spare[10]; // 208
+	uint32_t slot; // 208: which of the two pictures this is about
+	float sight; // 212: how bright the picture is, 0 to 1
+	float spread; // 216: and how different its points are from each other
+	float spare[7]; // 220
 	float brightness; // 248: about 1000 in an ordinary room
 	float warmth; // 252: the light's colour temperature
 };
@@ -126,6 +139,7 @@ static bool asking = false;
 static double screen_width = 0.0;
 static double screen_height = 0.0;
 static size_t shrink = 1;
+static bool easy = false; // 30 pictures a second, and nothing measured that can be left out.
 static std::string path;
 
 // The spot the model stands on, once it has been put down.
@@ -138,6 +152,7 @@ static bool watching_planes = false;
 
 static Room room; // The newest of everything, copied over with each picture.
 static unsigned int since_room = 0;
+static unsigned int since_phone = 0;
 static dispatch_queue_t finder = nullptr;
 static bool finding_people = false;
 static double next_find = 0.0;
@@ -147,8 +162,25 @@ static uint32_t round_of_finding = 0;
 static dispatch_source_t slow_timer = nullptr;
 static dispatch_source_t fast_timer = nullptr;
 static id session = nullptr;
+// How long the camera keeps the room after "off" (seconds), and until when.
+static const double KEEP_FOR = 3.0;
+static double ends_at = 0.0;
+
+static double seconds() {
+	struct timespec now;
+	clock_gettime(CLOCK_MONOTONIC, &now);
+	return (double)now.tv_sec + (double)now.tv_nsec / 1e9;
+}
 static double last_time = -1.0;
+static double handed_time = -1.0;
 static uint32_t number = 0;
+
+// Copies the pictures. One at a time, into the half of the file that the
+// game isn't reading.
+static dispatch_queue_t copier = nullptr;
+static bool copying = false;
+static uint32_t slot = 0;
+static id picture_kind = nullptr; // The camera's own size and speed (an ARVideoFormat).
 
 static int file = -1;
 static uint8_t *shared = nullptr;
@@ -227,6 +259,11 @@ static long orientation() {
 // --- The shared file ---------------------------------------------------------
 
 static void close_file() {
+	if (copier != nullptr) {
+		// Nobody may be writing in it any more.
+		dispatch_sync(copier, ^{
+		});
+	}
 	if (shared != nullptr) {
 		munmap(shared, shared_size);
 		shared = nullptr;
@@ -262,9 +299,39 @@ static bool open_file(size_t size) {
 	return true;
 }
 
+// Two rows of the picture become one of half the length: every four points
+// their average. "parts" is how many bytes a point has. An iPhone does 16
+// points at once; one by one, this alone took half of an iPhone SE's time.
+static void halve_rows(const uint8_t *line, const uint8_t *below, size_t parts, size_t width, uint8_t *out) {
+	size_t x = 0;
+#if defined(__ARM_NEON)
+	if (parts == 1) {
+		for (; x + 16 <= width; x += 16) {
+			uint16x8_t one = vpadalq_u8(vpaddlq_u8(vld1q_u8(line + x * 2)), vld1q_u8(below + x * 2));
+			uint16x8_t two = vpadalq_u8(vpaddlq_u8(vld1q_u8(line + x * 2 + 16)), vld1q_u8(below + x * 2 + 16));
+			vst1q_u8(out + x, vcombine_u8(vrshrn_n_u16(one, 2), vrshrn_n_u16(two, 2)));
+		}
+	} else if (parts == 2) {
+		for (; x + 8 <= width; x += 8) {
+			uint8x16x2_t top = vld2q_u8(line + x * 4);
+			uint8x16x2_t bottom = vld2q_u8(below + x * 4);
+			uint8x8x2_t both;
+			both.val[0] = vrshrn_n_u16(vpadalq_u8(vpaddlq_u8(top.val[0]), bottom.val[0]), 2);
+			both.val[1] = vrshrn_n_u16(vpadalq_u8(vpaddlq_u8(top.val[1]), bottom.val[1]), 2);
+			vst2_u8(out + x * 2, both);
+		}
+	}
+#endif
+	for (; x < width; x++) {
+		for (size_t part = 0; part < parts; part++) {
+			size_t at = x * 2 * parts + part;
+			out[x * parts + part] = (uint8_t)((line[at] + line[at + parts] + below[at] + below[at + parts] + 2) >> 2);
+		}
+	}
+}
+
 // Copies one layer of the picture, without the padding at the end of each
-// row. "parts" is how many bytes a point has. With step 2 every four points
-// become one.
+// row. With step 2 every four points become one.
 static void copy_layer(CVPixelBufferRef picture, size_t layer, size_t parts, size_t step, size_t width, size_t height,
 		uint8_t *to) {
 	const uint8_t *from = (const uint8_t *)CVPixelBufferGetBaseAddressOfPlane(picture, layer);
@@ -274,15 +341,29 @@ static void copy_layer(CVPixelBufferRef picture, size_t layer, size_t parts, siz
 		uint8_t *out = to + y * width * parts;
 		if (step == 1) {
 			memcpy(out, line, width * parts);
-			continue;
+		} else {
+			halve_rows(line, line + row, parts, width, out);
 		}
-		const uint8_t *below = line + row;
-		for (size_t x = 0; x < width; x++) {
-			for (size_t part = 0; part < parts; part++) {
-				size_t at = x * 2 * parts + part;
-				out[x * parts + part] = (uint8_t)((line[at] + line[at + parts] + below[at] + below[at + parts] + 2) >> 2);
-			}
+	}
+}
+
+// How bright a picture is and how much there is to see in it, from a few
+// thousand of its points. A finger over the camera leaves neither.
+static void look_at_light(const uint8_t *bright, size_t width, size_t height, Header *header) {
+	double all = 0.0;
+	double squares = 0.0;
+	size_t count = 0;
+	for (size_t y = 8; y < height; y += 16) {
+		for (size_t x = 8; x < width; x += 16) {
+			double one = bright[y * width + x] / 255.0;
+			all += one;
+			squares += one * one;
+			count++;
 		}
+	}
+	if (count > 0) {
+		header->sight = (float)(all / count);
+		header->spread = (float)sqrt(fmax(0.0, squares / count - (all / count) * (all / count)));
 	}
 }
 
@@ -473,6 +554,11 @@ static void note_room(id frame, simd_float3 eye) {
 			room.point_number[index] = (uint32_t)(names[from] ^ (names[from] >> 32));
 		}
 	}
+	room.number++;
+}
+
+// The battery, and how hot the phone is.
+static void note_phone() {
 	id device = message(class_named("UIDevice"), "currentDevice");
 	if (device != nullptr) {
 		((void (*)(id, SEL, BOOL))objc_msgSend)(device, selector("setBatteryMonitoringEnabled:"), YES);
@@ -482,7 +568,6 @@ static void note_room(id frame, simd_float3 eye) {
 	}
 	id process = message(class_named("NSProcessInfo"), "processInfo");
 	room.heat = responds(process, "thermalState") ? (uint32_t)message_long(process, "thermalState") : 0;
-	room.number++;
 }
 
 // --- People, cats and dogs ----------------------------------------------------------
@@ -620,13 +705,50 @@ static void find_people(CVPixelBufferRef picture, long way, CGAffineTransform cr
 	});
 }
 
+// Copies the picture on a thread of its own, and then tells the game, with
+// where the phone was when it was taken.
+static void copy_picture(CVPixelBufferRef picture, Header header) {
+	if (copier == nullptr) {
+		copier = dispatch_queue_create("dw_table.copier", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INTERACTIVE, 0));
+	}
+	size_t bright = (size_t)header.bright_width * header.bright_height;
+	size_t colour = (size_t)header.colour_width * header.colour_height * 2;
+	uint8_t *to = shared + BEFORE_PICTURE + (bright + colour) * header.slot;
+	size_t step = shrink;
+	uint32_t round = round_of_finding;
+	__block Header told = header;
+	copying = true;
+	CVPixelBufferRetain(picture);
+	dispatch_async(copier, ^{
+		bool copied = CVPixelBufferLockBaseAddress(picture, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess;
+		if (copied) {
+			copy_layer(picture, 0, 1, step, header.bright_width, header.bright_height, to);
+			copy_layer(picture, 1, 2, step, header.colour_width, header.colour_height, to + bright);
+			look_at_light(to, header.bright_width, header.bright_height, &told);
+			CVPixelBufferUnlockBaseAddress(picture, kCVPixelBufferLock_ReadOnly);
+		}
+		CVPixelBufferRelease(picture);
+		dispatch_async(dispatch_get_main_queue(), ^{
+			copying = false;
+			if (!copied || shared == nullptr || session == nullptr || round != round_of_finding) {
+				return; // The camera has been put away meanwhile.
+			}
+			slot = told.slot;
+			memcpy(shared, &told, sizeof(told));
+			memcpy(shared + sizeof(Header), &room, sizeof(room));
+			number++;
+			char text[16];
+			snprintf(text, sizeof(text), "%010u", number);
+			setenv("DW_TABLE_FRAME", text, 1);
+			set_state(told.tracking == 2 ? "seeing" : "looking");
+		});
+	});
+}
+
 static void hand_over(id frame) {
 	id camera = message(frame, "camera");
 	CVPixelBufferRef picture = ((CVPixelBufferRef(*)(id, SEL))objc_msgSend)(frame, selector("capturedImage"));
 	if (camera == nullptr || picture == nullptr || CVPixelBufferGetPlaneCount(picture) != 2) {
-		return;
-	}
-	if (CVPixelBufferLockBaseAddress(picture, kCVPixelBufferLock_ReadOnly) != kCVReturnSuccess) {
 		return;
 	}
 	Header header;
@@ -639,9 +761,8 @@ static void hand_over(id frame) {
 	header.colour_height = (uint32_t)(CVPixelBufferGetHeightOfPlane(picture, 1) / shrink);
 	size_t bright = (size_t)header.bright_width * header.bright_height;
 	size_t colour = (size_t)header.colour_width * header.colour_height * 2;
-	if (open_file(BEFORE_PICTURE + bright + colour)) {
-		copy_layer(picture, 0, 1, shrink, header.bright_width, header.bright_height, shared + BEFORE_PICTURE);
-		copy_layer(picture, 1, 2, shrink, header.colour_width, header.colour_height, shared + BEFORE_PICTURE + bright);
+	if (open_file(BEFORE_PICTURE + (bright + colour) * 2)) {
+		header.slot = 1 - slot;
 		long way = orientation();
 		CGSize screen = CGSizeMake(screen_width, screen_height);
 		header.tracking = (uint32_t)message_long(camera, "trackingState");
@@ -682,28 +803,27 @@ static void hand_over(id frame) {
 			simd_float4 eye = place_of(camera, "transform").columns[3];
 			note_room(frame, simd_make_float3(eye.x, eye.y, eye.z));
 		}
+		if (since_phone++ % 30 == 0) {
+			note_phone();
+		}
 		find_people(picture, way, crop, view, last_time);
-		memcpy(shared, &header, sizeof(header));
-		memcpy(shared + sizeof(Header), &room, sizeof(room));
-		number++;
-		char text[16];
-		snprintf(text, sizeof(text), "%010u", number);
-		setenv("DW_TABLE_FRAME", text, 1);
-		set_state(header.tracking == 2 ? "seeing" : "looking");
+		copy_picture(picture, header);
 	}
-	CVPixelBufferUnlockBaseAddress(picture, kCVPixelBufferLock_ReadOnly);
 }
 
 static void look() {
-	if (session == nullptr) {
+	if (session == nullptr || copying) {
 		return;
 	}
 	id pool = message(message(class_named("NSAutoreleasePool"), "alloc"), "init");
 	id frame = message(session, "currentFrame");
 	if (frame != nullptr) {
 		double time = message_double(frame, "timestamp");
-		if (time != last_time) {
+		// With "easy" every other picture: a steady 30 a second is better to
+		// look at than anything between 20 and 50.
+		if (time != last_time && (!easy || fabs(time - handed_time) > 0.025)) {
 			last_time = time;
+			handed_time = time;
 			hand_over(frame);
 		}
 	}
@@ -712,35 +832,55 @@ static void look() {
 
 // --- Starting and stopping ---------------------------------------------------------
 
+// A phone that is hot already gets a camera that takes 30 pictures a second,
+// as big as the usual ones, if it has one. Chosen once: changing it on the
+// way would stop the picture for a moment.
+static void choose_picture_kind() {
+	if (picture_kind != nullptr) {
+		message(picture_kind, "release");
+		picture_kind = nullptr;
+	}
+	id settings = class_named("ARWorldTrackingConfiguration");
+	if (!easy || !responds(settings, "supportedVideoFormats")) {
+		return;
+	}
+	id kinds = message(settings, "supportedVideoFormats");
+	long count = kinds == nullptr ? 0 : message_long(kinds, "count");
+	CGSize usual = CGSizeZero;
+	for (long index = 0; index < count; index++) {
+		id kind = object_at(kinds, index);
+		CGSize size = ((CGSize(*)(id, SEL))objc_msgSend)(kind, selector("imageResolution"));
+		if (index == 0) {
+			usual = size;
+		}
+		if (size.width == usual.width && size.height == usual.height && message_long(kind, "framesPerSecond") == 30) {
+			picture_kind = message(kind, "retain");
+			return;
+		}
+	}
+}
+
 // Runs the table finder. It goes on measuring once the model has been put
 // down, because its first idea of a floor is often a hand's breadth out and
-// the model would slide about on the real one. A phone that can't keep up
-// (it gets half pictures) stops measuring then.
+// the model would slide about on the real one. A phone that is too hot or too
+// old to keep up stops measuring then.
 static void run(bool fresh) {
-	bool planes = finding || shrink == 1;
+	bool planes = finding || !easy;
 	if (!fresh && planes == watching_planes) {
 		return;
 	}
 	watching_planes = planes;
 	id settings = message(message(class_named("ARWorldTrackingConfiguration"), "alloc"), "init");
 	((void (*)(id, SEL, unsigned long))objc_msgSend)(settings, selector("setPlaneDetection:"), planes ? 3UL : 0UL); // level and upright
+	if (picture_kind != nullptr) {
+		((void (*)(id, SEL, id))objc_msgSend)(settings, selector("setVideoFormat:"), picture_kind);
+	}
 	unsigned long options = fresh ? (1UL << 0) | (1UL << 1) : 0UL; // start tracking again, forget old tables
 	((void (*)(id, SEL, id, unsigned long))objc_msgSend)(session, selector("runWithConfiguration:options:"), settings, options);
 	message(settings, "release");
 }
 
-static void begin() {
-	if (session != nullptr) {
-		run(false);
-		return;
-	}
-	session = message(message(class_named("ARSession"), "alloc"), "init");
-	last_time = -1.0;
-	memset(&room, 0, sizeof(room));
-	since_room = 0;
-	next_find = 0.0;
-	round_of_finding++;
-	run(true);
+static void start_looking() {
 	set_state("looking");
 	fast_timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
 	dispatch_source_set_timer(fast_timer, dispatch_time(DISPATCH_TIME_NOW, 0), NSEC_PER_SEC / 120, NSEC_PER_SEC / 1000);
@@ -750,13 +890,38 @@ static void begin() {
 	dispatch_resume(fast_timer);
 }
 
-static void end() {
+static void begin() {
+	if (session != nullptr) {
+		run(false);
+		if (fast_timer == nullptr) {
+			start_looking(); // back within KEEP_FOR: it still knows the room
+		}
+		return;
+	}
+	session = message(message(class_named("ARSession"), "alloc"), "init");
+	last_time = -1.0;
+	handed_time = -1.0;
+	memset(&room, 0, sizeof(room));
+	since_room = 0;
+	since_phone = 0;
+	next_find = 0.0;
+	round_of_finding++;
+	choose_picture_kind();
+	run(true);
+	start_looking();
+}
+
+static void stop_looking() {
 	if (fast_timer != nullptr) {
 		dispatch_source_cancel(fast_timer);
 		dispatch_release(fast_timer);
 		fast_timer = nullptr;
 	}
 	let_go();
+}
+
+static void end() {
+	stop_looking();
 	if (session != nullptr) {
 		message(session, "pause");
 		message(session, "release");
@@ -803,7 +968,10 @@ static void obey(const std::string &order) {
 	int z = 0;
 	int read = 0;
 	int parts = sscanf(order.c_str(), "DW1 %7s %u %u %u %d %d %d %n", word, &width, &height, &scale, &x, &y, &z, &read);
-	bool look_for_one = strcmp(word, "look") == 0;
+	// "again" forgets the room first: the phone has been in a pocket, and
+	// its idea of where everything is came along for the walk.
+	bool afresh = strcmp(word, "again") == 0;
+	bool look_for_one = afresh || strcmp(word, "look") == 0;
 	if (parts == 7 && (look_for_one || strcmp(word, "on") == 0) && width > 0 && height > 0 && read > 0) {
 		std::string to = order.substr((size_t)read);
 		if (to != path) {
@@ -816,7 +984,11 @@ static void obey(const std::string &order) {
 		put_at = simd_make_float3(x / 1000.0f, y / 1000.0f, z / 1000.0f);
 		screen_width = width;
 		screen_height = height;
-		shrink = scale == 2 ? 2 : 1;
+		shrink = scale >= 2 ? 2 : 1;
+		easy = scale >= 3;
+		if (afresh) {
+			end();
+		}
 		ask_and_begin();
 		if (finding) {
 			let_go();
@@ -825,14 +997,23 @@ static void obey(const std::string &order) {
 		}
 		return;
 	}
+	// Off. Nothing is read any more from here on, but the camera keeps the
+	// room for a moment: from one scene to the next the phone would have to
+	// find every table and floor all over again.
 	wanted = false;
-	end();
+	round_of_finding++;
+	stop_looking();
+	close_file();
+	ends_at = seconds() + KEEP_FOR;
 	set_state("off");
 }
 
 static void tick() {
 	const char *raw = getenv("DW_TABLE");
 	std::string order = raw == nullptr ? std::string() : std::string(raw);
+	if (!wanted && session != nullptr && seconds() > ends_at) {
+		end();
+	}
 	if (order == last_order) {
 		return;
 	}

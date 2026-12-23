@@ -92,18 +92,18 @@ func test_the_first_two_days_say_only_recorded_lines() -> void:
 	var lab := main.screen as SkillsLab
 	expect(lab != null, "then the skills lab")
 	if lab != null:
-		lab.talk_through()
+		Autoplay.talk_through(lab)
 		for id: String in TrainingTask.IDS:
 			if id == "iv":
 				for frame in 150:
 					lab.update(1.0 / 30.0)
-				lab.talk_through()
+				Autoplay.talk_through(lab)
 				for frame in 60:
 					lab.update(1.0 / 30.0)
-			expect(lab.go_to_task(id), "the %s station opens" % id)
+			expect(Autoplay.go_to_task(lab, id), "the %s station opens" % id)
 			for frame in 40:
 				lab.update(1.0 / 30.0)
-			lab.play_task()
+			Autoplay.play_task(lab)
 			for frame in 40:
 				lab.update(1.0 / 30.0)
 			if lab.view != null:
@@ -112,7 +112,7 @@ func test_the_first_two_days_say_only_recorded_lines() -> void:
 				lab.update(1.0 / 30.0)
 		for frame in 150:
 			lab.update(1.0 / 30.0)
-		lab.talk_through()
+		Autoplay.talk_through(lab)
 	var heard := Speech.heard
 	Speech.heard = heard_before
 	Speech.listening = listening_before

@@ -138,7 +138,7 @@ func test_a_first_comes_on_the_ward() -> void:
 	doctor.total_xp = 900
 	var ward := add_node(Ward.new(doctor)) as Ward
 	WardFeelings.hold = true
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	WardFeelings.hold = false
 	var feelings := ward.feelings
 	feelings._tick_triggered(1.0)

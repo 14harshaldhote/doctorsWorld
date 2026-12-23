@@ -108,6 +108,39 @@ static func shadow_blob(radius: float, stretch: Vector2 = Vector2.ONE, part_name
 	return holder
 
 
+## A shadow with no edge at all, for what stands on a real floor or desk: it
+## is what makes it stand there. size: how far it goes, x and z.
+static func soft_shadow(size: Vector2, dark: float) -> MeshInstance3D:
+	var key := "soft_shadow_%d" % roundi(dark * 100.0)
+	if not _materials.has(key):
+		var fade := Gradient.new()
+		fade.offsets = PackedFloat32Array([0.0, 0.3, 0.65, 1.0])
+		fade.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0.25), Color(1, 1, 1, 0)])
+		var spot := GradientTexture2D.new()
+		spot.gradient = fade
+		spot.width = 64
+		spot.height = 64
+		spot.fill = GradientTexture2D.FILL_RADIAL
+		spot.fill_from = Vector2(0.5, 0.5)
+		spot.fill_to = Vector2(1.0, 0.5)
+		var made := StandardMaterial3D.new()
+		made.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		made.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		made.albedo_color = Color(0.03, 0.05, 0.06, dark)
+		made.albedo_texture = spot
+		made.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		made.render_priority = -1
+		_materials[key] = made
+	var quad := PlaneMesh.new()
+	quad.size = size
+	var node := MeshInstance3D.new()
+	node.name = "SoftShadow"
+	node.mesh = quad
+	node.material_override = _materials[key]
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
+
+
 ## How dark the contact shadows are: the sun's are darker than a tube light's.
 static func in_sunlight(sun: bool) -> void:
 	_shadow_material().albedo_color.a = SHADOW_IN_SUN if sun else SHADOW

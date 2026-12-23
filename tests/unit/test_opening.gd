@@ -41,9 +41,9 @@ func test_it_starts_at_convocation_with_a_title_card() -> void:
 
 func test_the_dean_calls_out_the_players_name() -> void:
 	var opening := _opening()
-	var reached := opening.play_until(func() -> bool: return _said(opening, "dean").has("Dr. Kiran! Come on up."))
+	var reached := Autoplay.until(opening, func() -> bool: return _said(opening, "dean").has("Dr. Kiran! Come on up."))
 	expect(reached, "the dean calls the new doctor up by name")
-	reached = opening.play_until(func() -> bool:
+	reached = Autoplay.until(opening, func() -> bool:
 		return (opening.current_set.actors["you"] as AvatarRig).held() == "certificate")
 	expect(reached, "the certificate is handed over")
 	expect(opening.mark("dean_front") != null, "the stage has its marks")
@@ -51,7 +51,7 @@ func test_the_dean_calls_out_the_players_name() -> void:
 
 func test_the_deans_name_tag_cannot_be_read_as_the_graduates_name() -> void:
 	var opening := _opening()
-	opening.play_until(func() -> bool: return _said(opening, "dean").size() == 1)
+	Autoplay.until(opening, func() -> bool: return _said(opening, "dean").size() == 1)
 	expect(_said(opening, "dean")[0].ends_with("our next graduate is..."), "the dean is announcing someone")
 	var tag := opening.ui._speaker.text
 	expect_equal(tag, "DEAN MENON", "his tag says he is the dean")
@@ -60,26 +60,26 @@ func test_the_deans_name_tag_cannot_be_read_as_the_graduates_name() -> void:
 
 func test_the_family_cheers_with_their_own_lines() -> void:
 	var opening := _opening()
-	opening.play_until(func() -> bool: return not _said(opening, "anu").is_empty())
+	Autoplay.until(opening, func() -> bool: return not _said(opening, "anu").is_empty())
 	expect(_said(opening, "anu")[0].contains("our doctor"), "Anu shouts for her sibling, in a line her own voice recorded")
 	var anu: AvatarRig = opening.current_set.actors["anu"]
 	expect_equal(anu.gesture, "cheer", "Anu is cheering")
 	expect(anu.talking, "and her mouth moves")
 	var dad: AvatarRig = opening.current_set.actors["dad"]
 	expect(dad.listening or dad.gesture == "clap", "Dad is part of the moment")
-	opening.play_until(func() -> bool: return not _said(opening, "mum").is_empty())
+	Autoplay.until(opening, func() -> bool: return not _said(opening, "mum").is_empty())
 	expect_equal(_said(opening, "dad").size(), 1, "Dad gets his line in before Mum")
 
 
 func test_the_letter_arrives_at_home_and_folds_away() -> void:
 	var opening := _opening()
-	var reached := opening.play_until(func() -> bool: return opening.overlay.letter_open(), -1)
+	var reached := Autoplay.until(opening, func() -> bool: return opening.overlay.letter_open(), -1)
 	expect(reached, "the letter opens")
 	expect_equal(opening.set_name, "home")
 	opening._on_tap()
 	expect(not opening.overlay.letter_open(), "a tap folds the letter")
 	var unopened := _opening()
-	unopened.play_until(func() -> bool: return unopened.overlay.letter_open(), -1)
+	Autoplay.until(unopened, func() -> bool: return unopened.overlay.letter_open(), -1)
 	for frame in int((StoryOverlay.LETTER_TIME + 0.5) * 30):
 		unopened.update(1.0 / 30.0)
 	expect(not unopened.overlay.letter_open(), "the letter folds itself if nobody taps")
@@ -89,7 +89,7 @@ func test_the_familys_question_changes_their_trust() -> void:
 	var profile := PlayerProfile.new()
 	profile.name = "Kiran Rao"
 	var opening := _opening(profile)
-	var reached := opening.play_until(func() -> bool: return opening.ui.is_choosing(), -1)
+	var reached := Autoplay.until(opening, func() -> bool: return opening.ui.is_choosing(), -1)
 	expect(reached, "Mum's question waits for a reply")
 	expect_equal(opening.ui.choice_buttons().size(), 3)
 	opening.story.choose(2)
@@ -103,16 +103,16 @@ func test_the_morning_ends_at_the_hospital_doors() -> void:
 	opening.finished.connect(func(skipped: bool) -> void:
 		ended[0] = true
 		ended[1] = skipped)
-	var reached := opening.play_until(func() -> bool: return opening.set_name == "morning")
+	var reached := Autoplay.until(opening, func() -> bool: return opening.set_name == "morning")
 	expect(reached, "the first morning comes")
 	var street := opening.current_set as MorningStreet
 	expect(street != null)
-	reached = opening.play_until(func() -> bool: return street.front.is_driving())
+	reached = Autoplay.until(opening, func() -> bool: return street.front.is_driving())
 	expect(reached, "an ambulance comes down the road")
-	reached = opening.play_until(func() -> bool: return opening.ui.line_text().begins_with("Okay"))
+	reached = Autoplay.until(opening, func() -> bool: return opening.ui.line_text().begins_with("Okay"))
 	expect(not street.front.is_driving(), "and has pulled up before the doctor looks up at the sign")
 	expect(street.front.ambulance.position.x > 4.0, "by the entrance")
-	reached = opening.play_until(func() -> bool: return opening.is_done())
+	reached = Autoplay.until(opening, func() -> bool: return opening.is_done())
 	expect(reached, "the opening finishes by itself")
 	expect(ended[0] and not ended[1], "finished, not skipped")
 	var player: AvatarRig = opening.current_set.actors["you"]
@@ -134,7 +134,7 @@ func test_holding_skips_the_whole_thing() -> void:
 
 func test_a_short_tap_moves_the_subtitles_on_but_does_not_skip() -> void:
 	var opening := _opening()
-	opening.play_until(func() -> bool: return opening.ui.is_typing())
+	Autoplay.until(opening, func() -> bool: return opening.ui.is_typing())
 	var line := opening.ui.line_text()
 	opening.ui.tap()
 	expect(not opening.ui.is_typing(), "a tap finishes the line")

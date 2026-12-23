@@ -21,7 +21,7 @@ and Apple's Human Interface Guidelines on augmented reality.
 | Walking into furniture the theatre is drawn over | The real room shows through as soon as the player walks, more the faster they go. Within 1.3 metres of something real it shows through anyway, and a fast enough step towards it (0.55 metres a second) stops the game before they get there. |
 | Walking into a real person | A person is always drawn in front of the theatre, never behind it. If one walks into it, the operation waits. |
 | Pointing something sharp at a real person | Scalpel, scissors and needle go down while there's a person in the picture (within about six metres outdoors). Nothing in the game can be used on a real person: a tap on one does nothing but earn a remark. |
-| Stepping where nobody has looked | A word at the edge of the floor the phone has seen. |
+| Stepping where nobody has looked | Nothing is as large as life before the phone has seen a floor, so there is nothing to walk about in. After that, a word at the edge of the floor it has seen. |
 | Running | Over 1.5 metres a second for a third of a second, the game stops. |
 | Walking backwards | A word after half a metre, a stop after a bit over one. Nothing in the operation needs a step back. |
 | Climbing on something for a better view | Phone higher than 2.05 metres: stop, and no carrying on until it's down. |
@@ -36,12 +36,12 @@ and Apple's Human Interface Guidelines on augmented reality.
 | Tired arms, tired eyes, feeling sick | A rest after a quarter of an hour on their feet. Reduce motion takes the head-bob away. |
 | A hot phone, or a flat one | A word when it's warm outdoors or under a tenth full. When it's hot the picture gets lighter to draw, and when it's far too hot the game stops until it has cooled. |
 | A child on their own | The card asks for a grown-up in the room under 13. |
-| Somebody who can't walk about, or has no space | "I'll stay seated": tapping a sign moves the theatre instead of the player. "No camera" gives the drawn theatre. Both are the same operation for the same marks. |
+| Somebody who can't walk about, or has no space | "I'm sitting down": the operation or the bed comes small onto their desk, and nobody has to get up. It does that by itself for somebody who looks at their desk, or in a room with no space. "No camera" gives the drawn theatre. All are the same operation for the same marks. |
 
 ## Outdoors
 
 A phone can't tell that it is outside, so the game asks first: inside,
-outside, seated or no camera.
+outside, sitting down or no camera.
 
 | What can happen | What the game does |
 | --- | --- |
@@ -69,12 +69,12 @@ with the same floor finder the game uses). `docs/DEVELOPMENT.md` says how to
 play them again.
 
 - **Does the bed stay where it was put?** Of the 12 filmed walks where the
-  real floor's height can be worked out, the middle one slid 1.5 cm and 11
-  were 4 cm or less. The twelfth was a yard full of leaves (28 cm), which the
+  real floor's height can be worked out, the middle one slid 2.5 cm and 11
+  less than 7 cm. The twelfth was a yard full of leaves (28 cm), which the
   outdoor rule now turns down until the ground reads as flat.
-- **Do the stops come at the right moment?** 4 of the 50 people who got a bed
-  were stopped: three with something close ahead, one too far away. The real
-  room showed through a sixth of the time.
+- **Do the stops come at the right moment?** 6 of the 56 people who got a bed
+  were stopped: three with something close ahead, four too far away (one of
+  them both). The real room showed through an eighth of the time.
 - **Does it notice things?** 48 of 51 chairs and bicycles, half of them in about
   a second.
 

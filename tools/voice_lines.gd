@@ -155,7 +155,7 @@ func _play_theatre(quality: String, complication: String, setup: Dictionary = {}
 	var theatre := Theatre.new(doctor)
 	root.add_child(theatre)
 	theatre.operation_setup = {"complication": complication} if setup.is_empty() else setup
-	theatre.skip_to("operation", [], 90)
+	Autoplay.skip_to(theatre, "operation", [], 90)
 	var bot := AutoPlayer.new()
 	bot.quality = quality
 	var step := 1.0 / 30.0
@@ -197,7 +197,7 @@ func _play_ward(day: int, doctor_name: String, quality: String) -> void:
 	ward.day_finished.connect(func() -> void: finished[0] = true)
 	var bot := AutoPlayer.new()
 	bot.quality = quality
-	ward.play_until(func() -> bool: return finished[0], Callable(), bot, 1500.0)
+	Autoplay.until(ward, func() -> bool: return finished[0], Callable(), bot, 1500.0)
 	ward.free()
 
 

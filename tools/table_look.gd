@@ -38,7 +38,7 @@ func _ward(day: int) -> Ward:
 	var ward := Ward.new(doctor)
 	root.add_child(ward)
 	ward.set_process(false)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]),
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]),
 		AutoPlayer.new())
 	ward.hud.toast("", 0.01)
 	return ward
@@ -50,6 +50,9 @@ func _step(ward: Ward, seconds: float) -> void:
 
 
 func _shot(shot_name: String) -> void:
+	# Time stands still here: whatever is on its way from room to room is there.
+	if is_instance_valid(Crossing.now):
+		Crossing.now.free()
 	for frame in 4:
 		await process_frame
 	var path := _out.path_join("%s-%s.png" % [_prefix, shot_name])

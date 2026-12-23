@@ -121,7 +121,7 @@ func _ward(day: int) -> Ward:
 
 func test_on_the_ward_the_chai_goes_over_and_is_back_next_morning() -> void:
 	var ward := _ward(12)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	_tired(ward.profile, 3.0)
 	var chai: LooseProp = null
 	for entry in ward.spills.props:

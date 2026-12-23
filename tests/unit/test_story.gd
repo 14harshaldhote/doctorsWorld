@@ -231,11 +231,7 @@ func test_no_story_line_uses_the_developers_name() -> void:
 		expect(not text.contains("harshal"), "%s keeps real names out" % chapter_name)
 
 
-func test_voices_and_sounds_are_made_in_code() -> void:
-	for letter in ["a", "e", "i", "o", "u", "x"]:
-		var stream := Voice.syllable(letter)
-		expect(stream != null and stream.data.size() > 1000, "a murmur for %s" % letter)
-	expect(Voice.syllable("a") == Voice.syllable("a"), "murmurs are cached")
+func test_every_sound_can_be_made() -> void:
 	for sound: String in Sfx.NAMES:
 		var stream := Sfx.stream(sound)
 		expect(stream != null and stream.data.size() > 1000, "%s has sound" % sound)
@@ -245,10 +241,6 @@ func test_sound_off_plays_nothing() -> void:
 	var holder := add_node(Node.new())
 	Voice.enabled = false
 	expect(Sfx.play(holder, "knock") == null, "no sound effects when sound is off")
-	var rig := AvatarRig.new()
-	holder.add_child(rig)
-	rig.say_syllable("a")
-	expect(rig.get_node_or_null("Voice") == null, "no voice either")
 	Voice.enabled = true
 	expect(Sfx.play(holder, "knock") != null, "sound comes back on")
 

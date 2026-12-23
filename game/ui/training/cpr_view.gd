@@ -113,6 +113,8 @@ func begin() -> void:
 func push(down: bool) -> void:
 	if not result_open() and task != null:
 		_cpr().press(down)
+		if down:
+			Feel.play("push_good" if _cpr().in_rhythm() else "push")
 		_sync()
 
 

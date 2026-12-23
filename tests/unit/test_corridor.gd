@@ -134,7 +134,7 @@ func _ward(day: int) -> Ward:
 func test_walking_past_a_colleague_on_the_ward() -> void:
 	var ward := _ward(10)
 	WardFeelings.hold = true
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	WardFeelings.hold = false
 	_yesterday(ward.profile, {"a": 0, "x": 1})
 	var who := ""

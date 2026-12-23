@@ -258,10 +258,7 @@ func test_effects_volume_zero_plays_no_effects() -> void:
 	settings.set_volume("Effects", 0.0)
 	expect(Sfx.play(holder, "tap") == null, "effects off")
 	settings.set_volume("Voices", 0.0)
-	var rig := AvatarRig.new()
-	holder.add_child(rig)
-	rig.say_syllable("a")
-	expect(rig.get_node_or_null("Voice") == null, "voices off")
+	expect_equal(Speech.say("Morning. Handover. Pen out, and coffee down.", "grace"), 0, "voices off")
 
 
 # --- Comfort --------------------------------------------------------------------

@@ -242,19 +242,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func auto_step(skill: float) -> void:
-	if is_over():
-		return
-	for note: Dictionary in notes:
-		if not str(note["judged"]).is_empty():
-			continue
-		var off := time - float(note["t"])
-		# A good player taps on the beat; a worse one a little late.
-		if off >= (1.0 - clampf(skill, 0.0, 1.0)) * 0.14 - 0.01:
-			tap()
-		return
-
-
 # --- Drawing -------------------------------------------------------------------------------
 
 func _draw_lane() -> void:

@@ -174,7 +174,7 @@ func _note(where: String, text: String) -> void:
 ## between, so new panels get laid out the way they are on a phone, and
 ## checks the screen after each run, at every choice and on every score card.
 func _chunked(screen: Node, tones: Array, seconds: float) -> void:
-	var picker := Ward.pick_tones(tones)
+	var picker := Autoplay.pick_tones(tones)
 	var holder: WeakRef = weakref(screen)
 	var gone := func() -> bool: return holder.get_ref() == null or _main.screen != holder.get_ref()
 	var pause := func() -> bool:
@@ -186,7 +186,7 @@ func _chunked(screen: Node, tones: Array, seconds: float) -> void:
 		return at.view != null and at.view.result_open()
 	var left := seconds
 	while left > 0.0 and not bool(gone.call()):
-		screen.play_until(pause, Callable(), _bot, 0.5)
+		Autoplay.until(screen, pause, Callable(), _bot, 0.5)
 		left -= 0.5
 		await process_frame
 		await process_frame
@@ -205,7 +205,7 @@ func _lab_task(lab: SkillsLab, seconds: float = 120.0) -> bool:
 	while left > 0.0:
 		if lab.view == null:
 			return false
-		if lab.play_task(Callable(), 0.5, _bot):
+		if Autoplay.play_task(lab, Callable(), 0.5, _bot):
 			await process_frame
 			await process_frame
 			_audit()
@@ -235,7 +235,7 @@ func _ops() -> void:
 			root.add_child(theatre)
 			var lead := str(Procedures.get_procedure(procedure).get("lead", "iyer"))
 			theatre.operation_setup = {"procedure": procedure, "difficulty": level, "lead": lead}
-			theatre.skip_to("operation", [], 90)
+			Autoplay.skip_to(theatre, "operation", [], 90)
 			await process_frame
 			var step := 1.0 / 30.0
 			var finished := false
@@ -271,17 +271,17 @@ func _lab() -> void:
 	var lab := SkillsLab.new(doctor)
 	root.add_child(lab)
 	await process_frame
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	for id: String in TrainingTask.IDS:
 		_where = "lab " + id
 		if id == "iv":
 			# The IV station opens after a word from Grace.
 			for frame in 150:
 				lab.update(1.0 / 30.0)
-			lab.talk_through()
+			Autoplay.talk_through(lab)
 			for frame in 60:
 				lab.update(1.0 / 30.0)
-		if not lab.go_to_task(id):
+		if not Autoplay.go_to_task(lab, id):
 			_note(_where, "couldn't open the station")
 			continue
 		await _settle()
@@ -312,7 +312,7 @@ func _codes() -> void:
 	root.add_child(ward)
 	await process_frame
 	var step := 1.0 / 30.0
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.INTERN]))
 	ward._walk_to_door()
 	for frame in 900:
 		if ward.place == "casualty":
@@ -407,7 +407,7 @@ func _runs(day: int) -> void:
 	await process_frame
 	var step := 1.0 / 30.0
 	var tones: Array = TONES.get(doctor.rank(), TONES[Rank.HEAD_OF_DEPARTMENT])
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(tones))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(tones))
 	ward._walk_to_door()
 	for frame in 900:
 		if ward.place == "casualty":
@@ -512,7 +512,7 @@ func _cricket(from_day: int) -> void:
 			evening = Evening.new(doctor, day, 18 * 60 + 40)
 			root.add_child(evening)
 			await process_frame
-			evening.play_until(func() -> bool: return evening.phase == "menu", 0, 0.7, 240.0)
+			Autoplay.until(evening, func() -> bool: return evening.phase == "menu", 0, 0.7, 240.0)
 			if evening.available("cricket"):
 				break
 			await _drop(evening)
@@ -672,7 +672,7 @@ func _table() -> void:
 		TableView.link_override = null
 		await process_frame
 		_where = "the model on %s" % ("a real table" if with_phone else "the drawn desk")
-		ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+		Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.INTERN]))
 		await process_frame
 		await _press_real(ward.hud, "Menu")
 		_audit(ward.hud.find_child("Menu", false, false))
@@ -740,7 +740,7 @@ func _table() -> void:
 		_audit()
 		if ward.mode != "walk":
 			# Somebody had something to say on the way.
-			ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+			Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.INTERN]))
 			await _seconds(ward, 2.0)
 		await _press_real(ward.tabletop.bar, "Back")
 		await _seconds(ward, 1.5)
@@ -820,7 +820,7 @@ func _own_room(theatre: Theatre, phone: FakeTableLink) -> void:
 	_audit()
 	await _press_real(inside.card, "Clear")
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
-	for tight: String in ["tight", "unseen", "uneven"]:
+	for tight: String in ["tight", "uneven"]:
 		_where = "inside the theatre, no room (%s)" % tight
 		inside.keeper.no_room(tight)
 		await _theatre_for(theatre, 0.3)
@@ -880,7 +880,7 @@ func _beds() -> void:
 		root.add_child(ward)
 		ward.set_process(false)
 		await process_frame
-		ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+		Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.INTERN]))
 		ward.shift.collapse_at = -1
 		ward.shift.special_at = -1
 		ward.enter_casualty()
@@ -909,12 +909,14 @@ func _beds() -> void:
 			await _look_at_bed(ward, phone, 0.3)
 			_audit()
 			await _press_real(inside.keeper.card, "Outside" if kind == "camp" else "Inside")
-			await _look_at_bed(ward, phone, 0.3)
-			_audit()
-			await _press_real(inside.keeper.card, "Clear")
+			if kind == "camp":
+				await _look_at_bed(ward, phone, 0.3)
+				_audit()
+				await _press_real(inside.keeper.card, "Clear")
 			phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
 			await _look_at_bed(ward, phone, 4.0)
-			await _real_tap(root.get_visible_rect().size / 2.0)
+			if inside.view.looking():
+				await _real_tap(root.get_visible_rect().size / 2.0)
 			if inside.view.looking():
 				_note(_where, "a tap didn't put the bed down")
 		await _look_at_bed(ward, phone, 1.5)
@@ -1006,12 +1008,11 @@ func _look_at_bed(ward: Ward, phone: FakeTableLink, seconds: float) -> void:
 ## Carries the pretend phone somewhere of the bed's own, at an easy walk.
 func _walk_to(ward: Ward, phone: FakeTableLink, at: Vector3, look: Vector3) -> void:
 	var inside: InsideBed = ward.rounds if ward.rounds != null else ward.bedside
-	var turned := Basis(Vector3.UP, inside.view.facing)
 	var from := phone.at.origin
-	var to := inside.view.anchor + turned * at
+	var to := inside.view.in_room(at)
 	var frames := maxi(1, int(from.distance_to(to) / 0.5 * 30.0))
 	for frame in frames:
-		phone.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.anchor + turned * look, false)
+		phone.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.in_room(look), false)
 		ward.update(1.0 / 30.0)
 		if frame % 10 == 0:
 			await process_frame
@@ -1052,7 +1053,7 @@ func _rounds() -> void:
 		root.add_child(ward)
 		ward.set_process(false)
 		await process_frame
-		ward.skip_to({"drawn": "lakshmi", "room": "joseph", "outside": "bansal"}[kind])
+		Autoplay.skip_to(ward, {"drawn": "lakshmi", "room": "joseph", "outside": "bansal"}[kind])
 		await _seconds(ward, 0.5)
 		if ward.mode == "walk":
 			ward.player.position = ward.bed(ward._go_place()).mark("side")
@@ -1073,12 +1074,14 @@ func _rounds() -> void:
 			await _look_at_bed(ward, phone, 0.3)
 			_audit()
 			await _press_real(inside.keeper.card, "Outside" if kind == "outside" else "Inside")
-			await _look_at_bed(ward, phone, 0.3)
-			_audit()
-			await _press_real(inside.keeper.card, "Clear")
+			if kind == "outside":
+				await _look_at_bed(ward, phone, 0.3)
+				_audit()
+				await _press_real(inside.keeper.card, "Clear")
 			phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
 			await _look_at_bed(ward, phone, 4.0)
-			await _real_tap(root.get_visible_rect().size / 2.0)
+			if inside.view.looking():
+				await _real_tap(root.get_visible_rect().size / 2.0)
 			if inside.view.looking():
 				_note(_where, "a tap didn't put the bed down")
 		await _look_at_bed(ward, phone, 1.5)
@@ -1333,11 +1336,11 @@ func _faints() -> void:
 	root.add_child(ward)
 	await process_frame
 	var step := 1.0 / 30.0
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.INTERN]))
 	var middle := Vector2(root.size) / 2.0
 	for way: String in ["sat", "all the way"]:
 		_where = "a faint on the ward, " + way
-		ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+		Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.INTERN]))
 		doctor.set_count("fall_day", -1)
 		# Down the aisle, clear of the desk.
 		ward.player.global_position = Vector3(-6.4, 0, 0.3)
@@ -1409,7 +1412,7 @@ func _faints() -> void:
 			_note(_where, "not back walking with the buttons back (%s%s)" % [ward.mode, ", the wall is open" if ward.wall != null else ""])
 	# And in casualty, where the triage nurse comes over.
 	_where = "a faint in casualty"
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(TONES[Rank.INTERN]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.INTERN]))
 	ward._walk_to_door()
 	for frame in 900:
 		if ward.place == "casualty" and ward.mode == "walk":
@@ -1541,23 +1544,23 @@ func _days(last_day: int) -> void:
 		elif screen is SkillsLab:
 			var lab := screen as SkillsLab
 			if lab.drill.is_empty():
-				lab.talk_through()
+				Autoplay.talk_through(lab)
 				for id: String in TrainingTask.IDS:
 					_where = "day %d lab %s" % [day, id]
 					if id == "iv":
 						for frame in 150:
 							lab.update(1.0 / 30.0)
-						lab.talk_through()
+						Autoplay.talk_through(lab)
 						for frame in 60:
 							lab.update(1.0 / 30.0)
-					if lab.go_to_task(id):
+					if Autoplay.go_to_task(lab, id):
 						await _settle()
 						_audit()
 						if await _lab_task(lab):
 							lab.view.done_pressed.emit()
 					for frame in 15:
 						lab.update(1.0 / 30.0)
-				lab.talk_through()
+				Autoplay.talk_through(lab)
 				lab.go_home()
 				for frame in 900:
 					if _main.screen != lab:
@@ -1631,14 +1634,14 @@ func _evening(evening: Evening, count: int) -> void:
 	for chunk in 400:
 		if _main.screen != evening or evening.phase == "menu":
 			break
-		evening.play_until(func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 2.0)
+		Autoplay.until(evening, func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 2.0)
 		await process_frame
 		await process_frame
 		_audit()
 	for id: String in plan:
 		if _main.screen != evening:
 			return
-		evening.play_until(func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 120.0)
+		Autoplay.until(evening, func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 120.0)
 		if evening.phase != "menu":
 			continue
 		_where = "day %d evening menu" % _main.profile.day
@@ -1649,7 +1652,7 @@ func _evening(evening: Evening, count: int) -> void:
 		for chunk in 300:
 			if _main.screen != evening or evening.phase == "menu":
 				break
-			evening.play_until(func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 2.0)
+			Autoplay.until(evening, func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 2.0)
 			await process_frame
 			await process_frame
 			_audit()

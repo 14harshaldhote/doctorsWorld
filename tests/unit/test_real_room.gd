@@ -12,6 +12,7 @@ func cleanup() -> void:
 	TableView.link_override = null
 	RoomGuard.agreed = false
 	RoomGuard.outside = false
+	RoomGuard.sitting = false
 	RoomGuard.on_feet = 0.0
 
 
@@ -38,6 +39,8 @@ func _theatre(tremor: float = 0.0) -> PracticeTheatre:
 	add_node(theatre)
 	theatre.set_process(false)
 	theatre.operation.tremor = tremor
+	if TableView.link_override != null:
+		(TableView.link_override as FakeTableLink).straight_in(_inside(theatre).view)
 	return theatre
 
 
@@ -93,7 +96,8 @@ func test_the_bed_never_stands_in_a_wall() -> void:
 				inside.tap(Vector2(300, 300))
 				expect(inside.view.placed and _bed_is_clear(inside, phone), "from %s towards %s: %s" % [eye, look, inside.view.anchor])
 			else:
-				expect(inside.waits(), "or it isn't put down at all")
+				inside.tap(Vector2(300, 300))
+				expect(not inside.view.troubled() or inside.waits(), "or not where the phone knows better")
 			theatre.free()
 
 
@@ -112,38 +116,63 @@ func test_the_bed_goes_round_the_furniture() -> void:
 			expect(not Rect2(box.position.x, box.position.z, box.size.x, box.size.z).has_point(at), "%s isn't in the sofa" % part)
 
 
+## Furniture all along both sides of where they point.
+func _crowd(phone: FakeTableLink) -> void:
+	for x in 4:
+		phone.ground.append([Rect2(-3 + x * 1.5, -3, 1.5, 2.7), 0.5])
+		phone.ground.append([Rect2(-3 + x * 1.5, 0.35, 1.5, 0.75), 0.5])
+
+
 func test_no_room_is_no_room() -> void:
+	var phone := _phone()
+	_crowd(phone)
+	var theatre := _theatre()
+	var inside := _inside(theatre)
+	_see(theatre, phone, 4.0)
+	expect(not inside.view.can_place(), "a corridor is no theatre")
+	expect_equal(inside.view.hint(), "crowded")
+	expect(inside.view.showing, "though they can see one")
+	inside.tap(Vector2(300, 300))
+	expect(inside.view.looking() and inside.card != null, "and there is another way at once")
+	inside.card.button("seated").pressed.emit()
+	expect(inside.view.small and not inside.view.drawn, "a small theatre for the table comes instead, still in their room")
+
+
+func test_the_player_can_say_there_is_room() -> void:
+	var phone := _phone()
+	_crowd(phone)
+	var theatre := _theatre()
+	var inside := _inside(theatre)
+	_see(theatre, phone, 4.0)
+	inside.tap(Vector2(300, 300))
+	inside.card.button("anyway").pressed.emit()
+	expect(inside.view.placed, "then that's where it is")
+	_see(theatre, phone, 12.0)
+	expect(inside.card == null and inside.view.placed and not inside.view.small, "and nobody asks again")
+
+
+func test_a_tight_room_gets_a_smaller_theatre_by_itself() -> void:
+	var phone := _phone()
+	_crowd(phone)
+	var theatre := _theatre()
+	var inside := _inside(theatre)
+	_see(theatre, phone, 6.0)
+	expect(not inside.view.small and inside.view.life > 1.4, "people stand closer first: %.2f" % inside.view.life)
+	_see(theatre, phone, 8.0)
+	expect(inside.view.small and inside.view.placed and inside.card == null, "and then it is a small one, and nobody was asked anything")
+
+
+func test_half_a_floor_is_the_players_word() -> void:
+	# What the phone hasn't seen yet it can't know: they said it was clear.
 	var phone := _phone()
 	phone.flat = Rect2(-0.7, -0.7, 1.4, 1.8)
 	var theatre := _theatre()
 	var inside := _inside(theatre)
 	_see(theatre, phone, 4.0)
-	expect(not inside.view.can_place(), "a corridor is no theatre")
+	expect(not inside.view.can_place())
 	expect_equal(inside.view.hint(), "measuring")
 	inside.tap(Vector2(300, 300))
-	expect(inside.view.looking())
-	_see(theatre, phone, 12.0)
-	expect(inside.card != null, "after a while there is another way")
-	inside.card.button("seated").pressed.emit()
-	expect(inside.view.drawn and inside.view.seated and not inside.waits(), "the theatre comes to the chair")
-	# And the phone turns the head in it.
-	_see(theatre, phone, 0.3)
-	var yaw := inside.view.yaw
-	phone.hold_at(phone.at.origin, phone.at.origin + Vector3(1, -0.4, -1), false)
-	_see(theatre, phone, 0.2)
-	expect(absf(angle_difference(yaw, inside.view.yaw)) > 0.6, "turning the phone turns the head")
-
-
-func test_the_player_can_say_there_is_room() -> void:
-	var phone := _phone()
-	phone.flat = Rect2(-0.7, -0.7, 1.4, 1.8)
-	var theatre := _theatre()
-	var inside := _inside(theatre)
-	_see(theatre, phone, 16.0)
-	inside.card.button("anyway").pressed.emit()
-	_see(theatre, phone, 0.5)
-	inside.tap(Vector2(300, 300))
-	expect(inside.view.placed)
+	expect(inside.view.placed and not inside.view.guessed)
 
 
 func test_a_table_top_is_no_floor() -> void:
@@ -387,7 +416,7 @@ func test_outdoors_nobody_mentions_the_sofa() -> void:
 		said.append(RoomKeeper.words(["notes", note]))
 	for stop: String in safe["stops"]:
 		said.append(" ".join(RoomKeeper.words(["stops", stop])))
-	for card: String in ["tight", "unseen", "uneven"]:
+	for card: String in ["tight", "uneven"]:
 		said.append(" ".join(RoomKeeper.words([card, "lines"])))
 	for line: String in said:
 		for word: String in ["sofa", "laundry", "furniture", "your house", "another room", "of yours", "floor"]:
@@ -411,7 +440,7 @@ func test_a_slope_is_no_place_for_a_table() -> void:
 			expect(inside.card != null)
 			inside.card.button("anyway").pressed.emit()
 			_see(theatre, phone, 0.5)
-			expect(inside.view.can_place(), "the player may know better")
+			expect(inside.view.placed, "the player may know better")
 		theatre.free()
 
 
@@ -509,7 +538,7 @@ func test_a_phone_that_has_had_enough() -> void:
 	phone.hot = 2
 	_see(theatre, phone, 0.2)
 	expect_equal(inside.bar.saying(), str(notes["hot"]))
-	expect_equal(phone.asked, 2, "half the picture is less work")
+	expect_equal(phone.asked, TableLink.EASY, "the smallest picture is the least work")
 	_see(theatre, phone, 7.0)
 	phone.charge = 0.07
 	_see(theatre, phone, 0.2)

@@ -101,7 +101,7 @@ func _process(delta: float) -> bool:
 		"start":
 			if _clock < 0.5:
 				return false
-			_ward.play_until(func() -> bool: return _ward.mode == "walk", Ward.pick_tones(CAREFUL))
+			Autoplay.until(_ward, func() -> bool: return _ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 			_ward._toasts.clear()
 			_ward.hud.hide_toast()
 			_expect(_ward.present("grace"), "Grace is on the ward to find the doctor")
@@ -146,7 +146,7 @@ func _new_day(day: int) -> void:
 	_ward.queue_free()
 	_ward = Ward.new(_doctor)
 	root.add_child(_ward)
-	_ward.play_until(func() -> bool: return _ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(_ward, func() -> bool: return _ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	_ward._toasts.clear()
 	_ward.hud.hide_toast()
 	_ward.player.global_position = Vector3(-6.0, 0, 0.3)

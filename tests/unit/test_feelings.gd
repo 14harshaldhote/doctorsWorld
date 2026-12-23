@@ -449,7 +449,7 @@ func _frames(ward: Ward, seconds: float) -> void:
 
 func test_a_colleague_walks_up_asks_and_goes_back() -> void:
 	var ward := _ward(10)
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	var rig := ward.rig_for("priya")
 	expect(rig != null, "Priya is on the ward")
 	if rig == null:
@@ -462,7 +462,7 @@ func test_a_colleague_walks_up_asks_and_goes_back() -> void:
 	_frames(ward, WardFeelings.SIDE_TIMEOUT + 1.0)
 	expect(ward.story.is_playing(), "she asks")
 	expect_equal(ward.talking_with, "priya", "the camera is on her")
-	ward.play_until(func() -> bool: return not ward.story.is_playing(), Ward.pick_tones(["Cover"]))
+	Autoplay.until(ward, func() -> bool: return not ward.story.is_playing(), Autoplay.pick_tones(["Cover"]))
 	expect_equal(Lives.asked_on(ward.profile, "priya_course"), ward.profile.day, "she has asked")
 	expect(ward.profile.has_flag("lv_priya_cover"), "the answer is a flag")
 	expect_equal(ward.mode, "walk", "back to work")
@@ -475,7 +475,7 @@ func test_a_colleague_walks_up_asks_and_goes_back() -> void:
 
 func test_a_colleague_waits_while_the_doctor_is_busy() -> void:
 	var ward := _ward(10)
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	ward.feelings.play_song("dal")
 	ward.feelings._maybe_side()
 	expect(ward.feelings.side.is_empty(), "not over a song")
@@ -487,7 +487,7 @@ func test_a_colleague_waits_while_the_doctor_is_busy() -> void:
 
 func test_a_colleague_s_moment_opens_a_card_and_closes() -> void:
 	var ward := _ward(12)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward.feelings.on_event({"kind": "moment", "moment": "sluice", "patient": null, "text": ""})
 	_frames(ward, 0.2)
 	var card := ward.feelings.moment_card()
@@ -506,7 +506,7 @@ func test_a_colleague_s_moment_opens_a_card_and_closes() -> void:
 
 func test_a_patient_s_moment_waits_for_casualty_and_drops_if_they_leave() -> void:
 	var ward := _ward(12)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	var patient := _someone(ward.shift, "pneumonia", "m", 66, 99)
 	ward.feelings.on_event({"kind": "moment", "moment": "photo", "patient": patient, "text": ""})
 	_frames(ward, 0.2)
@@ -529,7 +529,7 @@ func test_a_patient_s_moment_waits_for_casualty_and_drops_if_they_leave() -> voi
 
 func test_the_goat_crosses_casualty_bleating_and_leaves() -> void:
 	var ward := _ward(12)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward.enter_casualty()
 	var serious := ward.shift.make_patient("heart_attack")
 	ward.shift.patients.append(serious)
@@ -665,7 +665,7 @@ func test_the_lyrics_follow_the_song_and_stop_stops_it() -> void:
 
 func test_the_ward_sings_late_at_night_and_at_lunch() -> void:
 	var ward := _ward(12)
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	ward.profile.minutes = 13 * 60
 	ward.profile.set_count("song_dal", 0)
 	ward.feelings._maybe_song()

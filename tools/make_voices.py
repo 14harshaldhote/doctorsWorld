@@ -334,7 +334,19 @@ def story_lines():
     # story with its own people and words (game/story/after_hours.gd).
     for side in ("man", "woman"):
         walk(after_hours(side), False)
-    return found + antakshari_lines()
+    return found + antakshari_lines() + banter_lines()
+
+
+# Whose chatter in the lobby is recorded so far. The others only show their
+# lines until they are: nobody is given a made-up voice meanwhile.
+BANTER_SPEAKERS = ("tom", "priya")
+
+
+def banter_lines():
+    """(who, text, mood) for what is overheard in the lobby (story/banter.json)."""
+    with open(os.path.join(ROOT, "story", "banter.json")) as file:
+        chats = json.load(file).get("lobby", [])
+    return [(who, str(text), "") for chat in chats for who, text, *_ in chat["lines"] if who in BANTER_SPEAKERS]
 
 
 AFTER_HOURS_IDS = ("say", "about", "with", "who", "to", "from", "chat")
@@ -1364,7 +1376,7 @@ def main():
     for specs in numbers.values():
         for spec in specs:
             jobs[clip_name(*spec[1:])] = spec
-    print("%d lines, %d clips (%d numbers), %d lines left to the phone's voice" % (
+    print("%d lines, %d clips (%d numbers), %d lines with no voice to say them" % (
         len(lines), len(jobs), sum(len(v) for v in numbers.values()), len(skipped)))
     made = {name: part for name, part in made_before().items() if name in jobs}
     # One character after another, so the voice keeps what it copies.

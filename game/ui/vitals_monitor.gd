@@ -27,6 +27,10 @@ const SAFE_COLOURS := {"hr": Color("#7CC8FF"), "bp": Color("#F4FBFA"), "spo2": C
 ## Seconds of trace across the screen.
 const WINDOW := 3.0
 
+## A heart in trouble is felt in the hand, for this many beats. After that
+## the player knows.
+const FELT_BEATS := 5
+
 var vitals := Vitals.new()
 ## When true, out-of-range numbers turn red (off while training people to spot them).
 var show_alarms := true
@@ -43,6 +47,7 @@ var loud := -17.0
 var beeps := 0
 var _time := 0.0
 var _since_beat := 0.0
+var _felt := 0
 
 
 func _ready() -> void:
@@ -57,6 +62,9 @@ func tick(delta: float) -> void:
 		_since_beat = fmod(_since_beat, period)
 		if beeping and is_visible_in_tree():
 			beeps += 1
+			_felt = _felt + 1 if in_trouble() else 0
+			if _felt in range(1, FELT_BEATS + 1):
+				Feel.play("heartbeat", 0.9)
 			var pitch := 0.72 + 0.28 * clampf((vitals.spo2 - 80) / 18.0, 0.0, 1.0)
 			if stands != null and is_instance_valid(stands):
 				var there := Sfx.play_at(stands, "beep", loud)
@@ -67,6 +75,11 @@ func tick(delta: float) -> void:
 				if player != null:
 					player.pitch_scale = pitch
 	queue_redraw()
+
+
+## Far too fast, far too slow, or running out of air.
+func in_trouble() -> bool:
+	return vitals.hr >= 140 or vitals.hr <= 44 or vitals.spo2 <= 84
 
 
 static func safe_colours() -> bool:

@@ -45,6 +45,8 @@ const REACH := 1.15
 ## Leaning in to listen: how near the eyes come to the chest, how straight
 ## they look at it (radians), and how long it takes.
 const LEAN := 0.8
+## The same over a small bed on a desk, in the player's own metres.
+const LEAN_SMALL := 0.24
 const LEAN_AT := 0.42
 const LEAN_FOR := 0.9
 const LISTEN_FOR := 2.6
@@ -181,7 +183,7 @@ func _arrange(layout: Dictionary) -> void:
 		places[part] = layout[part]
 	stage.kit.position = places["kit"]
 	stage.kit.rotation.y = places["turn"]
-	stage.canopy.visible = RoomGuard.outside and not view.drawn
+	stage.canopy.visible = RoomGuard.outside and not view.indoors()
 	var by_wall := view.fit.by_wall and not view.drawn
 	places["monitor"] = MONITOR_BY_WALL if by_wall else MONITOR
 	stage.stand_monitor(places["monitor"])
@@ -277,6 +279,13 @@ func body() -> AvatarRig:
 	return ward.casualty.rig_of(patient) if patient != null else null
 
 
+func heads() -> Array[Vector3]:
+	var out := super()
+	if nurse != null and nurse.visible:
+		out.append(nurse.face_point())
+	return out
+
+
 ## Whoever answers the questions: the patient, or the one who came along.
 func mouth() -> AvatarRig:
 	return body() if patient == null or patient.speaker == "self" or relative == null else relative
@@ -289,7 +298,7 @@ func mouth() -> AvatarRig:
 ## kneels, and what they do is CprView's, as ever. False where there is no
 ## real floor: then it's the usual shot.
 func kneel(spot: CprSpot, doll: Ragdoll, watcher: AvatarRig) -> bool:
-	if view.drawn or not view.placed:
+	if view.drawn or view.small or not view.placed:
 		return false
 	_shown = false
 	_floored = [doll.rig, spot] if doll != null and doll.rig != null else [spot]
@@ -431,14 +440,11 @@ func _act(kind: String, value: String = "") -> void:
 
 
 func near_the_bed() -> bool:
-	var here := view.feet()
-	return Vector2(CHEST.x - here.x, CHEST.z - here.z).length() <= AT_THE_BED
+	return view.beside(CHEST, AT_THE_BED)
 
 
 func reaches(test: String) -> bool:
-	var there := stage.item_point(test)
-	var here := view.feet()
-	return Vector2(there.x - here.x, there.z - here.z).length() <= REACH
+	return view.beside(stage.item_point(test), REACH)
 
 
 ## Opens the list of questions.
@@ -472,7 +478,7 @@ func listen() -> void:
 	read(false)
 	asking = false
 	if not near_the_bed():
-		if view.drawn:
+		if view.carries():
 			_after = "listen"
 			view.go_to(YOU, chest_point())
 		else:
@@ -508,7 +514,7 @@ func order(test: String) -> void:
 	if patient == null or test.is_empty() or patient.decided() or patient.ordered.has(test):
 		return
 	if not reaches(test):
-		if view.drawn:
+		if view.carries():
 			_after = "order " + test
 			view.go_to(places["at"], stage.item_point(test))
 		else:
@@ -590,8 +596,7 @@ func tap(point: Vector2) -> void:
 		bar.say(str(keeper.says(["notes", "person"])), 5.0)
 		return
 	if waits():
-		if keeper.card == null and view.put_down():
-			Sfx.play(screen, "thud", -10.0)
+		keeper.start_here()
 		return
 	var points := {}
 	for id: int in queue:
@@ -625,10 +630,10 @@ func _on_sign(which: String) -> void:
 			read(true)
 		"kit":
 			read(false)
-			if view.drawn:
+			if view.carries():
 				view.go_to(places["at"], stage.item_point("urine"))
 			else:
-				bar.say(str(InsideTheatre.data()["hints"]["walk"]), 3.0)
+				bar.say(str(InsideTheatre.data()["hints"]["lean" if view.small else "walk"]), 3.0)
 
 
 # --- Every frame ---------------------------------------------------------------------------------
@@ -645,7 +650,7 @@ func _show(yes: bool) -> void:
 	visible = yes
 	screen.visible = yes
 	if is_instance_valid(_walls):
-		_walls.visible = yes and view.drawn
+		_walls.visible = yes and view.indoors()
 	view.aside = not yes
 	if not yes and not view.drawn:
 		# Casualty isn't drawn on the player's floor: a cut, not a flight
@@ -680,7 +685,7 @@ func tick(delta: float) -> void:
 	if not wanted:
 		view.tick(delta)
 		return
-	_walls.visible = view.drawn
+	_walls.visible = view.indoors()
 	view.walk(bar.pad.push + _keys(), delta)
 	view.tick(delta)
 	bar.tick(delta)
@@ -738,7 +743,7 @@ func _tick_lean(delta: float) -> void:
 		return
 	var eyes := view.eyes()
 	var chest := chest_point()
-	var there := eyes.origin.distance_to(chest) < LEAN and (-eyes.basis.z).angle_to(chest - eyes.origin) < LEAN_AT
+	var there := (view.leans_in(chest, LEAN_SMALL) if view.small else view.away_from(chest) < LEAN) and (-eyes.basis.z).angle_to(chest - eyes.origin) < LEAN_AT
 	_leant = _leant + delta if there else 0.0
 	if _leant >= LEAN_FOR:
 		_leant = 0.0
@@ -798,6 +803,8 @@ func hold(camera: FitCamera, delta: float) -> void:
 		clear.append(ward.hud.toast_rect())
 	if reading and ward.panel != null:
 		clear.append(ward.panel.sheet.get_global_rect())
+	if not view.indoors():
+		clear.append_array(bar.faces(camera, heads()))
 	_offer(open and not reading and not asking, camera, clear)
 	var tags := words()["tags"] as Dictionary
 	var busy := patient == null or patient.decided() or asking or listening > 0.0 or not open or reading

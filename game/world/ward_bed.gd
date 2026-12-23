@@ -37,6 +37,9 @@ var with_pole := true
 ## else has the other side.
 var turned := false
 var patient: AvatarRig
+## The curtain on its rail, which hangs from the ceiling: on a real table
+## there is no ceiling, and it stays behind (TableView.leave_out_the_shell).
+var curtain: Node3D
 var _blanket_flat: Node3D
 var _blanket_up: Node3D
 var _blanket_legs: Node3D
@@ -86,8 +89,9 @@ func _build() -> void:
 			LowPoly.put(self, LowPoly.box(Vector3(0.1, 0.18, 0.04), Color("#E8F4F8")), Vector3(-0.27, 1.8, -0.9))
 		return
 	# A curtain rail with the curtain pulled back, a locker and a chair.
-	LowPoly.put(self, LowPoly.box(Vector3(0.04, 2.5, 0.5), Color("#BFE3E8")), Vector3(-1.15, 1.35, -0.85))
-	LowPoly.put(self, LowPoly.box(Vector3(0.04, 0.04, 2.4), STEEL_DARK), Vector3(-1.15, 2.62, 0.0))
+	curtain = LowPoly.joint(self, "Curtain", Vector3(-1.15, 0, 0))
+	LowPoly.put(curtain, LowPoly.box(Vector3(0.04, 2.5, 0.5), Color("#BFE3E8")), Vector3(0, 1.35, -0.85))
+	LowPoly.put(curtain, LowPoly.box(Vector3(0.04, 0.04, 2.4), STEEL_DARK), Vector3(0, 2.62, 0.0))
 	var locker := LowPoly.joint(self, "Locker", Vector3(0.82, 0, -0.75))
 	LowPoly.put(locker, LowPoly.box(Vector3(0.45, 0.7, 0.42), Color("#E2C7A4")), Vector3(0, 0.35, 0))
 	LowPoly.put(locker, LowPoly.cylinder(0.05, 0.05, 0.12, 7, Color("#BFE7F0")), Vector3(0.08, 0.76, 0.02))

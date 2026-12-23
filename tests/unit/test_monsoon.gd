@@ -45,7 +45,7 @@ func test_the_rains_come_on_the_dengue_day_and_in_monsoon_weeks() -> void:
 
 func test_a_rainy_ward_has_leaks_buckets_puddles_and_a_sign() -> void:
 	var ward := _ward(15)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	var rains := ward.monsoon
 	expect(rains != null, "it's raining on the ward")
 	if rains == null:

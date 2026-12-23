@@ -136,7 +136,6 @@ func _ready() -> void:
 	_build_people()
 	player = AvatarRig.new(profile.avatar)
 	player.name = "Player"
-	player.voice_pitch = 1.08 - 0.04 * profile.avatar.height
 	player.position = START
 	player.rotation.y = _facing
 	add_child(player)
@@ -341,7 +340,6 @@ func _add_person(id: String, look: AvatarConfig, at: Vector3, facing: float, moo
 	rig.position = at
 	rig.rotation.y = facing
 	rig.mood = mood
-	rig.voice_pitch = float(StoryBook.cast().get(id, {}).get("voice", 1.0))
 	add_child(rig)
 	people[id] = {"rig": rig, "home": at}
 	return rig
@@ -1173,51 +1171,3 @@ func _update_tags() -> void:
 func _on_menu_choice(choice: String) -> void:
 	if choice != "resume":
 		menu_choice.emit(choice)
-
-
-# --- For tests and screenshots ---------------------------------------------
-
-## Plays the conversation on show to its end, taking reply pick.
-func talk_through(pick: int = 0, seconds: float = 120.0) -> void:
-	var step := 1.0 / 30.0
-	for frame in int(seconds / step):
-		if not story.is_playing() and _gather.is_empty() and _intro_in <= 0.0:
-			return
-		if talk_ui.is_choosing():
-			story.choose(pick)
-		elif story.is_playing() and not story.is_busy():
-			talk_ui.tap()
-		update(step)
-
-
-## Walks to a station and through its introduction until the task is open.
-func go_to_task(id: String, seconds: float = 60.0) -> bool:
-	start_station(id)
-	var step := 1.0 / 30.0
-	for frame in int(seconds / step):
-		if view != null:
-			settle_camera()
-			return true
-		if talk_ui.is_choosing():
-			story.choose(0)
-		elif story.is_playing() and not story.is_busy():
-			talk_ui.tap()
-		update(step)
-	return view != null
-
-
-## Plays the open task with an AutoPlayer until stop() says so (or it ends
-## and the score card is up). Returns true if stop() was met.
-func play_task(stop: Callable = Callable(), seconds: float = 120.0, with_bot: AutoPlayer = null) -> bool:
-	var bot := with_bot if with_bot != null else AutoPlayer.new()
-	var step := 1.0 / 30.0
-	for frame in int(seconds / step):
-		if view == null:
-			return false
-		if stop.is_valid() and bool(stop.call()):
-			return true
-		if not stop.is_valid() and view.result_open():
-			return true
-		bot.step(view, step)
-		update(step)
-	return false

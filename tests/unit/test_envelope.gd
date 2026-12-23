@@ -126,7 +126,7 @@ func test_dr_iyer_brings_it_on_the_ward() -> void:
 	var doctor := _doctor(4)
 	var ward := add_node(Ward.new(doctor)) as Ward
 	WardFeelings.hold = true
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	WardFeelings.hold = false
 	expect(ward.place == "ward" and ward.mode == "walk" and ward.present("iyer"), "Dr. Iyer is on the ward on Day 4")
 	if ward.night or ward.place != "ward" or ward.mode != "walk" or not ward.present("iyer"):
@@ -134,7 +134,7 @@ func test_dr_iyer_brings_it_on_the_ward() -> void:
 	ward.profile.minutes = maxi(ward.profile.minutes, 11 * 60)
 	# She finishes whatever she was walking to first.
 	WardFeelings.hold = true
-	ward.play_until(func() -> bool: return not ward.is_walking("iyer") and ward.mode == "walk", Ward.pick_tones(CAREFUL), null, 60.0)
+	Autoplay.until(ward, func() -> bool: return not ward.is_walking("iyer") and ward.mode == "walk", Autoplay.pick_tones(CAREFUL), null, 60.0)
 	WardFeelings.hold = false
 	ward.feelings._maybe_side()
 	expect_equal(str(ward.feelings.side.get("talk", "")), Envelope.GIVE, "Dr. Iyer comes over with the envelope")

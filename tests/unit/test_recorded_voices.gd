@@ -12,14 +12,13 @@ const NAMED := "Questions are limited, Dr. Verma."
 const VITALS := "Heart rate 88. Pressure 118/74."
 
 var _settings_before: GameSettings = GameSettings.current
-var _backend_before: SpeechBackend = Speech.backend
 var _music_before: Music = Music.player
 var _clips := {}
 
 
 func cleanup() -> void:
 	Speech.stop()
-	Speech.use_backend(_backend_before)
+	Speech.use_stand_in(null)
 	VoiceBank.reset()
 	super()
 	GameSettings.current = _settings_before
@@ -48,7 +47,7 @@ func _part(name: String, seconds: float, words: int) -> Dictionary:
 func _bank() -> FakeSpeech:
 	GameSettings.current = GameSettings.new()
 	var fake := FakeSpeech.new()
-	Speech.use_backend(fake)
+	Speech.use_stand_in(fake)
 	VoiceBank.use({
 		"lines": [
 			{"who": "iyer", "key": VoiceBank.normalize(LINE), "parts": [_part("line", 2.0, 5)]},
@@ -127,27 +126,27 @@ func test_a_recorded_line_plays_instead_of_the_phone_voice() -> void:
 	expect(not music.is_ducked_for_speech(), "and the music comes back")
 
 
-func test_lines_without_a_recording_are_read_by_the_phone() -> void:
-	var fake := _bank()
+func test_a_line_without_a_recording_is_only_shown() -> void:
+	_bank()
+	Speech.use_stand_in(null)
 	var ui := _ui()
-	ui.show_line("Dr. Meera Iyer", "A line nobody recorded.", {"voice": "iyer"})
-	expect(ui.reading_aloud() and not Speech.recorded(), "read aloud, but not from a recording")
-	expect_equal(fake.last().get("text", ""), "A line nobody recorded.", "by the phone's voice")
-	fake.voice_list = []
-	Speech.use_backend(fake)
 	ui.show_line("Dr. Meera Iyer", LINE, {"voice": "iyer"})
-	expect(ui.reading_aloud() and Speech.recorded(), "a recorded line plays even on a phone with no voices")
-	ui.show_line("Dr. Meera Iyer", "Another line nobody recorded.", {"voice": "iyer"})
-	expect(not ui.reading_aloud(), "the rest are murmured, as before")
+	expect(ui.reading_aloud() and Speech.recorded(), "a recorded line plays")
+	ui.show_line("Dr. Meera Iyer", "A line nobody recorded.", {"voice": "iyer"})
+	expect(not ui.reading_aloud() and not Speech.speaking(), "the next has no recording: no voice says it")
+	var time := 0.0
+	while ui.is_typing() and time < 5.0:
+		ui.tick(STEP)
+		time += STEP
+	expect(not ui.is_typing(), "but it can be read")
 
 
 func test_the_player_is_never_voiced() -> void:
 	var fake := _bank()
 	expect_equal(Speech.say("I'll scrub in.", "you"), 0, "even a line with a recording stays silent")
 	expect(not Speech.speaking() and fake.spoken.is_empty(), "nothing plays, recorded or not")
-	expect_equal(Speech.say("A reply nobody recorded.", "you"), 0, "and the phone's voice doesn't read it either")
+	expect_equal(Speech.say("A reply nobody recorded.", "you"), 0, "and nobody else says it")
 	expect(fake.spoken.is_empty())
-	expect(not Speech.speaks("you") and Speech.speaks("iyer"), "only the other characters are voiced")
 	var ui := _ui()
 	ui.show_line("Dr. Asha Verma", "I'll scrub in.", {"voice": "you"})
 	expect(not ui.reading_aloud(), "your doctor's line is only shown")

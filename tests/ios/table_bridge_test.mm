@@ -1,9 +1,7 @@
 // Runs addons/dw_table/table_ios.cpp on a Mac, without a phone (1.36.0).
 //
-// A Mac has no ARKit, so the classes the code asks for are written here: a
-// session in a pretend room whose floor turns out higher than it first
-// seemed, whose map shifts a little, and which has a wall and a chair. The
-// pictures are real photographs, and Apple's own finder (Vision, which Macs
+// A Mac has no ARKit, so the classes the code asks for are pretend ones
+// (pretend_arkit.h). The pictures are real photographs, and Apple's own finder (Vision, which Macs
 // have too) looks for the person and the cat in them.
 //
 //   clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class -o bridge \
@@ -21,240 +19,7 @@
 #include <string>
 #include <vector>
 
-// The pretend room, which the test changes as it goes.
-static float the_floor = -1.40f;
-static simd_float3 the_shift = { 0, 0, 0 };
-static CVPixelBufferRef the_picture = nullptr;
-static long the_tracking = 2;
-static int runs = 0;
-static unsigned long planes_wanted = 0;
-
-static simd_float4x4 at(float x, float y, float z) {
-	simd_float4x4 place = matrix_identity_float4x4;
-	place.columns[3] = simd_make_float4(x, y, z, 1);
-	return place;
-}
-
-@interface ARWorldTrackingConfiguration : NSObject
-@property(nonatomic) NSUInteger planeDetection;
-@end
-@implementation ARWorldTrackingConfiguration
-+ (BOOL)isSupported {
-	return YES;
-}
-@end
-
-@interface ARAnchor : NSObject
-@property(nonatomic, retain) NSUUID *identifier;
-@property(nonatomic) simd_float4x4 transform;
-- (instancetype)initWithTransform:(simd_float4x4)transform;
-@end
-@implementation ARAnchor
-- (instancetype)initWithTransform:(simd_float4x4)transform {
-	self = [super init];
-	self.identifier = [NSUUID UUID];
-	self.transform = transform;
-	return self;
-}
-@end
-
-@interface ARPlaneGeometry : NSObject {
-@public
-	std::vector<simd_float3> edge;
-}
-@end
-@implementation ARPlaneGeometry
-- (NSUInteger)boundaryVertexCount {
-	return edge.size();
-}
-- (const simd_float3 *)boundaryVertices {
-	return edge.data();
-}
-@end
-
-@interface ARPlaneAnchor : ARAnchor
-@property(nonatomic) NSInteger alignment;
-@property(nonatomic, retain) ARPlaneGeometry *geometry;
-@end
-@implementation ARPlaneAnchor
-@end
-
-@interface ARPointCloud : NSObject
-@end
-@implementation ARPointCloud
-static simd_float3 cloud[60];
-static uint64_t names[60];
-- (NSUInteger)count {
-	return 60;
-}
-- (const simd_float3 *)points {
-	for (int index = 0; index < 60; index++) {
-		cloud[index] = simd_make_float3(1.5f + 0.01f * (index % 10), the_floor + 0.4f + 0.01f * (index / 10), 0.5f);
-	}
-	return cloud;
-}
-- (const uint64_t *)identifiers {
-	for (int index = 0; index < 60; index++) {
-		names[index] = 0x100000000ULL * (index + 1) + 7;
-	}
-	return names;
-}
-@end
-
-@interface ARRaycastQuery : NSObject
-@property(nonatomic) simd_float3 origin;
-@property(nonatomic) simd_float3 direction;
-@property(nonatomic) long target;
-@property(nonatomic) long alignment;
-@end
-@implementation ARRaycastQuery
-- (instancetype)initWithOrigin:(simd_float3)origin direction:(simd_float3)direction allowingTarget:(long)target alignment:(long)alignment {
-	self = [super init];
-	self.origin = origin;
-	self.direction = direction;
-	self.target = target;
-	self.alignment = alignment;
-	return self;
-}
-@end
-
-@interface ARRaycastResult : NSObject
-@property(nonatomic) simd_float4x4 worldTransform;
-@end
-@implementation ARRaycastResult
-@end
-
-@interface ARLightEstimate : NSObject
-@end
-@implementation ARLightEstimate
-- (CGFloat)ambientIntensity {
-	return 420.0;
-}
-- (CGFloat)ambientColorTemperature {
-	return 4200.0;
-}
-@end
-
-@interface ARCamera : NSObject
-@end
-@implementation ARCamera
-- (NSInteger)trackingState {
-	return the_tracking;
-}
-- (simd_float4x4)transform {
-	// A phone 1.2 m in front of the spot, looking down at it.
-	float down = -0.8f;
-	simd_float4x4 turned = matrix_identity_float4x4;
-	turned.columns[1] = simd_make_float4(0, cosf(down), sinf(down), 0);
-	turned.columns[2] = simd_make_float4(0, -sinf(down), cosf(down), 0);
-	turned.columns[3] = simd_make_float4(the_shift.x, 0, the_shift.z, 1);
-	return turned;
-}
-- (simd_float4x4)viewMatrixForOrientation:(NSInteger)way {
-	return simd_inverse([self transform]);
-}
-- (simd_float4x4)projectionMatrixForOrientation:(NSInteger)way viewportSize:(CGSize)size zNear:(CGFloat)near zFar:(CGFloat)far {
-	simd_float4x4 lens = matrix_identity_float4x4;
-	lens.columns[0].x = 1.55f;
-	lens.columns[1].y = (float)(1.55 * size.width / size.height);
-	lens.columns[2] = simd_make_float4(0.004f, -0.006f, (float)(-(far + near) / (far - near)), -1);
-	lens.columns[3] = simd_make_float4(0, 0, (float)(-2 * far * near / (far - near)), 0);
-	return lens;
-}
-@end
-
-@interface ARFrame : NSObject
-@property(nonatomic) NSTimeInterval timestamp;
-@property(nonatomic, retain) NSArray *anchors;
-@end
-@implementation ARFrame
-- (ARCamera *)camera {
-	return [[[ARCamera alloc] init] autorelease];
-}
-- (CVPixelBufferRef)capturedImage {
-	return the_picture;
-}
-- (ARLightEstimate *)lightEstimate {
-	return [[[ARLightEstimate alloc] init] autorelease];
-}
-- (ARPointCloud *)rawFeaturePoints {
-	return [[[ARPointCloud alloc] init] autorelease];
-}
-- (ARRaycastQuery *)raycastQueryFromPoint:(CGPoint)point allowingTarget:(long)target alignment:(long)alignment {
-	NSCAssert(point.x == 0.5 && point.y == 0.5, @"the middle");
-	simd_float4x4 eye = [[self camera] transform];
-	return [[[ARRaycastQuery alloc] initWithOrigin:eye.columns[3].xyz direction:-eye.columns[2].xyz allowingTarget:target alignment:alignment] autorelease];
-}
-- (CGAffineTransform)displayTransformForOrientation:(NSInteger)way viewportSize:(CGSize)size {
-	// The picture (4:3) fills a wider screen: its top and bottom are cut.
-	double tall = (size.width / size.height) / (4.0 / 3.0);
-	return CGAffineTransformMake(1, 0, 0, tall, 0, 0.5 - tall / 2);
-}
-@end
-
-@interface ARSession : NSObject {
-	NSMutableArray *_added;
-	double _time;
-}
-@end
-@implementation ARSession
-- (void)runWithConfiguration:(ARWorldTrackingConfiguration *)settings options:(NSUInteger)options {
-	runs++;
-	planes_wanted = settings.planeDetection;
-}
-- (void)pause {
-}
-- (void)addAnchor:(ARAnchor *)anchor {
-	_added = _added ?: [[NSMutableArray alloc] init];
-	[_added addObject:anchor];
-}
-- (void)removeAnchor:(ARAnchor *)anchor {
-	[_added removeObject:anchor];
-}
-- (ARPlaneAnchor *)flat:(simd_float4x4)place way:(NSInteger)way corners:(int)corners wide:(float)wide {
-	ARPlaneAnchor *flat = [[[ARPlaneAnchor alloc] initWithTransform:place] autorelease];
-	flat.alignment = way;
-	flat.geometry = [[[ARPlaneGeometry alloc] init] autorelease];
-	for (int index = 0; index < corners; index++) {
-		float turn = 2 * M_PI * index / corners;
-		flat.geometry->edge.push_back(simd_make_float3(wide * cosf(turn), 0, wide * sinf(turn)));
-	}
-	return flat;
-}
-- (ARFrame *)currentFrame {
-	ARFrame *frame = [[[ARFrame alloc] init] autorelease];
-	_time += 1.0 / 60.0;
-	frame.timestamp = _time;
-	NSMutableArray *all = [NSMutableArray array];
-	[all addObject:[self flat:at(the_shift.x, the_floor, the_shift.z - 1.2f) way:0 corners:30 wide:2.0f]];
-	// A wall: its own "up" points out of it, into the room.
-	simd_float4x4 wall = matrix_identity_float4x4;
-	wall.columns[1] = simd_make_float4(0, 0, 1, 0);
-	wall.columns[2] = simd_make_float4(0, -1, 0, 0);
-	wall.columns[3] = simd_make_float4(the_shift.x, the_floor + 1.0f, the_shift.z - 3.0f, 1);
-	[all addObject:[self flat:wall way:1 corners:4 wide:0.9f]];
-	for (ARAnchor *anchor in _added) {
-		// ARKit hands out a new copy when it has moved a mark.
-		simd_float4x4 place = anchor.transform;
-		place.columns[3] += simd_make_float4(the_shift, 0);
-		ARAnchor *copy = [[[ARAnchor alloc] initWithTransform:place] autorelease];
-		copy.identifier = anchor.identifier;
-		[all addObject:copy];
-	}
-	frame.anchors = all;
-	return frame;
-}
-- (NSArray *)raycast:(ARRaycastQuery *)query {
-	if (query.target == 1 || query.direction.y > -0.01f) {
-		return @[];
-	}
-	float far = (the_floor - query.origin.y) / query.direction.y;
-	ARRaycastResult *hit = [[[ARRaycastResult alloc] init] autorelease];
-	simd_float3 to = query.origin + query.direction * far;
-	hit.worldTransform = at(to.x, to.y, to.z);
-	return far > 0 ? @[ hit ] : @[];
-}
-@end
+#include "pretend_arkit.h"
 
 // A Mac has a camera class of its own, which would ask somebody for leave.
 // Here the answer is always yes: the build gives the code dw_class instead of
@@ -372,7 +137,9 @@ static const size_t ROOM = 256;
 // Waits until somebody has looked at the newest picture a few times.
 static NSData *looked() {
 	uint32_t from = count_at(handed(), ROOM + 16);
-	for (int tries = 0; tries < 200; tries++) {
+	// The very first look loads Apple's finder, which has taken a rented Mac
+	// more than twenty seconds.
+	for (int tries = 0; tries < 900; tries++) {
 		wait_for(0.1);
 		NSData *now = handed();
 		if (count_at(now, ROOM + 16) >= from + 6) {
@@ -406,7 +173,7 @@ int main(int count, const char **words) {
 		expect(strcmp(getenv("DW_TABLE_STATE"), "seeing") == 0, "seeing");
 		expect(runs == 1 && planes_wanted == 3, "level and upright planes");
 		NSData *now = handed();
-		expect(now.length == 256 + 10336 + 1920 * 1440 * 3 / 2, "the file's size", now.length, 256 + 10336 + 1920 * 1440 * 3 / 2);
+		expect(now.length == 256 + 10336 + 1920 * 1440 * 3, "the file has room for two pictures", now.length, 256 + 10336 + 1920 * 1440 * 3);
 		if (now.length == 0) {
 			printf("Nothing to read: it is \"%s\".\n", getenv("DW_TABLE_STATE"));
 			return 1;
@@ -427,6 +194,15 @@ int main(int count, const char **words) {
 		near_to(number_at(now, ROOM + 3936), 1.5, "a point of the chair");
 		expect(count_at(now, ROOM + 8736) == ((1u) ^ 7u), "the point's number");
 		near_to(number_at(now, ROOM + 20), 0.42, "the battery");
+		near_to(number_at(now, 212), 150.0 / 255.0, "how bright the picture is", 0.01);
+		near_to(number_at(now, 216), 0.0, "and that there is nothing in it", 0.005);
+		bool other_half = false;
+		uint32_t half = count_at(now, 208);
+		for (int tries = 0; tries < 60 && !other_half; tries++) {
+			wait_for(0.02);
+			other_half = count_at(handed(), 208) != half;
+		}
+		expect(other_half, "the pictures take turns in the file");
 		[now writeToFile:[folder stringByAppendingPathComponent:@"looking.frame"] atomically:YES];
 
 		now = looked();
@@ -438,6 +214,7 @@ int main(int count, const char **words) {
 		who(now);
 		float left = number_at(now, ROOM + 104), wide = number_at(now, ROOM + 112);
 		expect(left > 0.05 && left + wide < 0.95 && wide > 0.1, "about where they are");
+		expect(number_at(now, 216) > 0.1, "there is something to see now", number_at(now, 216), 0.1);
 		[now writeToFile:[folder stringByAppendingPathComponent:@"person.frame"] atomically:YES];
 		the_picture = small;
 		now = looked();
@@ -479,14 +256,57 @@ int main(int count, const char **words) {
 		order("DW1 on 2436 1125 2 100 -1400 -1300");
 		wait_for(1.0);
 		now = handed();
-		expect(runs == 2 && planes_wanted == 0, "a slow phone stops measuring");
-		expect(now.length == 256 + 10336 + 960 * 720 * 3 / 2, "and gets half pictures", now.length, 256 + 10336 + 960 * 720 * 3 / 2);
+		expect(runs == 1 && planes_wanted == 3, "a slow phone goes on measuring", runs, 1);
+		expect(now.length == 256 + 10336 + 960 * 720 * 3, "and gets half pictures", now.length, 256 + 10336 + 960 * 720 * 3);
+		// Four points of the picture are one of the half: their average.
+		CVPixelBufferLockBaseAddress(person, kCVPixelBufferLock_ReadOnly);
+		the_picture = person;
+		wait_for(0.4);
+		now = handed();
+		const uint8_t *big = (const uint8_t *)CVPixelBufferGetBaseAddressOfPlane(person, 0);
+		size_t big_row = CVPixelBufferGetBytesPerRowOfPlane(person, 0);
+		const uint8_t *halved = (const uint8_t *)now.bytes + 256 + 10336 + count_at(now, 208) * (size_t)(960 * 720 * 3 / 2);
+		int off = 0;
+		for (int y = 0; y < 720; y++) {
+			for (int x = 0; x < 960; x++) {
+				const uint8_t *four = big + y * 2 * big_row + x * 2;
+				off += halved[y * 960 + x] != (uint8_t)((four[0] + four[1] + four[big_row] + four[big_row + 1] + 2) >> 2);
+			}
+		}
+		CVPixelBufferUnlockBaseAddress(person, kCVPixelBufferLock_ReadOnly);
+		expect(off == 0, "every point is the average of its four", off, 0);
+		the_picture = empty;
+		order("DW1 on 2436 1125 3 100 -1400 -1300");
+		wait_for(1.0);
+		now = handed();
+		expect(runs == 2 && planes_wanted == 0, "a phone that has had enough stops measuring", runs, 2);
 		near_to(number_at(now, 184), 0.15, "still held");
 		[now writeToFile:[folder stringByAppendingPathComponent:@"held.frame"] atomically:YES];
+		order("DW1 again 2436 1125 3 0 0 0");
+		wait_for(1.2);
+		now = handed();
+		expect(runs == 3 && planes_wanted == 3, "after a walk it all starts afresh", runs, 3);
+		expect(speed_wanted == 30, "with a camera that takes it easy", speed_wanted, 30);
+		expect(count_at(now, 28) == 2, "looking for the floor again");
 		order("off");
 		wait_for(0.8);
 		expect(![[NSFileManager defaultManager] fileExistsAtPath:frame_file], "nothing is left behind");
 		expect(strcmp(getenv("DW_TABLE_STATE"), "off") == 0, "off again");
+		// From one scene to the next: nothing is read in between, and the
+		// camera still knows the room.
+		order("DW1 look 2436 1125 3 0 0 0");
+		wait_for(1.2);
+		now = handed();
+		expect(runs == 3, "back within a moment, nothing starts over", runs, 3);
+		expect(now.length > 256 && strcmp(getenv("DW_TABLE_STATE"), "seeing") == 0, "and there is a picture again");
+		order("off");
+		wait_for(4.5);
+		expect(strcmp(getenv("DW_TABLE_STATE"), "off") == 0, "off");
+		order("DW1 look 2436 1125 3 0 0 0");
+		wait_for(1.2);
+		expect(runs == 4, "much later it looks at everything afresh", runs, 4);
+		order("off");
+		wait_for(0.8);
 	}
 	printf(wrong == 0 ? "All good.\n" : "%d wrong.\n", wrong);
 	return wrong == 0 ? 0 : 1;

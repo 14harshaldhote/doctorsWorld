@@ -23,7 +23,7 @@ func _ward(day: int = 4) -> Ward:
 
 ## Plays to the first walk of the day (Rohit's bed on Day 4).
 func _to_first_walk(ward: Ward) -> void:
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 
 
 func _frames(ward: Ward, seconds: float) -> void:
@@ -280,7 +280,7 @@ func test_a_story_beat_left_waiting_is_late_and_costs_a_little() -> void:
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
 	var xp := ward.profile.total_xp
-	expect(ward.play_until(func() -> bool: return finished[0], Ward.pick_tones(CAREFUL)), "the day still ends")
+	expect(Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones(CAREFUL)), "the day still ends")
 	expect_equal(ward.shift_xp, Ward.SHIFT_XP - Ward.LATE_XP, "the shift pays a little less")
 	expect(ward.profile.total_xp >= xp + ward.shift_xp, "but it pays")
 
@@ -289,14 +289,14 @@ func test_handing_over_ends_the_day_whenever_the_doctor_likes() -> void:
 	var ward := _ward()
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
-	ward.play_until(func() -> bool: return str(ward.beat().get("id", "")) == "sign_off" and ward.mode == "walk",
-		Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return str(ward.beat().get("id", "")) == "sign_off" and ward.mode == "walk",
+		Autoplay.pick_tones(CAREFUL))
 	expect_equal(str(ward.beat()["id"]), "sign_off", "the story is done")
 	expect(ward.hud.pager_text().contains("Hand over"), "Grace says to hand over")
 	expect(ward.hud.hint_text().contains("casualty"), "and casualty is still there")
 	_frames(ward, 30.0)
 	expect(not finished[0], "the day waits for the doctor")
-	expect(ward.play_until(func() -> bool: return finished[0], Ward.pick_tones(CAREFUL)), "hand over ends it")
+	expect(Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones(CAREFUL)), "hand over ends it")
 	expect(ward.profile.has_flag("ward_day4"), "the day counts")
 
 

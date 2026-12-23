@@ -132,6 +132,9 @@ func _ready() -> void:
 	right.add_child(_section("Comfort"))
 	right.add_child(_choice_row("reduce_motion", "Reduce motion", ["Off", "On"], 1 if settings.reduce_motion else 0,
 		"Cuts instead of camera sweeps, and no bouncing."))
+	if Feel.here():
+		right.add_child(_choice_row("vibration", "Vibration", ["Off", "On"], 1 if settings.vibration else 0,
+			"Feel the stitches, the heartbeats and the shocks in your hand."))
 	right.add_child(_choice_row("colour_safe", "Colour-blind-safe monitor", ["Off", "On"], 1 if settings.colour_safe else 0,
 		"Blue and orange instead of green and red, with arrows."))
 
@@ -210,6 +213,9 @@ func _on_choice(key: String, index: int) -> void:
 			settings.reduce_motion = index == 1
 		"colour_safe":
 			settings.colour_safe = index == 1
+		"vibration":
+			settings.vibration = index == 1
+			Feel.turned(settings.vibration)
 		"quick_talk":
 			settings.quick_talk = index == 1
 		"graphics":

@@ -171,6 +171,10 @@ jobs:
             -framework Foundation -framework CoreVideo -framework CoreGraphics -framework ImageIO \
             -framework Vision -framework AppKit
           /tmp/table_bridge /tmp/photos/astronaut.png /tmp/photos/chelsea.png /tmp/frames
+          clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class \
+            -o /tmp/feel_bridge tests/ios/feel_bridge_test.mm addons/dw_feel/feel_ios.cpp \
+            -framework Foundation -framework CoreHaptics
+          /tmp/feel_bridge
 
       - name: Import the project
         run: ~/godot/Godot.app/Contents/MacOS/Godot --headless --path . --import

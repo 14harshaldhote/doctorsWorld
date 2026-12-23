@@ -32,7 +32,7 @@ func _ward(day: int, hours: float = 8.0) -> Ward:
 	var doctor := _doctor(day)
 	_night(doctor, hours)
 	var ward := add_node(Ward.new(doctor)) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	return ward
 
 

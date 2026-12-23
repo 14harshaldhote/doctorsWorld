@@ -24,6 +24,20 @@ var table_out := false:
 		table_out = value
 		_show_table_button()
 		_show_hint()
+## True while the ward stands on the player's own table: the glass is left
+## to it, and only the Menu button stays (1.38.1).
+var quiet := false:
+	set(value):
+		if quiet != value:
+			quiet = value
+			_show_corners()
+## True while somebody talks at a bed in the player's own room: news waits
+## until they are done (1.38.1).
+var toasts_wait := false
+## The top of the model in the picture: on a table everybody is small, and a
+## name tag beside its owner covers the next two people. So tags stand over
+## the whole of it, each on a thin line.
+var tags_over := INF
 ## True while something else sits where the hint does (a song's words).
 var hint_taken := false
 
@@ -97,6 +111,8 @@ var _swipe_from := Vector2(-1, -1)
 
 ## Seconds the doctor must have been free before a call rings.
 const CALL_AFTER_FREE := 6.0
+## How far a name tag may stand over what it names, on its line.
+const LONGEST_STEM := 170.0
 ## How long a call rings before it counts as missed, and how often it rings.
 const RING_FOR := 16.0
 const RING_EVERY := 2.2
@@ -615,7 +631,7 @@ func pager_text() -> String:
 ## The pager shows while there's a page, except in a conversation or while
 ## the phone is up (its Pager app has every page of the day).
 func _pager_shown() -> bool:
-	return not _pager_text.text.is_empty() and not _talking and not phone_open()
+	return not _pager_text.text.is_empty() and not _talking and not quiet and not phone_open()
 
 
 ## The corner buttons' rectangle on screen (a song's words keep clear of it).
@@ -661,7 +677,7 @@ func set_tasks(tasks: Array, title: String = "Today") -> void:
 	for child in _tasks.get_children():
 		_tasks.remove_child(child)
 		child.queue_free()
-	_today.visible = not tasks.is_empty() and not _talking
+	_today.visible = not tasks.is_empty() and not _talking and not quiet
 	if tasks.is_empty():
 		return
 	_tasks.add_child(UiKit.kicker(title, 11))
@@ -736,9 +752,17 @@ func set_tag(id: String, text: String, at: Vector2, shown: bool, highlight: bool
 		label.name = "Text"
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		row.add_child(label)
+		tag.draw.connect(func() -> void:
+			var stem := float(tag.get_meta("stem", 0.0))
+			if stem > 0.0:
+				tag.draw_line(Vector2(tag.size.x / 2.0, tag.size.y), Vector2(tag.size.x / 2.0, tag.size.y + stem),
+					(tag.get_theme_stylebox("panel") as StyleBoxFlat).bg_color, UiKit.px(1.5)))
 		add_child(tag)
 		move_child(tag, 0)
 		_tags[id] = tag
+	var stem := clampf(at.y - tags_over, 0.0, UiKit.px(LONGEST_STEM)) if _on_screen(at) else 0.0
+	at.y -= stem
+	_stand(tag, stem)
 	var text_label := tag.get_node("Row/Text") as Label
 	text_label.text = text
 	var arrow := tag.get_node("Row/Arrow") as UiIcon
@@ -758,17 +782,26 @@ func set_tag(id: String, text: String, at: Vector2, shown: bool, highlight: bool
 		tag.visible = true
 		return
 	tag.visible = shown and not _talking and fits
-	if crowded and tag.visible:
+	if (crowded or stem > 0.0) and tag.visible:
 		var lift := tag.size.y + UiKit.px(4)
-		for step in 2:
+		for step: int in [0, 1] if stem <= 0.0 else [0, 1, -1, -2]:
 			var box := Rect2(tag.position - Vector2(0, lift * step), tag.size)
 			if not _crowd.any(func(taken: Rect2) -> bool: return taken.grow(UiKit.px(3)).intersects(box)):
-				if step > 0 and (_covered(box) or not _on_screen(box.position)):
-					break
+				if step != 0 and (_covered(box) or not _on_screen(box.position)):
+					continue
 				tag.position = box.position
 				_crowd.append(box)
+				if stem > 0.0:
+					_stand(tag, maxf(0.0, stem + lift * step))
 				return
 		tag.visible = false
+
+
+## How long the line is that a name tag stands on.
+func _stand(tag: Control, stem: float) -> void:
+	if not is_equal_approx(stem, float(tag.get_meta("stem", 0.0))):
+		tag.set_meta("stem", stem)
+		tag.queue_redraw()
 
 
 ## True when a screen point is on a tag that is showing (a little extra
@@ -776,6 +809,11 @@ func set_tag(id: String, text: String, at: Vector2, shown: bool, highlight: bool
 func tag_hit(id: String, at: Vector2) -> bool:
 	var tag: Control = _tags.get(id)
 	return tag != null and tag.visible and Rect2(tag.position, tag.size).grow(UiKit.px(12)).has_point(at)
+
+
+func tag_showing(id: String) -> bool:
+	var tag: Control = _tags.get(id)
+	return tag != null and tag.visible
 
 
 ## True when a tag is held at the edge of the screen, pointing the way.
@@ -856,11 +894,8 @@ func set_talking(talking: bool) -> void:
 		_hide_banner()
 		if not ringing.is_empty():
 			_miss_call()
-	for quiet: Control in [_buttons, get_node("Badge") as Control, get_node("Clock") as Control]:
-		quiet.visible = not talking
+	_show_corners()
 	_show_hint()
-	_pager.visible = _pager_shown()
-	_today.visible = not talking and _tasks.get_child_count() > 1
 	if talking:
 		for tag: Control in _tags.values():
 			tag.visible = false
@@ -872,6 +907,22 @@ func set_talking(talking: bool) -> void:
 		_fit_toast()
 
 
+## What stands round the edges of the screen: all of it on the ward, none of
+## it in a talk, and one button while the ward is on the player's table.
+func _show_corners() -> void:
+	if _buttons == null:
+		return
+	_buttons.visible = not _talking
+	for button in _buttons.get_children():
+		(button as Control).visible = not quiet or button.name == "Menu"
+	for part: Control in [get_node("Badge") as Control, get_node("Clock") as Control]:
+		part.visible = not _talking and not quiet
+	_pager.visible = _pager_shown()
+	_today.visible = not _talking and not quiet and _tasks.get_child_count() > 1
+	if quiet and _banner.visible and ringing.is_empty():
+		_hide_banner()
+
+
 func is_talking() -> bool:
 	return _talking
 
@@ -879,9 +930,10 @@ func is_talking() -> bool:
 func _process(delta: float) -> void:
 	_tick_phone(delta)
 	if _toast_time > 0.0:
-		_toast_waits = talk != null and talk.is_choosing()
+		_toast_waits = toasts_wait or talk != null and talk.is_choosing()
 		if _toast_waits:
-			# The answers have that part of the screen. It waits its turn.
+			# The answers (or a real room) have that part of the screen. It
+			# waits its turn.
 			_toast.modulate.a = 0.0
 			return
 		_toast_time -= delta
@@ -1056,6 +1108,9 @@ func _tick_phone(delta: float) -> void:
 ## A banner for what arrived since the last look (or, once, for what came
 ## overnight), unless the phone is already open.
 func _announce() -> void:
+	if quiet:
+		# It waits until the ward is back in one piece.
+		return
 	var latest := {}
 	var count := 0
 	var waiting := 0

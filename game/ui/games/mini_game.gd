@@ -7,8 +7,7 @@ extends Control
 ## When it's over the result shows for a moment, then finished() says how
 ## it went: "won" or "lost", or for a speech "great", "ok" or "flop".
 ##
-## Time passes only through tick() (the evening calls it), so tests play a
-## game in a blink with auto_step(), which plays as well as skill (0 to 1).
+## Time passes only through tick() (the evening calls it).
 
 signal finished(result: String)
 ## Something the people watching react to: "great", "good" or "bad".
@@ -127,11 +126,6 @@ func tick(delta: float) -> void:
 
 ## The game's own time.
 func play(_delta: float) -> void:
-	pass
-
-
-## Plays a move by itself (tests and the screenshot tool), as well as skill.
-func auto_step(_skill: float) -> void:
 	pass
 
 

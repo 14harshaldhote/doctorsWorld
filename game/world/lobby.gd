@@ -8,7 +8,7 @@ extends Node3D
 ## reports back. Nurses and patients chat among themselves nearby.
 ##
 ## Conversations come from story/day1.json and play through StoryPlayer, so
-## people gesture, nod and murmur while they talk, and replies change trust.
+## people gesture and nod while they talk, and replies change trust.
 ##
 ## Floor coordinates: x runs left to right, z runs from the back wall (-6)
 ## towards the camera (+6). The room is open on the camera side.
@@ -40,9 +40,12 @@ const DAY_END_DELAY := 2.5
 ## player is in a conversation of their own it is softer again.
 const BANTER_NEAR := 1.8
 const BANTER_FAR := 4.5
-const BANTER_LOUDEST := -20.0
-const BANTER_FAINTEST := -36.0
-const BANTER_IN_CONVERSATION := -8.0
+const BANTER_LOUDEST := -9.0
+const BANTER_FAINTEST := -28.0
+const BANTER_SILENT := -80.0
+const BANTER_IN_CONVERSATION := -12.0
+## How long a line of it stays up, at the least (seconds).
+const BANTER_SHOWS := 3.2
 
 const WALL := Color("#EEF2EC")
 const WALL_TOP := Color("#DCE8E6")
@@ -107,7 +110,6 @@ func _ready() -> void:
 	_build_people()
 	player = AvatarRig.new(profile.avatar)
 	player.name = "Player"
-	player.voice_pitch = 1.08 - 0.04 * profile.avatar.height
 	player.position = Vector3(0, 0, 4.6)
 	player.rotation.y = _facing
 	add_child(player)
@@ -404,7 +406,6 @@ func _add_person(id: String, look: AvatarConfig, at: Vector3, facing: float, moo
 	rig.position = at
 	rig.rotation.y = facing
 	rig.mood = mood
-	rig.voice_pitch = float(StoryBook.cast().get(id, {}).get("voice", 1.0))
 	add_child(rig)
 	people[id] = {"rig": rig, "facing": facing, "home": at}
 	return rig
@@ -867,9 +868,13 @@ func _build_banter() -> void:
 	var sets: Array = StoryBook.chapter("banter").get("lobby", [])
 	for entry: Dictionary in sets:
 		var pair: Array = entry.get("between", [])
-		if pair.size() == 2 and people.has(pair[0]) and people.has(pair[1]):
+		if pair.size() == 2 and people.has(pair[0]) and people.has(pair[1]) and not profile.has_flag(_banter_flag(pair)):
+			var voice := RecordedVoice.new()
+			voice.name = "Overheard_%s_%s" % pair
+			voice.bus = &"Voices"
+			add_child(voice)
 			_banter.append({"pair": pair, "lines": entry.get("lines", []), "index": 0, "time": 0.0,
-				"wait": 1.5 + _banter.size() * 2.2, "syllable": 0.0, "vowels": ""})
+				"wait": 1.5 + _banter.size() * 2.2, "syllable": 0.0, "lasts": 0.0, "voice": voice})
 
 
 func _update_banter(delta: float) -> void:
@@ -880,16 +885,20 @@ func _update_banter(delta: float) -> void:
 		var b: AvatarRig = people[pair[1]]["rig"]
 		var busy := story.is_playing() and (talking_with in pair or conversation == "arrival")
 		var lines: Array = chat["lines"]
-		if busy or lines.is_empty():
+		if busy or int(chat["index"]) >= lines.size():
 			_quiet_banter(chat, a, b)
 			continue
 		if float(chat["wait"]) > 0.0:
 			chat["wait"] = float(chat["wait"]) - delta
 			continue
-		var line: Array = lines[int(chat["index"]) % lines.size()]
+		var line: Array = lines[int(chat["index"])]
 		var speaker: AvatarRig = people[line[0]]["rig"]
 		var listener := b if speaker == a else a
+		var voice: RecordedVoice = chat["voice"]
 		if float(chat["time"]) == 0.0:
+			# Nobody talks over whoever is speaking to you.
+			if Speech.speaking() and _player_distance(speaker) < BANTER_FAR:
+				continue
 			speaker.set_gesture(str(line[2]) if line.size() > 2 else "explain")
 			speaker.talking = true
 			speaker.look_at_rig(listener)
@@ -897,36 +906,52 @@ func _update_banter(delta: float) -> void:
 			listener.listening = true
 			listener.talking = false
 			listener.set_gesture("")
-			chat["vowels"] = _vowels(str(line[1]))
+			chat["lasts"] = _say_banter(voice, str(line[0]), str(line[1]))
 		chat["time"] = float(chat["time"]) + delta
-		# Murmur a syllable every so often while the bubble shows.
+		voice.volume_db = banter_volume(_player_distance(speaker), story.is_playing())
+		# The mouth keeps going for as long as the line does.
 		chat["syllable"] = float(chat["syllable"]) - delta
-		var vowels: String = chat["vowels"]
-		if float(chat["syllable"]) <= 0.0 and float(chat["time"]) < 2.2 and not vowels.is_empty():
+		if float(chat["syllable"]) <= 0.0 and float(chat["time"]) < float(chat["lasts"]):
 			chat["syllable"] = 0.17
-			var level := banter_volume(_player_distance(speaker), story.is_playing())
-			speaker.voice_volume_db = level
-			speaker.say_syllable(vowels[int(float(chat["time"]) / 0.17) % vowels.length()], not is_nan(level))
-			# Their own lines in a conversation keep the normal level.
-			speaker.voice_volume_db = 0.0
+			speaker.say_syllable()
 		var head := speaker.face_point() + Vector3(0, 0.62 * speaker.scale.y, 0)
 		hud.set_bubble(pair[0] + pair[1], str(line[1]), camera.unproject_position(head),
 			not camera.is_position_behind(head))
-		if float(chat["time"]) >= 3.2:
+		if float(chat["time"]) >= maxf(BANTER_SHOWS, float(chat["lasts"]) + 0.5):
 			speaker.talking = false
 			speaker.set_gesture("")
 			chat["time"] = 0.0
 			chat["index"] = int(chat["index"]) + 1
-			var finished_round: bool = int(chat["index"]) % lines.size() == 0
-			chat["wait"] = 7.0 if finished_round else 0.5
+			chat["wait"] = 0.5
 			hud.set_bubble(pair[0] + pair[1], "", Vector2.ZERO, false)
+			if int(chat["index"]) >= lines.size():
+				# Said is said: nobody goes round and round their own jokes.
+				profile.set_flag(_banter_flag(pair))
 
 
-## How loud a background murmur is (dB) for a speaker this far from the
-## player, or NAN when it is too far away to be heard at all.
+static func _banter_flag(pair: Array) -> String:
+	return "overheard_%s_%s" % [pair[0], pair[1]]
+
+
+## Says one line of the chatter from its recording. Returns how long it
+## takes; a line with no recording yet is only shown.
+func _say_banter(voice: RecordedVoice, who: String, text: String) -> float:
+	voice.halt()
+	var parts := VoiceBank.find(who, text) if Speech.allowed() and Voice.enabled else []
+	if parts.is_empty():
+		return BANTER_SHOWS - 1.0
+	var lasts := 0.0
+	for part: Dictionary in parts:
+		lasts += float(part["length"])
+	voice.play_parts(parts, 1.0)
+	return lasts
+
+
+## How loud the chatter is (dB) for a speaker this far from the player:
+## SILENT when they are too far away to be heard at all.
 static func banter_volume(distance: float, in_conversation: bool = false) -> float:
 	if distance > BANTER_FAR:
-		return NAN
+		return BANTER_SILENT
 	var weight := clampf((distance - BANTER_NEAR) / (BANTER_FAR - BANTER_NEAR), 0.0, 1.0)
 	var level := lerpf(BANTER_LOUDEST, BANTER_FAINTEST, weight)
 	return level + (BANTER_IN_CONVERSATION if in_conversation else 0.0)
@@ -940,6 +965,7 @@ func _player_distance(rig: AvatarRig) -> float:
 
 
 func _quiet_banter(chat: Dictionary, a: AvatarRig, b: AvatarRig) -> void:
+	(chat["voice"] as RecordedVoice).halt()
 	if float(chat["time"]) > 0.0:
 		chat["time"] = 0.0
 		for rig: AvatarRig in [a, b]:
@@ -951,14 +977,6 @@ func _quiet_banter(chat: Dictionary, a: AvatarRig, b: AvatarRig) -> void:
 	hud.set_bubble(pair[0] + pair[1], "", Vector2.ZERO, false)
 
 
-static func _vowels(text: String) -> String:
-	var found := ""
-	for letter in text.to_lower():
-		if letter in "aeiou":
-			found += letter
-	return found
-
-
 ## The pair chatting now and the line on show, for tests: [speaker, text] or [].
 func banter_line(index: int = 0) -> Array:
 	if index >= _banter.size():
@@ -967,7 +985,7 @@ func banter_line(index: int = 0) -> Array:
 	if float(chat["time"]) <= 0.0:
 		return []
 	var lines: Array = chat["lines"]
-	var line: Array = lines[int(chat["index"]) % lines.size()]
+	var line: Array = lines[int(chat["index"])]
 	return [line[0], line[1]]
 
 

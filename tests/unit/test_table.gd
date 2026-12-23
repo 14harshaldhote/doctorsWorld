@@ -16,7 +16,7 @@ func _ward(day: int = 5) -> Ward:
 	WardTalk.hold = true
 	var ward := add_node(Ward.new(doctor)) as Ward
 	ward.set_process(false)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]),
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]),
 		AutoPlayer.new())
 	return ward
 
@@ -34,6 +34,13 @@ func cleanup() -> void:
 
 func _step(ward: Ward, seconds: float) -> void:
 	for frame in int(seconds * 20.0):
+		ward.update(0.05)
+
+
+## The same with a phone in somebody's hand: there is a new picture every time.
+func _see(ward: Ward, phone: FakeTableLink, seconds: float) -> void:
+	for frame in int(seconds * 20.0):
+		phone.take(false)
 		ward.update(0.05)
 
 
@@ -72,7 +79,7 @@ func test_the_doctor_walks_where_the_model_is_tapped() -> void:
 	ward.tabletop.toggle()
 	_step(ward, 1.5)
 	var goal := Vector3(-3.0, 0.0, 1.2)
-	ward.tap(ward.camera.unproject_position(goal))
+	ward.tap(ward.camera.unproject_position(ward.tabletop.ring.seen(goal)))
 	_step(ward, 9.0)
 	expect(Vector2(ward.player.position.x - goal.x, ward.player.position.z - goal.z).length() < 0.4,
 		"the doctor is where the model was tapped (%s)" % ward.player.position)
@@ -93,19 +100,40 @@ func test_the_hospital_waits_for_a_table() -> void:
 	var ward := made[0] as Ward
 	var phone := made[1] as FakeTableLink
 	phone.sees_table = false
+	phone.flat = Rect2()
+	var minutes := ward.profile.minutes
 	ward.tabletop.toggle()
 	expect(phone.asked == 1 and phone.wants_table, "the phone is asked to look for a table")
+	var view := ward.tabletop.view
+	phone.said = "asking"
+	_step(ward, 5.0)
+	expect(not view.came and view.blend == 0.0 and ward.hud.visible, "the usual ward stays until there is a picture")
+	phone.said = "seeing"
 	phone.hold_at(Vector3(0, 0.4, 0.6), Vector3.ZERO, false)
-	var minutes := ward.profile.minutes
-	_step(ward, 6.0)
+	_step(ward, 0.2)
+	expect(view.came and view.showing and ward.tabletop.waits(), "then it is on their side of the glass")
+	expect(not ward.tabletop.bar.here.visible, "with nothing to press")
 	expect_equal(ward.profile.minutes, minutes, "no time passes in the hospital")
+	_see(ward, phone, 6.0)
+	expect(not view.placed, "it is never left standing in the air")
+	phone.sees_table = true
+	phone.flat = FakeTableLink.TABLE
+	_see(ward, phone, TableView.SETTLES + 0.6)
+	expect(view.placed and ward.hud.quiet, "and puts itself down once there is a table")
+	phone.sees_table = false
+	phone.flat = Rect2()
+	view.lift()
+	phone.take(false)
+	minutes = ward.profile.minutes
+	_see(ward, phone, 6.0)
+	expect_equal(ward.profile.minutes, minutes, "whoever moves it has all the time in the world")
 	expect(ward.tabletop.waits() and not ward.hud.visible)
-	expect_equal(ward.tabletop.view.hint(), "looking")
-	ward.tap(Vector2(400, 300))
-	expect(ward.tabletop.waits(), "nothing to put it on yet")
-	_step(ward, 8.0)
+	expect(ward.tabletop.view.showing and ward.tabletop.bar.here.visible, "but it is there to be seen")
+	expect_equal(ward.tabletop.view.hint(), "guessed")
+	_see(ward, phone, 8.0)
 	expect_equal(ward.tabletop.view.hint(), "slow")
 	phone.sees_table = true
+	phone.flat = FakeTableLink.TABLE
 	phone.take(false)
 	_step(ward, 0.1)
 	expect_equal(ward.tabletop.view.hint(), "found")
@@ -116,6 +144,105 @@ func test_the_hospital_waits_for_a_table() -> void:
 	expect(ward.tabletop.bar.move.visible)
 	ward.tabletop.view.lift()
 	expect(ward.tabletop.waits() and phone.wants_table, "picked up again")
+	# No table anywhere, and the phone held level at a wall.
+	phone.sees_table = false
+	phone.flat = Rect2()
+	phone.sure = false
+	phone.hold_at(Vector3(0, 1.1, 0), Vector3(1, 1.1, 0), false)
+	_step(ward, 0.5)
+	var middle := ward.camera.unproject_position(Vector3(1, 1, 0))
+	expect(not ward.camera.is_position_behind(Vector3(1, 1, 0)) and ward.get_viewport().get_visible_rect().has_point(middle),
+		"Ward 4 hangs in front of them: %s" % middle)
+	ward.tabletop.bar.here.pressed.emit()
+	expect(not ward.tabletop.waits(), "and that will do")
+	_step(ward, 2.0)
+	expect(ward.hud.visible)
+
+
+## On a real table there is no box: no walls, no floor, no wooden base, only
+## people, beds and what stands between them.
+func test_only_the_ward_and_no_box_on_a_real_table() -> void:
+	var made := _phone()
+	var ward := made[0] as Ward
+	var phone := made[1] as FakeTableLink
+	ward.tabletop.toggle()
+	phone.hold_at(Vector3(0, 0.5, 0.7), Vector3(0.05, 0, 0.02), false)
+	_see(ward, phone, 3.0)
+	var view := ward.tabletop.view
+	expect(view.placed and not ward.camera.get_cull_mask_value(TableView.SHELL), "the room itself isn't drawn")
+	var shell := 0
+	for child in ward.get_children():
+		if child is MeshInstance3D and (child as MeshInstance3D).is_visible_in_tree():
+			shell += 1
+			expect_equal((child as MeshInstance3D).layers, 1 << (TableView.SHELL - 1), "%s is part of the room" % child.name)
+	expect(shell > 0)
+	for part: String in ["Bed1", "Bed6", "Desk"]:
+		var meshes := ward.get_node(part).find_children("*", "MeshInstance3D", true, false)
+		expect(meshes.any(func(mesh: MeshInstance3D) -> bool: return mesh.layers & 1 == 1 and mesh.is_visible_in_tree()),
+			"%s stands on the table" % part)
+	expect(view.walls().is_empty())
+	# It fills the table without hanging over its edge.
+	var base := view.footprint.size / TableView.SCALE * view.size
+	expect(base.x <= FakeTableLink.TABLE.size.x and base.y <= FakeTableLink.TABLE.size.y, str(base))
+	expect(base.x > 0.5, "and is big enough to see: %.2f m" % base.x)
+	# The walls are back with the usual view.
+	ward.tabletop.toggle()
+	_step(ward, 1.0)
+	expect(ward.camera.get_cull_mask_value(TableView.SHELL))
+
+
+## A pocket table: the ward shrinks until nobody's bed hangs over the edge.
+func test_a_small_table_gets_a_small_ward() -> void:
+	var made := _phone()
+	var ward := made[0] as Ward
+	var phone := made[1] as FakeTableLink
+	phone.flat = Rect2(-0.25, -0.2, 0.5, 0.4)
+	ward.tabletop.toggle()
+	phone.hold_at(Vector3(0, 0.5, 0.6), Vector3.ZERO, false)
+	_see(ward, phone, 3.0)
+	var base := ward.tabletop.view.footprint.size / TableView.SCALE * ward.tabletop.view.size
+	expect(ward.tabletop.view.placed and base.x <= 0.5 and base.y <= 0.4, str(base))
+
+
+## Whole, right down to its near corners, which look wider than its middle.
+func test_the_whole_ward_is_in_the_picture() -> void:
+	for eye: Vector3 in [Vector3(0, 0.42, 0.5), Vector3(0, 0.3, 0.35), Vector3(0, 0.75, 0.9)]:
+		var made := _phone()
+		var ward := made[0] as Ward
+		var phone := made[1] as FakeTableLink
+		phone.flat = Rect2(-1.2, -0.8, 2.4, 1.6)
+		ward.tabletop.toggle()
+		phone.hold_at(eye, Vector3.ZERO, false)
+		_see(ward, phone, 4.0)
+		var view := ward.tabletop.view
+		expect(view.placed, "it stands on the table")
+		var base := view.footprint
+		var seat := view.phone_seat()
+		seat = Transform3D(Basis.IDENTITY, seat.origin).looking_at(view.room_at + Vector3(base.get_center().x, 0, base.get_center().y))
+		var most := 0.0
+		for corner: Vector2 in [base.position, base.end, Vector2(base.position.x, base.end.y), Vector2(base.end.x, base.position.y)]:
+			var at := seat.affine_inverse() * (view.room_at + Vector3(corner.x, 0, corner.y))
+			most = maxf(most, absf(at.x) * float(phone.lens[0]) / -at.z)
+		expect_between(most, 0.6, 0.95, "its corners, as shares of the picture")
+		ward.free()
+
+
+## After a call the phone may be in another room. The ward comes along.
+func test_back_from_a_call_the_ward_comes_along() -> void:
+	var made := _phone()
+	var ward := made[0] as Ward
+	var phone := made[1] as FakeTableLink
+	ward.tabletop.toggle()
+	phone.hold_at(Vector3(0, 0.5, 0.7), Vector3.ZERO, false)
+	_see(ward, phone, 3.0)
+	var view := ward.tabletop.view
+	expect(view.placed)
+	phone.sees_table = false
+	phone.hold_at(Vector3(5, 1.2, 5), Vector3(5, 1.1, 0), false)
+	view.notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	expect(phone.starts_afresh == 1 and not view.placed, "the phone forgets the old room")
+	_see(ward, phone, 1.0)
+	expect(view.showing and view.anchor.distance_to(phone.at.origin) < TableView.TOO_FAR, "and it stands before them: %s" % view.anchor)
 
 
 ## The model stays put on the real table: a point on its base is drawn over
@@ -135,10 +262,10 @@ func test_the_model_stands_still_on_the_table() -> void:
 	for eye: Vector3 in [Vector3(-0.4, 0.3, 0.5), Vector3(0.6, 0.5, 0.1), Vector3(0.1, 0.35, -0.6)]:
 		phone.hold_at(eye, Vector3(0.05, 0.02, 0.0), false)
 		_step(ward, 0.1)
-		# The base's front right corner, in the ward and on the table.
-		var base := TableView.BASES["ward"] as Rect2
-		var corner := Vector3(base.end.x, -0.1 - TableView.BASE_HIGH, base.end.y)
-		var out := Vector3(base.size.x / 2.0, 0, base.size.y / 2.0) / TableView.SCALE
+		# The front right corner of its floor, in the ward and on the table.
+		var base := view.footprint
+		var corner := Vector3(base.end.x, 0.0, base.end.y)
+		var out := Vector3(base.size.x / 2.0, 0, base.size.y / 2.0) / TableView.SCALE * view.size
 		var on_table := view.anchor + Basis(Vector3.UP, view.turn) * out
 		var seen := ward.camera.unproject_position(corner)
 		var local := phone.at.affine_inverse() * on_table
@@ -147,8 +274,8 @@ func test_the_model_stands_still_on_the_table() -> void:
 			(1.0 - (local.y / -local.z * phone.lens[1] - phone.shift.y)) / 2.0 * size.y)
 		expect(seen.distance_to(expected) < 2.0, "from %s the corner is drawn at %s, the table has it at %s" % [eye, seen, expected])
 	# And a tap on it goes where it looks like it goes.
-	var goal := Vector3(-3.0, 0.0, 1.2)
-	ward.tap(ward.camera.unproject_position(goal))
+	var goal := Vector3(0.6, 0.0, 2.7)
+	ward.tap(ward.camera.unproject_position(ward.tabletop.ring.seen(goal)))
 	_step(ward, 9.0)
 	expect(Vector2(ward.player.position.x - goal.x, ward.player.position.z - goal.z).length() < 0.6,
 		"the doctor walked to %s" % ward.player.position)
@@ -175,7 +302,7 @@ func test_a_slow_phone_gets_smaller_pictures() -> void:
 	var phone := made[1] as FakeTableLink
 	ward.tabletop.toggle()
 	phone.hold_at(Vector3(0, 0.5, 0.7), Vector3.ZERO, false)
-	for frame in TableView.SLOW_FOR + 5:
+	for frame in CameraPace.SLOW_FOR + 5:
 		ward.update(0.05)
 	expect_equal(phone.asked, 2)
 
@@ -215,10 +342,119 @@ func test_drags_turn_and_pinches_size() -> void:
 	var wheel := InputEventMouseButton.new()
 	wheel.button_index = MOUSE_BUTTON_WHEEL_UP
 	wheel.pressed = true
-	for click in 40:
+	for click in 80:
 		ward._unhandled_input(wheel)
 	expect_equal(view.near, TableView.NEAREST)
-	expect_equal(view.size, TableView.LARGEST)
+	expect_equal(view.size, TableView.HUGE, "as large as life, if they like")
+
+
+func _touch(ward: Ward, finger: int, at: Vector2, down: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = finger
+	event.position = at
+	event.pressed = down
+	ward._unhandled_input(event)
+
+
+func _slide(ward: Ward, finger: int, at: Vector2) -> void:
+	var event := InputEventScreenDrag.new()
+	event.index = finger
+	event.position = at
+	ward._unhandled_input(event)
+
+
+## Like a line in Apple's Measure: once it is down they walk round it, look at
+## other tables and lean in, and it stays where it is, as large as it is,
+## facing the way it faces.
+func test_what_is_down_stays_down() -> void:
+	var made := _phone()
+	var ward := made[0] as Ward
+	var phone := made[1] as FakeTableLink
+	phone.flat = Rect2(-0.5, -0.35, 1.0, 0.7)
+	ward.tabletop.toggle()
+	phone.hold_at(Vector3(0, 0.5, 0.6), Vector3.ZERO, false)
+	_see(ward, phone, 3.0)
+	var view := ward.tabletop.view
+	expect(view.placed)
+	var was := [view.anchor, view.turn, view.size, view.middle]
+	# The phone finds out that the table is larger, and that there is another.
+	phone.flat = Rect2(-0.9, -0.7, 1.8, 1.4)
+	for step in 24:
+		var angle := step * TAU / 24.0
+		phone.hold_at(Vector3(sin(angle) * 1.6, 0.8, cos(angle) * 1.6), Vector3.ZERO, false)
+		_see(ward, phone, 0.4)
+	phone.ground.append([Rect2(3.0, -1.0, 2.0, 2.0), 0.0])
+	phone.hold_at(Vector3(3.5, 0.5, 0.8), Vector3(4.0, 0.0, 0.0), false)
+	_see(ward, phone, 10.0)
+	phone.hold_at(Vector3(0.1, 0.2, 0.25), Vector3.ZERO, false)
+	_see(ward, phone, 3.0)
+	expect(view.placed and view.anchor.distance_to(was[0]) < 0.01, "%s, then %s" % [was[0], view.anchor])
+	expect_equal(view.turn, was[1])
+	expect_equal(view.size, was[2])
+	expect_equal(view.middle, was[3])
+
+
+## The bits of table under two fingers stay under them.
+func test_two_fingers_hold_the_table() -> void:
+	var made := _phone()
+	var ward := made[0] as Ward
+	var phone := made[1] as FakeTableLink
+	phone.screen = ward.get_viewport().get_visible_rect().size
+	phone.flat = Rect2(-1.2, -0.8, 2.4, 1.6)
+	ward.tabletop.toggle()
+	phone.hold_at(Vector3(0, 0.5, 0.6), Vector3.ZERO, false)
+	_see(ward, phone, 3.0)
+	var view := ward.tabletop.view
+	var size := view.size
+	var middle := phone.screen / 2.0
+	var from: Array[Vector2] = [middle + Vector2(-120, 30), middle + Vector2(120, -10)]
+	var to: Array[Vector2] = [middle + Vector2(-260, 90), middle + Vector2(270, -70)]
+	var places: Array[Variant] = [LabStation.ray_to_height(ward.camera, from[0], 0.0), LabStation.ray_to_height(ward.camera, from[1], 0.0)]
+	for finger in 2:
+		_touch(ward, finger, from[finger], true)
+	for step in 20:
+		for finger in 2:
+			_slide(ward, finger, from[finger].lerp(to[finger], (step + 1) / 20.0))
+	for finger in 2:
+		_touch(ward, finger, to[finger], false)
+	_see(ward, phone, 0.2)
+	expect(view.size > size * 1.6, "larger: %.2f, then %.2f" % [size, view.size])
+	for finger in 2:
+		var now := ward.camera.unproject_position(places[finger])
+		expect(now.distance_to(to[finger]) < 4.0, "under finger %d: %s, the finger is at %s" % [finger, now, to[finger]])
+	expect(ward.mode == "walk" and not ward.is_walking("you"), "and it was no tap")
+
+
+## In one picture everybody is about twice as large as in a row, and nobody
+## in the ward has moved for it.
+func test_the_beds_gather_round_the_desk() -> void:
+	var made := _phone()
+	var ward := made[0] as Ward
+	var phone := made[1] as FakeTableLink
+	phone.flat = Rect2(-1.2, -0.8, 2.4, 1.6)
+	var homes := {}
+	for index in 6:
+		homes["bed%d" % (index + 1)] = ward.bed("bed%d" % (index + 1)).transform
+	ward.tabletop.toggle()
+	phone.hold_at(Vector3(0, 0.5, 0.6), Vector3.ZERO, false)
+	_see(ward, phone, 3.0)
+	var ring := ward.tabletop.ring
+	expect(ring.bounds.size.x < (TableView.BASES["ward"] as Rect2).size.x * 0.5, "half as wide: %s" % ring.bounds)
+	ring.gather()
+	var spots: Array[Vector3] = []
+	for id: String in homes:
+		spots.append(ward.bed(id).position)
+		expect(spots[-1].distance_to(ring.seen((homes[id] as Transform3D).origin)) < 0.02, "a tag finds %s" % id)
+	for index in 5:
+		expect(spots[index].distance_to(spots[index + 1]) > 1.6, "room between two beds")
+	ring.scatter()
+	for id: String in homes:
+		expect_equal(ward.bed(id).transform, homes[id], "%s never moved" % id)
+	for at: Vector3 in [Vector3(0.6, 0, 2.7), Vector3(-0.4, 0, -1.4), Vector3(3.2, 0, 0.6)]:
+		expect(ring.seen(ring.meant(ring.seen(at))).distance_to(ring.seen(at)) < 0.1, "a tap goes where it points: %s" % at)
+	ward.tabletop.toggle()
+	_step(ward, 1.5)
+	expect_equal(ring.share, 0.0)
 
 
 func test_leaning_in_overhears_a_thought_once() -> void:
@@ -339,3 +575,33 @@ func test_a_faint_ends_in_the_doctors_own_eyes() -> void:
 	ward.tabletop.cut()
 	expect_equal(ward.tabletop.view.blend, 0.0)
 	expect(not ward.tabletop.view.visible)
+
+
+## Casualty too: its cubicles round the triage desk, on the same spot of the
+## table, and everybody where they belong.
+func test_casualty_gathers_round_its_desk() -> void:
+	var made := _phone()
+	var ward := made[0] as Ward
+	var phone := made[1] as FakeTableLink
+	phone.flat = Rect2(-1.2, -0.8, 2.4, 1.6)
+	ward.tabletop.toggle()
+	phone.hold_at(Vector3(0, 0.5, 0.6), Vector3.ZERO, false)
+	_see(ward, phone, 3.0)
+	var view := ward.tabletop.view
+	var ring := ward.tabletop.ring
+	var spot := view.anchor
+	ward.enter_casualty()
+	_see(ward, phone, 3.0)
+	expect_equal(ring.share, 1.0)
+	expect(view.placed and view.anchor.distance_to(spot) < 0.001, "on the same spot")
+	expect(ring.bounds.size.x < 10.5, "%s" % ring.bounds)
+	var nurse := ward.casualty.nurse
+	var home := nurse.position
+	var trolley := ward.casualty.trolleys[0].transform
+	ring.gather()
+	expect(nurse.position.distance_to(WardTable.CASUALTY_DESK + (home - CasualtyRoom.DESK)) < 0.1, "the nurse goes with her desk: %s" % nurse.position)
+	expect(absf(ward.player.position.y - Ward.CASUALTY_AT.y) < 0.1, "on casualty's floor")
+	expect(view.footprint.has_point(Vector2(ward.player.position.x, ward.player.position.z)), "and on the table: %s" % ward.player.position)
+	ring.scatter()
+	expect_equal(nurse.position, home)
+	expect_equal(ward.casualty.trolleys[0].transform, trolley)

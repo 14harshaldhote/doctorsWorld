@@ -14,7 +14,7 @@ If your device is backed up (to iCloud or to a computer), the save goes with the
 
 ## Voices, microphone and camera
 
-Every voice you hear was recorded for the game and comes inside it. If a line has no recording, your device's own built-in voice may read it aloud, on the device. The game never uses the microphone, your contacts, your photos or your location.
+Every voice you hear was recorded for the game and comes inside it. A line that has no recording is only shown. The game never uses the microphone, your contacts, your photos or your location.
 
 The camera is used for three things, and only when you ask for them: putting Ward 4 on your own table, standing the operating theatre on your own floor, and bringing a patient's bed there. Your device asks you first. If you say no, the ward stands on a drawn desk, and the theatre and the beds bring their own walls instead.
 

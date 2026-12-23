@@ -109,7 +109,7 @@ func _process(delta: float) -> bool:
 		"start":
 			if _clock < 0.5:
 				return false
-			_ward.play_until(func() -> bool: return _ward.mode == "walk", Ward.pick_tones(CAREFUL))
+			Autoplay.until(_ward, func() -> bool: return _ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 			var rains := _rains()
 			_expect(rains != null, "it rains on Day 15")
 			if rains == null:

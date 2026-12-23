@@ -2,17 +2,27 @@
 	"about": "The operating theatre in first person (1.35.0, game/world/inside_theatre.gd). hints, tags and safety (what the player is told about their own room, RoomCard and RoomGuard): shown on the screen, never spoken. safety.where asks where they are, and what safety.outside has is said instead of the rest when they are outdoors. The lists under lines are said by the team when the doctor does what each is named after: badge (reaches for a tool above their rank), nod (asks the lead for it), far (reaches from too far away), outside (stands in the open air), wander (walks off), close (face in the wound), and stare_* (looks at somebody, or at the monitor, for too long). Each line is said once in a career; when a list runs out the team keeps its thoughts to itself.",
 	"hints": {
 		"asking": "Your phone wants to ask you something first.",
-		"looking": "Point the phone at the floor and move it slowly. Two clear steps of floor is plenty.",
-		"slow": "No floor yet. More light helps. So does moving the laundry.",
+		"looking": "One moment. Your phone is finding its feet.",
+		"guessed": "Here they are. Tilt the phone down to your desk, your bed or the floor, and they land on it. Or just start here.",
+		"slow": "Still no floor. It's usually under you. Tilt the phone down, two steps ahead, and move it slowly. Or just start here.",
+		"shrunk": "Tight in here, so they've come small. Point me at the clearest flat bit you've got.",
+		"placed_small": "They stay right there now. Lean in to work. Two fingers make them bigger or smaller, and move them.",
 		"raised": "That's a table. The patient already has one. Try the floor.",
 		"far": "Nearer. Point at the floor two steps in front of you, the bit you cleared.",
-		"measuring": "Move the phone slowly over the floor. Amber hasn't been looked at yet.",
+		"measuring": "Point at a clear bit of floor and they come along. Amber hasn't been looked at yet. Or just start here.",
 		"crowded": "Something of yours stands there. Show me a clearer bit of floor.",
 		"dropped": "That one's on the floor now. You've been handed a clean one.",
 		"walk": "These are your own legs, doctor. It's two steps.",
 		"found": "That'll do for a theatre. Tap to put the table there.",
+		"look_up": "They're as tall as you are. Lift the phone and meet them.",
 		"placed": "Now walk. Lean in, turn round, look at people. The sofa is still real, so mind your knees.",
-		"lost": "Lost the floor. Look down slowly. The patient isn't going anywhere.",
+		"placed_here": "The phone is your eyes. Tilt it down for the patient. Tap a sign and it comes to you, so stay where you are.",
+		"desk": "Look down at your desk. They'd like to land.",
+		"desk_slow": "I can't make out your desk yet. A shiny or empty one is hard to see: a light on, or a newspaper on it, and move the phone slowly.",
+		"placed_desk": "Bring the phone close to the patient to work, or to a face to see what they think of you. Two fingers make it all bigger or smaller.",
+		"lean": "Bring the phone closer. They're small, not shy.",
+		"covered": "It's gone dark in there. Is that your finger on the camera?",
+		"lost": "Lost my place. Look down slowly. The patient isn't going anywhere.",
 		"drawn": "Drag to look round. The round pad walks. Or tap a sign and you'll go there.",
 		"drawn_keys": "Drag to look round, W A S D to walk. Or click a sign and you'll go there.",
 		"denied": "No camera, no problem. We've lent you a theatre. It's cleaner than your room anyway.",
@@ -26,6 +36,7 @@
 			"hints": {
 				"found": "That'll do for a bed. Tap to put it there.",
 				"placed": "Now walk. A tap goes on with the talk. The sofa is still real, so mind your knees.",
+				"placed_desk": "A ward bed, on your desk. Lean in to look, tap to go on with the talk. Keep your tea on the other side.",
 				"drawn": "Drag to look round. The round pad walks. A tap goes on with the talk.",
 				"drawn_keys": "Drag to look round, W A S D to walk. A click goes on with the talk.",
 				"denied": "No camera, no problem. The ward comes with its own walls."
@@ -37,7 +48,7 @@
 			"tight": {
 				"lines": [
 					"I can see furniture wherever a bed would go. A patient takes about two metres by one, plus you.",
-					"Move something, try another room, or stay in your chair and I'll bring the ward."
+					"Move something, try another room, or sit at a table and I'll bring a small one."
 				]
 			},
 			"outside": {
@@ -45,13 +56,13 @@
 					"title": "No room for a bed here",
 					"lines": [
 						"Something stands wherever a bed would go, or the ground drops. A patient takes about two metres by one, plus you.",
-						"Try a clearer spot, or sit down somewhere and I'll bring the ward."
+						"Try a clearer spot, or sit at a table and I'll bring a small one."
 					]
 				},
 				"uneven": {
 					"lines": [
 						"I can see the ground at two different heights here. The bed has wheels, and so does bad luck.",
-						"Paving or bare, level ground works best. Or sit down somewhere and I'll bring the ward."
+						"Paving or bare, level ground works best. Or sit at a table and I'll bring a small one."
 					]
 				},
 				"hints": {
@@ -80,25 +91,21 @@
 		},
 		"at_bedside": {
 			"where": {
-				"title": "Where are you?",
+				"title": "Your room is real",
 				"lines": [
-					"Inside or outside? Your phone can't tell. To a camera, a tube light and the sun are close relatives.",
-					"In a car, a bus or a train, stay seated. The hospital can't tell your steps from the driver's."
+					"Clear two steps of floor each way. Wires, toys, pets, small cousins. Not near stairs, a balcony, water or a road.",
+					"Lights on, and walk slowly. Nothing in here will ever need you to hurry.",
+					"In a car, a bus or a train, it's No camera. If you're under 13, keep a grown-up in the room. They can play the worried relative."
 				],
-				"inside": "Inside",
-				"outside": "Outside"
+				"inside": "The floor is clear",
+				"sitting": "I'm sitting down",
+				"outside": "I'm outdoors"
 			},
-			"lines": [
-				"Clear two steps of floor each way. Wires, toys, pets, small cousins.",
-				"Not near stairs, a balcony, water or a road. Lights on.",
-				"Walk slowly, and look where you're going. Nothing in here will ever need you to hurry.",
-				"If you're under 13, keep a grown-up in the room. They can play the worried relative."
-			],
 			"tight": {
 				"title": "No room for a bed here",
 				"lines": [
 					"I can see furniture wherever a bed would go. A patient takes about two metres by one, plus you.",
-					"Move something, try another room, or stay in your chair and I'll bring a cubicle."
+					"Move something, try another room, or sit at a table and I'll bring a small one."
 				],
 				"again": "Look again",
 				"anyway": "There is room"
@@ -107,6 +114,7 @@
 				"raised": "That's a table. The patient was hoping for a bed. Try the floor.",
 				"found": "That'll do for a bed. Tap to put it there.",
 				"placed": "Now walk. Talk at the head, lean over to listen, tests are on the trolley. The sofa is still real, so mind your knees.",
+				"placed_desk": "Casualty, on your desk. Tap a sign to talk or test, and bring the phone down to the chest to listen.",
 				"drawn": "Drag to look round. The round pad walks. Tap a sign, the patient or anything on the trolley.",
 				"drawn_keys": "Drag to look round, W A S D to walk. Click a sign, the patient or anything on the trolley.",
 				"denied": "No camera, no problem. The cubicle comes with its own walls."
@@ -140,7 +148,7 @@
 					"title": "No room for a camp here",
 					"lines": [
 						"Something stands wherever a bed would go, or the ground drops. A patient takes about two metres by one, plus you.",
-						"Try a clearer spot, or sit down somewhere and I'll bring a cubicle."
+						"Try a clearer spot, or sit at a table and I'll bring a small one."
 					],
 					"again": "Look again",
 					"anyway": "There is room"
@@ -149,7 +157,7 @@
 					"title": "This isn't flat",
 					"lines": [
 						"I can see the ground at two different heights here. The bed has wheels, and so does bad luck.",
-						"Paving or bare, level ground works best. Or sit down somewhere and I'll bring a cubicle."
+						"Paving or bare, level ground works best. Or sit at a table and I'll bring a small one."
 					],
 					"again": "Look again",
 					"anyway": "It is flat"
@@ -180,13 +188,15 @@
 			}
 		},
 		"where": {
-			"title": "Where are you?",
+			"title": "Your room is real",
 			"lines": [
-				"Inside or outside? Your phone can't tell. To a camera, a tube light and the sun are close relatives.",
-				"In a car, a bus or a train, stay seated. The theatre can't tell your steps from the driver's."
+				"Clear two steps of floor each way. Wires, toys, pets, small cousins. Not near stairs, a balcony, water or a road.",
+				"Lights on, and walk slowly. Nothing in here will ever need you to hurry.",
+				"In a car, a bus or a train, it's No camera. If you're under 13, keep a grown-up in the room. They can hold the retractor."
 			],
-			"inside": "Inside",
-			"outside": "Outside"
+			"inside": "The floor is clear",
+			"sitting": "I'm sitting down",
+			"outside": "I'm outdoors"
 		},
 		"outside": {
 			"title": "The world is real too",
@@ -198,11 +208,11 @@
 			],
 			"clear": "It's flat and clear",
 			"hints": {
-				"looking": "Point the phone at the ground and move it slowly. Two clear steps of flat ground is plenty.",
-				"slow": "No ground yet. Paving works best. Grass keeps its secrets.",
+				"guessed": "Here they are. Tilt the phone down to the ground or a bench, and they land on it. Or just start here.",
+				"slow": "Still no ground. Tilt the phone down, two steps ahead. Paving works best, grass keeps its secrets. Or just start here.",
 				"raised": "That's a bench, or thinks it is. Try the ground.",
 				"far": "Nearer. Point at the ground two steps in front of you, the bit you cleared.",
-				"measuring": "Move the phone slowly over the ground. Amber hasn't been looked at yet.",
+				"measuring": "Point at a clear, flat bit of ground and they come along. Amber hasn't been looked at yet. Or just start here.",
 				"crowded": "Something's in the way there, or the ground drops. Show me a clearer bit.",
 				"uneven": "It isn't flat there, and the patient would roll. Try paving, or bare level ground.",
 				"dropped": "That one's on the ground now. You've been handed a clean one.",
@@ -213,16 +223,7 @@
 				"title": "No room for a table here",
 				"lines": [
 					"Something stands wherever a bed would go, or the ground drops. A patient takes about two metres by one, plus you.",
-					"Try a clearer spot, or sit down somewhere and I'll bring a theatre."
-				],
-				"again": "Look again",
-				"anyway": "There is room"
-			},
-			"unseen": {
-				"title": "I can't see enough ground",
-				"lines": [
-					"Move the phone slowly from side to side. Wet ground and bright white ground are hard for a phone.",
-					"It can't see glass, wires or an open drain at all. You can, so only say there's room if there is."
+					"Try a clearer spot, or sit at a table and I'll bring a small one."
 				],
 				"again": "Look again",
 				"anyway": "There is room"
@@ -231,13 +232,14 @@
 				"title": "This isn't flat",
 				"lines": [
 					"I can see the ground at two different heights here. The table would slide about, and so might you.",
-					"Paving or bare, level ground works best. Or sit down somewhere and I'll bring a theatre."
+					"Paving or bare, level ground works best. Or sit at a table and I'll bring a small one."
 				],
 				"again": "Look again",
 				"anyway": "It is flat"
 			},
 			"notes": {
 				"blind": "I haven't seen the ground there. Look down before you step.",
+				"made_way": "Moved it over. Something was already standing there.",
 				"edge": "The ground drops in front of you.",
 				"dark": "It's dark out here. Find a light before you take a step."
 			},
@@ -268,35 +270,17 @@
 				]
 			}
 		},
-		"title": "Your room is real",
-		"lines": [
-			"Clear two steps of floor each way. Wires, toys, pets, small cousins.",
-			"Not near stairs, a balcony, water or a road. Lights on.",
-			"Walk slowly, and look where you're going. Nothing in here will ever need you to hurry.",
-			"If you're under 13, keep a grown-up in the room. They can hold the retractor."
-		],
 		"tight": {
 			"title": "No room for a table here",
 			"lines": [
 				"I can see furniture wherever a bed would go. A patient takes about two metres by one, plus you.",
-				"Move something, try another room, or stay in your chair and I'll bring a theatre."
+				"Move something, try another room, or sit at a table and I'll bring a small one."
 			],
 			"again": "Look again",
 			"anyway": "There is room"
 		},
-		"unseen": {
-			"title": "I can't see enough floor",
-			"lines": [
-				"More light helps, and moving the phone slowly from side to side. Plain shiny floors are hard for a phone.",
-				"A phone can't see glass or a plain white wall at all. You can, so only say there's room if there is."
-			],
-			"again": "Look again",
-			"anyway": "There is room"
-		},
-		"clear": "The floor is clear",
-		"seated": "I'll stay seated",
+		"seated": "Put it on my desk",
 		"drawn": "No camera",
-		"seated_hint": "Stay in your chair. Turn the phone to look round, lean in, tap a sign to walk.",
 		"carry_on": "Carry on",
 		"notes": {
 			"back": "You're walking backwards. Turn round and look first.",
@@ -310,10 +294,12 @@
 			"cat": "There's a cat in your theatre. It hasn't scrubbed, and it doesn't plan to.",
 			"dog": "There's a dog in your theatre. Very good boy, not very sterile. Mind your step.",
 			"blind": "I haven't seen the floor there. Look down before you step.",
+			"made_way": "Moved it over. Something of yours was already standing there.",
 			"dark": "It's dark in there. Put a light on before you take a step."
 		},
 		"picture": "It's only a picture",
 		"move": "Somewhere quieter",
+		"bring": "Bring it here",
 		"stops": {
 			"edge": [
 				"The floor stops there",

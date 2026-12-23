@@ -34,7 +34,7 @@ func _ward(ate: bool = true) -> Ward:
 	var doctor := _doctor(15)
 	_night(doctor, 3.0, ate)
 	var ward := add_node(Ward.new(doctor)) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	if ward.monsoon != null:
 		ward.monsoon.slips = 1
 	return ward

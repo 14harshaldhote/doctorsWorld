@@ -32,9 +32,9 @@ func _past_evening(main: Main) -> void:
 	var evening := main.screen as Evening
 	expect(evening != null, "the evening comes first")
 	if evening != null:
-		evening.play_until(func() -> bool: return evening.phase == "menu" or main.screen != evening, 0, 0.7, 900.0)
+		Autoplay.until(evening, func() -> bool: return evening.phase == "menu" or main.screen != evening, 0, 0.7, 900.0)
 		evening.choose("bed")
-		evening.play_until(func() -> bool: return main.screen != evening, 0, 0.7, 60.0)
+		Autoplay.until(evening, func() -> bool: return main.screen != evening, 0, 0.7, 60.0)
 
 
 func _card(lab: SkillsLab) -> DrillCard:
@@ -81,9 +81,9 @@ func test_every_station_has_true_stories_and_day_two_shows_them() -> void:
 	profile.set_flag("lab_welcome")
 	var lab := add_node(SkillsLab.new(profile)) as SkillsLab
 	lab.settle_camera()
-	expect(lab.go_to_task("monitor"), "the monitor station opens")
+	expect(Autoplay.go_to_task(lab, "monitor"), "the monitor station opens")
 	expect_equal(lab.view.fact, TrainingFacts.fact("monitor", 0), "the first story waits on the score card")
-	expect(lab.play_task(), "it's played")
+	expect(Autoplay.play_task(lab), "it's played")
 	var shown := lab.view.find_child("FactText", true, false) as Label
 	expect(shown != null and shown.text.contains(TrainingFacts.fact("monitor", 0)), "and the score card tells it")
 	lab.view.retry_pressed.emit()
@@ -106,13 +106,13 @@ func test_finishing_a_day_opens_the_drill_with_a_story_and_free_xp() -> void:
 	var before := main.profile.total_xp
 	card.start_button.pressed.emit()
 	expect(lab.view != null and lab.view.task.id == lab.drill, "Start opens the station's task")
-	expect(lab.play_task(), "it's played")
+	expect(Autoplay.play_task(lab), "it's played")
 	var earned := main.profile.total_xp - before
 	expect(earned >= Drills.xp(main.profile.rank(), 0, false), "XP just for turning up (%d)" % earned)
 	expect(earned <= Drills.best_xp(main.profile.rank()), "no more than the most a drill gives")
 	expect(not main.profile.has_flag(Drills.FLAG), "the drill counts as done once scored")
 	lab.view.retry_pressed.emit()
-	lab.play_task()
+	Autoplay.play_task(lab)
 	expect_equal(main.profile.total_xp - before, earned, "trying again is practice, not more XP")
 	lab.view.done_pressed.emit()
 	expect(main.screen is Ward and main.profile.day == 4, "then Day 4 starts")
@@ -157,11 +157,11 @@ func test_closing_the_game_halfway_through_a_day_never_counts_anything_twice() -
 	main.profile.total_xp = 1500
 	main.show_hospital()
 	var ward := main.screen as Ward
-	var picker := Ward.pick_tones(["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "Calm", "Compromise",
+	var picker := Autoplay.pick_tones(["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "Calm", "Compromise",
 		"To Aarav", "Gentle", "Careful", "Stay", "Patient first", "Answer", "Light", "Ask him", "The facts", "Grateful"])
-	ward.play_until(func() -> bool: return main.profile.has_flag("promoted"), picker, AutoPlayer.new(), 1500.0)
+	Autoplay.until(ward, func() -> bool: return main.profile.has_flag("promoted"), picker, AutoPlayer.new(), 1500.0)
 	expect_equal(main.profile.rank(), Rank.JUNIOR_RESIDENT, "promoted at the review")
-	ward.play_until(func() -> bool: return ward.mode == "walk" or ward.mode == "end", picker, AutoPlayer.new(), 300.0)
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" or ward.mode == "end", picker, AutoPlayer.new(), 300.0)
 	# The game closes before the day's card: the review is saved, the day isn't over.
 	main.show_title()
 	main.profile = SaveStore.new(SAVE).load_or_start()["profile"]
@@ -171,7 +171,7 @@ func test_closing_the_game_halfway_through_a_day_never_counts_anything_twice() -
 	expect_equal(main.profile.rank(), Rank.INTERN, "starting Day 8 again goes back to that morning")
 	expect_equal(main.profile.total_xp, 1500, "with that morning's XP")
 	ward = main.screen as Ward
-	ward.play_until(func() -> bool: return main.screen != ward, picker, AutoPlayer.new(), 1500.0)
+	Autoplay.until(ward, func() -> bool: return main.screen != ward, picker, AutoPlayer.new(), 1500.0)
 	expect_equal(main.profile.rank(), Rank.JUNIOR_RESIDENT, "promoted once, not twice")
 	expect_equal(main.profile.day, 9)
 
@@ -206,7 +206,7 @@ func test_a_place_to_go_counts_from_a_tap_beside_it_or_walking_up_to_it() -> voi
 	for flag: String in ["op_rohit_done", "op_rohit_won"]:
 		doctor.set_flag(flag)
 	var ward := add_node(Ward.new(doctor)) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Ready"]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Ready"]))
 	expect_equal(ward._go_place(), "bed1", "Rohit's bed is first")
 	var bed := ward.bed("bed1").at(Vector3.ZERO)
 	var beside := ward.camera.unproject_position(bed + Vector3(0.6, 0, 0.4))
@@ -272,7 +272,7 @@ func test_history_drills_bring_new_practice_patients() -> void:
 	card.start_button.pressed.emit()
 	expect(lab.view is HistoryView, "Start opens a history")
 	expect_equal((lab.view.task as HistoryTask).case_id, Drills.HISTORY_CASES[0], "with the first practice patient")
-	expect(lab.play_task(), "it's played")
+	expect(Autoplay.play_task(lab), "it's played")
 	expect(main.profile.total_xp > before, "and pays")
 	lab.view.done_pressed.emit()
 	expect(main.screen is Ward and main.profile.day == 6, "then Day 6 starts")
@@ -280,11 +280,10 @@ func test_history_drills_bring_new_practice_patients() -> void:
 
 func test_the_trainer_reads_the_drill_card_aloud() -> void:
 	var FakeSpeech := load("res://tests/unit/fake_speech.gd")
-	var backend_before: SpeechBackend = Speech.backend
 	var settings_before := GameSettings.current
 	GameSettings.current = GameSettings.new()
-	var fake: SpeechBackend = FakeSpeech.new()
-	Speech.use_backend(fake)
+	var fake: RefCounted = FakeSpeech.new()
+	Speech.use_stand_in(fake)
 	VoiceBank.use({})
 	var profile := PlayerProfile.new()
 	profile.name = "Kiran Rao"
@@ -300,7 +299,7 @@ func test_the_trainer_reads_the_drill_card_aloud() -> void:
 	expect(fake.spoken.size() == 2 and str(fake.spoken[1]["text"]).contains("Liston"), "then the story (Day 8's, not Day 2's)")
 	card.skip_button.pressed.emit()
 	expect(not Speech.speaking(), "Skip stops the voice")
-	Speech.use_backend(backend_before)
+	Speech.use_stand_in(null)
 	VoiceBank.reset()
 	GameSettings.current = settings_before
 

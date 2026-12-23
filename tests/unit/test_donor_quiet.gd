@@ -222,7 +222,7 @@ func test_a_quiet_day_on_the_ward() -> void:
 	expect("quiet" in ids, "Day %d has its scene (%s)" % [day, ids])
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
-	expect(ward.play_until(func() -> bool: return finished[0], Ward.pick_tones([]), AutoPlayer.new(), 1800.0), "the day ends")
+	expect(Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones([]), AutoPlayer.new(), 1800.0), "the day ends")
 	expect(doctor.said.has(PlayerProfile.said_key("", str(opening["text"]))), "and %s was heard" % beat["talk"])
 	cleanup()
 	doctor.day = 44

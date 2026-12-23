@@ -157,8 +157,8 @@ func _play(screen: Node) -> void:
 			_drill(lab)
 	elif screen is Theatre:
 		var theatre := screen as Theatre
-		theatre.play_until(func() -> bool: return _main.screen != theatre,
-			Theatre.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
+		Autoplay.until(theatre, func() -> bool: return _main.screen != theatre,
+			Autoplay.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
 	elif screen is Evening:
 		_evening(screen as Evening)
 	elif screen is EndingScreen:
@@ -173,7 +173,7 @@ func _play(screen: Node) -> void:
 		if _main.profile.day % 4 == 0:
 			await _practice()
 		var tones: Array = TONES.get(_main.profile.rank(), TONES[Rank.HEAD_OF_DEPARTMENT])
-		ward.play_until(func() -> bool: return _main.screen != ward, Ward.pick_tones(tones), AutoPlayer.new(), 1800.0)
+		Autoplay.until(ward, func() -> bool: return _main.screen != ward, Autoplay.pick_tones(tones), AutoPlayer.new(), 1800.0)
 		if ward.body != null:
 			_ghosted += ward.body.ghosted
 	else:
@@ -253,21 +253,21 @@ func _lobby_talk(lobby: Lobby, id: String) -> void:
 
 
 func _training_day(lab: SkillsLab) -> void:
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	for id: String in TrainingTask.IDS:
 		if id == "iv":
 			for frame in 150:
 				lab.update(1.0 / 30.0)
-			lab.talk_through()
+			Autoplay.talk_through(lab)
 			for frame in 60:
 				lab.update(1.0 / 30.0)
-		if lab.go_to_task(id) and lab.play_task():
+		if Autoplay.go_to_task(lab, id) and Autoplay.play_task(lab):
 			lab.view.done_pressed.emit()
 		for frame in 15:
 			lab.update(1.0 / 30.0)
 	for frame in 150:
 		lab.update(1.0 / 30.0)
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	lab.go_home()
 	for frame in 900:
 		if _main.screen != lab:
@@ -286,7 +286,7 @@ func _drill(lab: SkillsLab) -> void:
 		lab.drill_card.skip_button.pressed.emit()
 		return
 	lab.drill_card.start_button.pressed.emit()
-	lab.play_task()
+	Autoplay.play_task(lab)
 	lab.view.done_pressed.emit()
 
 
@@ -303,13 +303,13 @@ func _evening(evening: Evening) -> void:
 	for id: String in plan:
 		if _main.screen != evening:
 			return
-		evening.play_until(func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 120.0)
+		Autoplay.until(evening, func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 120.0)
 		if evening.phase != "menu":
 			continue
 		evening.choose(id)
 		if evening.phase != "menu" or _main.screen != evening:
 			_done[id] = int(_done.get(id, 0)) + 1
-		evening.play_until(func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 600.0)
+		Autoplay.until(evening, func() -> bool: return _main.screen != evening or evening.phase == "menu", 0, 0.7, 600.0)
 
 
 ## The new-day card (the first open of a real day) waits for a tap.

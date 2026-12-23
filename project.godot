@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Doctors World"
 config/description="An original story game about one doctor's career, from first day to Chief of Medicine."
-config/version="1.38.0"
+config/version="1.38.1"
 run/main_scene="res://game/main.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/icon.png"
@@ -16,8 +16,8 @@ config/icon="res://assets/icon.png"
 
 ; Play sound with the ring/silent switch on silent; the game has its own volume settings.
 general/ios/session_category=3
-; Characters read their lines aloud with the device's own voices (Speech).
-general/text_to_speech=true
+; Every voice in the game is recorded (Speech): the device never speaks.
+general/text_to_speech=false
 
 [display]
 
@@ -32,8 +32,9 @@ window/handheld/orientation=4
 [editor_plugins]
 
 ; Adds the reminders code, the table code and what Godot's own iOS library
-; lacks to the iOS build (see addons/dw_reminders, dw_table and dw_ios_link).
-enabled=PackedStringArray("res://addons/dw_reminders/plugin.cfg", "res://addons/dw_table/plugin.cfg", "res://addons/dw_ios_link/plugin.cfg")
+; lacks to the iOS build (see addons/dw_reminders, dw_table, dw_feel and
+; dw_ios_link).
+enabled=PackedStringArray("res://addons/dw_reminders/plugin.cfg", "res://addons/dw_table/plugin.cfg", "res://addons/dw_feel/plugin.cfg", "res://addons/dw_ios_link/plugin.cfg")
 
 [input]
 

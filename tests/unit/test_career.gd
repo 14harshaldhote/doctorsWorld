@@ -565,7 +565,7 @@ func test_review_day_promotion_is_left_out_of_the_race() -> void:
 			seen[0] = ward.overlay.end_card_lines()
 		return finished[0]
 	var xp := profile.total_xp
-	expect(ward.play_until(watch, Ward.pick_tones(WARD_CAREFUL)), "the review day ends")
+	expect(Autoplay.until(ward, watch, Autoplay.pick_tones(WARD_CAREFUL)), "the review day ends")
 	expect_equal(profile.rank(), Rank.JUNIOR_RESIDENT, "promoted")
 	expect(profile.total_xp - xp >= Ward.REVIEW_XP, "with the promotion's XP")
 	var points := 0

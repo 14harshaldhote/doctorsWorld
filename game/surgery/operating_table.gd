@@ -76,6 +76,7 @@ var _retractors: Node3D
 var _appendix_in: Node3D
 var _appendix_up: Node3D
 var _clamp: Node3D
+var lamps: Array[Node3D] = []
 var _tie: Node3D
 var _blood: Node3D
 var _spurt: Node3D
@@ -249,9 +250,11 @@ func _build_machines() -> void:
 	LowPoly.put(drip, LowPoly.box(Vector3(0.12, 0.2, 0.04), Color("#E8F4F8")), Vector3(0.06, 1.75, 0))
 
 
+## The lamps over the table. A list, so that they can be put away.
 func _build_lights() -> void:
 	for spot_at: Vector3 in [Vector3(0.05, 2.25, 0.05), Vector3(0.6, 2.35, -0.35)]:
 		var lamp := LowPoly.joint(self, "Lamp", spot_at)
+		lamps.append(lamp)
 		LowPoly.put(lamp, LowPoly.cylinder(0.3, 0.36, 0.12, 12, Color("#E9EEF0")), Vector3.ZERO)
 		var glass := LowPoly.cylinder(0.27, 0.27, 0.01, 12, Color("#FFF8E0"))
 		glass.material_override = LowPoly.glow(Color("#FFF8E0"), 1.4)

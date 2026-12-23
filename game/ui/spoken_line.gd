@@ -1,9 +1,9 @@
 class_name SpokenLine
 extends RefCounted
 ## One typed line read aloud: it starts the voice and tells the typing how
-## far it may go, so each word appears as it is said. When the device can't
-## speak, start() returns false and the owner types the line itself with
-## the murmur, as before.
+## far it may go, so each word appears as it is said. When the line has no
+## recording, or voices are off, start() returns false and the owner types
+## it out itself, in silence.
 ##
 ## A tap can show the whole line at once; the voice carries on to the end of
 ## the line unless the next line (or leaving) stops it.

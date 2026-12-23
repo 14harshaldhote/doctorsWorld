@@ -92,8 +92,7 @@ func _round_the_table(inside: InsideTheatre) -> void:
 		"head": [Vector3(-1.0, 1.65, 0.75), Vector3(-0.72, 1.0, 0.0)]}
 	for name: String in from:
 		if _link != null:
-			var turned := Basis(Vector3.UP, inside.view.facing)
-			_hold_phone(inside.view.anchor + turned * (from[name][0] as Vector3), inside.view.anchor + turned * (from[name][1] as Vector3))
+			_hold_phone(inside.view.in_room(from[name][0] as Vector3), inside.view.in_room(from[name][1] as Vector3))
 		else:
 			inside.view.stand(from[name][0], from[name][1])
 		await _run(0.4)
@@ -110,7 +109,7 @@ func _play() -> void:
 	root.add_child(_theatre)
 	_theatre.set_process(false)
 	await process_frame
-	_theatre.skip_to("operation", ["rohit_allergy_known"], 90)
+	Autoplay.skip_to(_theatre, "operation", ["rohit_allergy_known"], 90)
 	await _run(0.3)
 	if _view() == null:
 		await _run(1.0)
@@ -122,8 +121,9 @@ func _play() -> void:
 		await _shot("00_is_the_floor_clear")
 		inside.card.button("outside" if "outside" in OS.get_cmdline_user_args() else "inside").pressed.emit()
 		await _run(0.2)
-		await _shot("00_the_list")
-		inside.card.button("clear").pressed.emit()
+		if inside.card != null:
+			await _shot("00_the_list")
+			inside.card.button("clear").pressed.emit()
 		_link.said = "seeing"
 		_hold_phone(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3))
 		await _run(0.2)

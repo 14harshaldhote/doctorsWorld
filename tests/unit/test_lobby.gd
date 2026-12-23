@@ -223,40 +223,49 @@ func test_chatter_pauses_while_you_talk_to_someone_in_it() -> void:
 
 
 func test_background_chatter_is_soft_and_only_heard_up_close() -> void:
-	expect(is_nan(Lobby.banter_volume(Lobby.BANTER_FAR + 0.5)), "too far away: not heard at all")
+	expect_equal(Lobby.banter_volume(Lobby.BANTER_FAR + 0.5), Lobby.BANTER_SILENT, "too far away: not heard at all")
 	var near := Lobby.banter_volume(1.0)
-	expect_between(near, -30.0, -18.0, "up close: heard, but softly")
+	expect_between(near, -16.0, -6.0, "up close: heard, but softer than someone talking to you")
 	expect(Lobby.banter_volume(3.5) < near - 6.0, "much fainter a few steps away")
-	expect(Lobby.banter_volume(1.0, true) < near, "softer still while you talk to someone")
+	expect(Lobby.banter_volume(1.0, true) < near - 6.0, "softer still while you talk to someone")
 	var lobby := _lobby()
 	var tom: AvatarRig = lobby.people["tom"]["rig"]
 	var priya: AvatarRig = lobby.people["priya"]["rig"]
-	var middle := (tom.position + priya.position) / 2.0
-	# Across the room from the nurses: their chatter is silent, though their
-	# mouths still move.
-	lobby.player.position = Vector3(-signf(middle.x) * 7.0, 0, -signf(middle.z) * 5.0)
-	for rig: AvatarRig in [tom, priya]:
-		expect(lobby._player_distance(rig) > Lobby.BANTER_FAR, "the player starts far away")
-	var talked := false
-	for frame in 60 * 12:
+	var voice := lobby.find_child("Overheard_tom_priya", true, false) as RecordedVoice
+	expect(voice != null, "their chatter is said by their own recordings")
+	if voice == null:
+		return
+	lobby.player.position = Vector3(-signf(tom.position.x) * 7.0, 0, -signf(tom.position.z) * 5.0)
+	_run(lobby, 2.5)
+	expect(not lobby.banter_line(0).is_empty(), "the nurses chat")
+	expect_equal(voice.volume_db, Lobby.BANTER_SILENT, "but from across the room you don't hear them")
+	lobby.player.position = (tom.position + priya.position) / 2.0 + Vector3(0.6, 0, 0.6)
+	lobby._process(1.0 / 60.0)
+	expect_between(voice.volume_db, Lobby.BANTER_LOUDEST - 3.0, Lobby.BANTER_LOUDEST, "standing beside them you do")
+
+
+func test_chatter_is_recorded_and_never_goes_round_again() -> void:
+	VoiceBank.reset()
+	var chats: Array = StoryBook.chapter("banter")["lobby"]
+	for chat: Dictionary in chats:
+		for line: Array in chat["lines"]:
+			if line[0] in ["tom", "priya"]:
+				expect(not VoiceBank.find(str(line[0]), str(line[1])).is_empty(), "%s: %s" % [line[0], line[1]])
+	var lobby := _lobby()
+	var times := {}
+	var before := ["", ""]
+	for frame in 60 * 90:
 		lobby._process(1.0 / 60.0)
-		talked = talked or tom.talking or priya.talking
-	expect(talked, "the nurses chat")
-	expect(tom.get_node_or_null("Voice") == null and priya.get_node_or_null("Voice") == null,
-		"but from across the room you don't hear them")
-	# Right beside them: now it can be heard, softly.
-	lobby.player.position = middle + Vector3(0.6, 0, 0.6)
-	var heard: AudioStreamPlayer3D = null
-	for frame in 60 * 20:
-		lobby._process(1.0 / 60.0)
-		for rig: AvatarRig in [tom, priya]:
-			var voice := rig.get_node_or_null("Voice") as AudioStreamPlayer3D
-			if voice != null:
-				heard = voice
-		if heard != null:
-			break
-	expect(heard != null, "standing beside them you hear them")
-	if heard != null:
-		expect_between(heard.volume_db, Lobby.BANTER_LOUDEST - 1.0, Lobby.BANTER_LOUDEST + 0.1, "softly")
-	expect(tom.voice_volume_db == 0.0 and priya.voice_volume_db == 0.0,
-		"their own lines in a conversation keep the normal level")
+		for index in 2:
+			var line := lobby.banter_line(index)
+			var now := "" if line.is_empty() else str(line[1])
+			if now != before[index] and not now.is_empty():
+				times[now] = int(times.get(now, 0)) + 1
+			before[index] = now
+	expect(times.size() >= 8, "they get through their lines (%d)" % times.size())
+	expect(times.values().all(func(count: int) -> bool: return count == 1), "each is said once: %s" % [times])
+	var again := Lobby.new(lobby.profile, false)
+	add_node(again)
+	_run(again, 6.0)
+	expect(again.banter_line(0).is_empty(), "and not again on the next visit")
+

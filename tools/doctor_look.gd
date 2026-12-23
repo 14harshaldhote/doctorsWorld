@@ -106,7 +106,7 @@ func _process(delta: float) -> bool:
 		"start":
 			if _clock < 0.5:
 				return false
-			_ward.play_until(func() -> bool: return _ward.mode == "walk", Ward.pick_tones(CAREFUL))
+			Autoplay.until(_ward, func() -> bool: return _ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 			_ward.player.global_position = Vector3(-5.6, 0, 0.1)
 			_ward.settle_camera()
 			_go(Vector3(2.0, 0, 0.1))

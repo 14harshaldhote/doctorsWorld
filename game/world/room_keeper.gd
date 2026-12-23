@@ -11,8 +11,10 @@ extends Node
 ## is in their hands).
 signal startled(push: Vector2)
 
-## Seconds of looking at a floor before the way out is offered.
+## Seconds of standing in something of theirs before the way out is offered.
 const NO_ROOM_AFTER := 14.0
+## Seconds without their desk in the picture before they're told to look.
+const DESK_SAID := 1.2
 const PET_EVERY := 90.0
 ## This many visits within so many seconds is a busy place.
 const BUSY := 3
@@ -26,11 +28,14 @@ var view: InsideView
 var bar: InsideBar
 var card: RoomCard
 ## The place's own floor that a visitor may not stand on (x, z).
-var stage := Rect2(-1.6, -1.1, 3.2, 1.6)
+var stage := Rect2(-1.6, -1.1, 3.2, 1.8)
 ## Something sharp in the doctor's hand, and it is down because somebody
 ## real is in the picture.
 var sharp := false
 var sharps_down := false
+## True while there is something to read or answer that comes first: how to
+## get about can wait.
+var busy_reading := false
 ## True once the result is up: the ways out are put away with everything.
 var finished := false
 ## The words that differ from the theatre's: story/inside.json, by the name
@@ -40,6 +45,8 @@ var place := "theatre"
 var _over: Control
 var _ways: Control
 var _last_hint := ""
+## What was last said about where to point the phone.
+var _finding := ""
 var _pet_said := 0.0
 var _visits: Array[float] = []
 var _phone_said := {}
@@ -54,6 +61,7 @@ func _init(for_view: InsideView, for_bar: InsideBar, over: Control, ways: Contro
 	_over = over
 	_ways = ways
 	bar.move_pressed.connect(view.lift)
+	bar.here_pressed.connect(start_here)
 	bar.picture_pressed.connect(only_a_picture)
 	view.changed.connect(func() -> void: _last_hint = "")
 
@@ -92,10 +100,12 @@ func says(path: Array) -> Variant:
 
 # --- Cards --------------------------------------------------------------------------------
 
-## The first question, before the camera: where are you?
+## The one card before the camera: what to clear, and where the player is.
+## Outdoors there is more to look at first, so that asks once more.
 func ask_where() -> void:
 	var where: Dictionary = says(["where"])
-	ask(str(where["title"]), where["lines"], [["inside", where["inside"]], ["outside", where["outside"]]] + _ways_out(), 0.55)
+	ask(str(where["title"]), where["lines"], [["inside", where["inside"]], ["sitting", where["sitting"]],
+		["outside", where["outside"]], ["drawn", says(["drawn"])]], 0.55)
 
 
 func ask(title: String, lines: Array, choices: Array, shade: float) -> void:
@@ -114,11 +124,6 @@ func ask(title: String, lines: Array, choices: Array, shade: float) -> void:
 	card.chosen.connect(_on_card)
 
 
-## For whoever would rather not walk about.
-func _ways_out() -> Array:
-	return [["seated", says(["seated"])], ["drawn", says(["drawn"])]]
-
-
 func put_away() -> void:
 	if card != null:
 		card.hide()
@@ -131,11 +136,15 @@ func put_away() -> void:
 func _on_card(which: String) -> void:
 	put_away()
 	match which:
-		"inside", "outside":
-			RoomGuard.outside = which == "outside"
-			ask(str(says(["title"])), says(["lines"]), [["clear", says(["clear"])]] + _ways_out(), 0.55)
-		"clear":
-			view.begin()
+		"inside", "sitting":
+			RoomGuard.outside = false
+			view.begin(which == "sitting")
+		"outside":
+			RoomGuard.outside = true
+			ask(str(says(["title"])), says(["lines"]), [["clear", says(["clear"])], ["sitting_outside", says(["where", "sitting"])],
+				["drawn", says(["drawn"])]], 0.55)
+		"clear", "sitting_outside":
+			view.begin(which == "sitting_outside")
 		"move":
 			view.guard.carry_on()
 			view.lift()
@@ -143,6 +152,7 @@ func _on_card(which: String) -> void:
 			view.lift()
 		"anyway":
 			view.trust()
+			start_here()
 		"seated":
 			view.sit()
 		"drawn":
@@ -154,7 +164,7 @@ func _on_card(which: String) -> void:
 			view.guard.carry_on()
 
 
-## There is no place for a bed: why ("tight", "unseen" or "uneven"), and
+## There is no place for a bed: why ("tight" or "uneven"), and
 ## the other ways to go on.
 func no_room(why: String) -> void:
 	var said: Dictionary = says([why])
@@ -162,8 +172,19 @@ func no_room(why: String) -> void:
 		[["again", said["again"]], ["seated", says(["seated"])], ["anyway", said["anyway"]]], 0.55)
 
 
-## True while everything waits for the player: a card is up, a floor is
-## being looked for, or the phone has lost its place.
+## The player wants the bed where it is. Where the phone knows better, it
+## says so, with the other ways to go on.
+func start_here() -> void:
+	if card != null or not view.looking():
+		return
+	if view.put_down():
+		Sfx.play(_over, "thud", -10.0)
+	elif view.troubled():
+		no_room("tight" if view.crowded() else "uneven")
+
+
+## True while everything waits for the player: a card is up, the bed isn't
+## down yet, or the phone has lost its place.
 func waits() -> bool:
 	return view.held or view.looking() or view.lost() or card != null or not view.guard.stopped.is_empty()
 
@@ -190,8 +211,13 @@ func sunlight(sun: bool) -> void:
 ## Stops for a player who is about to walk into something: the hospital
 ## fades out of their way and says why. They carry on when they're ready.
 func _mind_the_room() -> void:
-	if view.looking() and card == null and not view.held and view.waited() > NO_ROOM_AFTER and view.measuring():
-		no_room("tight" if view.crowded() else "uneven" if view.uneven() else "unseen")
+	if card == null and view.lands():
+		start_here()
+	# (Whatever says what to do about the floor also says "or just start here".)
+	bar.here.visible = view.looking() and view.showing and card == null and not view.held \
+			and (not view.by_itself or view.troubled() or not _last_hint in ["", "looking", "asking"])
+	if view.looking() and card == null and not view.held and view.waited() > NO_ROOM_AFTER and view.troubled():
+		no_room("tight" if view.crowded() else "uneven")
 		return
 	if view.drawn or not view.placed:
 		if card != null and card.button("carry_on") != null:
@@ -201,6 +227,12 @@ func _mind_the_room() -> void:
 	if card == null and view.bumpy():
 		no_room("uneven")
 		return
+	if card == null and view.in_the_way():
+		no_room("tight")
+		return
+	if view.made_way:
+		view.made_way = false
+		bar.say(str(says(["notes", "made_way"])), 5.0)
 	if guard.stopped.is_empty():
 		if not guard.note.is_empty():
 			bar.say(str(says(["notes", guard.note])), 2.5)
@@ -212,9 +244,12 @@ func _mind_the_room() -> void:
 		var choices := [["carry_on", says(["carry_on"])]]
 		if guard.stopped == "busy":
 			choices.append(["move", says(["move"])])
+		if guard.stopped == "far":
+			choices.append(["move", says(["bring"])])
 		if guard.stopped in ["visitor", "busy"]:
 			choices.append(["picture", says(["picture"])])
 		ask(str(why[0]), [why[1]], choices, 0.0)
+		Feel.play("stop")
 		Sfx.play(_over, "thud", -8.0)
 	var go_on := card.button("carry_on")
 	if go_on == null:
@@ -265,8 +300,6 @@ func _mind_the_phone() -> void:
 	if link.heat >= FAR_TOO_HOT:
 		view.guard.stopped = "hot"
 		return
-	if link.heat >= HOT:
-		view.halve()
 	for what: Array in [["hot", link.heat >= HOT], ["warm", link.heat == HOT - 1 and RoomGuard.outside],
 			["battery", link.battery >= 0.0 and link.battery < NEARLY_FLAT]]:
 		if what[1] and not _phone_said.has(what[0]) and bar.saying().is_empty():
@@ -290,15 +323,27 @@ func _say_hint() -> void:
 	var hint := view.hint()
 	if hint == _last_hint:
 		return
+	if busy_reading and hint.begins_with("placed") and _last_hint != "lost" and _last_hint != "covered":
+		# How to get about can wait. How to find the floor is old news.
+		if not _finding.is_empty() and bar.saying() == _finding:
+			bar.say("")
+		return
+	# It comes, and lands, by itself in a moment: nothing to read, nothing
+	# to press.
+	if view.by_itself and view.looking() and hint != "covered" and view.link.state() != "asking" and not view.troubled() \
+			and (view.showing and view.waited() < (DESK_SAID if view.small else InsideView.LANDS_LATE) or view.coming and view.waited() < InsideView.PATIENT_FOR + view.not_before):
+		if _last_hint in ["looking", "asking"]:
+			_last_hint = ""
+			bar.say("")
+		return
 	var was := _last_hint
 	_last_hint = hint
-	if hint == "placed" and was == "lost":
+	if hint.begins_with("placed") and was in ["lost", "covered"] or hint == "placed" and was == "placed_here":
 		bar.say("")
 	elif hint == "drawn" and OS.get_name() == "macOS":
 		bar.say(hint_words("drawn_keys", place), 7.0)
-	elif hint.begins_with("drawn") and view.seated:
-		bar.say(str(says(["seated_hint"])), 7.0)
-	elif hint in ["placed", "drawn"]:
+	elif hint in ["placed", "placed_here", "placed_desk", "placed_small", "drawn"]:
 		bar.say(hint_words(hint, place), 7.0)
 	else:
-		bar.say(hint_words(hint, place))
+		_finding = hint_words(hint, place)
+		bar.say(_finding)

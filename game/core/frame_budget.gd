@@ -15,6 +15,8 @@ static var base := 60
 static var away := false
 ## How many still screens are open (each adds one while it's showing).
 static var _calm := 0
+## True while the camera is on and the phone is hot or slow (CameraPace).
+static var _steady := false
 
 
 static func set_base(fps: int) -> void:
@@ -33,6 +35,13 @@ static func calm(on: bool) -> void:
 	apply()
 
 
+## A steady 30 for a phone that has the camera on and can't do more.
+static func steady(on: bool) -> void:
+	if on != _steady:
+		_steady = on
+		apply()
+
+
 static func calm_screens() -> int:
 	return _calm
 
@@ -40,7 +49,7 @@ static func calm_screens() -> int:
 static func target() -> int:
 	if away:
 		return AWAY_FPS
-	return mini(base, MENU_FPS) if _calm > 0 else base
+	return mini(base, MENU_FPS) if _calm > 0 or _steady else base
 
 
 static func apply() -> void:
@@ -52,4 +61,5 @@ static func reset() -> void:
 	base = 60
 	away = false
 	_calm = 0
+	_steady = false
 	apply()

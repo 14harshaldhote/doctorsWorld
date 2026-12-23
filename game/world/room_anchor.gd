@@ -14,8 +14,10 @@ extends RefCounted
 ## faster while they walk, when nobody can tell.
 const SETTLE := 0.03
 const SETTLE_WALKING := 0.12
-## Nearer than this is right.
+## Nearer than this is right. What has settled stays where it is, like a
+## line in Apple's Measure, until the phone finds it further out than this.
 const NEAR_ENOUGH := 0.004
+const LEAVE_IT := 0.02
 ## Seconds the measured floor has to hold still, and by how much, before
 ## the first putting down; and how long to wait for that at most.
 const SURE_FOR := 0.7
@@ -33,6 +35,7 @@ var _pace := 0.0
 var _floor := 0.0
 var _still := 0.0
 var _watched := 0.0
+var _settled := false
 
 
 ## Stands it where the phone points, its front to whoever holds the phone.
@@ -50,6 +53,15 @@ func stand(where: Vector3, turned: float) -> void:
 	facing = turned
 	_held = null
 	_eye = null
+	_settled = false
+
+
+## The room is taken to be this many times what it was (TableLink.resize).
+func resize(by: float) -> void:
+	at *= by
+	_held = (_held as Vector3) * by if _held != null else null
+	_eye = (_eye as Vector3) * by if _eye != null else null
+	_floor *= by
 
 
 ## While a floor is looked for: true once the phone is sure how high it is,
@@ -102,8 +114,10 @@ func follow(link: TableLink, delta: float) -> void:
 ## Up or down by "off", along the line from the eye, so that the feet of the
 ## bed stay on the bit of floor they are seen on.
 func _settle(eye: Vector3, off: float, delta: float) -> void:
-	if absf(off) < NEAR_ENOUGH:
+	if absf(off) < (LEAVE_IT if _settled else NEAR_ENOUGH):
+		_settled = true
 		return
+	_settled = false
 	var most := lerpf(SETTLE, SETTLE_WALKING, clampf(_pace / 0.4, 0.0, 1.0)) * delta
 	var by := clampf(off * minf(1.0, delta * 3.0), -most, most)
 	var line := at - eye

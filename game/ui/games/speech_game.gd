@@ -18,7 +18,6 @@ var points := 0
 var state := "choose"
 var buttons: Array[Button] = []
 var said: Array[String] = []
-var _auto := SeededRandom.new(77)
 var _left := 0.0
 var _prompt: Label
 var _choices: VBoxContainer
@@ -157,17 +156,3 @@ func _finish() -> void:
 	_next.visible = false
 	var verdict := Life.speech_verdict(speech, points)
 	end(verdict, str(verdicts.get(verdict, "")))
-
-
-func auto_step(skill: float) -> void:
-	match state:
-		"choose":
-			var options: Array = rounds[line_index]
-			var best := 0
-			for index in options.size():
-				if int((options[index] as Dictionary).get("points", 0)) > int((options[best] as Dictionary).get("points", 0)):
-					best = index
-			pick(best if _auto.chance(clampf(skill, 0.0, 1.0)) else (best + 1) % options.size())
-		"react":
-			if _left < REACT - 0.5:
-				next_line()

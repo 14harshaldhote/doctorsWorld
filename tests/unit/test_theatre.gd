@@ -23,7 +23,7 @@ func test_the_day_starts_on_the_ward_with_dr_iyer() -> void:
 		theatre.update(1.0 / 30.0)
 	expect(theatre.story.is_playing(), "Dr. Iyer speaks first")
 	expect_equal(theatre.conversation, "morning")
-	theatre.talk_through()
+	Autoplay.talk_through(theatre)
 	expect_equal(theatre.stage, "consent")
 	expect_equal(theatre.mode, "walk")
 	expect(theatre.hud.hint_text().contains("bed"), "the hint points to Rohit's bed")
@@ -33,11 +33,11 @@ func test_the_day_starts_on_the_ward_with_dr_iyer() -> void:
 
 func test_consent_finds_the_allergy_and_the_hidden_pain_when_asked() -> void:
 	var theatre := _theatre()
-	theatre.skip_to("consent")
+	Autoplay.skip_to(theatre, "consent")
 	theatre.go_to("bed")
-	theatre.play_until(func() -> bool: return theatre.conversation == "consent")
+	Autoplay.until(theatre, func() -> bool: return theatre.conversation == "consent")
 	expect_equal(theatre.talking_with, "sunita", "the talk is with his mother")
-	theatre.talk_through(Theatre.pick_tones(CAREFUL))
+	Autoplay.talk_through(theatre, Autoplay.pick_tones(CAREFUL))
 	var profile := theatre.profile
 	for flag in ["rohit_pain_day", "rohit_allergy_known", "rohit_consent"]:
 		expect(profile.has_flag(flag), flag)
@@ -48,10 +48,10 @@ func test_consent_finds_the_allergy_and_the_hidden_pain_when_asked() -> void:
 
 func test_waiting_moves_the_operation_to_the_afternoon() -> void:
 	var theatre := _theatre()
-	theatre.skip_to("consent")
+	Autoplay.skip_to(theatre, "consent")
 	theatre.go_to("bed")
-	theatre.play_until(func() -> bool: return theatre.conversation == "consent")
-	theatre.talk_through(Theatre.pick_tones(HASTY))
+	Autoplay.until(theatre, func() -> bool: return theatre.conversation == "consent")
+	Autoplay.talk_through(theatre, Autoplay.pick_tones(HASTY))
 	expect(theatre.profile.has_flag("rohit_delayed"))
 	expect(not theatre.profile.has_flag("rohit_allergy_known"), "nobody asked about allergies")
 	expect(theatre.profile.minutes >= 13 * 60 + 50, "the clock jumps to the afternoon")
@@ -59,12 +59,12 @@ func test_waiting_moves_the_operation_to_the_afternoon() -> void:
 
 func test_scrubbing_leads_into_theatre_and_dr_khan() -> void:
 	var theatre := _theatre()
-	theatre.skip_to("scrub")
+	Autoplay.skip_to(theatre, "scrub")
 	expect(theatre.place_at(theatre.camera.unproject_position(theatre._tag_point("sink"))) == "sink")
-	theatre.play_until(func() -> bool: return theatre.view != null)
+	Autoplay.until(theatre, func() -> bool: return theatre.view != null)
 	expect(theatre.view is ScrubView, "the scrub opens")
 	expect_equal(theatre.view.trainer, "tom", "Tom coaches the scrub")
-	theatre.play_until(func() -> bool: return theatre.view != null and theatre.view.result_open())
+	Autoplay.until(theatre, func() -> bool: return theatre.view != null and theatre.view.result_open())
 	expect(theatre.scrub_score >= 85, "the robot scrubs well")
 	theatre.view.done_pressed.emit()
 	expect_equal(theatre.stage, "theatre")
@@ -73,7 +73,7 @@ func test_scrubbing_leads_into_theatre_and_dr_khan() -> void:
 	expect_equal(theatre.player.outfit, "theatre", "the doctor is gowned and gloved")
 	expect_equal(theatre.rig_for("tom").outfit, "theatre", "so is the scrub nurse")
 	expect_equal(theatre.rig_for("khan").outfit, "doctor", "the anaesthetist stays in her scrubs")
-	theatre.talk_through(Theatre.pick_tones(["Honest"]))
+	Autoplay.talk_through(theatre, Autoplay.pick_tones(["Honest"]))
 	expect(theatre.view is OperationView, "then the operation")
 	expect_equal(theatre.operation.setup["scrub"], theatre.scrub_score, "the scrub counts towards safety")
 
@@ -84,7 +84,7 @@ func _whole_day(quality: String, tones: Array) -> Theatre:
 	theatre.day_finished.connect(func() -> void: ended[0] = true)
 	var bot := AutoPlayer.new()
 	bot.quality = quality
-	theatre.play_until(func() -> bool: return ended[0], Theatre.pick_tones(tones), bot, 900.0)
+	Autoplay.until(theatre, func() -> bool: return ended[0], Autoplay.pick_tones(tones), bot, 900.0)
 	expect(ended[0], "the day ends (%s)" % quality)
 	return theatre
 
