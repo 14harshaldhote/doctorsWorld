@@ -128,14 +128,20 @@ func who(lines: Array) -> void:
 	_squeeze(_squeezed)
 
 
+## Whoever is in the bed is only a name while there is a message to read, and
+## once the card about them has been read.
+func fold(message: bool) -> void:
+	var small := message or _card_for >= CARD_STAYS and _who_words.get_child_count() > 1
+	if small != _squeezed:
+		_squeeze(small)
+
+
 ## The hospital's own messages come first: who is in the bed goes under one,
 ## and is only a name until it has gone.
 func make_way(message: Rect2) -> void:
 	var top := UiKit.px(12) + UiKit.safe_insets().y
 	var under := message.size.y > 0.0 and message.position.x < _who.get_global_rect().end.x and message.position.y < top + UiKit.px(60)
-	var small := under or _card_for >= CARD_STAYS and _who_words.get_child_count() > 1
-	if small != _squeezed:
-		_squeeze(small)
+	fold(message.size.y > 0.0)
 	_who.position.y = message.end.y + UiKit.px(6) if under else top
 	other.position = Vector2(_who.position.x + _who.size.x + UiKit.px(4), _who.position.y + minf(_who.size.y, other.size.y) / 2.0 - other.size.y / 2.0)
 
@@ -216,6 +222,13 @@ func _choice(choice: Array) -> Button:
 	return made
 
 
+func _lists() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if _list.visible:
+		out.append(_list.get_global_rect())
+	return out
+
+
 func choosing() -> bool:
 	return _list.visible
 
@@ -223,6 +236,17 @@ func choosing() -> bool:
 ## A choice in the list, by its id.
 func pick(which: String) -> Button:
 	return _list.get_node_or_null("Pick_" + which) as Button
+
+
+## What is free of the top edge, from the name to the way out (LobbyHud's
+## messages go there).
+func free_row(from: float = 0.0) -> Vector2:
+	var left := from
+	if _who.is_visible_in_tree():
+		left = maxf(left, _who.get_global_rect().end.x)
+	if other.is_visible_in_tree():
+		left = maxf(left, other.get_global_rect().position.x + other.least())
+	return Vector2(left + UiKit.px(8), ways.get_global_rect().position.x - UiKit.px(8))
 
 
 ## The parts of it that a finger is meant for.

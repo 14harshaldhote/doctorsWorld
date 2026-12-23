@@ -58,6 +58,7 @@ var quiet := false:
 var _icon: UiIcon
 var _out := 0.0
 var _long := 0.0
+var _lettered := 0
 var _box: StyleBoxFlat
 
 
@@ -82,6 +83,7 @@ func _init(picture: String = "", says: String = "", dark: bool = false) -> void:
 func _measure() -> void:
 	if _icon == null:
 		return
+	_lettered = _letters()
 	_long = _gap() * 2.0 + _before() + UiKit.heading_font().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, _letters()).x + _after()
 	_box = UiKit.box(Color(InsideBar.DARK, 0.9) if quiet else UiKit.AMBER, DRAWN / 2.0, Color(UiKit.MINT, 0.6) if quiet else UiKit.AMBER_EDGE,
 		0.0, Vector2.ZERO)
@@ -119,7 +121,7 @@ func _folded() -> float:
 
 
 func _letters() -> int:
-	return int(UiKit.px(17 if sunlit else 14))
+	return UiKit.scaled_text(17 if sunlit else 14)
 
 
 ## How long it is now, without its words, in pixels.
@@ -129,6 +131,9 @@ func least() -> float:
 
 ## Moves its words out or in. Called every frame it shows.
 func tick(delta: float) -> void:
+	if _lettered != _letters():
+		# The Text size setting has changed.
+		_measure()
 	var goal := 1.0 if open or not folds or kind.is_empty() else 0.0
 	var before := _out
 	_out = goal if GameSettings.current.reduce_motion or delta <= 0.0 else move_toward(_out, goal, delta * UNFOLDS)

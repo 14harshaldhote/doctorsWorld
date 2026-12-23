@@ -30,6 +30,12 @@ var picture: Button
 var _hint: PanelContainer
 var _hint_text: Label
 var _hint_time := 0.0
+## The buttons at the left of the screen's foot.
+var _column: Control
+## Which of its places the hint has, -1 when it hasn't been put anywhere yet.
+var _hint_at := -1
+## Where the faces are on the screen, as they were last asked for.
+var _faces: Array[Rect2] = []
 ## How much of the bottom somebody else's words take: the hint sits on them.
 var over := 0.0
 var _bubble: PanelContainer
@@ -101,6 +107,7 @@ func _ready() -> void:
 	pad.offset_top = pad.offset_bottom - UiKit.px(PAD)
 	add_child(pad)
 	var column := UiKit.vbox(8)
+	_column = column
 	column.name = "Column"
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.anchor_top = 1.0
@@ -113,7 +120,7 @@ func _ready() -> void:
 	_hint = UiKit.panel(DARK, 14, Vector2(14, 9))
 	_hint.name = "Hint"
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_child(_hint)
+	add_child(_hint)
 	_hint_text = UiKit.label("", 15, UiKit.TEXT)
 	_hint_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint_text.custom_minimum_size = Vector2(UiKit.px(272), 0)
@@ -174,6 +181,8 @@ func marks() -> Array[Mark]:
 
 ## Shows a line for some seconds (0 for as long as it stays true).
 func say(text: String, seconds: float = 0.0) -> void:
+	if text != _hint_text.text:
+		_hint_at = -1
 	_hint_text.text = text
 	_hint.visible = not text.is_empty()
 	_hint_time = seconds
@@ -190,10 +199,46 @@ func tick(delta: float) -> void:
 			_hint.visible = false
 	_tick_words(delta)
 	# The hint sits above the pad, not on it.
-	var column := _hint.get_parent() as Control
 	var room := UiKit.px(PAD + 10) if pad.visible else 0.0
-	column.offset_top = -UiKit.px(16) - UiKit.safe_insets().z - maxf(room, over)
-	column.offset_bottom = column.offset_top
+	_column.offset_top = -UiKit.px(16) - UiKit.safe_insets().z - maxf(room, over)
+	_column.offset_bottom = _column.offset_top
+	_lay_hint()
+
+
+## The hint sits over the buttons at the left, or at the foot of the screen
+## further along where that would be somebody's face. It stays where it is
+## while it is read.
+func _lay_hint() -> void:
+	if not _hint.visible:
+		_hint_at = -1
+		return
+	_hint_text.size.x = _hint_text.custom_minimum_size.x
+	_hint.reset_size()
+	var buttons := 0.0
+	for part in _column.get_children():
+		if (part as Control).visible:
+			buttons += (part as Control).get_combined_minimum_size().y + UiKit.px(8)
+	var foot := size.y + _column.offset_top
+	var left := _column.offset_left
+	var right := size.x - left - _hint.size.x
+	var places: Array[Vector2] = [Vector2(left, foot - buttons - _hint.size.y),
+		Vector2(minf(left + UiKit.px(PAD), right), foot - _hint.size.y), Vector2((size.x - _hint.size.x) / 2.0, foot - _hint.size.y),
+		Vector2(right, foot - _hint.size.y)]
+	if _hint_at < 0:
+		_hint_at = 0
+		var not_over: Array[Rect2] = _lists()
+		not_over.append_array(_faces)
+		for index in places.size():
+			var on := Rect2(places[index], _hint.size)
+			if not not_over.any(func(face: Rect2) -> bool: return face.grow(UiKit.px(12)).intersects(on)):
+				_hint_at = index
+				break
+	_hint.position = places[_hint_at]
+
+
+## What else stands at the foot of the screen.
+func _lists() -> Array[Rect2]:
+	return []
 
 
 ## One sign at a time has its words out: what is new says them once, in
@@ -203,7 +248,7 @@ func _tick_words(delta: float) -> void:
 	for mark in all:
 		if mark.is_visible_in_tree() and mark.fresh and not (hush and mark == move):
 			mark.fresh = false
-			if mark.folds and not mark in _news:
+			if mark.folds and not mark.kind.is_empty() and not mark in _news:
 				_news.append(mark)
 	while not _news.is_empty() and not _news[0].is_visible_in_tree():
 		_news.pop_front()
@@ -289,6 +334,7 @@ func faces(camera: Camera3D, heads: Array[Vector3], across: float = 0.4) -> Arra
 		if wide < size.y * 1.2 and Rect2(Vector2.ZERO, size).has_point(at):
 			wide = minf(wide, size.y * 0.42)
 			out.append(Rect2(at - Vector2.ONE * wide / 2.0, Vector2.ONE * wide))
+	_faces = out
 	return out
 
 

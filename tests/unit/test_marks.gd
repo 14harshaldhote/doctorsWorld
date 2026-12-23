@@ -120,3 +120,43 @@ func test_getting_about_is_explained_twice_and_then_only_to_whoever_is_stuck() -
 	keeper.free()
 	bar.get_parent().free()
 	view.free()
+
+
+func test_the_words_follow_the_text_size() -> void:
+	var before := GameSettings.current.text_size
+	GameSettings.current.text_size = 0
+	var mark := Mark.new("chat", "Ask Mr. Rao")
+	mark.open = true
+	mark.tick(1.0)
+	var usual := mark.size.x
+	GameSettings.current.text_size = 2
+	mark.tick(0.0)
+	expect(mark.size.x > usual * 1.1, "%.0f, before %.0f" % [mark.size.x, usual])
+	GameSettings.current.text_size = before
+	mark.free()
+
+
+func test_a_hint_is_never_over_a_face() -> void:
+	var camera := Camera3D.new()
+	tree.root.add_child(camera)
+	var bar := _bar()
+	bar.pad.visible = false
+	bar.say("Lean in to work. Two fingers make them bigger or smaller, and move them.")
+	bar.tick(0.0)
+	var usual := bar._hint.get_global_rect()
+	expect(usual.position.x < bar.size.x * 0.1, "at the left, over the buttons")
+	expect(usual.end.y <= bar.move.get_global_rect().position.y + 1.0 or not bar.move.visible)
+	bar.say("")
+	# Somebody's face is there: what is half a metre across, a metre away.
+	var down_there := camera.project_position(usual.get_center(), 1.5)
+	bar.say("Something else, which is about as long as the line before was, or nearly.")
+	var found := bar.faces(camera, [down_there] as Array[Vector3])
+	expect(found.size() == 1 and found[0].intersects(usual))
+	bar.tick(0.0)
+	var on := bar._hint.get_global_rect()
+	expect(not on.intersects(found[0]), "%s is over %s" % [on, found[0]])
+	expect(Rect2(Vector2.ZERO, bar.size).encloses(on), "and it's all there")
+	bar.tick(0.0)
+	expect_equal(bar._hint.get_global_rect().position, on.position, "it stays while it is read")
+	bar.get_parent().free()
+	camera.free()

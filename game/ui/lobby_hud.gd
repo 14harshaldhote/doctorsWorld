@@ -524,6 +524,17 @@ static func reading_time(text: String) -> float:
 	return clampf(text.length() / 17.0, 3.0, 10.0)
 
 
+## Between these two places (left and right, in pixels) the top edge of the
+## screen is free at a bedside: a message goes there and not over the faces.
+## ZERO for its usual place.
+var toast_row := Vector2.ZERO:
+	set(value):
+		if (value - toast_row).abs().length() < 1.0:
+			return
+		toast_row = value
+		_fit_toast()
+
+
 ## Keeps toasts within part of the screen (shares of its width), so nothing
 ## is hidden behind the patient card; set_toast_span(0, 1) for all of it.
 func set_toast_span(left: float, right: float) -> void:
@@ -559,7 +570,11 @@ func _fit_toast() -> void:
 		else:
 			half = minf(half, rect.position.x - centre)
 	var room := half * 2.0
-	if room >= UiKit.px(240):
+	if toast_row.y - toast_row.x >= UiKit.px(240):
+		room = toast_row.y - toast_row.x + UiKit.px(16)
+		centre = (toast_row.x + toast_row.y) * 0.5
+		_toast.offset_top = UiKit.px(12) + UiKit.safe_insets().y
+	elif room >= UiKit.px(240):
 		_toast.offset_top = _toast_top
 	else:
 		room = right - left

@@ -290,7 +290,8 @@ func _drill(lab: SkillsLab) -> void:
 	lab.view.done_pressed.emit()
 
 
-## Evenings take turns: the party when there is one, else cricket in the car
+## Evenings take turns: a part of a long story when somebody has one, then
+## the party when there is one, else cricket in the car
 ## park when it's on, else chai, the hostel and a call home, or straight to
 ## bed.
 func _evening(evening: Evening) -> void:
@@ -300,6 +301,9 @@ func _evening(evening: Evening) -> void:
 		plan = ["party", "bed"]
 	elif evening.available("cricket"):
 		plan = ["cricket", "bed"] if _evenings % 2 == 0 else ["cricket", "hostel", "eat", "bed"]
+	# Whatever a long story has for tonight comes before all of that.
+	if evening.available("thread"):
+		plan.push_front("thread")
 	for id: String in plan:
 		if _main.screen != evening:
 			return

@@ -114,6 +114,7 @@ func shut() -> void:
 	stand_up()
 	_put_back()
 	_show(false)
+	ward.hud.toast_row = Vector2.ZERO
 	_stand_in_for(-1)
 	_empty_bed()
 	_give_back()
@@ -809,6 +810,8 @@ func hold(camera: FitCamera, delta: float) -> void:
 	bar.leave.visible = not reading and (keeper.card == null or not view.held)
 	_fill_header(open and not reading)
 	_fill_list(open and not reading)
+	bar.fold(ward.hud.toast_showing() and ward.hud.visible)
+	ward.hud.toast_row = bar.free_row()
 	bar.make_way(ward.hud.toast_rect() if ward.hud.toast_showing() and ward.hud.visible else Rect2())
 	var clear := bar.taken()
 	if ward.hud.toast_showing():
