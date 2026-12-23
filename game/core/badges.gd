@@ -102,9 +102,7 @@ static func check(profile: PlayerProfile) -> Array:
 ## Sets a flag that survives the day being started again (it goes into the
 ## morning snapshot too), like the daily XP.
 static func keep_flag(profile: PlayerProfile, flag: String) -> void:
-	profile.set_flag(flag)
-	if int(profile.morning.get("day", -1)) == profile.day and profile.morning.get("flags") is Dictionary:
-		(profile.morning["flags"] as Dictionary)[flag] = true
+	profile.keep_flag(flag)
 
 
 ## A toast for new badges: "Badge: Cool head" or "3 new badges".

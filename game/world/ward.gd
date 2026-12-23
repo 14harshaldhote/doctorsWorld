@@ -32,7 +32,7 @@ signal save_requested
 signal menu_choice(choice: String)
 signal day_finished
 
-const ACTIONS := ["arrive", "leave", "put", "card", "page"]
+const ACTIONS := ["arrive", "leave", "put", "card", "page", "room"]
 const WALK_SPEED := 1.8
 ## How far the walking camera may lean from the doctor towards the next place.
 const LEAN_MOST := 3.0
@@ -56,6 +56,8 @@ const SEMINAR_AT := Vector3(0, -80, 0)
 const CASUALTY_AT := Vector3(0, -120, 0)
 ## The corridor to the lifts, for trolley runs (stage 30).
 const CORRIDOR_AT := Vector3(0, -160, 0)
+## The rooms the long stories go to (StoryRoom), further down still.
+const ROOMS_AT := Vector3(0, -200, 0)
 ## Hospital minutes that pass each real second while the doctor is free.
 const CLOCK_RATE := 0.5
 ## A story beat may wait this many hospital minutes after its page.
@@ -227,6 +229,11 @@ var night := false
 var beats: Array[Dictionary] = []
 var beat_index := -1
 var done_beats: Array[String] = []
+## A day being carried on (WardPlace), until its first part has begun:
+## {walking, place, paged}.
+var carried := {}
+## The place the doctor was last put in (see _note_where).
+var you_where := ""
 ## The bed of the patient being seen, for the task screens.
 var active_bed := ""
 var active := ""
@@ -238,11 +245,16 @@ var task_queue: Array = []
 ## Every task finished today, as {id, case, score}.
 var results: Array[Dictionary] = []
 var shift_xp := 0
-## Where the story is: "ward", "theatre" or "seminar".
+## Where the story is: "ward", "casualty", "theatre", "seminar" or one of
+## the long stories' rooms ("room:records").
 var place := "ward"
 var theatre_set: TheatreSet
 var table: OperatingTable
 var seminar: SeminarRoom
+## The long stories' room while one plays in it ("room:records"), and the
+## place that holds it (Threads).
+var rooms: Node3D
+var room: StoryRoom
 ## The operation under way (or last played today).
 var operation: OperationTask
 var casualty: CasualtyRoom
@@ -581,6 +593,10 @@ func _build_stations() -> void:
 	seminar.position = SEMINAR_AT
 	seminar.visible = false
 	add_child(seminar)
+	rooms = Node3D.new()
+	rooms.name = "Rooms"
+	rooms.position = ROOMS_AT
+	add_child(rooms)
 	casualty = CasualtyRoom.new()
 	casualty.position = CASUALTY_AT
 	casualty.visible = false
@@ -630,15 +646,23 @@ func bed(bed_id: String) -> WardBed:
 
 func _build_people() -> void:
 	for id: String in CastLooks.LOOKS:
-		if id in CastLooks.OFF_THE_WARD or not AfterHours.in_this_career(id, profile):
+		if id in CastLooks.OFF_THE_WARD or CastLooks.visits(id) or not AfterHours.in_this_career(id, profile):
 			continue
-		var rig := _person(id, (CastLooks.LOOKS[id] as Array)[0], CastLooks.mood(id), CastLooks.outfit(id))
-		rig.scale = Vector3.ONE * CastLooks.scale(id)
+		_call_in(id)
 	# Mum, who turns up when the doctor hasn't called home for days (Life):
 	# she looks like the player, as she does at home.
 	_add_rig("mum", StorySet.family_looks(profile.avatar)["mum"], AvatarConfig.Mood.HAPPY, "kurta")
 	for id: String in people:
 		_hide(id)
+
+
+## Makes somebody from the cast, out of sight. The people of the long stories
+## come only on their own days (Threads.people).
+func _call_in(id: String) -> void:
+	if people.has(id) or not CastLooks.has(id):
+		return
+	var rig := _person(id, (CastLooks.LOOKS[id] as Array)[0], CastLooks.mood(id), CastLooks.outfit(id))
+	rig.scale = Vector3.ONE * CastLooks.scale(id)
 
 
 func _person(id: String, look: Dictionary, mood: int, outfit: String = "doctor") -> AvatarRig:
@@ -685,12 +709,23 @@ func _hide(id: String) -> void:
 	var rig := rig_for(id)
 	if rig == null:
 		return
+	_note_where(id, "off")
 	_free_bed(rig)
 	_routes.erase(id)
 	rig.visible = false
 	rig.sitting = false
 	rig.lying = false
 	rig.rotation = Vector3(0, rig.rotation.y, 0)
+
+
+## Remembers the place somebody was put in, for a day carried on later
+## (WardPlace).
+func _note_where(id: String, where: String) -> void:
+	var known := "salim" if id == "rider" else id
+	if known == "you":
+		you_where = where
+	elif people.has(known):
+		people[known]["where"] = where
 
 
 func _free_bed(rig: AvatarRig) -> void:
@@ -712,6 +747,7 @@ func put(id: String, where: String) -> void:
 	if where == "off":
 		_hide(id)
 		return
+	_note_where(id, where)
 	_free_bed(rig)
 	_routes.erase(id)
 	rig.visible = true
@@ -744,6 +780,11 @@ func put(id: String, where: String) -> void:
 		rig.position = station.mark(how)
 		_face(rig, station.pillow_point())
 		_just_put.append(rig)
+		return
+	if place_name == "room":
+		if room != null:
+			room.seat(rig, how)
+			rig.position += rooms.position
 		return
 	rig.position = mark(where)
 	var facing: Variant = _mark_facing(where)
@@ -784,6 +825,9 @@ func mark(mark_name: String) -> Variant:
 		return _theatre_mark(parts[1])
 	if parts[0] == "seminar" and parts.size() > 1:
 		return seminar.mark(parts[1])
+	if parts[0] == "room" and parts.size() > 1:
+		var spot: Variant = room.mark(parts[1]) if room != null else null
+		return rooms.position + (spot as Vector3) if spot != null else null
 	match mark_name:
 		"desk":
 			return DESK + Vector3(0, 0, 0.85)
@@ -966,6 +1010,9 @@ func _stage_beat(entry: Dictionary) -> void:
 	if entry.has("slide"):
 		seminar.slide.text = str(entry["slide"])
 	_apply_puts(entry.get("put", []))
+	if entry.has("left_bed"):
+		# Gone in the night, without his slippers (Threads).
+		bed(str(entry["left_bed"])).leave_behind(true)
 	for who: String in entry.get("gowned", []):
 		var gowned := player if who == "you" else rig_for(who)
 		if gowned != null:
@@ -1020,7 +1067,11 @@ func _stage_beat(entry: Dictionary) -> void:
 func _begin_day() -> void:
 	# A day always starts from its first beat. If it was begun before (the
 	# game was closed halfway), the career goes back to how it stood that
-	# morning, so XP, a promotion or a decision never counts twice.
+	# morning, so XP, a promotion or a decision never counts twice. With a
+	# mark from the middle of the day (Bookmark), the morning is only set up
+	# again, and the doctor carries on from the mark.
+	var mark := Bookmark.today(profile)
+	carried = {}
 	profile.begin_day()
 	# The month's goal (1.33.0): what yesterday did for it, before the
 	# morning moves the meters.
@@ -1060,7 +1111,15 @@ func _begin_day() -> void:
 		if is_instance_valid(thing) and thing.is_inside_tree():
 			thing.put_back()
 	_start_rains()
+	Threads.settle(profile, profile.day)
+	CaseFiles.deliver(profile)
 	beats = _beats_for(profile.day)
+	var staged := Threads.staged(profile, profile.day)
+	for id: String in Threads.people(beats) + staged.map(func(entry: Array) -> String: return str(entry[0])):
+		if id != "you" and rig_for(id) == null:
+			_call_in(id)
+			_hide(id)
+			story.actors[id] = rig_for(id)
 	beat_index = -1
 	done_beats.clear()
 	results.clear()
@@ -1069,8 +1128,20 @@ func _begin_day() -> void:
 	place = ""
 	_go_to_place("ward")
 	operation = null
+	for bed_id: String in BEDS:
+		bed(bed_id).leave_behind(false)
 	_stage_day()
+	for entry: Array in staged:
+		put(str(entry[0]), str(entry[1]))
 	hud.set_talking(true)
+	if not mark.is_empty():
+		if WardPlace.carry_on(self, mark):
+			_show_carry_card()
+			return
+		# It doesn't fit (another version's day): from the morning, then.
+		Bookmark.clear(profile)
+		_begin_day()
+		return
 	if WardStory.TIME_JUMPS.has(profile.day):
 		# Months pass between ranks: say so before the day starts.
 		var jump: Array = WardStory.TIME_JUMPS[profile.day]
@@ -1157,6 +1228,24 @@ func stakes_morning() -> Array[String]:
 	return said
 
 
+## Back in the middle of a day: the day and the time, and no fuss.
+func _show_carry_card() -> void:
+	overlay.fade("black", 0.01)
+	overlay.card("Day %d · %s" % [profile.day, profile.clock_text()], WardPlace.line(profile), 2.6)
+	_clear_in = 2.0
+	_intro_in = 2.5
+	_toasts.clear()
+	_refresh_hud()
+
+
+## Keeps the doctor's place and saves (WardPlace), as the game is closed or
+## left for the first screen. Nothing changes in the middle of something:
+## the last mark stays.
+func keep_place() -> void:
+	if WardPlace.keep(self):
+		save_requested.emit()
+
+
 func _show_day_card() -> void:
 	overlay.card("Day %d · %s" % [profile.day, profile.clock_text()], _day_line(), 2.6)
 
@@ -1166,12 +1255,15 @@ func _beats_for(day: int) -> Array[Dictionary]:
 	if ChiefDays.is_chief_day(day):
 		var chief: Array[Dictionary] = []
 		chief.assign(ChiefDays.beats(profile, day))
+		chief = Threads.with_beats(chief, profile, day)
 		return _with_sign_off(chief, day)
 	var source: Array = DAYS.get(day, WardStory.DAYS.get(day, QUIET))
 	for beat: Dictionary in source:
 		found.append(beat)
 	# After hours: who asks the doctor out, and what it costs (AfterHours).
 	found = AfterHours.with_beats(found, profile, day)
+	# A part of one of the long stories, on some days (Threads).
+	found = Threads.with_beats(found, profile, day)
 	# The day's crisis comes before its last beat (before the evening's
 	# closing beats, where a day has them: "closing").
 	var crisis := Crises.beat(profile, day)
@@ -1232,7 +1324,12 @@ func _next_beat() -> void:
 		_end_day()
 		return
 	var current := beat()
-	if ChiefDays.is_chief_day(profile.day):
+	# On the way to this part already when the game was closed: what comes
+	# before it has been counted.
+	var back := carried
+	carried = {}
+	var on_the_way := bool(back.get("walking", false))
+	if ChiefDays.is_chief_day(profile.day) and not on_the_way:
 		ChiefDays.before_beat(profile, current)
 	task_queue = (current.get("tasks", []) as Array).duplicate(true)
 	if place != "theatre":
@@ -1252,10 +1349,12 @@ func _next_beat() -> void:
 		_refresh_hud()
 		return
 	if current.has("go"):
-		_paged_at = profile.minutes
+		_paged_at = int(back["paged"]) if on_the_way else profile.minutes
 		_back_to_walking()
 		if not hud.pager_text().is_empty():
 			Sfx.play(self, "pager", -6.0)
+		if on_the_way and str(back.get("place", "")) == "casualty":
+			enter_casualty()
 		return
 	_talk(str(current.get("talk", "")), str(current.get("with", "")))
 
@@ -1270,7 +1369,10 @@ func _finish_beat() -> void:
 	var current := beat()
 	done_beats.append(str(current.get("id", "")))
 	_note_story_death(str(current.get("id", "")))
+	if current.has("thread"):
+		Threads.mark_played(profile, str(current["thread"]), profile.day)
 	profile.pass_minutes(int(current.get("minutes", 25)))
+	WardPlace.keep(self, true)
 	save_requested.emit()
 	_next_beat()
 
@@ -1326,6 +1428,8 @@ func _place_title() -> String:
 			return str(operation.procedure.get("theatre", "Theatre 2")) if operation != null else "Theatre 2"
 		"seminar":
 			return "Seminar room"
+	if room != null:
+		return StoryRoom.title(room.place)
 	return "On call" if night else "Ward 4"
 
 
@@ -1392,6 +1496,8 @@ func _talk(key: String, partner: String) -> void:
 		steps = Bedside.steps(profile)
 	elif Quiet.is_talk(key):
 		steps = Quiet.steps(key)
+	elif Threads.is_talk(key):
+		steps = Threads.steps(key, profile)
 	for chapter: String in WardStory.CHAPTERS + ["lives", "evenings", Stakes.CHAPTER]:
 		if steps.is_empty():
 			steps = StoryBook.conversation(chapter, key)
@@ -2037,6 +2143,8 @@ func _place_music() -> String:
 		var beat_track := str(beat().get("music", ""))
 		if not beat_track.is_empty():
 			return beat_track
+	if room != null:
+		return "night"
 	return "night" if night else "hospital"
 
 
@@ -2082,8 +2190,9 @@ func is_talking() -> bool:
 
 # --- Theatre and meetings ---------------------------------------------------------
 
-## Moves the story to "ward", "theatre" or "seminar": only that room shows,
-## with its own light and music, after a quick fade.
+## Moves the story to "ward", "theatre", "seminar" or a long story's room
+## ("room:records"): only that room shows, with its own light and music,
+## after a quick fade.
 func _go_to_place(where: String) -> void:
 	if where == place:
 		return
@@ -2100,15 +2209,34 @@ func _go_to_place(where: String) -> void:
 	theatre_set.visible = where == "theatre"
 	table.visible = where == "theatre"
 	seminar.visible = where == "seminar"
+	_open_room(where.trim_prefix("room:") if where.begins_with("room:") else "")
 	casualty.visible = where == "casualty"
 	casualty.process_mode = Node.PROCESS_MODE_INHERIT if where == "casualty" else Node.PROCESS_MODE_DISABLED
 	_light(night and where == "ward")
+	if room != null:
+		room.light(_environment, get_node_or_null("Sun") as DirectionalLight3D)
+		_sky = _environment.background_color
 	if not was.is_empty():
 		overlay.fade("black", 0.01)
 		overlay.fade("clear", 0.8)
 		Music.cue("theatre" if where == "theatre" else _place_music())
 		_camera_mode = "talk" if where not in ["ward", "casualty"] else "follow"
 		settle_camera.call_deferred()
+
+
+## Builds the room a long story goes to, and lets the last one go.
+func _open_room(which: String) -> void:
+	if room != null:
+		rooms.remove_child(room)
+		room.queue_free()
+		room = null
+	if not StoryRoom.has(which):
+		return
+	room = StoryRoom.new(which, not night)
+	rooms.add_child(room)
+	# Nobody goes down to the records room in a theatre cap.
+	Theatre.undress_from_theatre(player)
+	StaticBatch.optimise(room)
 
 
 ## The doctor and the team walk into theatre for the beat's operation:
@@ -2307,6 +2435,8 @@ func perform(step: Dictionary) -> Variant:
 		"put":
 			put(who, str(step.get("at", "off")))
 			return 0.0
+		"room":
+			return room.act(str(step.get("what", ""))) if room != null else 0.0
 		"card":
 			# A card over a dark screen, then the ward comes back.
 			var time := float(step.get("time", 2.4))
@@ -2399,6 +2529,8 @@ func update(delta: float) -> void:
 		_held_steps = []
 		story.play(steps)
 	overlay.tick(delta)
+	if room != null:
+		room.tick(delta)
 	if _clear_in > 0.0:
 		_clear_in -= delta
 		if _clear_in <= 0.0:
@@ -2516,8 +2648,11 @@ func _place_camera(weight: float) -> void:
 		target = pose[1]
 		var speaker := rig_for(_camera_speaker)
 		if speaker != null and speaker.visible and speaker.position.y < -10.0:
-			target = target.lerp(speaker.position + Vector3(0, 1.1 if speaker.sitting else 1.3, 0), 0.3)
+			target = target.lerp(speaker.position + Vector3(0, 1.1 if speaker.sitting else 1.3, 0), 0.12 if room != null else 0.3)
 		fov = 44.0
+		if room != null:
+			fov = StoryRoom.TALK["fov"]
+			offset = StoryRoom.TALK["offset"]
 	elif _camera_mode == "talk" and partner != null and partner.visible and bed_of(partner) != null:
 		# A patient in bed: from the end of the bed, everyone round it.
 		var home := bed_of(partner)
@@ -2659,6 +2794,9 @@ func _cut_away_side(open: bool, weight: float) -> void:
 func _room_pose() -> Array:
 	if place == "seminar":
 		return seminar.camera_pose()
+	if room != null:
+		var pose := room.camera_pose()
+		return [rooms.position + (pose[0] as Vector3), rooms.position + (pose[1] as Vector3)]
 	return [table.at(Vector3(-1.6, 2.5, 3.3)), table.at(Vector3(0.2, 1.0, -0.2))]
 
 
@@ -4487,6 +4625,8 @@ func _on_panel(kind: String, value: String) -> void:
 				_start_run(due, _run_going)
 			else:
 				_back_to_walking()
+				if kind == "done":
+					keep_place()
 
 
 ## Someone in casualty looks worse (1.32): shown, not told. They slump and

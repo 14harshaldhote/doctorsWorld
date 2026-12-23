@@ -116,6 +116,11 @@ func test_the_game_has_no_back_doors() -> void:
 	for path in scripts:
 		var text := FileAccess.get_file_as_string(path)
 		for word: String in banned:
+			if word == "bytes_to_var" and path.ends_with("core/bookmark.gd"):
+				# The place in a day (Bookmark) is packed this way: plain
+				# values only, never anything that can hold code.
+				expect(not text.contains("_with_objects") and text.count("bytes_to_var(") == 1, "%s unpacks plain values only" % path)
+				continue
 			expect(not text.contains(word), "%s uses %s" % [path, word])
 		if text.contains("OS.shell_open"):
 			expect(path.ends_with("core/share.gd"), "%s opens links (only sharing may, and only WhatsApp)" % path)

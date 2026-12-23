@@ -91,6 +91,11 @@ var names := {}
 ## The most names kept (the oldest go first): about nine months of strangers.
 const NAMES_KEEP := 3000
 
+## Where the doctor is in the middle of today (Bookmark), and the same packed
+## for the save.
+var here := {}
+var here_packed := ""
+
 const DAY_START := 7 * 60
 ## The words of the sample name, which old versions put in the name box.
 const SAMPLE_WORDS := ["asha", "verma"]
@@ -276,7 +281,57 @@ func to_dict() -> Dictionary:
 		"heard": heard.duplicate(true),
 		"said": said.duplicate(),
 		"names": names.duplicate(),
+		"here": Bookmark.pack(self),
 	}
+
+
+## What a day can change, as it is now.
+func snapshot() -> Dictionary:
+	return {
+		"total_xp": total_xp, "minutes": minutes, "relationships": relationships.duplicate(), "flags": flags.duplicate(),
+		"skills": skills.duplicate(), "rank": rank_held, "counters": counters.duplicate(),
+		"patients": patients.duplicate(true), "wall": wall.duplicate(true), "record": record.duplicate(true),
+	}
+
+
+## The copies a day can go back to: this morning's, and the middle of the
+## day's. What must never be lost by going back is written into both
+## (keep_xp, keep_counts, keep_flag).
+func snapshots() -> Array[Dictionary]:
+	var found: Array[Dictionary] = []
+	if int(morning.get("day", -1)) == day:
+		found.append(morning)
+	var mark := Bookmark.today(self)
+	if not mark.is_empty():
+		found.append(mark["snap"])
+		here_packed = ""
+	return found
+
+
+## Experience that isn't part of the day's work (the day's case, a new day):
+## it stays when the day goes back.
+func keep_xp(xp: int) -> void:
+	total_xp += xp
+	for copy in snapshots():
+		copy["total_xp"] = int(copy.get("total_xp", total_xp - xp)) + xp
+
+
+## Counters that stay as they are now when the day goes back.
+func keep_counts(keys: Array) -> void:
+	for copy in snapshots():
+		var counts: Dictionary = copy.get("counters", {})
+		for key: String in keys:
+			if counters.has(key):
+				counts[key] = count(key)
+		copy["counters"] = counts
+
+
+## A flag that stays set when the day goes back.
+func keep_flag(flag: String) -> void:
+	set_flag(flag)
+	for copy in snapshots():
+		if copy.get("flags") is Dictionary:
+			(copy["flags"] as Dictionary)[flag] = true
 
 
 static func from_dict(data: Variant) -> PlayerProfile:
@@ -332,9 +387,9 @@ static func from_dict(data: Variant) -> PlayerProfile:
 			var points: Variant = best[skill]
 			if typeof(skill) == TYPE_STRING and typeof(points) in [TYPE_INT, TYPE_FLOAT]:
 				profile.skills[skill] = clampi(int(points), 0, 100)
-	var snapshot: Variant = data.get("morning")
-	if typeof(snapshot) == TYPE_DICTIONARY and typeof(snapshot.get("day")) in [TYPE_INT, TYPE_FLOAT]:
-		profile.morning = snapshot
+	var dawn: Variant = data.get("morning")
+	if typeof(dawn) == TYPE_DICTIONARY and typeof(dawn.get("day")) in [TYPE_INT, TYPE_FLOAT]:
+		profile.morning = dawn
 	var played: Variant = data.get("last_played")
 	if typeof(played) == TYPE_STRING and played.length() == 10:
 		profile.last_played = played
@@ -347,6 +402,7 @@ static func from_dict(data: Variant) -> PlayerProfile:
 	profile.heard = clean_heard(data.get("heard"))
 	profile.said = clean_said(data.get("said"))
 	profile.names = clean_names(data.get("names"))
+	Bookmark.unpack(profile, data.get("here"))
 	return profile
 
 
@@ -457,24 +513,29 @@ func note_heard(kind: String, items: Array) -> void:
 ## Returns true when it put things back.
 func begin_day() -> bool:
 	if int(morning.get("day", -1)) == day:
-		var copy := to_dict()
-		for key: String in MORNING_KEYS:
-			if morning.has(key):
-				copy[key] = morning[key]
-		var back := PlayerProfile.from_dict(copy)
-		total_xp = back.total_xp
-		minutes = back.minutes
-		relationships = back.relationships
-		flags = back.flags
-		skills = back.skills
-		rank_held = back.rank_held
-		counters = back.counters
-		patients = back.patients
-		wall = back.wall
-		record = back.record
+		go_back(morning)
 		return true
-	morning = {"day": day}
-	var now := to_dict()
-	for key: String in MORNING_KEYS:
-		morning[key] = now[key]
+	morning = snapshot()
+	morning["day"] = day
 	return false
+
+
+## Puts back what a day can change, as a snapshot has it.
+func go_back(copy: Dictionary) -> void:
+	var whole := {}
+	for key: String in MORNING_KEYS:
+		if copy.has(key):
+			whole[key] = copy[key]
+	var now := snapshot()
+	whole.merge(now)
+	var back := PlayerProfile.from_dict(whole)
+	total_xp = back.total_xp
+	minutes = back.minutes
+	relationships = back.relationships
+	flags = back.flags
+	skills = back.skills
+	rank_held = back.rank_held
+	counters = back.counters
+	patients = back.patients
+	wall = back.wall
+	record = back.record

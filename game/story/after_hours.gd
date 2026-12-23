@@ -25,9 +25,9 @@ const RULES := "nights"
 const NEXT := "ah_next"
 const PLAYED_ON := "ah_day_"
 ## Keys whose value is a cast id (or a list of [id, mark] for "put").
-const ID_KEYS := ["say", "about", "with", "who", "to", "from", "chat"]
+const ID_KEYS := ["say", "about", "with", "who", "to", "from", "chat", "also"]
 ## Keys whose value is text that can hold tokens.
-const TEXT_KEYS := ["text", "title", "sub", "page", "row", "reply", "card", "slide"]
+const TEXT_KEYS := ["text", "title", "sub", "page", "row", "reply", "card", "slide", "question", "notes", "end"]
 
 
 static func rules() -> Dictionary:
@@ -42,6 +42,9 @@ static func side(profile: PlayerProfile) -> String:
 ## The cast id an alias stands for in this side of the story ("flirt" is
 ## "rhea" for a man), or the id itself.
 static func cast_id(id: String, on_side: String) -> String:
+	if ":" in id:
+		# "amb:seat": somebody and the place they are in.
+		return "%s:%s" % [cast_id(id.get_slice(":", 0), on_side), id.get_slice(":", 1)]
 	var aliases: Dictionary = rules().get("aliases", {})
 	if aliases.has(id):
 		return str((aliases[id] as Dictionary).get(on_side, id))
@@ -82,7 +85,7 @@ static func _resolve(value: Variant, on_side: String, words: Dictionary, key: St
 				for id: Variant in item:
 					trust[cast_id(str(id), on_side)] = item[id]
 				made[name] = trust
-			elif name in ["put", "put_end", "put_back"] and item is Array:
+			elif name in ["put", "put_end", "put_back", "put_talked"] and item is Array:
 				var spots := []
 				for spot: Variant in item:
 					spots.append([cast_id(str(spot[0]), on_side), spot[1]] if spot is Array and (spot as Array).size() == 2

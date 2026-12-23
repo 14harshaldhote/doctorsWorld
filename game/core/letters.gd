@@ -54,11 +54,9 @@ static func unread_count(profile: PlayerProfile) -> int:
 
 static func mark_read(profile: PlayerProfile, slot: Dictionary) -> void:
 	var flag := READ_FLAG + str(slot.get("id", ""))
-	profile.set_flag(flag)
 	# Reading isn't part of the day: a day played again from the start
 	# doesn't seal the letter again.
-	if profile.morning.get("flags") is Dictionary:
-		(profile.morning["flags"] as Dictionary)[flag] = true
+	profile.keep_flag(flag)
 
 
 ## The letters that arrive as this day ends.

@@ -69,6 +69,8 @@ var conversation := ""
 var talking_with := ""
 ## The operation, once it has been played.
 var operation: OperationTask
+## How it ended ("won", "struggled" or "failed"), "" until it has.
+var outcome := ""
 var scrub_score := -1
 ## Extra setup for the operation (tests force a complication or a lost swab).
 var operation_setup := {}
@@ -437,8 +439,12 @@ func _place(id: String, at: Vector3, facing_point: Vector3) -> void:
 # --- The day ----------------------------------------------------------------
 
 func _begin_day() -> void:
-	# Started again after closing the game halfway: back to this morning.
+	# Closed halfway: on from the last part that was done (Bookmark), or
+	# back to this morning.
+	var mark := Bookmark.today(profile)
 	profile.begin_day()
+	if _carry_on(mark):
+		return
 	for flag: String in DAY_FLAGS:
 		profile.set_flag(flag, false)
 	stage = "morning"
@@ -454,11 +460,48 @@ func _begin_day() -> void:
 	_refresh_hud()
 
 
+## A part of the day is done: this is where a closed game carries on.
+## at: "consent", "scrub", "theatre" (scrubbed in) or "after" (it's over).
+func _keep_place(at: String) -> void:
+	Bookmark.keep(profile, {"theatre": at, "scrub": scrub_score, "outcome": outcome})
+	save_requested.emit()
+
+
+## False when there's no mark for today, or it isn't one of this day's.
+func _carry_on(mark: Dictionary) -> bool:
+	if mark.is_empty():
+		return false
+	var notes: Dictionary = mark["ward"]
+	var at := str(notes.get("theatre", ""))
+	var ended := str(notes.get("outcome", ""))
+	if at not in ["consent", "scrub", "theatre", "after"] or typeof(notes.get("scrub")) != TYPE_INT \
+			or (at == "after" and not XP.has(ended)):
+		Bookmark.clear(profile)
+		return false
+	profile.go_back(mark["snap"])
+	scrub_score = int(notes["scrub"])
+	outcome = ended
+	stage = at
+	mode = "story"
+	hud.set_talking(true)
+	overlay.fade("black", 0.01)
+	overlay.card("Day %d · %s" % [profile.day, profile.clock_text()], WardPlace.line(profile), 2.6)
+	_clear_in = 2.0
+	_place("you", WARD_DOOR, WARD_DOOR + Vector3(-1, 0, -1))
+	_place("iyer", WARD_DOOR + Vector3(-0.9, 0, -1.0), WARD_DOOR)
+	(people["tom"]["rig"] as AvatarRig).visible = false
+	(people["khan"]["rig"] as AvatarRig).visible = false
+	_refresh_hud()
+	_next_in = 2.5
+	_next = {"consent": _back_to_walking, "scrub": _to_the_sink, "theatre": _enter_theatre, "after": _after_operation}[at]
+	return true
+
+
 func _refresh_hud() -> void:
 	var rows := [
 		["Get Rohit's consent", profile.has_flag("rohit_consent")],
 		["Scrub in", scrub_score >= 0],
-		["Operate", operation != null],
+		["Operate", operation != null or not outcome.is_empty()],
 		["Talk to his mother", stage == "end"],
 	]
 	hud.set_tasks(rows, "Theatre day")
@@ -512,6 +555,7 @@ func _on_talk_finished(_skipped: bool) -> void:
 		"morning":
 			stage = "consent"
 			_back_to_walking()
+			_keep_place("consent")
 		"consent":
 			_after_consent()
 		"scrub":
@@ -520,7 +564,7 @@ func _on_talk_finished(_skipped: bool) -> void:
 			open_task("appendix")
 		_:
 			if finished.begins_with("after_"):
-				_talk("debrief_" + operation.outcome, "iyer")
+				_talk("debrief_" + outcome, "iyer")
 				return
 			if finished.begins_with("debrief_"):
 				_end_day()
@@ -538,6 +582,12 @@ func _back_to_walking() -> void:
 func _after_consent() -> void:
 	profile.set_flag("rohit_consent")
 	stage = "scrub"
+	_keep_place("scrub")
+	_to_the_sink()
+
+
+## Consent given: Tom waits at the sink and Dr. Iyer at the theatre door.
+func _to_the_sink() -> void:
 	var tom: AvatarRig = people["tom"]["rig"]
 	tom.visible = true
 	_place("tom", SINK + Vector3(1.15, 0, 0.75), SINK + Vector3(0, 0, 1.0))
@@ -752,6 +802,7 @@ func _on_task_finished(task: TrainingTask) -> void:
 		_refresh_hud()
 		return
 	var op := task as OperationTask
+	outcome = op.outcome
 	var xp := int(XP[op.outcome]) + XP_PER_STAR * op.stars()
 	profile.total_xp += xp
 	profile.record_score("appendix", op.score())
@@ -768,7 +819,7 @@ func _on_task_finished(task: TrainingTask) -> void:
 	view.show_result("+%d XP" % xp)
 	hud.refresh_profile()
 	_refresh_hud()
-	save_requested.emit()
+	_keep_place("after")
 
 
 func _close_task() -> void:
@@ -797,6 +848,7 @@ func _on_done() -> void:
 	var was := active
 	_close_task()
 	if was == "scrub":
+		_keep_place("theatre")
 		_enter_theatre()
 	else:
 		_after_operation()
@@ -847,7 +899,7 @@ func _after_operation() -> void:
 	_place("iyer", BED_SPOT + Vector3(0.8, 0, 0.45), mother_at)
 	_camera_mode = "talk"
 	_refresh_hud()
-	_talk("after_" + operation.outcome, "sunita")
+	_talk("after_" + outcome, "sunita")
 
 
 func _end_day() -> void:
@@ -858,7 +910,7 @@ func _end_day() -> void:
 		"struggled": "Rohit is in recovery, stable.",
 		"failed": "Rohit is in intensive care for the night."}
 	PhoneBook.note_day(profile, profile.day)
-	_end_in = overlay.end_card("Day %d · %s" % [profile.day, profile.clock_text()], str(where.get(operation.outcome, "")),
+	_end_in = overlay.end_card("Day %d · %s" % [profile.day, profile.clock_text()], str(where.get(outcome, "")),
 		DayHooks.end_card(profile, profile.day))
 	_refresh_hud()
 	save_requested.emit()
@@ -949,6 +1001,10 @@ func update(delta: float) -> void:
 		_intro_in -= delta
 		if _intro_in <= 0.0:
 			_talk("morning", "iyer")
+	if _next_in > 0.0:
+		_next_in -= delta
+		if _next_in <= 0.0:
+			_next.call()
 	if _end_in > 0.0:
 		# A tap on the end-of-day card cuts it short.
 		_end_in = minf(_end_in - delta, overlay.card_left())

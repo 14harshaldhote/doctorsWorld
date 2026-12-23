@@ -131,3 +131,62 @@ func test_the_first_session_of_a_career_shows_no_card() -> void:
 	expect_equal(_cards(main), 0, "nothing to come back for yet")
 	expect_equal(main.profile.last_played, "2026-11-16", "but the date is noted")
 	expect_equal(main.profile.total_xp, 900, "and nothing is paid")
+
+
+func test_one_missed_day_a_week_is_forgiven() -> void:
+	var profile := PlayerProfile.new()
+	for date in ["2026-11-10", "2026-11-11", "2026-11-12"]:
+		DailyReward.claim(profile, date)
+	var reward := DailyReward.claim(profile, "2026-11-14")
+	expect_equal([int(reward["streak"]), bool(reward["forgiven"])], [4, true], "one day missed: the row goes on")
+	expect_equal(int(reward["xp"]), DailyReward.xp_for(4, 0))
+	var again := PlayerProfile.from_dict(profile.to_dict())
+	reward = DailyReward.claim(profile, "2026-11-16")
+	expect_equal([int(reward["streak"]), bool(reward["forgiven"])], [1, false], "not twice in a week")
+	expect(not DailyReward.can_forgive(again, "2026-11-16"), "and closing the game doesn't change that")
+	for day in range(17, 22):
+		DailyReward.claim(profile, "2026-11-%d" % day)
+	reward = DailyReward.claim(profile, "2026-11-23")
+	expect_equal([int(reward["streak"]), bool(reward["forgiven"])], [7, true], "a week later it works again")
+	var new_one := PlayerProfile.new()
+	DailyReward.claim(new_one, "2026-11-10")
+	expect(not bool(DailyReward.claim(new_one, "2026-11-12")["forgiven"]), "there has to be a row to save")
+	var away := PlayerProfile.new()
+	DailyReward.claim(away, "2026-11-10")
+	DailyReward.claim(away, "2026-11-11")
+	expect_equal(int(DailyReward.claim(away, "2026-11-14")["streak"]), 1, "two missed days are two missed days")
+
+
+func test_the_card_says_what_happened_last_time() -> void:
+	DailyReward.today_override = "2026-11-16"
+	var main := _main(12)
+	var profile := main.profile
+	expect(Recap.of(PlayerProfile.new()).is_empty(), "nothing to remember yet")
+	profile.diary = [{"d": 10, "t": "An old page. Nothing in it."},
+		{"d": 11, "t": "Dr. Sethi had his lunch. The patient had his operation. In that order."}]
+	Threads.mark_played(profile, "drw_sign", 10)
+	profile.last_played = "2026-11-15"
+	var recap := Recap.of(profile)
+	expect_equal([recap["day"], recap["diary"]], [11, "Dr. Sethi had his lunch. The patient had his operation."])
+	expect_equal(recap["title"], "Drawer four", "the story that is still open")
+	expect(str(recap["question"]).ends_with("?"))
+	var card := WelcomeCard.new({"xp": 25, "streak": 4, "next": 30, "forgiven": true}, recap)
+	main.add_child(card)
+	expect((card.find_child("Said", true, false) as Label).text == recap["diary"])
+	expect((card.find_child("Question", true, false) as Label).text == recap["question"])
+	expect((card.find_child("Body", true, false) as Label).text.contains("+25 XP"))
+	expect((card.find_child("Tomorrow", true, false) as Label).text.contains("once a week"))
+	card.go_button.pressed.emit()
+
+
+func test_what_waits_now_is_said_in_the_right_day() -> void:
+	var profile := PlayerProfile.new()
+	profile.created = true
+	for day in range(2, 40):
+		profile.day = day
+		var now := Recap.now(profile)
+		expect(not now.is_empty() and not now.contains("Tomorrow") and not now.contains("Today night"), now)
+	profile.day = 13
+	profile.minutes = 14 * 60 + 30
+	Bookmark.keep(profile, {})
+	expect(Recap.now(profile).contains("14:30"), "a day closed halfway: %s" % Recap.now(profile))

@@ -97,15 +97,9 @@ static func guess(profile: PlayerProfile, option_id: String, date: String = "") 
 		profile.add_count("mysteries_solved", 1)
 		var best := profile.count("mystery_best", CLUES + 1)
 		profile.set_count("mystery_best", mini(best, clues))
-	profile.total_xp += xp
-	if int(profile.morning.get("day", -1)) == profile.day:
-		profile.morning["total_xp"] = int(profile.morning.get("total_xp", profile.total_xp - xp)) + xp
-		var counters: Dictionary = profile.morning.get("counters", {})
-		for key: String in ["mystery_week", "mystery_right", "mystery_clues", "mystery_pick", "mysteries_tried",
-				"mysteries_solved", "mystery_best"]:
-			if profile.counters.has(key):
-				counters[key] = profile.count(key)
-		profile.morning["counters"] = counters
+	profile.keep_xp(xp)
+	profile.keep_counts(["mystery_week", "mystery_right", "mystery_clues", "mystery_pick", "mysteries_tried",
+		"mysteries_solved", "mystery_best"])
 	return {"right": right, "xp": xp, "clues": clues, "answer": _option_text(mystery, str(mystery.get("answer", ""))),
 		"explain": str(mystery.get("explain", ""))}
 

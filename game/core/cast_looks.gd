@@ -180,11 +180,58 @@ const LOOKS := {
 		"brows": 0, "scrubs": 6, "coat": true, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "doctor"],
 	"shalini": [{"skin": 3, "face": 1, "height": 2, "hair_style": 7, "hair_colour": 1, "glasses": 4, "brows": 1,
 		"scrubs": 6, "coat": true, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "doctor"],
+	# The long stories (Threads): built only on their own days.
+	"dattaram": [{"skin": 7, "face": 4, "body": 0, "height": 2, "hair_style": 0, "hair_colour": 6, "facial_hair": 2,
+		"brows": 4, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "patient"],
+	"sulabha": [{"skin": 6, "face": 1, "body": 1, "height": 1, "hair_style": 8, "hair_colour": 0, "glasses": 2,
+		"brows": 1, "scrubs": 1, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.WORRIED, "kurta"],
+	"ganu": [{"skin": 7, "face": 5, "body": 1, "height": 1, "hair_style": 1, "hair_colour": 6, "facial_hair": 1,
+		"brows": 3, "scrubs": 6, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "doctor"],
+	"pendse": [{"skin": 3, "face": 4, "body": 0, "height": 2, "hair_style": 2, "hair_colour": 6, "facial_hair": 4,
+		"glasses": 1, "brows": 3, "scrubs": 5, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "kurta"],
+	"soman": [{"skin": 4, "face": 0, "body": 1, "height": 2, "hair_style": 2, "hair_colour": 5, "facial_hair": 2,
+		"glasses": 3, "brows": 3, "coat": false, "stethoscope": false}, AvatarConfig.Mood.TIRED, "patient"],
+	"tawde": [{"skin": 5, "face": 5, "body": 0, "height": 1, "hair_style": 1, "hair_colour": 5, "facial_hair": 2,
+		"glasses": 5, "brows": 4, "scrubs": 3, "coat": false, "stethoscope": false}, AvatarConfig.Mood.TIRED, "casual"],
+	"trupti": [{"skin": 5, "face": 1, "body": 0, "height": 2, "hair_style": 7, "hair_colour": 0, "glasses": 4,
+		"brows": 1, "scrubs": 0, "stethoscope": false, "watch": true}, AvatarConfig.Mood.FOCUSED, "doctor"],
+	"ballal": [{"skin": 4, "face": 0, "body": 2, "height": 2, "hair_style": 2, "hair_colour": 5, "facial_hair": 2,
+		"glasses": 1, "brows": 0, "scrubs": 7, "coat": false, "stethoscope": false, "watch": true},
+		AvatarConfig.Mood.HAPPY, "casual"],
+	"bhau": [{"skin": 6, "face": 5, "body": 2, "height": 3, "hair_style": 0, "hair_colour": 0, "facial_hair": 2,
+		"brows": 3, "scrubs": 2, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.HAPPY, "kurta"],
+	"meher": [{"skin": 4, "face": 1, "body": 0, "height": 3, "hair_style": 5, "hair_colour": 1, "eyes": 3, "brows": 1,
+		"glasses": 2, "coat": false, "stethoscope": false}, AvatarConfig.Mood.TIRED, "patient"],
+	"kaveri": [{"skin": 6, "face": 3, "body": 0, "height": 0, "hair_style": 8, "hair_colour": 0, "eyes": 5, "brows": 1,
+		"scrubs": 2, "coat": false, "stethoscope": false}, AvatarConfig.Mood.WORRIED, "kurta"],
+	"kaveri_mum": [{"skin": 6, "face": 0, "body": 1, "height": 1, "hair_style": 7, "hair_colour": 1, "brows": 4,
+		"scrubs": 4, "coat": false, "stethoscope": false}, AvatarConfig.Mood.WORRIED, "kurta"],
+	"gopal": [{"skin": 6, "face": 2, "body": 1, "height": 2, "hair_style": 0, "hair_colour": 0, "facial_hair": 1,
+		"brows": 4, "scrubs": 1, "coat": false, "stethoscope": false}, AvatarConfig.Mood.SHOCKED, "casual"],
+	"arti": [{"skin": 5, "face": 3, "body": 0, "height": 1, "hair_style": 9, "hair_colour": 0, "eyes": 6, "brows": 1,
+		"scrubs": 1, "coat": false, "stethoscope": false}, AvatarConfig.Mood.TIRED, "kurta"],
+	"tara": [{"skin": 5, "face": 1, "body": 1, "height": 3, "hair_style": 6, "hair_colour": 0, "eyes": 7, "brows": 1,
+		"scrubs": 1, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.HAPPY, "doctor"],
+	"veer": [{"skin": 5, "face": 2, "body": 1, "height": 4, "hair_style": 3, "hair_colour": 0, "facial_hair": 4,
+		"brows": 2, "scrubs": 1, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.HAPPY, "doctor"],
+	"sarla": [{"skin": 7, "face": 0, "body": 1, "height": 1, "hair_style": 7, "hair_colour": 1, "brows": 3,
+		"scrubs": 3, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "kurta"],
+	"shinde": [{"skin": 6, "face": 2, "body": 1, "height": 2, "hair_style": 0, "hair_colour": 0, "facial_hair": 1,
+		"brows": 3, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "patient"],
 }
 ## Children and a teenager are smaller.
-const SCALES := {"aarav": 0.64, "dev": 0.9}
+const SCALES := {"aarav": 0.64, "dev": 0.9, "kaveri": 0.95}
 ## People who never set foot on Ward 4.
 const OFF_THE_WARD := ["varun", "mani"]
+
+
+## People of the long stories (Threads): built only on their own days.
+const VISITORS := ["dattaram", "sulabha", "ganu", "pendse", "soman", "tawde", "trupti", "ballal", "bhau", "meher",
+	"kaveri", "kaveri_mum", "gopal", "arti", "tara", "veer", "sarla", "shinde"]
+
+
+static func visits(id: String) -> bool:
+	return id in VISITORS
 
 
 static func has(id: String) -> bool:

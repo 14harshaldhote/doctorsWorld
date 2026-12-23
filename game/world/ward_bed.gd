@@ -43,6 +43,7 @@ var curtain: Node3D
 var _blanket_flat: Node3D
 var _blanket_up: Node3D
 var _blanket_legs: Node3D
+var _left: Node3D
 
 
 func _init(bed_id: String = "bed1", bed_label: String = "Bed 1", is_trolley: bool = false) -> void:
@@ -104,6 +105,29 @@ func _build() -> void:
 	var number := label3d(label.to_upper(), 34, TEAL, 0.004)
 	number.position = Vector3(0, 1.12, -1.04)
 	add_child(number)
+
+
+## What somebody who walked off in the night left behind: the drip, still
+## running onto the floor, and a pair of slippers, side by side.
+func leave_behind(on: bool) -> void:
+	if _left != null:
+		remove_child(_left)
+		_left.queue_free()
+		_left = null
+	if not on:
+		return
+	_left = LowPoly.joint(self, "LeftBehind", Vector3.ZERO)
+	LowPoly.put(_left, LowPoly.cylinder(0.013, 0.013, 1.75, 6, STEEL), Vector3(0.72, 0.9, -0.3))
+	for turn in 3:
+		LowPoly.put(_left, LowPoly.box(Vector3(0.44, 0.02, 0.03), STEEL_DARK), Vector3(0.72, 0.03, -0.3), Vector3(0, turn * PI / 3.0, 0))
+	LowPoly.put(_left, LowPoly.box(Vector3(0.2, 0.02, 0.02), STEEL), Vector3(0.72, 1.77, -0.3))
+	LowPoly.put(_left, LowPoly.box(Vector3(0.11, 0.2, 0.045), Color("#E8F4F8")), Vector3(0.64, 1.64, -0.3))
+	LowPoly.put(_left, LowPoly.box(Vector3(0.1, 0.07, 0.047), Color("#BFE0EC")), Vector3(0.64, 1.575, -0.3))
+	LowPoly.put(_left, LowPoly.cylinder(0.005, 0.005, 1.5, 5, Color("#DDEFF5")), Vector3(0.66, 0.8, -0.24), Vector3(0.03, 0, 0.02))
+	LowPoly.put(_left, LowPoly.cylinder(0.2, 0.2, 0.006, 14, Color("#A9CFDC")), Vector3(0.7, 0.006, -0.12), Vector3.ZERO, Vector3(1.0, 1.0, 0.7))
+	for side: float in [-0.065, 0.065]:
+		LowPoly.put(_left, LowPoly.box(Vector3(0.095, 0.022, 0.25), Color("#5F3D2A")), Vector3(0.72 + side, 0.014, 0.62))
+		LowPoly.put(_left, LowPoly.box(Vector3(0.097, 0.035, 0.06), Color("#2F4B8E")), Vector3(0.72 + side, 0.04, 0.68))
 
 
 ## Where a visitor sits beside the bed (on the far side from the doctor).

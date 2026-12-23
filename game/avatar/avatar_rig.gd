@@ -97,6 +97,8 @@ const GESTURES := {
 	# Holding a cricket bat in both hands, low in front (car-park cricket).
 	"bat": {"R": [-0.62, 0.0, -0.32, -0.42, 0.0, 0.0], "L": [-0.7, 0.0, -0.4, -0.3, 0.0, 0.0]},
 }
+## Both arms round something against the chest (Props.IN_ARMS).
+const CRADLE := [-0.42, 0.0, -0.02, -1.3, -0.72, 0.0]
 ## Head movements: nods and shakes play once, the others hold for the line.
 const HEAD_GESTURES := ["nod", "shake", "tilt", "down", "up"]
 const ARM_REST := [0.0, 0.0, -0.09, -0.2, 0.0, 0.0]
@@ -266,28 +268,28 @@ func say_syllable() -> void:
 	_since_syllable = 0.0
 
 
-## Puts a prop ("pager", "letter", "certificate", "coffee") in a hand.
+## Puts a prop (Props.ITEMS) in a hand, or in both arms if it is one of
+## those (a baby, a box).
 func hold(item: String, side: String = "R") -> void:
 	drop(side)
-	var elbow := joint("Elbow" + side)
-	if elbow == null:
+	var in_arms := item in Props.IN_ARMS
+	var joined := joint("Torso") if in_arms else joint("Elbow" + side)
+	if joined == null:
 		return
 	var prop := Props.make(item)
 	prop.name = "Held" + side
-	elbow.add_child(prop)
-	prop.position = Vector3(0, -0.345, 0.02)
+	joined.add_child(prop)
+	prop.position = Vector3(0, 0.27, 0.27) if in_arms else Vector3(0, -0.345, 0.02)
 	_props[side] = item
 
 
 func drop(side: String = "R") -> void:
 	_props.erase(side)
-	var elbow := joint("Elbow" + side)
-	if elbow == null:
-		return
-	var old := elbow.get_node_or_null("Held" + side)
-	if old != null:
-		elbow.remove_child(old)
-		old.free()
+	for joined: Node3D in [joint("Elbow" + side), joint("Torso")]:
+		var old := joined.get_node_or_null("Held" + side) if joined != null else null
+		if old != null:
+			joined.remove_child(old)
+			old.free()
 
 
 ## The prop in a hand, or "".
@@ -855,6 +857,9 @@ func set_pose(phase: float, walk: float, breath: float = 0.0) -> void:
 ## The gesture an arm should take now: the active gesture's pose for that arm,
 ## the holding pose when the hand has a prop, or null to hang loose.
 func _arm_goal(side: String) -> Variant:
+	# Nobody waves with a baby in their arms.
+	if held() in Props.IN_ARMS:
+		return CRADLE
 	var move: Dictionary = GESTURES.get(gesture, {})
 	if move.has(side):
 		return move[side]
@@ -884,7 +889,7 @@ func _update_upper(delta: float, snap: bool = false) -> void:
 		_arm_weight[side] = lerpf(_arm_weight[side], 1.0 if goal != null else 0.0, rate)
 		var weight: float = _arm_weight[side]
 		var arm: Array = now.duplicate()
-		if goal != null and move.has(side):
+		if goal != null and move.has(side) and held() not in Props.IN_ARMS:
 			if speaking and move.has("beat"):
 				arm[3] += sin(t * 6.5 + (0.0 if side == "R" else 1.7)) * float(move["beat"])
 				arm[0] += sin(t * 3.3) * float(move["beat"]) * 0.3

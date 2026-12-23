@@ -203,7 +203,15 @@ func test_props_go_in_the_hands_and_survive_a_rebuild() -> void:
 	for item: String in Props.ITEMS:
 		rig.hold(item)
 		expect_equal(rig.held(), item)
-		expect(rig.joint("ElbowR").get_node_or_null("HeldR") != null, "%s is in the hand" % item)
+		var joined := "Torso" if item in Props.IN_ARMS else "ElbowR"
+		expect(rig.joint(joined).get_node_or_null("HeldR") != null, "%s is in the hand, or in both arms" % item)
+	rig.hold("baby")
+	rig.set_gesture("point")
+	rig.settle()
+	expect(is_equal_approx(rig.joint("ShoulderL").rotation.x, rig.joint("ShoulderR").rotation.x), "nobody points with a baby in their arms")
+	rig.hold("letter")
+	expect(rig.joint("Torso").get_node_or_null("HeldR") == null, "the baby has been handed on")
+	rig.set_gesture("")
 	rig.hold("coffee", "L")
 	rig.build()
 	expect_equal(rig.held("L"), "coffee", "still holding the coffee after a rebuild")

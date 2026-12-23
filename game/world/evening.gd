@@ -31,7 +31,9 @@ signal finished
 
 ## The party is winding down after this.
 const PARTY_UNTIL := 22 * 60
-const CANTEEN_ROWS := ["party", "canteen", "cricket", "radio", "hostel"]
+## A long story (Threads) starts no later than this.
+const THREAD_UNTIL := 23 * 60 + 10
+const CANTEEN_ROWS := ["party", "thread", "canteen", "cricket", "radio", "hostel"]
 const HOSTEL_ROWS := ["party", "more", "call", "eat", "study", "scroll"]
 ## The most posts one night in bed, and the newest post seen in bed before.
 const SCROLL_MOST := 8
@@ -71,6 +73,8 @@ var after := {}
 ## {id, bed, food}, else {}.
 var night_call := {}
 var _had_after := false
+## The part of a long story somebody offers tonight (Threads.tonight), or {}.
+var thread := {}
 ## Tonight's feed in bed, still to scroll (newest first), and how far.
 var _feed_queue: Array = []
 var _scrolled := 0
@@ -146,10 +150,17 @@ func _ready() -> void:
 	songs.called = profile.called()
 	songs.finished.connect(_end_radio)
 	add_child(songs)
+	var mark := _mark()
+	if not mark.is_empty():
+		profile.go_back(mark["snap"])
 	party = Life.party_on(profile, day)
 	minutes = Life.start_minutes(_left_at)
 	staff = Life.staff_tonight(profile, day)
 	invited = Invitations.today(profile, day)
+	thread = Threads.tonight(profile, day)
+	if not mark.is_empty():
+		_carry_on(mark["ward"])
+		return
 	_go("canteen")
 	Music.cue("night")
 	overlay.fade("clear", 0.7)
@@ -162,6 +173,39 @@ func _ready() -> void:
 		show_menu()
 	else:
 		_start_after(waiting)
+
+
+## Closed halfway through this evening: the mark made the last time the
+## menu was open (Bookmark), else {}.
+func _mark() -> Dictionary:
+	var mark := Bookmark.today(profile)
+	if mark.is_empty():
+		return {}
+	var notes: Dictionary = mark["ward"]
+	if notes.get("evening") != day or notes.get("where") not in ["canteen", "hostel_room"] or typeof(notes.get("minutes")) != TYPE_INT \
+			or typeof(notes.get("done")) != TYPE_DICTIONARY or typeof(notes.get("feed")) != TYPE_ARRAY:
+		return {}
+	return mark
+
+
+func _keep_place() -> void:
+	Bookmark.keep(profile, {"evening": day, "where": where, "minutes": minutes, "done": done.duplicate(), "ate": ate,
+		"chai": chai_with, "after": _had_after, "feed": _feed_queue.duplicate(true), "scrolled": _scrolled})
+
+
+## The same evening, at the same hour, with what's been done done.
+func _carry_on(notes: Dictionary) -> void:
+	minutes = int(notes["minutes"])
+	done = (notes["done"] as Dictionary).duplicate()
+	ate = bool(notes.get("ate", false))
+	chai_with = str(notes.get("chai", ""))
+	_had_after = bool(notes.get("after", false))
+	_feed_queue = (notes["feed"] as Array).duplicate(true)
+	_scrolled = int(notes.get("scrolled", 0))
+	_go(str(notes["where"]))
+	Music.cue("night")
+	overlay.fade("clear", 0.7)
+	show_menu()
 
 
 func _process(delta: float) -> void:
@@ -209,6 +253,7 @@ func show_menu() -> void:
 	_start_shot("wide", 0.5)
 	panel.visible = true
 	panel.show_state(_state())
+	_keep_place()
 
 
 ## What the panel shows: the clock, how long the doctor would sleep if they
@@ -247,7 +292,12 @@ func rows() -> Array[Dictionary]:
 		var entry := _activity(id)
 		var row := {"id": id, "title": str(entry.get("title", id.capitalize())), "sub": str(entry.get("sub", "")),
 			"minutes": int(entry.get("minutes", 0)), "highlight": false}
-		if id == "party":
+		if id == "thread":
+			row["title"] = str((thread.get("row", ["", ""]) as Array)[0])
+			row["sub"] = str((thread.get("row", ["", ""]) as Array)[1])
+			row["minutes"] = int(thread.get("minutes", 40))
+			row["highlight"] = true
+		elif id == "party":
 			var tonight := Life.party(party)
 			row["title"] = str(tonight.get("title", "A party"))
 			row["sub"] = str(tonight.get("sub", ""))
@@ -278,6 +328,10 @@ func available(id: String) -> bool:
 	match id:
 		"party":
 			return not party.is_empty() and minutes <= PARTY_UNTIL
+		"thread":
+			# Not after an after-hours scene, and not in the middle of the night.
+			return where == "canteen" and not thread.is_empty() and not _had_after \
+					and minutes <= int(thread.get("until", THREAD_UNTIL))
 		"canteen":
 			return not chai_staff().is_empty()
 		"cricket":
@@ -305,6 +359,8 @@ func choose(id: String) -> void:
 	match id:
 		"party":
 			_start_party()
+		"thread":
+			_start_after(thread)
 		"canteen":
 			_start_chai()
 		"cricket":
@@ -335,6 +391,11 @@ func _go(place: String, guests: Array = [], late: Array = []) -> void:
 		current_set.queue_free()
 	where = place
 	current_set = EveningSet.new(profile, place)
+	# The diyas and the rangoli are for a party, and the morning after it.
+	current_set.festive = false
+	for which: String in [party, Life.party_on(profile, day), Life.party_on(profile, day - 1)]:
+		if not which.is_empty() and str(Life.party(which).get("where", "")) == "terrace":
+			current_set.festive = true
 	add_child(current_set)
 	match place:
 		"canteen":
@@ -652,7 +713,7 @@ func _after_party() -> void:
 # --- What the conversations ask for ----------------------------------------------------
 
 ## The evening's own story actions (see perform).
-const ACTIONS := ["shot", "join", "game", "page", "arrive", "card"]
+const ACTIONS := ["shot", "join", "game", "page", "arrive", "card", "room"]
 
 
 func perform(step: Dictionary) -> Variant:
@@ -671,6 +732,8 @@ func perform(step: Dictionary) -> Variant:
 			return 1.4
 		"arrive":
 			return _arrive(str(step.get("who", "")))
+		"room":
+			return current_set.room.act(str(step.get("what", ""))) if current_set.room != null else 0.0
 		"card":
 			# A card over a dark screen inside a talk; the talk comes back after.
 			var time := float(step.get("time", 2.4))
@@ -722,7 +785,7 @@ func _on_story_finished(_skipped: bool) -> void:
 ## should see), then the evening goes on from the canteen.
 func _start_after(waiting: Dictionary) -> void:
 	after = waiting
-	_had_after = true
+	_had_after = _had_after or not waiting.has("thread")
 	var place := str(waiting.get("place", "canteen"))
 	var who := str(waiting.get("with", ""))
 	var people: Array = [who]
@@ -744,15 +807,21 @@ func _start_after(waiting: Dictionary) -> void:
 			steps.append({"do": "shot", "name": "talk"})
 		if waiting.has("steps"):
 			steps.append_array(waiting["steps"])
+		elif waiting.has("thread"):
+			steps.append_array(Threads.steps(str(waiting["talk"]), profile))
 		else:
 			steps.append_array(AfterHours.steps(str(waiting.get("talk", "")), profile))
 		_play("after", steps)
-		story.focus = who
+		story.focus = who.get_slice(":", 0)
 	_card(str(waiting.get("title", "")), str(waiting.get("sub", "")), begin, 3.4)
 
 
 func _end_after() -> void:
-	AfterHours.mark_played(profile, str(after.get("talk", "")), day)
+	if after.has("thread"):
+		Threads.mark_played(profile, str(after["id"]), day)
+		thread = Threads.tonight(profile, day)
+	else:
+		AfterHours.mark_played(profile, str(after.get("talk", "")), day)
 	minutes += int(after.get("minutes", 30))
 	# A night that went on longer than a chai (the on-call room).
 	var more: Dictionary = after.get("more", {})
@@ -1020,6 +1089,7 @@ func _close_night(bed: int, had_food: bool, woken: int) -> void:
 	if not invited.is_empty():
 		var went := done.has("cricket") if str(invited["kind"]) == "cricket" else chai_with == str(invited["who"])
 		Invitations.close(profile, day, went)
+	Bookmark.clear(profile)
 	Life.go_to_bed(profile, day, bed, had_food, done.keys(), woken)
 	var lost := profile.count(Life.LOST)
 	var hours := maxf(0.0, Life.sleep_hours(bed, had_food) - float(lost) / 60.0)

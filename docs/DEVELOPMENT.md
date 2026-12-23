@@ -624,7 +624,10 @@ the badges, and the Today page end to end.
 first open on a new local date pays `xp_for(streak, rank)`, moves the streak
 on (or back to one after a gap) and returns what to show; `Main.welcome_back`
 puts a `WelcomeCard` over the screen and disables the screen's processing
-until the card closes. The career's first session only notes the date. Tests
+until the card closes. One missed day is forgiven, once in `FORGIVE_EVERY`
+days (the counter `day_forgiven`). Once there is a diary page the card is
+"Last time at Riverside" (`Recap.of`): two sentences from the last page, the
+question of the newest open story and what is waiting now. The career's first session only notes the date. Tests
 set `DailyReward.today_override`.
 
 ## Reminders
@@ -2126,6 +2129,45 @@ Checks: `tests/unit/test_inside.gd` and `test_real_room.gd`, the `inside` part o
 `tools/inside_look.gd` (pictures, drawn or `room`, `outside`, `table` for
 the table from every side, and `safety` for the cards) and `profile.gd -- operation,inside,room`: about 1.2 ms a frame of the
 game's own code in a real room, 0.3 for the usual view.
+
+## Long stories, files and carrying on (1.39.0)
+
+**Threads** (`game/story/threads.gd`) are stories told over many days, a scene
+at a time, anywhere in the hospital. `story/threads.json` says when, where and
+who: each part has `days`, what it `after`s, a `gap` in days, conditions, the
+beat it becomes on the ward (`go` a place, or `where` a room) or the evening it
+is told in, and the `note` the phone keeps. `story/thread_talks.json` holds the
+scenes, about ten lines each, for either side. A day takes one ward part at
+most (`Threads.today`), and an evening one (`Threads.tonight`). A career that
+is already past a part's days gets it later (`late`). Read the parts in order
+with `test_threads.gd`, which plays every one of them to its end on both sides,
+with every answer.
+
+Their lines have no recordings yet and are shown in silence
+(`StoryBook.RULE_BOOKS`, which the recording tests leave out).
+
+- **Rooms** (`StoryRoom`): records, morgue, tanks, store, theatre four, stairs,
+  office, quiet room, ambulance bay. `{"do": "room", "what": ...}` makes a room
+  do something (a drawer slides out, a wall gets painted).
+- **Things in hands** (`Props.ITEMS`): what is carried on both arms (`IN_ARMS`)
+  hangs on the chest with the arms round it. A scene that hands something out
+  takes it back at the end, also when it is skipped.
+- **Files** (`CaseFiles`, `FilesPages`, `story/files.json`): the phone's app of
+  150 short mysteries. Three come each morning (never more than six waiting),
+  one more a day can be asked for. The first answer in the list is the right
+  one; the phone shuffles them the same way each time. A file with `after`
+  comes the morning after that scene. Answers stay when a day goes back.
+
+**Carrying on.** `Bookmark` keeps the career as it was at a quiet moment
+together with the ward (`WardPlace`), casualty (`ShiftKeeper`), theatre or the
+evening, packed into the save. A game closed halfway carries on from the last
+mark, and a mark that can't be read is ignored: the day starts from the
+morning. What is given for coming in, letters and files uses
+`PlayerProfile.keep_xp`, `keep_counts` and `keep_flag`, which write into the
+marks too.
+
+Checks: `test_threads.gd`, `test_case_files.gd`, `test_bookmark.gd`,
+`test_daily_reward.gd`.
 
 ## Performance
 

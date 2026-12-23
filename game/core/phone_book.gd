@@ -573,6 +573,8 @@ static func app_unread(profile: PlayerProfile, app: String, live_lab: Array = []
 	match app:
 		"diary":
 			return Diary.unread(profile)
+		"files":
+			return CaseFiles.unread(profile).size()
 		"chats":
 			var total := 0
 			for entry: Dictionary in chats(profile):

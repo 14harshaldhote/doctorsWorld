@@ -82,6 +82,7 @@ func _notification(what: int) -> void:
 		FrameBudget.set_away(false)
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		Speech.stop()
+		_keep_place()
 		if profile != null:
 			Reminders.refresh(profile)
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
@@ -245,7 +246,7 @@ func show_hospital() -> void:
 
 ## The card for a new day's XP, over the screen, which waits until it closes.
 func welcome_back(reward: Dictionary) -> WelcomeCard:
-	var card := WelcomeCard.new(reward)
+	var card := WelcomeCard.new(reward, Recap.of(profile))
 	var paused := screen
 	if paused != null:
 		paused.process_mode = Node.PROCESS_MODE_DISABLED
@@ -400,6 +401,7 @@ func _close_day(finished: int) -> void:
 		Diary.write(profile, finished)
 	profile.day = finished + 1
 	profile.minutes = PlayerProfile.DAY_START
+	Bookmark.clear(profile)
 	profile.set_flag(Drills.FLAG, not Drills.planned(profile, profile.day).is_empty())
 	_save()
 
@@ -424,7 +426,16 @@ func _start_day(day: int) -> void:
 	show_hospital()
 
 
+## The doctor's place in the middle of a day on the ward is kept as the game
+## is closed, goes to the back, or is left for another screen.
+func _keep_place() -> void:
+	if screen is Ward:
+		(screen as Ward).keep_place()
+
+
 func _on_menu_choice(choice: String) -> void:
+	if choice != "save":
+		_keep_place()
 	match choice:
 		"look":
 			show_creator(true)

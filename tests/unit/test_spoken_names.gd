@@ -185,10 +185,13 @@ func test_the_name_list_is_recorded() -> void:
 		expect(VoiceBank.can_say_name("grace", test_name), "Sister Grace says %s" % test_name)
 
 
+## The long stories' scenes (1.39.0) have no recordings yet and are shown in
+## silence, so nothing in them says a name aloud.
 func _story_lines() -> Array:
 	var found := []
 	for file_name in DirAccess.get_files_at("res://story"):
-		if not file_name.ends_with(".json") or file_name in ["cast.json", "cases.json", "patients.json", "mistakes.json"]:
+		if not file_name.ends_with(".json") or file_name in ["cast.json", "cases.json", "patients.json", "mistakes.json",
+				"thread_talks.json"]:
 			continue
 		_walk(JSON.parse_string(FileAccess.get_file_as_string("res://story/" + file_name)), found)
 	return found

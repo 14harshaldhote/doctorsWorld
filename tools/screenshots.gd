@@ -658,6 +658,11 @@ func _daily_shots() -> void:
 	for trust: Array in [["priya", 88], ["iyer", 58], ["malhotra", 22], ["varun", 34], ["grace", 76]]:
 		proud.relationships[str(trust[0])] = int(trust[1])
 	await _shot("162b-team", CareerMap.new(proud, "team"))
+	# Last time at Riverside, on the first open of a new day.
+	var back := sample_profile_on_ward(12, ["beds_checked"])
+	back.diary = [{"d": 11, "t": "My first keyhole operation. I stared at a screen for an hour and, for once, nobody told me to put it away."}]
+	Threads.mark_played(back, "drw_sign", 10)
+	await _shot("162o-last-time", WelcomeCard.new({"xp": 25, "streak": 4, "next": 30, "forgiven": true}, Recap.of(back)))
 	DailyReward.today_override = ""
 	# Ward 4 on a drawn desk, and through a pretend phone over a table.
 	for with_phone: bool in [false, true]:
@@ -1109,6 +1114,17 @@ func _phone_shots() -> void:
 		p.open_app("feed"))
 	await _phone_shot("180-phone-photos", 22, 21 * 60 + 10, ["crash_photo"], func(_w: Ward, p: PhonePanel) -> void:
 		p.open_app("photos"))
+	# The Files app: three folders waiting, and one that has been answered.
+	await _phone_shot("182b-phone-files", 12, 9 * 60 + 40, [], func(w: Ward, p: PhonePanel) -> void:
+		CaseFiles.deliver(w.profile)
+		p.open_app("files"))
+	await _phone_shot("182c-phone-file", 12, 9 * 60 + 40, [], func(w: Ward, p: PhonePanel) -> void:
+		CaseFiles.deliver(w.profile)
+		var id := str(CaseFiles.unread(w.profile)[0]["id"])
+		p.open_app("files")
+		p._show("file", id)
+		CaseFiles.answer(w.profile, id, 1)
+		p._show("file", id, false))
 	# Casualty's results coming back to the Lab app.
 	var lab := _casualty_ward(12)
 	await _shot("181-phone-lab", lab, func() -> void:

@@ -17,7 +17,7 @@ signal call_ended(call_id: String)
 
 const APPS := [["chats", "Chats", "chat"], ["calls", "Calls", "call"], ["today", "Today", "pager"],
 	["feed", "Feed", "feed"], ["photos", "Photos", "photo"], ["maps", "Maps", "map"],
-	["radio", "Radio", "radio"], ["diary", "Diary", "book"]]
+	["radio", "Radio", "radio"], ["diary", "Diary", "book"], ["files", "Files", "file"]]
 ## Apps that live inside another now: the lab and the pager are Today
 ## (1.31.0).
 const MOVED := {"lab": "today", "pager": "today"}
@@ -90,6 +90,8 @@ var _radio_line := -2
 var _radio_phase := ""
 ## True between a press on the shade and its release.
 var _shade_down := false
+## The pages of the Files app.
+var files := FilesPages.new(self)
 
 
 func _init(for_profile: PlayerProfile = null) -> void:
@@ -368,6 +370,16 @@ func _show(to: String, arg: String = "", clear_history: bool = true) -> void:
 			built = _casebook_page()
 		"envelope":
 			built = _envelope_page()
+		"files":
+			built = files.home()
+		"file":
+			built = files.file(arg)
+		"files_drawer":
+			built = files.drawer(arg)
+		"files_open":
+			built = files.open_questions()
+		"files_sun":
+			built = files.rising_sun()
 		"old_diary":
 			built = _old_diary_page()
 		"old_diary_day":
@@ -391,6 +403,9 @@ func _page_signature() -> String:
 			return "%d|%d|%s" % [pager_log.size(), _lab_items().size(), str(place_now().get("next", ""))]
 		"radio":
 			return "%s|%s|%s" % [radio.playing(), radio.song_id, str(radio.request.get("text", ""))] if radio != null else ""
+		"files", "file", "files_drawer", "files_open", "files_sun":
+			# Nothing comes in while a file is being read.
+			return page
 	return "%d|%d" % [PhoneBook.arrived(profile).size(), PhoneBook.badge(profile)]
 
 
@@ -429,6 +444,16 @@ func _pin_scroll() -> void:
 func _scroll_position() -> int:
 	var scroll := _holder.find_child("Scroll", true, false) as ScrollContainer
 	return scroll.scroll_vertical if scroll != null else 0
+
+
+## Scrolls down until something on the page shows, once it has been laid out.
+func show_down_to(what: String) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var target := _holder.find_child(what, true, false) as Control if _holder != null else null
+	var scroll := _holder.find_child("Scroll", true, false) as ScrollContainer if _holder != null else null
+	if target != null and scroll != null:
+		scroll.ensure_control_visible(target)
 
 
 func _set_scroll(value: int) -> void:
@@ -656,7 +681,7 @@ func _app_button(app: String, title: String, icon: String, live: Array) -> Contr
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var colour: Color = {"chats": Color("#2E9E6B"), "calls": Color("#3B8F5A"), "today": Color("#C98A1E"),
 		"feed": Color("#C2457A"), "photos": Color("#E07A3C"), "maps": Color("#3E7CB1"),
-		"radio": Color("#B0482F"), "diary": Color("#7A5C3E")}.get(app, UiKit.TEAL)
+		"radio": Color("#B0482F"), "diary": Color("#7A5C3E"), "files": Color("#A3812F")}.get(app, UiKit.TEAL)
 	button.add_theme_stylebox_override("normal", UiKit.box(colour, 12))
 	button.add_theme_stylebox_override("hover", UiKit.box(colour, 12))
 	button.add_theme_stylebox_override("focus", UiKit.box(colour, 12))

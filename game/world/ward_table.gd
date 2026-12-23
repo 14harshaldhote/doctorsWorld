@@ -55,7 +55,7 @@ func _init(for_ward: Ward) -> void:
 	view.changed.connect(_on_changed)
 	view.arrived.connect(_on_arrived)
 	ward.hud.can_table = true
-	ring = WardRing.new(ward, [view, ward.casualty, ward.corridor, ward.seminar, ward.theatre_set, ward.table])
+	ring = WardRing.new(ward, [view, ward.casualty, ward.corridor, ward.seminar, ward.rooms, ward.theatre_set, ward.table])
 	ward.add_child(ring)
 
 

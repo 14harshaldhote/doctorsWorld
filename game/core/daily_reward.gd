@@ -13,6 +13,10 @@ const STEP_XP := 5
 const MAX_STEPS := 6
 ## The days-in-a-row count on the profile.
 const COUNTER := "day_streak"
+## One missed day is forgiven, once in this many days: the row goes on as if
+## it hadn't happened. The date it was last used is kept as a day number.
+const FORGIVEN := "day_forgiven"
+const FORGIVE_EVERY := 7
 ## Each rank adds this much again, as for drills.
 const RANK_STEP := 0.5
 
@@ -45,9 +49,10 @@ static func xp_for(streak: int, rank: int) -> int:
 
 
 ## Notes a session on a date. The first session of a new date pays the XP
-## and returns {"xp", "streak", "next"} (next: tomorrow's XP); any later
-## session that day, the career's first ever, and any while the phone's
-## date is earlier than one already seen (ClockGuard), return {}.
+## and returns {"xp", "streak", "next", "forgiven"} (next: tomorrow's XP,
+## forgiven: a missed day didn't break the row). Any later session that day,
+## the career's first ever, and any while the phone's date is earlier than
+## one already seen (ClockGuard) return {}.
 static func claim(profile: PlayerProfile, date: String = "") -> Dictionary:
 	var when := date if not date.is_empty() else today()
 	if ClockGuard.rolled_back(profile, when):
@@ -61,15 +66,33 @@ static func claim(profile: PlayerProfile, date: String = "") -> Dictionary:
 		# Back after a week or more: somebody on the ward noticed (Triggered).
 		profile.set_count(Triggered.CAME_BACK, profile.day)
 	var streak := 1
+	var forgiven := false
 	if profile.last_played == yesterday(when):
 		streak = maxi(1, profile.count(COUNTER, 0)) + 1
+	elif not first and can_forgive(profile, when):
+		forgiven = true
+		streak = profile.count(COUNTER, 0) + 1
+		profile.set_count(FORGIVEN, day_number(when))
 	profile.last_played = when
 	profile.set_count(COUNTER, streak)
+	profile.keep_counts([COUNTER, FORGIVEN, Triggered.CAME_BACK])
 	if first:
 		return {}
 	var rank := profile.rank()
 	var xp := xp_for(streak, rank)
-	profile.total_xp += xp
-	if int(profile.morning.get("day", -1)) == profile.day:
-		profile.morning["total_xp"] = int(profile.morning.get("total_xp", profile.total_xp - xp)) + xp
-	return {"xp": xp, "streak": streak, "next": xp_for(streak + 1, rank)}
+	profile.keep_xp(xp)
+	return {"xp": xp, "streak": streak, "next": xp_for(streak + 1, rank), "forgiven": forgiven}
+
+
+## True when exactly one day was missed, there is a row to save, and none
+## was saved in the last week.
+static func can_forgive(profile: PlayerProfile, when: String) -> bool:
+	if profile.count(COUNTER, 0) < 2 or days_between(profile.last_played, when) != 2:
+		return false
+	var last := profile.count(FORGIVEN, 0)
+	return last == 0 or day_number(when) - last >= FORGIVE_EVERY
+
+
+## A date as a whole number of days, for counting between two of them.
+static func day_number(date: String) -> int:
+	return days_between("2020-01-01", date)

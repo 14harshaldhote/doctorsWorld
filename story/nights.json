@@ -6,7 +6,8 @@
 		"spouse": {"man": "karan", "woman": "ishita"},
 		"rep": {"man": "ritika", "woman": "nikhil"},
 		"junior": {"man": "anika", "woman": "dhruv"},
-		"rad": {"man": "vikas", "woman": "shalini"}
+		"rad": {"man": "vikas", "woman": "shalini"},
+		"amb": {"man": "tara", "woman": "veer"}
 	},
 	"tokens": {
 		"man": {
@@ -21,7 +22,8 @@
 			"mate_match_he": "she", "Mate_match_he": "She", "mate_match_likes": "women", "mate_spouse_word": "wife",
 			"mate_new": "Aldo", "Mate_new_he": "He", "mate_new_his": "his", "mate_new_part": "bass",
 			"rep": "Ritika", "rep_full": "Ritika Bajaj", "junior": "Anika", "junior_full": "Anika Roy",
-			"rad": "Vikas", "rad_full": "Vikas Arora", "rad_spouse_name": "Pallavi", "rad_spouse_word": "wife"
+			"rad": "Vikas", "rad_full": "Vikas Arora", "rad_spouse_name": "Pallavi", "rad_spouse_word": "wife",
+			"amb": "Tara", "Amb_she": "She", "amb_she": "she", "amb_her": "her", "amb_him": "her", "amb_child": "daughter"
 		},
 		"woman": {
 			"flirt": "Aditya", "flirt_full": "Aditya Sehgal", "partner_word": "girlfriend",
@@ -35,7 +37,8 @@
 			"mate_match_he": "he", "Mate_match_he": "He", "mate_match_likes": "men", "mate_spouse_word": "husband",
 			"mate_new": "Rachel", "Mate_new_he": "She", "mate_new_his": "her", "mate_new_part": "alto",
 			"rep": "Nikhil", "rep_full": "Nikhil Bajaj", "junior": "Dhruv", "junior_full": "Dhruv Roy",
-			"rad": "Shalini", "rad_full": "Shalini Arora", "rad_spouse_name": "Manish", "rad_spouse_word": "husband"
+			"rad": "Shalini", "rad_full": "Shalini Arora", "rad_spouse_name": "Manish", "rad_spouse_word": "husband",
+			"amb": "Veer", "Amb_she": "He", "amb_she": "he", "amb_her": "his", "amb_him": "him", "amb_child": "son"
 		}
 	},
 	"ward": [

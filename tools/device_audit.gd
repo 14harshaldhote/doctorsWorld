@@ -1670,6 +1670,7 @@ func _days(last_day: int) -> void:
 				# (a tap there puts the phone away), so only the phone's own
 				# buttons and lists must be reachable while it's up.
 				_audit(ward.hud.phone_panel())
+				await _files(ward)
 				ward.hud.close_phone()
 				await _settle()
 			_where = "day %d ward" % day
@@ -1697,6 +1698,32 @@ func _days(last_day: int) -> void:
 
 ## Evenings take turns: the party when there is one, else cricket when it's
 ## on, else the canteen, the hostel and a call home, or bed. The screen is checked every two seconds.
+## The Files app with real taps: a folder, an answer, and back.
+func _files(ward: Ward) -> void:
+	var waiting := CaseFiles.unread(_main.profile)
+	if waiting.is_empty():
+		return
+	var at := _where
+	_where = at.replace("phone", "files")
+	var phone := ward.hud.phone_panel()
+	var id := str(waiting[0]["id"])
+	phone.open_app("files")
+	await _settle()
+	_audit(phone)
+	await _real_tap((phone.find_child("File_" + id, true, false) as Control).get_global_rect().get_center())
+	await _settle()
+	if phone.page != "file" or phone.page_arg != id:
+		_note(_where, "a tap on the folder didn't open it")
+	else:
+		_audit(phone)
+		await _real_tap((phone.find_child("Answer1", true, false) as Control).get_global_rect().get_center())
+		await _settle()
+		if not CaseFiles.is_read(_main.profile, id):
+			_note(_where, "a tap on an answer did nothing")
+		_audit(phone)
+	_where = at
+
+
 func _evening(evening: Evening, count: int) -> void:
 	var plan: Array = [["canteen", "bed"], ["hostel", "call", "bed"], ["hostel", "eat", "study", "bed"]][count % 3]
 	if evening.available("party"):

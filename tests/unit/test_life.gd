@@ -493,7 +493,7 @@ func test_an_ordinary_evening_chai_the_radio_home_a_call_food_and_bed() -> void:
 	expect_equal(evening.phase, "menu", "it opens on the menu")
 	expect_equal(evening.where, "canteen", "in Mani's canteen")
 	expect_equal(evening.minutes, 19 * 60, "at seven")
-	expect_equal(Array(evening.panel.row_ids()), ["canteen", "radio", "hostel"], "chai, the radio, home")
+	expect_equal(Array(evening.panel.row_ids()), ["thread", "canteen", "radio", "hostel"], "somebody from the basement, chai, the radio, home")
 	expect(evening.current_set.actors.has("mani"), "Mani's behind the counter")
 	for who: String in evening.staff:
 		expect(evening.current_set.actors.has(who), "%s is having chai" % who)

@@ -55,6 +55,8 @@ var _run_offered := false
 var _answer := {}
 ## Moods to put back after a moment: id -> [mood, seconds left].
 var _mood_back := {}
+## What has been put in hands during this scene: [rig, side].
+var _picked_up: Array = []
 
 
 func _init(story_runner: StoryRunner, conversation_ui: ConversationUi, on_stage: Node) -> void:
@@ -370,6 +372,11 @@ func _finish(skipped: bool) -> void:
 		if face != null and is_instance_valid(face):
 			face.set_mood(int(_mood_back[id][0]))
 	_mood_back.clear()
+	# A scene that was skipped never got to putting things down.
+	for held: Array in _picked_up:
+		if skipped and is_instance_valid(held[0]):
+			(held[0] as AvatarRig).drop(str(held[1]))
+	_picked_up.clear()
 	if _music_changed:
 		_music_changed = false
 		Music.cue(_music_before)
@@ -447,6 +454,7 @@ func _perform(step: Dictionary) -> void:
 		"hold":
 			if rig != null:
 				rig.hold(str(step.get("item", "")), str(step.get("side", "R")))
+				_picked_up.append([rig, str(step.get("side", "R"))])
 		"drop":
 			if rig != null:
 				rig.drop(str(step.get("side", "R")))

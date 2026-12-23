@@ -24,11 +24,15 @@ const FAMILY := Vector3(40, 0, 0)
 const NIGHT := Color("#101C2B")
 
 var place := "canteen"
+## Dressed for a party (place "terrace"): lights, diyas, a rangoli, sweets.
+var festive := true
 ## The people who were put in the set, by id (besides "you").
 var guests: Array[String] = []
 ## Where the doctor ("you") and the rival ("rival") stand for the party's
 ## game: {who: [spot, facing]}. Empty: they play where they are.
 var play_spots := {}
+## One of the hospital's own rooms (StoryRoom), when the evening goes there.
+var room: StoryRoom
 ## The car park's cricket pitch (place "car_park" only).
 var car_park: CarPark
 var _fan: Node3D
@@ -38,7 +42,7 @@ var _clock := 0.0
 
 func _init(for_profile: PlayerProfile = null, where: String = "canteen") -> void:
 	super(for_profile)
-	place = where if where in PLACES else "canteen"
+	place = where if where in PLACES or StoryRoom.has(where) else "canteen"
 
 
 func _ready() -> void:
@@ -46,11 +50,16 @@ func _ready() -> void:
 	marks = {"you": YOU, "door": DOOR}
 	for index in GUESTS.size():
 		marks["g%d" % (index + 1)] = GUESTS[index]
+	if place == "terrace" and not festive:
+		marks["g1"] = Vector3(-0.75, 0, 0.05)
 	shots = {
 		"wide": {"from": Vector3(4.3, 2.9, 6.6), "at": Vector3(-0.7, 1.0, -0.5), "fov": 46.0},
 		"talk": {"from": Vector3(3.0, 2.05, 5.3), "at": Vector3(-0.55, 1.05, -0.15), "fov": 42.0, "offset": 0.62},
 		"game": {"from": Vector3(0.6, 2.5, 5.8), "at": Vector3(-0.3, 0.95, -0.2), "fov": 46.0},
 	}
+	if StoryRoom.has(place):
+		_build_hospital_room()
+		return
 	match place:
 		"car_park":
 			_build_car_park()
@@ -73,6 +82,8 @@ func _ready() -> void:
 ## Moves the ceiling fan and the twinkling lights on (story time).
 func tick(delta: float) -> void:
 	_clock += delta
+	if room != null:
+		room.tick(delta)
 	if _fan != null:
 		_fan.rotation.y += delta * 7.0
 	for index in _lights.size():
@@ -86,16 +97,40 @@ func tick(delta: float) -> void:
 func add_people(ids: Array) -> void:
 	var you := add_player(YOU, atan2(-0.6 - YOU.x, -0.2 - YOU.z), "casual")
 	you.set_mood(AvatarConfig.Mood.CALM)
+	if room != null:
+		_add_to_room(ids)
+		return
 	var spot := 0
 	for id: String in ids:
 		if not CastLooks.has(id) or actors.has(id) or spot >= GUESTS.size():
 			continue
 		var at: Vector3 = GUESTS[spot]
+		if place == "terrace" and not festive and spot == 0:
+			# Only two of them up there: neither stands in front of the other.
+			at = marks["g1"]
 		var rig := add_actor(id, CastLooks.config(id), at, atan2(YOU.x - at.x, YOU.z - at.z), "casual")
 		rig.set_mood(CastLooks.mood(id))
 		rig.scale = Vector3.ONE * CastLooks.scale(id)
 		guests.append(id)
 		spot += 1
+
+
+## In one of the hospital's rooms people wear what they wear at work, and
+## "mani:seat" sits down on the seat it has.
+func _add_to_room(ids: Array) -> void:
+	room.seat(actors["you"], "you")
+	var spot := 1
+	for entry: String in ids:
+		var id := entry.get_slice(":", 0)
+		if not CastLooks.has(id) or actors.has(id):
+			continue
+		var where := entry.get_slice(":", 1) if ":" in entry else "g%d" % spot
+		spot += int(":" not in entry)
+		var rig := add_actor(id, CastLooks.config(id), Vector3.ZERO, 0.0, CastLooks.outfit(id))
+		room.seat(rig, where)
+		rig.set_mood(CastLooks.mood(id))
+		rig.scale = Vector3.ONE * CastLooks.scale(id)
+		guests.append(id)
 
 
 ## Someone who isn't in the set yet, waiting out of sight by the door.
@@ -110,7 +145,22 @@ func add_late(id: String) -> AvatarRig:
 
 ## The next free guest spot, for a late arrival.
 func free_spot() -> Vector3:
+	if room != null:
+		return StoryRoom.GUESTS[mini(guests.size(), StoryRoom.GUESTS.size() - 1)]
 	return GUESTS[mini(guests.size(), GUESTS.size() - 1)]
+
+
+## The records room, the roof, the morgue...: the same rooms the ward's
+## long stories use.
+func _build_hospital_room() -> void:
+	room = StoryRoom.new(place)
+	add_child(room)
+	for which: String in ["you", "door", "g1", "g2", "g3", "g4"] + (StoryRoom.SPOTS.get(place, {}) as Dictionary).keys():
+		marks[which] = room.mark(which)
+	shots["talk"] = StoryRoom.TALK
+	shots["wide"] = StoryRoom.WIDE
+	var with := room.lights()
+	StageLighting.add_to(self, with[0], Vector3(-48, 28, 0), with[4], with[1], with[2], with[3])
 
 
 # --- Shared pieces -----------------------------------------------------------------
@@ -518,7 +568,7 @@ func _build_terrace() -> void:
 	# The parapet round the roof, diyas burning along its top.
 	LowPoly.put(self, LowPoly.box(Vector3(11, 0.9, 0.2), Color("#B9B2A2")), Vector3(0, 0.45, -3.4))
 	LowPoly.put(self, LowPoly.box(Vector3(0.2, 0.9, 9), Color("#ADA697")), Vector3(-5.0, 0.45, 0.5))
-	for index in 14:
+	for index in 14 if festive else 0:
 		var at := Vector3(-4.6 + index * 0.7, 0.92, -3.35) if index < 10 else Vector3(-4.95, 0.92, -2.6 + (index - 10) * 0.9)
 		LowPoly.put(self, LowPoly.cylinder(0.06, 0.04, 0.04, 8, Color("#C0603E")), at)
 		var flame := LowPoly.sphere(0.03, Color("#FFB347"), 5, 3)
@@ -539,6 +589,9 @@ func _build_terrace() -> void:
 	LowPoly.put(self, LowPoly.cylinder(0.58, 0.58, 0.06, 12, Color("#6E7C88")), Vector3(3.6, 2.43, -2.8))
 	for x in [3.2, 4.0]:
 		LowPoly.put(self, LowPoly.box(Vector3(0.08, 1.4, 0.08), Color("#6E7378")), Vector3(x, 0.7, -2.8))
+	if not festive:
+		_dress_quiet_terrace()
+		return
 	# Strings of lights from the tank to the stairs, a rangoli, the sweets.
 	_string_lights(Vector3(-4.8, 2.6, -3.2), Vector3(3.0, 2.6, -2.2), 22, [Color("#F5B841"), Color("#F07C5A"), Color("#8FE3D2")], true)
 	_string_lights(Vector3(-4.8, 2.5, 1.8), Vector3(3.0, 2.4, -2.0), 18, [Color("#F5B841"), Color("#E85D9A")], true)
@@ -553,6 +606,25 @@ func _build_terrace() -> void:
 	_lamp(Vector3(-0.6, 2.2, 0.0), Color("#FFC98A"), 1.0, 7.0)
 	shots["wide"] = {"from": Vector3(4.6, 3.1, 6.6), "at": Vector3(-0.8, 1.0, -0.8), "fov": 48.0}
 	shots["game"] = {"from": Vector3(2.2, 2.4, 4.6), "at": Vector3(-0.6, 0.95, -0.2), "fov": 46.0, "offset": 0.95}
+
+
+## The same roof on any other night: two chairs nobody took down, a tea
+## glass on the parapet, washing on a line, one yellow lamp.
+func _dress_quiet_terrace() -> void:
+	_chair(Vector3(-2.6, 0, -1.7), 0.5, Color("#C9D3D8"))
+	_chair(Vector3(-3.55, 0, -1.2), 0.9, Color("#C9D3D8"))
+	_cup(Vector3(-1.9, 0.9, -3.36))
+	for pole: float in [0.7, 2.7]:
+		LowPoly.put(self, LowPoly.cylinder(0.022, 0.028, 1.9, 6, Color("#8E979C")), Vector3(pole, 0.95, -2.7))
+	LowPoly.put(self, LowPoly.box(Vector3(2.0, 0.012, 0.012), Color("#D7DEE2")), Vector3(1.7, 1.86, -2.7))
+	for index in 2:
+		LowPoly.put(self, LowPoly.box(Vector3(0.74, 0.95, 0.015), Color("#B9CBD2").darkened(0.08 * index)), Vector3(1.2 + index * 0.95, 1.38, -2.7),
+			Vector3(0.04 * index, 0, 0))
+	_glow_box(Vector3(0.12, 0.2, 0.1), Color("#FFD48A"), Vector3(-4.8, 2.1, -2.4), 1.5)
+	LowPoly.put(self, LowPoly.box(Vector3(0.05, 1.3, 0.05), Color("#6E7378")), Vector3(-4.88, 1.5, -2.4))
+	_lamp(Vector3(-4.2, 2.1, -1.7), Color("#FFCF87"), 0.8, 6.0)
+	_lamp(Vector3(-0.6, 2.4, 1.0), Color("#A9BCE4"), 0.7, 6.5)
+	shots["wide"] = {"from": Vector3(4.6, 3.1, 6.6), "at": Vector3(-0.8, 1.0, -0.8), "fov": 48.0}
 
 
 # --- The car park, for cricket -------------------------------------------------------

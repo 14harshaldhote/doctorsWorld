@@ -33,7 +33,11 @@ shift ends, technically, and your mother wants to know if you've eaten.
   the worst thing plainly, and what happens when you simply sit down next to
   somebody.
 - **It fits your day.** A 60-second case while the kettle boils, or a whole
-  shift when you should be asleep.
+  shift when you should be asleep. Close it halfway through and it keeps your
+  place. The queue keeps its place too, sadly.
+- **You'll look over your shoulder.** There are 150 short mysteries on your
+  doctor's phone, and every one happened in some hospital, or something very
+  like it did. A few of them will happen to you first.
 - **It doesn't run out.** Fifty-seven real illnesses, new strangers every day,
   and a story that never tells you the same thing twice. Your career won't look like
   your friend's. Compare notes. Judge each other.
@@ -87,8 +91,10 @@ with its own walls.
 
 Dr. Iyer hands you a sealed envelope and tells you not to open it yet. Old
 pages in somebody else's handwriting keep turning up in your locker. One chair
-on the roof is always warm. A door in the basement has no number. You can ask
-around, but people will mostly offer you chai.
+on the roof is always warm. A door in the basement has no number. The man in
+drawer four has died more than once. Forty-one people were treated in a ward
+the hospital doesn't have, and somebody keeps stamping a small rising sun on
+things. You can ask around, but people will mostly offer you chai.
 
 It all has an answer. You'll have to work it out.
 
@@ -118,7 +124,8 @@ game teaches you the rest, with sarcasm.
   the game says so. It's a game, not medical advice. If you're actually unwell,
   put the phone down and see someone real.
 - It's meant for ages 17 and up. People die, people drink, and after hours some
-  of them make very poor choices. Nothing explicit is shown.
+  of them make very poor choices. A few stories are about looking after somebody
+  who has been hurt by somebody else. Nothing explicit is shown.
 - [Privacy](docs/PRIVACY.md) is short, because the game collects nothing.
   [Safety](docs/SAFETY.md) is longer, because your furniture is real.
 - More pictures? [Every screen in the game](../../tree/screenshots), spoilers

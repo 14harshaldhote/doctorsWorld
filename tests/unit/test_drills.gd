@@ -168,11 +168,13 @@ func test_closing_the_game_halfway_through_a_day_never_counts_anything_twice() -
 	expect_equal(main.profile.rank(), Rank.JUNIOR_RESIDENT, "the promotion was saved")
 	expect_equal(main.profile.day, 8, "on Day 8")
 	main.show_hospital()
-	expect_equal(main.profile.rank(), Rank.INTERN, "starting Day 8 again goes back to that morning")
-	expect_equal(main.profile.total_xp, 1500, "with that morning's XP")
+	expect_equal(main.profile.rank(), Rank.JUNIOR_RESIDENT, "Day 8 carries on from after the review")
+	var earned := main.profile.total_xp
+	expect(earned > 1500, "with the XP it paid")
 	ward = main.screen as Ward
 	Autoplay.until(ward, func() -> bool: return main.screen != ward, picker, AutoPlayer.new(), 1500.0)
 	expect_equal(main.profile.rank(), Rank.JUNIOR_RESIDENT, "promoted once, not twice")
+	expect(main.profile.total_xp < earned + 500, "and paid once: %d, then %d" % [earned, main.profile.total_xp])
 	expect_equal(main.profile.day, 9)
 
 

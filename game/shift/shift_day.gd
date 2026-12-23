@@ -50,10 +50,7 @@ static func hospital_seed(profile: PlayerProfile) -> int:
 		seed_value = absi(hash("%d|%d|%s" % [Time.get_ticks_usec(), Time.get_unix_time_from_system(), profile.name])) \
 			% 999983 + 1
 		profile.set_count("hospital_seed", seed_value)
-		if int(profile.morning.get("day", -1)) == profile.day:
-			var counters: Dictionary = profile.morning.get("counters", {})
-			counters["hospital_seed"] = seed_value
-			profile.morning["counters"] = counters
+		profile.keep_counts(["hospital_seed"])
 	return seed_value
 
 

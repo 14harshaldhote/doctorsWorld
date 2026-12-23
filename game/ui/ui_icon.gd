@@ -37,6 +37,18 @@ func _draw() -> void:
 				p.call(4, 18), p.call(4, 4)]), colour, width)
 			draw_polyline(PackedVector2Array([p.call(20, 4), p.call(14, 4), p.call(12, 6), p.call(12, 20), p.call(14, 18),
 				p.call(20, 18), p.call(20, 4)]), colour, width)
+		"file":
+			draw_polyline(PackedVector2Array([p.call(3, 19), p.call(3, 5), p.call(9, 5), p.call(11, 8), p.call(21, 8),
+				p.call(21, 19), p.call(3, 19)]), colour, width)
+			draw_line(p.call(3, 13.5), p.call(21, 13.5), colour, width)
+			draw_line(p.call(12, 8), p.call(12, 19), colour, width)
+		"sun":
+			# Coming up: half a sun, five rays and the horizon.
+			draw_arc(p.call(12, 17), s * 5.0 / 24.0, PI, TAU, 16, colour, width)
+			draw_line(p.call(2, 17), p.call(22, 17), colour, width)
+			for ray in 5:
+				var way := Vector2.from_angle(PI + (ray + 0.5) * PI / 5.0)
+				draw_line(p.call(12, 17) + way * s * 7.5 / 24.0, p.call(12, 17) + way * s * 10.5 / 24.0, colour, width)
 		"radio":
 			draw_rect(Rect2(p.call(3, 9), p.call(21, 20) - p.call(3, 9)), colour, false, width)
 			draw_line(p.call(7, 9), p.call(17, 3), colour, width)
