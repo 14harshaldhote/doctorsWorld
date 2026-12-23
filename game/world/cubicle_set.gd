@@ -75,7 +75,7 @@ func pull_up(to: float) -> void:
 
 func _build_bed() -> void:
 	bed = LowPoly.joint(self, "Bed", Vector3.ZERO)
-	LowPoly.put(bed, LowPoly.shadow_blob(1.0, Vector2(1.12, 0.52)), Vector3(0, 0.004, 0))
+	bed.add_child(GroundShadow.under("bed"))
 	# The chassis: a low frame on four wheels, two lifting columns.
 	LowPoly.put(bed, LowPoly.box(Vector3(1.6, 0.06, 0.44), RAIL), Vector3(0, 0.2, 0))
 	for x: float in [-0.5, 0.5]:
@@ -129,7 +129,7 @@ func _build_bed() -> void:
 
 func _build_monitor() -> void:
 	monitor = LowPoly.joint(self, "Monitor", Vector3(SCREEN.x, 0, SCREEN.z))
-	LowPoly.put(monitor, LowPoly.shadow_blob(0.3), Vector3(0, 0.004, 0))
+	monitor.add_child(GroundShadow.under("monitor"))
 	for leg in 5:
 		var turned := leg * TAU / 5.0
 		LowPoly.put(monitor, LowPoly.box(Vector3(0.26, 0.025, 0.035), RAIL), Vector3(cos(turned) * 0.13, 0.075, -sin(turned) * 0.13), Vector3(0, turned, 0))
@@ -213,7 +213,7 @@ func watch(vitals: Vitals, status: String, alarm: bool, delta: float) -> void:
 
 func _build_kit() -> void:
 	kit = LowPoly.joint(self, "Kit", Vector3(1.62, 0, 0.62), Vector3(0, -PI / 2 + 0.3, 0))
-	LowPoly.put(kit, LowPoly.shadow_blob(0.55, Vector2(1.0, 0.6)), Vector3(0, 0.004, 0))
+	kit.add_child(GroundShadow.under("kit"))
 	for x: float in [-0.44, 0.44]:
 		for z: float in [-0.23, 0.23]:
 			LowPoly.put(kit, LowPoly.cylinder(0.013, 0.013, 0.84, 6, RAIL), Vector3(x, 0.5, z))

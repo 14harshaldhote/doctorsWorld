@@ -144,6 +144,7 @@ static func soft_shadow(size: Vector2, dark: float) -> MeshInstance3D:
 ## How dark the contact shadows are: the sun's are darker than a tube light's.
 static func in_sunlight(sun: bool) -> void:
 	_shadow_material().albedo_color.a = SHADOW_IN_SUN if sun else SHADOW
+	GroundShadow.in_sunlight(sun)
 
 
 static func _shadow_material() -> StandardMaterial3D:

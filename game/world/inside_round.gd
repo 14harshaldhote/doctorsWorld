@@ -308,14 +308,22 @@ func _furnish() -> void:
 
 
 func _make_seat(colour: Color, with_back: bool) -> Node3D:
-	var made := LowPoly.joint(self, "Seat", Vector3.ZERO)
+	var made := seat(colour, with_back)
+	add_child(made)
+	made.add_child(GroundShadow.under("seat" if with_back else "stool"))
+	return made
+
+
+## A chair, or a stool.
+static func seat(colour: Color, with_back: bool) -> Node3D:
+	var made := Node3D.new()
+	made.name = "Seat"
 	LowPoly.put(made, LowPoly.box(Vector3(0.44, 0.06, 0.44), colour), Vector3(0, 0.45, 0))
 	if with_back:
 		LowPoly.put(made, LowPoly.box(Vector3(0.44, 0.46, 0.05), colour), Vector3(0, 0.72, -0.2))
 	for x: float in [-0.18, 0.18]:
 		for z: float in [-0.18, 0.18]:
 			LowPoly.put(made, LowPoly.cylinder(0.016, 0.016, 0.44, 8, LabStation.STEEL_DARK), Vector3(x, 0.22, z))
-	LowPoly.put(made, LowPoly.shadow_blob(0.3), Vector3(0, 0.004, 0))
 	return made
 
 

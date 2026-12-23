@@ -134,6 +134,16 @@ var head_gesture := ""
 var twist := 0.0
 ## True while listening to someone: small nods now and then.
 var listening := false
+## Seen from the doctor's own eyes, on a real floor: their shadow is what a
+## room's lamps leave of them, and not an oval (GroundShadow, 1.40.0).
+var on_real_floor := false:
+	set(value):
+		if value == on_real_floor:
+			return
+		on_real_floor = value
+		if _j_shadow != null:
+			_cast_shadow(_j_shadow.get_parent() as Node3D)
+			_j_shadow = joint("Shadow")
 
 var _gesture_clock := 0.0
 var _head_clock := 0.0
@@ -157,6 +167,7 @@ var _j_hips: Node3D
 var _j_torso: Node3D
 var _j_head: Node3D
 var _j_shadow: Node3D
+var _wide := 1.0
 var _j_hip_l: Node3D
 var _j_hip_r: Node3D
 var _j_knee_l: Node3D
@@ -430,9 +441,8 @@ func build() -> void:
 		_build_stethoscope(torso)
 	if outfit == "gown" and mortarboard:
 		_build_mortarboard(head)
-	var shadow := LowPoly.shadow_blob(0.26 * width, Vector2(1.0, 0.8))
-	model.add_child(shadow)
-	_joints["Shadow"] = shadow
+	_wide = width
+	_cast_shadow(model)
 	_find_joints()
 	var props := _props.duplicate()
 	_props.clear()
@@ -441,6 +451,22 @@ func build() -> void:
 	set_pose(0.0, 0.0)
 	_update_upper(0.0, true)
 	rebuilt.emit()
+
+
+func _cast_shadow(model: Node3D) -> void:
+	var before := _joints.get("Shadow") as Node3D
+	var shadow: Node3D
+	if on_real_floor:
+		shadow = GroundShadow.under("person")
+		shadow.scale = Vector3(_wide, 1.0, _wide)
+	else:
+		shadow = LowPoly.shadow_blob(0.26 * _wide, Vector2(1.0, 0.8))
+	if is_instance_valid(before) and before.get_parent() == model:
+		shadow.visible = before.visible
+		model.remove_child(before)
+		before.queue_free()
+	model.add_child(shadow)
+	_joints["Shadow"] = shadow
 
 
 ## Home clothes and graduation gowns: the parts the doctor's outfit lacks.

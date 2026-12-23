@@ -158,8 +158,7 @@ func _build_table() -> void:
 	for x: float in [-0.44, 0.48]:
 		for z: float in [-0.19, 0.19]:
 			LowPoly.put(self, LowPoly.cylinder(0.035, 0.045, 0.05, 8, black), Vector3(x, 0.025, z))
-	LowPoly.put(self, LowPoly.shadow_blob(1.24, Vector2(1.0, 0.42)), Vector3.ZERO)
-	LowPoly.put(self, LowPoly.shadow_blob(0.62, Vector2(1.0, 0.5), "Under"), Vector3(0.02, 0.002, 0))
+	add_child(GroundShadow.under("table"))
 
 
 ## Rohit under the drapes: a draped body, his head and cap at the far end

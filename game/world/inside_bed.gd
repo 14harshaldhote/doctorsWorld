@@ -376,6 +376,9 @@ func _give_back() -> void:
 
 ## Draws something of the ward's on the player's own floor too, or not.
 static func _draw_here(root: Node, yes: bool) -> void:
+	for rig in [root] + root.find_children("*", "AvatarRig", true, false):
+		if rig is AvatarRig:
+			(rig as AvatarRig).on_real_floor = yes
 	for node in root.find_children("*", "VisualInstance3D", true, false):
 		var one := node as VisualInstance3D
 		if yes and one.layers != 1 << (FloorPlan.LAYER - 1):

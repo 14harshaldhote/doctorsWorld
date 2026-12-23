@@ -179,7 +179,7 @@ func open() -> void:
 	trolley.position = places["trolley"]
 	trolley.rotation.y = places["turn"]
 	add_child(trolley)
-	LowPoly.put(trolley, LowPoly.shadow_blob(0.8, Vector2(0.95, 0.55)), Vector3(0, 0.004, 0))
+	trolley.add_child(GroundShadow.under("trolley"))
 	_mark_seniors()
 	hands = GlovedHands.new()
 	add_child(hands)
@@ -189,6 +189,7 @@ func open() -> void:
 	Theatre.dress_for_theatre(_runner, false)
 	_stand(_runner, places["runner"], Vector3(0.2, 0, 0.3))
 	_gather()
+	_real_shadows(true)
 	_build_walls()
 	_build_screen()
 	_build_for_their_room()
@@ -236,6 +237,7 @@ func shut() -> void:
 			rig.look_at_point(null)
 			rig.mood = _was[rig]["mood"]
 	_was.clear()
+	_real_shadows(false)
 	_show_room(true)
 	if _theirs != null:
 		_lay_out(false)
@@ -286,27 +288,39 @@ func _build_walls() -> void:
 ## not in it, and there are shadows to stand on.
 func _build_for_their_room() -> void:
 	_theirs = LowPoly.joint(self, "Theirs", Vector3.ZERO)
-	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(5.6, 4.0), 0.2), Vector3(0.1, 0.002, 0.0))
-	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(2.9, 1.5), 0.5), Vector3(0, 0.003, 0))
-	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(1.2, 1.0), 0.45), MACHINE_AT + Vector3(0, 0.003, 0))
-	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(0.6, 0.6), 0.4), Vector3(-1.2, 0.003, -0.62))
-	var steel := Color("#9FB0B8")
+	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(5.6, 4.0), 0.12), Vector3(0.1, 0.002, 0.0))
+	LowPoly.put(_theirs, GroundShadow.under("machine"), MACHINE_AT)
 	# Only for somebody on their feet: over a small one it would hide faces.
-	_lamp = LowPoly.joint(_theirs, "StandingLamp", Vector3(-0.62, 0, -1.02))
-	LowPoly.put(_lamp, LowPoly.soft_shadow(Vector2(0.8, 0.8), 0.4), Vector3(0, 0.003, 0))
-	LowPoly.put(_lamp, LowPoly.cylinder(0.2, 0.24, 0.06, 10, steel.darkened(0.25)), Vector3(0, 0.03, 0))
-	LowPoly.put(_lamp, LowPoly.cylinder(0.022, 0.026, 2.05, 8, steel), Vector3(0, 1.05, 0))
+	_lamp = standing_lamp()
+	_lamp.position = Vector3(-0.62, 0, -1.02)
+	_theirs.add_child(_lamp)
+	_lamp.add_child(GroundShadow.under("lamp"))
+	_theirs.visible = false
+
+
+func _real_shadows(yes: bool) -> void:
+	for rig in _lab.find_children("*", "AvatarRig", true, false):
+		(rig as AvatarRig).on_real_floor = yes
+
+
+## A lamp on a stand, with its head over the wound.
+static func standing_lamp() -> Node3D:
+	var steel := Color("#9FB0B8")
+	var made := Node3D.new()
+	made.name = "StandingLamp"
+	LowPoly.put(made, LowPoly.cylinder(0.2, 0.24, 0.06, 10, steel.darkened(0.25)), Vector3(0, 0.03, 0))
+	LowPoly.put(made, LowPoly.cylinder(0.022, 0.026, 2.05, 8, steel), Vector3(0, 1.05, 0))
 	var elbow := Vector3(0, 2.06, 0)
 	var head := Vector3(0.6, 1.98, 0.6)
 	var way := head - elbow
-	var arm := LowPoly.put(_lamp, LowPoly.cylinder(0.018, 0.018, way.length(), 6, steel), elbow + way / 2.0)
+	var arm := LowPoly.put(made, LowPoly.cylinder(0.018, 0.018, way.length(), 6, steel), elbow + way / 2.0)
 	arm.basis = Basis(Quaternion(Vector3.UP, way.normalized()))
-	var shade := LowPoly.joint(_lamp, "Shade", head, Vector3(-0.42, 0, 0.12))
+	var shade := LowPoly.joint(made, "Shade", head, Vector3(-0.42, 0, 0.12))
 	LowPoly.put(shade, LowPoly.cylinder(0.12, 0.21, 0.1, 12, Color("#E9EEF0")), Vector3.ZERO)
 	var glass := LowPoly.cylinder(0.18, 0.18, 0.01, 12, Color("#FFF8E0"))
 	glass.material_override = LowPoly.glow(Color("#FFF8E0"), 1.4)
 	LowPoly.put(shade, glass, Vector3(0, -0.055, 0))
-	_theirs.visible = false
+	return made
 
 
 ## Lays the operating table's own parts out for a real room, or back.
