@@ -13,6 +13,8 @@ extends SceneTree
 ##
 ## With --lines=OUT.json it also writes down every line said aloud, day by
 ## day ({"day": ["who<tab>text", ...]}), to see what comes round again.
+## A second career's days count from 1,000 and a third's from 2,000, since a
+## new doctor may hear everything afresh.
 
 const Runner := preload("res://tests/run_tests.gd")
 const DIR := "user://soak/"
@@ -51,6 +53,9 @@ var _done := {}
 var _errors: Runner.ErrorCatcher
 var _lines_out := ""
 var _lines := {}
+## Which career is being played, and the last day of it that began.
+var _careers := 0
+var _last_day := -1
 
 
 func _initialize() -> void:
@@ -78,15 +83,14 @@ func _run() -> void:
 	await process_frame
 	_new_career()
 	print("day  rank                 screen      objects   nodes  orphans  memory  minutes")
-	var last_day := -1
 	var stuck := 0
 	while _elapsed() < _minutes:
 		_close_cards()
 		var screen := _main.screen
-		if _main.profile.day != last_day and screen is Ward:
+		if _main.profile.day != _last_day and screen is Ward:
 			if not _lines_out.is_empty():
-				_take_lines(last_day)
-			last_day = _main.profile.day
+				_take_lines(_last_day)
+			_last_day = _main.profile.day
 			await _note(screen)
 		var before := screen
 		var day := _main.profile.day
@@ -100,7 +104,7 @@ func _run() -> void:
 			stuck = 0
 	OS.remove_logger(_errors)
 	if not _lines_out.is_empty():
-		_take_lines(last_day)
+		_take_lines(_last_day)
 		var file := FileAccess.open(_lines_out, FileAccess.WRITE)
 		file.store_string(JSON.stringify(_lines, "\t"))
 		file.close()
@@ -113,9 +117,10 @@ func _run() -> void:
 
 ## The lines said since the last day began, filed under that day.
 func _take_lines(day: int) -> void:
-	var said: Array = _lines.get(str(day), [])
+	var filed := str(day + (_careers - 1) * 1000)
+	var said: Array = _lines.get(filed, [])
 	said.append_array(Speech.heard.keys())
-	_lines[str(day)] = said
+	_lines[filed] = said
 	Speech.heard.clear()
 
 
@@ -126,6 +131,10 @@ func _elapsed() -> float:
 # --- Playing ------------------------------------------------------------------------
 
 func _new_career() -> void:
+	if _careers > 0 and not _lines_out.is_empty():
+		_take_lines(_last_day)
+	_careers += 1
+	_last_day = -1
 	if _main.screen is EndingScreen:
 		(_main.screen as EndingScreen).new_career_pressed.emit()
 	else:

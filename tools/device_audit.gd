@@ -831,6 +831,8 @@ func _own_room(theatre: Theatre, phone: FakeTableLink) -> void:
 	for picture in 60:
 		phone.take(false)
 		theatre.update(1.0 / 30.0)
+	# As the next picture shows it.
+	await process_frame
 	_audit()
 	await _real_tap(root.get_visible_rect().size / 2.0)
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 1.1, -0.2), false)
