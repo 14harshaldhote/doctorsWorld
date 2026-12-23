@@ -82,7 +82,10 @@ struct Header {
 	uint32_t slot; // 208: which of the two pictures this is about
 	float sight; // 212: how bright the picture is, 0 to 1
 	float spread; // 216: and how different its points are from each other
-	float spare[7]; // 220
+	uint32_t near_width; // 220: the outline of real people, 0 when there is none
+	uint32_t near_height; // 224
+	uint32_t near_room; // 228: the bytes kept for it behind each picture
+	float spare[4]; // 232
 	float brightness; // 248: about 1000 in an ordinary room
 	float warmth; // 252: the light's colour temperature
 };
@@ -130,6 +133,17 @@ struct Room {
 static_assert(sizeof(Room) == 10336, "the game reads this many bytes");
 static const size_t BEFORE_PICTURE = sizeof(Header) + sizeof(Room);
 
+// Behind each picture: the outline of the people in it, the player's own hand
+// too, as the phone's own finder draws it (1.40.0). Two bytes a point, 255 or 0
+// for somebody or nobody, and how far away (far_code). Every iPhone and iPad
+// the game runs on can do this without a LiDAR scanner.
+static const size_t NEAR_WIDTH = 256;
+static const size_t NEAR_HEIGHT = 192;
+static const size_t NEAR_ROOM = NEAR_WIDTH * NEAR_HEIGHT * 2;
+static const float NEAREST = 0.15f; // metres
+static const float FURTHEST = 12.0f;
+static const unsigned long WITH_OUTLINES = 3UL; // ARFrameSemanticPersonSegmentationWithDepth
+
 static const uint32_t MAGIC = 0x31545744;
 
 static std::string last_order;
@@ -149,6 +163,7 @@ static float height = 0.0f; // The last measured height there.
 static bool height_known = false;
 static unsigned int since_measured = 0;
 static bool watching_planes = false;
+static bool outlining = false;
 
 static Room room; // The newest of everything, copied over with each picture.
 static unsigned int since_room = 0;
@@ -345,6 +360,72 @@ static void copy_layer(CVPixelBufferRef picture, size_t layer, size_t parts, siz
 			halve_rows(line, line + row, parts, width, out);
 		}
 	}
+}
+
+// A distance as one byte, finer the nearer it is: about 2% a step.
+static uint8_t far_code(float metres) {
+	if (!(metres > NEAREST)) {
+		return 1;
+	}
+	return (uint8_t)lrintf(fminf(1.0f + 254.0f * logf(metres / NEAREST) / logf(FURTHEST / NEAREST), 255.0f));
+}
+
+static bool fits(CVPixelBufferRef layer) {
+	return layer != nullptr && CVPixelBufferGetWidth(layer) <= NEAR_WIDTH && CVPixelBufferGetHeight(layer) <= NEAR_HEIGHT;
+}
+
+// Puts who is there and how far away side by side. The distance goes on one
+// point past the outline, so that the game can smooth its edge. Returns
+// false when nobody is there.
+static bool copy_outline(CVPixelBufferRef who, CVPixelBufferRef how_far, size_t width, size_t height, uint8_t *to) {
+	const uint8_t *somebody = (const uint8_t *)CVPixelBufferGetBaseAddress(who);
+	const uint8_t *distance = (const uint8_t *)CVPixelBufferGetBaseAddress(how_far);
+	size_t row = CVPixelBufferGetBytesPerRow(who);
+	size_t far_row = CVPixelBufferGetBytesPerRow(how_far);
+	if (somebody == nullptr || distance == nullptr) {
+		return false;
+	}
+	size_t points = 0;
+	for (size_t y = 0; y < height; y++) {
+		const uint8_t *line = somebody + y * row;
+		const float *far_line = (const float *)(distance + y * far_row);
+		uint8_t *out = to + y * width * 2;
+		for (size_t x = 0; x < width; x++) {
+			bool there = line[x] > 127;
+			out[x * 2] = there ? 255 : 0;
+			out[x * 2 + 1] = there ? far_code(far_line[x]) : 0;
+			points += there;
+		}
+	}
+	if (points == 0) {
+		return false;
+	}
+	for (int pass = 0; pass < 2; pass++) { // To the sides, then up and down.
+		size_t step = pass == 0 ? 2 : width * 2;
+		for (size_t y = 0; y < height; y++) {
+			for (size_t x = 0; x < width; x++) {
+				uint8_t *one = to + (y * width + x) * 2;
+				if (one[1] != 0) {
+					continue;
+				}
+				// Only from points that had one before this pass (bit 0 of
+				// "nobody" marks the new ones until it is over).
+				bool before = pass == 0 ? x > 0 : y > 0;
+				bool after = pass == 0 ? x + 1 < width : y + 1 < height;
+				if (before && (one - step)[1] != 0 && (one - step)[0] != 1) {
+					one[1] = (one - step)[1];
+					one[0] = 1;
+				} else if (after && (one + step)[1] != 0 && (one + step)[0] != 1) {
+					one[1] = (one + step)[1];
+					one[0] = 1;
+				}
+			}
+		}
+		for (size_t index = 0; index < width * height; index++) {
+			to[index * 2] = to[index * 2] == 255 ? 255 : 0;
+		}
+	}
+	return true;
 }
 
 // How bright a picture is and how much there is to see in it, from a few
@@ -707,17 +788,25 @@ static void find_people(CVPixelBufferRef picture, long way, CGAffineTransform cr
 
 // Copies the picture on a thread of its own, and then tells the game, with
 // where the phone was when it was taken.
-static void copy_picture(CVPixelBufferRef picture, Header header) {
+static void copy_picture(CVPixelBufferRef picture, CVPixelBufferRef who, CVPixelBufferRef how_far, Header header) {
 	if (copier == nullptr) {
 		copier = dispatch_queue_create("dw_table.copier", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INTERACTIVE, 0));
 	}
 	size_t bright = (size_t)header.bright_width * header.bright_height;
 	size_t colour = (size_t)header.colour_width * header.colour_height * 2;
-	uint8_t *to = shared + BEFORE_PICTURE + (bright + colour) * header.slot;
+	uint8_t *to = shared + BEFORE_PICTURE + (bright + colour + NEAR_ROOM) * header.slot;
 	size_t step = shrink;
 	uint32_t round = round_of_finding;
 	__block Header told = header;
 	copying = true;
+	bool outlined = fits(who) && fits(how_far) && CVPixelBufferGetWidth(who) == CVPixelBufferGetWidth(how_far) &&
+			CVPixelBufferGetHeight(who) == CVPixelBufferGetHeight(how_far) &&
+			CVPixelBufferGetPixelFormatType(who) == kCVPixelFormatType_OneComponent8 &&
+			CVPixelBufferGetPixelFormatType(how_far) == kCVPixelFormatType_DepthFloat32;
+	if (outlined) {
+		CVPixelBufferRetain(who);
+		CVPixelBufferRetain(how_far);
+	}
 	CVPixelBufferRetain(picture);
 	dispatch_async(copier, ^{
 		bool copied = CVPixelBufferLockBaseAddress(picture, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess;
@@ -728,6 +817,24 @@ static void copy_picture(CVPixelBufferRef picture, Header header) {
 			CVPixelBufferUnlockBaseAddress(picture, kCVPixelBufferLock_ReadOnly);
 		}
 		CVPixelBufferRelease(picture);
+		if (outlined) {
+			bool open = CVPixelBufferLockBaseAddress(who, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess;
+			bool open_far = CVPixelBufferLockBaseAddress(how_far, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess;
+			size_t width = CVPixelBufferGetWidth(who);
+			size_t height = CVPixelBufferGetHeight(who);
+			if (open && open_far && copy_outline(who, how_far, width, height, to + bright + colour)) {
+				told.near_width = (uint32_t)width;
+				told.near_height = (uint32_t)height;
+			}
+			if (open) {
+				CVPixelBufferUnlockBaseAddress(who, kCVPixelBufferLock_ReadOnly);
+			}
+			if (open_far) {
+				CVPixelBufferUnlockBaseAddress(how_far, kCVPixelBufferLock_ReadOnly);
+			}
+			CVPixelBufferRelease(who);
+			CVPixelBufferRelease(how_far);
+		}
 		dispatch_async(dispatch_get_main_queue(), ^{
 			copying = false;
 			if (!copied || shared == nullptr || session == nullptr || round != round_of_finding) {
@@ -761,7 +868,8 @@ static void hand_over(id frame) {
 	header.colour_height = (uint32_t)(CVPixelBufferGetHeightOfPlane(picture, 1) / shrink);
 	size_t bright = (size_t)header.bright_width * header.bright_height;
 	size_t colour = (size_t)header.colour_width * header.colour_height * 2;
-	if (open_file(BEFORE_PICTURE + (bright + colour) * 2)) {
+	header.near_room = (uint32_t)NEAR_ROOM;
+	if (open_file(BEFORE_PICTURE + (bright + colour + NEAR_ROOM) * 2)) {
 		header.slot = 1 - slot;
 		long way = orientation();
 		CGSize screen = CGSizeMake(screen_width, screen_height);
@@ -807,7 +915,13 @@ static void hand_over(id frame) {
 			note_phone();
 		}
 		find_people(picture, way, crop, view, last_time);
-		copy_picture(picture, header);
+		CVPixelBufferRef who = nullptr;
+		CVPixelBufferRef how_far = nullptr;
+		if (outlining && responds(frame, "segmentationBuffer") && responds(frame, "estimatedDepthData")) {
+			who = ((CVPixelBufferRef(*)(id, SEL))objc_msgSend)(frame, selector("segmentationBuffer"));
+			how_far = ((CVPixelBufferRef(*)(id, SEL))objc_msgSend)(frame, selector("estimatedDepthData"));
+		}
+		copy_picture(picture, who, how_far, header);
 	}
 }
 
@@ -866,11 +980,18 @@ static void choose_picture_kind() {
 // old to keep up stops measuring then.
 static void run(bool fresh) {
 	bool planes = finding || !easy;
-	if (!fresh && planes == watching_planes) {
+	id kind = class_named("ARWorldTrackingConfiguration");
+	bool outlines = !easy && responds(kind, "supportsFrameSemantics:") &&
+			((BOOL(*)(id, SEL, unsigned long))objc_msgSend)(kind, selector("supportsFrameSemantics:"), WITH_OUTLINES);
+	if (!fresh && planes == watching_planes && outlines == outlining) {
 		return;
 	}
 	watching_planes = planes;
-	id settings = message(message(class_named("ARWorldTrackingConfiguration"), "alloc"), "init");
+	outlining = outlines;
+	id settings = message(message(kind, "alloc"), "init");
+	if (outlines) {
+		((void (*)(id, SEL, unsigned long))objc_msgSend)(settings, selector("setFrameSemantics:"), WITH_OUTLINES);
+	}
 	((void (*)(id, SEL, unsigned long))objc_msgSend)(settings, selector("setPlaneDetection:"), planes ? 3UL : 0UL); // level and upright
 	if (picture_kind != nullptr) {
 		((void (*)(id, SEL, id))objc_msgSend)(settings, selector("setVideoFormat:"), picture_kind);

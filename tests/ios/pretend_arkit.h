@@ -22,6 +22,10 @@ static float the_pitch = -0.8f;
 // Whether the pretend phone has found its floor and its wall yet.
 static bool the_flats = true;
 static int runs = 0;
+// Who is in the picture by the phone's own finder, and how far away.
+static CVPixelBufferRef the_outline = nullptr;
+static CVPixelBufferRef the_distance = nullptr;
+static unsigned long outlines_wanted = 0;
 static unsigned long planes_wanted = 0;
 // The speed the camera was asked for, or 0 for its usual one.
 static long speed_wanted = 0;
@@ -48,11 +52,15 @@ static simd_float4x4 at(float x, float y, float z) {
 
 @interface ARWorldTrackingConfiguration : NSObject
 @property(nonatomic) NSUInteger planeDetection;
+@property(nonatomic) NSUInteger frameSemantics;
 @property(nonatomic, retain) ARVideoFormat *videoFormat;
 @end
 @implementation ARWorldTrackingConfiguration
 + (BOOL)isSupported {
 	return YES;
+}
++ (BOOL)supportsFrameSemantics:(NSUInteger)what {
+	return what == 3; // people, with their distance
 }
 + (NSArray *)supportedVideoFormats {
 	return @[ [ARVideoFormat of:CGSizeMake(1920, 1440) every:60], [ARVideoFormat of:CGSizeMake(1280, 720) every:30],
@@ -190,6 +198,12 @@ static uint64_t names[60];
 - (CVPixelBufferRef)capturedImage {
 	return the_picture;
 }
+- (CVPixelBufferRef)segmentationBuffer {
+	return outlines_wanted == 3 ? the_outline : nullptr;
+}
+- (CVPixelBufferRef)estimatedDepthData {
+	return outlines_wanted == 3 ? the_distance : nullptr;
+}
 - (ARLightEstimate *)lightEstimate {
 	return [[[ARLightEstimate alloc] init] autorelease];
 }
@@ -217,6 +231,7 @@ static uint64_t names[60];
 - (void)runWithConfiguration:(ARWorldTrackingConfiguration *)settings options:(NSUInteger)options {
 	runs++;
 	planes_wanted = settings.planeDetection;
+	outlines_wanted = settings.frameSemantics;
 	speed_wanted = settings.videoFormat == nil ? 0 : settings.videoFormat.framesPerSecond * (settings.videoFormat.imageResolution.width == 1920 ? 1 : -1);
 }
 - (void)pause {
