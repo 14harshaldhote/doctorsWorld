@@ -195,10 +195,24 @@ jobs:
           grep -q "ARKit" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
           grep -r --include=*Info.plist -A1 "NSCameraUsageDescription" build/ios | grep "Ward 4"
 
+      - name: What Godot's iOS library lacks is in the Xcode project
+        # Godot 4.7.2's library asks SDL_IsIPad and SDL_IsAppleTV and brings
+        # neither (addons/dw_ios_link does). The first lines say whether that
+        # is still so, for the day a newer Godot makes the folder unnecessary.
+        run: |
+          LIB=$(find build/ios -path "*ios-arm64/*" -name "*.a" -size +50M | head -1); echo "$LIB"
+          nm "$LIB" 2>/dev/null | grep -E " [A-Za-z] _SDL_Is(IPad|AppleTV)$" | sort | uniq -c || true
+          grep -rl --include=dummy.cpp "SDL_IsAppleTV" build/ios
+          PLIST=$(ls build/ios/DoctorsWorld/*Info.plist | head -1)
+          plutil -p "$PLIST" | grep UsageDescription
+          if plutil -p "$PLIST" | grep -E 'UsageDescription" => ""'; then echo "A reason is empty: Apple refuses that"; exit 1; fi
+
       - name: Build the app for iPhone and iPad (unsigned)
         # Godot's iOS template ships an arm64 device library (its simulator
         # library is Intel only), so CI builds the real device app with code
         # signing turned off. Signing happens on your Mac, see DEVELOPMENT.md.
+        # Dead code stays in: stripping it hides functions that are missing,
+        # and then only the Mac in front of the player finds out.
         run: |
           set -o pipefail
           xcodebuild build \
@@ -208,7 +222,7 @@ jobs:
             -sdk iphoneos \
             -destination "generic/platform=iOS" \
             -derivedDataPath build/derived \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEAD_CODE_STRIPPING=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             | tail -n 40
           APP=build/derived/Build/Products/Debug-iphoneos/DoctorsWorld.app
           ls -la "$APP"

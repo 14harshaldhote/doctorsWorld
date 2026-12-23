@@ -31,9 +31,9 @@ window/handheld/orientation=4
 
 [editor_plugins]
 
-; Adds the reminders code and the table code to the iOS build (see
-; addons/dw_reminders and addons/dw_table).
-enabled=PackedStringArray("res://addons/dw_reminders/plugin.cfg", "res://addons/dw_table/plugin.cfg")
+; Adds the reminders code, the table code and what Godot's own iOS library
+; lacks to the iOS build (see addons/dw_reminders, dw_table and dw_ios_link).
+enabled=PackedStringArray("res://addons/dw_reminders/plugin.cfg", "res://addons/dw_table/plugin.cfg", "res://addons/dw_ios_link/plugin.cfg")
 
 [input]
 

@@ -43,7 +43,8 @@ func _process(_delta: float) -> bool:
 
 
 func _run_all() -> void:
-	quit(0 if _run_suite() else 1)
+	var passed: bool = await _run_suite()
+	quit(0 if passed else 1)
 
 
 ## Runs the tests and prints what failed. True when everything passed.
@@ -114,6 +115,10 @@ func _run_suite() -> bool:
 				suite_failures += 1
 				failed.append("%s › %s\n      %s" % [file.get_basename(), method_name, "\n      ".join(problems)])
 		print("%s %s (%d tests)" % ["FAIL" if suite_failures > 0 else "ok  ", file.get_basename(), methods.size()])
+		# Everything the tests put off until the next frame waits in one queue
+		# of the engine's. A frame between files empties it; without one, a
+		# thousand tests in a row fill it up and the engine stops.
+		await process_frame
 
 	OS.remove_logger(catcher)
 	var seconds := (Time.get_ticks_msec() - started) / 1000.0

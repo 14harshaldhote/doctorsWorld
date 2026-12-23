@@ -97,6 +97,14 @@ library is Intel only), so run it on a real iPhone or iPad.
    Privacy & Security), and trust your developer profile under Settings >
    General > VPN & Device Management.
 
+Export again after every update, and let it replace the old `build/ios/`:
+nothing in there needs editing by hand. Godot 4.7.2's iOS library calls two
+functions it doesn't have ("Undefined symbol: _SDL_IsIPad" and
+`_SDL_IsAppleTV`), so `addons/dw_ios_link` adds them to every export, and the
+preset has the microphone and photo sentences that Apple wants even from a
+game that uses neither. Warnings about `AudioUnit`, `CoreAudioTypes`,
+`UIUtilities` or `SwiftUICore` can be ignored.
+
 With a free Apple ID the installed app expires after 7 days; run it from Xcode
 again to renew. The paid Apple Developer Program would remove that limit and
 enable TestFlight; the game doesn't use it for now.

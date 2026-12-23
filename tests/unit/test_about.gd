@@ -69,6 +69,22 @@ func test_the_copy_on_github_says_the_same_word_for_word() -> void:
 			expect(copy.contains(paragraph), "the paragraph starting \"%s\"" % paragraph.left(40))
 
 
+## Xcode stops at a function nobody has, and Apple at a reason that is empty.
+func test_the_iphone_project_needs_nothing_done_by_hand() -> void:
+	var missing := FileAccess.get_file_as_string("res://addons/dw_ios_link/missing_ios.cpp")
+	for which: String in ["SDL_IsIPad", "SDL_IsAppleTV"]:
+		expect(missing.contains("bool %s(void) {" % which), "%s is added to the export" % which)
+	expect(missing.count("weak, used") == 2, "and gives way to Godot's own")
+	expect(FileAccess.get_file_as_string("res://project.godot").contains("res://addons/dw_ios_link/plugin.cfg"),
+		"the export step is switched on")
+	var preset := ConfigFile.new()
+	expect_equal(preset.load("res://export_presets.cfg"), OK)
+	for what: String in ["camera", "microphone", "photolibrary"]:
+		var reason := str(preset.get_value("preset.0.options", "privacy/%s_usage_description" % what, ""))
+		expect(reason.length() > 40, "a reason for the %s" % what)
+		expect(what == "camera" or reason.contains("doesn't use"), "the game doesn't use the %s, and says so" % what)
+
+
 func test_the_acknowledgements_credit_everything_the_game_is_made_with() -> void:
 	var thanks := AboutTexts.thanks_page(0)
 	for credit: String in ["Godot Engine", "Juan Linietsky", "Chatterbox", "Resemble AI", "Kokoro", "hexgrad", "kokoro-onnx",
