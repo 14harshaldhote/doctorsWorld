@@ -325,7 +325,7 @@ func _until(ward: Ward, done: Callable, seconds: float = 30.0) -> bool:
 
 
 func _in_casualty(ward: Ward) -> void:
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward._walk_to_door()
 	_until(ward, func() -> bool: return ward.place == "casualty")
 	for frame in 15:
@@ -342,8 +342,8 @@ func _code(ward: Ward, kind: String, tones: Array) -> ShiftPatient:
 	ward.shift.special_at = ward.shift.minute
 	_until(ward, func() -> bool: return ward.mode == "code", 20.0)
 	var patient := ward.code_patient
-	ward.play_until(func() -> bool: return ward.code_patient == null and ward.mode == "walk" and not ward.story.is_playing(),
-		Ward.pick_tones(tones + CAREFUL), null, 400.0)
+	Autoplay.until(ward, func() -> bool: return ward.code_patient == null and ward.mode == "walk" and not ward.story.is_playing(),
+		Autoplay.pick_tones(tones + CAREFUL), null, 400.0)
 	return patient
 
 
@@ -376,14 +376,14 @@ func test_a_family_watching_the_doctor_lets_them_stay() -> void:
 	ward.shift.special_at = ward.shift.minute
 	expect(_until(ward, func() -> bool: return ward.mode == "code", 20.0), "the code starts")
 	expect_equal(ward.casualty.watchers.size(), 1, "the family is right there")
-	ward.play_until(func() -> bool: return ward.view is CprView, Ward.pick_tones(["Let them stay"]), null, 60.0)
+	Autoplay.until(ward, func() -> bool: return ward.view is CprView, Autoplay.pick_tones(["Let them stay"]), null, 60.0)
 	expect(ward.profile.has_flag("code_family_stay"), "they stay")
 	expect(ward.view is CprView, "then the compressions")
 	if ward.view is CprView:
 		expect_equal((ward.view.task as CprTask).said.begins_with("start_family"), true)
 	expect_equal(ward.casualty.watchers.size(), 1, "still watching")
-	ward.play_until(func() -> bool: return ward.code_patient == null and ward.mode == "walk" and not ward.story.is_playing(),
-		Ward.pick_tones(CAREFUL), null, 400.0)
+	Autoplay.until(ward, func() -> bool: return ward.code_patient == null and ward.mode == "walk" and not ward.story.is_playing(),
+		Autoplay.pick_tones(CAREFUL), null, 400.0)
 	expect(Codes.played(ward.profile, "family"), "played")
 	expect(ward.casualty.watchers.is_empty(), "and gone after")
 

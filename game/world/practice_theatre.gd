@@ -6,6 +6,9 @@ extends Theatre
 ## new one every time. Nothing in it counts: no experience, no scores, no
 ## trust. Only what has been said is kept, so nobody ever repeats a joke.
 
+## Seconds the title stays up; the player's own room waits for it.
+const TITLE_FOR := 2.2
+
 ## The seed of the next operation, or -1 for a new one each time (tests).
 var next_seed := -1
 
@@ -48,7 +51,8 @@ func _begin_day() -> void:
 	_gather_team()
 	_operate()
 	var card: Array = _data()["card"]
-	overlay.card(str(card[0]), str(card[1]), 2.2)
+	overlay.card(str(card[0]), str(card[1]), TITLE_FOR)
+	(view as OperationView).inside.view.not_before = TITLE_FOR
 	_clear_in = 1.6
 
 

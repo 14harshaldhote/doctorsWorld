@@ -246,7 +246,7 @@ func _theatre(setup: Dictionary) -> Theatre:
 	doctor.opening_seen = true
 	var theatre := add_node(Theatre.new(doctor)) as Theatre
 	theatre.operation_setup = setup
-	theatre.skip_to("operation", [], 90)
+	Autoplay.skip_to(theatre, "operation", [], 90)
 	return theatre
 
 
@@ -353,7 +353,7 @@ func _play_day(ward: Ward, tones: Array, quality: String = "good", places: Array
 		if not places.has(ward.place):
 			places.append(ward.place)
 		return finished[0]
-	return ward.play_until(until, Ward.pick_tones(tones), bot, 1500.0)
+	return Autoplay.until(ward, until, Autoplay.pick_tones(tones), bot, 1500.0)
 
 
 func test_six_months_later_the_nurses_vote_to_strike_and_a_rival_tours_the_ward() -> void:
@@ -398,7 +398,7 @@ func test_writing_known_complication_costs_dr_iyer_s_trust() -> void:
 
 func test_strike_day_you_plan_cover_with_grace_and_send_the_agency_back() -> void:
 	var ward := _ward(26, ["jump_24", "strike_backed", "sinha_together", "pilot_paused"])
-	ward.play_until(func() -> bool: return ward.view is RotaView, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.view is RotaView, Autoplay.pick_tones(CAREFUL))
 	var view := ward.view as RotaView
 	expect(view != null, "the rota opens")
 	expect_equal(ward.talking_with, "grace", "the camera stays on Grace")
@@ -461,9 +461,9 @@ func test_the_last_day_you_pick_a_head_of_surgery_and_meet_your_intern() -> void
 func test_the_last_talk_at_the_x_ray_viewer_is_seen_from_inside_the_ward() -> void:
 	var ward := _ward(28, ["jump_24", "sinha_together", "strike_no_agency", "promoted", "hos_sethi", "lesson_ask"])
 	ward.profile.rank_held = Rank.CHIEF
-	ward.skip_to("ending")
-	expect(ward.play_until(func() -> bool: return ward.conversation == "ending" and ward.talk_ui.is_choosing(),
-		Ward.pick_tones(CAREFUL)), "the ending talk")
+	Autoplay.skip_to(ward, "ending")
+	expect(Autoplay.until(ward, func() -> bool: return ward.conversation == "ending" and ward.talk_ui.is_choosing(),
+		Autoplay.pick_tones(CAREFUL)), "the ending talk")
 	ward.settle_camera()
 	expect(ward.camera.position.x > Ward.ROOM_MIN_X - 0.01, "not behind the end wall (%.2f)" % ward.camera.position.x)
 	expect(ward.camera.position.z > -4.0, "not behind the back wall")

@@ -336,8 +336,8 @@ func test_going_home_after_training_leads_to_theatre_day_and_then_the_ward() -> 
 	expect(main.screen is Theatre, "continue returns to theatre day")
 	theatre = main.screen as Theatre
 	var good := AutoPlayer.new()
-	theatre.play_until(func() -> bool: return main.screen != theatre,
-		Theatre.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), good, 900.0)
+	Autoplay.until(theatre, func() -> bool: return main.screen != theatre,
+		Autoplay.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), good, 900.0)
 	var drill := main.screen as SkillsLab
 	expect(drill != null and drill.drill == Drills.before_day(4), "before the ward, a drill in the skills lab")
 	expect_equal(main.profile.day, 4, "the save has moved on to Day 4 already")
@@ -375,7 +375,7 @@ func _past_drill(main: Main, play: bool = false) -> int:
 		return 0
 	var before := main.profile.total_xp
 	lab.drill_card.start_button.pressed.emit()
-	lab.play_task()
+	Autoplay.play_task(lab)
 	var earned := main.profile.total_xp - before
 	lab.view.done_pressed.emit()
 	return earned
@@ -387,9 +387,9 @@ func _past_evening(main: Main) -> void:
 	if evening == null:
 		return
 	# Somebody may be waiting first (AfterHours): that plays, then bed.
-	evening.play_until(func() -> bool: return evening.phase == "menu" or main.screen != evening, 0, 0.7, 900.0)
+	Autoplay.until(evening, func() -> bool: return evening.phase == "menu" or main.screen != evening, 0, 0.7, 900.0)
 	evening.choose("bed")
-	evening.play_until(func() -> bool: return main.screen != evening, 0, 0.7, 60.0)
+	Autoplay.until(evening, func() -> bool: return main.screen != evening, 0, 0.7, 60.0)
 
 
 ## Plays a lobby conversation to its end: the one on show, or a new one
@@ -439,24 +439,24 @@ func test_a_whole_career_from_new_game_to_junior_resident() -> void:
 	if lab == null:
 		return
 	days_seen.append(main.profile.day)
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	# The four theatre needs, Dr. Iyer's news, then the two extras.
 	for id: String in TrainingTask.IDS:
 		if id == "iv":
 			for frame in 150:
 				lab.update(1.0 / 30.0)
-			lab.talk_through()
+			Autoplay.talk_through(lab)
 			expect(lab.can_go_home(), "training is done after the four")
 			for frame in 60:
 				lab.update(1.0 / 30.0)
-		expect(lab.go_to_task(id), "%s opens" % id)
-		expect(lab.play_task(), "%s is played" % id)
+		expect(Autoplay.go_to_task(lab, id), "%s opens" % id)
+		expect(Autoplay.play_task(lab), "%s is played" % id)
 		lab.view.done_pressed.emit()
 		for frame in 15:
 			lab.update(1.0 / 30.0)
 	for frame in 150:
 		lab.update(1.0 / 30.0)
-	lab.talk_through()
+	Autoplay.talk_through(lab)
 	expect(lab.can_go_home(), "training is done")
 	lab.go_home()
 	for frame in 900:
@@ -469,10 +469,10 @@ func test_a_whole_career_from_new_game_to_junior_resident() -> void:
 	if theatre == null:
 		return
 	days_seen.append(main.profile.day)
-	theatre.play_until(func() -> bool: return main.screen != theatre,
-		Theatre.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
+	Autoplay.until(theatre, func() -> bool: return main.screen != theatre,
+		Autoplay.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
 	# Days 4 to 8 on the ward, until the review.
-	var careful := Ward.pick_tones(["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "Calm", "Compromise",
+	var careful := Autoplay.pick_tones(["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "Calm", "Compromise",
 		"To Aarav", "Gentle", "Careful", "Stay", "Patient first", "Answer", "Light", "Ask him", "The facts", "Grateful"])
 	var drill_xp := 0
 	for attempt in 6:
@@ -481,7 +481,7 @@ func test_a_whole_career_from_new_game_to_junior_resident() -> void:
 		if ward == null or main.profile.has_flag("ward_day%d" % Ward.REVIEW_DAY):
 			break
 		days_seen.append(main.profile.day)
-		ward.play_until(func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1500.0)
+		Autoplay.until(ward, func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1500.0)
 	expect_equal(days_seen, [1, 2, 3, 4, 5, 6, 7, 8], "every day is played once, in order")
 	expect(drill_xp >= Drills.xp(Rank.INTERN, 0, false) * 5, "with a drill and its free XP between the days (%d XP)" % drill_xp)
 	var profile := main.profile
@@ -528,7 +528,7 @@ func test_a_junior_resident_year_ends_as_senior_resident() -> void:
 		main.profile.set_flag(flag)
 	main.show_hospital()
 	var days_seen := []
-	var careful := Ward.pick_tones(["Ready", "Calm", "Honest", "Careful", "Plain", "Explain", "Question",
+	var careful := Autoplay.pick_tones(["Ready", "Calm", "Honest", "Careful", "Plain", "Explain", "Question",
 		"Patient first", "Help", "Grateful", "Thorough"])
 	for attempt in 6:
 		_past_drill(main)
@@ -536,7 +536,7 @@ func test_a_junior_resident_year_ends_as_senior_resident() -> void:
 		if ward == null or main.profile.has_flag("ward_day13"):
 			break
 		days_seen.append(main.profile.day)
-		ward.play_until(func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1500.0)
+		Autoplay.until(ward, func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1500.0)
 	expect_equal(days_seen, [9, 10, 11, 12, 13], "every Junior Resident day is played once, in order")
 	var profile := main.profile
 	expect_equal(profile.rank(), Rank.SENIOR_RESIDENT, "promoted at the second review")
@@ -579,7 +579,7 @@ func test_a_senior_resident_year_ends_as_surgeon() -> void:
 		main.profile.set_flag(flag)
 	main.show_hospital()
 	var days_seen := []
-	var careful := Ward.pick_tones(["Open door", "Patient first", "Honest", "Explain", "Plain", "Check", "Own it", "Report",
+	var careful := Autoplay.pick_tones(["Open door", "Patient first", "Honest", "Explain", "Plain", "Check", "Own it", "Report",
 		"Night doctor", "Together", "Call senior", "Ask", "Theatre", "Zoya holds", "Thank", "Truth", "Credit", "Grateful"])
 	for attempt in 6:
 		_past_drill(main)
@@ -587,7 +587,7 @@ func test_a_senior_resident_year_ends_as_surgeon() -> void:
 		if ward == null or main.profile.has_flag("ward_day18"):
 			break
 		days_seen.append(main.profile.day)
-		ward.play_until(func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1800.0)
+		Autoplay.until(ward, func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1800.0)
 	expect_equal(days_seen, [14, 15, 16, 17, 18], "every Senior Resident day is played once, in order")
 	var profile := main.profile
 	expect_equal(profile.rank(), Rank.SURGEON, "promoted at the third review")
@@ -633,7 +633,7 @@ func test_a_surgeon_s_first_months_end_as_head_of_department() -> void:
 		main.profile.set_flag(flag)
 	main.show_hospital()
 	var days_seen := []
-	var careful := Ward.pick_tones(["Fresh hands", "Start now", "Patient first", "Plain", "Truth now", "Together", "Truth",
+	var careful := Autoplay.pick_tones(["Fresh hands", "Start now", "Patient first", "Plain", "Truth now", "Together", "Truth",
 		"Listen", "Promise", "Explain", "Fair fight", "Call in", "Own it", "Credit Priya", "Ready", "Count rule", "Talk"])
 	for attempt in 6:
 		_past_drill(main)
@@ -641,7 +641,7 @@ func test_a_surgeon_s_first_months_end_as_head_of_department() -> void:
 		if ward == null or main.profile.has_flag("ward_day23"):
 			break
 		days_seen.append(main.profile.day)
-		ward.play_until(func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1800.0)
+		Autoplay.until(ward, func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1800.0)
 	expect_equal(days_seen, [19, 20, 21, 22, 23], "every Surgeon day is played once, in order")
 	var profile := main.profile
 	expect_equal(profile.rank(), Rank.HEAD_OF_DEPARTMENT, "promoted at the interview")
@@ -689,7 +689,7 @@ func test_a_head_of_department_s_months_end_as_chief_of_medicine() -> void:
 		main.profile.set_flag(flag)
 	main.show_hospital()
 	var days_seen := []
-	var careful := Ward.pick_tones(["Support", "Ask", "Explain", "Together", "Promise", "Refuse", "Tea", "Truth",
+	var careful := Autoplay.pick_tones(["Support", "Ask", "Explain", "Together", "Promise", "Refuse", "Tea", "Truth",
 		"Credit Grace", "Own it", "Patients", "Sethi", "Families", "Everything"])
 	for attempt in 6:
 		_past_drill(main)
@@ -697,7 +697,7 @@ func test_a_head_of_department_s_months_end_as_chief_of_medicine() -> void:
 		if ward == null or main.profile.has_flag("ward_day28"):
 			break
 		days_seen.append(main.profile.day)
-		ward.play_until(func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1800.0)
+		Autoplay.until(ward, func() -> bool: return main.screen != ward, careful, AutoPlayer.new(), 1800.0)
 	expect_equal(days_seen, [24, 25, 26, 27, 28], "every Head of Department day is played once, in order")
 	var profile := main.profile
 	expect_equal(profile.rank(), Rank.CHIEF, "promoted at the board's vote")

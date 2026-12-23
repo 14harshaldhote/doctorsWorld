@@ -15,6 +15,7 @@ func cleanup() -> void:
 	GameSettings.current.bedside = _said_hold
 	RoomGuard.agreed = false
 	RoomGuard.outside = false
+	RoomGuard.sitting = false
 	RoomGuard.on_feet = 0.0
 	Speech.come_from(0.0, true)
 	super()
@@ -68,7 +69,7 @@ func _ward() -> Ward:
 	GameSettings.current.bedside = false
 	var ward := add_node(Ward.new(doctor)) as Ward
 	ward.set_process(false)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Ready", "Honest", "Calm", "Patient first"]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Ready", "Honest", "Calm", "Patient first"]))
 	ward.enter_casualty()
 	_run(ward, 1.0)
 	ward.shift.collapse_at = -1
@@ -95,6 +96,7 @@ func _at_the_bedside(ward: Ward, phone: FakeTableLink = null, company: bool = fa
 	var inside := ward.bedside
 	expect(inside != null, "at the bedside")
 	if phone != null:
+		phone.straight_in(inside.view)
 		_run(ward, 4.0, phone)
 		expect(inside.view.can_place(), "there is floor for a bed")
 		inside.tap(Vector2(400, 200))
@@ -108,12 +110,11 @@ func _at_the_bedside(ward: Ward, phone: FakeTableLink = null, company: bool = fa
 ## it, having walked there.
 func _go(ward: Ward, phone: FakeTableLink, at: Vector3, look: Vector3) -> void:
 	var inside := ward.bedside
-	var turned := Basis(Vector3.UP, inside.view.facing)
 	var from := phone.at.origin
-	var to := inside.view.anchor + turned * at
+	var to := inside.view.in_room(at)
 	var frames := maxi(1, int(from.distance_to(to) / 0.6 / STEP))
 	for frame in frames:
-		phone.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.anchor + turned * look, false)
+		phone.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.in_room(look), false)
 		ward.update(STEP)
 
 
@@ -215,11 +216,10 @@ func test_the_head_of_the_bed_finds_a_wall() -> void:
 	var ward := _ward()
 	var inside := _at_the_bedside(ward, phone)
 	expect(inside.view.fit.by_wall, "against a wall")
-	var turned := Basis(Vector3.UP, inside.view.facing)
-	var head := inside.view.anchor + turned * Vector3(InsideCubicle.HEAD_END, 0, 0)
+	var head := inside.view.in_room(Vector3(InsideCubicle.HEAD_END, 0, 0))
 	expect_between(head.x, -2.0, -1.7, "the head end at the wall, not in it")
-	var foot := inside.view.anchor + turned * Vector3(-InsideCubicle.HEAD_END, 0, 0)
-	expect(foot.x > head.x + 1.9, "and the foot out in the room")
+	var foot := inside.view.in_room(Vector3(-InsideCubicle.HEAD_END, 0, 0))
+	expect(foot.x > head.x + 1.9 / inside.view.smaller(), "and the foot out in the room")
 	expect_equal(inside.places["monitor"], InsideCubicle.MONITOR_BY_WALL, "the monitor steps out of the wall")
 	expect(ward.profile.has_flag("bedside_wall_0"), "somebody noticed")
 
@@ -265,13 +265,12 @@ func test_a_relative_takes_the_sofa_and_gives_it_back() -> void:
 	var relative := inside.relative
 	expect(relative != null, "somebody came along")
 	expect(_until(ward, func() -> bool: return relative.sitting, 12.0, phone), "and finds the sofa")
-	var turned := Basis(Vector3.UP, inside.view.facing)
-	var on := inside.view.anchor + turned * relative.position
+	var on := inside.view.in_room(relative.position)
 	expect(phone.ground[0][0].grow(0.05).has_point(Vector2(on.x, on.z)), "sitting on it, not near it (%s)" % str(on))
-	expect_near(on.y + CasualtyRoom.SEAT_HIGH * relative.scale.y, 0.45, 0.03, "at its height")
+	expect_near(on.y + CasualtyRoom.SEAT_HIGH * relative.scale.y / inside.view.smaller(), 0.45, 0.03, "at its height")
 	expect(ward.profile.has_flag("bedside_sofa_0"), "with a remark")
 	# The owner comes to sit down.
-	var back := turned.inverse() * (Vector3(on.x, 1.5, on.z + 0.35) - inside.view.anchor)
+	var back := Basis(Vector3.UP, -inside.view.facing) * (Vector3(on.x, 1.5, on.z + 0.35) - inside.view.anchor) * inside.view.smaller()
 	_go(ward, phone, back, Vector3(0, 0.8, 0))
 	expect(_until(ward, func() -> bool: return not relative.sitting, 3.0, phone), "and gets up for its owner")
 	expect(ward.profile.has_flag("bedside_yours_0"), "politely")
@@ -444,7 +443,7 @@ func test_a_relative_who_will_not_leave_stands_on_clear_floor() -> void:
 	ward._on_shift_event(events[0])
 	expect(_until(ward, func() -> bool: return ward.view is CprView or ward.mode == "story", 6.0, phone))
 	if ward.mode == "story":
-		ward.play_until(func() -> bool: return ward.view is CprView, Ward.pick_tones(["Honest", "Calm", "Let her stay", "Stay"]))
+		Autoplay.until(ward, func() -> bool: return ward.view is CprView, Autoplay.pick_tones(["Honest", "Calm", "Let her stay", "Stay"]))
 	var watcher := ward._code_watcher
 	expect(watcher != null, "somebody won't leave")
 	if watcher != null:

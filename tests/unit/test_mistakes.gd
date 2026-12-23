@@ -356,7 +356,7 @@ func _frames(ward: Ward, seconds: float) -> void:
 
 func test_a_death_brings_the_family_and_the_name_goes_on_the_wall() -> void:
 	var ward := _ward(12)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	var patient := ward.shift.make_patient("asthma")
 	ward.shift.patients.append(patient)
 	patient.asked["pain"] = true
@@ -415,8 +415,8 @@ func test_the_card_offers_a_repeat_and_a_read_back() -> void:
 
 func test_day_five_loses_mrs_raman_whatever_is_done() -> void:
 	var ward := _ward(5)
-	ward.play_until(func() -> bool: return ward.mode == "end" or ward.done_beats.has("saroja_wall"),
-		Ward.pick_tones(CAREFUL), null, 600.0)
+	Autoplay.until(ward, func() -> bool: return ward.mode == "end" or ward.done_beats.has("saroja_wall"),
+		Autoplay.pick_tones(CAREFUL), null, 600.0)
 	expect(ward.done_beats.has("saroja_end") and ward.done_beats.has("saroja_wall"), "her beats are played %s" % [ward.done_beats])
 	expect(ward.profile.has_flag("saroja_died"), "she dies")
 	expect(ward.profile.has_flag("saroja_told_plain"), "her son is told plainly")

@@ -176,7 +176,7 @@ func _theatre(setup: Dictionary) -> Theatre:
 	doctor.opening_seen = true
 	var theatre := add_node(Theatre.new(doctor)) as Theatre
 	theatre.operation_setup = setup
-	theatre.skip_to("operation", [], 90)
+	Autoplay.skip_to(theatre, "operation", [], 90)
 	return theatre
 
 
@@ -297,7 +297,7 @@ func _play_day(ward: Ward, tones: Array, quality: String = "good", places: Array
 		if not places.has(ward.place):
 			places.append(ward.place)
 		return finished[0]
-	return ward.play_until(until, Ward.pick_tones(tones), bot, 1500.0)
+	return Autoplay.until(ward, until, Autoplay.pick_tones(tones), bot, 1500.0)
 
 
 func test_a_year_later_opens_day_fourteen_with_an_intern() -> void:
@@ -402,7 +402,7 @@ func test_the_review_makes_a_surgeon() -> void:
 
 func test_the_drug_chart_opens_at_the_nurses_station_with_zoya() -> void:
 	var ward := _ward(15, ["jump_14", "gomes_history_medicines"])
-	ward.play_until(func() -> bool: return ward.view is ChartView, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.view is ChartView, Autoplay.pick_tones(CAREFUL))
 	var view := ward.view as ChartView
 	expect(view != null, "the chart opens")
 	expect_equal(ward.talking_with, "zoya", "the camera stays on Zoya")

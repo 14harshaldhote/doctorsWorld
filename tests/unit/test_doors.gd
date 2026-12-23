@@ -89,7 +89,7 @@ func test_the_shut_scene_plays_on_the_ward() -> void:
 	doctor.set_flag("candour_lied")
 	var ward := add_node(Ward.new(doctor)) as Ward
 	WardFeelings.hold = true
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	WardFeelings.hold = false
 	ward._talk("hc_rao_returns", "rao")
 	expect_equal(ward.conversation, "hc_rao_returns", "still Dr. Rao's call")

@@ -72,7 +72,7 @@ func _whole_theatre_day(quality: String, picks: Array, pace: float) -> void:
 	var bot := AutoPlayer.new()
 	bot.quality = quality
 	bot.pace = pace
-	theatre.play_until(func() -> bool: return ended[0], Theatre.pick_tones(picks), bot, 900.0)
+	Autoplay.until(theatre, func() -> bool: return ended[0], Autoplay.pick_tones(picks), bot, 900.0)
 	theatre.free()
 
 

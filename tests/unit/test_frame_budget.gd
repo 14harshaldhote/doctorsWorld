@@ -60,7 +60,7 @@ func test_the_hospital_clock_waits_while_the_game_is_away() -> void:
 	for flag: String in ["op_rohit_done", "op_rohit_won"]:
 		doctor.set_flag(flag)
 	var ward := add_node(Ward.new(doctor)) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Ready", "Honest", "Calm", "Patient first"]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Ready", "Honest", "Calm", "Patient first"]))
 	var at := ward.profile.minutes
 	FrameBudget.set_away(true)
 	for frame in 600:

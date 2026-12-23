@@ -351,12 +351,9 @@ func _on_advanced() -> void:
 		_next()
 
 
-func _on_syllable(letter: String) -> void:
+func _on_syllable() -> void:
 	if _speaker != null and is_instance_valid(_speaker):
-		# A line read aloud already has a voice, and the player's doctor has
-		# none: only the mouth moves.
-		var silent: bool = ui.reading_aloud() or _speaker == actors.get(Speech.PLAYER)
-		_speaker.say_syllable(letter, not silent)
+		_speaker.say_syllable()
 
 
 func _on_typing_finished() -> void:

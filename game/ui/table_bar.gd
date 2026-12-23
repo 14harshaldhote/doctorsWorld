@@ -6,9 +6,12 @@ extends Control
 
 signal back_pressed
 signal move_pressed
+signal here_pressed
 
 var back: Button
 var move: Button
+## Puts the model down where it hangs, while a table is looked for.
+var here: Button
 var _hint: PanelContainer
 var _hint_text: Label
 var _bubble: PanelContainer
@@ -47,7 +50,13 @@ func _ready() -> void:
 	var row := UiKit.hbox(8)
 	row.name = "Buttons"
 	column.add_child(row)
-	back = UiKit.chip("Back inside", true, 44)
+	here = UiKit.primary_button("Start here", 44, 15)
+	here.name = "Here"
+	here.focus_mode = Control.FOCUS_NONE
+	here.pressed.connect(func() -> void: here_pressed.emit())
+	here.visible = false
+	row.add_child(here)
+	back = UiKit.ghost_button("Back inside", 44, 15)
 	back.name = "Back"
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	row.add_child(back)

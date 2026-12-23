@@ -163,10 +163,13 @@ func _body_sounds(delta: float) -> void:
 		_ring.volume_db = linear_to_db(ringing * 0.22 * effects)
 	elif _ring.playing:
 		_ring.stop()
-	var heart := clampf(float(levels.get("heart", 0.0)), 0.0, 1.0) if allowed else 0.0
+	var heart := clampf(float(levels.get("heart", 0.0)), 0.0, 1.0) if is_inside_tree() else 0.0
 	_beat_in -= delta
 	if heart > 0.01 and _beat_in <= 0.0:
 		_beat_in = 60.0 / clampf(heart_rate, 30.0, 200.0)
+		Feel.play("heartbeat", 0.4 + 0.6 * heart)
+		if not allowed:
+			return
 		var thump := AudioStreamPlayer.new()
 		thump.name = "Heartbeat"
 		thump.stream = Sfx.stream("heartbeat")

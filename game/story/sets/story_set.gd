@@ -37,7 +37,6 @@ func add_actor(id: String, look: AvatarConfig, at: Vector3, facing: float, outfi
 	rig.position = at
 	rig.rotation.y = facing
 	var entry: Dictionary = StoryBook.cast().get(id, {})
-	rig.voice_pitch = float(entry.get("voice", 1.0))
 	add_child(rig)
 	actors[id] = rig
 	return rig
@@ -46,7 +45,6 @@ func add_actor(id: String, look: AvatarConfig, at: Vector3, facing: float, outfi
 ## The player's own doctor in an outfit.
 func add_player(at: Vector3, facing: float, outfit: String) -> AvatarRig:
 	var rig := add_actor("you", profile.avatar, at, facing, outfit)
-	rig.voice_pitch = 1.08 - 0.04 * profile.avatar.height
 	return rig
 
 

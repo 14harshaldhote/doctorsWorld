@@ -9,12 +9,17 @@ extends Control
 signal sign_pressed(which: String)
 signal take_pressed
 signal move_pressed
+signal here_pressed
 signal picture_pressed
 
 const PAD := 92.0
-const DARK := Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.9)
+## How far the "Take" button stays from the tool it names, in points.
+const TOOL_CLEAR := 14.0
+const DARK := Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.97)
 
 var move: Button
+## Puts the bed down where it is, while the player looks for a place.
+var here: Button
 var picture: Button
 var _hint: PanelContainer
 var _hint_text: Label
@@ -97,6 +102,13 @@ func _ready() -> void:
 	_hint_text.custom_minimum_size = Vector2(UiKit.px(260), 0)
 	_hint.add_child(_hint_text)
 	_hint.visible = false
+	here = UiKit.primary_button("Start here", 48, 16)
+	here.name = "Here"
+	here.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	here.focus_mode = Control.FOCUS_NONE
+	here.pressed.connect(func() -> void: here_pressed.emit())
+	here.visible = false
+	column.add_child(here)
 	move = UiKit.ghost_button("Move it", 44, 15)
 	move.name = "Move"
 	move.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -184,6 +196,8 @@ func speak(who: String, full: String, letters: int, at: Vector2, clear: Array[Re
 		_bubble_text.custom_minimum_size.x = minf(UiKit.px(250), long + 4.0)
 		_bubble_text.size.x = _bubble_text.custom_minimum_size.x
 		_bubble_text.update_minimum_size()
+	# A name with nothing said yet is an empty box.
+	_bubble.visible = letters > 0
 	_bubble_text.visible_characters = letters
 	_bubble.reset_size()
 	var wanted := place(_bubble.size, at - _bubble.size / 2.0, clear)
@@ -198,6 +212,22 @@ func spoken() -> String:
 
 func bubble_rect() -> Rect2:
 	return _bubble.get_global_rect()
+
+
+## The faces on the screen, for everything else to keep off them. heads:
+## where they are; across: how wide a head is.
+func faces(camera: Camera3D, heads: Array[Vector3], across: float = 0.4) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for head in heads:
+		if camera.is_position_behind(head):
+			continue
+		var at := camera.unproject_position(head)
+		var wide := at.distance_to(camera.unproject_position(head + camera.global_basis.x * across))
+		# Nose to nose with somebody, only the middle of the face can be helped.
+		if wide < size.y * 1.2 and Rect2(Vector2.ZERO, size).has_point(at):
+			wide = minf(wide, size.y * 0.42)
+			out.append(Rect2(at - Vector2.ONE * wide / 2.0, Vector2.ONE * wide))
+	return out
 
 
 ## The nearest place to "wanted" for something this big that is on the
@@ -300,7 +330,11 @@ func offer(text: String, camera: Camera3D, there: Vector3, clear: Array[Rect2]) 
 	if _take.text != text:
 		_take.text = text
 	_take.reset_size()
-	_take.position = place(_take.size, camera.unproject_position(there) + Vector2(-_take.size.x / 2.0, UiKit.px(26)), clear)
+	# Never over the tool itself: it is looked at, and tapped, as well.
+	var tool_at := camera.unproject_position(there)
+	var open: Array[Rect2] = clear.duplicate()
+	open.append(Rect2(tool_at, Vector2.ZERO).grow(UiKit.px(TOOL_CLEAR)))
+	_take.position = place(_take.size, tool_at + Vector2(-_take.size.x / 2.0, UiKit.px(26)), open)
 
 
 func button(which: String) -> Button:

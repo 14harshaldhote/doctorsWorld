@@ -247,7 +247,7 @@ func test_an_evening_with_someone_waiting_plays_it_first_then_the_menu() -> void
 	var evening := add_node(Evening.new(profile, 11, 18 * 60 + 40)) as Evening
 	expect_equal(evening.after.get("talk"), "ah_ask", "Aditya is waiting on Day 11")
 	var start := evening.minutes
-	var got_there := evening.play_until(func() -> bool: return evening.phase == "menu", 1, 0.8, 400.0)
+	var got_there := Autoplay.until(evening, func() -> bool: return evening.phase == "menu", 1, 0.8, 400.0)
 	expect(got_there, "the evening goes on to the menu")
 	expect(profile.has_flag(AfterHours.played_flag("ah_ask")), "the talk counts as played")
 	expect(evening.minutes >= start + 40, "it took time out of the evening")
@@ -401,7 +401,7 @@ func test_an_endless_scene_for_two_plays_in_the_canteen_then_the_menu() -> void:
 	profile.set_count(AfterHours.NEXT, 0)
 	var evening := add_node(Evening.new(profile, 60, 19 * 60)) as Evening
 	expect_equal(evening.after.get("talk"), "ah_e_tom_two", "Priya and Tom are waiting")
-	var got_there := evening.play_until(func() -> bool: return evening.phase == "menu", 1, 0.8, 600.0)
+	var got_there := Autoplay.until(evening, func() -> bool: return evening.phase == "menu", 1, 0.8, 600.0)
 	expect(got_there, "the evening goes on to the menu")
 	expect(profile.has_flag(AfterHours.played_flag("ah_e_tom_two")), "the scene counts as played")
 	expect_equal(profile.count(AfterHours.PLAYED_ON + "ah_e_tom_two"), 60, "on the day it played")
@@ -418,6 +418,6 @@ func test_a_dark_endless_scene_plays_over_black_then_the_menu() -> void:
 	profile.set_count(AfterHours.NEXT, 0)
 	var evening := add_node(Evening.new(profile, 60, 19 * 60)) as Evening
 	expect_equal(evening.after.get("talk"), "ah_e_rep_two", "dinner with the rep")
-	var got_there := evening.play_until(func() -> bool: return evening.phase == "menu", 1, 0.8, 600.0)
+	var got_there := Autoplay.until(evening, func() -> bool: return evening.phase == "menu", 1, 0.8, 600.0)
 	expect(got_there, "the evening goes on to the menu")
 	expect(evening.minutes >= 19 * 60 + 150, "dinner took the evening")

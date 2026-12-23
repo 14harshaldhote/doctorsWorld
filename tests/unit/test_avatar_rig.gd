@@ -172,7 +172,7 @@ func test_looking_at_someone_turns_the_head_towards_them() -> void:
 func test_speaking_opens_the_mouth_and_it_closes_again() -> void:
 	var rig := _rig()
 	var mouth: Node3D = rig._mouth
-	rig.say_syllable("o")
+	rig.say_syllable()
 	rig._process(0.01)
 	expect(mouth.scale.y > 1.5, "mouth opens on a syllable")
 	for frame in 30:

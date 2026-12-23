@@ -32,7 +32,7 @@ func _operate(id: String, complication: String, quality: String) -> OperationTas
 	doctor.opening_seen = true
 	var theatre := add_node(Theatre.new(doctor)) as Theatre
 	theatre.operation_setup = setup
-	theatre.skip_to("operation", [], 90)
+	Autoplay.skip_to(theatre, "operation", [], 90)
 	var bot := AutoPlayer.new()
 	bot.quality = quality
 	var step := 1.0 / 30.0
@@ -238,7 +238,7 @@ func test_a_walk_in_day_and_the_morning_after_on_the_ward() -> void:
 	var ward := add_node(Ward.new(doctor)) as Ward
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
-	expect(ward.play_until(func() -> bool: return finished[0], Ward.pick_tones(["The real risks"]), AutoPlayer.new(), 1800.0),
+	expect(Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones(["The real risks"]), AutoPlayer.new(), 1800.0),
 		"Mohan's day ends")
 	expect(doctor.has_flag("op_mohan_done"), "he was operated on")
 	expect(doctor.has_flag("consent_mohan_honest"), "after the real risks")
@@ -251,7 +251,7 @@ func test_a_walk_in_day_and_the_morning_after_on_the_ward() -> void:
 	expect("bedside" in ids, "the round is on the day (%s)" % [ids])
 	finished[0] = false
 	next.day_finished.connect(func() -> void: finished[0] = true)
-	expect(next.play_until(func() -> bool: return finished[0], Ward.pick_tones([]), AutoPlayer.new(), 1800.0), "the next day ends")
+	expect(Autoplay.until(next, func() -> bool: return finished[0], Autoplay.pick_tones([]), AutoPlayer.new(), 1800.0), "the next day ends")
 	var lines: Dictionary = Bedside.data()["round"]["patients"]["mohan"]
 	var heard := ["fine", "calm"].filter(func(kind: String) -> bool:
 		return doctor.said.has(PlayerProfile.said_key("", str(lines[kind]["text"]))))

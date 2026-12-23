@@ -217,6 +217,15 @@ func press(down: bool) -> void:
 		chest.press(false)
 
 
+## True while the last compression was deep enough and the pace is right.
+func in_rhythm() -> bool:
+	if chest.compressions.is_empty():
+		return false
+	var rate := chest.rate()
+	var made: Dictionary = chest.compressions[-1]
+	return chest.good_depth(float(made["peak"])) and rate >= RATE_FROM - 5.0 and rate <= RATE_TO + 5.0
+
+
 ## One squeeze of the bag.
 func breathe() -> void:
 	if finished or phase != "breaths":

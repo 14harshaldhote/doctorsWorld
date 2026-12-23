@@ -142,7 +142,7 @@ func _build_cubicles() -> void:
 func _build_benches() -> void:
 	var z: float = SEATS[0].z
 	for middle: float in BENCH_X:
-		var bench := LowPoly.joint(self, "Bench", Vector3(middle, 0, z))
+		var bench := LowPoly.joint(self, "Bench%d" % (BENCH_X.find(middle) + 1), Vector3(middle, 0, z))
 		LowPoly.put(bench, LowPoly.box(Vector3(2.3, 0.07, 0.5), BENCH), Vector3(0, 0.45, 0))
 		LowPoly.put(bench, LowPoly.box(Vector3(2.3, 0.5, 0.06), BENCH), Vector3(0, 0.72, -0.22))
 		for x: float in [-1.0, 1.0]:
@@ -356,7 +356,6 @@ static func body_for(patient: ShiftPatient) -> AvatarRig:
 	rig.scale = Vector3.ONE * PatientLook.size_at(patient.age)
 	rig.outfit = str(look["outfit"])
 	rig.mood = int(look["mood"])
-	rig.voice_pitch = 1.0
 	return rig
 
 

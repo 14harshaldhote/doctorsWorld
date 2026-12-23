@@ -1,0 +1,44 @@
+name: Phone part
+on:
+  push:
+    branches: [phone-part-check]
+concurrency:
+  group: phone-part-bridge
+  cancel-in-progress: true
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_RELEASE: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+jobs:
+  bridge:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: The phone camera part does what it should
+        run: |
+          set -euo pipefail
+          XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          uname -m
+          for opt in -O0 -Os; do
+            xcrun -sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=15.0 -std=gnu++17 -fobjc-arc $opt -Wall -c -o /tmp/table_ios$opt.o addons/dw_table/table_ios.cpp
+            xcrun -sdk iphoneos clang++ -arch arm64 -miphoneos-version-min=15.0 -std=gnu++17 -fobjc-arc $opt -Wall -c -o /tmp/feel_ios$opt.o addons/dw_feel/feel_ios.cpp
+          done
+          mkdir -p /tmp/photos && cd /tmp/photos
+          python3 -m pip download scikit-image==0.22.0 --no-deps --only-binary :all: \
+            --python-version 3.11 --platform manylinux_2_17_x86_64 -d . -q
+          unzip -q -j ./*.whl skimage/data/astronaut.png skimage/data/chelsea.png -d .
+          cd "$GITHUB_WORKSPACE"
+          clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class -Wno-deprecated-declarations \
+            -o /tmp/table_bridge tests/ios/table_bridge_test.mm addons/dw_table/table_ios.cpp \
+            -framework Foundation -framework CoreVideo -framework CoreGraphics -framework ImageIO \
+            -framework Vision -framework AppKit
+          /tmp/table_bridge /tmp/photos/astronaut.png /tmp/photos/chelsea.png /tmp/frames
+          clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class \
+            -o /tmp/feel_bridge tests/ios/feel_bridge_test.mm addons/dw_feel/feel_ios.cpp \
+            -framework Foundation -framework CoreHaptics
+          /tmp/feel_bridge

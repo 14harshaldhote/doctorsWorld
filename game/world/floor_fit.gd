@@ -25,6 +25,8 @@ const ALONG := [0.0, 0.3, -0.3, 0.7, -0.7]
 const SEEN_ENOUGH := 0.98
 const TAKEN_AT_MOST := 0.012
 
+## How many times smaller than life the bed is (InsideView.life).
+var smaller := 1.0
 var needs: Array[Rect2] = []
 var wishes: Array = []
 ## Where the bed's head is (its x), for one that belongs against a wall, and
@@ -57,8 +59,8 @@ func _init(for_needs: Array[Rect2], for_wishes: Array = []) -> void:
 
 
 ## The bed's own floor plan laid on the room (x, z).
-static func plan(where: Vector2, turned: float) -> Transform2D:
-	return Transform2D(-turned, where)
+static func plan(where: Vector2, turned: float, times_smaller: float = 1.0) -> Transform2D:
+	return Transform2D(-turned, Vector2.ONE / times_smaller, 0.0, where)
 
 
 func good() -> bool:
@@ -142,7 +144,7 @@ func _stand_against() -> void:
 		var along := (wall[1] as Vector2) - from
 		var long := along.length()
 		var way := wall[2] as Vector2
-		var out := way * (TO_WALL - head)
+		var out := way * (TO_WALL - head / smaller)
 		along /= long
 		var nearest := (_aim - from).dot(along)
 		for step: float in ALONG:
@@ -153,7 +155,7 @@ func _stand_against() -> void:
 
 
 func _judge(room: RoomMap, where: Vector2, turned: float, moved: float) -> Dictionary:
-	var lay := plan(where, turned)
+	var lay := plan(where, turned, smaller)
 	var most := Vector2.ZERO
 	var size := 0.0
 	for rect in needs:

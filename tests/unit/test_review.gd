@@ -149,7 +149,7 @@ func test_iyer_comes_for_the_meeting_on_the_ward() -> void:
 	_death(doctor, "Lata Pawar", 28, "nobody")
 	var ward := add_node(Ward.new(doctor)) as Ward
 	WardFeelings.hold = true
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	WardFeelings.hold = false
 	if ward.night or ward.place != "ward" or ward.mode != "walk":
 		return

@@ -234,7 +234,7 @@ func test_the_first_day_every_frame() -> void:
 			# After the four theatre needs Dr. Iyer has news first; then the extras.
 			if lab.view == null and not lab.story.is_playing() and lab.mode == "walk" and frame % 30 == 29:
 				lab.start_station(id)
-		lab.play_task(func() -> bool:
+		Autoplay.play_task(lab, func() -> bool:
 			_check(lab)
 			return lab.view == null or lab.view.result_open())
 		lab.view.done_pressed.emit()
@@ -255,12 +255,12 @@ func test_the_first_day_every_frame() -> void:
 	expect(theatre != null, "then the theatre")
 	if theatre == null:
 		return
-	theatre.play_until(func() -> bool:
+	Autoplay.until(theatre, func() -> bool:
 		_check(theatre)
 		if theatre.mode == "end":
 			theatre.overlay.skip_end_card()
 		return main.screen != theatre,
-		Theatre.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
+		Autoplay.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
 	_expect_clear("the theatre")
 	expect_equal(main.profile.day, 4, "the opening days are done")
 
@@ -290,7 +290,7 @@ func _ward_days(first_day: int, last_day: int, last_reply: bool) -> void:
 				lab.update(STEP)
 				_check(lab)
 			lab.drill_card.start_button.pressed.emit()
-			lab.play_task(func() -> bool:
+			Autoplay.play_task(lab, func() -> bool:
 				_check(lab)
 				return lab.view == null or lab.view.result_open())
 			lab.view.done_pressed.emit()
@@ -299,7 +299,7 @@ func _ward_days(first_day: int, last_day: int, last_reply: bool) -> void:
 		if ward == null:
 			break
 		var day := main.profile.day
-		ward.play_until(func() -> bool:
+		Autoplay.until(ward, func() -> bool:
 			if main.screen == ward:
 				_check(ward)
 				if ward.mode == "end":
@@ -315,11 +315,11 @@ func _ward_days(first_day: int, last_day: int, last_reply: bool) -> void:
 ## in the canteen, every frame checked; then bed.
 func _evening(evening: Evening) -> void:
 	evening.choose("party" if evening.available("party") else "canteen")
-	evening.play_until(func() -> bool:
+	Autoplay.until(evening, func() -> bool:
 		_check(evening)
 		return evening.phase == "menu" or evening.is_done(), 0, 0.7, 600.0)
 	evening.choose("bed")
-	evening.play_until(func() -> bool: return evening.is_done(), 0, 0.7, 60.0)
+	Autoplay.until(evening, func() -> bool: return evening.is_done(), 0, 0.7, 60.0)
 
 
 func test_ward_days_every_frame_with_the_first_replies() -> void:

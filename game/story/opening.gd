@@ -165,24 +165,3 @@ func _on_tap() -> void:
 func _on_story_finished(skipped: bool) -> void:
 	_done = true
 	finished.emit(skipped)
-
-
-## Plays the story forward until a condition holds (for tests and the
-## screenshot tool), picking reply number choose_reply whenever asked and
-## folding the letter (a negative choose_reply leaves the letter open).
-## Returns true if the condition was met.
-func play_until(condition: Callable, choose_reply: int = 0, seconds: float = 240.0) -> bool:
-	var step := 1.0 / 30.0
-	var elapsed := 0.0
-	while elapsed < seconds:
-		if bool(condition.call()):
-			return true
-		if _done:
-			return false
-		if ui.is_choosing():
-			story.choose(maxi(choose_reply, 0))
-		elif overlay.letter_open() and choose_reply >= 0:
-			overlay.close_letter()
-		update(step)
-		elapsed += step
-	return bool(condition.call())

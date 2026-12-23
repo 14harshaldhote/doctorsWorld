@@ -21,7 +21,8 @@ extends RefCounted
 ## hello, their opening words and the answer itself) is put together from
 ## those clips, sentence by sentence.
 ##
-## A line with no clip is read by the device's own voice instead (Speech).
+## A line with no clip is only shown (Speech): nobody else's voice, and no
+## computer's, says it for them.
 
 const FOLDER := "res://assets/voices/"
 const MANIFEST := FOLDER + "manifest.json"

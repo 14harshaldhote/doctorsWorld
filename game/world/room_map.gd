@@ -47,6 +47,8 @@ const FURNITURE := 5.0
 ## How far over the floor somebody standing holds a phone, children too.
 const HELD_FROM := 0.85
 const HELD_TO := 1.9
+## A level thing smaller than this is not taken for the floor (square metres).
+const FLOOR_FROM := 0.3
 ## An upright flat thing at least this wide that goes up this far is a wall,
 ## or as good as one to put a bed's head to (metres).
 const WALL_WIDE := 0.9
@@ -162,8 +164,8 @@ static func is_raised(link: TableLink, at: Vector3) -> bool:
 	var stands := RoomGuard.standing(link.pose)
 	var lower := false
 	for edge in link.level_flats:
-		var flat := _flat(edge)
-		if absf(flat["height"] - at.y) < 0.06 and _holds(flat, at) \
+		var flat := outline(edge)
+		if absf(flat["height"] - at.y) < 0.06 and holds(flat, at) \
 				and (flat["size"] > FURNITURE or Geometry2D.is_point_in_polygon(stands, flat["edge"])):
 			return false
 		var under: float = at.y - flat["height"]
@@ -184,15 +186,36 @@ static func settle(link: TableLink) -> Variant:
 		return at
 	var best := -INF
 	for edge in link.level_flats:
-		var flat := _flat(edge)
-		if flat["size"] >= UNEVEN_FROM and eye.y - flat["height"] >= HELD_FROM and eye.y - flat["height"] < HELD_TO and _holds(flat, at):
+		var flat := outline(edge)
+		if flat["size"] >= UNEVEN_FROM and eye.y - flat["height"] >= HELD_FROM and eye.y - flat["height"] < HELD_TO and holds(flat, at):
 			best = maxf(best, flat["height"])
 	return at if best == -INF else eye + (at - eye) * ((best - eye.y) / (at.y - eye.y))
 
 
+## How high the floor is by everything the phone has measured, wherever it
+## points now, or null: something level that somebody could have their feet
+## on with a phone in their hands. Anything larger than furniture is floor,
+## and the highest of those (a shiny floor has its reflection under it).
+## Otherwise it is the lowest, as beds and tables stand on it.
+static func floor_under(link: TableLink) -> Variant:
+	var large: Variant = null
+	var small: Variant = null
+	for edge in link.level_flats:
+		var flat := outline(edge)
+		var height := float(flat["height"])
+		var down := link.pose.origin.y - height
+		if flat["size"] < FLOOR_FROM or down < HELD_FROM or down > HELD_TO:
+			continue
+		if flat["size"] > FURNITURE:
+			large = height if large == null else maxf(large, height)
+		else:
+			small = height if small == null else minf(small, height)
+	return large if large != null else small
+
+
 ## An outline as seen from above: its height, size (square metres), edge and
 ## the box round it.
-static func _flat(edge: PackedVector3Array) -> Dictionary:
+static func outline(edge: PackedVector3Array) -> Dictionary:
 	var height := 0.0
 	var seen := PackedVector2Array()
 	var size := 0.0
@@ -208,7 +231,7 @@ static func _flat(edge: PackedVector3Array) -> Dictionary:
 	return {"height": height, "size": absf(size), "edge": seen, "box": box}
 
 
-static func _holds(flat: Dictionary, at: Vector3) -> bool:
+static func holds(flat: Dictionary, at: Vector3) -> bool:
 	return Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), flat["edge"])
 
 
@@ -225,12 +248,12 @@ static func unevenness(link: TableLink, at: Vector3) -> float:
 	var high := at.y
 	var size := 0.0
 	for edge in link.level_flats:
-		var flat := _flat(edge)
-		if absf(flat["height"] - at.y) < 0.02 and _holds(flat, at):
+		var flat := outline(edge)
+		if absf(flat["height"] - at.y) < 0.02 and holds(flat, at):
 			size = maxf(size, flat["size"])
 	for edge in link.level_flats:
-		var flat := _flat(edge)
-		if absf(flat["height"] - at.y) > UNEVEN_MOST or flat["size"] < UNEVEN_FROM or not _holds(flat, at):
+		var flat := outline(edge)
+		if absf(flat["height"] - at.y) > UNEVEN_MOST or flat["size"] < UNEVEN_FROM or not holds(flat, at):
 			continue
 		if flat["height"] < at.y and flat["size"] > size:
 			continue
@@ -433,7 +456,7 @@ static func walls(link: TableLink, height: float) -> Array:
 static func seats(link: TableLink, height: float, from: Vector2, within: float) -> Array:
 	var out := []
 	for edge in link.level_flats:
-		var flat := _flat(edge)
+		var flat := outline(edge)
 		var over: float = flat["height"] - height
 		if over < SEAT_FROM or over > SEAT_TO or flat["size"] < SEAT_SIZE or flat["size"] > FURNITURE:
 			continue

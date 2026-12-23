@@ -32,6 +32,9 @@ var reaching := 0.0
 ## is held up at a real person.
 var lowered := 0.0
 var lower := false
+## True in the player's own room: their hands hold a phone, so only a hand
+## that does something is there to see.
+var only_busy := false
 
 ## Seconds of an empty hand after something slipped out of it.
 const EMPTY_FOR := 1.6
@@ -173,6 +176,8 @@ func follow(eyes: Transform3D, steps: float, walking: float, at_wound: Variant, 
 		right = Transform3D(right.basis * Basis.from_euler(Vector3(-0.9 * down, 0, 0)), right.origin
 			+ Vector3(0, -0.34, 0) * down + facing * Vector3(0.06, 0, 0.1) * down)
 	(_hand["R"] as Node3D).transform = right
+	(_hand["L"] as Node3D).visible = not only_busy
+	(_hand["R"] as Node3D).visible = not only_busy or work > 0.02 or reach > 0.02 or not held.is_empty()
 	var ahead := Vector3(facing.z.x, 0, facing.z.z)
 	var level := Basis(Vector3.UP, atan2(ahead.x, ahead.z)) if ahead.length() > 0.05 else Basis.IDENTITY
 	var elbow := eyes.origin + level * ELBOW

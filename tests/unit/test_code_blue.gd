@@ -241,7 +241,7 @@ func _until(ward: Ward, done: Callable, seconds: float = 30.0) -> bool:
 
 
 func _in_casualty(ward: Ward) -> void:
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward._walk_to_door()
 	_until(ward, func() -> bool: return ward.place == "casualty")
 	_frames(ward, 0.5)
@@ -321,7 +321,7 @@ func test_a_crash_while_the_card_is_open_is_a_code_blue_too() -> void:
 
 func test_no_code_blue_away_from_casualty() -> void:
 	var ward := _ward()
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	var patient := _adult(ward.shift)
 	patient.severity = ShiftSim.CRASH_AT - 0.01
 	patient.worsens = 60.0

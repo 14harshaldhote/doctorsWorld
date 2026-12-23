@@ -260,6 +260,7 @@ func _bump(person: AvatarRig, to_them: Vector2) -> void:
 	# The doctor's body rocks away from them.
 	if weight != null:
 		weight.shove(Vector3(-away.x, 0.0, -away.y), SHOVE)
+	Feel.play("bump")
 	Sfx.play(person, "cloth", -14.0)
 
 

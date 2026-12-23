@@ -105,7 +105,7 @@ func _process(delta: float) -> bool:
 		"start":
 			if _clock < 0.5:
 				return false
-			_ward.play_until(func() -> bool: return _ward.mode == "walk", Ward.pick_tones(CAREFUL))
+			Autoplay.until(_ward, func() -> bool: return _ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 			# Day 15 rains: the monsoon's own near-slip (monsoon_look) would
 			# tell its "you stay up" line over this fall, so it's had today.
 			if _ward.monsoon != null:

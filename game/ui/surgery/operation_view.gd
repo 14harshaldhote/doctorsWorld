@@ -11,6 +11,11 @@ extends TrainingView
 const MONITOR_SIZE := Vector2(236, 128)
 const TIMEOUT_TEXT := {"confirm": "Confirm", "stop": "Stop, that's wrong", "unsure": "Not sure"}
 
+## In their own room the card says it all for this long when something is new
+## (seconds).
+const NEWS_FOR := 7.0
+## The blade is felt every so many points of a cut.
+
 var ring: InstrumentRing
 var monitor: VitalsMonitor
 var profile: PlayerProfile
@@ -18,6 +23,13 @@ var _meters: PanelContainer
 var _stability_fill: ColorRect
 var _stability_label: Label
 var _teamwork_label: Label
+var _state: VBoxContainer
+var _state_patient: Label
+var _state_team: Label
+var _state_fill: ColorRect
+var _state_numbers: Label
+var _state_news := ""
+var _state_new_for := 0.0
 var _choices: PanelContainer
 var _choice_kicker: Label
 var _choice_text: Label
@@ -31,6 +43,7 @@ var _hint_card: PanelContainer
 var _hint_text: Label
 var _hint_button: Button
 var _hiss_in := 0.0
+var _feel := OperationFeel.new()
 ## The doctor's own eyes on the operation, while they stand in it (1.35.0).
 var inside: InsideTheatre
 var _step: Button
@@ -79,6 +92,7 @@ func _build() -> void:
 	monitor.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(monitor)
 	_build_meters()
+	_build_state()
 	ring = InstrumentRing.new()
 	ring.name = "Ring"
 	ring.ring_scale = 0.74
@@ -140,7 +154,15 @@ func _build_step() -> void:
 		out.toggle_mode = false
 		out.pressed.connect(func() -> void: leave_pressed.emit())
 		_ways.add_child(out)
+	# The practice theatre is always stood in: it has one way out, not two.
+	_step.visible = not practice
 	_ways.add_child(_step)
+
+
+## Two fingers on what stands in the player's own room: larger, smaller,
+## round and along. True while they are at it.
+func two_fingers(event: InputEvent) -> bool:
+	return inside != null and not inside.waits() and not result_open() and inside.view.finger(event)
 
 
 ## Stands the doctor in the theatre, or takes them back out.
@@ -148,6 +170,7 @@ func toggle_inside() -> void:
 	if inside == null:
 		step_in()
 	else:
+		Crossing.begin(self, Crossing.OUT)
 		step_out()
 	GameSettings.current.inside = inside != null
 	if not SettingsPanel.save_path.is_empty():
@@ -177,21 +200,32 @@ func step_out() -> void:
 func _lay_out() -> void:
 	var within := inside != null
 	monitor.visible = not within
-	UiKit.set_chip(_step, within)
 	_step.text = "Step out" if within else "Step in"
+	# The real monitor may hang right behind it: two sets of numbers at once.
+	(_header.get_theme_stylebox("panel") as StyleBoxFlat).bg_color.a = 1.0 if within else UiKit.PANEL.a
 	_meters.offset_top = UiKit.px(12 if within else 18 + MONITOR_SIZE.y)
 	_meters.reset_size()
-	# Standing there, only what to do next stays on the glass, and the way
-	# out goes to the corner, off everybody's faces.
-	_header_kicker.visible = not within
-	_title.visible = not within
 	_header.reset_size()
-	_ways.offset_right = _meters.offset_right if within else -UiKit.px(20 + MONITOR_SIZE.x)
-	_ways.offset_top = _meters.offset_top + _meters.get_combined_minimum_size().y + UiKit.px(6) if within else UiKit.px(12)
-	_ways.reset_size()
+	_put_ways()
 	if not within:
+		_state.visible = false
+		_instruction.visible = true
+		if _op() != null:
+			_tick_state(_op(), 0.0)
 		for part: Control in [_header, _meters, _ways]:
 			part.visible = true
+
+
+## Standing in the theatre the way out sits in the corner, off everybody's
+## faces, or under what is there; else it is beside the monitor.
+func _put_ways() -> void:
+	_ways.offset_top = _meters.offset_top + _meters.get_combined_minimum_size().y + UiKit.px(6) \
+		if inside != null and _meters.visible else UiKit.px(12)
+	_ways.offset_right = _meters.offset_right if inside != null else -UiKit.px(20 + MONITOR_SIZE.x)
+	# Both sides are set: a box that is only told where its right side goes
+	# grows to there, and then shrinks to its left.
+	_ways.offset_left = _ways.offset_right - _ways.get_combined_minimum_size().x
+	_ways.offset_bottom = _ways.offset_top + _ways.get_combined_minimum_size().y
 
 
 func _exit_tree() -> void:
@@ -213,11 +247,24 @@ func tick(delta: float) -> void:
 	inside.tick(delta)
 	var waiting := inside.waits()
 	if waiting:
-		for part: Control in [_header, _meters, _choices, _hint_card, _hold, _tie, _coach_box]:
+		for part: Control in [_meters, _choices, _hint_card, _hold, _tie, _coach_box]:
 			part.visible = false
+		# Whose operation this is can be read while the desk is looked for.
+		_header.visible = inside.keeper.card == null
+		_state.visible = false
 	elif not result_open():
+		# In their own room everything the usual screen says is on one card:
+		# what this is, what to do now, how the patient and the team are. The
+		# monitor beside the bed is easily out of sight.
+		var own_room := not inside.view.drawn
 		_header.visible = true
+		_state.visible = own_room
+		if own_room:
+			_meters.visible = false
+	if not result_open():
+		_tick_state(_op(), delta)
 		_header.reset_size()
+	_put_ways()
 
 
 ## The scene hands its camera over last thing every frame.
@@ -298,7 +345,7 @@ func _corner(control: Control, width: float) -> void:
 
 
 func _build_meters() -> void:
-	_meters = UiKit.panel(Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.9), 12, Vector2(10, 7))
+	_meters = UiKit.panel(Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.97), 12, Vector2(10, 7))
 	_meters.name = "Meters"
 	_meters.anchor_left = 1.0
 	_meters.anchor_right = 1.0
@@ -327,6 +374,65 @@ func _build_meters() -> void:
 	UiKit.fill(_stability_fill)
 	_stability_fill.anchor_right = 1.0
 	track.add_child(_stability_fill)
+
+
+## How the patient and the team are, as a line of the card at the top left.
+func _build_state() -> void:
+	_state = UiKit.vbox(3)
+	_state.name = "State"
+	_state.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_header.get_child(0).add_child(_state)
+	var top := UiKit.hbox(8)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_state.add_child(top)
+	_state_patient = UiKit.label("", 11, UiKit.TEXT_KICKER, UiKit.heavy_font())
+	_state_patient.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_state_patient)
+	_state_team = UiKit.label("", 11, UiKit.TEXT_KICKER, UiKit.heavy_font())
+	top.add_child(_state_team)
+	var track := Control.new()
+	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	track.custom_minimum_size = Vector2(0, UiKit.px(5))
+	_state.add_child(track)
+	var back := ColorRect.new()
+	back.color = Color(1, 1, 1, 0.14)
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.fill(back)
+	track.add_child(back)
+	_state_fill = ColorRect.new()
+	_state_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiKit.fill(_state_fill)
+	track.add_child(_state_fill)
+	_state_numbers = UiKit.label("", 11, Color("#DCEDEA"), UiKit.heavy_font())
+	_state.add_child(_state_numbers)
+	_state.visible = false
+
+
+## The card in their own room says everything at once when something is new,
+## and only what to do and how it goes while nothing is, so that it covers as
+## little of the room as it can. A patient in trouble keeps it all up.
+func _tick_state(op: OperationTask, delta: float) -> void:
+	var own_room := _state.visible
+	_title.visible = not own_room
+	if not own_room:
+		_header_kicker.visible = true
+		_header_kicker.text = (kicker_override if not kicker_override.is_empty() else _kicker_text()).to_upper()
+		_state_news = ""
+		return
+	var news := "%s %s %s %s" % [op.phase, _instruction.text, _condition_word(op), op.tremor >= OperationTask.SHAKY]
+	if news != _state_news:
+		_state_news = news
+		_state_new_for = NEWS_FOR
+	_state_new_for = maxf(0.0, _state_new_for - delta)
+	var told := "%s · %s" % [op.title(), op.patient_name()]
+	if op.tremor >= OperationTask.SHAKY:
+		told += " · Your hands are shaking"
+	_header_kicker.text = told.to_upper()
+	var calm := _state_new_for <= 0.0 and op.stability >= 70.0
+	_header_kicker.visible = not calm
+	_state_numbers.visible = not calm
+	_state_numbers.text = "PULSE %d   BP %d/%d   OXYGEN %d%%" % [op.vitals.hr, op.vitals.systolic, op.vitals.diastolic, op.vitals.spo2]
+	_instruction.visible = not _instruction.text.is_empty()
 
 
 func _build_choices() -> void:
@@ -367,6 +473,9 @@ func call_for(instrument: String) -> void:
 	op.call_for(instrument)
 	if instrument != expected and not helped:
 		ring.mark(instrument, "wrong")
+		Feel.play("buzz")
+	else:
+		Feel.play("pick")
 	_sync()
 
 
@@ -537,6 +646,7 @@ func _tick(delta: float) -> void:
 	_sync()
 	_make_room()
 	_hiss(delta)
+	_feel.tick(_op(), delta)
 
 
 ## Gas hisses in while the doctor holds to fill the belly.
@@ -554,6 +664,7 @@ func _hiss(delta: float) -> void:
 
 
 func _on_torn() -> void:
+	Feel.play("tear")
 	Sfx.play(self, "snap", -6.0)
 
 
@@ -583,6 +694,12 @@ func _sync() -> void:
 	_stability_fill.color = UiKit.MINT if op.stability >= 70.0 else (UiKit.AMBER if op.stability >= 40.0 else UiKit.CORAL)
 	_stability_label.text = "%s · %s" % [op.patient_first().to_upper(), _condition_word(op)]
 	_teamwork_label.text = "TEAMWORK %d" % op.teamwork()
+	if _state.visible:
+		_state_patient.text = _stability_label.text
+		_state_patient.add_theme_color_override("font_color", UiKit.TEXT_KICKER if op.stability >= 70.0 else _stability_fill.color)
+		_state_team.text = _teamwork_label.text
+		_state_fill.anchor_right = _stability_fill.anchor_right
+		_state_fill.color = _stability_fill.color
 	var call_key := "%s%d" % [op.step, op.calls]
 	if call_key != _shown_call:
 		_shown_call = call_key

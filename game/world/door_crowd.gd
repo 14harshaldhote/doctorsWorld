@@ -25,6 +25,9 @@ const START := 0.45
 const EASE := 0.12
 const LEAN_IN := 0.18
 const SAYS := "physics_crowd"
+## A dozen real people talking over each other behind a door, round and
+## round (tools/make_crowd.py).
+const VOICES := "res://assets/voices/crowd.ogg"
 const CLOTHES := [Color("#F07C5A"), Color("#3E8E5A"), Color("#24427A"), Color("#C9A15A"), Color("#6A4C9C"),
 	Color("#E8EEEE"), Color("#8C2F4B"), Color("#2B2F33"), Color("#5E9FD0")]
 const LOWER := [Color("#2B2F33"), Color("#3A3F58"), Color("#5A4B3C"), Color("#E8E2D0")]
@@ -95,11 +98,9 @@ func build(door: Node3D, seated: Array, extra: Array = []) -> void:
 func _ready() -> void:
 	if _murmur != null and Voice.enabled and GameSettings.current.effects > 0.0:
 		GameSettings.ensure_buses()
-		var loop := Sfx.stream("murmur").duplicate() as AudioStreamWAV
-		loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		loop.loop_begin = 0
-		loop.loop_end = loop.data.size() / 2
-		_murmur.stream = loop
+		var voices := (load(VOICES) as AudioStreamOggVorbis).duplicate() as AudioStreamOggVorbis
+		voices.loop = true
+		_murmur.stream = voices
 		_murmur.bus = &"Effects"
 		_murmur.volume_db = _murmur_db()
 		_murmur.play()

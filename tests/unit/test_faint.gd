@@ -27,7 +27,7 @@ func _doctor(day: int) -> PlayerProfile:
 ## Day 12 on the ward, two hours' sleep and no dinner, walking.
 func _ward() -> Ward:
 	var ward := add_node(Ward.new(_doctor(12))) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward._toasts.clear()
 	ward.player.global_position = Vector3(-6.4, 0, 0.3)
 	ward.settle_camera()

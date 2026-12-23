@@ -31,6 +31,8 @@ func _practice(rank: int = Rank.INTERN, setup: Dictionary = {"complication": "no
 	theatre.operation_setup = setup
 	add_node(theatre)
 	theatre.set_process(false)
+	if TableView.link_override != null:
+		(TableView.link_override as FakeTableLink).straight_in(_inside(theatre).view)
 	return theatre
 
 
@@ -200,7 +202,7 @@ func test_the_theatre_stands_in_a_real_room() -> void:
 	phone.sees_table = false
 	phone.take(false)
 	_step(theatre, 2.0)
-	expect_equal(inside.view.hint(), "looking")
+	expect(inside.view.showing, "nobody has to find a floor to see the patient")
 	expect_equal(op.phase, "timeout")
 	expect_equal(op.call_time, 0.0, "the operation waits for a floor")
 	phone.sees_table = true
@@ -225,10 +227,10 @@ func test_the_theatre_stands_in_a_real_room() -> void:
 	phone.hold_at(Vector3(0.5, 1.6, 1.4), Vector3(0.5, 0.9, 0.0))
 	_step(theatre, 0.1)
 	var moved := inside.view.eyes().origin - before
-	expect_between(moved.length(), 0.49, 0.51, "life size: half a metre is half a metre")
+	expect_near(moved.length(), 0.5 * inside.view.smaller(), 0.01, "half a metre of theirs is as much smaller there")
 	# And the table stands still while the phone moves.
 	var wound := inside.transform * InsideTheatre.WOUND
-	var room := inside.view.anchor + Basis(Vector3.UP, inside.view.facing) * InsideTheatre.WOUND
+	var room := inside.view.in_room(InsideTheatre.WOUND)
 	for eye: Vector3 in [Vector3(-0.6, 1.5, 1.2), Vector3(0.7, 1.7, 0.9)]:
 		phone.hold_at(eye, room)
 		_step(theatre, 0.1)
@@ -256,18 +258,84 @@ func _walk(theatre: Theatre, phone: FakeTableLink, to: Vector3, look: Vector3, s
 		theatre.update(STEP)
 
 
+## Two fingers on the glass, from two places to two others.
+func _pinch(theatre: Theatre, from: Array[Vector2], to: Array[Vector2]) -> void:
+	for finger in 2:
+		var down := InputEventScreenTouch.new()
+		down.index = finger
+		down.position = from[finger]
+		down.pressed = true
+		theatre._unhandled_input(down)
+	for step in 20:
+		for finger in 2:
+			var drag := InputEventScreenDrag.new()
+			drag.index = finger
+			drag.position = from[finger].lerp(to[finger], (step + 1) / 20.0)
+			theatre._unhandled_input(drag)
+	for finger in 2:
+		var up := InputEventScreenTouch.new()
+		up.index = finger
+		up.position = to[finger]
+		theatre._unhandled_input(up)
+
+
+## Like a line in Apple's Measure: they walk all the way round it and look at
+## the wall, and it stands where it stood, as large as it was.
+func test_what_is_down_stays_down() -> void:
+	var made := _put_down()
+	var theatre := made[0] as Theatre
+	var phone := made[1] as FakeTableLink
+	var view := _inside(theatre).view
+	_see(theatre, phone, 2.0)
+	var middle := view.in_room(Vector3.ZERO)
+	var corner := view.in_room(Vector3(1, 0, 0))
+	for step in 24:
+		var angle := (step + 1) * TAU / 24.0
+		_walk(theatre, phone, middle + Vector3(sin(angle) * 1.7, 1.45, cos(angle) * 1.7), middle + Vector3(0, 0.8, 0), 1.6)
+	_walk(theatre, phone, phone.at.origin, phone.at.origin + Vector3(1, 0, 3), 1.0)
+	_see(theatre, phone, 10.0)
+	expect(view.placed and view.in_room(Vector3.ZERO).distance_to(middle) < 0.01, "%s, then %s" % [middle, view.in_room(Vector3.ZERO)])
+	expect(view.in_room(Vector3(1, 0, 0)).distance_to(corner) < 0.01, "%s, then %s" % [corner, view.in_room(Vector3(1, 0, 0))])
+
+
+## Two fingers make the operation a model on the floor, and back again as
+## large as life, on the same spot. It is no cut, and "Move it" keeps it.
+func test_two_fingers_make_it_small_and_large() -> void:
+	var made := _put_down()
+	var theatre := made[0] as Theatre
+	var phone := made[1] as FakeTableLink
+	var inside := _inside(theatre)
+	var view := inside.view
+	_see(theatre, phone, 1.0)
+	var middle := phone.screen / 2.0
+	var near: Array[Vector2] = [middle + Vector2(-60, 60), middle + Vector2(60, 60)]
+	var wide: Array[Vector2] = [middle + Vector2(-300, 60), middle + Vector2(300, 60)]
+	var stood := view.in_room(Vector3.ZERO)
+	var long := view.in_room(Vector3(1, 0, 0)).distance_to(stood)
+	expect(long > 0.6, "as large as life at first: %.2f" % long)
+	_pinch(theatre, wide, near)
+	_see(theatre, phone, 0.5)
+	var now := view.in_room(Vector3(1, 0, 0)).distance_to(view.in_room(Vector3.ZERO))
+	expect_near(now / long, 0.2, 0.03, "five times smaller")
+	expect(absf(view.in_room(Vector3.ZERO).y - stood.y) < 0.01 and view.placed, "still on the floor")
+	expect(not theatre.operation.finished and theatre.operation.stability > 99.0, "and nobody was cut")
+	_see(theatre, phone, 5.0)
+	expect_near(view.in_room(Vector3(1, 0, 0)).distance_to(view.in_room(Vector3.ZERO)), now, 0.002, "it keeps that size")
+	view.lift()
+	_see(theatre, phone, 3.0)
+	expect_near(view.in_room(Vector3(1, 0, 0)).distance_to(view.in_room(Vector3.ZERO)), now, 0.002, "also when it is moved")
+
+
 func test_the_floor_is_cleared_first() -> void:
 	var phone := _phone(false)
 	var theatre := _practice()
 	var inside := _inside(theatre)
 	expect(inside.card != null and inside.waits(), "the first thing is where they are")
-	inside.card.button("inside").pressed.emit()
-	expect(inside.card != null and inside.waits() and not RoomGuard.outside, "and then a clear floor")
 	expect_equal(phone.asked, 0, "and the camera isn't on yet")
 	_step(theatre, 3.0)
 	expect_equal(theatre.operation.phase, "timeout")
-	inside.card.button("clear").pressed.emit()
-	expect(phone.asked > 0 and inside.card == null, "then the camera")
+	inside.card.button("inside").pressed.emit()
+	expect(phone.asked > 0 and inside.card == null and not RoomGuard.outside, "one card, then the camera")
 	expect(RoomGuard.agreed, "asked once each time the game is opened")
 	var next := _practice()
 	expect(_inside(next).card == null)
@@ -322,7 +390,7 @@ func test_turning_round_on_the_spot_is_not_running() -> void:
 func test_the_theatre_stops_for_somebody_about_to_get_hurt() -> void:
 	for risk: Array in [
 			["fast", Vector3(1.6, 1.6, 1.4), Vector3(4, 1.4, 1.4), 0.8],
-			["back", Vector3(0, 1.6, 2.8), Vector3(0, 1.0, 0.0), 2.4],
+			["back", Vector3(0, 1.6, 2.3), Vector3(0, 1.0, 0.0), 1.8],
 			["far", Vector3(0, 1.6, 4.4), Vector3(0, 1.4, 9.0), 4.0],
 			["high", Vector3(0, 2.5, 1.4), Vector3(0, 1.0, 0.0), 2.0],
 			["low", Vector3(1.6, 0.8, 1.4), Vector3(4, 0.4, 1.4), 2.0]]:
@@ -330,6 +398,8 @@ func test_the_theatre_stops_for_somebody_about_to_get_hurt() -> void:
 		var theatre := made[0] as Theatre
 		var phone := made[1] as FakeTableLink
 		var inside := _inside(theatre)
+		if risk[0] == "back":
+			_walk(theatre, phone, Vector3(0, 1.6, 0.9), Vector3(0, 1.0, 0.0), 1.2)
 		_walk(theatre, phone, risk[1], risk[2], risk[3])
 		expect_equal(inside.view.guard.stopped, risk[0])
 		expect(inside.waits() and inside.card != null, "the operation waits while they look up (%s)" % risk[0])
@@ -343,7 +413,7 @@ func test_the_theatre_stops_for_somebody_about_to_get_hurt() -> void:
 		expect(not inside.card.button("carry_on").disabled, risk[0])
 		inside.card.button("carry_on").pressed.emit()
 		_step(theatre, 1.0)
-		expect(not inside.waits() and inside.view.guard.stopped.is_empty(), "and on they go (%s)" % risk[0])
+		expect(not inside.waits() and inside.view.guard.stopped.is_empty(), "and on they go (%s), not %s" % [risk[0], inside.view.guard.stopped])
 		expect_equal(theatre.operation.stability, time)
 		theatre.free()
 
@@ -352,10 +422,13 @@ func test_the_theatre_stands_where_the_floor_was_cleared() -> void:
 	var phone := _phone()
 	var theatre := _practice()
 	var inside := _inside(theatre)
-	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, -2.0), false)
+	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, -3.6), false)
 	_step(theatre, 0.2)
 	inside.tap(Vector2(300, 300))
-	expect(inside.view.looking(), "not across the room")
+	expect(inside.view.placed)
+	expect(inside.view.anchor.distance_to(Vector3(0, 0, 1.4)) < InsideView.FAR + 0.1, "not across the room")
+	inside.view.lift()
+	_see(theatre, phone, 0.3)
 	expect_equal(inside.bar.saying(), str(InsideTheatre.data()["hints"]["far"]))
 	phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
 	_see(theatre, phone, 1.4)
@@ -369,6 +442,11 @@ func test_a_phone_that_loses_its_place_shows_the_room() -> void:
 	var phone := made[1] as FakeTableLink
 	var inside := _inside(theatre)
 	phone.sure = false
+	_see(theatre, phone, 2.0)
+	expect(not inside.waits() and not inside.view.lost(), "a little unsure is sure enough")
+	_see(theatre, phone, 2.0)
+	expect(inside.view.drifting() and not inside.waits(), "for longer, their room shows through")
+	phone.blind = true
 	for frame in 40:
 		phone.take(false)
 		theatre.update(STEP)
@@ -376,6 +454,7 @@ func test_a_phone_that_loses_its_place_shows_the_room() -> void:
 	var over := inside.view.find_child("Front", true, false) as CanvasLayer
 	expect(over != null and over.visible, "and only the real room shows")
 	phone.sure = true
+	phone.blind = false
 	for frame in 40:
 		phone.take(false)
 		theatre.update(STEP)
@@ -427,7 +506,9 @@ func test_playing_from_the_sofa() -> void:
 	var inside := _inside(theatre)
 	inside.tap(Vector2(300, 300))
 	expect(not inside.waits())
-	expect_between(inside.view.eyes().origin.y, InsideView.LOWEST - 0.01, InsideView.LOWEST + 0.01, "sitting down still looks down at the patient")
+	expect_between(inside.view.eyes().origin.y, 0.95 * InsideView.LEAST_LIFE - 0.02, 0.95 * InsideView.LEAST_LIFE + 0.02,
+		"sitting down still looks down at the patient")
+	expect_near(inside.view.floor_plan().get_scale().x, 1.0 / InsideView.LEAST_LIFE, 0.001, "because everything is that much smaller")
 
 
 func test_no_camera_no_problem() -> void:
@@ -520,7 +601,7 @@ func test_the_choice_is_remembered() -> void:
 	GameSettings.current.inside = false
 	var theatre := add_node(Theatre.new(_doctor())) as Theatre
 	theatre.set_process(false)
-	theatre.skip_to("operation", ["rohit_allergy_known"], 90)
+	Autoplay.skip_to(theatre, "operation", ["rohit_allergy_known"], 90)
 	for frame in 60:
 		theatre.update(STEP)
 		if theatre.view != null:

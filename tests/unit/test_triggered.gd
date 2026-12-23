@@ -210,7 +210,7 @@ func test_the_card_on_the_ward() -> void:
 		doctor.set_flag(flag)
 	var ward := add_node(Ward.new(doctor)) as Ward
 	WardFeelings.hold = true
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	WardFeelings.hold = false
 	# Whoever is on the floor brings their moment.
 	var setups := {

@@ -354,10 +354,10 @@ func test_answering_costs_sleep_and_comes_back_in_the_morning() -> void:
 	var day := _call_night(doctor, 14)
 	doctor.day = day + 1
 	var evening := add_node(Evening.new(doctor, day, 18 * 60 + 40)) as Evening
-	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+	expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu"), "the evening")
 	evening.choose("bed")
-	expect(evening.play_until(func() -> bool: return evening.talking == "night", 1), "the phone rings in the night")
-	expect(evening.play_until(func() -> bool: return evening.is_done(), 1), "and the night ends")
+	expect(Autoplay.until(evening, func() -> bool: return evening.talking == "night", 1), "the phone rings in the night")
+	expect(Autoplay.until(evening, func() -> bool: return evening.is_done(), 1), "and the night ends")
 	var first: Dictionary = NightCalls.calls()[0]
 	var kept := Record.of_day(doctor, day, NightCalls.KIND)
 	expect(not kept.is_empty() and str(kept[0]["w"]) == str(first["id"]), "the first call, noted")
@@ -381,9 +381,9 @@ func test_a_party_night_or_a_night_with_somebody_waiting_has_no_call() -> void:
 	if day <= 400:
 		doctor.day = day + 1
 		var evening := add_node(Evening.new(doctor, day, 18 * 60 + 40)) as Evening
-		expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+		expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu"), "the evening")
 		evening.choose("bed")
-		expect(evening.play_until(func() -> bool: return evening.is_done(), 0), "bed")
+		expect(Autoplay.until(evening, func() -> bool: return evening.is_done(), 0), "bed")
 		expect_equal(doctor.count(NightCalls.TAKEN), 0, "no call on Day %d, a party night" % day)
 
 
@@ -394,21 +394,21 @@ func test_scrolling_in_bed_reads_the_real_feed_one_more_at_a_time_and_never_twic
 	doctor.day = 12
 	doctor.set_count("hospital_seed", 4242)
 	var evening := add_node(Evening.new(doctor, 11, 18 * 60 + 40)) as Evening
-	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+	expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu"), "the evening")
 	evening.choose("hostel")
-	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "home")
+	expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu"), "home")
 	var waiting := evening._new_posts()
 	expect(waiting.size() >= 2, "the feed has posts tonight (%d)" % waiting.size())
 	var start := evening.minutes
 	evening.choose("scroll")
 	var first := str(waiting[0]["text"])
-	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "back to the menu")
+	expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu"), "back to the menu")
 	expect_equal(evening.minutes, start + 15, "fifteen minutes")
 	expect_equal(Array(evening.panel.row_ids())[0], "more", "one more, first in the list")
 	var shown := 1
 	while evening.available("more"):
 		evening.choose("more")
-		expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "one more")
+		expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu"), "one more")
 		shown += 1
 	expect_equal(evening.minutes, start + 15 * shown, "fifteen minutes a post (%d)" % shown)
 	expect(shown <= Evening.SCROLL_MOST, "it stops somewhere")
@@ -472,12 +472,12 @@ func test_an_invitation_arrives_in_the_afternoon_and_the_evening_says_who_asked(
 	doctor.day = day + 1
 	var trust := doctor.trust(str(asked["who"]), 50)
 	var evening := add_node(Evening.new(doctor, day, 18 * 60 + 40)) as Evening
-	expect(evening.play_until(func() -> bool: return evening.phase == "menu"), "the evening")
+	expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu"), "the evening")
 	var canteen: Dictionary = evening.rows().filter(func(row: Dictionary) -> bool: return row["id"] == "canteen")[0]
 	expect(bool(canteen["highlight"]) and str(canteen["sub"]).contains(Life.short_name(str(asked["who"]))),
 		"the canteen says who asked: %s" % canteen["sub"])
 	evening.choose("bed")
-	expect(evening.play_until(func() -> bool: return evening.is_done(), 0), "straight to bed instead")
+	expect(Autoplay.until(evening, func() -> bool: return evening.is_done(), 0), "straight to bed instead")
 	expect(doctor.trust(str(asked["who"]), 50) < trust, "a little trust lost")
 	PhoneBook.forget()
 	var back := PhoneBook.items(doctor).filter(func(item: Dictionary) -> bool: return item["id"] == "inv_%d_missed" % day)

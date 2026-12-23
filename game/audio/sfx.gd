@@ -19,7 +19,7 @@ extends RefCounted
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
 	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge",
-	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "murmur", "cloth", "heartbeat", "ringing"]
+	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "cloth", "heartbeat", "ringing"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -35,7 +35,10 @@ static func stream(sound: String) -> AudioStreamWAV:
 
 ## Plays a sound once on a node. Returns the player, or null when sound is off.
 static func play(parent: Node, sound: String, volume_db: float = 0.0) -> AudioStreamPlayer:
-	if not Voice.enabled or parent == null or not parent.is_inside_tree() or GameSettings.current.effects <= 0.0:
+	if not Voice.enabled or parent == null or not parent.is_inside_tree():
+		return null
+	Feel.with_sound(sound, volume_db)
+	if GameSettings.current.effects <= 0.0:
 		return null
 	GameSettings.ensure_buses()
 	var player := AudioStreamPlayer.new()
@@ -52,7 +55,10 @@ static func play(parent: Node, sound: String, volume_db: float = 0.0) -> AudioSt
 ## Plays a sound once from where something is: louder nearby, and in the
 ## ear it is on. For the places seen with the doctor's own eyes.
 static func play_at(place: Node3D, sound: String, volume_db: float = 0.0) -> AudioStreamPlayer3D:
-	if not Voice.enabled or place == null or not place.is_inside_tree() or GameSettings.current.effects <= 0.0:
+	if not Voice.enabled or place == null or not place.is_inside_tree():
+		return null
+	Feel.with_sound(sound, volume_db)
+	if GameSettings.current.effects <= 0.0:
 		return null
 	GameSettings.ensure_buses()
 	var player := AudioStreamPlayer3D.new()
@@ -301,22 +307,6 @@ static func _samples(sound: String) -> PackedFloat32Array:
 				var share := float(index) / fade
 				out[index] = out[index] * share + out[length + index] * (1.0 - share)
 			out.resize(length)
-		"murmur":
-			# A corridor of upset relatives: several voices at once, no words.
-			# One second that loops (DoorCrowd plays it round and round):
-			# every voice's pitch and syllables are whole numbers a second, so
-			# it joins up. Kept cheap, since it's made as the crowd arrives.
-			out.resize(int(rate))
-			for voice in 4:
-				var pitch := float(rng.randi_range(100, 220))
-				var syllables := float(rng.randi_range(4, 7))
-				var offset := rng.randf() * TAU
-				var level := rng.randf_range(0.06, 0.1)
-				for index in out.size():
-					var time := index / rate
-					var phase := TAU * pitch * time
-					var say := maxf(0.0, sin(TAU * syllables * time + offset))
-					out[index] += (sin(phase) + 0.5 * sin(2.0 * phase + offset)) * say * say * level
 		"cloth":
 			# Two shoulders brushing: a short, soft rush of cloth, no thump.
 			out.resize(int(rate * 0.22))

@@ -72,13 +72,12 @@ func _go(at: Vector3, look: Vector3, seconds: float = 0.8) -> void:
 		inside.view.stand(at, look)
 		await _run(seconds)
 		return
-	var turned := Basis(Vector3.UP, inside.view.facing)
 	var from := _link.at.origin
-	var to := inside.view.anchor + turned * Vector3(at.x, 1.58 if at.y == 0.0 else at.y, at.z)
+	var to := inside.view.in_room(Vector3(at.x, 1.58 if at.y == 0.0 else at.y, at.z))
 	# Nobody hurries across a real floor.
 	var frames := int(maxf(seconds, from.distance_to(to) / 0.7) / STEP)
 	for frame in frames:
-		_link.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.anchor + turned * look, frame > frames - 3)
+		_link.hold_at(from.lerp(to, (frame + 1.0) / frames), inside.view.in_room(look), frame > frames - 3)
 		_ward.update(STEP)
 	await _run(0.3)
 	if inside.keeper.card != null:
@@ -112,7 +111,7 @@ func _play_code() -> void:
 			break
 	print("minute ", _ward.shift.minute, " mode ", _ward.mode, " kneeling ", inside.kneeling, " waits ", inside.waits())
 	var turned := Basis(Vector3.UP, inside.view.facing)
-	var chest := inside.view.anchor + turned * (inside.global_transform.affine_inverse() * _ward.cpr_spot.global_position)
+	var chest := inside.view.in_room(inside.global_transform.affine_inverse() * _ward.cpr_spot.global_position)
 	var out := turned * Vector3(0, 0, 1)
 	var head := turned * Vector3(-1, 0, 0)
 	for look: Array in [["21_on_your_floor", chest + out * 1.5 + Vector3(0, 1.6, 0), chest - head * 0.2], \
@@ -187,8 +186,9 @@ func _play() -> void:
 	if _link != null:
 		inside.keeper.card.button("outside" if "outside" in OS.get_cmdline_user_args() else "inside").pressed.emit()
 		await _run(0.2)
-		await _shot("00_the_list")
-		inside.keeper.card.button("clear").pressed.emit()
+		if inside.keeper.card != null:
+			await _shot("00_the_list")
+			inside.keeper.card.button("clear").pressed.emit()
 		_link.said = "seeing"
 		for frame in 110:
 			_link.hold_at(Vector3(sin(frame * 0.1) * 0.05, 1.6, 1.6), Vector3(0, 0, 0.3), frame > 105)

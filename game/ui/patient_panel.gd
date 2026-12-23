@@ -15,6 +15,8 @@ extends Control
 signal acted(kind: String, value: String)
 
 const WIDTH := 430.0
+## And with the patient lying beside it: most of the picture is theirs.
+const WIDTH_AT_BED := 330.0
 const TRIAGE_COLOURS := {"red": Color("#F07C5A"), "yellow": Color("#F5B841"), "green": Color("#8FE3D2")}
 const TRIAGE_WORDS := {"red": "Red", "yellow": "Yellow", "green": "Green"}
 
@@ -62,8 +64,7 @@ func _ready() -> void:
 	sheet.anchor_right = 1.0
 	sheet.anchor_top = 0.0
 	sheet.anchor_bottom = 1.0
-	var wide := minf(UiKit.px(WIDTH) * GameSettings.current.text_scale(), get_viewport_rect().size.x * 0.62)
-	sheet.offset_left = -wide - UiKit.px(12)
+	sheet.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	sheet.offset_right = -UiKit.px(12)
 	sheet.offset_top = UiKit.px(12)
 	sheet.offset_bottom = -UiKit.px(12)
@@ -82,7 +83,9 @@ func _ready() -> void:
 	_body.name = "Body"
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_body)
-	var footer := UiKit.hbox(10)
+	var footer := HFlowContainer.new()
+	footer.add_theme_constant_override("h_separation", int(UiKit.px(10)))
+	footer.add_theme_constant_override("v_separation", int(UiKit.px(6)))
 	column.add_child(footer)
 	close_button = UiKit.ghost_button("Step away", 44, 16)
 	close_button.name = "StepAway"
@@ -121,8 +124,11 @@ func _ready() -> void:
 ## or the card in the usual view.
 func at_bedside(yes: bool) -> void:
 	_at_bed = yes
-	if close_button != null:
-		close_button.text = "Back to the bed" if yes else "Step away"
+	if close_button == null:
+		return
+	close_button.text = "Back to the bed" if yes else "Step away"
+	var wide := UiKit.px(WIDTH_AT_BED if yes else WIDTH) * GameSettings.current.text_scale()
+	sheet.offset_left = sheet.offset_right - minf(wide, get_viewport_rect().size.x * (0.46 if yes else 0.62))
 
 
 ## Redraws the card from the patient as they are now.

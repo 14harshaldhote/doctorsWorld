@@ -41,6 +41,8 @@ static func from_file(path_to: String) -> RealWalk:
 	if FileAccess.file_exists(room):
 		for entry: Array in JSON.parse_string(FileAccess.get_file_as_string(room)):
 			walk._rooms[int(entry[0])] = entry
+	# What an iPhone's own lens and a 16:9 screen come to.
+	walk.lens = [1.51, 2.68, 0.0, 0.0]
 	walk.luma = ImageTexture.create_from_image(Image.create_empty(4, 4, false, Image.FORMAT_L8))
 	walk.chroma = ImageTexture.create_from_image(Image.create_empty(2, 2, false, Image.FORMAT_RG8))
 	return walk
@@ -54,7 +56,7 @@ func state() -> String:
 	return "seeing"
 
 
-func start(_screen: Vector2, _scale: int = 1, finding: bool = true, at: Vector3 = Vector3.ZERO) -> void:
+func start(_screen: Vector2, _scale: int = 1, finding: bool = true, at: Vector3 = Vector3.ZERO, _afresh: bool = false) -> void:
 	if not finding and _finding:
 		_height = null
 	_finding = finding
@@ -84,15 +86,16 @@ func poll() -> bool:
 	var m := now[1] as Array
 	pose = Transform3D(Vector3(m[0], m[1], m[2]), Vector3(m[3], m[4], m[5]), Vector3(m[6], m[7], m[8]), Vector3(m[9], m[10], m[11]))
 	steady = int(now[2]) == 3
+	there = int(now[2]) >= 2
 	lux = float(now[3])
 	if _rooms.has(frame):
 		var room := _rooms[frame] as Array
 		level_flats = []
 		upright_flats = []
 		for flat: Array in room[1]:
-			(upright_flats if int(flat[0]) == 2 else level_flats).append(_corners(PackedFloat32Array(flat[1])))
+			(upright_flats if int(flat[0]) == 2 else level_flats).append(_corners(PackedFloat32Array(flat[1]), 1.0))
 		point_numbers = PackedInt64Array(room[2])
-		points = _corners(PackedFloat32Array(room[3]))
+		points = _corners(PackedFloat32Array(room[3]), 1.0)
 		looks += 1
 	spot = null
 	held = null

@@ -13,6 +13,8 @@ extends Node3D
 ## comes back out after. A drag turns the model, a pinch sizes it.
 
 signal changed
+## The player's own table is there, and the ward goes onto it (Crossing).
+signal arrived
 
 ## The model's scale: units of the ward to a metre of table.
 const SCALE := 40.0
@@ -28,19 +30,56 @@ const TILT_MIN := deg_to_rad(16.0)
 const TILT_MAX := deg_to_rad(78.0)
 const NEAREST := 0.32
 const FURTHEST := 1.5
-## On a real table: how small and how large a pinch makes the model.
+## On a real table: how small and how large it comes by itself, and what two
+## fingers can make of it: from a matchbox to a ward to walk about in.
 const SMALLEST := 0.45
-const LARGEST := 2.4
+const LARGEST := 5.0
+const TINY := 0.25
+const HUGE := SCALE
 const DESK_SKY := Color("#2A3B40")
 const NIGHT_DESK_SKY := Color("#141E22")
 const WOOD := Color("#A9744A")
 const DARK_WOOD := Color("#5B3A29")
 const BRASS := Color("#D8B04C")
-## Seconds without a table before the hint changes, and pictures too slow
-## to draw in a row before the phone is asked for smaller ones.
+## Until the phone has found a table the model hangs in front of whoever
+## holds it, this far ahead and this much under the middle of what they
+## see, and comes along when they look away (metres, 1.38.1).
+const AHEAD := 0.8
+const UNDER := deg_to_rad(9.0)
+const TURNED := deg_to_rad(22.0)
+## It hangs at eye height at most, and never at their feet.
+const HIGHEST := deg_to_rad(8.0)
+const DEEPEST := deg_to_rad(-55.0)
+## How much of the screen's width the model takes when it comes, and how
+## much of a small table: nobody's bed hangs over the edge.
+const FILLS := 0.86
+## How high whoever stands on it reaches (the ward's own metres).
+const HEADS := 1.8
+const ON_THE_TABLE := 0.92
+const TOO_NEAR := 0.45
+const TOO_FAR := 1.6
+const GLIDE := 6.0
+## Seconds the first picture that knows its place is waited for.
+const PATIENT_FOR := 3.0
+## What only makes a room of the ward (its walls, floor, windows and signs)
+## is drawn on this layer. On a real table it's left out: the player's own
+## table is the floor, and nobody wants a box on it (1.38.1).
+const SHELL := 12
+## Nearer the back wall than this, a thing hangs on it (z, the ward's own).
+const ON_THE_WALL := -3.8
+## Seconds a table is looked at before the ward is put down on it. Without
+## one it hangs in front of them and says so: it is never left in the air.
+const SETTLES := 0.6
+## A flat thing further than this from the height it stands at is another
+## one (metres).
+const NOT_THAT_TABLE := 0.12
+## Seconds without a table before the hint changes.
 const PATIENCE := 12.0
-const SLOW_FRAME := 0.027
-const SLOW_FOR := 90
+## How often a clear bit of the table is looked for, and how quickly the
+## model grows to fit it (seconds, a share of the way). Once it is down it is
+## as fixed as the table: only the player moves it, turns it or sizes it.
+const LOOKS_EVERY := 0.25
+const FITS_IN := 0.12
 
 ## Tests and the screenshot tool put a fake camera here before a ward opens.
 static var link_override: TableLink
@@ -51,6 +90,11 @@ var on := false
 var drawn := true
 ## True once the model has been put down on a real table.
 var placed := false
+## True once the model can be seen in the player's room, put down or not.
+var showing := false
+## True once it has been seen in the player's room: until then the ward's
+## usual view stays, so that nobody looks at an empty camera picture.
+var came := false
 var link: TableLink
 ## How far the camera is out of the room: 0 in the usual shot, 1 at the table.
 var blend := 0.0
@@ -69,19 +113,48 @@ var anchor: Vector3:
 var reason := ""
 var room := "ward"
 var room_at := Vector3.ZERO
+## The ground the model takes, in the room's own metres: its wooden base, or
+## what WardRing makes of the ward on a real table.
+var footprint := BASES["ward"] as Rect2
+## The middle of that, which stands on the spot. Somebody new in a bed may
+## make it wider later on: nothing else moves for that.
+var middle := (BASES["ward"] as Rect2).get_center()
 
+## Where it was put down, as the phone was told: it keeps hold of that spot.
+var _mark := Vector3.ZERO
+var _ahead := Vector3.INF
+## How far what is drawn still is from where the model stands: it glides.
+var _slip := Vector3.ZERO
+var _slip_turn := 0.0
+## The phone's last place that was worth anything.
+var _pose := Transform3D.IDENTITY
+var _still := HeldStill.new()
+var _covered_for := 0.0
 var _seat := Transform3D.IDENTITY
 var _focus := Vector3.ZERO
 var _waited := 0.0
+var _by_itself := false
+var _seen_for := 0.0
+## True once the player has pinched it: the size is theirs from then on.
+var _sized := false
+## The size it has room for where it stands: it grows to that as it lands.
+var _fits := 1.0
+var _two := TwoFingers.new()
+## True when it was put down where nobody knew of any table.
+var _guessed := false
+var _shelled: Array[Node] = []
 var _since := 0.0
-var _slow := 0
-var _half := false
+var _pace := CameraPace.new()
+## The table they look at now (DeskTop.under), or nothing, and the clear bit
+## of it, to be looked for again in so many seconds.
+var _table := {}
+var _clear := Vector3.INF
+var _look_in := 0.0
 var _model: Node3D
 var _bases := {}
 var _desk: Node3D
 var _shade: MeshInstance3D
 var _behind: PhonePicture
-var _fingers := {}
 
 
 func _init() -> void:
@@ -95,6 +168,7 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	link.stop()
+	CameraPace.end()
 
 
 # --- Out of the box, and back in -------------------------------------------------
@@ -112,7 +186,12 @@ func open() -> void:
 	reason = ""
 	drawn = not link.supported()
 	placed = drawn
+	came = false
+	_by_itself = not drawn
+	_sized = false
+	_seen_for = 0.0
 	_waited = 0.0
+	_look_afresh()
 	_build()
 	if not drawn:
 		_start_camera()
@@ -125,37 +204,67 @@ func shut() -> void:
 		return
 	on = false
 	link.stop()
-	_fingers.clear()
+	CameraPace.end()
+	_two.clear()
+	if came:
+		# The walls come back with the ward's own view, not in mid-air.
+		blend = 0.0
+		visible = false
+	came = false
 	changed.emit()
 
 
 ## Lifts the model off a real table, to be put down somewhere else.
 func lift() -> void:
 	if on and not drawn:
+		_by_itself = false
 		placed = false
 		_waited = 0.0
+		_look_afresh()
 		_start_camera()
 		changed.emit()
 
 
-## True while the player is looking for a table: the hospital waits.
+func _look_afresh() -> void:
+	showing = false
+	_table = {}
+	_clear = Vector3.INF
+	_look_in = 0.0
+	_ahead = Vector3.INF
+	_slip = Vector3.ZERO
+	_slip_turn = 0.0
+
+
+## True until the player has put the model down: the hospital waits.
 func looking() -> bool:
 	return on and not drawn and not placed
 
 
-## True when the model can be put down where the phone is pointing.
+## True when there is a table where the phone is pointing, or near it.
 func can_place() -> bool:
-	return looking() and link.steady and link.spot != null
+	return looking() and not _table.is_empty()
 
 
-## Puts the model down. True when it now stands on the table.
+## True when the player has to say where it goes: they wanted to move it.
+func asks() -> bool:
+	return looking() and showing and not _by_itself
+
+
+## Puts the model down: on the table, or as high as tables are when the
+## phone hasn't found theirs. True when it is out.
 func put_down() -> bool:
-	if not can_place():
+	if not looking() or not showing:
 		return false
-	stands.aim(link)
+	_guessed = not can_place()
+	if _guessed:
+		var under := _pose.origin.y - InsideView.USUAL_DESK
+		_slip.y += anchor.y - under
+		stands.stand(Vector3(anchor.x, under, anchor.z), stands.facing)
 	# The open front towards whoever is holding the phone.
 	turn = stands.facing
+	_mark = anchor
 	placed = true
+	Feel.play("place")
 	_start_camera()
 	changed.emit()
 	return true
@@ -167,13 +276,42 @@ func hint() -> String:
 		return ""
 	if drawn:
 		return "drawn"
+	if _covered_for > InsideView.COVERED_FOR:
+		return "covered"
 	if placed:
-		return "lost" if not link.steady else "placed"
+		return "placed" if link.there else "lost"
 	if link.state() == "asking":
 		return "asking"
+	if not showing:
+		return "looking"
 	if can_place():
 		return "found"
-	return "looking" if _waited < PATIENCE else "slow"
+	return "guessed" if _waited < PATIENCE else "slow"
+
+
+## Puts what only makes a room of this place on its own layer, once.
+func leave_out_the_shell(of: Node3D) -> void:
+	if of in _shelled:
+		return
+	_shelled.append(of)
+	for child in of.get_children():
+		var node := child as Node3D
+		if node is WardBed:
+			node = (node as WardBed).curtain
+		if node == null or node is AvatarRig or not child is WardBed and not _is_shell(node):
+			continue
+		for part in [node] + node.find_children("*", "VisualInstance3D", true, false):
+			if part is VisualInstance3D and not part is Light3D:
+				(part as VisualInstance3D).layers = 1 << (SHELL - 1)
+
+
+static func _is_shell(node: Node3D) -> bool:
+	if node is VisualInstance3D or str(node.name).begins_with("Door"):
+		return true
+	var parts := node.find_children("*", "VisualInstance3D", true, false)
+	return not parts.is_empty() and parts.all(func(part: Node) -> bool:
+		var there := (part as Node3D).get_parent_node_3d()
+		return there.position.z < ON_THE_WALL and there.get_parent() == node.get_parent())
 
 
 # --- Every frame -----------------------------------------------------------------
@@ -185,11 +323,13 @@ func tick(delta: float, wanted: bool, at: String, centre: Vector3, doctor: Vecto
 	if at != room or centre != room_at:
 		room = at
 		room_at = centre
+		if drawn:
+			take_ground(BASES[room], true)
 		if _model != null:
 			_show_base()
 	if on and not drawn:
 		_tick_camera(delta)
-	var goal := 1.0 if on and wanted else 0.0
+	var goal := 1.0 if on and wanted and (drawn or came) else 0.0
 	if UiKit.motion_weight(0.5) >= 1.0:
 		blend = goal
 	else:
@@ -206,6 +346,7 @@ func tick(delta: float, wanted: bool, at: String, centre: Vector3, doctor: Vecto
 
 ## Puts the camera where the dive has got to, over the ward's own shot.
 func hold(camera: FitCamera, environment: Environment, sky: Color, night: bool) -> void:
+	camera.set_cull_mask_value(SHELL, drawn or blend < 0.5)
 	if blend <= 0.0:
 		PhonePicture.own_lens(camera)
 		environment.background_mode = Environment.BG_COLOR
@@ -242,19 +383,114 @@ func drawn_seat() -> Transform3D:
 
 ## The phone's own place, seen from inside the model's scale.
 func phone_seat() -> Transform3D:
-	var stand := anchor
-	var facing := turn
-	if not placed:
-		if link.spot == null or not link.steady:
-			# No table yet: look the other way, so only the room shows.
-			return Transform3D(Basis.IDENTITY, room_at + Vector3(0, 900, 0))
-		stand = link.spot
-		facing = _towards(link.pose.origin - stand)
+	if not showing:
+		# No picture yet: look the other way, so only the room shows.
+		return Transform3D(Basis.IDENTITY, room_at + Vector3(0, 900, 0))
+	var stand := anchor + _slip
+	var facing := (turn if placed else stands.facing) + _slip_turn
 	var per_metre := SCALE / size
 	var back := Basis(Vector3.UP, -facing)
-	var base := BASES[room] as Rect2
-	var middle := room_at + Vector3(base.get_center().x, -0.1 - BASE_HIGH, base.get_center().y)
-	return Transform3D(back * link.pose.basis.orthonormalized(), middle + back * (link.pose.origin - stand) * per_metre)
+	return Transform3D(back * _pose.basis.orthonormalized(), room_at + Vector3(middle.x, 0.0, middle.y) + back * (_pose.origin - stand) * per_metre)
+
+
+## The ground the model takes from now on, and round which place it stands.
+func take_ground(ground: Rect2, afresh: bool) -> void:
+	footprint = ground
+	if afresh or not placed:
+		middle = ground.get_center()
+
+
+## Every picture until the model is put down: on the table the phone points
+## at, or else in front of whoever holds it.
+func _find_a_place() -> void:
+	var at: Vector3
+	_table = DeskTop.under(link) if link.there else {}
+	if not _table.is_empty() and (-_pose.basis.z).angle_to((_table["at"] as Vector3) - _pose.origin) > InsideView.DESK_AHEAD:
+		_table = {}
+	if can_place():
+		_look_in -= _since
+		if _look_in <= 0.0 or _clear == Vector3.INF:
+			_look_in = LOOKS_EVERY
+			_clear = DeskTop.clear_spot(link, _table, 0.0)
+		at = Vector3(_clear.x, _table["height"], _clear.z)
+		_ahead = Vector3.INF
+	else:
+		var way := _ahead - _pose.origin
+		if _ahead == Vector3.INF or way.length() < TOO_NEAR or way.length() > TOO_FAR or way.angle_to(_hangs()) > TURNED:
+			_ahead = _pose.origin + _hangs()
+		at = _ahead
+	var was := anchor
+	var before := stands.facing
+	stands.stand(at, _towards(_pose.origin - at))
+	if not _sized:
+		_fits = _fitting(at, stands.facing)
+		size = _fits if not showing else lerpf(size, _fits, UiKit.motion_weight(FITS_IN))
+	if showing:
+		_slip += was - anchor
+		_slip_turn = wrapf(_slip_turn + before - stands.facing, -PI, PI)
+	showing = true
+	if not came:
+		came = true
+		arrived.emit()
+		blend = 1.0
+
+
+## From the phone to where the model hangs: ahead, a little under the
+## middle of the picture, wherever it points.
+func _hangs() -> Vector3:
+	var flat := RoomGuard.facing(_pose)
+	var up := clampf(asin(clampf(-_pose.basis.z.y, -1.0, 1.0)) - UNDER, DEEPEST, HIGHEST)
+	return Vector3(flat.x * cos(up), sin(up), flat.y * cos(up)) * AHEAD
+
+
+## The size that fills the screen from here. Its near side is nearer than
+## its middle, and so looks wider: that is the side that has to fit.
+func _filling(at: Vector3) -> float:
+	var base := footprint.size / SCALE
+	var off := _pose.origin - at
+	var far := off.length()
+	var down := clampf(off.y / maxf(far, 0.001), 0.0, 1.0)
+	var nearer := base.y / 2.0 * sqrt(1.0 - down * down) + HEADS / SCALE * down
+	return FILLS * far / (float(link.lens[0]) * base.x / 2.0 + FILLS * nearer)
+
+
+## That, or what the clear bit of the table it stands on has room for.
+func _fitting(at: Vector3, facing: float) -> float:
+	var best := _filling(at)
+	if can_place():
+		var base := footprint.size / SCALE
+		var table := _table_under(at, facing)
+		if table == Vector2.ZERO or link.looks > 0 and not link.loose.settled(link, at.y):
+			table = Vector2.ONE * 2.0 * maxf(DeskTop.free_round(link, _table, at), minf(table.x, table.y) / 2.0)
+		best = minf(best, minf(table.x / base.x, table.y / base.y) * ON_THE_TABLE)
+	return clampf(best, SMALLEST, LARGEST)
+
+
+## How wide and how deep the table is round this spot (the shorter side of
+## the spot counts twice), or nothing if the phone hasn't measured it.
+func _table_under(at: Vector3, facing: float) -> Vector2:
+	for flat: PackedVector3Array in link.level_flats:
+		if flat.is_empty() or absf(flat[0].y - at.y) > 0.05:
+			continue
+		var outline := PackedVector2Array()
+		var turned := Basis(Vector3.UP, -facing)
+		for corner in flat:
+			var seen := turned * (corner - at)
+			outline.append(Vector2(seen.x, seen.z))
+		if not Geometry2D.is_point_in_polygon(Vector2.ZERO, outline):
+			continue
+		var reach: Array[float] = []
+		for way: Vector2 in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			var far := INF
+			for index in outline.size():
+				var hit: Variant = Geometry2D.segment_intersects_segment(Vector2.ZERO, way * 9.0,
+					outline[index], outline[(index + 1) % outline.size()])
+				if hit != null:
+					far = minf(far, (hit as Vector2).length())
+			reach.append(far)
+		if not reach.has(INF):
+			return Vector2(minf(reach[0], reach[1]), minf(reach[2], reach[3])) * 2.0
+	return Vector2.ZERO
 
 
 ## The turn that faces the model's open front along a direction.
@@ -262,9 +498,24 @@ static func _towards(direction: Vector3) -> float:
 	return atan2(direction.x, direction.z)
 
 
-func _start_camera() -> void:
-	link.start(get_viewport().get_visible_rect().size * maxf(1.0, get_viewport().get_stretch_transform().get_scale().x),
-		2 if _half else 1, not placed, anchor)
+func _start_camera(afresh: bool = false) -> void:
+	var screen := get_viewport().get_visible_rect().size * maxf(1.0, get_viewport().get_stretch_transform().get_scale().x)
+	_pace.begin(screen)
+	link.start(screen, _pace.amount, not placed or afresh, _mark, afresh)
+
+
+## Back from a call or another app: the phone may have been anywhere since,
+## so the ward comes to wherever the player is now.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_RESUMED or not on or drawn:
+		return
+	placed = false
+	_by_itself = true
+	_seen_for = 0.0
+	_waited = 0.0
+	_ahead = Vector3.INF
+	_start_camera(true)
+	changed.emit()
 
 
 func _tick_camera(delta: float) -> void:
@@ -273,6 +524,7 @@ func _tick_camera(delta: float) -> void:
 			# No camera, no problem: the drawn desk.
 			reason = "denied" if link.state() == "denied" else ""
 			link.stop()
+			CameraPace.end()
 			drawn = true
 			placed = true
 			_show_base()
@@ -281,18 +533,47 @@ func _tick_camera(delta: float) -> void:
 	_since += delta
 	if link.poll():
 		_behind.show_picture(link)
-		if placed:
+		if link.there:
+			_pose = link.pose
+			_still.tick(_pose, _since)
+		if placed and not _sized and absf(_fits / size - 1.0) > 0.005:
+			size = lerpf(size, _fits, UiKit.motion_weight(FITS_IN))
+		if not placed:
+			if link.there or _waited > PATIENT_FOR:
+				_find_a_place()
+		else:
+			if link.there:
+				_look_under_it()
 			var was := stands.facing
 			stands.follow(link, _since)
 			turn = wrapf(turn + stands.facing - was, -PI, PI)
 		_since = 0.0
+	_covered_for = _covered_for + delta if link.covered() else 0.0
+	var settling := UiKit.motion_weight(1.0 - exp(-delta * GLIDE))
+	_slip = _slip.lerp(Vector3.ZERO, settling)
+	_slip_turn = lerpf(_slip_turn, 0.0, settling)
 	if not placed:
-		_waited = 0.0 if can_place() else _waited + delta
-	# An older phone that can't keep up gets smaller pictures, not fewer.
-	_slow = _slow + 1 if delta > SLOW_FRAME and FrameBudget.target() > 30 else maxi(0, _slow - 2)
-	if _slow > SLOW_FOR and not _half:
-		_half = true
+		if link.state() != "asking":
+			_waited = 0.0 if can_place() else _waited + delta
+		_seen_for = _seen_for + delta if can_place() else 0.0
+		if _by_itself and showing and _seen_for > SETTLES and _still.meant():
+			put_down()
+	if _pace.tick(delta, link):
 		_start_camera()
+
+
+## The phone hasn't measured the table yet: what its loose points say. And
+## when nobody knew of any table, the first one there is.
+func _look_under_it() -> void:
+	if _guessed:
+		var under := DeskTop.under(link)
+		if not under.is_empty() and Vector2(anchor.x, anchor.z).distance_to(Vector2((under["at"] as Vector3).x, (under["at"] as Vector3).z)) < DeskTop.REACH:
+			_guessed = false
+			_slip.y += anchor.y - float(under["height"])
+			stands.stand(Vector3(anchor.x, under["height"], anchor.z), stands.facing)
+	elif link.level == null:
+		link.loose.learn(link)
+		link.level = link.loose.height_near(link, anchor, NOT_THAT_TABLE)
 
 
 # --- Fingers -----------------------------------------------------------------------
@@ -308,45 +589,41 @@ func drag(by: Vector2, screen: Vector2) -> void:
 ## real table.
 func pinch(by: float) -> void:
 	near = clampf(near / maxf(by, 0.01), NEAREST, FURTHEST)
-	size = clampf(size * by, SMALLEST, LARGEST)
+	_sized = true
+	size = clampf(size * by, TINY, HUGE)
+
+
+## Two fingers on the glass hold the table under them: apart makes the model
+## larger, round turns it, along slides it over the table.
+func _handle(from: Array[Vector2], to: Array[Vector2]) -> void:
+	if drawn or not placed:
+		pinch(TwoFingers.apart(from, to))
+		return
+	var move: Variant = TwoFingers.on_the_table(link, _pose, anchor.y, get_viewport().get_visible_rect().size, from, to)
+	if move == null:
+		pinch(TwoFingers.apart(from, to))
+		return
+	var was := size
+	var hold := move as Transform2D
+	pinch(hold.get_scale().x)
+	hold = hold.scaled_local(Vector2.ONE * (size / was / hold.get_scale().x))
+	var there := hold * Vector2(anchor.x, anchor.z)
+	stands.stand(Vector3(there.x, anchor.y, there.y), stands.facing)
+	turn = wrapf(turn - hold.get_rotation(), -PI, PI)
+	_two.click(hold.get_rotation(), size <= TINY or size >= HUGE)
 
 
 ## Takes the touches and wheels that belong to the model. True when two
 ## fingers are at work, so the first one isn't taken for a drag.
 func finger(event: InputEvent) -> bool:
 	if not on or blend < 0.5:
-		_fingers.clear()
+		_two.clear()
 		return false
-	if event is InputEventMagnifyGesture:
-		pinch((event as InputEventMagnifyGesture).factor)
+	var wheel := TwoFingers.wheel(event)
+	if wheel != 1.0:
+		pinch(wheel)
 		return true
-	if event is InputEventPanGesture:
-		pinch(exp(-(event as InputEventPanGesture).delta.y * 0.05))
-		return true
-	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
-		var wheel := event as InputEventMouseButton
-		if wheel.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
-			pinch(1.06 if wheel.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.06)
-			return true
-	if event is InputEventScreenTouch:
-		var touch := event as InputEventScreenTouch
-		if touch.pressed:
-			_fingers[touch.index] = touch.position
-		else:
-			_fingers.erase(touch.index)
-	elif event is InputEventScreenDrag:
-		var move := event as InputEventScreenDrag
-		if _fingers.size() == 2 and _fingers.has(move.index):
-			var other := Vector2.ZERO
-			for index: int in _fingers:
-				if index != move.index:
-					other = _fingers[index]
-			var before := (_fingers[move.index] as Vector2).distance_to(other)
-			var after := move.position.distance_to(other)
-			if before > 1.0:
-				pinch(after / before)
-		_fingers[move.index] = move.position
-	return _fingers.size() >= 2
+	return _two.read(event, _handle)
 
 
 # --- The model, the desk and the picture behind them ---------------------------------
@@ -445,11 +722,12 @@ func _build_shade() -> void:
 func _show_base() -> void:
 	position = room_at
 	for id: String in _bases:
-		(_bases[id] as Node3D).visible = id == room
+		(_bases[id] as Node3D).visible = drawn and id == room
 	var rect := BASES[room] as Rect2
 	var foot := Vector3(rect.get_center().x, -0.1 - BASE_HIGH, rect.get_center().y)
 	_desk.position = foot
 	_desk.visible = drawn
+	_shade.visible = drawn
 	_shade.position = foot + Vector3(0, 0.01, 0)
 	_shade.scale = Vector3(rect.size.x + 5.0, 1, rect.size.y + 5.0)
 	(_shade.material_override as ShaderMaterial).set_shader_parameter("edge", Vector2(2.4 / (rect.size.x + 5.0), 2.4 / (rect.size.y + 5.0)))
@@ -458,6 +736,8 @@ func _show_base() -> void:
 ## The walls that hide things from somebody walking round the model, in the
 ## ward's own space.
 func walls() -> Array[AABB]:
+	if not drawn:
+		return []
 	var inside := Rect2(-9.2, -4.2, 18.8, 8.3) if room == "ward" else Rect2(-7.4, -4.2, 14.8, 8.3)
 	var found: Array[AABB] = []
 	for wall: AABB in [AABB(Vector3(inside.position.x, 0, inside.position.y), Vector3(inside.size.x, 3.2, 0.2)),

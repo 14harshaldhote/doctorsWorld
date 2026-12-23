@@ -309,15 +309,6 @@ func best_shot(line: float, forward: float, wobble: float) -> Dictionary:
 	return best
 
 
-func auto_step(skill: float) -> void:
-	if state != "aim" or is_over():
-		return
-	var shot := best_shot(LINE, -1.0, (1.0 - clampf(skill, 0.0, 1.0)) * 0.16)
-	striker["p"] = Vector2(float(shot["x"]), LINE)
-	_clear_line()
-	shoot(shot["dir"], float(shot["power"]))
-
-
 # --- Touch -------------------------------------------------------------------------------
 
 func _square() -> Rect2:

@@ -8,8 +8,7 @@ extends MiniGame
 ## score, and a strip at the bottom left says what just happened, so the
 ## middle of the screen (the bowler, the ball, you) stays clear.
 ##
-## The match moves only through tick() (the evening calls it); auto_step()
-## plays it at a skill for the tests and the screenshot tool.
+## The match moves only through tick() (the evening calls it).
 
 ## How far a flick has to go, as a share of the screen's height, for
 ## everything you've got.
@@ -33,7 +32,6 @@ var _down := false
 var _down_at := Vector2.ZERO
 var _seen := 0
 var _contact := false
-var _plans := {}
 var _was := ""
 
 
@@ -218,62 +216,3 @@ func _input(event: InputEvent) -> void:
 		var angle := (Input.get_action_strength("steer_right") - Input.get_action_strength("steer_left")) * 0.8
 		innings.swing(angle, LOFT if Input.is_action_pressed("loft") else DRIVE)
 		get_viewport().set_input_as_handled()
-
-
-# --- Playing by itself ---------------------------------------------------------------
-
-func auto_step(skill: float) -> void:
-	if is_over():
-		hurry()
-		return
-	if not innings.can_swing() or innings.ideal < 0.0:
-		return
-	var index := innings.history.size()
-	if not _plans.has(index):
-		_plans[index] = plan(innings, skill, index)
-	var shot: Dictionary = _plans[index]
-	if shot.is_empty():
-		return
-	if innings.since_release() >= float(shot["at"]):
-		innings.swing(float(shot["angle"]), float(shot["power"]))
-
-
-## The bot's shot for this ball: when to swing ({} to leave it), where and
-## how hard. A skill of 1 times it perfectly; less, and it's off by up to a
-## sixth of a second. It drives into the widest gap, and lofts it straight
-## when it needs more than two a ball.
-static func plan(on: CricketMatch, skill: float, index: int) -> Dictionary:
-	if not on.hittable():
-		return {}
-	var rng := SeededRandom.new(absi(index * 7907 + int(skill * 1000.0) * 13 + on.target) % 1000003 + 3)
-	var off := (1.0 - clampf(skill, 0.0, 1.0)) * rng.range_float(-0.16, 0.16)
-	var at := on.ideal - CricketMatch.SWING + off
-	var left := maxi(1, on.balls_left())
-	var loft := float(on.needed()) / float(left) > 2.5 and not on.trial
-	var angle := best_gap(on, -0.35, 0.35) if loft else best_gap(on, -1.1, 1.1)
-	return {"at": at, "angle": angle, "power": LOFT if loft else DRIVE}
-
-
-## The angle (see CricketMatch.swing_angle) between from and to that passes
-## furthest from every fielder, keeping off the ambulance.
-static func best_gap(on: CricketMatch, from: float, to: float) -> float:
-	var best := 0.0
-	var best_room := -INF
-	var angle := from
-	while angle <= to + 0.0001:
-		var room := INF
-		var way := Vector2(sin(angle), -cos(angle))
-		for fielder: Dictionary in on.fielders:
-			var at: Vector3 = fielder["home"] if on.state == "runup" else fielder["at"]
-			var flat := Vector2(at.x, at.z)
-			var along := flat.dot(way)
-			if along < 0.0:
-				continue
-			room = minf(room, absf(way.cross(flat)) - along * 0.12)
-		if angle > 0.4 and angle < 0.68:
-			room -= 3.0
-		if room > best_room:
-			best_room = room
-			best = angle
-		angle += 0.05
-	return best

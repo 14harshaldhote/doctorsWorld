@@ -104,7 +104,6 @@ func _ready() -> void:
 	_build_people()
 	player = AvatarRig.new(profile.avatar)
 	player.name = "Player"
-	player.voice_pitch = 1.08 - 0.04 * profile.avatar.height
 	add_child(player)
 	camera = FitCamera.new()
 	camera.name = "Camera"
@@ -364,7 +363,6 @@ func _add_person(id: String, look: AvatarConfig, at: Vector3, mood: int, outfit:
 	rig.outfit = outfit
 	rig.position = at
 	rig.mood = mood
-	rig.voice_pitch = float(StoryBook.cast().get(id, {}).get("voice", 1.0))
 	add_child(rig)
 	people[id] = {"rig": rig, "home": at}
 	return rig
@@ -893,6 +891,12 @@ func on_line(speaker: String, _listener: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if hud.menu_open():
 		return
+	if view is OperationView and (view as OperationView).two_fingers(event):
+		if _pressed:
+			view.world_release(_press_at)
+		_pressed = false
+		_press_at = Vector2.INF
+		return
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
@@ -1021,82 +1025,3 @@ func _update_tags() -> void:
 		var text := "Rohit · bed 4" if key == "bed" else "Scrub in"
 		hud.set_tag("place_" + key, text, camera.unproject_position(point),
 			walking and open and not camera.is_position_behind(point), true, true)
-
-
-# --- For tests and screenshots ------------------------------------------------
-
-## Jumps to a moment of the day for tests and screenshots: "consent" (at
-## the bed), "scrub" (at the sink) or "operation" (the table, task open).
-## flags are set first (rohit_allergy_known, rohit_delayed...).
-func skip_to(moment: String, flags: Array = [], scrub: int = 90) -> void:
-	_intro_in = -1.0
-	_clear_in = -1.0
-	overlay.fade("clear", 0.01)
-	if story.is_playing():
-		story.skip()
-	for flag: String in flags:
-		profile.set_flag(flag)
-	profile.set_flag("theatre_morning")
-	match moment:
-		"consent":
-			stage = "consent"
-			_back_to_walking()
-		"scrub":
-			_after_consent()
-			_place("iyer", THEATRE_DOOR + Vector3(0.8, 0, 0.2), SINK)
-		"operation":
-			profile.set_flag("rohit_consent")
-			scrub_score = scrub
-			(people["tom"]["rig"] as AvatarRig).visible = true
-			_enter_theatre()
-			story.skip()
-	settle_camera()
-
-
-## A reply picker that takes the first offered reply whose tone is in
-## tones (in that order of preference), else the first reply.
-static func pick_tones(tones: Array) -> Callable:
-	return func(offered: Array) -> int:
-		for tone: String in tones:
-			for index in offered.size():
-				if str((offered[index] as Dictionary).get("tone", "")) == tone:
-					return index
-		return 0
-
-
-## Plays the conversation on show to its end, picking replies with picker
-## (given the offered replies, returns an index).
-func talk_through(picker: Callable = Callable(), seconds: float = 180.0) -> void:
-	var step := 1.0 / 30.0
-	for frame in int(seconds / step):
-		if not story.is_playing() and _intro_in <= 0.0:
-			return
-		if talk_ui.is_choosing():
-			story.choose(int(picker.call(story.runner.offered())) if picker.is_valid() else 0)
-		elif story.is_playing() and not story.is_busy():
-			talk_ui.tap()
-		update(step)
-
-
-## Runs the day until until() is true, talking with picker, walking to
-## each place and playing tasks with bot. Returns true if until() was met.
-func play_until(until: Callable, picker: Callable = Callable(), bot: AutoPlayer = null, seconds: float = 600.0) -> bool:
-	var player_bot := bot if bot != null else AutoPlayer.new()
-	var step := 1.0 / 30.0
-	for frame in int(seconds / step):
-		if bool(until.call()):
-			return true
-		if story.is_playing():
-			if talk_ui.is_choosing():
-				story.choose(int(picker.call(story.runner.offered())) if picker.is_valid() else 0)
-			elif not story.is_busy():
-				talk_ui.tap()
-		elif view != null:
-			if view.result_open():
-				view.done_pressed.emit()
-			else:
-				player_bot.step(view, step)
-		elif mode == "walk" and not _places_open().is_empty():
-			go_to(_places_open()[0])
-		update(step)
-	return bool(until.call())

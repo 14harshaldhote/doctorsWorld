@@ -499,7 +499,7 @@ func _type_coach(delta: float) -> void:
 		if letter in "aeiou" and (index == 0 or _shown_coach[index - 1].to_lower() not in "aeiou") \
 				and _since_syllable >= 0.08:
 			_since_syllable = 0.0
-			_trainer_syllable(letter, not voiced)
+			_trainer_syllable()
 	_set_trainer_talking(_typed < _shown_coach.length())
 
 
@@ -513,10 +513,10 @@ func _speaking_rig() -> AvatarRig:
 	return null
 
 
-func _trainer_syllable(letter: String, with_voice: bool = true) -> void:
+func _trainer_syllable() -> void:
 	var rig := _speaking_rig()
 	if rig != null:
-		rig.say_syllable(letter, with_voice)
+		rig.say_syllable()
 
 
 func _set_trainer_talking(on: bool) -> void:

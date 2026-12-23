@@ -132,9 +132,6 @@ var head_gesture := ""
 var twist := 0.0
 ## True while listening to someone: small nods now and then.
 var listening := false
-## How high this character's voice is (1 is the middle).
-var voice_pitch := 1.0
-var voice_volume_db := 0.0
 
 var _gesture_clock := 0.0
 var _head_clock := 0.0
@@ -146,7 +143,6 @@ var _look := Vector2.ZERO
 var _mouth_open := 0.0
 var _since_syllable := 10.0
 var _props := {}
-var _voice: AudioStreamPlayer3D
 
 var _joints := {}
 var _eyes: Array[Node3D] = []
@@ -263,26 +259,11 @@ func face_point() -> Vector3:
 	return global_position + Vector3(0, head_height, 0)
 
 
-## Opens the mouth for one spoken syllable and plays the voice murmur
-## (with_voice false when the line is read aloud by a real voice).
-func say_syllable(letter: String = "a", with_voice: bool = true) -> void:
+## Opens the mouth for one spoken syllable. Only the mouth: what is heard is
+## always a recording (Speech).
+func say_syllable() -> void:
 	_mouth_open = 1.0
 	_since_syllable = 0.0
-	if not with_voice or not Voice.enabled or not is_inside_tree() or GameSettings.current.voices <= 0.0:
-		return
-	if _voice == null:
-		GameSettings.ensure_buses()
-		_voice = AudioStreamPlayer3D.new()
-		_voice.name = "Voice"
-		_voice.unit_size = 4.0
-		_voice.max_db = 3.0
-		_voice.bus = &"Voices"
-		add_child(_voice)
-		_voice.position = Vector3(0, 1.5, 0)
-	_voice.stream = Voice.syllable(letter)
-	_voice.volume_db = voice_volume_db
-	_voice.pitch_scale = voice_pitch * (0.94 + 0.12 * fposmod(_clock * 7.31, 1.0))
-	_voice.play()
 
 
 ## Puts a prop ("pager", "letter", "certificate", "coffee") in a hand.
@@ -1005,7 +986,7 @@ func _process(delta: float) -> void:
 	if _mouth != null and is_instance_valid(_mouth):
 		var open := _mouth_open
 		if talking and _since_syllable > 0.6:
-			# Talking without a voice (a quiet aside): a steady murmur.
+			# Talking without being heard: the mouth keeps going.
 			open = absf(sin(_clock * 14.0))
 		_mouth.scale.y = 1.0 + open * 1.5
 

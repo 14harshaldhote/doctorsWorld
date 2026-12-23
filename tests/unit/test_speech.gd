@@ -1,9 +1,9 @@
 extends TestCase
-## Lines read aloud: everyone but the player's doctor speaks their typed
-## lines with the device's own voices, the text keeps pace with the voice,
-## the music dips under it, the settings control it, and the game falls back
-## to the murmur where the device can't speak. A fake engine
-## (fake_speech.gd) stands in for the phone's voices.
+## Lines read aloud: everyone but the player's doctor is heard saying their
+## typed lines, the text keeps pace with the voice, the music dips under it,
+## the settings control it, and a line nobody recorded is only shown: no
+## computer's voice ever says it. A stand-in (fake_speech.gd) keeps time for
+## the recordings.
 
 const FakeSpeech := preload("res://tests/unit/fake_speech.gd")
 const FOLDER := "user://test_speech"
@@ -13,21 +13,20 @@ const STEP := 1.0 / 30.0
 var _settings_before: GameSettings = GameSettings.current
 var _save_path_before: String = SettingsPanel.save_path
 var _music_before: Music = Music.player
-var _backend_before: SpeechBackend = Speech.backend
 
 
 func _fake() -> FakeSpeech:
 	GameSettings.current = GameSettings.new()
 	SettingsPanel.save_path = PATH
 	var fake := FakeSpeech.new()
-	Speech.use_backend(fake)
-	# These tests are about the device's voices: no recorded lines.
+	Speech.use_stand_in(fake)
+	# The stand-in says everything: no recorded lines.
 	VoiceBank.use({})
 	return fake
 
 
 func cleanup() -> void:
-	Speech.use_backend(_backend_before)
+	Speech.use_stand_in(null)
 	VoiceBank.reset()
 	super()
 	GameSettings.current = _settings_before
@@ -46,57 +45,28 @@ func _ui() -> ConversationUi:
 
 # --- Voices -------------------------------------------------------------------
 
-func test_voices_are_english_clear_and_sorted_by_kind() -> void:
-	var pools := Speech.sort_voices(FakeSpeech.VOICES)
-	var ids := func(pool: String) -> Array:
-		return (pools[pool] as Array).map(func(voice: Dictionary) -> String: return str(voice["id"]))
-	var higher: Array = ids.call("higher")
-	var lower: Array = ids.call("lower")
-	expect(not higher.has("com.apple.speech.synthesis.voice.Albert") and not lower.has("com.apple.speech.synthesis.voice.Albert"),
-		"no joke voices")
-	expect(not higher.has("com.apple.voice.compact.fr-FR.Thomas"), "English voices only")
-	expect_equal(lower[0], "com.apple.voice.compact.en-IN.Rishi", "Indian English first among equals")
-	expect_equal(lower[lower.size() - 1], "com.apple.eloquence.en-US.Eddy", "robotic voices only as a last resort")
-	expect(higher.has("com.apple.voice.compact.en-US.Samantha") and not lower.has("com.apple.voice.compact.en-US.Samantha"),
-		"Samantha speaks higher")
-	var better := Speech.sort_voices(FakeSpeech.VOICES + [
-		{"name": "Samantha (Enhanced)", "id": "com.apple.voice.enhanced.en-US.Samantha", "language": "en-US"}])
-	expect_equal(better["higher"][0]["id"], "com.apple.voice.enhanced.en-US.Samantha", "a downloaded clearer voice wins")
-	expect_equal(Speech.kind_of("microsoft zira desktop"), "higher")
-	expect_equal(Speech.kind_of("microsoft david desktop"), "lower")
-	expect_equal(Speech.kind_of("female"), "higher", "not mistaken for 'male'")
-	expect_equal(Speech.kind_of("english"), "unknown")
+func test_no_line_is_ever_said_by_a_computer() -> void:
+	expect(not bool(ProjectSettings.get_setting("audio/general/text_to_speech", false)),
+		"the phone's own reading voice isn't even switched on")
+	expect(Speech.stand_in == null, "and nothing stands in for a recording outside the tests")
+	GameSettings.current = GameSettings.new()
+	VoiceBank.use({})
+	for who: String in StoryBook.cast():
+		expect_equal(Speech.say("A line nobody recorded.", who), 0, "%s only shows it" % who)
+	expect(not Speech.speaking(), "nothing plays")
+	for file: String in _scripts("res://game"):
+		var code := FileAccess.get_file_as_string(file)
+		expect(not code.contains("tts_"), "%s doesn't ask the phone to talk" % file.get_file())
 
 
-func test_every_character_has_their_own_voice() -> void:
-	_fake()
-	var cast := StoryBook.cast()
-	var lower_ids: Array = (Speech.pools()["lower"] as Array).map(func(voice: Dictionary) -> String: return str(voice["id"]))
-	for id: String in cast:
-		var entry: Dictionary = cast[id]
-		expect(str(entry.get("gender", "")) in ["female", "male"], "%s has a voice kind" % id)
-		var voice := Speech.voice_for(id)
-		expect(not voice.is_empty(), "%s has a voice" % id)
-		expect_between(float(voice.get("pitch", 0.0)), 0.75, 1.5, "%s's pitch" % id)
-		if bool(entry.get("child", false)):
-			expect(not lower_ids.has(voice["id"]), "%s, a child, speaks higher" % id)
-			expect(float(voice["pitch"]) > 1.1, "%s sounds young" % id)
-		elif str(entry["gender"]) == "male":
-			expect(lower_ids.has(voice["id"]), "%s speaks lower" % id)
-	expect(Speech.voice_for("you").is_empty(), "your doctor has no voice")
-	expect(Speech.voice_for("iyer")["id"] != Speech.voice_for("grace")["id"], "Dr. Iyer and Sister Grace differ")
-	expect_equal(Speech.voice_for("iyer"), Speech.voice_for("iyer"), "the same voice all game")
-
-
-func test_what_is_said_matches_what_is_shown() -> void:
-	var prepared := Speech.prepare("Dr. Meera Iyer says BP 120/80. That's OUR {x}! ICU · now")
-	expect_equal(prepared["spoken"], "Doctor Meera Iyer says BP 120 over 80. That's our {x}! ICU , now")
-	var map: PackedInt32Array = prepared["map"]
-	expect_equal(map.size(), str(prepared["spoken"]).length(), "every spoken letter points at a shown one")
-	for index in range(1, map.size()):
-		expect(map[index] >= map[index - 1], "in order")
-	expect_equal(Speech.prepare("Mrs. Banerjee")["spoken"], "Missus Banerjee")
-	expect_equal(Speech.prepare("DIABETIC? Mummy!")["spoken"], "diabetic? Mummy!", "shouting is said as a word")
+func _scripts(folder: String) -> Array[String]:
+	var found: Array[String] = []
+	for file: String in DirAccess.get_files_at(folder):
+		if file.ends_with(".gd"):
+			found.append(folder + "/" + file)
+	for inner: String in DirAccess.get_directories_at(folder):
+		found.append_array(_scripts(folder + "/" + inner))
+	return found
 
 
 # --- Conversations ------------------------------------------------------------
@@ -107,8 +77,8 @@ func test_a_line_is_said_aloud_and_the_text_keeps_pace() -> void:
 	var line := "Good. Sleep is for people who aren't on call, Dr. Verma."
 	ui.show_line("Dr. Meera Iyer", line, {"voice": "iyer"})
 	expect(ui.reading_aloud(), "the line is read aloud")
-	expect_equal(fake.last()["text"], Speech.prepare(line)["spoken"])
-	expect_equal(fake.last()["voice"], Speech.voice_for("iyer")["id"], "in Dr. Iyer's voice")
+	expect_equal(fake.last()["text"], line)
+	expect_equal(fake.last()["voice"], "iyer", "in Dr. Iyer's voice")
 	var time := 0.0
 	var ahead := 0
 	while ui.is_typing() and time < 20.0:
@@ -116,8 +86,7 @@ func test_a_line_is_said_aloud_and_the_text_keeps_pace() -> void:
 		time += STEP
 		if fake.is_speaking():
 			# Never more than the word being said is on show.
-			var spoken_at := mini(int(fake.reached()), Speech.prepare(line)["map"].size() - 1)
-			var said_upto: int = Speech.prepare(line)["map"][maxi(0, spoken_at)]
+			var said_upto := clampi(int(fake.reached()), 0, line.length() - 1)
 			var next_space := line.find(" ", said_upto + 1)
 			var allowed := line.length() if next_space < 0 else next_space
 			ahead = maxi(ahead, ui._text.visible_characters - allowed)
@@ -143,21 +112,20 @@ func test_a_tap_shows_the_line_and_the_next_line_cuts_in() -> void:
 	expect_equal(moved[0], 1, "the next tap moves on")
 	ui.show_line("Dr. Meera Iyer", "Next.", {"voice": "iyer"})
 	expect_equal(fake.spoken.size(), 2)
-	expect_equal(fake.last()["voice"], Speech.voice_for("iyer")["id"], "the new speaker cuts in")
+	expect_equal(fake.last()["voice"], "iyer", "the new speaker cuts in")
 	ui.close()
 	expect(not fake.is_speaking() and not Speech.speaking(), "closing stops the voice")
 
 
-func test_without_voices_lines_are_murmured_as_before() -> void:
+func test_a_line_without_a_recording_is_shown_in_silence() -> void:
 	GameSettings.current = GameSettings.new()
-	Speech.use_backend(SpeechBackend.new())
 	VoiceBank.use({})
 	var ui := _ui()
 	ui.show_line("Dr. Meera Iyer", "A line of about forty-six letters, give or take.", {"voice": "iyer"})
-	expect(not ui.reading_aloud(), "a headless run has no voices")
+	expect(not ui.reading_aloud(), "nobody says it")
 	for frame in 45:
 		ui.tick(STEP)
-	expect(not ui.is_typing(), "typed at the old speed")
+	expect(not ui.is_typing(), "it is typed out")
 	var fake := _fake()
 	GameSettings.current.read_aloud = false
 	ui.show_line("Dr. Meera Iyer", "Read aloud is off.", {"voice": "iyer"})
@@ -205,7 +173,7 @@ func test_everyone_in_a_conversation_speaks_but_you_stay_silent() -> void:
 			var before := fake.spoken.size()
 			lobby.story.choose(0)
 			replies += 1
-			expect(fake.spoken.size() == before or fake.last()["voice"] == Speech.voice_for("grace")["id"],
+			expect(fake.spoken.size() == before or fake.last()["voice"] == "grace",
 				"choosing a reply says nothing aloud for you")
 		elif not lobby.story.is_busy() and not lobby.talk_ui.is_typing() and not fake.is_speaking():
 			lobby.talk_ui.tap()
@@ -215,7 +183,7 @@ func test_everyone_in_a_conversation_speaks_but_you_stay_silent() -> void:
 	var voices := {}
 	for line: Dictionary in fake.spoken:
 		voices[line["voice"]] = true
-	expect(voices.has(Speech.voice_for("grace")["id"]), "Sister Grace speaks")
+	expect(voices.has("grace"), "Sister Grace speaks")
 	var said_by_grace := 0
 	var yours := {}
 	for event: Array in lobby.story.runner.history:
@@ -226,7 +194,7 @@ func test_everyone_in_a_conversation_speaks_but_you_stay_silent() -> void:
 	expect(fake.spoken.size() >= said_by_grace, "every one of her lines was said aloud")
 	for line: Dictionary in fake.spoken:
 		expect(not yours.has(line["text"]), "none of yours: " + str(line["text"]))
-	expect(lobby.player.get_node_or_null("Voice") == null, "your doctor doesn't even murmur")
+	expect(lobby.player.get_node_or_null("Voice") == null, "your doctor makes no sound")
 
 
 func test_the_music_dips_while_someone_speaks() -> void:
@@ -268,10 +236,11 @@ func test_speech_settings_are_kept_and_reach_the_voice() -> void:
 	settings.speech_speed = 2
 	Speech.say("Fast.", "iyer")
 	expect(float(fake.last()["rate"]) > slow * 1.3, "speech speed changes how fast they talk")
-	settings.voices = 0.4
-	Speech.say("Quiet.", "iyer")
-	expect_equal(int(fake.last()["volume"]), 50, "the Voices volume sets how loud")
-	expect(not Speech.speaks("you") and Speech.speaks("iyer"), "only the other characters are voiced")
+	var said := fake.spoken.size()
+	expect_equal(Speech.say("Not me.", "you"), 0, "only the other characters are voiced")
+	settings.voices = 0.0
+	expect_equal(Speech.say("Nobody.", "iyer"), 0, "the Voices volume at nothing says nothing")
+	expect_equal(fake.spoken.size(), said)
 
 
 func test_the_settings_screen_has_speech_choices() -> void:
@@ -285,7 +254,7 @@ func test_the_settings_screen_has_speech_choices() -> void:
 	expect(GameSettings.current.read_aloud, "still reading aloud")
 	expect_equal(GameSettings.current.speech_speed, 0, "but slower")
 	expect(fake.spoken.size() > 0, "you hear the new speed at once")
-	expect(str(fake.last()["voice"]) == str(Speech.voice_for("iyer")["id"]), "in someone else's voice")
+	expect(str(fake.last()["voice"]) == "iyer", "in someone else's voice")
 	panel.pick("read_aloud", 0)
 	expect(not GameSettings.current.read_aloud and not Speech.speaking(), "turning it off stops the voice")
 
@@ -309,7 +278,7 @@ func test_coach_lines_are_said_by_whoever_says_them() -> void:
 	var lab := SkillsLab.new(_lab_profile())
 	add_node(lab)
 	lab.settle_camera()
-	lab.go_to_task("history")
+	Autoplay.go_to_task(lab, "history")
 	var view := lab.view as HistoryView
 	expect(view != null, "the history station is open")
 	if view == null:
@@ -319,7 +288,7 @@ func test_coach_lines_are_said_by_whoever_says_them() -> void:
 	for frame in 5:
 		lab.update(STEP)
 	expect(view.coach_voice().speaking or fake.spoken.size() > 0, "the answer is said aloud")
-	expect_equal(fake.last()["voice"], Speech.voice_for(view.voice_id())["id"])
+	expect_equal(fake.last()["voice"], view.voice_id())
 
 
 func _lab_profile() -> PlayerProfile:

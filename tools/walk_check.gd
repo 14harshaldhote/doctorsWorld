@@ -45,6 +45,11 @@ func _run() -> void:
 		var view := InsideView.new()
 		root.add_child(view)
 		view.open(Vector3(0, 0, 1), Vector3.ZERO)
+		# It is put down here as soon as there is a floor, not by itself.
+		view.by_itself = false
+		view.blend = 1.0
+		view.not_before = 0.0
+		view.arrive_at_once()
 		var was := 0.0
 		var first: Variant = null
 		var from: Variant = null
@@ -68,7 +73,7 @@ func _run() -> void:
 				# These people walked round a chair or a bike, right where the
 				# table goes: they say themselves that there is room.
 				view.trust()
-				if view.put_down():
+				if view.can_place() and view.put_down():
 					put = was
 					first = view.anchor
 				else:

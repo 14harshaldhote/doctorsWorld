@@ -376,7 +376,6 @@ func _ready() -> void:
 	_build_people()
 	player = AvatarRig.new(profile.avatar)
 	player.name = "Player"
-	player.voice_pitch = 1.08 - 0.04 * profile.avatar.height
 	add_child(player)
 	body = DoctorBody.make(player)
 	add_child(body)
@@ -653,7 +652,6 @@ func _add_rig(id: String, config: AvatarConfig, mood: int, outfit: String) -> Av
 	rig.name = id.capitalize().replace(" ", "")
 	rig.outfit = outfit
 	rig.mood = mood
-	rig.voice_pitch = float(StoryBook.cast().get(id, {}).get("voice", 1.0))
 	add_child(rig)
 	people[id] = {"rig": rig, "home": Vector3.ZERO}
 	return rig
@@ -1639,7 +1637,7 @@ func tap(screen_point: Vector2) -> void:
 	if not found.is_empty():
 		go_to(found)
 		return
-	var floor_point: Variant = LabStation.ray_to_height(camera, screen_point, 0.0)
+	var floor_point: Variant = _floor_under(screen_point)
 	if floor_point == null:
 		return
 	mode = "walk"
@@ -1657,16 +1655,21 @@ func place_at(screen_point: Vector2) -> String:
 		return ""
 	if hud.tag_hit("place_" + place, screen_point):
 		return place
-	var point := _tag_point(place)
-	if not camera.is_position_behind(point) and camera.unproject_position(point).distance_to(screen_point) < UiKit.px(48):
+	if _screen_of(_tag_point(place)).distance_to(screen_point) < UiKit.px(48):
 		return place
-	var floor_point: Variant = LabStation.ray_to_height(camera, screen_point, 0.0)
+	var floor_point: Variant = _floor_under(screen_point)
 	if floor_point != null and near_place(floor_point as Vector3, place, NEAR_TAP):
 		return place
 	for rig: AvatarRig in _people_at(place):
 		if _on_rig(rig, screen_point):
 			return place
 	return ""
+
+
+## Where on the ward's floor a finger points, or null.
+func _floor_under(screen_point: Vector2) -> Variant:
+	var there: Variant = LabStation.ray_to_height(camera, screen_point, 0.0)
+	return tabletop.ring.meant(there) if there != null else null
 
 
 ## Where the doctor stands at a place, and the middle of its furniture.
@@ -1706,8 +1709,8 @@ func _people_at(place: String) -> Array[AvatarRig]:
 
 ## True when a screen point is on someone's body.
 func _on_rig(rig: AvatarRig, screen_point: Vector2) -> bool:
-	var feet := rig.global_position
-	var head := rig.face_point() + Vector3(0, 0.12, 0)
+	var feet := tabletop.ring.seen(rig.global_position)
+	var head := tabletop.ring.seen(rig.face_point() + Vector3(0, 0.12, 0))
 	if camera.is_position_behind(head) or camera.is_position_behind(feet):
 		return false
 	var a := camera.unproject_position(feet)
@@ -2331,6 +2334,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if bedside != null and bedside.input(event) or rounds != null and rounds.input(event):
 		return
+	if view is OperationView and (view as OperationView).two_fingers(event):
+		if _pressed:
+			view.world_release(_press_at)
+		_pressed = false
+		_press_at = Vector2.INF
+		return
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:
@@ -2670,10 +2679,9 @@ func _update_tags() -> void:
 	var walking := mode == "walk" or mode == "approach"
 	var in_ward := self.place == "ward"
 	var place := _go_place() if walking and in_ward else ""
+	hud.start_crowd()
 	for key: String in ["bed1", "bed2", "bed3", "bed4", "bed5", "bed6", "side", "trolley", "desk", "lightbox"]:
-		var point := _tag_point(key)
-		var screen := camera.unproject_position(point) if not camera.is_position_behind(point) else _behind_point(point)
-		hud.set_tag("place_" + key, _tag_text(key), screen, walking and key == place, true, true)
+		hud.set_tag("place_" + key, _tag_text(key), _screen_of(_tag_point(key)), walking and key == place, true, true)
 	_update_casualty_tags(walking and not (bedside != null and bedside.showing()))
 
 
@@ -3563,7 +3571,7 @@ func _tell_with_voice(told: Array, speaker: AvatarRig) -> void:
 	if speaker != null:
 		lips = func(_end: int) -> void:
 			if is_instance_valid(speaker):
-				speaker.say_syllable("a", false)
+				speaker.say_syllable()
 	Speech.say(str(say[0]), str(say[1]), Callable(), lips)
 
 
@@ -4237,7 +4245,7 @@ func _door_tapped(screen_point: Vector2) -> bool:
 		return false
 	if hud.tag_hit("place_casualty", screen_point):
 		return true
-	var floor_point: Variant = LabStation.ray_to_height(camera, screen_point, 0.0)
+	var floor_point: Variant = _floor_under(screen_point)
 	return floor_point != null and Vector2((floor_point as Vector3).x - DOOR.x, (floor_point as Vector3).z - DOOR.z).length() < 0.9
 
 
@@ -4550,7 +4558,7 @@ func _speak_answer(text: String) -> void:
 		rig = bedside.mouth()
 	_answer_line = Speech.say(text, seeing.voice, Callable(), func(_end: int) -> void:
 		if rig != null and is_instance_valid(rig):
-			rig.say_syllable("a", false))
+			rig.say_syllable())
 
 
 func _stop_answer() -> void:
@@ -4590,6 +4598,7 @@ func step_to_bedside(chosen: bool = true) -> void:
 
 ## Back to seeing them the usual way.
 func leave_bedside() -> void:
+	Crossing.begin(self, Crossing.OUT)
 	_remember_bedside(false)
 	_shut_bedside()
 	show_card(true)
@@ -4683,6 +4692,7 @@ func step_to_round(chosen: bool = true) -> void:
 
 ## Back to seeing the ward the usual way.
 func leave_round() -> void:
+	Crossing.begin(self, Crossing.OUT)
 	_remember_bedside(false)
 	shut_round()
 	show_walking()
@@ -4842,7 +4852,8 @@ func _update_casualty_tags(walking: bool) -> void:
 		waiting = shift.waiting()
 	var red := waiting.any(func(patient: ShiftPatient) -> bool: return patient.triage() == "red")
 	var door := DOOR + Vector3(0.3, 1.6, 0)
-	hud.set_tag("place_casualty", "Casualty · %d waiting" % waiting.size(), _screen_of(door), walking and in_ward, red)
+	hud.set_tag("place_casualty", "Casualty · %d waiting" % waiting.size(), _screen_of(door),
+		walking and in_ward and (red or not hud.quiet), red)
 	var names := profile.wall.size()
 	hud.set_tag("place_wall", "The wall · %d" % names, _screen_of(WALL_SPOT),
 		walking and place == "ward" and names > 0)
@@ -4879,86 +4890,7 @@ func _update_casualty_tags(walking: bool) -> void:
 			hud.set_tag("cas_s%d" % seat, "", Vector2.ZERO, false)
 
 
+## Where a place in the ward is on the screen, wherever it is drawn (WardRing).
 func _screen_of(point: Vector3) -> Vector2:
+	point = tabletop.ring.seen(point)
 	return camera.unproject_position(point) if not camera.is_position_behind(point) else _behind_point(point)
-
-
-# --- For tests and screenshots ------------------------------------------------------
-
-## Jumps to the start of a beat (by id) on today's list, with flags set
-## first. The conversations before it are skipped.
-func skip_to(beat_id: String, flags: Array = []) -> void:
-	_intro_in = -1.0
-	_clear_in = -1.0
-	overlay.fade("clear", 0.01)
-	overlay.tick(10.0)
-	if story.is_playing():
-		story.skip()
-	for flag: String in flags:
-		profile.set_flag(flag)
-	_day_card_in = -1.0
-	_stage_day()
-	for index in beats.size():
-		if str(beats[index].get("id", "")) == beat_id:
-			beat_index = index - 1
-			break
-		if _beat_open(beats[index]):
-			done_beats.append(str(beats[index].get("id", "")))
-			_stage_beat(beats[index])
-			_pass_card_time(beats[index])
-			_after_talk(str(beats[index].get("after", beats[index].get("talk", ""))))
-			_apply_puts(beats[index].get("put_back", []))
-			_apply_puts(beats[index].get("put_end", []))
-	_next_beat()
-	settle_camera()
-
-
-## A reply picker that takes the first offered reply whose tone is in
-## tones (in that order of preference), else the first reply.
-static func pick_tones(tones: Array) -> Callable:
-	return func(offered: Array) -> int:
-		for tone: String in tones:
-			for index in offered.size():
-				if str((offered[index] as Dictionary).get("tone", "")) == tone:
-					return index
-		return 0
-
-
-## Runs the day until until() is true, talking with picker, walking to
-## each place and playing tasks with bot. Returns true if until() was met.
-func play_until(until: Callable, picker: Callable = Callable(), bot: AutoPlayer = null, seconds: float = 900.0) -> bool:
-	var player_bot := bot if bot != null else AutoPlayer.new()
-	var step := 1.0 / 30.0
-	for frame in int(seconds / step):
-		if bool(until.call()):
-			return true
-		if story.is_playing():
-			if talk_ui.is_choosing():
-				story.choose(int(picker.call(story.runner.offered())) if picker.is_valid() else 0)
-			elif not story.is_busy():
-				talk_ui.tap()
-		elif view != null:
-			if view.result_open():
-				view.done_pressed.emit()
-			else:
-				player_bot.step(view, step)
-		elif family != null:
-			if family.telling.is_empty():
-				family.choose(str(Fates.TELLINGS[0]))
-			else:
-				family.done_button.pressed.emit()
-		elif feelings != null and feelings.card != null:
-			var card := feelings.card
-			var options: Array = card.entry.get("choices", [])
-			if card.choice.is_empty() and not options.is_empty():
-				card.choose(str((options[0] as Dictionary).get("id", "")))
-			else:
-				card.done_button.pressed.emit()
-		elif mode == "patient":
-			_on_panel("done" if panel != null and panel.done_button.visible else "close", "")
-		elif mode == "walk" and place == "casualty":
-			leave_casualty()
-		elif mode == "walk" and not _go_place().is_empty():
-			go_to(_go_place())
-		update(step)
-	return bool(until.call())

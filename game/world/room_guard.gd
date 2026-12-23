@@ -73,6 +73,8 @@ const BLIND := 0.6
 static var agreed := false
 ## True when they said they are outdoors.
 static var outside := false
+## True when the player said they are in a chair and stay there.
+static var sitting := false
 ## Seconds in a real room since the last rest, whichever operation.
 static var on_feet := 0.0
 
@@ -88,6 +90,7 @@ var speed := 0.0
 var ahead := LOOK_AHEAD
 
 var _was: Variant = null
+var _held_was := Vector2.ZERO
 var _going := Vector2.ZERO
 var _backwards := 0.0
 var _times := {}
@@ -104,12 +107,19 @@ func tick(pose: Transform3D, middle: Vector3, tall: float, lux: float, sure: boo
 		return
 	on_feet += delta
 	var at := standing(pose)
+	var held := Vector2(pose.origin.x, pose.origin.z)
 	if not sure or _was == null:
 		_was = at if sure else null
+		_held_was = held
 		speed = move_toward(speed, 0.0, delta * 2.0)
 		return
-	var step := (at - (_was as Vector2)) / delta
+	# Somebody who turns the phone in their hand, or turns round with it at
+	# arm's length, hasn't gone anywhere: a step moves them and the phone.
+	var step := at - (_was as Vector2)
+	var moved := held - _held_was
+	step = (step if step.length() < moved.length() else moved) / delta
 	_was = at
+	_held_was = held
 	if step.length() > JUMP:
 		_going = Vector2.ZERO
 		return

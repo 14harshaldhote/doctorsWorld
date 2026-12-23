@@ -118,7 +118,7 @@ func test_the_night_in_room_zero() -> void:
 	var evening := add_node(Evening.new(chief, 48, 19 * 60)) as Evening
 	expect_equal(evening.after.get("talk"), RoomZero.TALK, "the evening starts in Room 0")
 	var grace := Standing.value(chief, "public")
-	expect(evening.play_until(func() -> bool: return evening.phase == "menu", 0, 0.8, 600.0), "and goes on to the menu")
+	expect(Autoplay.until(evening, func() -> bool: return evening.phase == "menu", 0, 0.8, 600.0), "and goes on to the menu")
 	expect(RoomZero.visited(chief), "the night happened")
 	expect(RoomZero.tonight(chief, 49).is_empty(), "once")
 	expect(not RoomZero.choice(chief).is_empty(), "and the Chief decided (%s)" % RoomZero.choice(chief))

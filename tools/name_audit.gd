@@ -65,7 +65,7 @@ func _new_career() -> void:
 	# The opening plays in full here (graduation, the letter, the first
 	# morning): it says the name more than any other scene.
 	var opening := _main.screen as Opening
-	opening.play_until(func() -> bool: return _main.screen != opening, 0, 600.0)
+	Autoplay.until(opening, func() -> bool: return _main.screen != opening, 0, 600.0)
 	_scan("opening")
 	if _main.screen == opening:
 		opening.skip()

@@ -187,7 +187,7 @@ func _theatre(setup: Dictionary) -> Theatre:
 	doctor.opening_seen = true
 	var theatre := add_node(Theatre.new(doctor)) as Theatre
 	theatre.operation_setup = setup
-	theatre.skip_to("operation", [], 90)
+	Autoplay.skip_to(theatre, "operation", [], 90)
 	return theatre
 
 
@@ -311,7 +311,7 @@ func _play_day(ward: Ward, tones: Array, quality: String = "good", places: Array
 		if not places.has(ward.place):
 			places.append(ward.place)
 		return finished[0]
-	return ward.play_until(until, Ward.pick_tones(tones), bot, 1500.0)
+	return Autoplay.until(ward, until, Autoplay.pick_tones(tones), bot, 1500.0)
 
 
 func test_three_months_later_you_pick_your_team_and_free_her_bowel() -> void:
@@ -375,7 +375,7 @@ func test_day_twenty_one_dr_rao_retires_and_the_count_rule_goes_up() -> void:
 
 func test_day_twenty_two_the_flyover_crash_is_sorted_at_the_ambulance_bay() -> void:
 	var ward := _ward(22, ["jump_19", "candour_together", "count_rule", "sethi_fair"])
-	ward.play_until(func() -> bool: return ward.view is TriageView, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.view is TriageView, Autoplay.pick_tones(CAREFUL))
 	var view := ward.view as TriageView
 	expect(view != null, "the triage opens")
 	expect_equal(ward.talking_with, "priya", "the camera stays on Priya")

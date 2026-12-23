@@ -78,7 +78,7 @@ func _process(delta: float) -> bool:
 	_told += delta
 	if _phase == "start" and _theatre.view == null and _clock > 0.2:
 		# The theatre is ready after its first frame.
-		_theatre.skip_to("operation", ["rohit_delayed"], 90)
+		Autoplay.skip_to(_theatre, "operation", ["rohit_delayed"], 90)
 		return false
 	if _told > 3.0 and _view() != null:
 		_told = 0.0

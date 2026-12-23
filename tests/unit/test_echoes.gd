@@ -145,6 +145,6 @@ func test_dev_comes_back_on_the_ward() -> void:
 	expect("echo" in ids, "Dev's scene is on the day (%s)" % [ids])
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
-	expect(ward.play_until(func() -> bool: return finished[0], Ward.pick_tones(CAREFUL), AutoPlayer.new(), 1800.0), "the day ends")
+	expect(Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones(CAREFUL), AutoPlayer.new(), 1800.0), "the day ends")
 	var rummy := "You put me in the bay with everyone else. Dad was furious. The man in the next bed taught me rummy. Best week of my life."
 	expect(ward.profile.said.has(PlayerProfile.said_key("", rummy)), "he remembers the bay")

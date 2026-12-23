@@ -25,6 +25,9 @@ const FIRST_LOOK := Vector3(0.16, 1.12, -0.3)
 const MONITOR_UP := 0.62
 const MONITOR_OUT := Vector3(0.12, 0, 0.2)
 const MONITOR_SIZE := 1.8
+## In the player's own room it hangs this much lower: a phone is held at the
+## chest, and nobody should have to lift it to see a pulse.
+const LOWERED := 0.5
 ## How often its picture is drawn: a heart trace needs no more.
 const MONITOR_EVERY := 1.0 / 20.0
 ## The wall behind the doctor, and how high the ceiling is.
@@ -34,12 +37,24 @@ const WALL_HIGH := 3.2
 ## must stand to work on it (metres across the floor).
 const REACH := 1.12
 const AT_THE_TABLE := 1.15
+## Over a small one on a desk: how near the phone is to the wound to work on
+## it, in the player's own metres, and how the trolley is put to have
+## everybody close together (InsidePlaces.LAYOUTS).
+const LEAN_IN := 0.32
+const CLOSE_BY := 2
+## Seconds from a tap on a small tool to having it.
+const PICKED_UP := 0.35
+## In a real room the anaesthetic machine stands here, and the blue sheet
+## over the patient's chest is this much of its height.
+const MACHINE_AT := Vector3(-1.95, 0, -0.75)
+const SHEET_LOW := 0.42
 ## How far from the middle of the view a tool may be to be offered (a share
 ## of the screen's height), and a face to be looked at (radians).
 const AIM := 0.2
 const FACE := 0.13
 ## Seconds before the team says something about it, and between remarks.
 const PATIENCE := {"wander": 4.0, "close": 1.6, "stare_monitor": 4.5, "stare_khan": 3.5, "stare_iyer": 3.5, "stare_tom": 3.5}
+const TURNED_AWAY := deg_to_rad(50.0)
 const QUIET := 18.0
 const FAR_OFF := 2.6
 const TOO_CLOSE := 0.36
@@ -90,11 +105,22 @@ var _monitor: VitalsMonitor
 var _screen_port: SubViewport
 var _walls: Node3D
 var _monitor_arm: Node3D
+var _screen_parts: Array[Node3D] = []
+var _low := false
 var _monitor_in := 0.0
 var _was_monitor := Transform3D.IDENTITY
 var _turning := false
 var _press_at := Vector2.ZERO
 var _fetching := ""
+var _picking := 0.0
+## What is held, at work over a small patient: there are no hands for that.
+var _small_tool: Node3D
+var _small_held := ""
+## What is only there in the player's own room, and where the table's parts
+## were before.
+var _theirs: Node3D
+var _lamp: Node3D
+var _laid := {}
 var _offered := ""
 var _wrong_left := 0.0
 var _dwell := {}
@@ -165,6 +191,7 @@ func open() -> void:
 	_gather()
 	_build_walls()
 	_build_screen()
+	_build_for_their_room()
 	StaticBatch.optimise(self)
 	view = InsideView.new()
 	view.fit = FloorFit.new(InsidePlaces.NEEDS, InsidePlaces.wishes())
@@ -179,10 +206,17 @@ func open() -> void:
 	keeper = RoomKeeper.new(view, bar, screen, screen.find_child("Ways", false, false) as Control)
 	add_child(keeper)
 	keeper.startled.connect(drop_tool)
+	view.arrived.connect(_on_arrived)
 	view.open(YOU + Vector3(0, 0, 0.12), FIRST_LOOK)
 	if view.held:
 		keeper.ask_where()
 	_op().fetching = FETCHING if _rank() < Rank.SURGEON else 1.0
+
+
+## Their own room is there. The theatre falls away round the table.
+func _on_arrived() -> void:
+	Crossing.begin(self, Crossing.IN, Crossing.share_of(_camera(), transform * WOUND))
+	Sfx.play(screen, "cloth", -4.0)
 
 
 ## Everything back where the theatre had it.
@@ -203,6 +237,8 @@ func shut() -> void:
 			rig.mood = _was[rig]["mood"]
 	_was.clear()
 	_show_room(true)
+	if _theirs != null:
+		_lay_out(false)
 	_hidden.clear()
 	if is_instance_valid(_monitor_arm):
 		_monitor_arm.transform = _was_monitor
@@ -244,14 +280,70 @@ func _build_walls() -> void:
 		(mesh as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
+## In the player's own room there is no ceiling for the lamps to hang from
+## and nothing behind the bed. The lamp stands on the floor there, the
+## machine moves off so that the patient's head is seen against the room and
+## not in it, and there are shadows to stand on.
+func _build_for_their_room() -> void:
+	_theirs = LowPoly.joint(self, "Theirs", Vector3.ZERO)
+	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(5.6, 4.0), 0.2), Vector3(0.1, 0.002, 0.0))
+	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(2.9, 1.5), 0.5), Vector3(0, 0.003, 0))
+	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(1.2, 1.0), 0.45), MACHINE_AT + Vector3(0, 0.003, 0))
+	LowPoly.put(_theirs, LowPoly.soft_shadow(Vector2(0.6, 0.6), 0.4), Vector3(-1.2, 0.003, -0.62))
+	var steel := Color("#9FB0B8")
+	# Only for somebody on their feet: over a small one it would hide faces.
+	_lamp = LowPoly.joint(_theirs, "StandingLamp", Vector3(-0.62, 0, -1.02))
+	LowPoly.put(_lamp, LowPoly.soft_shadow(Vector2(0.8, 0.8), 0.4), Vector3(0, 0.003, 0))
+	LowPoly.put(_lamp, LowPoly.cylinder(0.2, 0.24, 0.06, 10, steel.darkened(0.25)), Vector3(0, 0.03, 0))
+	LowPoly.put(_lamp, LowPoly.cylinder(0.022, 0.026, 2.05, 8, steel), Vector3(0, 1.05, 0))
+	var elbow := Vector3(0, 2.06, 0)
+	var head := Vector3(0.6, 1.98, 0.6)
+	var way := head - elbow
+	var arm := LowPoly.put(_lamp, LowPoly.cylinder(0.018, 0.018, way.length(), 6, steel), elbow + way / 2.0)
+	arm.basis = Basis(Quaternion(Vector3.UP, way.normalized()))
+	var shade := LowPoly.joint(_lamp, "Shade", head, Vector3(-0.42, 0, 0.12))
+	LowPoly.put(shade, LowPoly.cylinder(0.12, 0.21, 0.1, 12, Color("#E9EEF0")), Vector3.ZERO)
+	var glass := LowPoly.cylinder(0.18, 0.18, 0.01, 12, Color("#FFF8E0"))
+	glass.material_override = LowPoly.glow(Color("#FFF8E0"), 1.4)
+	LowPoly.put(shade, glass, Vector3(0, -0.055, 0))
+	_theirs.visible = false
+
+
+## Lays the operating table's own parts out for a real room, or back.
+func _lay_out(theirs: bool) -> void:
+	_theirs.visible = theirs
+	if theirs != _low:
+		_low = theirs
+		for part in _screen_parts:
+			part.position.y -= LOWERED if theirs else -LOWERED
+	for part: Node in _table().get_children():
+		var node := part as Node3D
+		if node == null:
+			continue
+		if node in _table().lamps:
+			node.visible = not theirs
+		elif node.name == "Machine" or node.name == "Screen":
+			if not _laid.has(node):
+				_laid[node] = node.transform
+			node.transform = _laid[node]
+			if theirs and node.name == "Machine":
+				node.position = MACHINE_AT
+			elif theirs:
+				# Low enough to see the patient's face over it.
+				node.scale.y = SHEET_LOW
+
+
 func _on_changed() -> void:
-	_walls.visible = view.drawn
+	_walls.visible = view.indoors()
+	_lay_out(not view.indoors())
+	_lamp.visible = not view.small
+	hands.only_busy = not view.indoors()
 	if not view.drawn and view.placed:
 		_arrange()
 	elif view.drawn:
 		_put_everybody(InsidePlaces.LAYOUTS[0])
 	# In the player's own room the theatre leaves its walls behind.
-	_show_room(view.drawn)
+	_show_room(view.indoors())
 
 
 ## The team's places round the table, and where they stood before.
@@ -272,7 +364,7 @@ func _gather() -> void:
 
 ## Everybody finds a place on the player's own floor that is free.
 func _arrange() -> void:
-	_put_everybody(InsidePlaces.LAYOUTS[view.fit.wish])
+	_put_everybody(InsidePlaces.LAYOUTS[CLOSE_BY if view.small else view.fit.wish])
 
 
 func _put_everybody(layout: Dictionary) -> void:
@@ -294,7 +386,7 @@ func _put_everybody(layout: Dictionary) -> void:
 
 ## Somebody who turns out to stand in the player's sofa steps out of it.
 func _mind_the_furniture(delta: float) -> void:
-	if view.drawn or not view.placed:
+	if view.drawn or view.small or not view.placed:
 		return
 	_shuffle_in -= delta
 	if _shuffle_in <= 0.0:
@@ -326,6 +418,18 @@ func _stand(rig: AvatarRig, at: Vector3, facing: Vector3) -> void:
 	rig.moving = 0.0
 	rig.sitting = false
 	rig.rotation.y = atan2(towards.x - there.x, towards.z - there.z)
+
+
+## Everybody's faces, where they are in the world.
+func heads() -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for part: String in ["lead", "scrub", "anaesthetist"]:
+		var rig := _rig(_op().role(part))
+		if rig != null and rig.is_visible_in_tree():
+			out.append(rig.face_point())
+	if _runner != null and _runner.is_visible_in_tree():
+		out.append(_runner.face_point())
+	return out
 
 
 func _rig(who: String) -> AvatarRig:
@@ -376,7 +480,7 @@ func _build_screen() -> void:
 	monitor.global_basis = global_basis * Basis.looking_at(-seen_from.normalized()) * Basis.from_scale(Vector3.ONE * MONITOR_SIZE)
 	var pole := LowPoly.cylinder(0.022, 0.022, MONITOR_UP, 6, Color("#7C8B90"))
 	var foot := transform.affine_inverse() * (monitor.get_parent() as Node3D).global_position
-	LowPoly.put(self, pole, foot + Vector3(0, 1.6 + MONITOR_UP / 2.0, 0))
+	var pole_there := LowPoly.put(self, pole, foot + Vector3(0, 1.6 + MONITOR_UP / 2.0, 0))
 	var top := foot + Vector3(0, 1.6 + MONITOR_UP, 0)
 	var way := transform.affine_inverse() * monitor.global_position - top
 	var bracket := LowPoly.put(self, LowPoly.cylinder(0.018, 0.018, way.length(), 6, Color("#7C8B90")), top + way / 2.0)
@@ -400,6 +504,7 @@ func _build_screen() -> void:
 	glass.material_override = lit
 	add_child(glass)
 	glass.global_transform = monitor.global_transform * Transform3D(Basis.IDENTITY, Vector3(0, 0, 0.0445))
+	_screen_parts = [monitor, pole_there, bracket, glass]
 
 
 ## Hides the lab's rooms so only the table and the team stand on the
@@ -484,9 +589,7 @@ func ask() -> void:
 func reaches(tool: String) -> bool:
 	if _rank() >= Rank.SURGEON:
 		return true
-	var there := trolley.instrument_point(tool)
-	var here := view.feet()
-	return Vector2(there.x - here.x, there.z - here.z).length() <= REACH
+	return view.beside(trolley.instrument_point(tool), REACH)
 
 
 ## Picks a tool up off the tray, if it's within reach and within rank.
@@ -503,6 +606,8 @@ func take(tool: String) -> void:
 		_remark(op.role("scrub"), _next("badge", op.role("scrub")))
 		return
 	_fetching = tool
+	_picking = PICKED_UP
+	Feel.play("pick")
 	Sfx.play(screen, "tap", -8.0)
 
 
@@ -510,7 +615,7 @@ func take(tool: String) -> void:
 ## the player's own. The scrub nurse has another.
 func drop_tool(push: Vector2) -> void:
 	var tool := _op().in_hand
-	if tool.is_empty() or _op().finished or hands.fumbling():
+	if tool.is_empty() or _op().finished or hands.fumbling() or view.small:
 		return
 	_build_solids()
 	var body := DroppedTool.new(tool)
@@ -546,9 +651,9 @@ func _build_solids() -> void:
 		PhysicsWorld.walls(_solids, 0.0, InsideView.ROOM)
 		return
 	var plan := view.floor_plan()
-	for run in view.room.rows_near(Vector2(view.anchor.x, view.anchor.z), 3.2):
+	for run in view.room.rows_near(Vector2(view.anchor.x, view.anchor.z), 3.2 / view.smaller()):
 		var middle := plan.affine_inverse() * run.get_center()
-		var solid := PhysicsWorld.box(_solids, Vector3(middle.x, 0.5, middle.y), Vector3(run.size.x, 1.0, run.size.y), "Real")
+		var solid := PhysicsWorld.box(_solids, Vector3(middle.x, 0.5, middle.y), Vector3(run.size.x, 1.0, run.size.y) * Vector3(view.smaller(), 1.0, view.smaller()), "Real")
 		solid.rotation.y = -view.facing
 
 
@@ -581,7 +686,8 @@ func _tick_fetch(delta: float) -> void:
 	if _op().phase != "call":
 		_fetching = ""
 		return
-	if _rank() < Rank.SURGEON and not hands.there():
+	_picking -= delta
+	if _picking > 0.0 if view.small else _rank() < Rank.SURGEON and not hands.there():
 		return
 	var tool := _fetching
 	_fetching = ""
@@ -622,8 +728,7 @@ func waits() -> bool:
 
 ## True when the doctor stands where they can work on the wound.
 func at_the_table() -> bool:
-	var here := view.feet()
-	return Vector2(WOUND.x - here.x, WOUND.z - here.z).length() <= AT_THE_TABLE
+	return view.away_from(WOUND) <= LEAN_IN if view.small else view.beside(WOUND, AT_THE_TABLE)
 
 
 ## True for a point on the skin, near enough to touch, while there is work
@@ -672,8 +777,7 @@ func tap(point: Vector2) -> bool:
 	if _on_somebody(point):
 		return true
 	if waits():
-		if card == null and view.put_down():
-			Sfx.play(screen, "thud", -10.0)
+		keeper.start_here()
 		return true
 	if on_the_skin(point):
 		return false
@@ -711,11 +815,12 @@ func _on_sign(which: String) -> void:
 
 ## The doctor goes there by themselves, except across the player's own
 ## floor: there the table stays where it is, and the legs are the player's.
+## For somebody in a chair it comes to them after all.
 func _walk_to(at: Vector3, look: Vector3) -> void:
-	if view.drawn:
+	if view.carries():
 		view.go_to(at, look)
 	else:
-		bar.say(str(data()["hints"]["walk"]), 3.0)
+		bar.say(str(data()["hints"]["lean" if view.small else "walk"]), 3.0)
 
 
 # --- Every frame -----------------------------------------------------------------------------
@@ -727,6 +832,8 @@ func tick(delta: float) -> void:
 	var op := _op()
 	keeper.sharp = (op.in_hand if not op.in_hand.is_empty() else _fetching) in Instruments.SHARP
 	keeper.finished = screen.result_open()
+	# (A beat is the breath between two questions of the board.)
+	keeper.busy_reading = op.phase in ["timeout", "beat", "decide"]
 	keeper.tick(delta, not op.finished)
 	_mind_the_furniture(delta)
 	if waits():
@@ -735,9 +842,9 @@ func tick(delta: float) -> void:
 			_tick_hands(delta)
 		return
 	# Nobody hurries across a real floor: there the clocks wait for them.
-	op.ease = 1.0 if at_the_table() or op.finished else (EASED if view.drawn else 0.0)
+	op.ease = 1.0 if at_the_table() or op.finished else (EASED if view.drawn or view.small else 0.0)
 	if _rank() < Rank.SURGEON:
-		op.fetching = FETCHING if view.drawn else NO_HURRY
+		op.fetching = FETCHING if view.drawn or view.small else NO_HURRY
 	_tick_fetch(delta)
 	_mind_the_grip()
 	_look_about()
@@ -770,6 +877,8 @@ func after_camera(delta: float) -> void:
 		clear.append(bar.move.get_global_rect())
 	if not bar.saying().is_empty():
 		clear.append((bar.get_node("Column/Hint") as Control).get_global_rect())
+	if not view.indoors():
+		clear.append_array(bar.faces(_camera(), heads()))
 	_offer(open, clear)
 	var tags: Dictionary = data()["tags"]
 	var calling := open and op.phase == "call"
@@ -777,7 +886,8 @@ func after_camera(delta: float) -> void:
 	var fetch := calling and not asking and (not reaches(_middle_tool()) or not in_view(tray))
 	bar.point("trolley", str(tags["trolley" if op.role("scrub") == "tom" else "trolley_other"]) if fetch else "", _camera(),
 		transform * ((places["trolley"] as Vector3) + Vector3(0, 1.05, 0)), clear)
-	var back := open and op.phase in ["act", "search"] and (not at_the_table() or not in_view(WOUND))
+	var back := open and (op.phase in ["act", "search"] and (not at_the_table() or not in_view(WOUND))
+		or op.phase != "call" and _looks_away())
 	bar.point("table", str(tags["table"]) if back else "", _camera(), transform * (WOUND + Vector3(0, 0.12, 0)), clear)
 	var lead := _rig(op.role("lead"))
 	bar.point("ask", str(tags["ask"]) % op.lead_name() if calling and asking else "", _camera(),
@@ -787,6 +897,16 @@ func after_camera(delta: float) -> void:
 		if button.visible:
 			clear.append(button.get_global_rect())
 	_speak(open, clear, delta)
+
+
+## True for somebody who has turned right round from the bed in their own
+## room: there are no walls there to say which way it was.
+func _looks_away() -> bool:
+	if view.drawn:
+		return false
+	var eyes := view.eyes()
+	var way := WOUND - eyes.origin
+	return absf(Vector2(way.x, way.z).angle_to(RoomGuard.facing(eyes))) > TURNED_AWAY
 
 
 ## What was said last, beside whoever said it, for as long as it matters.
@@ -807,6 +927,12 @@ func _speak(open: bool, clear: Array[Rect2], delta: float) -> void:
 		if camera.is_position_behind(chest):
 			var side := camera.global_transform.basis.x.dot(chest - camera.global_position)
 			at = Vector2(screen.size.x if side >= 0.0 else 0.0, screen.size.y * 0.4)
+		elif view.small:
+			# Over their head: beside them it would cover somebody else.
+			var high := bar.bubble_rect().size.y
+			at = camera.unproject_position(rig.face_point() + Vector3(0, 0.3, 0)) - Vector2(0, high / 2.0)
+			if at.y < high / 2.0:
+				at.y = screen.size.y - high / 2.0 - UiKit.px(10)
 		else:
 			at = camera.unproject_position(chest)
 	bar.speak(str(line["name"]), full, int(line["letters"]), at, clear, delta)
@@ -846,8 +972,26 @@ func _tick_hands(delta: float) -> void:
 	var tray: Variant = null
 	if not _fetching.is_empty() and _rank() < Rank.SURGEON:
 		tray = trolley.instrument_point(_fetching)
-	hands.visible = view.placed and view.blend >= 0.6 and not op.finished
+	hands.visible = view.placed and view.blend >= 0.6 and not op.finished and not view.small
+	_show_small_tool(op.in_hand if view.small and work != null else "", work)
 	hands.follow(view.eyes(), view.steps, view.walking, work, tray, delta)
+
+
+## Over a small patient the tool works by itself, as large as the team's own.
+func _show_small_tool(tool: String, tip: Variant) -> void:
+	if tool != _small_held:
+		_small_held = tool
+		if _small_tool != null:
+			_small_tool.queue_free()
+			_small_tool = null
+		if not tool.is_empty():
+			_small_tool = Instruments.make(tool)
+			_small_tool.scale = Vector3.ONE * GlovedHands.HELD_SIZE
+			_small_tool.rotation = Vector3(-0.95, 0.35, 0)
+			add_child(_small_tool)
+	if _small_tool != null and tip != null:
+		var end := Vector3(0, 0, -float(Instruments.TIPS.get(tool, 0.07)))
+		_small_tool.position = (tip as Vector3) - _small_tool.basis * end
 
 
 ## Everybody looks at the work, at whoever comes near, or at whoever talks.
@@ -915,6 +1059,8 @@ func _sense(delta: float) -> void:
 
 ## What the doctor is up to that the team would mention, or "".
 func _doing() -> String:
+	if view.small:
+		return ""
 	var eyes := view.eyes()
 	var here := view.feet()
 	if Vector2(here.x, here.z).length() > FAR_OFF:

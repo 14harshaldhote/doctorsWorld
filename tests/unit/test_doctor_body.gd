@@ -106,7 +106,7 @@ func test_a_body_that_cannot_get_through_is_let_through_in_the_end() -> void:
 
 func test_walks_on_the_ward_go_through_the_body_and_never_get_stuck() -> void:
 	var ward := add_node(Ward.new(_doctor(12))) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	expect(ward.body != null and ward.player.body == ward.body, "the doctor has a body on the ward")
 	var ends: Array[Vector3] = [Vector3(-7.4, 0, -0.9), Vector3(8.4, 0, 1.6), Vector3(0.2, 0, 2.6), Vector3(4.6, 0, 0.3),
 		Vector3(-3.0, 0, 3.0), Vector3(6.9, 0, -1.6)]

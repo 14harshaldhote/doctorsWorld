@@ -25,7 +25,7 @@ func test_day_four_starts_with_handover_at_the_nurses_station() -> void:
 		ward.update(1.0 / 30.0)
 	expect_equal(ward.conversation, "handover")
 	expect_equal(ward.talking_with, "grace")
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	expect_equal(ward._go_place(), "bed1", "Rohit's bed is first")
 	expect(ward.hud.hint_text().contains("Bed 1"), "the hint points to bed 1")
 	var tag := ward.camera.unproject_position(ward._tag_point("bed1"))
@@ -37,7 +37,7 @@ func test_day_four_admits_lakshmi_and_settles_the_beds() -> void:
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
 	var xp := ward.profile.total_xp
-	expect(ward.play_until(func() -> bool: return finished[0], Ward.pick_tones(CAREFUL)), "the day ends")
+	expect(Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones(CAREFUL)), "the day ends")
 	var profile := ward.profile
 	for flag in ["lakshmi_history_done", "lakshmi_history_medicines", "lakshmi_exam_done", "lakshmi_exam_right",
 			"lakshmi_asked", "beds_checked", "rohit_honest", "ward_day4"]:
@@ -55,7 +55,7 @@ func test_day_four_admits_lakshmi_and_settles_the_beds() -> void:
 func _play_day(ward: Ward, tones: Array, bot: AutoPlayer = null) -> bool:
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
-	return ward.play_until(func() -> bool: return finished[0], Ward.pick_tones(tones), bot)
+	return Autoplay.until(ward, func() -> bool: return finished[0], Autoplay.pick_tones(tones), bot)
 
 
 func test_freeing_beds_sends_lakshmi_home_and_she_comes_back() -> void:
@@ -68,20 +68,20 @@ func test_freeing_beds_sends_lakshmi_home_and_she_comes_back() -> void:
 	next.profile.relationships = ward.profile.relationships.duplicate()
 	expect(next.bed("bed1").patient != next.rig_for("rohit"), "Rohit was sent home")
 	expect(not next.present("rohit"))
-	next.play_until(func() -> bool: return next.conversation == "day5_morning")
+	Autoplay.until(next, func() -> bool: return next.conversation == "day5_morning")
 	var said := []
-	next.play_until(func() -> bool:
+	Autoplay.until(next, func() -> bool:
 		if not next.story.runner.history.is_empty():
 			said.append(str(next.story.runner.history[-1][1]))
-		return next.mode == "walk", Ward.pick_tones(CAREFUL))
+		return next.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	expect(" ".join(said).contains("came back at three"), "Lakshmi came back in the night")
 
 
 func test_the_side_room_goes_to_whoever_the_doctor_chooses() -> void:
 	for choice: String in ["Send home", "Compromise", "Side room"]:
 		var ward := _ward(5, ["beds_checked"])
-		ward.skip_to("kunal")
-		ward.play_until(func() -> bool: return ward.beat().get("id", "") == "aarav", Ward.pick_tones([choice] + CAREFUL))
+		Autoplay.skip_to(ward, "kunal")
+		Autoplay.until(ward, func() -> bool: return ward.beat().get("id", "") == "aarav", Autoplay.pick_tones([choice] + CAREFUL))
 		var profile := ward.profile
 		expect(profile.has_flag("kunal_exam_right"), "a sprain, not a fracture")
 		var side := ward.bed("side").patient
@@ -110,8 +110,8 @@ func test_aaravs_battery_is_found_by_reading_the_film_properly() -> void:
 	var careless := _ward(5, ["beds_checked"])
 	var bad := AutoPlayer.new()
 	bad.quality = "bad"
-	careless.skip_to("aarav")
-	careless.play_until(func() -> bool: return careless.mode == "end", Ward.pick_tones(CAREFUL), bad)
+	Autoplay.skip_to(careless, "aarav")
+	Autoplay.until(careless, func() -> bool: return careless.mode == "end", Autoplay.pick_tones(CAREFUL), bad)
 	expect(not careless.profile.has_flag("aarav_battery_found"), "a rushed read calls it a coin")
 	expect(careless.results.size() > 0 and int(careless.results[-1]["score"]) < 40, "and scores badly")
 
@@ -121,10 +121,10 @@ func test_the_night_on_call_and_the_rider() -> void:
 	expect(ward.night, "Day 6 is a night")
 	expect(ward.profile.minutes >= Ward.NIGHT_START, "it starts in the evening")
 	expect(ward.bed("side").patient == ward.rig_for("banerjee"), "Mrs. Banerjee is in the side room")
-	ward.skip_to("rider")
+	Autoplay.skip_to(ward, "rider")
 	expect(ward.profile.minutes >= Ward.NIGHT_LATE, "the rider comes in after two")
 	ward.go_to("trolley")
-	ward.play_until(func() -> bool: return ward.view != null, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.view != null, Autoplay.pick_tones(CAREFUL))
 	var exam := ward.view.task as ExamTask
 	expect(exam != null and exam.has_vitals, "an emergency, with the monitor")
 	expect((ward.view as ExamView).monitor != null, "the monitor is on screen")
@@ -132,7 +132,7 @@ func test_the_night_on_call_and_the_rider() -> void:
 	var before := exam.stability
 	ward.update(1.0)
 	expect(exam.stability < before, "and getting weaker")
-	ward.play_until(func() -> bool: return ward.mode == "end", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "end", Autoplay.pick_tones(CAREFUL))
 	var profile := ward.profile
 	expect(profile.has_flag("rider_exam_right"), "a torn artery")
 	expect(exam.pressure_at >= 0.0 and exam.pressure_at <= ExamTask.QUICK, "pressure went on quickly")
@@ -185,9 +185,9 @@ func test_a_day_with_no_story_falls_back_to_teaching_films() -> void:
 
 func test_examination_buttons_sit_on_the_patient_and_taps_pick_them() -> void:
 	var ward := _ward()
-	ward.skip_to("lakshmi")
+	Autoplay.skip_to(ward, "lakshmi")
 	ward.go_to("trolley")
-	ward.play_until(func() -> bool: return ward.view is ExamView, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.view is ExamView, Autoplay.pick_tones(CAREFUL))
 	var view := ward.view as ExamView
 	expect(view != null, "the examination opens after the history")
 	view.tick(0.1)

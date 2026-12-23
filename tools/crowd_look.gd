@@ -105,8 +105,8 @@ func _process(delta: float) -> bool:
 		"start":
 			if _clock < 0.5:
 				return false
-			_ward.play_until(func() -> bool: return _ward.door_crowd != null and _ward.mode == "walk",
-				Ward.pick_tones(CAREFUL))
+			Autoplay.until(_ward, func() -> bool: return _ward.door_crowd != null and _ward.mode == "walk",
+				Autoplay.pick_tones(CAREFUL))
 			_expect(_ward.door_crowd != null, "the crowd is at the door on the crowd crisis")
 			if _ward.door_crowd == null:
 				return _finish()
@@ -117,8 +117,8 @@ func _process(delta: float) -> bool:
 		"pressing":
 			if _ward.feelings != null and _ward.feelings.card != null:
 				# A colleague's moment first (stage 26): answer it and walk on.
-				_ward.play_until(func() -> bool: return _ward.feelings.card == null and _ward.mode == "walk",
-					Ward.pick_tones(CAREFUL))
+				Autoplay.until(_ward, func() -> bool: return _ward.feelings.card == null and _ward.mode == "walk",
+					Autoplay.pick_tones(CAREFUL))
 				_clock = 0.0
 				return false
 			if _clock > 2.0:
@@ -131,15 +131,15 @@ func _process(delta: float) -> bool:
 				_expect(moved >= 5, "they jostle (%d moved)" % moved)
 				# The family shouting across the ward as the doctor gets there:
 				# the camera finds them at the door.
-				_ward.play_until(func() -> bool: return _ward.is_talking() and _ward._camera_speaker.begins_with("relative_"),
-					Ward.pick_tones(CAREFUL))
+				Autoplay.until(_ward, func() -> bool: return _ward.is_talking() and _ward._camera_speaker.begins_with("relative_"),
+					Autoplay.pick_tones(CAREFUL))
 				_phase = "shouting"
 				_clock = 0.0
 		"shouting":
 			if _clock > 1.2:
 				_shot("01_family_shouting_at_the_door")
 				_expect(_crowd_seen() >= 5, "the crowd is on screen while the family shouts (%d of 7)" % _crowd_seen())
-				_ward.play_until(func() -> bool: return _ward.view is CrisisView, Ward.pick_tones(CAREFUL))
+				Autoplay.until(_ward, func() -> bool: return _ward.view is CrisisView, Autoplay.pick_tones(CAREFUL))
 				_task = _ward.view.task as CrisisTask
 				_phase = "card"
 				_clock = 0.0
@@ -188,8 +188,8 @@ func _process(delta: float) -> bool:
 				_phase = "after"
 				_clock = 0.0
 		"after":
-			_ward.play_until(func() -> bool: return _ward.mode == "walk" and _ward.door_crowd.push.leaving,
-				Ward.pick_tones(CAREFUL))
+			Autoplay.until(_ward, func() -> bool: return _ward.mode == "walk" and _ward.door_crowd.push.leaving,
+				Autoplay.pick_tones(CAREFUL))
 			_phase = "leaving"
 			_clock = 0.0
 		"leaving":

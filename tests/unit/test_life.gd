@@ -44,7 +44,7 @@ func _frames(evening: Evening, seconds: float) -> void:
 
 
 func _back_to_menu(evening: Evening) -> bool:
-	return evening.play_until(func() -> bool: return evening.phase == "menu" or evening.is_done(), 0, 0.8, 400.0)
+	return Autoplay.until(evening, func() -> bool: return evening.phase == "menu" or evening.is_done(), 0, 0.8, 400.0)
 
 
 # --- The rules ---------------------------------------------------------------------
@@ -352,7 +352,7 @@ func test_a_whole_game_of_carrom_plays_out_the_same_way_twice() -> void:
 		var said := []
 		game.finished.connect(func(result: String) -> void: said.append(result))
 		for frame in 4000:
-			game.auto_step(0.8)
+			Autoplay.game_step(game, 0.8)
 			game.tick(STEP)
 			if not said.is_empty():
 				break
@@ -387,7 +387,7 @@ func test_antakshari_offers_one_right_song_and_ties_go_to_the_nurses() -> void:
 		if not who.is_empty():
 			sang.append(who))
 	for frame in 6000:
-		game.auto_step(1.0)
+		Autoplay.game_step(game, 1.0)
 		game.tick(STEP)
 		if not said.is_empty():
 			break
@@ -411,7 +411,7 @@ func test_antakshari_brings_back_the_songs_heard_longest_ago_last() -> void:
 	expect_equal(first.singers["doctors"], "zoya", "Zoya sings for the doctors on Antakshari night")
 	expect_equal(first.singers["nurses"], "priya", "Priya for the nurses")
 	for frame in 6000:
-		first.auto_step(1.0)
+		Autoplay.game_step(first, 1.0)
 		first.tick(STEP)
 		if first.is_over():
 			break
@@ -420,7 +420,7 @@ func test_antakshari_brings_back_the_songs_heard_longest_ago_last() -> void:
 	profile.note_heard("songs", first.sung)
 	var again := add_node(AntakshariGame.new("priya", 7, data, ["zoya", "priya"], profile.heard_list("songs"))) as AntakshariGame
 	for frame in 6000:
-		again.auto_step(1.0)
+		Autoplay.game_step(again, 1.0)
 		again.tick(STEP)
 		if again.is_over():
 			break
@@ -435,7 +435,7 @@ func test_the_dance_off_rewards_the_beat_and_not_drumming() -> void:
 	var said := []
 	game.finished.connect(func(result: String) -> void: said.append(result))
 	for frame in 2000:
-		game.auto_step(1.0)
+		Autoplay.game_step(game, 1.0)
 		game.tick(STEP)
 		if not said.is_empty():
 			break
@@ -464,7 +464,7 @@ func test_a_speech_is_judged_by_its_lines() -> void:
 	for id: String in speeches:
 		var best := add_node(SpeechGame.new(speeches[id], Life.rule("verdicts", {}))) as SpeechGame
 		for frame in 2000:
-			best.auto_step(1.0)
+			Autoplay.game_step(best, 1.0)
 			best.tick(STEP)
 			if best.is_over():
 				break
@@ -527,7 +527,7 @@ func test_an_ordinary_evening_chai_the_radio_home_a_call_food_and_bed() -> void:
 	expect(_back_to_menu(evening), "an hour with the books")
 	expect_equal(profile.total_xp, xp + 15, "a little XP")
 	evening.choose("bed")
-	expect(evening.play_until(func() -> bool: return evening.is_done()), "lights out")
+	expect(Autoplay.until(evening, func() -> bool: return evening.is_done()), "lights out")
 	expect_equal(evening.bedtime, 19 * 60 + 40 + 5 + 12 + 30 + 20 + 60, "at the time on the clock")
 	expect_equal(profile.count(Life.BED_DAY), 6, "sleep counts for the next morning")
 	expect_equal(profile.count(Life.ATE), 1, "fed")
@@ -615,7 +615,7 @@ func _covering_the_menu(evening: Evening) -> Array:
 func test_bed_at_once_skips_everything_but_the_walk() -> void:
 	var evening := _evening(5)
 	evening.choose("bed")
-	expect(evening.play_until(func() -> bool: return evening.is_done()), "straight to bed")
+	expect(Autoplay.until(evening, func() -> bool: return evening.is_done()), "straight to bed")
 	expect_equal(evening.bedtime, 19 * 60 + 12, "after the walk home")
 	expect_equal(evening.profile.count(Life.ATE), 0, "hungry")
 	expect_equal(evening.profile.count(Life.CALLED), 0, "no call")
@@ -628,10 +628,10 @@ func test_a_party_with_its_game_the_pager_and_a_choice() -> void:
 	evening.choose("party")
 	expect_equal(evening.where, "terrace", "on the terrace")
 	expect(evening.current_set.actors.has("grace") and evening.current_set.actors.has("iyer"), "with Ward 4")
-	expect(evening.play_until(func() -> bool: return evening.game != null), "a game of antakshari")
+	expect(Autoplay.until(evening, func() -> bool: return evening.game != null), "a game of antakshari")
 	expect(evening.game is AntakshariGame, "it's antakshari")
-	expect(evening.play_until(func() -> bool: return evening.pager != null), "then the pager goes")
-	expect(evening.play_until(func() -> bool: return evening.is_done(), 0), "the doctor goes (the first reply)")
+	expect(Autoplay.until(evening, func() -> bool: return evening.pager != null), "then the pager goes")
+	expect(Autoplay.until(evening, func() -> bool: return evening.is_done(), 0), "the doctor goes (the first reply)")
 	var profile := evening.profile
 	expect(profile.has_flag("pt_diwali_left"), "and leaves for the page")
 	expect_equal(evening.bedtime, int(Life.party("diwali")["left_bed"]), "bed after casualty")
@@ -645,7 +645,7 @@ func test_skipping_a_party_and_varun_walks_in_late() -> void:
 	expect(_back_to_menu(skip), "home instead")
 	expect(skip.panel.row_ids()[0] == "party", "the party's still on offer from the hostel")
 	skip.choose("bed")
-	expect(skip.play_until(func() -> bool: return skip.is_done()), "bed")
+	expect(Autoplay.until(skip, func() -> bool: return skip.is_done()), "bed")
 	expect_equal(skip.profile.count(Life.PARTY + "hostel_night"), -7, "skipped")
 	var doctor := _profile(24)
 	var evening := _evening(23, doctor)
@@ -653,10 +653,10 @@ func test_skipping_a_party_and_varun_walks_in_late() -> void:
 	evening.choose("party")
 	var varun: AvatarRig = evening.current_set.actors.get("varun")
 	expect(varun != null and not varun.visible, "Varun isn't there yet")
-	expect(evening.play_until(func() -> bool: return evening.game != null), "the speech")
+	expect(Autoplay.until(evening, func() -> bool: return evening.game != null), "the speech")
 	expect(evening.game is SpeechGame, "is a speech")
-	expect(evening.play_until(func() -> bool: return varun.visible), "then Varun walks in")
-	expect(evening.play_until(func() -> bool: return evening.is_done()), "with flowers, and the night ends")
+	expect(Autoplay.until(evening, func() -> bool: return varun.visible), "then Varun walks in")
+	expect(Autoplay.until(evening, func() -> bool: return evening.is_done()), "with flowers, and the night ends")
 	expect(doctor.has_flag("pt_rao_great") or doctor.has_flag("pt_rao_ok") or doctor.has_flag("pt_rao_flop"),
 		"the speech is remembered")
 
@@ -681,7 +681,7 @@ func test_main_has_the_evening_between_a_ward_day_and_the_next() -> void:
 	evening = main.screen as Evening
 	expect_equal(evening.minutes, 19 * 60 + 5, "at the same time")
 	evening.choose("bed")
-	evening.play_until(func() -> bool: return main.screen != evening, 0, 0.7, 30.0)
+	Autoplay.until(evening, func() -> bool: return main.screen != evening, 0, 0.7, 30.0)
 	expect(not (main.screen is Evening), "bed, then the next day (or its drill)")
 	expect_equal(main.profile.count(Life.DONE), 5, "the evening is saved as had")
 	main.show_hospital()
@@ -703,7 +703,7 @@ func test_mum_walks_onto_the_ward_and_grace_has_a_word() -> void:
 	profile.day = 10
 	expect(Life.mum_due(profile), "no call since Day 4")
 	var ward := add_node(Ward.new(profile)) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk" and ward.place == "ward", Ward.pick_tones(["Ready"]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(["Ready"]))
 	ward.feelings.start_mum()
 	var mum := ward.rig_for("mum")
 	expect(mum != null and mum.visible, "Mum comes in")
@@ -711,7 +711,7 @@ func test_mum_walks_onto_the_ward_and_grace_has_a_word() -> void:
 	for frame in int((WardFeelings.SIDE_TIMEOUT + 1.0) / STEP):
 		ward.update(STEP)
 	expect(ward.story.is_playing(), "she talks")
-	ward.play_until(func() -> bool: return not ward.story.is_playing(), Ward.pick_tones(["Hug"]))
+	Autoplay.until(ward, func() -> bool: return not ward.story.is_playing(), Autoplay.pick_tones(["Hug"]))
 	expect(profile.has_flag("lf_mum_hugged"), "a hug")
 	expect_equal(profile.count(Life.MUM), 10, "Mum's been")
 	expect(not Life.mum_due(profile), "so she isn't due again")

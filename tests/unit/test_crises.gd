@@ -534,7 +534,7 @@ func _ward(day: int, rank: int, flags: Array = []) -> Ward:
 func _play_ward(ward: Ward) -> bool:
 	var finished := [false]
 	ward.day_finished.connect(func() -> void: finished[0] = true)
-	return ward.play_until(func() -> bool: return finished[0], Callable(), AutoPlayer.new(), 1500.0)
+	return Autoplay.until(ward, func() -> bool: return finished[0], Callable(), AutoPlayer.new(), 1500.0)
 
 
 func test_a_story_day_puts_its_crisis_before_the_last_beat_and_plays_to_the_end() -> void:
@@ -549,7 +549,7 @@ func test_a_story_day_puts_its_crisis_before_the_last_beat_and_plays_to_the_end(
 	var until := func() -> bool:
 		heard[0] = heard[0] or (ward.conversation == "crisis_ramesh_arrive" and ward.story.is_playing())
 		return finished[0]
-	expect(ward.play_until(until, Callable(), AutoPlayer.new(), 1500.0), "Day 10 plays to the end")
+	expect(Autoplay.until(ward, until, Callable(), AutoPlayer.new(), 1500.0), "Day 10 plays to the end")
 	expect(ward.profile.has_flag("crisis_ramesh_done"), "the Ramesh Kumars were sorted out")
 	expect(heard[0], "Grace's talk before the crisis was heard")
 	expect(ward.profile.has_flag("crisis_ramesh_right"), "the bot got it right")
@@ -568,7 +568,7 @@ func test_the_power_cut_happens_in_theatre_and_everyone_changes_back_after() -> 
 				places.append(ward.place)
 			gowned[0] = gowned[0] or ward.player.outfit == "theatre"
 		return finished[0]
-	expect(ward.play_until(until, Callable(), AutoPlayer.new(), 1500.0), "Day 20 plays to the end")
+	expect(Autoplay.until(ward, until, Callable(), AutoPlayer.new(), 1500.0), "Day 20 plays to the end")
 	expect_equal(places, ["theatre"], "the lights go out in theatre")
 	expect(gowned[0], "gowned in theatre")
 	expect(ward.player.outfit != "theatre", "back in ward clothes")

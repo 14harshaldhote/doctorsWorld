@@ -22,6 +22,9 @@ const BED := Rect2(-1.06, -0.36, 2.16, 0.72)
 ## Relatives sit down on something real of the player's this near the bed,
 ## and get up again when the player comes this close to it.
 const SEAT_WITHIN := 2.8
+## Nobody dangles their legs: a real seat is lower than this for people who
+## are smaller than life there (InsideView.life).
+const SEAT_HIGH := 0.68
 const SEAT_IS_YOURS := 0.75
 const SEAT_REST := 12.0
 const WALKS := 0.85
@@ -101,6 +104,13 @@ func _set_up(wishes: Array) -> void:
 	keeper = RoomKeeper.new(view, bar, screen, bar.ways)
 	keeper.place = "bedside"
 	add_child(keeper)
+	view.arrived.connect(_on_arrived)
+
+
+## Their own room is there. The ward falls away round the bed.
+func _on_arrived() -> void:
+	Crossing.begin(self, Crossing.IN, Crossing.share_of(ward.camera, to_global(Vector3(0, 0.9, 0))))
+	Sfx.play(screen, "cloth", -4.0)
 
 
 ## Lays what is drawn over the bedside where it belongs on the ward's screen.
@@ -143,6 +153,14 @@ func _part(joint: String, usual: Vector3) -> Vector3:
 
 func face_point() -> Vector3:
 	return _part("Head", FACE) + Vector3(-0.06, 0.06, 0)
+
+
+## Everybody's faces, where they are in the world.
+func heads() -> Array[Vector3]:
+	var out: Array[Vector3] = [to_global(face_point())]
+	if relative != null and relative.visible:
+		out.append(relative.face_point())
+	return out
 
 
 func chest_point() -> Vector3:
@@ -205,7 +223,7 @@ func _get_up() -> void:
 ## The nearest real seat, in the bed's own places: [where, the way they
 ## face], or nothing.
 func _seat_near() -> Array:
-	if view.drawn or not view.placed or view.raised > 0.2:
+	if view.drawn or view.small or not view.placed:
 		return []
 	var plan := view.floor_plan()
 	var back := plan.affine_inverse()
@@ -217,8 +235,11 @@ func _seat_near() -> Array:
 		var on := back * Vector2(there.x, there.z)
 		if taken.any(func(rect: Rect2) -> bool: return rect.has_point(on)) or _too_near(on):
 			continue
-		var way := back.basis_xform(seat[1])
-		return [Vector3(on.x, there.y - view.anchor.y + view.raised, on.y), Vector3(way.x, 0, way.y)]
+		var high := (there.y - view.anchor.y) * view.smaller()
+		if high > SEAT_HIGH:
+			continue
+		var way := back.basis_xform(seat[1]).normalized()
+		return [Vector3(on.x, high, on.y), Vector3(way.x, 0, way.y)]
 	return []
 
 
@@ -376,6 +397,15 @@ func _draw_line(open: bool, camera: Camera3D, clear: Array[Rect2], delta: float)
 		at.x = screen.size.x if camera.global_basis.x.dot(place - camera.global_position) >= 0.0 else 0.0
 	else:
 		at = camera.unproject_position(place) + Vector2(0, UiKit.px(76))
+		if view.small and rig != null:
+			# Small on a desk everybody stands close together: over their own
+			# head it hides nobody else.
+			var top := to_global(face_point()) if rig == body() else rig.face_point()
+			var high := bar.bubble_rect().size.y
+			at = camera.unproject_position(top + Vector3(0, 0.34, 0)) - Vector2(0, high / 2.0)
+			if at.y < high / 2.0:
+				# No room over it: down where the blanket is.
+				at.y = screen.size.y - high / 2.0 - UiKit.px(10)
 	bar.speak(str(_line["who"]), str(_line["text"]), int(_line["letters"]), at, clear, delta)
 
 
@@ -421,6 +451,11 @@ func showing() -> bool:
 func input(event: InputEvent) -> bool:
 	if not _shown:
 		return false
+	if view.finger(event):
+		# Two fingers hold the bed: the first one was no tap.
+		_pressed = false
+		_press_at = Vector2.INF
+		return true
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
 		if button.pressed:

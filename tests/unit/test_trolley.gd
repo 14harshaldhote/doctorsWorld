@@ -371,7 +371,7 @@ func _until(ward: Ward, done: Callable, seconds: float = 30.0) -> bool:
 
 func test_a_trolley_run_from_casualty_and_back() -> void:
 	var ward := _ward()
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward._walk_to_door()
 	_until(ward, func() -> bool: return ward.place == "casualty")
 	ward.shift.collapse_at = -1

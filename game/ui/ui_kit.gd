@@ -300,6 +300,8 @@ static func primary_button(text: String, height: float = 48, size: float = 18) -
 	pressed.bg_color = AMBER.darkened(0.08)
 	pressed.border_width_bottom = int(px(1))
 	_style_button(made, normal, pressed, AMBER_TEXT, size, heading_font())
+	# A decision is felt firmer than a touch.
+	made.pressed.connect(Feel.play.bind("confirm", 0.8))
 	return made
 
 

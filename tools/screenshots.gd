@@ -133,7 +133,7 @@ func _lab_shots() -> void:
 ## Day 3, Rohit's operation: the ward, consent with his mother, the team in
 ## Theatre 2, each part of the operation, the score card and the talk after.
 func _theatre_shots() -> void:
-	var careful := Theatre.pick_tones(["Ask Rohit", "Allergies", "Ask about the exam", "Explain", "Be straight",
+	var careful := Autoplay.pick_tones(["Ask Rohit", "Allergies", "Ask about the exam", "Explain", "Be straight",
 		"Hold firm", "Honest", "Polite", "Plain"])
 	await _day_shot("23-ward", func(t: Theatre) -> bool:
 		return t.mode == "walk" and t.stage == "consent", careful)
@@ -163,7 +163,7 @@ func _theatre_shots() -> void:
 ## Days 4 to 8 on the surgical ward: the round, examining, the X-ray, the
 ## bed politics, the night on call, the family meeting and the review.
 func _ward_shots() -> void:
-	var careful := Ward.pick_tones(["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "Calm", "Compromise",
+	var careful := Autoplay.pick_tones(["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "Calm", "Compromise",
 		"To Aarav", "Gentle", "Careful", "Stay", "Patient first", "Answer", "Light", "Ask him", "The facts", "Grateful"])
 	var past := ["beds_checked", "banerjee_room", "rider_treated", "rider_named", "pooja_answered", "joseph_asked",
 		"lakshmi_exam_right", "aarav_battery_found", "rohit_honest", "banerjee_sat"]
@@ -228,7 +228,7 @@ func _ward_shots() -> void:
 	GameSettings.current.colour_safe = false
 
 	# Stage 7: the Junior Resident's week, eight months later.
-	var junior := Ward.pick_tones(["Ready", "Calm", "Honest", "Careful", "Plain", "Explain", "Question", "Patient first",
+	var junior := Autoplay.pick_tones(["Ready", "Calm", "Honest", "Careful", "Plain", "Explain", "Question", "Patient first",
 		"Help", "Grateful", "Thorough"])
 	var year := ["bansal_exam_right", "bansal_sethi_told", "farida_history_medicines", "farida_history_allergy",
 		"farida_reassured", "op_deepa_won", "op_farida_won"]
@@ -265,7 +265,7 @@ func _ward_shots() -> void:
 		return w.mode == "end" and w.overlay.fade_amount() > 0.9, junior)
 
 	# Stage 8: the Senior Resident's week, a year later.
-	var senior := Ward.pick_tones(["Open door", "Patient first", "Honest", "Explain", "Plain", "Check", "Own it", "Report",
+	var senior := Autoplay.pick_tones(["Open door", "Patient first", "Honest", "Explain", "Plain", "Check", "Own it", "Report",
 		"Night doctor", "Together", "Call senior", "Ask", "Theatre", "Zoya holds", "Thank", "Truth", "Credit", "Speak up",
 		"Grateful", "Her call"])
 	var gomes := ["zoya_ask", "gomes_history_done", "gomes_history_medicines", "gomes_history_allergy", "gomes_faced",
@@ -306,7 +306,7 @@ func _ward_shots() -> void:
 		return w.mode == "end" and w.overlay.fade_amount() > 0.9, senior)
 
 	# Stage 9: the Surgeon's first months, three months later.
-	var surgeon := Ward.pick_tones(["Fresh hands", "Start now", "Patient first", "Plain", "Truth now", "Together", "Truth",
+	var surgeon := Autoplay.pick_tones(["Fresh hands", "Start now", "Patient first", "Plain", "Truth now", "Together", "Truth",
 		"Listen", "Promise", "Explain", "Fair fight", "Call in", "Own it", "Credit Priya", "Ready", "Count rule", "Talk"])
 	var kurup := ["team_neha", "team_bose", "kurup_history_done", "kurup_history_lungs", "kurup_history_surgery",
 		"kurup_history_allergy", "kurup_consent_plain"]
@@ -352,7 +352,7 @@ func _ward_shots() -> void:
 		return w.mode == "end" and w.overlay.fade_amount() > 0.9, surgeon)
 
 	# Stage 10: Head of Department, six months later, and the last day.
-	var head := Ward.pick_tones(["Support", "Ask", "Explain", "Together", "Promise", "Refuse", "Tea", "Truth", "Credit Grace",
+	var head := Autoplay.pick_tones(["Support", "Ask", "Explain", "Together", "Promise", "Refuse", "Tea", "Truth", "Credit Grace",
 		"Own it", "Patients", "Sethi", "Families", "Everything"])
 	await _ward_shot("98-six-months", 24, [], "", func(w: Ward) -> bool:
 		return w._day_card_in > 0.0 and w._day_card_in < 2.0, head)
@@ -402,7 +402,7 @@ func _ward_shots() -> void:
 		return w.mode == "end" and w.overlay.fade_amount() > 0.9, head)
 
 	# Stage 11: the Chief's days, for ever.
-	var chief := Ward.pick_tones(["Warm", "Patient", "Kind", "Calm", "Listen", "Gentle", "Sorry", "Promote", "Everything",
+	var chief := Autoplay.pick_tones(["Warm", "Patient", "Kind", "Calm", "Listen", "Gentle", "Sorry", "Promote", "Everything",
 		"Town", "Staff"])
 	var chair := last + ["hos_iyer", "lesson_ask", "strike_backed", "sinha_together"]
 	var hooked := func(w: Ward) -> bool:
@@ -508,7 +508,7 @@ func _ward_shots() -> void:
 				break
 			drilled.update(1.0 / 30.0)
 		drilled.drill_card.start_button.pressed.emit()
-		drilled.play_task()
+		Autoplay.play_task(drilled)
 		for frame in 90:
 			drilled.view._type_coach(1.0 / 30.0)
 		drilled.settle_camera()
@@ -519,7 +519,7 @@ func _ward_shots() -> void:
 	# Stage 15: XP for a new day, and a history drill with a practice patient.
 	var returning := Ward.new(sample_profile_on_ward(5, ["beds_checked"]))
 	await _shot("144-welcome-back", returning, func() -> void:
-		returning.play_until(func() -> bool: return returning.mode == "walk", careful, AutoPlayer.new())
+		Autoplay.until(returning, func() -> bool: return returning.mode == "walk", careful, AutoPlayer.new())
 		returning.add_child(WelcomeCard.new({"xp": 25, "streak": 4, "next": 30}))
 		returning.set_process(false))
 	var asking := SkillsLab.new(_drill_profile(6), Drills.before_day(6))
@@ -529,7 +529,7 @@ func _ward_shots() -> void:
 				break
 			asking.update(1.0 / 30.0)
 		asking.drill_card.start_button.pressed.emit()
-		asking.play_task(func() -> bool: return (asking.view.task as HistoryTask).asked.size() >= 2)
+		Autoplay.play_task(asking, func() -> bool: return (asking.view.task as HistoryTask).asked.size() >= 2)
 		for frame in 90:
 			asking.view._type_coach(1.0 / 30.0)
 		asking.settle_camera()
@@ -581,7 +581,7 @@ func _career_shots(careful: Callable) -> void:
 	racing.set_count("casualty_seen", 17)
 	var on_map := Ward.new(racing)
 	await _shot("146-career-map", on_map, func() -> void:
-		on_map.play_until(func() -> bool: return on_map.mode == "walk", careful, AutoPlayer.new())
+		Autoplay.until(on_map, func() -> bool: return on_map.mode == "walk", careful, AutoPlayer.new())
 		on_map.settle_camera()
 		on_map.hud.open_career()
 		on_map.set_process(false))
@@ -671,7 +671,7 @@ func _daily_shots() -> void:
 		var model := Ward.new(sample_profile_on_ward(12, ["beds_checked"]))
 		await _shot(name_of, model, func() -> void:
 			model.set_process(false)
-			model.play_until(func() -> bool: return model.mode == "walk", Ward.pick_tones(["Calm"]))
+			Autoplay.until(model, func() -> bool: return model.mode == "walk", Autoplay.pick_tones(["Calm"]))
 			model.tabletop.toggle()
 			if with_phone:
 				phone.hold_at(Vector3(0.0, 0.5, 0.7), Vector3.ZERO)
@@ -729,8 +729,7 @@ func _inside_shots() -> void:
 					phone.take(false)
 					theatre.update(0.05)
 				inside.view.put_down()
-				var turned := Basis(Vector3.UP, inside.view.facing)
-				phone.hold_at(inside.view.anchor + turned * Vector3(1.4, 1.6, 2.0), inside.view.anchor + turned * Vector3(0.1, 0.7, 0), true)
+				phone.hold_at(inside.view.in_room(Vector3(1.4, 1.6, 2.0)), inside.view.in_room(Vector3(0.1, 0.7, 0)), true)
 				for frame in 10:
 					theatre.update(0.05)
 			await process_frame
@@ -776,8 +775,7 @@ func _bedside_shots() -> void:
 				ward.update(1.0 / 30.0)
 			if name_of != "162i-at-the-bedside":
 				inside.view.put_down()
-				var turned := Basis(Vector3.UP, inside.view.facing)
-				phone.hold_at(inside.view.anchor + turned * Vector3(0.6, 1.6, 1.6), inside.view.anchor + turned * Vector3(-0.2, 0.75, 0), true)
+				phone.hold_at(inside.view.in_room(Vector3(0.6, 1.6, 1.6)), inside.view.in_room(Vector3(-0.2, 0.75, 0)), true)
 			for frame in 150:
 				ward.update(1.0 / 30.0)
 			if name_of == "162k-cpr-on-your-floor":
@@ -788,7 +786,7 @@ func _bedside_shots() -> void:
 					phone.take(false)
 					ward.update(1.0 / 30.0)
 				var turned := Basis(Vector3.UP, inside.view.facing)
-				var chest := inside.view.anchor + turned * (inside.global_transform.affine_inverse() * ward.cpr_spot.global_position)
+				var chest := inside.view.in_room(inside.global_transform.affine_inverse() * ward.cpr_spot.global_position)
 				phone.hold_at(chest + turned * Vector3(0, 0.95, 0.62), chest + turned * Vector3(-0.12, 0, 0), true)
 				for frame in 60:
 					ward.update(1.0 / 30.0)
@@ -821,7 +819,7 @@ func _round_shots() -> void:
 		var ward := Ward.new(sample_profile_on_ward(day, ["beds_checked", "casualty_intro", "rider_treated"]))
 		await _shot(name_of, ward, func() -> void:
 			ward.set_process(false)
-			ward.skip_to({4: "lakshmi", 5: "saroja", 7: "joseph"}[day])
+			Autoplay.skip_to(ward, {4: "lakshmi", 5: "saroja", 7: "joseph"}[day])
 			for frame in 10:
 				ward.update(1.0 / 30.0)
 			if ward.mode == "walk":
@@ -883,8 +881,7 @@ func _round_shots() -> void:
 
 static func _hold_by_the_bed(ward: Ward, phone: FakeTableLink, at: Vector3, look: Vector3) -> void:
 	var view := ward.rounds.view
-	var turned := Basis(Vector3.UP, view.facing)
-	phone.hold_at(view.anchor + turned * at, view.anchor + turned * look, true)
+	phone.hold_at(view.in_room(at), view.in_room(look), true)
 
 
 ## The cold open before convocation, the head-injury case in play, the
@@ -931,7 +928,7 @@ func _hook_shots() -> void:
 
 
 func _share_shots() -> void:
-	var senior := Ward.pick_tones(["Open door", "Patient first", "Honest"])
+	var senior := Autoplay.pick_tones(["Open door", "Patient first", "Honest"])
 	await _ward_shot("167-zoya-intro", 14, [], "", func(w: Ward) -> bool:
 		return w.conversation == "handover14" and w.talk_ui.line_text().contains("Lowkey") and not w.talk_ui.is_typing(),
 		senior)
@@ -965,7 +962,7 @@ func _casualty_ward(day: int) -> Ward:
 
 
 static func _into_casualty(ward: Ward) -> void:
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 	# Nobody collapses in these shots: each is of its own scene (the code blue
 	# has its own look tool, tools/code_blue_look.gd).
 	ward.shift.collapse_at = -1
@@ -1045,7 +1042,7 @@ func _casualty_shots() -> void:
 	_check_card(result, "172-casualty-result")
 	var door := _casualty_ward(12)
 	await _shot("173-casualty-door", door, func() -> void:
-		door.play_until(func() -> bool: return door.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(door, func() -> bool: return door.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		door.profile.minutes += 90
 		door._catch_up()
 		door._toasts.clear()
@@ -1062,7 +1059,7 @@ func _casualty_shots() -> void:
 		_see_one(ending, "gastro", true)
 		ending._on_panel("done", "")
 		ending.leave_casualty()
-		if not ending.play_until(func() -> bool: return ending.mode == "end", Ward.pick_tones(["Patient first", "Honest", "Calm"]),
+		if not Autoplay.until(ending, func() -> bool: return ending.mode == "end", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]),
 				AutoPlayer.new()):
 			push_error("The day never ended")
 		ending.overlay.tick(1.0)
@@ -1075,7 +1072,7 @@ func _phone_shot(shot_name: String, day: int, minutes: int, flags: Array, show: 
 	var ward := Ward.new(sample_profile_on_ward(day, ["beds_checked", "casualty_intro"] + flags))
 	ward.profile.set_count("hospital_seed", 2026)
 	await _shot(shot_name, ward, func() -> void:
-		ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		ward.profile.minutes = maxi(ward.profile.minutes, minutes)
 		ward._catch_up()
 		ward._toasts.clear()
@@ -1132,7 +1129,7 @@ func _phone_shots() -> void:
 	# A message arriving while the doctor walks: the banner and the badge.
 	var banner := Ward.new(sample_profile_on_ward(12, ["beds_checked", "casualty_intro", "mehra_complaint"]))
 	await _shot("182-phone-banner", banner, func() -> void:
-		banner.play_until(func() -> bool: return banner.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(banner, func() -> bool: return banner.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		banner._toasts.clear()
 		banner.hud._process(1.0)
 		banner.profile.minutes = maxi(banner.profile.minutes, 9 * 60 + 12)
@@ -1267,7 +1264,7 @@ func _mistake_shots() -> void:
 	# The wall by the desk, a few weeks in.
 	var wall := _casualty_ward(16)
 	await _shot("190-the-wall", wall, func() -> void:
-		wall.play_until(func() -> bool: return wall.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(wall, func() -> bool: return wall.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		wall._toasts.clear()
 		var saroja: Dictionary = Ward.STORY_DEATH.duplicate()
 		saroja["day"] = 5
@@ -1337,11 +1334,11 @@ func _feelings_shots() -> void:
 	var asks := Ward.new(sample_profile_on_ward(10, ["beds_checked", "casualty_intro"]))
 	asks.profile.set_count("hospital_seed", 2026)
 	await _shot("196-colleague-asks", asks, func() -> void:
-		asks.play_until(func() -> bool: return asks.mode == "walk" and asks.place == "ward",
-			Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(asks, func() -> bool: return asks.mode == "walk" and asks.place == "ward",
+			Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		asks._toasts.clear()
 		asks.feelings.start_side("priya_course")
-		if not asks.play_until(func() -> bool: return asks.talk_ui.is_choosing(), Callable(), null, 30.0):
+		if not Autoplay.until(asks, func() -> bool: return asks.talk_ui.is_choosing(), Callable(), null, 30.0):
 			push_error("196-colleague-asks: Priya never asked")
 		asks.settle_camera()
 		asks.set_process(false))
@@ -1349,8 +1346,8 @@ func _feelings_shots() -> void:
 	var lunch := Ward.new(sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
 	lunch.profile.set_count("hospital_seed", 2026)
 	await _shot("197-song-lyrics", lunch, func() -> void:
-		lunch.play_until(func() -> bool: return lunch.mode == "walk" and lunch.place == "ward",
-			Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(lunch, func() -> bool: return lunch.mode == "walk" and lunch.place == "ward",
+			Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		lunch.profile.minutes = 13 * 60
 		lunch._catch_up()
 		lunch._toasts.clear()
@@ -1401,7 +1398,7 @@ static func _evening_after(finished: int, flags: Array = []) -> Evening:
 ## Plays an evening on (games played well) until a condition holds, the
 ## line on screen typed out in full.
 static func _evening_until(evening: Evening, shot_name: String, condition: Callable, reply: int = 0) -> void:
-	if not evening.play_until(condition, reply, 0.8, 400.0):
+	if not Autoplay.until(evening, condition, reply, 0.8, 400.0):
 		push_error("%s: the evening never got there" % shot_name)
 	if evening.ui.is_typing():
 		evening.ui.finish_typing()
@@ -1490,7 +1487,7 @@ func _life_shots() -> void:
 		for frame in 900:
 			if board.strikes >= 2 and board.state == "aim" and board.my_turn():
 				break
-			board.auto_step(0.8)
+			Autoplay.game_step(board, 0.8)
 			board.tick(1.0 / 30.0)
 		carrom.set_process(false))
 	# Sister Grace's birthday: a toast, a line at a time.
@@ -1505,7 +1502,7 @@ func _life_shots() -> void:
 		_evening_until(dance, "211-game-dance", func() -> bool: return dance.game is DanceGame)
 		var floor_game := dance.game as DanceGame
 		for frame in 360:
-			floor_game.auto_step(0.85)
+			Autoplay.game_step(floor_game, 0.85)
 			dance.update(1.0 / 30.0)
 		dance.set_process(false))
 	# Dr. Rao's farewell, and Varun walks in with flowers.
@@ -1526,15 +1523,15 @@ func _life_shots() -> void:
 	mum.profile.set_count("hospital_seed", 2026)
 	Life.go_to_bed(mum.profile, 4, 22 * 60, true)
 	await _shot("213-mum-on-ward", mum, func() -> void:
-		mum.play_until(func() -> bool: return mum.mode == "walk" and mum.place == "ward",
-			Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(mum, func() -> bool: return mum.mode == "walk" and mum.place == "ward",
+			Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		mum._toasts.clear()
 		mum.feelings.start_mum()
 		for frame in int((WardFeelings.SIDE_TIMEOUT + 1.0) * 30.0):
 			mum.update(1.0 / 30.0)
 			if mum.story.is_playing() and mum.talk_ui.line_text().length() > 0:
 				break
-		mum.play_until(func() -> bool: return mum.talk_ui.is_choosing(), Callable(), null, 30.0)
+		Autoplay.until(mum, func() -> bool: return mum.talk_ui.is_choosing(), Callable(), null, 30.0)
 		Speech.stop()
 		mum.settle_camera()
 		mum.set_process(false))
@@ -1543,8 +1540,8 @@ func _life_shots() -> void:
 	tired.profile.set_count("hospital_seed", 2026)
 	Life.go_to_bed(tired.profile, 11, 25 * 60 + 40, false)
 	await _shot("214-morning-tired", tired, func() -> void:
-		tired.play_until(func() -> bool: return tired.mode == "walk" and tired.place == "ward",
-			Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+		Autoplay.until(tired, func() -> bool: return tired.mode == "walk" and tired.place == "ward",
+			Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 		for frame in 60:
 			tired.update(1.0 / 30.0)
 		tired.settle_camera()
@@ -1620,8 +1617,8 @@ func _ward_shot(shot_name: String, day: int, flags: Array, from_beat: String, mo
 	var ward := Ward.new(sample_profile_on_ward(day, flags))
 	await _shot(shot_name, ward, func() -> void:
 		if not from_beat.is_empty():
-			ward.skip_to(from_beat)
-		if not ward.play_until(moment.bind(ward), picker, AutoPlayer.new()):
+			Autoplay.skip_to(ward, from_beat)
+		if not Autoplay.until(ward, moment.bind(ward), picker, AutoPlayer.new()):
 			push_error("The ward never reached %s" % shot_name)
 		var step := 1.0 / 30.0
 		for frame in 90:
@@ -1678,7 +1675,7 @@ func _day_shot(shot_name: String, moment: Callable, picker: Callable, quality: S
 	await _shot(shot_name, theatre, func() -> void:
 		var bot := AutoPlayer.new()
 		bot.quality = quality
-		if not theatre.play_until(moment.bind(theatre), picker, bot):
+		if not Autoplay.until(theatre, moment.bind(theatre), picker, bot):
 			push_error("The theatre day never reached %s" % shot_name)
 		_hold_theatre(theatre))
 
@@ -1689,7 +1686,7 @@ func _op_shot(shot_name: String, moment: Callable) -> void:
 	var theatre := Theatre.new(sample_profile_on_theatre_day())
 	theatre.operation_setup = {"complication": "bleeding", "lose_swab": 1}
 	await _shot(shot_name, theatre, func() -> void:
-		theatre.skip_to("operation", ["rohit_allergy_known"], 92)
+		Autoplay.skip_to(theatre, "operation", ["rohit_allergy_known"], 92)
 		var bot := AutoPlayer.new()
 		var step := 1.0 / 30.0
 		for frame in 7200:
@@ -1737,10 +1734,10 @@ static func sample_profile_on_theatre_day() -> PlayerProfile:
 func _task_shot(shot_name: String, id: String, moment: Callable) -> void:
 	var lab := SkillsLab.new(sample_profile_in_lab())
 	await _shot(shot_name, lab, func() -> void:
-		if not lab.go_to_task(id):
+		if not Autoplay.go_to_task(lab, id):
 			push_error("The %s station never opened" % id)
 			return
-		lab.play_task(func() -> bool: return bool(moment.call(lab.view.task)) or lab.view.result_open())
+		Autoplay.play_task(lab, func() -> bool: return bool(moment.call(lab.view.task)) or lab.view.result_open())
 		# Let the camera, the coach's typing and the result card settle.
 		for frame in 90:
 			if not lab.view.result_open() and lab.view.task.finished:
@@ -1786,7 +1783,7 @@ static func sample_profile_at_work() -> PlayerProfile:
 func _opening_shot(shot_name: String, moment: Callable, reply: int = 2) -> void:
 	var opening := Opening.new(sample_profile())
 	await _shot(shot_name, opening, func() -> void:
-		if not opening.play_until(moment.bind(opening), reply):
+		if not Autoplay.until(opening, moment.bind(opening), reply):
 			push_error("The opening never reached %s" % shot_name)
 		opening.set_process(false))
 

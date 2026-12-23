@@ -31,7 +31,7 @@ func _play_day(ward: Ward, tones: Array, quality: String = "good", places: Array
 		if not places.has(ward.place):
 			places.append(ward.place)
 		return finished[0]
-	return ward.play_until(until, Ward.pick_tones(tones), bot)
+	return Autoplay.until(ward, until, Autoplay.pick_tones(tones), bot)
 
 
 ## The time-out lines the board has wrong.
@@ -199,7 +199,7 @@ func test_day_eleven_is_the_first_keyhole_operation() -> void:
 
 func test_the_meeting_is_in_the_seminar_room_and_sethi_takes_the_credit() -> void:
 	var ward := _ward(12, ["bansal_exam_right", "bansal_sethi_told"])
-	ward.play_until(func() -> bool: return ward.conversation == "meeting", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.conversation == "meeting", Autoplay.pick_tones(CAREFUL))
 	expect_equal(ward.place, "seminar")
 	expect(ward.seminar.visible and not ward.theatre_set.visible)
 	expect(ward.seminar.slide.text.contains("Dr. K. Sethi"), "his name on the slide")
@@ -266,7 +266,7 @@ func test_with_no_anaesthetist_the_lead_reads_the_monitor() -> void:
 
 func test_the_hold_and_tie_buttons_keep_their_full_height() -> void:
 	var ward := _ward(11, ["farida_history_done", "farida_history_medicines", "farida_history_allergy"])
-	ward.play_until(func() -> bool: return ward.view is OperationView, Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.view is OperationView, Autoplay.pick_tones(CAREFUL))
 	var view := ward.view as OperationView
 	expect(view != null, "the operation opens")
 	if view == null:

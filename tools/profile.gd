@@ -68,13 +68,13 @@ func _run() -> void:
 		var ward := Ward.new(Shots.sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
 		ward.profile.set_count("hospital_seed", 2026)
 		await _measure("ward", ward, func() -> void:
-			ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"])))
+			Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"])))
 	if _wanted("senses"):
 		# 1.27.0: shaken and tired on the ward, the eyes effect on screen.
 		var shaken := Ward.new(Shots.sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
 		shaken.profile.set_count("hospital_seed", 2026)
 		await _measure("senses", shaken, func() -> void:
-			shaken.play_until(func() -> bool: return shaken.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+			Autoplay.until(shaken, func() -> bool: return shaken.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 			shaken.senses.shock(0.9)
 			shaken.senses.tired = 0.9
 			shaken.senses.start_lapse())
@@ -83,7 +83,7 @@ func _run() -> void:
 		var fainting := Ward.new(Shots.sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
 		fainting.profile.set_count("hospital_seed", 2026)
 		await _measure("faint", fainting, func() -> void:
-			fainting.play_until(func() -> bool: return fainting.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+			Autoplay.until(fainting, func() -> bool: return fainting.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 			fainting._send("you", fainting.player.position + Vector3(3, 0, 0), Ward.WALK_SPEED)
 			fainting.start_faint())
 	if _wanted("casualty"):
@@ -95,7 +95,7 @@ func _run() -> void:
 		var phoned := Ward.new(Shots.sample_profile_on_ward(12, ["beds_checked", "casualty_intro"]))
 		phoned.profile.set_count("hospital_seed", 2026)
 		await _measure("phone", phoned, func() -> void:
-			phoned.play_until(func() -> bool: return phoned.mode == "walk", Ward.pick_tones(["Patient first", "Honest", "Calm"]))
+			Autoplay.until(phoned, func() -> bool: return phoned.mode == "walk", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
 			PhoneBook.forget()
 			phoned.hud.open_phone("chats"))
 	if _wanted("theatre"):
@@ -116,7 +116,7 @@ func _run() -> void:
 		party.profile.set_count(Lives.PREFIX + "khan_wedding", 12)
 		await _measure("party", party, func() -> void:
 			party.choose("party")
-			party.play_until(func() -> bool: return party.game is DanceGame, 0, 0.8, 400.0))
+			Autoplay.until(party, func() -> bool: return party.game is DanceGame, 0, 0.8, 400.0))
 	quit()
 
 
@@ -159,7 +159,7 @@ func _at_a_bed(label: String) -> void:
 	ward.profile.set_count("hospital_seed", 2026)
 	await _measure(label, ward, func() -> void:
 		if label == "round":
-			ward.skip_to("joseph")
+			Autoplay.skip_to(ward, "joseph")
 			for frame in 10:
 				ward.update(1.0 / 30.0)
 			ward.player.position = ward.bed("bed6").mark("side")

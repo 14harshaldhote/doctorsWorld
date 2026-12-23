@@ -8,13 +8,12 @@ const FakeSpeech := preload("res://tests/unit/fake_speech.gd")
 const LINE := "Morning, {called}. Did you read his notes?"
 
 var _settings_before: GameSettings = GameSettings.current
-var _backend_before: SpeechBackend = Speech.backend
 var _clips := {}
 
 
 func cleanup() -> void:
 	Speech.stop()
-	Speech.use_backend(_backend_before)
+	Speech.use_stand_in(null)
 	VoiceBank.reset()
 	super()
 	GameSettings.current = _settings_before
@@ -37,7 +36,7 @@ func _part(name: String, seconds: float) -> Dictionary:
 
 func _bank() -> void:
 	GameSettings.current = GameSettings.new()
-	Speech.use_backend(FakeSpeech.new())
+	Speech.use_stand_in(FakeSpeech.new())
 	_clips["names"] = _clip(6.0)
 	VoiceBank.use({
 		"lines": [{

@@ -18,7 +18,7 @@ func _ward(day: int = 12) -> Ward:
 	for flag: String in ["op_rohit_done", "op_rohit_won"]:
 		doctor.set_flag(flag)
 	var ward := add_node(Ward.new(doctor)) as Ward
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	return ward
 
 

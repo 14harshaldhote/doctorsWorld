@@ -58,7 +58,6 @@ var buttons: Array[Button] = []
 ## The song being sung, or the jibe being said.
 var current := {}
 var _rng: SeededRandom
-var _auto := SeededRandom.new(99)
 var _wait := 0.0
 var _speech := 0
 ## True while the song playing has a voice that will say when it's done.
@@ -530,17 +529,3 @@ func _exit_tree() -> void:
 	_stop_speech()
 	if _bed != null:
 		_stop_bed()
-
-
-func auto_step(skill: float) -> void:
-	if state != "choose" or time_left > seconds - 0.4:
-		return
-	var right := -1
-	var wrong := -1
-	for index in options.size():
-		var song_title := title_of(options[index])
-		if first_letter(song_title) == letter and song_title not in sung:
-			right = index
-		elif wrong < 0:
-			wrong = index
-	pick(right if _auto.chance(clampf(skill, 0.0, 1.0)) or wrong < 0 else wrong)

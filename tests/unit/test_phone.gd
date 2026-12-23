@@ -917,7 +917,7 @@ func test_the_phone_fits_every_screen() -> void:
 
 func test_the_ward_clock_keeps_running_behind_the_phone() -> void:
 	var ward := _ward(4)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	var phone := ward.hud.open_phone()
 	expect(phone != null, "the phone comes up on the ward")
 	var at := ward.profile.minutes

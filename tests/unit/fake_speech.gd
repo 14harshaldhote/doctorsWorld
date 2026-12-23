@@ -1,47 +1,24 @@
-extends SpeechBackend
-## A pretend voice engine for the tests: voices like a fresh iPhone's, and
-## speech that runs on tick() at a steady pace, sending the same events as
-## the real one (start, each word, end, cancel).
+extends RefCounted
+## Stands in for the recordings (Speech.use_stand_in), so tests can follow
+## any line at all: it "says" it on tick() at a steady pace and sends what a
+## recording would: start, each word, the end. Nothing is heard.
 
-const VOICES := [
-	{"name": "Samantha", "id": "com.apple.voice.compact.en-US.Samantha", "language": "en-US"},
-	{"name": "Karen", "id": "com.apple.voice.compact.en-AU.Karen", "language": "en-AU"},
-	{"name": "Moira", "id": "com.apple.voice.compact.en-IE.Moira", "language": "en-IE"},
-	{"name": "Rishi", "id": "com.apple.voice.compact.en-IN.Rishi", "language": "en-IN"},
-	{"name": "Daniel", "id": "com.apple.voice.compact.en-GB.Daniel", "language": "en-GB"},
-	{"name": "Albert", "id": "com.apple.speech.synthesis.voice.Albert", "language": "en-US"},
-	{"name": "Eddy", "id": "com.apple.eloquence.en-US.Eddy", "language": "en-US"},
-	{"name": "Thomas", "id": "com.apple.voice.compact.fr-FR.Thomas", "language": "fr-FR"},
-]
-
-## Every line spoken: {text, voice, volume, pitch, rate, id}.
+## Every line said: {text, voice (who says it), rate, id}.
 var spoken: Array[Dictionary] = []
-## Letters a second at rate 1.
+## Letters a second at normal speed.
 var pace := 15.0
-## True: lines never start (a broken engine).
+## True: lines never start (a recording that won't play).
 var mute := false
-## False: no word marks are sent (some engines don't).
+## False: no word marks are sent.
 var marks := true
-var voice_list: Array = VOICES
 
 var _line := {}
 var _words: Array[int] = []
 
 
-func ready() -> bool:
-	return true
-
-
-func voices() -> Array[Dictionary]:
-	var found: Array[Dictionary] = []
-	for voice: Dictionary in voice_list:
-		found.append(voice.duplicate())
-	return found
-
-
-func speak(text: String, voice: String, volume: int, pitch: float, rate: float, id: int) -> void:
+func speak(text: String, who: String, rate: float, id: int) -> void:
 	_cancel()
-	spoken.append({"text": text, "voice": voice, "volume": volume, "pitch": pitch, "rate": rate, "id": id})
+	spoken.append({"text": text, "voice": who, "rate": rate, "id": id})
 	if mute:
 		return
 	_line = {"text": text, "id": id, "time": 0.0, "started": false, "rate": rate}

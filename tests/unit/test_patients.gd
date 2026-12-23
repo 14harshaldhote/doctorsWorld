@@ -11,7 +11,6 @@ const CAREFUL := ["Ready", "Honest", "Reassure", "Ask her", "Check", "Own it", "
 const SEED := 4242
 
 var _settings_before: GameSettings = GameSettings.current
-var _backend_before: SpeechBackend = Speech.backend
 ## What Speech was noting before (tools/voice_lines.gd notes every line the
 ## tests say, so a test that listens adds to it instead of wiping it).
 var _listening_before: bool = Speech.listening
@@ -25,7 +24,7 @@ func cleanup() -> void:
 		Speech.heard.merge(heard_here)
 	Speech.listening = _listening_before
 	Speech.stop()
-	Speech.use_backend(_backend_before)
+	Speech.use_stand_in(null)
 	super()
 	GameSettings.current = _settings_before
 
@@ -61,7 +60,7 @@ func _walk_until(ward: Ward, done: Callable, seconds: float = 30.0) -> bool:
 
 
 func _to_casualty(ward: Ward) -> void:
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward._walk_to_door()
 	_walk_until(ward, func() -> bool: return ward.place == "casualty")
 	_frames(ward, 1.0)
@@ -499,8 +498,8 @@ func test_the_card_fits_with_everything_on_it() -> void:
 
 func test_answers_are_spoken_in_the_patients_voice_and_stop_with_the_card() -> void:
 	GameSettings.current = GameSettings.new()
-	var fake: SpeechBackend = load("res://tests/unit/fake_speech.gd").new()
-	Speech.use_backend(fake)
+	var fake: RefCounted = load("res://tests/unit/fake_speech.gd").new()
+	Speech.use_stand_in(fake)
 	Speech.listening = true
 	Speech.heard = {}
 	var ward := _ward(12)
@@ -514,18 +513,6 @@ func test_answers_are_spoken_in_the_patients_voice_and_stop_with_the_card() -> v
 	panel.button("StepAway").pressed.emit()
 	expect_equal(ward.answer_line(), 0, "stepping away stops it")
 	expect(not Speech.speaking(), "nothing carries on talking")
-
-
-func test_patient_voices_read_by_the_phone_sound_like_their_sex() -> void:
-	var fake: SpeechBackend = load("res://tests/unit/fake_speech.gd").new()
-	Speech.use_backend(fake)
-	var higher: Array = Speech.pools()["higher"].map(func(voice: Dictionary) -> String: return str(voice["id"]))
-	var lower: Array = Speech.pools()["lower"].map(func(voice: Dictionary) -> String: return str(voice["id"]))
-	for who: String in PatientVoices.ids():
-		var picked := Speech.voice_for(who)
-		var female := str(PatientParts.voices()[who]["sex"]) == "f"
-		expect(str(picked.get("id", "")) in (higher if female else lower), "%s reads in a %s voice" % [who,
-			"higher" if female else "lower"])
 
 
 func test_every_patient_line_has_a_recording() -> void:
@@ -755,7 +742,7 @@ func test_who_can_come_back_today() -> void:
 
 func test_a_visit_with_sweets_is_worth_a_little_and_marked() -> void:
 	var ward := _ward(30)
-	ward.play_until(func() -> bool: return ward.mode == "walk", Ward.pick_tones(CAREFUL))
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	var entry := _entry(25, "better")
 	ward.profile.patients = [entry.duplicate()]
 	var xp := ward.profile.total_xp
