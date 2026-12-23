@@ -16,6 +16,11 @@ const NO_ROOM_AFTER := 14.0
 ## Seconds without their desk in the picture before they're told to look.
 const DESK_SAID := 1.2
 const PET_EVERY := 90.0
+## How often getting about is explained by itself, and after how long of
+## standing there (and going nowhere: metres) it is explained again.
+const EXPLAINS := 2
+const STUCK := 14.0
+const WENT := 0.4
 ## This many visits within so many seconds is a busy place.
 const BUSY := 3
 const VISITS_WITHIN := 240.0
@@ -47,6 +52,10 @@ var _ways: Control
 var _last_hint := ""
 ## What was last said about where to point the phone.
 var _finding := ""
+## How to get about, for a player who has been told before and seems stuck.
+var _in_case := ""
+var _stuck := 0.0
+var _stood := Vector3.INF
 var _pet_said := 0.0
 var _visits: Array[float] = []
 var _phone_said := {}
@@ -64,6 +73,8 @@ func _init(for_view: InsideView, for_bar: InsideBar, over: Control, ways: Contro
 	bar.here_pressed.connect(start_here)
 	bar.picture_pressed.connect(only_a_picture)
 	view.changed.connect(func() -> void: _last_hint = "")
+	bar.sign_pressed.connect(func(_which: String) -> void: _knows_how())
+	bar.take_pressed.connect(_knows_how)
 
 
 # --- Words --------------------------------------------------------------------------------
@@ -198,6 +209,7 @@ func tick(delta: float, busy: bool = true) -> void:
 	_mind_the_people(delta, busy)
 	_mind_the_phone()
 	_say_hint()
+	_mind_the_stuck(delta)
 
 
 ## Outdoors the signs are bolder and the shadows darker, so that both can be
@@ -340,10 +352,47 @@ func _say_hint() -> void:
 	_last_hint = hint
 	if hint.begins_with("placed") and was in ["lost", "covered"] or hint == "placed" and was == "placed_here":
 		bar.say("")
-	elif hint == "drawn" and OS.get_name() == "macOS":
-		bar.say(hint_words("drawn_keys", place), 7.0)
 	elif hint in ["placed", "placed_here", "placed_desk", "placed_small", "drawn"]:
-		bar.say(hint_words(hint, place), 7.0)
+		_explain("drawn_keys" if hint == "drawn" and OS.get_name() == "macOS" else hint)
 	else:
 		_finding = hint_words(hint, place)
 		bar.say(_finding)
+
+
+## How to get about: said the first times, and after that only to a player
+## who stands there and does nothing.
+func _explain(hint: String) -> void:
+	var line := hint_words(hint, place)
+	var book := GameSettings.current.explained
+	var key := "%s/%s" % [place, hint]
+	var times := int(book.get(key, 0))
+	if times >= EXPLAINS:
+		_in_case = line
+		_stuck = 0.0
+		_stood = Vector3.INF
+		return
+	book[key] = times + 1
+	if not SettingsPanel.save_path.is_empty():
+		GameSettings.current.save_to(SettingsPanel.save_path)
+	_in_case = ""
+	bar.say(line, 7.0)
+
+
+func _mind_the_stuck(delta: float) -> void:
+	if _in_case.is_empty() or waits() or busy_reading or not bar.saying().is_empty():
+		return
+	var here := view.eyes().origin
+	if _stood == Vector3.INF:
+		_stood = here
+	elif _stood.distance_to(here) > WENT:
+		_knows_how()
+		return
+	_stuck += delta
+	if _stuck >= STUCK:
+		bar.say(_in_case, 7.0)
+		_in_case = ""
+
+
+## They walk, or tap a sign: nothing left to explain.
+func _knows_how() -> void:
+	_in_case = ""

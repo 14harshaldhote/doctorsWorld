@@ -35,6 +35,9 @@ var quick_talk := false
 var inside := false
 ## See casualty's patients at life size, from the doctor's own eyes (1.37.0).
 var bedside := false
+## How often the camera scenes have explained how to get about, by what was
+## explained (RoomKeeper, 1.40.0): twice is teaching, more is nagging.
+var explained := {}
 var graphics := "smooth"
 ## Characters read their lines aloud (see Speech).
 var read_aloud := true
@@ -81,7 +84,7 @@ func to_dict() -> Dictionary:
 		"reduce_motion": reduce_motion, "colour_safe": colour_safe, "vibration": vibration, "quick_talk": quick_talk, "inside": inside, "bedside": bedside,
 		"graphics": graphics,
 		"read_aloud": read_aloud, "speech_speed": speech_speed, "reminders": reminders,
-		"reminders_asked": reminders_asked, "play_hours": play_hours.duplicate()}
+		"reminders_asked": reminders_asked, "play_hours": play_hours.duplicate(), "explained": explained.duplicate()}
 
 
 ## Reads saved settings, keeping the default for anything missing or broken.
@@ -104,6 +107,11 @@ static func from_dict(data: Variant) -> GameSettings:
 		for hour: Variant in raw["play_hours"]:
 			if typeof(hour) in [TYPE_INT, TYPE_FLOAT]:
 				made.play_hours.append(clampi(int(hour), 0, 23))
+	if typeof(raw.get("explained")) == TYPE_DICTIONARY:
+		for what: Variant in (raw["explained"] as Dictionary):
+			var times: Variant = raw["explained"][what]
+			if made.explained.size() < 40 and typeof(times) in [TYPE_INT, TYPE_FLOAT]:
+				made.explained[str(what).left(40)] = clampi(int(times), 0, 99)
 	for toggle: String in ["reduce_motion", "colour_safe", "vibration", "read_aloud", "reminders", "quick_talk", "inside", "bedside"]:
 		if typeof(raw.get(toggle)) == TYPE_BOOL:
 			made.set(toggle, raw[toggle])

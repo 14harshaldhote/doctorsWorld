@@ -996,11 +996,11 @@ func hold(camera: FitCamera, _delta: float) -> void:
 	_hear()
 	bar.pad.visible = view.drawn and open and not over
 	bar.move.visible = not view.drawn and view.placed and open and not over
-	bar.other.visible = false
+	bar.hush = ward.talk_ui.is_open()
 	bar.leave.visible = not over and (keeper.card == null or not view.held)
 	if not choosing_next or not open:
 		bar.choose("", [])
-	var left := bar.pad.size.x + UiKit.px(12) if bar.pad.visible else bar.move.size.x + UiKit.px(12) if bar.move.visible else 0.0
+	var left := bar.pad.size.x + UiKit.px(12) if bar.pad.visible else bar.move.least() + UiKit.px(12) if bar.move.visible else 0.0
 	ward.talk_ui.elsewhere = open and not _line.is_empty()
 	ward.talk_ui.brief = not view.drawn
 	ward.hud.toasts_wait = not view.drawn and ward.is_talking()

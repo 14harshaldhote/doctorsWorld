@@ -152,6 +152,41 @@ func _draw() -> void:
 		"hangup":
 			draw_polyline(PackedVector2Array([p.call(3, 14), p.call(6, 10), p.call(12, 9), p.call(18, 10), p.call(21, 14),
 				p.call(18, 16), p.call(16, 13), p.call(8, 13), p.call(6, 16), p.call(3, 14)]), colour, width)
+		"listen":
+			# A stethoscope: two ears, the tube and the bell.
+			draw_polyline(PackedVector2Array([p.call(4, 3), p.call(4, 8), p.call(5.5, 11.5), p.call(9, 13), p.call(12.5, 11.5),
+				p.call(14, 8), p.call(14, 3)]), colour, width)
+			draw_polyline(PackedVector2Array([p.call(9, 13), p.call(9, 17), p.call(11, 20.5), p.call(15, 20.5), p.call(18, 18),
+				p.call(18, 14)]), colour, width)
+			draw_circle(p.call(18, 11.5), s * 2.8 / 24.0, colour)
+		"notes":
+			draw_polyline(PackedVector2Array([p.call(5, 5), p.call(19, 5), p.call(19, 21), p.call(5, 21), p.call(5, 5)]), colour, width)
+			draw_rect(Rect2(p.call(9, 2.5), p.call(15, 7) - p.call(9, 2.5)), colour, true)
+			for y in [11.5, 15.5]:
+				draw_line(p.call(8.5, y), p.call(15.5, y), colour, width)
+		"move":
+			for quarter in 4:
+				var way := Vector2.RIGHT.rotated(quarter * PI / 2.0) * s / 24.0
+				var tip: Vector2 = p.call(12, 12) + way * 10.0
+				draw_line(p.call(12, 12), tip - way * 2.0, colour, width)
+				draw_colored_polygon(PackedVector2Array([tip, tip - way * 4.0 + way.orthogonal() * 3.4, tip - way * 4.0 - way.orthogonal() * 3.4]), colour)
+		"seat":
+			draw_polyline(PackedVector2Array([p.call(7, 3), p.call(7, 13), p.call(17, 13)]), colour, width * 1.3)
+			draw_line(p.call(7, 13), p.call(7, 21), colour, width)
+			draw_line(p.call(17, 13), p.call(17, 21), colour, width)
+		"trolley":
+			draw_line(p.call(3, 7), p.call(21, 7), colour, width * 1.4)
+			draw_line(p.call(5, 15), p.call(19, 15), colour, width)
+			draw_line(p.call(5, 7), p.call(5, 18), colour, width)
+			draw_line(p.call(19, 7), p.call(19, 18), colour, width)
+			draw_circle(p.call(5, 20), s * 1.9 / 24.0, colour)
+			draw_circle(p.call(19, 20), s * 1.9 / 24.0, colour)
+		"bed":
+			draw_polyline(PackedVector2Array([p.call(3, 5), p.call(3, 20)]), colour, width)
+			draw_line(p.call(3, 16), p.call(21, 16), colour, width)
+			draw_line(p.call(21, 11), p.call(21, 20), colour, width)
+			draw_polyline(PackedVector2Array([p.call(10, 16), p.call(10, 10), p.call(18, 10), p.call(21, 12.5)]), colour, width)
+			draw_circle(p.call(6.5, 12), s * 2.0 / 24.0, colour)
 		"flask":
 			draw_polyline(PackedVector2Array([p.call(9, 3), p.call(9, 10), p.call(4, 20), p.call(20, 20), p.call(15, 10),
 				p.call(15, 3)]), colour, width)

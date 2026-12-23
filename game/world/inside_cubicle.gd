@@ -339,7 +339,7 @@ func kneel(spot: CprSpot, doll: Ragdoll, watcher: AvatarRig) -> bool:
 	bar.who([])
 	bar.choose("", [])
 	bar.offer("", ward.camera, Vector3.ZERO, [])
-	for part: Control in [bar.pad, bar.move, bar.picture]:
+	for part: Control in [bar.pad, bar.move, bar.picture, bar.other]:
 		part.visible = false
 	bar.speak("", "", 0, Vector2.ZERO, [], 0.0)
 	for which: String in bar.signs:
@@ -825,6 +825,8 @@ func hold(camera: FitCamera, delta: float) -> void:
 	_point("ask", str(tags["ask"]) % patient.called() if not busy and left and not talking else "", camera, face_point() + Vector3(0, 0.2, 0), clear)
 	_point("listen", str(tags["listen"]) % ShiftSim.EXAM_MINUTES if not busy and not patient.examined and not talking else "", camera,
 		chest_point() + Vector3(0, 0.08, 0), clear)
+	# The lab doesn't ring to be guessed at.
+	(bar.button("notes") as Mark).folds = patient == null or not patient.alert_open()
 	var note := "" if busy else str(tags["lab" if patient.alert_open() else "plan" if patient.examined else "notes"])
 	_point("notes", note, camera, CubicleSet.CHART + Vector3(0, 0.16, 0), clear)
 	var tray := stage.item_point("urine")

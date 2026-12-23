@@ -105,6 +105,7 @@ func _run_suite() -> bool:
 			# Noon, whatever the clock says: at three at night the game has a
 			# word with whoever is still up, which would walk into other tests.
 			Triggered.hour_override = 12
+			GameSettings.current.explained = {}
 			var case: TestCase = script.new()
 			case.tree = self
 			# A test may wait for a frame. Without this wait it would count as

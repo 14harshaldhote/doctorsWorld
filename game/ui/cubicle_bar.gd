@@ -10,21 +10,29 @@ signal leave_pressed
 signal other_pressed
 
 const LIST_WIDE := 286.0
+## How long the whole card about whoever is in the bed stays after something
+## on it is new. After that it is their name.
+const CARD_STAYS := 6.0
 
 var ways: HBoxContainer
 var leave: Button
-var other: Button
+## Who else there is, beside the name of whoever is in the bed.
+var other: Mark
 var _who: PanelContainer
 var _who_words: VBoxContainer
 var _list: VBoxContainer
 var _listed := ""
 var _squeezed := false
+## How long the whole card has been there, and what it says, without the time.
+var _card_for := 0.0
+var _card := ""
 
 
 func _init() -> void:
 	super()
 	name = "CubicleBar"
 	signs = ["ask", "listen", "kit", "notes"]
+	folding = true
 
 
 func _ready() -> void:
@@ -48,16 +56,16 @@ func _ready() -> void:
 	ways.offset_right = -UiKit.px(14) - insets.x
 	ways.offset_top = UiKit.px(12) + insets.y
 	add_child(ways)
-	other = UiKit.ghost_button("Someone else", 44, 15)
+	other = Mark.new("team", "Someone else", true)
 	other.name = "SomeoneElse"
 	other.pressed.connect(func() -> void: other_pressed.emit())
-	ways.add_child(other)
+	other.visible = false
+	add_child(other)
 	leave = UiKit.ghost_button("Step out", 44, 15)
 	leave.name = "StepOut"
 	leave.pressed.connect(func() -> void: leave_pressed.emit())
 	ways.add_child(leave)
-	for button: Button in [other, leave]:
-		button.focus_mode = Control.FOCUS_NONE
+	leave.focus_mode = Control.FOCUS_NONE
 	_list = UiKit.vbox(7)
 	_list.name = "List"
 	_list.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -75,8 +83,26 @@ func _ready() -> void:
 	add_child(_list)
 
 
-## Who is in the bed: lines of [words, size, colour]. Nothing hides it.
+func marks() -> Array[Mark]:
+	var out := super()
+	if other != null:
+		out.append(other)
+	return out
+
+
+func tick(delta: float) -> void:
+	super(delta)
+	if _who.visible:
+		_card_for += delta
+
+
+## Who is in the bed: lines of [words, size, colour], the first with the time
+## in it. Nothing hides it. It is only their name once it has been read.
 func who(lines: Array) -> void:
+	var says := str(lines.slice(1)) + (str(lines[0][2]) if not lines.is_empty() else "")
+	if says != _card:
+		_card = says
+		_card_for = 0.0
 	for child in _who_words.get_children():
 		_who_words.remove_child(child)
 		child.queue_free()
@@ -93,6 +119,12 @@ func who(lines: Array) -> void:
 		if long > most:
 			words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			words.custom_minimum_size.x = most
+	if not lines.is_empty():
+		# How urgent they are stays when the words have gone.
+		var card := UiKit.box(DARK, 14, Color.TRANSPARENT, 0.0, Vector2(14, 8))
+		card.border_color = lines[0][2]
+		card.border_width_left = int(UiKit.px(5))
+		_who.add_theme_stylebox_override("panel", card)
 	_squeeze(_squeezed)
 
 
@@ -101,9 +133,11 @@ func who(lines: Array) -> void:
 func make_way(message: Rect2) -> void:
 	var top := UiKit.px(12) + UiKit.safe_insets().y
 	var under := message.size.y > 0.0 and message.position.x < _who.get_global_rect().end.x and message.position.y < top + UiKit.px(60)
-	if under != _squeezed:
-		_squeeze(under)
+	var small := under or _card_for >= CARD_STAYS and _who_words.get_child_count() > 1
+	if small != _squeezed:
+		_squeeze(small)
 	_who.position.y = message.end.y + UiKit.px(6) if under else top
+	other.position = Vector2(_who.position.x + _who.size.x + UiKit.px(4), _who.position.y + minf(_who.size.y, other.size.y) / 2.0 - other.size.y / 2.0)
 
 
 func _squeeze(yes: bool) -> void:
@@ -194,7 +228,7 @@ func pick(which: String) -> Button:
 ## The parts of it that a finger is meant for.
 func touched() -> Array[Rect2]:
 	var found: Array[Rect2] = []
-	for part: Control in [ways, _list, pad, move, picture]:
+	for part: Control in [ways, other, _list, pad, move, picture]:
 		if part.is_visible_in_tree() and part.size.y > 1.0:
 			found.append(part.get_global_rect())
 	return found
@@ -204,7 +238,7 @@ func touched() -> Array[Rect2]:
 ## the bedside may cover.
 func taken() -> Array[Rect2]:
 	var found: Array[Rect2] = []
-	for part: Control in [_who, ways, _list, pad, move, picture]:
+	for part: Control in [_who, ways, other, _list, pad, move, picture]:
 		if part.is_visible_in_tree() and part.size.y > 1.0:
 			found.append(part.get_global_rect())
 	if not saying().is_empty():

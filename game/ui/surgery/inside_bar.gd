@@ -15,9 +15,15 @@ signal picture_pressed
 const PAD := 92.0
 ## How far the "Take" button stays from the tool it names, in points.
 const TOOL_CLEAR := 14.0
+## The picture on each sign (Mark).
+const PICTURES := {"trolley": "trolley", "table": "bed", "ask": "chat", "listen": "listen", "kit": "flask", "notes": "notes", "sit": "seat"}
+## How long the words of something new stay out, and how near the middle of
+## the view a sign has to be to say them again (a share of its height).
+const NEWS := 1.8
+const LOOKS := 0.3
 const DARK := Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.97)
 
-var move: Button
+var move: Mark
 ## Puts the bed down where it is, while the player looks for a place.
 var here: Button
 var picture: Button
@@ -31,10 +37,21 @@ var _bubble_who: Label
 var _bubble_text: Label
 var _bubble_at := Vector2.INF
 var _signs := {}
-var _take: Button
+var _take: Mark
+## Where each sign's thing is on the screen, INF when it's out of view.
+var _aims := {}
+## What still has its words to say, and how long the first has said them.
+var _news: Array[Mark] = []
+var _news_for := 0.0
+var _looked_at: Mark
+## The words of what's in the corner wait: somebody else has that room.
+var hush := false
 var pad: WalkPad
 ## The signs this place has.
 var signs: Array[String] = ["trolley", "table", "ask"]
+## Whether a sign is only a picture until it's looked at. In the theatre the
+## one sign there is says what comes next.
+var folding := false
 ## In sunlight a phone's screen is mostly a mirror: everything on it is
 ## bigger, solid and outlined (1.36.0).
 var sunlit := false:
@@ -66,11 +83,11 @@ func _ready() -> void:
 	_bubble.visible = false
 	add_child(_bubble)
 	for which: String in signs:
-		var made := _sign()
+		var made := _sign(str(PICTURES.get(which, "")))
 		made.name = "Sign" + which.capitalize()
 		made.pressed.connect(func() -> void: sign_pressed.emit(which))
 		_signs[which] = made
-	_take = _sign()
+	_take = _sign("")
 	_take.name = "Take"
 	_take.pressed.connect(func() -> void: take_pressed.emit())
 	var insets := UiKit.safe_insets()
@@ -109,7 +126,7 @@ func _ready() -> void:
 	here.pressed.connect(func() -> void: here_pressed.emit())
 	here.visible = false
 	column.add_child(here)
-	move = UiKit.ghost_button("Move it", 44, 15)
+	move = Mark.new("move", "Move it", true)
 	move.name = "Move"
 	move.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	move.pressed.connect(func() -> void: move_pressed.emit())
@@ -123,8 +140,9 @@ func _ready() -> void:
 	_dress()
 
 
-func _sign() -> Button:
-	var made := UiKit.primary_button("", 38, 14)
+func _sign(picture: String) -> Mark:
+	var made := Mark.new(picture)
+	made.folds = folding
 	made.visible = false
 	add_child(made)
 	return made
@@ -140,17 +158,16 @@ func _dress() -> void:
 	UiKit.set_text_size(_hint_text, 16 if sunlit else 14)
 	_hint_text.add_theme_color_override("font_color", Color.WHITE if sunlit else UiKit.TEXT)
 	_hint_text.add_theme_font_override("font", UiKit.heavy_font() if sunlit else UiKit.body_font())
-	for made: Button in _signs.values() + [_take]:
-		made.custom_minimum_size.y = UiKit.px(46 if sunlit else 38)
-		UiKit.set_text_size(made, 17 if sunlit else 14)
-		for state: String in ["normal", "hover", "focus", "pressed", "hover_pressed"]:
-			var style := made.get_theme_stylebox(state) as StyleBoxFlat
-			if style == null:
-				continue
-			style = style.duplicate()
-			style.shadow_color = UiKit.INK if sunlit else UiKit.AMBER_EDGE
-			style.shadow_size = int(UiKit.px(3)) if sunlit else 0
-			made.add_theme_stylebox_override(state, style)
+	for made: Mark in marks():
+		made.sunlit = sunlit
+
+
+## Every small round mark on the glass.
+func marks() -> Array[Mark]:
+	var out: Array[Mark] = []
+	out.assign(_signs.values())
+	out.append_array([_take, move])
+	return out
 
 
 # --- The line about how to hold it --------------------------------------------------
@@ -171,11 +188,56 @@ func tick(delta: float) -> void:
 		_hint_time -= delta
 		if _hint_time <= 0.0:
 			_hint.visible = false
+	_tick_words(delta)
 	# The hint sits above the pad, not on it.
 	var column := _hint.get_parent() as Control
 	var room := UiKit.px(PAD + 10) if pad.visible else 0.0
 	column.offset_top = -UiKit.px(16) - UiKit.safe_insets().z - maxf(room, over)
 	column.offset_bottom = column.offset_top
+
+
+## One sign at a time has its words out: what is new says them once, in
+## turn, and after that whatever the player looks at.
+func _tick_words(delta: float) -> void:
+	var all := marks()
+	for mark in all:
+		if mark.is_visible_in_tree() and mark.fresh and not (hush and mark == move):
+			mark.fresh = false
+			if mark.folds and not mark in _news:
+				_news.append(mark)
+	while not _news.is_empty() and not _news[0].is_visible_in_tree():
+		_news.pop_front()
+		_news_for = 0.0
+	if not _news.is_empty():
+		_news_for += delta
+		if _news_for >= NEWS:
+			_news.pop_front()
+			_news_for = 0.0
+	_looked_at = _nearest_to_look()
+	var saying_it: Mark = _news[0] if not _news.is_empty() else _looked_at
+	for mark in all:
+		mark.open = mark == saying_it
+		mark.tick(delta)
+
+
+## The sign the player looks at, if it isn't something on the trolley.
+func _nearest_to_look() -> Mark:
+	if _take.visible:
+		return null
+	var best: Mark = null
+	var least := size.y * LOOKS
+	for which: String in _aims:
+		var mark := _signs[which] as Mark
+		if not mark.visible:
+			continue
+		var far := (_aims[which] as Vector2).distance_to(size / 2.0)
+		# What's being read stays until the player really looks away.
+		if mark == _looked_at:
+			far *= 0.7
+		if far < least:
+			least = far
+			best = mark
+	return best
 
 
 # --- What the team says -------------------------------------------------------------
@@ -300,26 +362,22 @@ func _free_corner(big: Vector2, at: Vector2, wanted: Vector2, least: Vector2, mo
 ## A sign over a place in the theatre, pointing the way from the edge of the
 ## screen when it is out of view. text "" hides it.
 func point(which: String, text: String, camera: Camera3D, there: Vector3, clear: Array[Rect2]) -> void:
-	var made := _signs[which] as Button
+	var made := _signs[which] as Mark
 	made.visible = not text.is_empty()
+	_aims[which] = Vector2.INF
 	if text.is_empty():
 		return
 	var behind := camera.is_position_behind(there)
 	var at := camera.unproject_position(there)
-	var middle := size / 2.0
 	if behind:
 		# Behind the doctor: off to whichever side is nearer.
 		var side := camera.global_transform.basis.x.dot(there - camera.global_position)
-		at = Vector2(size.x * 2.0 if side >= 0.0 else -size.x, middle.y)
-	var label := text
-	if at.x > size.x * 0.96:
-		label = text + "  >"
-	elif at.x < size.x * 0.04:
-		label = "<  " + text
-	if made.text != label:
-		made.text = label
-	made.reset_size()
-	made.position = place(made.size, at - Vector2(made.size.x / 2.0, made.size.y + UiKit.px(6)), clear)
+		at = Vector2(size.x * 2.0 if side >= 0.0 else -size.x, size.y / 2.0)
+	else:
+		_aims[which] = at
+	made.words = text
+	made.off = 1 if at.x > size.x * 0.96 else -1 if at.x < size.x * 0.04 else 0
+	made.position = place(made.size, at - Vector2(made.size.x / 2.0, made.size.y + UiKit.px(3)), clear)
 
 
 ## The tag on the tool in the middle of the view ("" for none).
@@ -327,9 +385,8 @@ func offer(text: String, camera: Camera3D, there: Vector3, clear: Array[Rect2]) 
 	_take.visible = not text.is_empty()
 	if text.is_empty():
 		return
-	if _take.text != text:
-		_take.text = text
-	_take.reset_size()
+	_take.words = text
+	_take.tick(0.0)
 	# Never over the tool itself: it is looked at, and tapped, as well.
 	var tool_at := camera.unproject_position(there)
 	var open: Array[Rect2] = clear.duplicate()
