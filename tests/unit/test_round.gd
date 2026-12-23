@@ -276,6 +276,7 @@ func test_leaning_in_examines() -> void:
 	_through_the_talk(ward, phone)
 	expect(_until(ward, func() -> bool: return ward.view is ExamView, 20.0, phone), "the examination")
 	_run(ward, 1.0, phone)
+	expect(inside.bar.saying().contains("Lean in"), "how it's done: %s" % inside.bar.saying())
 	var view := ward.view as ExamView
 	var exam := view.task as ExamTask
 	var id := str(exam.spots[0]["id"])

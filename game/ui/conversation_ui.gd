@@ -316,6 +316,7 @@ func show_line(speaker_name: String, text: String, info: Dictionary = {}) -> voi
 ## Shows the replies. card: the card of the person being answered.
 func show_choices(options: Array, card: Dictionary = {}) -> void:
 	visible = true
+	_tap_through(false)
 	_choosing = true
 	_asides.visible = false
 	_clear_choices()
@@ -394,6 +395,7 @@ func aside_buttons() -> Array[Button]:
 ## After a reply: what the player said and what it changed.
 func show_result(said: String, effect: String, detail: String = "") -> void:
 	_choosing = false
+	_tap_through(true)
 	_clear_choices()
 	_choice_list.add_child(UiKit.kicker("You said", 11))
 	var words := UiKit.label(said, 14, Color("#DCEDEA"))
@@ -419,6 +421,14 @@ func show_result(said: String, effect: String, detail: String = "") -> void:
 		detail_label.custom_minimum_size = Vector2(UiKit.px(266), 0)
 		column.add_child(detail_label)
 	_choices.visible = true
+
+
+## With nothing to pick on it, a tap on that panel goes on with the talk
+## like a tap anywhere else.
+func _tap_through(yes: bool) -> void:
+	var how := Control.MOUSE_FILTER_PASS if yes else Control.MOUSE_FILTER_STOP
+	_choices.mouse_filter = how
+	(_choice_list.get_parent() as Control).mouse_filter = how
 
 
 ## Cinema: an empty screen that still listens for taps and "hold to skip".

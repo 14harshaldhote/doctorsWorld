@@ -11,7 +11,8 @@ extends SceneTree
 ## theatre, operation (the usual shot), inside (the same operation from the
 ## doctor's own eyes), room (that in a pretend room through a pretend
 ## phone), bedside (a casualty patient at life size), home (that in a pretend
-## room with a wall and a sofa), evening, party. The operations are played while they're measured.
+## room with a wall and a sofa), round (Ward 4's Mr. Fernandes and his family
+## on that floor), evening, party. The operations are played while they're measured.
 ##
 ## Prints one line per scene: the game code in each frame's process step
 ## (mean, 95th percentile and worst, in ms), the physics step's mean, draw
@@ -103,7 +104,7 @@ func _run() -> void:
 	for label: String in ["operation", "inside", "room"]:
 		if _wanted(label):
 			await _operate(label)
-	for label: String in ["bedside", "home"]:
+	for label: String in ["bedside", "home", "round"]:
 		if _wanted(label):
 			await _at_a_bed(label)
 	if _wanted("evening"):
@@ -149,14 +150,30 @@ func _operate(label: String) -> void:
 func _at_a_bed(label: String) -> void:
 	var phone := FakeTableLink.new()
 	phone.flat = Rect2(-6, -6, 12, 12)
-	phone.said = "seeing" if label == "home" else "unsupported"
+	phone.said = "unsupported" if label == "bedside" else "seeing"
 	phone.walls = [[Vector2(-2.0, -3.0), Vector2(-2.0, 3.0)]]
 	phone.ground = [[Rect2(0.3, -2.15, 1.7, 0.65), 0.45]]
 	TableView.link_override = phone
 	RoomGuard.agreed = true
-	var ward := Ward.new(Shots.sample_profile_on_ward(20, ["beds_checked", "casualty_intro"]))
+	var ward := Ward.new(Shots.sample_profile_on_ward(7 if label == "round" else 20, ["beds_checked", "casualty_intro"]))
 	ward.profile.set_count("hospital_seed", 2026)
 	await _measure(label, ward, func() -> void:
+		if label == "round":
+			ward.skip_to("joseph")
+			for frame in 10:
+				ward.update(1.0 / 30.0)
+			ward.player.position = ward.bed("bed6").mark("side")
+			ward.go_to("bed6")
+			for frame in 60:
+				ward.update(1.0 / 30.0)
+			ward.step_to_round()
+			phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3))
+			for frame in 120:
+				phone.take(false)
+				ward.update(1.0 / 30.0)
+			ward.rounds.view.put_down()
+			ward.add_child(Hand.new(phone))
+			return
 		Shots._into_casualty(ward)
 		ward.see_patient(ward.shift.waiting()[0])
 		for frame in 900:

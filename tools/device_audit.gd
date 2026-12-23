@@ -78,7 +78,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,table,inside,beds,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,table,inside,beds,rounds,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -117,6 +117,8 @@ func _run() -> void:
 			await _safety_page()
 		if "beds" in parts:
 			await _beds()
+		if "rounds" in parts:
+			await _rounds()
 		if "days" in parts:
 			await _days(days)
 		for error: String in _errors.take():
@@ -1003,7 +1005,7 @@ func _look_at_bed(ward: Ward, phone: FakeTableLink, seconds: float) -> void:
 
 ## Carries the pretend phone somewhere of the bed's own, at an easy walk.
 func _walk_to(ward: Ward, phone: FakeTableLink, at: Vector3, look: Vector3) -> void:
-	var inside := ward.bedside
+	var inside: InsideBed = ward.rounds if ward.rounds != null else ward.bedside
 	var turned := Basis(Vector3.UP, inside.view.facing)
 	var from := phone.at.origin
 	var to := inside.view.anchor + turned * at
@@ -1020,6 +1022,181 @@ func _walk_to(ward: Ward, phone: FakeTableLink, at: Vector3, look: Vector3) -> v
 				ward.update(1.0 / 30.0)
 			await _press_real(inside.keeper.card, "CarryOn")
 			await _look_at_bed(ward, phone, 0.3)
+
+
+## Ward 4's story patients at life size (1.38.0), from hello to goodbye with
+## real touches: the talk, the history, the examination, sitting down with
+## them and the next bed, on the drawn ward, in a pretend room and outside.
+func _rounds() -> void:
+	for kind: String in ["drawn", "room", "outside"]:
+		_where = "at a ward bed, %s" % kind
+		var phone: FakeTableLink = FakeTableLink.new() if kind != "drawn" else null
+		if phone != null:
+			phone.flat = Rect2(-6, -6, 12, 12)
+			phone.said = "seeing"
+			if kind == "room":
+				phone.ground = [[Rect2(0.3, -2.15, 1.7, 0.65), 0.45]]
+			RoomGuard.agreed = false
+		TableView.link_override = phone
+		GameSettings.current.bedside = false
+		var doctor := PlayerProfile.new()
+		doctor.name = "Kiran Rao"
+		doctor.day = {"drawn": 4, "room": 7, "outside": 10}[kind]
+		doctor.created = true
+		doctor.opening_seen = true
+		doctor.total_xp = 800
+		doctor.set_count("hospital_seed", 4242)
+		for flag: String in ["op_rohit_done", "op_rohit_won", "casualty_intro", "beds_checked", "rider_treated", "promoted", "jump_9"]:
+			doctor.set_flag(flag)
+		var ward := Ward.new(doctor)
+		root.add_child(ward)
+		ward.set_process(false)
+		await process_frame
+		ward.skip_to({"drawn": "lakshmi", "room": "joseph", "outside": "bansal"}[kind])
+		await _seconds(ward, 0.5)
+		if ward.mode == "walk":
+			ward.player.position = ward.bed(ward._go_place()).mark("side")
+			ward.go_to(ward._go_place())
+		for frame in 300:
+			if ward.is_talking() and not ward.round_bed().is_empty():
+				break
+			ward.update(1.0 / 30.0)
+		await _look_at_bed(ward, phone, 0.5)
+		_audit()
+		await _press_real(ward, "ToBed")
+		var inside := ward.rounds
+		if inside == null:
+			_note(_where, "At the bedside didn't go there")
+			await _drop(ward)
+			continue
+		if phone != null:
+			await _look_at_bed(ward, phone, 0.3)
+			_audit()
+			await _press_real(inside.keeper.card, "Outside" if kind == "outside" else "Inside")
+			await _look_at_bed(ward, phone, 0.3)
+			_audit()
+			await _press_real(inside.keeper.card, "Clear")
+			phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
+			await _look_at_bed(ward, phone, 4.0)
+			await _real_tap(root.get_visible_rect().size / 2.0)
+			if inside.view.looking():
+				_note(_where, "a tap didn't put the bed down")
+		await _look_at_bed(ward, phone, 1.5)
+		_audit()
+		await _press_real(inside.bar, "SignSit")
+		await _look_at_bed(ward, phone, 0.5)
+		_audit()
+		if phone != null:
+			await _walk_to(ward, phone, Vector3(0.15, 1.05, 0.95), inside.face_point())
+		await _look_at_bed(ward, phone, 4.0)
+		_audit()
+		if not ward.profile.has_flag("sat_with_" + inside.patient_id()):
+			_note(_where, "sitting down wasn't noticed")
+		if phone != null:
+			await _walk_to(ward, phone, Vector3(0.28, 1.6, 1.12), inside.face_point())
+		for turn in 8:
+			if inside.choosing_next or ward.rounds == null or ward.view == null and not ward.is_talking():
+				break
+			await _bed_talk(ward, phone)
+			await _bed_task(ward, phone)
+		if inside.choosing_next:
+			_audit()
+			await _press_real(inside.bar, "Pick_" + ward._go_place())
+			await _look_at_bed(ward, phone, 1.5)
+			if not ward.is_talking():
+				_note(_where, "the next bed didn't come")
+			_audit()
+		elif kind != "room":
+			_note(_where, "nobody is asked who is next")
+		if ward.rounds != null and ward.rounds.showing():
+			await _press_real(inside.bar, "StepOut")
+			await _seconds(ward, 0.5)
+			if ward.rounds != null:
+				_note(_where, "Step out didn't step out")
+		_audit()
+		TableView.link_override = null
+		RoomGuard.outside = false
+		GameSettings.current.bedside = false
+		await _drop(ward)
+
+
+## A talk at the bed, tapped through, the first answer each time.
+func _bed_talk(ward: Ward, phone: FakeTableLink) -> void:
+	for turn in 80:
+		if not ward.is_talking():
+			return
+		if ward.talk_ui.is_choosing():
+			_audit()
+			await _press_real(ward.talk_ui, "Reply1")
+			if ward.talk_ui.is_choosing():
+				_note(_where, "the first answer can't be tapped")
+				ward.story.choose(0)
+		else:
+			# Once for the rest of the line, once for the next.
+			await _real_tap(root.get_visible_rect().size * Vector2(0.62, 0.4))
+			await _look_at_bed(ward, phone, 0.1)
+			await _real_tap(root.get_visible_rect().size * Vector2(0.62, 0.4))
+		await _look_at_bed(ward, phone, 0.5)
+		if turn % 3 == 0:
+			_audit()
+	_note(_where, "the talk never ended")
+
+
+## A history or an examination at the bed, by touch, or by leaning in.
+func _bed_task(ward: Ward, phone: FakeTableLink) -> void:
+	await _look_at_bed(ward, phone, 1.5)
+	if ward.view is HistoryView:
+		if phone != null:
+			await _walk_to(ward, phone, Vector3(0.12, 1.6, 1.4), ward.rounds.face_point())
+		_audit()
+		for turn in 2:
+			for found in ward.view.find_child("Questions", true, false).find_children("*", "Button", true, false):
+				if not (found as Button).disabled and (found as Button).is_visible_in_tree():
+					await _real_tap((found as Button).get_global_rect().get_center())
+					break
+			await _look_at_bed(ward, phone, 2.0)
+			_audit()
+		var asked := (ward.view.task as HistoryTask).asked.size()
+		if asked < 2:
+			_note(_where, "tapping questions asked only %d" % asked)
+		await _press_real(ward.view, "Done")
+	elif ward.view is ExamView:
+		var view := ward.view as ExamView
+		var exam := view.task as ExamTask
+		if phone != null:
+			await _walk_to(ward, phone, Vector3(-0.1, 1.6, 0.95), Vector3(-0.2, 0.85, 0))
+		_audit()
+		for entry in exam.spots.slice(0, 2):
+			var id := str(entry["id"])
+			if phone != null:
+				var there := ward.rounds.to_local(view.spot_point(id) as Vector3)
+				await _walk_to(ward, phone, there + Vector3(0.05, 0.42, 0.28), there)
+				await _look_at_bed(ward, phone, 1.2)
+			else:
+				await _real_tap(ward.camera.unproject_position(view.spot_point(id) as Vector3))
+				await _look_at_bed(ward, phone, 1.5)
+			_audit()
+			if not exam.is_examined(id):
+				_note(_where, "%s wasn't examined" % id)
+				view.examine(id)
+		await _look_at_bed(ward, phone, 1.0)
+		await _press_real(view, "Decide")
+		await _look_at_bed(ward, phone, 0.6)
+		_audit()
+		await _press_real(view, str(exam.diagnoses[0]["id"]).to_pascal_case())
+	else:
+		return
+	for frame in 400:
+		if ward.view == null or ward.view.result_open():
+			break
+		if phone != null:
+			phone.take(false)
+		ward.update(1.0 / 30.0)
+	await _settle()
+	_audit()
+	if ward.view != null:
+		await _press_real(ward.view.find_child("Result", true, false), "Done")
+	await _look_at_bed(ward, phone, 1.0)
 
 
 ## Somebody on the benches collapses: CPR on the player's own floor.

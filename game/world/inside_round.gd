@@ -96,6 +96,8 @@ var _down_for := 0.0
 var _then := ""
 var _then_in := 0.0
 var _told := ""
+## The examination that leaning in was explained at.
+var _shown_how: ExamTask
 var _state := ""
 var _turn_in := 0.0
 var _has_bed := false
@@ -695,23 +697,28 @@ func _tick_lean(delta: float) -> void:
 	var task := exam.task as ExamTask
 	if task.phase != "examine":
 		return
+	if _shown_how != task and not ward.profile.has_flag("leant_in"):
+		_shown_how = task
+		bar.say(str(said()["lean"]), 8.0)
 	var eyes := view.eyes()
+	# What they look at, out of what is near enough to touch.
 	var nearest := ""
-	var least := LEAN
+	var least := LEAN_AT
 	for entry in task.spots:
 		var id := str(entry.get("id", ""))
 		var point: Variant = exam.spot_point(id)
 		if point == null or task.is_examined(id):
 			continue
 		var place := to_local(point as Vector3)
-		var far := eyes.origin.distance_to(place)
-		if far < least and (-eyes.basis.z).angle_to(place - eyes.origin) < LEAN_AT:
-			least = far
+		var off := (-eyes.basis.z).angle_to(place - eyes.origin)
+		if off < least and eyes.origin.distance_to(place) < LEAN:
+			least = off
 			nearest = id
 	var was := float(_leant.get(nearest, 0.0))
 	_leant = {nearest: was + delta} if not nearest.is_empty() else {}
 	if was + delta >= LEAN_FOR and not nearest.is_empty():
 		_leant.clear()
+		ward.profile.set_flag("leant_in", true)
 		exam.examine(nearest)
 
 
@@ -787,6 +794,9 @@ func _show(yes: bool) -> void:
 		if ward.view != null:
 			ward.view.elsewhere = false
 			ward.view.make_room(0.0)
+			if ward.view is ExamView:
+				(ward.view as ExamView).keep_clear = []
+				(ward.view as ExamView).own_eyes = false
 			_own_monitor(true)
 		view.rest(ward.camera, ward.room_environment(), ward.room_sky())
 		Speech.come_from(0.0, true)
@@ -987,6 +997,9 @@ func hold(camera: FitCamera, _delta: float) -> void:
 		ward.view.make_room(left)
 		bar.over = maxf(bar.over, ward.view.coach_height())
 		_own_monitor(false)
+		if ward.view is ExamView:
+			(ward.view as ExamView).keep_clear = bar.touched()
+			(ward.view as ExamView).own_eyes = not view.drawn
 	var clear := bar.taken()
 	if ward.hud.toast_showing():
 		clear.append(ward.hud.toast_rect())

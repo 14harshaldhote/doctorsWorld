@@ -13,6 +13,12 @@ const MONITOR_SIZE := Vector2(236, 128)
 
 var monitor: VitalsMonitor
 var _spots_layer: Control
+## What else on the screen the dots keep out from under (the way out of a
+## bedside, the pad to walk with).
+var keep_clear: Array[Rect2] = []
+## True when the player leans over a bed on their own floor: a place they
+## aren't looking at has no dot then.
+var own_eyes := false
 var _spots := {}
 var _notes_card: PanelContainer
 var _notes: VBoxContainer
@@ -226,6 +232,8 @@ func _spread_dots() -> void:
 	for panel: Control in [_header, _notes_card, monitor, _coach_box, _decide]:
 		if panel != null and panel.is_visible_in_tree():
 			panels.append(Rect2(panel.global_position - global_position, panel.size).grow(UiKit.px(4)))
+	for rect in keep_clear:
+		panels.append(Rect2(rect.position - global_position, rect.size).grow(UiKit.px(4)))
 	var screen := get_viewport_rect().size if is_inside_tree() else size
 	var edge := UiKit.safe_insets()
 	var inside := Rect2(Vector2(edge.x + half, edge.y + half),
@@ -247,7 +255,7 @@ func _spread_dots() -> void:
 			var dot_box := Rect2(centres[index] - Vector2(half, half), Vector2(half, half) * 2.0)
 			for panel in panels:
 				if panel.intersects(dot_box):
-					centres[index] = _out_of(panel, centres[index], half)
+					centres[index] = _out_of(panel, centres[index], half, inside, panels)
 					moved = true
 			if inside.has_area():
 				centres[index] = centres[index].clamp(inside.position, inside.end)
@@ -257,15 +265,25 @@ func _spread_dots() -> void:
 		shown[index].position = centres[index] - Vector2(shown[index].size.x / 2.0, half)
 
 
-## The nearest place for a dot centred at point to sit clear of a panel.
-static func _out_of(panel: Rect2, point: Vector2, half: float) -> Vector2:
+## The nearest place for a dot centred at point to sit clear of a panel: on
+## the screen and not under the next panel, if there is such a place.
+static func _out_of(panel: Rect2, point: Vector2, half: float, bounds: Rect2, panels: Array[Rect2]) -> Vector2:
 	var options := [
 		Vector2(point.x, panel.position.y - half), Vector2(point.x, panel.end.y + half),
 		Vector2(panel.position.x - half, point.y), Vector2(panel.end.x + half, point.y),
 	]
-	var best: Vector2 = options[0]
+	var best := point
+	var least := INF
 	for option: Vector2 in options:
-		if option.distance_to(point) < best.distance_to(point):
+		var cost := option.distance_to(point)
+		if bounds.has_area() and not bounds.grow(1.0).has_point(option):
+			cost += 10000.0
+		var box := Rect2(option - Vector2(half, half), Vector2(half, half) * 2.0).grow(-0.5)
+		for other in panels:
+			if other != panel and other.intersects(box):
+				cost += 5000.0
+		if cost < least:
+			least = cost
 			best = option
 	return best
 
@@ -295,9 +313,11 @@ func _sync() -> void:
 		var point: Variant = spot_point(spot_id)
 		var shown := cam != null and point != null and not cam.is_position_behind(point as Vector3) \
 			and exam.phase == "examine" and not result_open()
+		var at := cam.unproject_position(point as Vector3) if shown else Vector2.ZERO
+		if shown and own_eyes and not Rect2(Vector2.ZERO, get_viewport_rect().size).has_point(at):
+			shown = false
 		holder.visible = shown
 		if shown:
-			var at := cam.unproject_position(point as Vector3)
 			holder.reset_size()
 			holder.position = at - Vector2(holder.size.x / 2.0, UiKit.px(DOT) / 2.0)
 		var dot := holder.get_node("Dot") as Button

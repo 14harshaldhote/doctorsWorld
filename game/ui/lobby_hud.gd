@@ -61,6 +61,7 @@ var _toast_top := -1.0
 ## it, or go under it.
 var beside: Control
 var talk: ConversationUi
+var _toast_waits := false
 var _beside_was := Rect2()
 var _portrait_rig: AvatarRig
 var _shown_level := -1
@@ -488,7 +489,6 @@ func today_dot() -> bool:
 ## Shows a short message under the clock for a few seconds.
 func toast(text: String, seconds: float = 3.0) -> void:
 	_toast_label.text = text
-	_toast.modulate.a = 1.0
 	_fit_toast()
 	if not _toast.visible:
 		_toast.visible = true
@@ -560,7 +560,7 @@ func _fit_toast() -> void:
 
 
 func toast_showing() -> bool:
-	return _toast.visible and _toast.modulate.a > 0.0
+	return _toast.visible and not _toast_waits
 
 
 ## The toast's rectangle on screen, for tests.
@@ -879,7 +879,8 @@ func is_talking() -> bool:
 func _process(delta: float) -> void:
 	_tick_phone(delta)
 	if _toast_time > 0.0:
-		if talk != null and talk.is_choosing():
+		_toast_waits = talk != null and talk.is_choosing()
+		if _toast_waits:
 			# The answers have that part of the screen. It waits its turn.
 			_toast.modulate.a = 0.0
 			return

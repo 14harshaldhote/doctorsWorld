@@ -1899,6 +1899,43 @@ Each remark about the player's room is made once in a career (flags
 or `floor`) and `profile.gd -- bedside,home`: about 1 ms a frame of the game's
 own code, drawn or in a real room.
 
+### Ward 4's story patients at the bedside (1.38.0)
+
+`Ward.step_to_round()` makes an `InsideRound` (`ward.rounds`) for the bed the
+story has the doctor at, and `leave_round()` frees it. Which bed that is comes
+from `Ward.round_bed()`: a talk, a history, an examination or a crisis at a bed
+with somebody in it, and nothing else going on (`round_free()`). The choice is
+kept with casualty's (`GameSettings.bedside`), and `_talk()` steps to the bed by
+itself from then on. In a real room the talk's lines are held (`_held_steps`)
+until the bed is on the floor.
+
+- **`InsideBed`** (`game/world/inside_bed.gd`) is what casualty's bed and the
+  ward's have in common; `InsideCubicle` and `InsideRound` extend it.
+- **`InsideRound`** (`game/world/inside_round.gd`) takes the place of the
+  `WardBed` (hidden, and `turned`: the doctor on the patient's right, everybody
+  else on the other side, and back again when it is left). `PLACES` are the
+  places people stand, `clear_place()` moves them off the player's furniture,
+  `way_in()` is where the story's people come from in a real room, and
+  `_fetch()` brings over whoever speaks from across the ward.
+- **The talk** is `ConversationUi` as ever. With `elsewhere` on, its line is
+  drawn beside whoever says it (`InsideBar.speak`), a tap goes on and a drag
+  turns the head. `TrainingView.elsewhere` does the same for a trainer.
+- **Examining.** `_tick_lean()` examines what the phone looks at from under
+  `LEAN` metres, held for `LEAN_FOR` seconds. Taps work as well, and are the
+  only way on the drawn ward.
+- **Sitting.** `_tick_sitting()` wants the phone `DOWN_BY` lower than it was
+  held, or under `SITTING` metres, for `SIT_FOR` seconds near the bed. What is
+  noticed is in `story/inside.json`, "round": one line for each person, once in
+  a career, and `TRUST` more trust.
+- **`AvatarRig.at_rest`** (the mark `bed6:rest`) is somebody who has died: eyes
+  closed, nothing moves. Sitting down then is for whoever came with them.
+- **First words.** A case with `"opens": "patient"` in `story/cases.json` starts
+  with the patient's own line, in their own voice, not the trainer's.
+
+Checks: `tests/unit/test_round.gd`, the `rounds` part of `device_audit.gd`,
+`tools/round_look.gd` (`4:lakshmi,5:kunal` and `room`, `home`, `outside`,
+`iphone`, `quick`, `all`) and `profile.gd -- round`.
+
 ### Trying it on real walks
 
 `tools/walk_check.gd` plays real walks through all this and says how far the

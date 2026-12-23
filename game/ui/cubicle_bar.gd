@@ -191,6 +191,15 @@ func pick(which: String) -> Button:
 	return _list.get_node_or_null("Pick_" + which) as Button
 
 
+## The parts of it that a finger is meant for.
+func touched() -> Array[Rect2]:
+	var found: Array[Rect2] = []
+	for part: Control in [ways, _list, pad, move, picture]:
+		if part.is_visible_in_tree() and part.size.y > 1.0:
+			found.append(part.get_global_rect())
+	return found
+
+
 ## The parts of the screen that are taken, which nothing hung on a place at
 ## the bedside may cover.
 func taken() -> Array[Rect2]:

@@ -3,8 +3,8 @@
 What can go wrong for a real person playing Doctors World, what the game does
 about it, and what it can't do. Written with 1.35.0, when the operating
 theatre started standing on people's own floors, again with 1.36.0, when it
-started noticing what else is there and went outdoors, and with 1.37.0, when
-casualty's patients followed.
+started noticing what else is there and went outdoors, with 1.37.0, when
+casualty's patients followed, and with 1.38.0, when Ward 4's did.
 
 The guidance followed: Google's advice for AR apps
 ([Keep the user safe](https://developers.google.com/ar/design/user/safety-comfort))
@@ -27,6 +27,8 @@ and Apple's Human Interface Guidelines on augmented reality.
 | Climbing on something for a better view | Phone higher than 2.05 metres: stop, and no carrying on until it's down. |
 | Walking down a step | Phone 45 cm lower than at the start while walking: stop. |
 | Kneeling for CPR | Somebody whose heart stops lies where the bed stood, on floor already known to be clear. Kneeling is asked for, slowly, and never needed: everything works standing. Compressions are a finger on the screen, so nobody leans on a phone or on the floor. The stops for walls, people and speed stay on, and wait in front of everything else. |
+| Sitting down on a chair or a bed that isn't there | Sitting with a patient is the player's own idea of a seat: "on something of yours, close to the bed. This bed only holds people who aren't there." The hospital's empty chair and the doctor's stool are never drawn in a real room. |
+| Leaning on a bed that isn't there | Examining needs a look from arm's length for under a second, never a touch or a reach across. A tap on the screen does the same. |
 | Sitting down on somebody who isn't there | A relative takes a real seat only when the player isn't by it, and gets up when they come near. |
 | A dark room | Under 60 lux for three seconds: "Put a light on before you take a step." |
 | Hurrying because a clock is running | In a real room every clock in the operation waits while the player is away from the table, and nobody hands the tool over for being slow. |
@@ -55,7 +57,8 @@ outside, seated or no camera.
 The stops are in `game/world/room_guard.gd`, what is known about the room in
 `room_map.gd`, people and animals in `room_people.gd`, the words in
 `story/inside.json` under "safety", and the tests in
-`tests/unit/test_inside.gd`, `test_real_room.gd` and `test_cubicle.gd`.
+`tests/unit/test_inside.gd`, `test_real_room.gd`, `test_cubicle.gd` and
+`test_round.gd`.
 
 ## Tried on real walks
 

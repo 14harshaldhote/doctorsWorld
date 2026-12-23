@@ -691,6 +691,25 @@ much of your life to give it.
 - No camera, or a Mac? The bed brings its own cubicle. Same patients, same
   complaints.
 
+### The ward round, in your living room
+
+- Everyone the story puts in a Ward 4 bed now lies in yours. Rohit, Mrs.
+  Pillai, Mr. Fernandes and his two children who agree on nothing. Press At
+  the bedside once and every bed after that comes to you.
+- They look at you when they talk. You look at them when you answer. It's
+  called bedside manner, and until now you've been doing it from the ceiling.
+- To examine somebody, lean in over the place and hold still. That's it.
+  That's what the six years were for.
+- Sit down. On something of yours, close to the bed. They notice. Everyone
+  notices differently, and not one of them says thank you.
+- The family stands on the other side of the bed, where families have always
+  stood, exactly where you needed to be.
+- Anyone with an opinion walks over from the desk to give it to you in person.
+- Night on the ward and broad daylight at your place? One of you is on the
+  wrong shift. The game will mention it.
+- Outdoors, the beds have been wheeled out for some air. There's paperwork.
+- No camera, or a Mac? The ward brings its own walls, and a stool.
+
 ### Your own safety, for once
 
 - The patient is made up. Your furniture isn't. Before the camera comes on,

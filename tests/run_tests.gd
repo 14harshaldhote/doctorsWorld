@@ -101,6 +101,9 @@ func _run_suite() -> bool:
 		for method_name in methods:
 			total += 1
 			catcher.take()
+			# Noon, whatever the clock says: at three at night the game has a
+			# word with whoever is still up, which would walk into other tests.
+			Triggered.hour_override = 12
 			var case: TestCase = script.new()
 			case.tree = self
 			case.call(method_name)

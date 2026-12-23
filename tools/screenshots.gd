@@ -27,6 +27,8 @@ var _only := ""
 
 
 func _initialize() -> void:
+	# The same pictures at any hour (Triggered notices a player up at three).
+	Triggered.hour_override = 12
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:
 		_out = args[0]
@@ -686,6 +688,7 @@ func _daily_shots() -> void:
 	TableView.link_override = null
 	await _inside_shots()
 	await _bedside_shots()
+	await _round_shots()
 
 
 ## The operating theatre from the doctor's own eyes: at the table, at Tom's
@@ -796,6 +799,92 @@ func _bedside_shots() -> void:
 		TableView.link_override = null
 	RoomGuard.agreed = false
 	GameSettings.current.bedside = false
+
+
+## Ward 4's story patients at life size: Mr. Fernandes and his family on a
+## pretend floor at home, Mrs. Pillai examined by leaning in, and sitting
+## down with Mrs. Raman on the drawn ward.
+func _round_shots() -> void:
+	for name_of: String in ["162l-the-family-round-your-floor", "162m-leaning-in", "162n-sitting-with-them"]:
+		if not _wanted(name_of):
+			continue
+		var drawn := name_of == "162n-sitting-with-them"
+		var phone := FakeTableLink.new()
+		phone.said = "unsupported" if drawn else "seeing"
+		phone.flat = Rect2(-6, -6, 12, 12)
+		phone.walls = [[Vector2(-2.0, -3.0), Vector2(-2.0, 3.0)]]
+		TableView.link_override = phone
+		RoomGuard.agreed = true
+		RoomGuard.outside = false
+		GameSettings.current.bedside = false
+		var day: int = {"162l-the-family-round-your-floor": 7, "162m-leaning-in": 4, "162n-sitting-with-them": 5}[name_of]
+		var ward := Ward.new(sample_profile_on_ward(day, ["beds_checked", "casualty_intro", "rider_treated"]))
+		await _shot(name_of, ward, func() -> void:
+			ward.set_process(false)
+			ward.skip_to({4: "lakshmi", 5: "saroja", 7: "joseph"}[day])
+			for frame in 10:
+				ward.update(1.0 / 30.0)
+			if ward.mode == "walk":
+				ward.player.position = ward.bed(ward._go_place()).mark("side")
+				ward.go_to(ward._go_place())
+			for frame in 60:
+				ward.update(1.0 / 30.0)
+			ward.step_to_round()
+			var inside := ward.rounds
+			phone.hold_at(Vector3(0, 1.6, 1.4), Vector3(0, 0, 0.3), false)
+			for frame in 120:
+				phone.take(false)
+				ward.update(1.0 / 30.0)
+			if not drawn:
+				inside.view.put_down()
+				_hold_by_the_bed(ward, phone, Vector3(0.5, 1.6, 1.75), Vector3(-0.15, 0.95, -0.2))
+			for frame in 30:
+				ward.update(1.0 / 30.0)
+			if drawn:
+				inside.sit_down(true)
+			if name_of == "162m-leaning-in":
+				while ward.is_talking() or ward.view == null or ward.view is HistoryView:
+					if ward.view is HistoryView:
+						for entry in (ward.view.task as HistoryTask).questions.slice(0, 2):
+							(ward.view as HistoryView).ask(str(entry["id"]))
+						(ward.view as HistoryView).done_asking()
+						for frame in 240:
+							ward.update(1.0 / 30.0)
+							if ward.view != null and ward.view.result_open():
+								break
+						ward.view.done_pressed.emit()
+					elif ward.is_talking() and ward.talk_ui.is_choosing():
+						ward.story.choose(0)
+					elif ward.is_talking():
+						ward.talk_ui.finish_typing()
+						ward.talk_ui.tap()
+					for frame in 12:
+						ward.update(1.0 / 30.0)
+				var exam := ward.view as ExamView
+				var there := inside.to_local(exam.spot_point("temp") as Vector3)
+				_hold_by_the_bed(ward, phone, there + Vector3(0.22, 0.42, 0.42), there + Vector3(0.12, 0, 0))
+				for frame in 12:
+					ward.update(1.0 / 30.0)
+				exam.examine("temp")
+				for frame in 20:
+					ward.update(1.0 / 30.0)
+			else:
+				for frame in 90:
+					ward.update(1.0 / 30.0)
+				ward.talk_ui.finish_typing()
+			ward._toasts.clear()
+			ward.hud.hide_toast()
+			await process_frame
+			ward.update(0.0))
+		TableView.link_override = null
+	RoomGuard.agreed = false
+	GameSettings.current.bedside = false
+
+
+static func _hold_by_the_bed(ward: Ward, phone: FakeTableLink, at: Vector3, look: Vector3) -> void:
+	var view := ward.rounds.view
+	var turned := Basis(Vector3.UP, view.facing)
+	phone.hold_at(view.anchor + turned * at, view.anchor + turned * look, true)
 
 
 ## The cold open before convocation, the head-injury case in play, the
