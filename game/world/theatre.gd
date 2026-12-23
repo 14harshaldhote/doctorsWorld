@@ -121,6 +121,8 @@ func _ready() -> void:
 	talk_ui.name = "Conversation"
 	talk_ui.mode = ConversationUi.Mode.TALK
 	_layer.add_child(talk_ui)
+	hud.beside = talk_ui.card()
+	hud.talk = talk_ui
 	overlay = StoryOverlay.new(profile)
 	overlay.name = "Overlay"
 	_layer.add_child(overlay)

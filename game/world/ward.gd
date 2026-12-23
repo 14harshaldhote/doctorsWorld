@@ -95,6 +95,8 @@ const BEDS := {
 	"trolley": [Vector3(-5.2, 0, 1.75), -PI / 2, "Admissions"],
 }
 const DESK := Vector3(1.6, 0, 1.45)
+## Somebody this near a bed has come to it.
+const BY_THE_BED := 2.2
 const LIGHTBOX := Vector3(-8.8, 0, -0.35)
 ## Inside the end walls (at x -9.1 and 9.5), where a talk camera can stand.
 const ROOM_MIN_X := -8.8
@@ -142,7 +144,7 @@ const DAYS := {
 			"page": "Dr. Iyer: Lightbox. Leela Thomas is back, with Aarav."},
 		# The week's first death: nobody could have stopped it (stage 25).
 		{"id": "saroja_end", "row": "Bed 6. Now.", "go": "bed6", "talk": "saroja_son", "with": "venkat",
-			"put": [["priya", "bed6:other"]], "put_end": [["saroja", "off"], ["venkat", "off"], ["priya", "off"]],
+			"put": [["saroja", "bed6:rest"], ["priya", "bed6:other"]], "put_end": [["saroja", "off"], ["venkat", "off"], ["priya", "off"]],
 			"page": "Priya: Bed six. Now. Please."},
 		{"id": "saroja_wall", "row": "Dr. Iyer, at the desk", "go": "desk", "talk": "saroja_wall", "with": "iyer",
 			"put": [["iyer", "desk:left"]], "page": "Dr. Iyer: Desk. Five minutes. Bring nothing."},
@@ -339,6 +341,11 @@ var tabletop: WardTable
 ## The day's patients at life size, from the doctor's own eyes (1.37.0), or
 ## null while the doctor sees them the usual way.
 var bedside: InsideCubicle
+## Ward 4's story patients from the doctor's own eyes (1.38.0), or null.
+var rounds: InsideRound
+var _to_bed: Button
+## A talk that waits until the bed stands on the player's floor.
+var _held_steps: Array = []
 var _step := 0.0
 ## The side room's front wall and its sign: see _cut_away_side.
 var _side_front: Array[GeometryInstance3D] = []
@@ -398,6 +405,9 @@ func _ready() -> void:
 	talk_ui.name = "Conversation"
 	talk_ui.mode = ConversationUi.Mode.TALK
 	_layer.add_child(talk_ui)
+	hud.beside = talk_ui.card()
+	hud.talk = talk_ui
+	_build_to_bed()
 	overlay = StoryOverlay.new(profile)
 	overlay.name = "Overlay"
 	_layer.add_child(overlay)
@@ -698,6 +708,8 @@ func put(id: String, where: String) -> void:
 	var rig := rig_for(id)
 	if rig == null:
 		return
+	if rounds != null:
+		rounds.forget(id)
 	if where == "off":
 		_hide(id)
 		return
@@ -708,6 +720,7 @@ func put(id: String, where: String) -> void:
 	rig.rotation = Vector3(0, rig.rotation.y, 0)
 	rig.lying = false
 	rig.sitting = false
+	rig.at_rest = false
 	var parts := where.split(":")
 	var place_name := parts[0]
 	var how := parts[1] if parts.size() > 1 else ""
@@ -717,13 +730,17 @@ func put(id: String, where: String) -> void:
 			"lie":
 				station.lay_down(rig)
 				return
+			"rest":
+				station.lay_down(rig)
+				rig.at_rest = true
+				return
 			"sit":
 				station.sit_up(rig)
 				return
 			"chair":
 				rig.position = station.chair_point()
 				rig.sitting = true
-				rig.rotation.y = station.rotation.y + PI / 2
+				rig.rotation.y = station.chair_facing()
 				return
 		rig.position = station.mark(how)
 		_face(rig, station.pillow_point())
@@ -749,7 +766,8 @@ func _settle_crowd() -> void:
 	var moved := _just_put.duplicate()
 	_just_put.clear()
 	for rig: AvatarRig in moved:
-		if is_instance_valid(rig):
+		# At a bed seen from the doctor's own eyes everybody has a place.
+		if is_instance_valid(rig) and not (rounds != null and rounds.showing() and rounds.places_them(rig)):
 			Crowd.make_room(rig, story.actors.values(), Crowd.area_for(rig, walk_area))
 
 
@@ -1393,6 +1411,13 @@ func _talk(key: String, partner: String) -> void:
 	_camera_mode = "talk"
 	hud.set_talking(true)
 	_refresh_hud()
+	_held_steps = steps
+	if GameSettings.current.bedside and not tabletop.on():
+		step_to_round(false)
+	if rounds != null and rounds.waits():
+		# Nobody starts before the bed is on the floor.
+		return
+	_held_steps = []
 	story.play(steps)
 
 
@@ -1495,6 +1520,11 @@ func _back_to_walking() -> void:
 	_camera_mode = "follow"
 	hud.set_talking(bedside != null and bedside.showing())
 	_refresh_hud()
+	if rounds != null and rounds.showing():
+		# The next one is in a bed as well: that bed can come here.
+		var next := _go_place()
+		rounds.offer_next(next if BEDS.has(next) and bed(next).patient != null and not _waits_for_card() else "")
+		hud.set_talking(rounds.choosing_next)
 
 
 ## The review's promotion: up a rank, with experience topped up to the new
@@ -1877,6 +1907,10 @@ func open_task(task_id: String, which_case: String) -> void:
 	view.name = "Training"
 	view.can_retry = false
 	view.done_text = "Back to the ward"
+	if view is ExamView:
+		(view as ExamView).examined.connect(func(spot_id: String) -> void:
+			if rounds != null:
+				rounds.on_examined(spot_id))
 	var spot := str(BEDS.get(active_bed, ["", "", "Ward"])[2])
 	if task_id == "scan":
 		spot = "X-ray viewer"
@@ -1894,6 +1928,7 @@ func open_task(task_id: String, which_case: String) -> void:
 	view.kicker_override = "%s · %s" % [shift, spot]
 	_layer.add_child(view)
 	_layer.move_child(view, talk_ui.get_index())
+	view.no_leaving()
 	view.done_pressed.connect(_on_done)
 	view.task_finished.connect(_on_task_finished)
 	var station_now := station_for(task_id)
@@ -2038,7 +2073,7 @@ func in_task() -> bool:
 
 
 func is_talking() -> bool:
-	return story.is_playing()
+	return story.is_playing() or not _held_steps.is_empty()
 
 
 # --- Theatre and meetings ---------------------------------------------------------
@@ -2052,6 +2087,8 @@ func _go_to_place(where: String) -> void:
 	place = where
 	if where != "casualty":
 		_shut_bedside()
+	if where != "ward":
+		shut_round()
 	if where == "ward" and player != null and player.position.y < -1.0:
 		# Back up from the theatre or the seminar room: the doctor comes out
 		# by the nurses' station, not still sitting far below the ward.
@@ -2249,11 +2286,18 @@ func perform(step: Dictionary) -> Variant:
 			# In at the door, then across the ward to a mark.
 			put(who, "door")
 			var to: Variant = mark(str(step.get("at", "desk:right")))
+			var from: Variant = rounds.way_in() if rounds != null else null
+			if from != null:
+				(rig_for(who) as AvatarRig).position = from
+				to = rounds.clear_place(to as Vector3) if to != null else from
 			_send(who, to as Vector3 if to != null else DOOR, PEOPLE_SPEED)
 			return func() -> bool: return not is_walking(who)
 		"leave":
 			(rig_for(who) as AvatarRig).sitting = false
-			_send(who, DOOR, PEOPLE_SPEED)
+			if rounds != null:
+				rounds.forget(who)
+			var out: Variant = rounds.way_in() if rounds != null else null
+			_send(who, out as Vector3 if out != null else DOOR, PEOPLE_SPEED)
 			_leaving["salim" if who == "rider" else who] = true
 			return func() -> bool: return not is_walking(who)
 		"put":
@@ -2272,8 +2316,10 @@ func perform(step: Dictionary) -> Variant:
 	return null
 
 
-func on_line(speaker: String, _listener: String) -> void:
+func on_line(speaker: String, listener: String) -> void:
 	_camera_speaker = speaker
+	if rounds != null:
+		rounds.on_line(speaker, listener)
 
 
 # --- Input ------------------------------------------------------------------------
@@ -2283,7 +2329,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if tabletop.input(event, _press_at, _pressed):
 		return
-	if bedside != null and bedside.input(event):
+	if bedside != null and bedside.input(event) or rounds != null and rounds.input(event):
 		return
 	var button := event as InputEventMouseButton
 	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
@@ -2329,10 +2375,16 @@ func update(delta: float) -> void:
 	tabletop.tick(delta)
 	if bedside != null:
 		bedside.tick(delta)
-	if tabletop.waits() or (bedside != null and bedside.waits()):
+	if rounds != null:
+		rounds.tick(delta)
+	if tabletop.waits() or (bedside != null and bedside.waits()) or (rounds != null and rounds.waits()):
 		# Looking for a table to stand on: the hospital waits, the phone doesn't.
 		_place_camera(0.0)
 		return
+	if not _held_steps.is_empty():
+		var steps := _held_steps
+		_held_steps = []
+		story.play(steps)
 	overlay.tick(delta)
 	if _clear_in > 0.0:
 		_clear_in -= delta
@@ -2401,6 +2453,7 @@ func update(delta: float) -> void:
 		var station := station_for(active)
 		if station != null and view != null:
 			station.show_task(view.task, delta)
+	_offer_bedside()
 	_place_camera(UiKit.motion_weight(minf(1.0, delta * 4.0)))
 	_update_tags()
 
@@ -2452,9 +2505,9 @@ func _place_camera(weight: float) -> void:
 		if speaker != null and speaker.visible and speaker.position.y < -10.0:
 			target = target.lerp(speaker.position + Vector3(0, 1.1 if speaker.sitting else 1.3, 0), 0.3)
 		fov = 44.0
-	elif _camera_mode == "talk" and partner != null and partner.visible and _bed_of(partner) != null:
+	elif _camera_mode == "talk" and partner != null and partner.visible and bed_of(partner) != null:
 		# A patient in bed: from the end of the bed, everyone round it.
-		var home := _bed_of(partner)
+		var home := bed_of(partner)
 		goal = home.at(Vector3(0.35, 2.5, 3.0))
 		target = home.at(Vector3(0.0, 0.8, -0.3))
 		fov = 44.0
@@ -2534,7 +2587,9 @@ func _place_camera(weight: float) -> void:
 		(view as OperationView).hold_camera(camera, _environment, _sky)
 	if bedside != null:
 		bedside.hold(camera, _step)
-	_cut_away_side(place == "ward" and (in_side_room(target) or in_side_room(player.position)), weight)
+	if rounds != null:
+		rounds.hold(camera, _step)
+	_cut_away_side(place == "ward" and not (rounds != null and rounds.showing()) and (in_side_room(target) or in_side_room(player.position)), weight)
 
 
 ## True while the camera would follow the doctor about, with no talk, task
@@ -2595,7 +2650,7 @@ func _room_pose() -> Array:
 
 
 ## The bed someone is lying or sitting on, or null.
-func _bed_of(rig: AvatarRig) -> WardBed:
+func bed_of(rig: AvatarRig) -> WardBed:
 	for bed_id: String in BEDS:
 		if bed(bed_id).patient == rig:
 			return bed(bed_id)
@@ -4592,12 +4647,166 @@ func add_under_card(control: Control) -> void:
 	_layer.move_child(control, hud.get_index())
 
 
+## Lays something of a ward round's over the talk, whose replies stay in
+## reach where nothing covers them.
+func add_over_talk(control: Control) -> void:
+	_layer.add_child(control)
+	_layer.move_child(control, talk_ui.get_index() + 1)
+
+
 func room_environment() -> Environment:
 	return _environment
 
 
 func room_sky() -> Color:
 	return _sky
+
+
+# --- Ward 4 from the doctor's own eyes (1.38.0) ---------------------------------------
+
+## Stands the doctor by the bed they have come to, at life size. The choice
+## is remembered with casualty's, unless it is only being followed.
+func step_to_round(chosen: bool = true) -> void:
+	if chosen:
+		_remember_bedside(true)
+	var where := round_bed()
+	if rounds != null or where.is_empty():
+		return
+	if tabletop.on():
+		tabletop.toggle()
+		tabletop.cut()
+	_routes.erase("you")
+	_to_bed.visible = false
+	rounds = InsideRound.new(self)
+	rounds.open(where)
+
+
+## Back to seeing the ward the usual way.
+func leave_round() -> void:
+	_remember_bedside(false)
+	shut_round()
+	show_walking()
+
+
+func shut_round() -> void:
+	if rounds != null:
+		var leaving := rounds
+		rounds = null
+		leaving.shut()
+
+
+## The clock, the pager and the ways out again, if the doctor is walking.
+func show_walking() -> void:
+	hud.set_talking(mode not in ["walk", "approach"])
+	_refresh_hud()
+	settle_camera()
+
+
+## True while nothing has the doctor that isn't about a patient in a bed.
+func round_free() -> bool:
+	return place == "ward" and faint == null and fall == null and code_patient == null and family == null and wall == null \
+		and feelings.moment_card() == null and not tabletop.on() and not _waits_for_card()
+
+
+## A card over a dark screen ("Fifty minutes later").
+func _waits_for_card() -> bool:
+	return overlay.card_left() > 0.0
+
+
+## The bed the doctor is at, talking to somebody or examining them, or "".
+func round_bed() -> String:
+	if not round_free() or not (is_talking() or (view != null and active in ["history", "exam", "crisis"])):
+		return ""
+	var with := bed_of(rig_for(talking_with)) if is_talking() and rig_for(talking_with) != null else null
+	var which := with.id if with != null else active_bed if view != null else _go_place()
+	if not BEDS.has(which):
+		return ""
+	if bed(which).patient == null and str(beat().get("id", "")) != "saroja_end":
+		return ""
+	return which if near_place(player.position, which, BY_THE_BED) else ""
+
+
+## Who lies in a bed, by name.
+func name_in(which: WardBed) -> String:
+	var partner := str(beat().get("with", ""))
+	if rig_for(partner) != null and rig_for(partner) == which.patient:
+		return story.runner.display_name(partner)
+	for id: String in people:
+		if people[id]["rig"] == which.patient:
+			return story.runner.display_name(id)
+	return which.label
+
+
+## The bed the story sends the doctor to has come to them.
+func come_to_bed(which: String) -> void:
+	if which != _go_place() or story.is_playing() or mode not in ["walk", "approach"] or place != "ward":
+		return
+	heading = ""
+	mode = "approach"
+	_routes.erase("you")
+	player.position = bed(which).mark("side")
+	_arrive()
+
+
+## True for somebody whose way ends this near a place.
+func comes_to(id: String, place_there: Vector3, within: float) -> bool:
+	if not _routes.has(id):
+		return false
+	var path: PackedVector2Array = (_routes[id] as Dictionary)["path"]
+	return not path.is_empty() and path[-1].distance_to(Vector2(place_there.x, place_there.z)) < within
+
+
+## Somebody on their way is there.
+func arrive_now(id: String) -> void:
+	if not _routes.has(id):
+		return
+	var path: PackedVector2Array = (_routes[id] as Dictionary)["path"]
+	var rig := rig_for(id)
+	if not path.is_empty() and rig != null:
+		rig.position = Vector3(path[-1].x, rig.position.y, path[-1].y)
+	rig.moving = 0.0
+	_routes.erase(id)
+
+
+## Sends somebody across the ward to the doctor's bed.
+func send_over(id: String, there: Vector3) -> void:
+	_send(id, there, PEOPLE_SPEED)
+
+
+## Whoever says the line on show, by their name in the story.
+func speaking() -> String:
+	return _camera_speaker
+
+
+## The way to a patient's bedside, wherever the usual shot shows one.
+func _offer_bedside() -> void:
+	var over := view != null and view.result_open()
+	var yes := (rounds == null or not rounds.showing()) and not over and not round_bed().is_empty() and not hud.menu_open()
+	if yes:
+		# Under an emergency's monitor, over everything else.
+		var under := UiKit.px(ExamView.MONITOR_SIZE.y + 8) if view is ExamView and (view as ExamView).monitor != null else 0.0
+		_to_bed.offset_top = UiKit.px(12) + UiKit.safe_insets().y + under
+		_to_bed.offset_bottom = _to_bed.offset_top
+	if yes == _to_bed.visible:
+		return
+	_to_bed.visible = yes
+	if rounds == null or not rounds.showing():
+		talk_ui.make_room(UiKit.px(48) if yes else 0.0, 0.0)
+
+
+func _build_to_bed() -> void:
+	_to_bed = UiKit.ghost_button(str(InsideRound.said()["step_in"]), 40, 14)
+	_to_bed.name = "ToBed"
+	_to_bed.theme = UiKit.theme()
+	_to_bed.focus_mode = Control.FOCUS_NONE
+	_to_bed.anchor_left = 1.0
+	_to_bed.anchor_right = 1.0
+	_to_bed.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_to_bed.offset_right = -UiKit.px(14) - UiKit.safe_insets().x
+	_to_bed.offset_left = _to_bed.offset_right
+	_to_bed.visible = false
+	_to_bed.pressed.connect(step_to_round)
+	_layer.add_child(_to_bed)
 
 
 ## The task list becomes casualty's board: who's waiting, sickest first,

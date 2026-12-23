@@ -25,6 +25,8 @@ var about := ""
 ## The patient's cast id, for their name and voice.
 var actor := ""
 var opening := ""
+## True when the first words are the patient's own, not the trainer's.
+var patient_opens := false
 ## What the station shows: "belly" (lying), "wrist" (sitting) or "trauma".
 var body := "belly"
 var spots: Array[Dictionary] = []
@@ -57,6 +59,7 @@ func _init(which_case: String = "lakshmi_exam") -> void:
 	about = str(data.get("about", ""))
 	actor = str(data.get("actor", ""))
 	opening = str(data.get("opening", ""))
+	patient_opens = str(data.get("opens", "")) == "patient"
 	body = str(data.get("body", "belly"))
 	him = str(data.get("him", "him"))
 	his = str(data.get("his", "his"))

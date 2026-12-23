@@ -233,8 +233,36 @@ func place(big: Vector2, wanted: Vector2, clear: Array[Rect2]) -> Vector2:
 				at = best
 				moved = true
 		if not moved:
-			break
-	return at
+			return at
+	return _free_corner(big, at, wanted, least, most, clear)
+
+
+## When going round one thing keeps ending under the next: the nearest place
+## along any two edges that is clear of everything, or "at" if there is none.
+func _free_corner(big: Vector2, at: Vector2, wanted: Vector2, least: Vector2, most: Vector2, clear: Array[Rect2]) -> Vector2:
+	var across: Array[float] = [at.x, least.x, most.x]
+	var down: Array[float] = [at.y, least.y, most.y]
+	for rect in clear:
+		across.append_array([rect.position.x - big.x - 2.0, rect.end.x + 2.0])
+		down.append_array([rect.position.y - big.y - 2.0, rect.end.y + 2.0])
+	var best := at
+	var nearest := INF
+	for x in across:
+		if x < least.x - 0.5 or x > most.x + 0.5:
+			continue
+		for y in down:
+			var far := Vector2(x, y).distance_to(wanted)
+			if y < least.y - 0.5 or y > most.y + 0.5 or far >= nearest:
+				continue
+			var free := true
+			for rect in clear:
+				if Rect2(Vector2(x, y), big).intersects(rect):
+					free = false
+					break
+			if free:
+				nearest = far
+				best = Vector2(x, y)
+	return best
 
 
 # --- Signs -----------------------------------------------------------------------------

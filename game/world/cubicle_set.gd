@@ -42,6 +42,7 @@ var canopy: Node3D
 var chart: Node3D
 var pillow: Node3D
 var blanket: Node3D
+var _banner := ""
 var _things := {}
 var _ring: MeshInstance3D
 var _screen_port: SubViewport
@@ -49,8 +50,10 @@ var _screen: VitalsMonitor
 var _drawn_in := 0.0
 
 
-func _init() -> void:
+## banner: what the canopy says outdoors, if not casualty's health camp.
+func _init(banner: String = "") -> void:
 	name = "CubicleSet"
+	_banner = banner if not banner.is_empty() else str(InsideTheatre.data()["bedside"]["banner"])
 	_build_bed()
 	_build_monitor()
 	_build_kit()
@@ -354,7 +357,7 @@ func _build_canopy() -> void:
 		LowPoly.put(canopy, LowPoly.cylinder(0.014, 0.014, half.x * 2.0, 6, FRAME), Vector3(0, 2.3, z), Vector3(0, 0, PI / 2))
 	var banner := LowPoly.joint(canopy, "Banner", Vector3(0, 1.98, -half.y))
 	LowPoly.put(banner, LowPoly.box(Vector3(2.6, 0.36, 0.01), Color("#127C80")), Vector3.ZERO)
-	var words := LabStation.label3d(str(InsideTheatre.data()["bedside"]["banner"]), 40, Color.WHITE, 0.0036)
+	var words := LabStation.label3d(_banner, 40, Color.WHITE, 0.0036)
 	words.position = Vector3(0, 0, 0.008)
 	banner.add_child(words)
 	canopy.visible = false

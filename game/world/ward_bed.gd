@@ -19,12 +19,23 @@ const LIE_AT := Vector3(0, MATTRESS_TOP + 0.12, 0.95)
 ## How long somebody grown-up lies there.
 const PERSON := 1.66
 const SIT_AT := Vector3(0.36, 0.2, 0.15)
+## Places round a turned bed (see turned), where the doctor and the family
+## have changed sides, and where somebody sits on its edge.
+const TURNED := {
+	"side": Vector3(-0.84, 0, -0.1), "other": Vector3(0.8, 0, -0.45), "chair": Vector3(0.92, 0, 0.15),
+	"foot": Vector3(-0.2, 0, 1.5), "head": Vector3(0.8, 0, -0.95), "top": Vector3(-0.15, 0, -1.5),
+}
+const SIT_TURNED := Vector3(-0.22, 0.2, 0.12)
 
 var label := ""
 var trolley := false
 ## A trolley's drip pole at the head end (off for the trolley run, where it
 ## would stand in front of the doctor's eyes).
 var with_pole := true
+## True while the doctor is at this bed with their own eyes (InsideRound).
+## They stand on the patient's right then, as doctors do, and everybody
+## else has the other side.
+var turned := false
 var patient: AvatarRig
 var _blanket_flat: Node3D
 var _blanket_up: Node3D
@@ -93,13 +104,20 @@ func _build() -> void:
 
 ## Where a visitor sits beside the bed (on the far side from the doctor).
 func chair_point() -> Vector3:
-	return at(Vector3(-0.95, 0, 0.75))
+	return at(TURNED["chair"] if turned else Vector3(-0.95, 0, 0.75))
+
+
+## The way somebody on that chair faces.
+func chair_facing() -> float:
+	return rotation.y + (-PI / 2 if turned else PI / 2)
 
 
 ## Places around the bed: "side" (the doctor's spot), "other" (across the
 ## bed), "chair" (the visitor's chair), "foot" (standing at the foot) and
 ## "head" (by the pillow, on the doctor's side).
 func mark(which: String) -> Vector3:
+	if turned:
+		return at(TURNED.get(which, TURNED["side"]))
 	match which:
 		"other":
 			return at(trainer_spot)
@@ -146,8 +164,8 @@ func sit_up(rig: AvatarRig) -> void:
 	rig.lying = false
 	rig.sitting = true
 	rig.moving = 0.0
-	rig.position = at(SIT_AT)
-	rig.rotation = Vector3(0, rotation.y + PI / 2, 0)
+	rig.position = at(SIT_TURNED if turned else SIT_AT)
+	rig.rotation = Vector3(0, rotation.y + (-PI / 2 if turned else PI / 2), 0)
 	_blanket_flat.visible = true
 	_blanket_up.visible = false
 	_blanket_legs.visible = false

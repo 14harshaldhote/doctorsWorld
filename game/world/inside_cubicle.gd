@@ -1,5 +1,5 @@
 class_name InsideCubicle
-extends Node3D
+extends InsideBed
 ## Seeing the day's patients from the doctor's own eyes at life size
 ## (1.37.0). On a phone with a camera the bed stands on the player's own
 ## floor and every patient of the shift is brought to it; anywhere else the
@@ -17,11 +17,6 @@ extends Node3D
 ## patients the bed stays where it is and the doctor picks who is next.
 ## Outdoors it is a health camp: a canopy, and the queue at the foot end.
 
-## The bed, and the doctor's own strip beside it, have to be on clear floor.
-const NEEDS: Array[Rect2] = [Rect2(-1.12, -0.4, 2.26, 0.8), Rect2(-0.6, 0.4, 1.5, 0.7)]
-const YOU := Vector3(-0.1, 0, 0.84)
-const CHEST := Vector3(-0.32, 0.95, 0)
-const FACE := Vector3(-0.72, 0.95, 0)
 const KIT := Rect2(-0.5, -0.3, 1.0, 0.6)
 ## Ways to have the trolley, best first: where it stands, how it is turned
 ## and where the doctor stands to reach it.
@@ -34,13 +29,6 @@ const LAYOUTS := [
 ## is against a wall.
 const MONITOR := Vector3(-1.32, 0, -0.5)
 const MONITOR_BY_WALL := Vector3(-0.86, 0, -0.82)
-const HEAD_END := -1.12
-## Relatives sit down on something real of the player's this near the bed,
-## and get up again when the player comes this close to it.
-const SEAT_WITHIN := 2.8
-const SEAT_IS_YOURS := 0.75
-const SEAT_REST := 12.0
-const WALKS := 0.85
 ## Where the chest of somebody on the floor is, in the bed's own places.
 const ON_THE_FLOOR := Vector3(-0.3, 0, 0.12)
 ## Eyes as low as this are those of somebody who has knelt down.
@@ -51,9 +39,6 @@ const NURSE_SPOTS := [Vector3(0.82, 0, -0.8), Vector3(1.45, 0, -0.45), Vector3(0
 const QUEUE := [Vector3(2.75, 0, -0.35), Vector3(3.35, 0, -0.3), Vector3(3.95, 0, -0.38)]
 ## The drawn cubicle's floor to walk on.
 const CUBICLE := Rect2(-1.35, -1.8, 4.3, 3.05)
-## Everything that is brought to the player's floor is drawn on this layer
-## too, so that the rest of the hospital can be left out.
-const LAYER := 18
 ## How near the doctor must be to touch the patient, and the trolley.
 const AT_THE_BED := 1.3
 const REACH := 1.15
@@ -63,29 +48,12 @@ const LEAN := 0.8
 const LEAN_AT := 0.42
 const LEAN_FOR := 0.9
 const LISTEN_FOR := 2.6
-## Letters a second of a line, and how long it stays: this long, and this
-## much more for every letter.
-const LETTERS := 42.0
-const STAYS := 3.0
-const STAYS_MORE := 0.055
 const MOST_LISTED := 4
-## How far above the hips the blanket ends, for a grown-up.
-const WAIST := 0.16
-const LOOK_AGAIN := 0.7
 
-var ward: Ward
-var stage: CubicleSet
-var view: InsideView
-var bar: CubicleBar
-var keeper: RoomKeeper
-var screen: Control
 ## Who is in the bed, or null.
 var patient: ShiftPatient
-var relative: AvatarRig
 var nurse: AvatarRig
 var queue := {}
-## Where the trolley and everybody stand now.
-var places := {}
 ## True while the chart is open.
 var reading := false
 ## True while the list of questions is up.
@@ -93,43 +61,24 @@ var asking := false
 ## Seconds left of listening to the chest, or 0.
 var listening := 0.0
 
-var _shown := false
 var _offered := ""
 var _after := ""
 var _leant := 0.0
 var _beat_in := 0.0
-var _line := {}
 var _seen := {}
 var _walls: Node3D
-var _tube: Node3D
-var _look_in := 0.0
 var _header := ""
-## The patient's body while it lies in this bed, under this blanket.
-var _lent: AvatarRig
-## Where the relative sits or is on their way to: [where, the way they
-## face], the way there, and seconds until they look for a seat again.
-var _seat := []
-var _way := PackedVector2Array()
-var _seat_rest := 0.0
-## Seconds the player's room has been nearly dark.
-var _dim_for := 0.0
 ## True while the player kneels by somebody whose heart has stopped, and
 ## what of the ward is drawn on their floor meanwhile.
 var kneeling := false
 ## Which cubicle's trolley the bed stands in for.
 var _cubicle := 0
 var _floored: Array = []
-var _press_at := Vector2.ZERO
-var _pressed := false
 
 
 func _init(for_ward: Ward) -> void:
+	super(for_ward)
 	name = "InsideCubicle"
-	ward = for_ward
-
-
-static func words() -> Dictionary:
-	return InsideTheatre.data()["bedside"]
 
 
 # --- In and out ------------------------------------------------------------------------
@@ -138,40 +87,19 @@ func open() -> void:
 	ward.casualty.add_child(self)
 	_to_cubicle(ward.seeing.cubicle if ward.seeing != null else 0)
 	stage = CubicleSet.new()
-	add_child(stage)
+	_set_up(_wishes())
 	nurse = AvatarRig.new(CastLooks.config("priya"))
 	nurse.name = "Nurse"
 	nurse.outfit = CastLooks.outfit("priya")
 	nurse.mood = CastLooks.mood("priya")
 	add_child(nurse)
-	_tube = Node3D.new()
-	_tube.name = "Stethoscope"
-	add_child(_tube)
 	_build_walls()
-	StaticBatch.optimise(stage)
-	screen = Control.new()
-	screen.name = "BedsideScreen"
-	screen.theme = UiKit.theme()
-	screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UiKit.fill(screen)
-	ward.add_under_card(screen)
-	view = InsideView.new()
-	view.fit = FloorFit.new(NEEDS, _wishes())
-	view.only = 1 << (LAYER - 1)
-	view.fit.head = HEAD_END
-	view.lamps.by_day = true
-	add_child(view)
 	view.changed.connect(_on_changed)
-	bar = CubicleBar.new()
-	screen.add_child(bar)
 	bar.sign_pressed.connect(_on_sign)
 	bar.take_pressed.connect(func() -> void: order(_offered))
 	bar.chosen.connect(_on_chosen)
 	bar.leave_pressed.connect(ward.leave_bedside)
 	bar.other_pressed.connect(func() -> void: _act("close"))
-	keeper = RoomKeeper.new(view, bar, screen, bar.ways)
-	keeper.place = "bedside"
-	add_child(keeper)
 	_arrange(LAYOUTS[0])
 	view.open(YOU, FACE)
 	if view.held:
@@ -181,11 +109,7 @@ func open() -> void:
 
 func shut() -> void:
 	stand_up()
-	Speech.come_from(0.0, true)
-	keeper.sunlight(false)
-	keeper.put_away()
-	view.shut()
-	view.rest(ward.camera, ward.room_environment(), ward.room_sky())
+	_put_back()
 	_show(false)
 	_stand_in_for(-1)
 	_empty_bed()
@@ -273,119 +197,27 @@ func _arrange(layout: Dictionary) -> void:
 		_remark("wall")
 
 
-func _spot(spots: Array, taken: Array[Vector3]) -> Vector3:
-	return spots[0] if view.drawn else InsidePlaces.best_of(spots, view.room, view.floor_plan(), taken)
-
-
-func _stand(rig: AvatarRig, at: Vector3, facing: Vector3) -> void:
-	if rig == null:
-		return
-	rig.position = at
-	rig.moving = 0.0
-	rig.rotation.y = atan2(facing.x - at.x, facing.z - at.z)
-
-
 # --- A seat for the relatives ------------------------------------------------------------
+
+func _furniture() -> Array[Rect2]:
+	return [InsidePlaces._round(places["kit"], places["turn"], KIT)]
+
+
+func _company() -> String:
+	return str(patient.company.get("first", "")) if patient != null else ""
+
 
 ## Back to standing by the bed.
 func _get_up() -> void:
-	_seat = []
-	_way.clear()
+	super()
 	if relative != null:
 		relative.sitting = false
 		_stand(relative, places["relative"], CHEST)
 
 
-## The nearest real seat, in the bed's own places: [where, the way they
-## face], or nothing.
-func _seat_near() -> Array:
-	if view.drawn or not view.placed or view.raised > 0.2:
-		return []
-	var plan := view.floor_plan()
-	var back := plan.affine_inverse()
-	var taken: Array[Rect2] = [Rect2(-1.2, -0.45, 2.4, 1.6), InsidePlaces._round(places["kit"], places["turn"], KIT).grow(0.1)]
-	for seat: Array in RoomMap.seats(view.link, view.anchor.y, plan * Vector2(CHEST.x, CHEST.z), SEAT_WITHIN):
-		var there := seat[0] as Vector3
-		var on := back * Vector2(there.x, there.z)
-		if taken.any(func(rect: Rect2) -> bool: return rect.has_point(on)) or _too_near(on):
-			continue
-		var way := back.basis_xform(seat[1])
-		return [Vector3(on.x, there.y - view.anchor.y + view.raised, on.y), Vector3(way.x, 0, way.y)]
-	return []
-
-
-## A seat is the player's own before it is a relative's.
-func _too_near(seat: Vector2) -> bool:
-	var mine := view.feet()
-	return seat.distance_to(Vector2(mine.x, mine.z)) < SEAT_IS_YOURS
-
-
-## Now and then: whoever came along finds the sofa, and gives it back when
-## its owner wants it.
-func _mind_the_seat() -> void:
-	if relative == null:
-		return
-	if not _seat.is_empty():
-		var on := _seat[0] as Vector3
-		if _too_near(Vector2(on.x, on.z)):
-			_get_up()
-			_remark("yours")
-			_seat_rest = SEAT_REST
-		return
-	if _seat_rest > 0.0:
-		return
-	_seat = _seat_near()
-	if _seat.is_empty():
-		return
-	var to := _seat[0] as Vector3
-	var front := to + (_seat[1] as Vector3) * 0.42
-	var floor_to_walk := WalkArea.new(Rect2(-4, -4, 8, 8), 0.16, 0.2)
-	floor_to_walk.add_blocker(Rect2(-1.12, -0.38, 2.24, 0.76))
-	floor_to_walk.add_blocker(InsidePlaces._round(places["kit"], places["turn"], KIT))
-	_way = floor_to_walk.find_path(Vector2(relative.position.x, relative.position.z), Vector2(front.x, front.z))
-	_way.append(Vector2(front.x, front.z))
-
-
-func _walk_to_the_seat(delta: float) -> void:
-	_seat_rest -= delta
-	if relative == null or _seat.is_empty() or relative.sitting:
-		return
-	if not _way.is_empty():
-		var here := Vector2(relative.position.x, relative.position.z)
-		var gap := _way[0] - here
-		if gap.length() < 0.03:
-			_way.remove_at(0)
-		else:
-			var step := gap.limit_length(delta * WALKS)
-			relative.position += Vector3(step.x, 0, step.y)
-			relative.rotation.y = lerp_angle(relative.rotation.y, atan2(gap.x, gap.y), minf(1.0, delta * 7.0))
-			relative.moving = move_toward(relative.moving, 0.8, delta * 4.0)
-		return
-	var on := _seat[0] as Vector3
-	var way := _seat[1] as Vector3
-	relative.moving = 0.0
-	relative.sitting = true
-	# Short legs hang off a sofa.
-	relative.position = Vector3(on.x, on.y - CasualtyRoom.SEAT_HIGH * relative.scale.y, on.z)
-	relative.rotation.y = atan2(way.x, way.z)
-	_remark("sofa")
-
-
-## Something seen in the player's own room, each remark once in a career.
-func _remark(kind: String) -> void:
-	var pool := words()["remarks"][kind] as Array
-	for index in pool.size():
-		var flag := "bedside_%s_%d" % [kind, index]
-		if not ward.profile.has_flag(flag):
-			ward.profile.set_flag(flag, true)
-			var who := str(patient.company.get("first", "")) if patient != null else ""
-			bar.say(str(pool[index]).replace("%s", who), 6.0)
-			return
-
-
 func _ground() -> WalkArea:
 	var ground := WalkArea.new(CUBICLE, 0.2, 0.18)
-	ground.add_blocker(Rect2(-1.06, -0.36, 2.16, 0.72))
+	ground.add_blocker(BED)
 	ground.add_blocker(Rect2(places["monitor"].x - 0.23, places["monitor"].z - 0.22, 0.45, 0.45))
 	ground.add_blocker(InsidePlaces._round(places["kit"], places["turn"], KIT).grow(-0.03))
 	for who: String in ["nurse", "relative"]:
@@ -448,73 +280,6 @@ func body() -> AvatarRig:
 ## Whoever answers the questions: the patient, or the one who came along.
 func mouth() -> AvatarRig:
 	return body() if patient == null or patient.speaker == "self" or relative == null else relative
-
-
-## A part of the patient's body in the bed's own places.
-func _part(joint: String, usual: Vector3) -> Vector3:
-	var rig := body()
-	var there := rig.joint(joint) if rig != null and rig.lying else null
-	return to_local(there.global_position) if there != null else usual
-
-
-func face_point() -> Vector3:
-	return _part("Head", FACE) + Vector3(-0.06, 0.06, 0)
-
-
-func chest_point() -> Vector3:
-	var torso := _part("Torso", CHEST + Vector3(0.3, 0, 0))
-	return Vector3(torso.x - 0.34, WardBed.MATTRESS_TOP + 0.27, torso.z)
-
-
-## Puts everything of the bedside on its own layer, so that only it is
-## drawn on the player's floor. Now and then: people change their clothes.
-func _mark_mine() -> void:
-	var mine: Array[Node] = [self]
-	if body() != null and body() != _lent:
-		_give_back()
-		_lent = body()
-	if is_instance_valid(_lent):
-		mine.append(_lent)
-		_tuck_in(_lent, _lent.lying)
-	for root in mine:
-		_draw_here(root, true)
-	# The ward's own lights shine here as well.
-	for light in ward.get_children():
-		if light is Light3D:
-			(light as Light3D).layers |= 1 << (LAYER - 1)
-
-
-## The blanket comes up to the patient's waist, whatever their size, and
-## nothing is drawn under it: shoes and long shirts would come through.
-func _tuck_in(rig: AvatarRig, yes: bool) -> void:
-	var hips := rig.joint("Hips")
-	if hips == null:
-		return
-	for part in hips.get_children():
-		if part is Node3D and part != rig.joint("Torso"):
-			(part as Node3D).visible = not yes
-	var edge := to_local(hips.global_position).x - WAIST * hips.global_basis.get_scale().y
-	# So are the arms, as far as they reach down there: elbows, knuckles and
-	# watches are thicker than a blanket.
-	for side: String in ["L", "R"]:
-		var elbow := rig.joint("Elbow" + side)
-		if elbow == null:
-			continue
-		var hand := to_local(elbow.global_transform * Vector3(0, -0.31, 0)).x
-		var over := not yes or hand < edge
-		for part in elbow.get_children():
-			if part is Node3D:
-				(part as Node3D).visible = over or ((part as Node3D).position.y > -0.2 and to_local(elbow.global_position).x < edge - 0.12)
-	if yes:
-		stage.pull_up(edge)
-
-
-## The one before goes back to being the ward's: the bed has moved on.
-func _give_back() -> void:
-	if is_instance_valid(_lent):
-		_tuck_in(_lent, false)
-		_draw_here(_lent, false)
-	_lent = null
 
 
 # --- Somebody on the floor ------------------------------------------------------------------
@@ -622,16 +387,6 @@ func _tick_kneeling(delta: float) -> void:
 				_draw_here(one, true)
 
 
-## Draws something of the ward's on the player's own floor too, or not.
-static func _draw_here(root: Node, yes: bool) -> void:
-	for node in root.find_children("*", "VisualInstance3D", true, false):
-		var one := node as VisualInstance3D
-		if yes and one.layers != 1 << (FloorPlan.LAYER - 1):
-			one.layers |= 1 << (LAYER - 1)
-		elif not yes:
-			one.layers &= ~(1 << (LAYER - 1))
-
-
 # --- The camp's queue ----------------------------------------------------------------------
 
 ## Outdoors whoever is waiting stands in line at the foot of the bed, as
@@ -696,12 +451,6 @@ func ask() -> void:
 		view.go_to(YOU, face_point())
 
 
-## The next thing said, beside whoever says it (or, with nobody, where it is
-## seen: a finding at the chest).
-func say(who: String, text: String, rig: AvatarRig) -> void:
-	_line = {"who": who, "text": text, "rig": rig, "letters": 0.0, "left": STAYS + text.length() * STAYS_MORE}
-
-
 func _question(which: String) -> void:
 	asking = false
 	if patient == null or patient.asked.has(which):
@@ -752,32 +501,6 @@ func _tick_listening(delta: float) -> void:
 	_act("exam")
 	if patient != null:
 		say(str(words()["found"]), str(patient.condition.get("exam", "")), null)
-
-
-## The stethoscope, from the doctor's ears to the chest.
-func _hold_the_tube() -> void:
-	if _tube.get_child_count() == 0:
-		var disc := LowPoly.joint(_tube, "Disc", Vector3.ZERO)
-		LowPoly.put(disc, LowPoly.cylinder(0.024, 0.027, 0.014, 14, LabStation.STEEL), Vector3(0, 0.007, 0))
-		LowPoly.put(disc, LowPoly.cylinder(0.011, 0.014, 0.024, 10, LabStation.STEEL_DARK), Vector3(0, 0.024, 0))
-		for part in 6:
-			var piece := LowPoly.cylinder(0.006, 0.006, 1.0, 6, Color("#27343A"))
-			piece.name = "Tube%d" % part
-			_tube.add_child(piece)
-		_mark_mine()
-	_tube.visible = true
-	var from := chest_point()
-	(_tube.get_node("Disc") as Node3D).position = from
-	var eyes := view.eyes()
-	var to := eyes.origin + eyes.basis * Vector3(0.05, -0.2, -0.1)
-	var last := from + Vector3(0, 0.034, 0)
-	for part in 6:
-		var share := float(part + 1) / 6.0
-		var next := from.lerp(to, share) + Vector3(0, 0.12 * sin(share * PI), 0)
-		var piece := _tube.get_node("Tube%d" % part) as Node3D
-		var way := next - last
-		piece.transform = Transform3D(Basis(Quaternion(Vector3.UP, way.normalized())) * Basis.from_scale(Vector3(1, way.length(), 1)), last + way / 2.0)
-		last = next
 
 
 ## Sends a test: the thing for it is on the trolley.
@@ -858,30 +581,8 @@ func waits() -> bool:
 	return (_shown or kneeling) and keeper.waits()
 
 
-## True while the doctor's own eyes have the screen.
-func showing() -> bool:
-	return _shown
-
-
-func input(event: InputEvent) -> bool:
-	if not _shown:
-		return false
-	var button := event as InputEventMouseButton
-	if button != null and button.button_index == MOUSE_BUTTON_LEFT:
-		if button.pressed:
-			_press_at = button.position
-			_pressed = true
-		else:
-			_pressed = false
-			if button.position.distance_to(_press_at) < 24.0:
-				tap(button.position)
-		return true
-	var motion := event as InputEventMouseMotion
-	if motion != null:
-		if _pressed and not waits():
-			view.turn(motion.relative, screen.size)
-		return true
-	return false
+func _keys() -> Vector2:
+	return Vector2.ZERO if reading else super()
 
 
 func tap(point: Vector2) -> void:
@@ -962,12 +663,6 @@ func _show(yes: bool) -> void:
 		_pressed = false
 		asking = false
 	_sync_card()
-
-
-## The doctor doesn't see themselves from outside.
-func _hide_player(yes: bool) -> void:
-	for node in ward.player.find_children("*", "VisualInstance3D", true, false):
-		(node as VisualInstance3D).layers = 0 if yes else 1
 
 
 func tick(delta: float) -> void:
@@ -1066,18 +761,6 @@ func _tick_results() -> void:
 			bar.say(str(words()["result"]) % [_name_of(test), str(patient.results[test])], STAYS + 4.0)
 
 
-func _tick_line(delta: float) -> void:
-	if _line.is_empty():
-		return
-	var long := str(_line["text"]).length()
-	if float(_line["letters"]) < long:
-		_line["letters"] = minf(long, float(_line["letters"]) + LETTERS * delta)
-	else:
-		_line["left"] = float(_line["left"]) - delta
-		if float(_line["left"]) <= 0.0:
-			_line = {}
-
-
 ## People look at the doctor when they come near, and at the bed when not.
 func _look_about() -> void:
 	var eyes := to_global(view.eyes().origin)
@@ -1088,12 +771,6 @@ func _look_about() -> void:
 				or (not _line.is_empty() and _line["rig"] == rig) else chest)
 	if body() != null:
 		body().look_at_point(eyes)
-
-
-func _keys() -> Vector2:
-	if waits() or reading:
-		return Vector2.ZERO
-	return InsideTheatre.keys_pushed()
 
 
 ## Puts the ward's camera behind the doctor's eyes, then everything that
@@ -1133,21 +810,9 @@ func hold(camera: FitCamera, delta: float) -> void:
 	_point("notes", note, camera, CubicleSet.CHART + Vector3(0, 0.16, 0), clear)
 	var tray := stage.item_point("urine")
 	_point("kit", str(tags["kit"]) if not busy and not (reaches("urine") and _on_screen(camera, tray)) else "", camera, tray + Vector3(0, 0.22, 0), clear)
-	_draw_line(open, camera, clear, delta)
+	_draw_line(open and not reading, camera, clear, delta)
 	var who_talks := _line.get("rig") as AvatarRig if not _line.is_empty() else null
 	Speech.come_from(Sfx.ear(camera, who_talks.face_point()) if who_talks != null and is_instance_valid(who_talks) else 0.0)
-
-
-func _on_screen(camera: Camera3D, place: Vector3) -> bool:
-	var there := to_global(place)
-	return not camera.is_position_behind(there) and Rect2(Vector2.ZERO, screen.size).grow(-UiKit.px(24)).has_point(camera.unproject_position(there))
-
-
-func _point(which: String, text: String, camera: Camera3D, place: Vector3, clear: Array[Rect2]) -> void:
-	bar.point(which, text, camera, to_global(place), clear)
-	var made := bar.button(which)
-	if made.visible:
-		clear.append(made.get_global_rect())
 
 
 ## The thing on the trolley in the middle of the view: what it is, and how
@@ -1206,17 +871,3 @@ func _fill_list(yes: bool) -> void:
 		bar.choose("", [])
 
 
-func _draw_line(open: bool, camera: Camera3D, clear: Array[Rect2], delta: float) -> void:
-	if not open or _line.is_empty() or reading:
-		bar.speak("", "", 0, Vector2.ZERO, clear, delta)
-		return
-	var rig: AvatarRig = _line["rig"] if is_instance_valid(_line["rig"]) else null
-	var place := to_global(chest_point())
-	if rig != null:
-		place = to_global(face_point()) if rig == body() else rig.face_point() - Vector3(0, 0.3, 0)
-	var at := screen.size / 2.0
-	if camera.is_position_behind(place):
-		at.x = screen.size.x if camera.global_basis.x.dot(place - camera.global_position) >= 0.0 else 0.0
-	else:
-		at = camera.unproject_position(place) + Vector2(0, UiKit.px(76))
-	bar.speak(str(_line["who"]), str(_line["text"]), int(_line["letters"]), at, clear, delta)

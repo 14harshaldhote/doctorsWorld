@@ -2881,7 +2881,7 @@
 	},
 	{
 		"text": "Careful! This hand is worth more than your salary. I'm filming this, by the way.",
-		"who": "iyer"
+		"who": "kunal"
 	},
 	{
 		"text": "Catch her early, Dr. Rao. Interns fall fast, and very quietly.",
@@ -3501,11 +3501,11 @@
 	},
 	{
 		"text": "Gently, Doctor. It's been a long night.",
-		"who": "iyer"
+		"who": "lakshmi"
 	},
 	{
 		"text": "Gently, Doctor. The tablets helped, a little. Then they stopped helping.",
-		"who": "iyer"
+		"who": "bansal"
 	},
 	{
 		"text": "Gently. Steady pressure.",
@@ -3517,7 +3517,7 @@
 	},
 	{
 		"text": "Go ahead, young Doctor. I taught chemistry for thirty-eight years. I can bear a little prodding.",
-		"who": "iyer"
+		"who": "joseph"
 	},
 	{
 		"text": "Go home, Dr. Das. Sleep. Tomorrow they'll ask what kind of head you'd be. You showed them today.",
@@ -3881,10 +3881,6 @@
 	},
 	{
 		"text": "It's welling up from the muscle! Find the vessel and clamp it!",
-		"who": "iyer"
-	},
-	{
-		"text": "Just sore, Doctor. Dr. Sethi said sore is normal. Is sore supposed to move about like this?",
 		"who": "iyer"
 	},
 	{

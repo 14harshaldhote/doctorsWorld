@@ -51,6 +51,8 @@ var _coach_box: PanelContainer
 var _coach_name: Label
 var _coach_text: Label
 var _leave: Button
+## True while the words are shown beside whoever says them (InsideRound).
+var elsewhere := false
 var _result: PanelContainer
 var _shown_coach := ""
 ## The voice reading the coach line aloud, when the device can speak.
@@ -215,7 +217,30 @@ func _hide_controls() -> void:
 ## True when the trainer's words are shown somewhere other than the coach
 ## box (beside whoever says them, in theatre).
 func _speaks_elsewhere() -> bool:
-	return false
+	return elsewhere
+
+
+## The parts of the screen this takes, which nothing else may cover.
+func taken() -> Array[Rect2]:
+	var found: Array[Rect2] = []
+	for part in get_children():
+		var one := part as Control
+		if (one is PanelContainer or one is BaseButton) and one.is_visible_in_tree() and one.size.y > 1.0 and one.modulate.a > 0.05:
+			found.append(one.get_global_rect())
+	return found
+
+
+## Leaves this much free to the left of the trainer's words, for the pad
+## and the buttons of a bedside.
+func make_room(left: float) -> void:
+	if _coach_box != null:
+		_coach_box.offset_left = UiKit.px(12) + UiKit.safe_insets().x + left
+
+
+## There is no way out of a patient halfway through them: on the ward the
+## button for it is put away.
+func no_leaving() -> void:
+	_leave.visible = false
 
 
 ## The line being said now: who (a cast id) and their name, the whole text,

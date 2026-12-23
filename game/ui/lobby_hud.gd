@@ -57,6 +57,11 @@ var _toast_time := 0.0
 var _toast_span := Vector2(0.0, 1.0)
 ## The toast's own top (under the clock), once the safe area is counted.
 var _toast_top := -1.0
+## A card that has the top left corner while people talk. Toasts keep beside
+## it, or go under it.
+var beside: Control
+var talk: ConversationUi
+var _beside_was := Rect2()
 var _portrait_rig: AvatarRig
 var _shown_level := -1
 var _xp_tween: Tween
@@ -483,6 +488,7 @@ func today_dot() -> bool:
 ## Shows a short message under the clock for a few seconds.
 func toast(text: String, seconds: float = 3.0) -> void:
 	_toast_label.text = text
+	_toast.modulate.a = 1.0
 	_fit_toast()
 	if not _toast.visible:
 		_toast.visible = true
@@ -518,8 +524,8 @@ func _fit_toast() -> void:
 	var half := (right - left) * 0.5
 	var below := 0.0
 	var badge := get_node_or_null("Badge") as Control
-	for card: Control in [badge, _pager]:
-		if card == null or not card.visible or card.size.x <= 1.0:
+	for card: Control in [badge, _pager, beside]:
+		if card == null or not card.is_visible_in_tree() or card.size.x <= 1.0:
 			continue
 		var rect := card.get_global_rect()
 		if rect.end.x <= left or rect.position.x >= right:
@@ -554,7 +560,7 @@ func _fit_toast() -> void:
 
 
 func toast_showing() -> bool:
-	return _toast.visible
+	return _toast.visible and _toast.modulate.a > 0.0
 
 
 ## The toast's rectangle on screen, for tests.
@@ -873,7 +879,15 @@ func is_talking() -> bool:
 func _process(delta: float) -> void:
 	_tick_phone(delta)
 	if _toast_time > 0.0:
+		if talk != null and talk.is_choosing():
+			# The answers have that part of the screen. It waits its turn.
+			_toast.modulate.a = 0.0
+			return
 		_toast_time -= delta
+		var card := beside.get_global_rect() if beside != null and beside.is_visible_in_tree() else Rect2()
+		if card != _beside_was:
+			_beside_was = card
+			_fit_toast()
 		_toast.modulate.a = clampf(_toast_time / 0.4, 0.0, 1.0)
 		if _toast_time <= 0.0:
 			_toast.visible = false

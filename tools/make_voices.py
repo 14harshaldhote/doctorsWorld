@@ -470,6 +470,9 @@ def case_lines(heard):
     for case in cases.values():
         actor = str(case.get("actor", ""))
         host = said_by.get(normalize(str(case.get("opening", ""))), actor or "iyer")
+        if case.get("opens") == "patient":
+            # Their own first words; the trainer still says what is found.
+            host = "iyer"
         if case.get("questions"):
             for question in case["questions"]:
                 found.append((actor or host, question["answer"]))
@@ -519,7 +522,7 @@ def case_lines(heard):
             for text in texts:
                 found.append((actor, text))
             continue
-        found.append((host, case.get("opening", "")))
+        found.append((actor if case.get("opens") == "patient" else host, case.get("opening", "")))
         for spot in case.get("spots", []):
             if spot.get("says"):
                 found.append((actor or host, spot["says"]))

@@ -108,6 +108,9 @@ var slide := Vector3.ZERO
 var raised := 0.0
 ## Where the furniture and the people let the doctor walk.
 var ground: WalkArea
+## How far the doctor's eyes are below where they stand: sitting down, in the
+## drawn one (metres).
+var sunk := 0.0
 ## 0 standing, 1 walking: how much the view and the hands bob.
 var walking := 0.0
 var steps := 0.0
@@ -349,7 +352,7 @@ func eyes() -> Transform3D:
 		var bob := 0.0 if GameSettings.current.reduce_motion else walking
 		var sway := Vector3(sin(steps * PI) * 0.012, (absf(sin(steps * PI)) - 0.6) * 0.028, 0) * bob
 		var turned := Basis.from_euler(Vector3(pitch, yaw, sin(steps * PI) * 0.008 * bob))
-		return Transform3D(turned, spot + _lean + Vector3(0, EYES, 0) + Basis(Vector3.UP, yaw) * sway)
+		return Transform3D(turned, spot + _lean + Vector3(0, EYES - sunk, 0) + Basis(Vector3.UP, yaw) * sway)
 	if not placed:
 		if not _floor_ahead():
 			# No floor yet: look at nothing, so only the player's room shows.
@@ -453,7 +456,7 @@ func _step(by: Vector2, delta: float) -> bool:
 
 ## Turns the head towards a point by a share of the way.
 func _turn_to(point: Vector3, share: float) -> void:
-	var way := point - (spot + Vector3(0, EYES, 0))
+	var way := point - (spot + Vector3(0, EYES - sunk, 0))
 	if Vector2(way.x, way.z).length() < 0.01:
 		return
 	yaw = lerp_angle(yaw, atan2(-way.x, -way.z), share)

@@ -5,6 +5,9 @@ extends TrainingView
 ## seen enough, "Decide" lists what it could be. Emergencies add the
 ## patient monitor in the top right.
 
+## A place on the patient was examined just now.
+signal examined(spot_id: String)
+
 const DOT := 30.0
 const MONITOR_SIZE := Vector2(236, 128)
 
@@ -148,6 +151,7 @@ func examine(spot_id: String) -> void:
 	if result_open():
 		return
 	_exam().examine(spot_id)
+	examined.emit(spot_id)
 	_sync()
 
 
@@ -281,7 +285,8 @@ func _sync() -> void:
 	var exam := _exam()
 	if exam == null or _decide == null:
 		return
-	var patient_speaks := not exam.last_said.is_empty() and exam.coach == exam.last_said
+	var patient_speaks := (not exam.last_said.is_empty() and exam.coach == exam.last_said) \
+		or (exam.patient_opens and exam.coach == exam.opening)
 	speaker_override = exam.patient if patient_speaks else ""
 	voice_override = exam.actor if patient_speaks else ""
 	var cam := view_camera()

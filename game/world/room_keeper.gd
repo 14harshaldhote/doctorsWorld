@@ -67,9 +67,11 @@ static func words(path: Array, where: String = "theatre") -> Variant:
 	var safe: Dictionary = InsideTheatre.data()["safety"]
 	var from: Array = []
 	var own: Dictionary = safe.get("at_" + where, {})
+	# A ward's bed is a bedside like casualty's, with a few words of its own.
+	var alike: Dictionary = safe.get("at_" + str(own.get("like", "")), {})
 	if RoomGuard.outside:
-		from = [own.get("outside", {}), safe["outside"]]
-	for book: Dictionary in from + [own, safe]:
+		from = [own.get("outside", {}), alike.get("outside", {}), safe["outside"]]
+	for book: Dictionary in from + [own, alike, safe]:
 		var here: Variant = book
 		for key: String in path:
 			here = (here as Dictionary).get(key) if here is Dictionary else null

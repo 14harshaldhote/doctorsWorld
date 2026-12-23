@@ -83,6 +83,7 @@
 		"him": "her",
 		"his": "her",
 		"opening": "Gently, Doctor. It's been a long night.",
+		"opens": "patient",
 		"spots": [
 			{"id": "eyes", "label": "Eyes", "at": ["Head", 0, 0.15, 0.19], "weight": "key",
 				"finding": "A faint yellow tinge in the whites of her eyes.",
@@ -128,6 +129,7 @@
 		"actor": "kunal",
 		"body": "wrist",
 		"opening": "Careful! This hand is worth more than your salary. I'm filming this, by the way.",
+		"opens": "patient",
 		"spots": [
 			{"id": "move", "label": "Move", "at": ["ElbowR", 0, 0.0, 0.05], "weight": "key",
 				"finding": "He bends and straightens the wrist, wincing at the ends. His grip is strong.",
@@ -213,6 +215,7 @@
 		"actor": "joseph",
 		"body": "belly",
 		"opening": "Go ahead, young Doctor. I taught chemistry for thirty-eight years. I can bear a little prodding.",
+		"opens": "patient",
 		"spots": [
 			{"id": "look", "label": "Look", "at": ["Torso", 0, 0.17, 0.135], "weight": "key",
 				"finding": "His belly is swollen like a drum. An old scar runs down the middle.",
@@ -333,6 +336,7 @@
 		"actor": "bansal",
 		"body": "belly",
 		"opening": "Gently, Doctor. The tablets helped, a little. Then they stopped helping.",
+		"opens": "patient",
 		"spots": [
 			{"id": "face", "label": "Face", "at": ["Head", 0, 0.15, 0.19], "weight": "useful",
 				"finding": "Grey and sweaty. Cold to touch. He looks sicker than a man with a stone should.",
@@ -530,6 +534,7 @@
 		"actor": "nanda",
 		"body": "belly",
 		"opening": "Just sore, Doctor. Dr. Sethi said sore is normal. Is sore supposed to move about like this?",
+		"opens": "patient",
 		"spots": [
 			{"id": "pulse", "label": "Pulse, temperature", "at": ["ElbowR", 0, 0.2, 0.05], "weight": "key",
 				"finding": "Pulse 112 and bounding. At eight it was 88. Temperature 38.4.",

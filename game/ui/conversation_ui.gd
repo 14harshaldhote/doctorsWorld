@@ -22,11 +22,15 @@ signal syllable(letter: String)
 signal typing_finished
 ## A small reply picked during someone's long speech (Asides): its id.
 signal aside_picked(kind: String)
+## A finger dragged over the talk: it turns the head at a bedside.
+signal dragged(by: Vector2)
 
 enum Mode { TALK, CINEMA }
 
 const TYPE_SPEED := 46.0
 const HOLD_TO_SKIP := 0.9
+## A press that moves this far is a drag, not a tap.
+const DRAG := 14.0
 const DARK := Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.92)
 
 var mode := Mode.TALK
@@ -35,6 +39,13 @@ var skippable := false
 ## When set (cinema), lines move on by themselves after this much reading
 ## time plus a little per letter. Negative waits for a tap.
 var auto_advance := -1.0
+## True while the line is shown beside whoever says it (InsideRound), not in
+## the box at the bottom.
+var elsewhere := false:
+	set(value):
+		elsewhere = value
+		if _box != null and mode == Mode.TALK:
+			_box.visible = visible and not value and not _line.is_empty()
 
 var _card: PanelContainer
 var _card_name: Label
@@ -52,6 +63,7 @@ var _subtitle: PanelContainer
 var _sub_speaker: Label
 var _sub_text: Label
 var _choices: PanelContainer
+var _headroom := 0.0
 var _choice_list: VBoxContainer
 var _skip: PanelContainer
 var _asides: PanelContainer
@@ -70,6 +82,8 @@ var _read_time := 0.0
 var _since_syllable := 1.0
 var _choosing := false
 var _pressing := false
+var _press_at := Vector2.ZERO
+var _dragging := false
 var _held := 0.0
 var _shown_trust := -1.0
 var _goal_trust := -1.0
@@ -211,7 +225,7 @@ func _build_choices() -> void:
 	scroll.add_child(_choice_list)
 	var fit := func() -> void:
 		var room := UiKit.safe_insets()
-		var most := get_viewport_rect().size.y - UiKit.px(28 + 28) - room.y - room.z
+		var most := get_viewport_rect().size.y - UiKit.px(28 + 28) - room.y - room.z - _headroom
 		scroll.custom_minimum_size.y = minf(_choice_list.get_combined_minimum_size().y, most)
 	_choice_list.minimum_size_changed.connect(fit)
 	_choice_list.resized.connect(fit)
@@ -286,7 +300,7 @@ func show_line(speaker_name: String, text: String, info: Dictionary = {}) -> voi
 	else:
 		_heard = _voice.start(text, str(info["voice"]))
 	var cinema := mode == Mode.CINEMA and not _choices.visible
-	_box.visible = not cinema
+	_box.visible = not cinema and not elsewhere
 	_subtitle.visible = cinema
 	_speaker.text = speaker_name.to_upper()
 	_sub_speaker.text = speaker_name.to_upper()
@@ -470,6 +484,42 @@ func line_text() -> String:
 	return _line
 
 
+## The line for whoever shows it elsewhere: whose, how many letters of it are
+## to be seen, and whether a tap goes on.
+func spoken_line() -> Dictionary:
+	return {"name": _speaker.text, "text": _line, "letters": _visible_count() if _typing else _line.length(),
+		"more": not _typing and not _choosing and not _line.is_empty()}
+
+
+## Leaves this much free for what else is on the screen: over the replies,
+## and to the left of the line.
+func make_room(top: float, left: float) -> void:
+	_choices.offset_top = UiKit.px(14) + UiKit.safe_insets().y + top
+	_choices.offset_bottom = _choices.offset_top
+	_box.offset_left = UiKit.px(14) + UiKit.safe_insets().x + left
+	_headroom = top
+	_choice_list.minimum_size_changed.emit()
+
+
+## The card about whoever is being talked to, for what has to keep clear.
+func card() -> Control:
+	return _card
+
+
+## How far up the line's own box reaches from the bottom of the screen.
+func line_height() -> float:
+	return _box.size.y + UiKit.px(6) if _box.is_visible_in_tree() else 0.0
+
+
+## The parts of the screen the talk takes, which nothing else may cover.
+func taken() -> Array[Rect2]:
+	var found: Array[Rect2] = []
+	for part: Control in [_card, _box, _choices, _asides]:
+		if part.is_visible_in_tree() and part.size.y > 1.0:
+			found.append(part.get_global_rect())
+	return found
+
+
 ## The reply buttons on show (for tests and the screenshot tool).
 func choice_buttons() -> Array[Button]:
 	var found: Array[Button] = []
@@ -634,19 +684,27 @@ func tick(delta: float) -> void:
 
 ## A press shorter than the skip hold counts as a tap.
 func _gui_input(event: InputEvent) -> void:
+	var motion := event as InputEventMouseMotion
+	if motion != null and _pressing:
+		_dragging = _dragging or motion.position.distance_to(_press_at) > UiKit.px(DRAG)
+		if _dragging:
+			dragged.emit(motion.relative)
+		return
 	var button := event as InputEventMouseButton
 	if button == null or button.button_index != MOUSE_BUTTON_LEFT:
 		return
 	accept_event()
 	if button.pressed:
 		_pressing = true
+		_press_at = button.position
+		_dragging = false
 		_held = 0.0
 	elif _pressing:
 		_pressing = false
 		var was_hold := _held >= 0.25
 		_held = 0.0
 		_skip_ring.queue_redraw()
-		if not was_hold:
+		if not was_hold and not (_dragging and elsewhere):
 			tap()
 
 

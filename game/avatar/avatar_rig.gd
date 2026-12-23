@@ -170,6 +170,7 @@ var _j_elbow_r: Node3D
 # Seconds of easing owed by frames skipped while off screen.
 var _owed := 0.0
 var _blinking := false
+var _rested := false
 ## A limp body holding this character (Ragdoll, stage 29): while it does,
 ## the rig doesn't pose itself; the ragdoll places every joint.
 var ragdoll: Node = null
@@ -183,6 +184,13 @@ var body: Node = null
 var poser: Object = null
 ## Out cold: eyes shut, mouth slack.
 var unconscious := false
+## Somebody who has died: eyes closed, nothing moves, nothing breathes.
+var at_rest := false:
+	set(yes):
+		if at_rest != yes:
+			at_rest = yes
+			_rested = false
+			_blinking = true
 
 # Characters made so far, to start each one's clock somewhere new.
 static var _made := 0
@@ -975,6 +983,9 @@ func _process(delta: float) -> void:
 		return
 	delta += _owed
 	_owed = 0.0
+	if at_rest:
+		_lie_at_rest()
+		return
 	if unconscious:
 		_show_unconscious()
 	if ragdoll != null:
@@ -997,6 +1008,21 @@ func _process(delta: float) -> void:
 			# Talking without a voice (a quiet aside): a steady murmur.
 			open = absf(sin(_clock * 14.0))
 		_mouth.scale.y = 1.0 + open * 1.5
+
+
+## Once is enough: they stay as they are.
+func _lie_at_rest() -> void:
+	if _rested:
+		return
+	_rested = true
+	set_mood(maxi(0, MOODS.find("calm")))
+	set_gesture("")
+	_look = Vector2.ZERO
+	set_pose(0.0, 0.0)
+	_update_upper(0.0, true)
+	_show_unconscious()
+	if _mouth != null and is_instance_valid(_mouth):
+		_mouth.scale.y = 1.0
 
 
 ## Eyes shut and the mouth a little open, for someone out cold.

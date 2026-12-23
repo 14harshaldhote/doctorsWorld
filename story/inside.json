@@ -20,6 +20,64 @@
 		"back": "Tool's in your hand. The patient's behind you."
 	},
 	"safety": {
+		"at_round": {
+			"about": "A bed of Ward 4's (game/world/inside_round.gd): what differs from a bedside in casualty (like).",
+			"like": "bedside",
+			"hints": {
+				"found": "That'll do for a bed. Tap to put it there.",
+				"placed": "Now walk. A tap goes on with the talk. The sofa is still real, so mind your knees.",
+				"drawn": "Drag to look round. The round pad walks. A tap goes on with the talk.",
+				"drawn_keys": "Drag to look round, W A S D to walk. A click goes on with the talk.",
+				"denied": "No camera, no problem. The ward comes with its own walls."
+			},
+			"notes": {
+				"cat": "There's a cat on Ward 4. Officially, there isn't.",
+				"dog": "There's a dog on Ward 4. The only one here who's pleased to see everybody."
+			},
+			"tight": {
+				"lines": [
+					"I can see furniture wherever a bed would go. A patient takes about two metres by one, plus you.",
+					"Move something, try another room, or stay in your chair and I'll bring the ward."
+				]
+			},
+			"outside": {
+				"tight": {
+					"title": "No room for a bed here",
+					"lines": [
+						"Something stands wherever a bed would go, or the ground drops. A patient takes about two metres by one, plus you.",
+						"Try a clearer spot, or sit down somewhere and I'll bring the ward."
+					]
+				},
+				"uneven": {
+					"lines": [
+						"I can see the ground at two different heights here. The bed has wheels, and so does bad luck.",
+						"Paving or bare, level ground works best. Or sit down somewhere and I'll bring the ward."
+					]
+				},
+				"hints": {
+					"found": "Good spot for some air. Tap to put the bed there.",
+					"placed": "Now walk. A tap goes on with the talk. The kerb is still real, so mind your step."
+				},
+				"notes": {
+					"cat": "There's a cat by the bed. It says it's with the patient.",
+					"dog": "There's a dog by the bed. The first visitor today who hasn't asked when they're going home."
+				},
+				"stops": {
+					"busy": [
+						"It's busy here",
+						"That's the third time somebody has walked through Ward 4, and visiting hours are over. A quieter spot would be kinder to everyone."
+					],
+					"fast": [
+						"Slow down",
+						"Walk, don't run. The bed has its brakes on. So should you."
+					],
+					"far": [
+						"That's far enough",
+						"The ward ends here. The world doesn't. Look round, then walk back the way you came."
+					]
+				}
+			}
+		},
 		"at_bedside": {
 			"where": {
 				"title": "Where are you?",
@@ -342,6 +400,60 @@
 			"yours": ["%s gives you your seat back. In a real hospital this has never happened.", "%s gets up for you. Somebody was brought up properly."],
 			"dim": ["It's dim in here. Congratulations, you're on nights."]
 		}
+	},
+	"round": {
+		"about": "Ward 4's story patients in the player's own room (1.38.0, game/world/inside_round.gd): shown on the screen, never spoken. sat: what is noticed when the doctor sits down by a patient, by their name in the cast, each once in a career; sat_any for anybody else; sat_why once, the first time ever.",
+		"banner": "WARD 4\nOut for some air",
+		"step_in": "At the bedside",
+		"next": "Who's next?",
+		"walk": "I'll walk there",
+		"sit": "Sit with them",
+		"stand": "Stand up",
+		"sit_on": "Go on, sit. On something of yours, close to the bed. This bed only holds people who aren't there.",
+		"sat_why": "Patients think a doctor who sat down stayed longer, even when they didn't. It has been measured. Nobody needs to know you have a system.",
+		"remarks": {
+			"wheeled_out": [
+				"Somebody had the beds wheeled out for some air. The paperwork says physiotherapy.",
+				"Same bed, better ceiling. Don't tell accounts."
+			],
+			"bright": [
+				"It's the middle of the night on Ward 4 and broad daylight where you are. One of you is on the wrong shift."
+			]
+		},
+		"sat": {
+			"rohit": "You sit. Rohit stops asking about Thursday for almost a minute.",
+			"lakshmi": "You sit. Lakshmi looks at you, then at your shoes, and forgives the hospital about a third of it.",
+			"saroja": "You sit. Mrs. Raman looks at her son. See? Somebody listens to her.",
+			"venkat": "You sit down to talk to Venkat. The chair says half of it for you.",
+			"kunal": "You sit down. Kunal turns his phone the other way. Kindness is bad for the views.",
+			"rider": "You get down to his level. He can't tell you his name, but his hand stops looking for the bike.",
+			"salim": "You sit. Salim moves his feet over to make room, as if you were the guest and this were his house.",
+			"joseph": "You sit, and both his children stop talking. Mr. Fernandes closes his eyes. He has waited thirty years for this.",
+			"deepa": "You sit. Deepa looks round for a plate to put in front of you. In her world nobody sits down without one.",
+			"bansal": "You sit. Forty years Mr. Bansal had the good chair and the customer had the other one. He notices who has it now.",
+			"farida": "You sit. Mrs. Ansari straightens up, the way teachers do when somebody chooses the front bench.",
+			"raju": "You get down beside him. Raju tries to get up, because you're a doctor and he's a bricklayer. You both stay put.",
+			"mehra": "You sit. Mrs. Mehra checks her watch, then puts her hand over it.",
+			"gomes": "You're level with her now. Mrs. Gomes reads your face from top to bottom, and stops shouting.",
+			"nanda": "You sit. Mr. Nanda was about to say he's fine. Then he doesn't.",
+			"imran": "You get down beside him. He spends his days four floors above everybody. Just now he only wants one face, and it's level with his.",
+			"kurup": "You sit. Mrs. Kurup looks at you the way a postmistress looks at a parcel with the right stamps on it.",
+			"sinha": "You sit. She waited two days because of a leaflet. No leaflet ever pulled up a chair.",
+			"banerjee": "You sit. Mrs. Banerjee moves her hand an inch closer on the blanket, and pretends she didn't.",
+			"dev": "You sit. Dev puts his phone face down. His father has been asking for that for three years.",
+			"tom": "You sit. Tom counts you, out of habit. One doctor, sitting. Count's correct.",
+			"verghese": "You sit. Mrs. Verghese checks the numbers. One doctor, one chair, nobody on hold. It adds up.",
+			"grace": "You sit. Sister Grace inspects the clock, the drip and your shoes, and finds nothing wrong. She looks again.",
+			"arif": "You sit. Arif waits for the bad news that usually comes with a chair. There isn't any. He looks almost disappointed.",
+			"neil": "You sit. Nobody says anything useful, and for once that's the right thing to say.",
+			"tanya": "You sit. There's nothing clever to say, so nobody says it. It helps more than it should."
+		},
+		"sat_any": [
+			"You sit. It costs you eleven seconds. It's the part they'll tell their family about.",
+			"You sit down, and the whole bed relaxes by about an inch.",
+			"You sit. They stop rushing, as if somebody had switched off a taxi meter.",
+			"You sit. They lower their voice. Now you'll get the real story."
+		]
 	},
 	"tags": {
 		"trolley": "Tom's trolley",
