@@ -1934,7 +1934,8 @@ until the bed is on the floor.
 
 Checks: `tests/unit/test_round.gd`, the `rounds` part of `device_audit.gd`,
 `tools/round_look.gd` (`4:lakshmi,5:kunal` and `room`, `home`, `outside`,
-`iphone`, `quick`, `all`) and `profile.gd -- round`.
+`iphone`, `quick`, `all`) and `profile.gd -- round`: about 1.4 ms a frame of the
+game's own code, the talk included.
 
 ### Trying it on real walks
 
