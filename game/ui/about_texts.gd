@@ -55,7 +55,7 @@ const CLOSE_TO_HOME := "If that was close to home, you can talk to somebody. In 
 	+ "More numbers are in Settings, under Safety."
 
 const PRIVACY_TITLE := "Privacy policy"
-const PRIVACY_UPDATED := "Last updated 24 December 2026. This policy covers Doctors World on iPhone and iPad."
+const PRIVACY_UPDATED := "Last updated 23 December 2026. This policy covers Doctors World on iPhone and iPad."
 const CONTACT := "github.com/14harshaldhote/doctorsWorld/issues"
 ## [heading, [paragraphs]]
 const PRIVACY := [
@@ -71,16 +71,17 @@ const PRIVACY := [
 		"Every voice you hear was recorded for the game and comes inside it. If a line has no recording, your " \
 			+ "device's own built-in voice may read it aloud, on the device. The game never uses the microphone, " \
 			+ "your contacts, your photos or your location.",
-		"The camera is used for two things, and only when you ask for them: putting Ward 4 on your own table, and " \
-			+ "standing the operating theatre on your own floor. Your device asks you first. If you say no, the ward " \
-			+ "stands on a drawn desk and the theatre brings its own walls instead.",
-		"While either is out, your device's own table and floor finder (Apple's ARKit) works out where the table or " \
+		"The camera is used for three things, and only when you ask for them: putting Ward 4 on your own table, " \
+			+ "standing the operating theatre on your own floor, and bringing a patient's bed there. Your device asks " \
+			+ "you first. If you say no, the ward stands on a drawn desk, and the theatre and the beds bring their own " \
+			+ "walls instead.",
+		"While any of them is out, your device's own table and floor finder (Apple's ARKit) works out where the table or " \
 			+ "the floor is and how you're holding your device, and the game draws over the camera's picture. The " \
-			+ "theatre also uses that, how bright the room is, and your device's own finder of people, cats and dogs " \
+			+ "theatre and the beds also use that, how bright the room is, and your device's own finder of people, cats and dogs " \
 			+ "(Apple's Vision), to stop you before you walk into something and to keep sharp things away from real " \
 			+ "people. It only learns that somebody is there and where in the picture, not who. Each " \
 			+ "picture is written over the last one in a temporary file, which is deleted when you put the ward away " \
-			+ "or step out of the theatre. No picture is ever kept, and none leaves your device."]],
+			+ "or step out. No picture is ever kept, and none leaves your device."]],
 	["Reminders", [
 		"Reminders are off until you say yes. If you turn them on, the game works out what to say from your " \
 			+ "progress (for example, which patient is waiting) and asks your device to show it later. Your device's " \
