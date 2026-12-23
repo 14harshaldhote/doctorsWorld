@@ -41,6 +41,11 @@ var _trace_t := -1.0
 ## One frame of play. Call before the view's tick().
 func step(view: TrainingView, delta: float) -> void:
 	if view.task == null or view.task.finished or view.result_open():
+		var theatre := view as OperationView
+		if theatre != null and theatre.inside != null and theatre.inside.waits():
+			# A card about the room can come up just as the operation ends.
+			_wait -= delta
+			_get_about(theatre, theatre.task as OperationTask)
 		if _run_down:
 			# The run's over: the finger comes off the corridor.
 			_run_down = false
@@ -650,6 +655,11 @@ func _stitch(view: StitchView) -> void:
 func _operation(view: OperationView, delta: float) -> void:
 	var op := view.task as OperationTask
 	_lift_finger(view, op)
+	# A card about the room comes first: between two steps it holds up the
+	# operation as well.
+	if view.inside != null and view.inside.waits():
+		_get_about(view, op)
+		return
 	if op.busy() or _get_about(view, op):
 		return
 	match op.phase:

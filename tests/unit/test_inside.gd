@@ -465,6 +465,33 @@ func _play_in_a_room(theatre: Theatre) -> void:
 			bot.step(theatre.view, STEP)
 
 
+## The quarter of an hour doesn't wait for a good moment. It can end between
+## two steps, or with the last stitch, and there is always a way on.
+func test_a_rest_at_the_worst_moments() -> void:
+	var phone := _phone()
+	var theatre := _practice()
+	var bot := AutoPlayer.new()
+	var inside := _inside(theatre)
+	var op := theatre.operation
+	var rests := {}
+	for frame in int(400.0 / STEP):
+		if theatre.view.result_open():
+			break
+		phone.follow(inside, op, false)
+		var moment := "end" if op.finished else "beat" if op.phase == "beat" and op.step_index > 0 else ""
+		if not moment.is_empty() and not rests.has(moment) and not inside.waits():
+			RoomGuard.on_feet = RoomGuard.REST
+			rests[moment] = ""
+		theatre.update(STEP)
+		for which: String in rests:
+			if inside.view.guard.stopped == "rest" and str(rests[which]).is_empty():
+				rests[which] = "rest"
+		bot.step(theatre.view, STEP)
+	expect_equal(rests, {"beat": "rest", "end": "rest"}, "both times they were asked to put the phone down")
+	expect(theatre.view.result_open(), "and the operation still ended")
+	expect(bot.misses.is_empty(), str(bot.misses))
+
+
 func test_stepping_out_puts_everything_back() -> void:
 	var theatre := _practice()
 	var view := theatre.view as OperationView
