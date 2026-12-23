@@ -192,6 +192,11 @@ func saying() -> String:
 	return _hint_text.text if _hint.visible else ""
 
 
+## Where what is said lies on the glass.
+func said_at() -> Rect2:
+	return _hint.get_global_rect()
+
+
 func tick(delta: float) -> void:
 	if _hint_time > 0.0:
 		_hint_time -= delta

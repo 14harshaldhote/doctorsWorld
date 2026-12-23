@@ -890,7 +890,7 @@ func after_camera(delta: float) -> void:
 	if bar.move.visible:
 		clear.append(bar.move.get_global_rect())
 	if not bar.saying().is_empty():
-		clear.append((bar.get_node("Column/Hint") as Control).get_global_rect())
+		clear.append(bar.said_at())
 	if not view.indoors():
 		clear.append_array(bar.faces(_camera(), heads()))
 	_offer(open, clear)
