@@ -217,9 +217,15 @@ func test_a_career_that_ends_shows_its_page_and_a_second_career_finds_the_diary(
 	expect(page != null, "the ending's page, not the ward")
 	expect((page.find_child("Heading", true, false) as Label).text == Endings.title("careplus"))
 	page.new_career_pressed.emit()
-	expect(main.screen is NameScreen, "a second career starts with a name")
+	var naming := main.screen as NameScreen
+	expect(naming != null, "a second career starts with a name")
+	naming.name_field.text = "Anika Shah"
+	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("woman")
+	naming._on_next()
+	(main.screen as AvatarCreator)._on_done()
+	expect_equal(main.profile.name, "Anika Shah")
 	expect(main.profile.has_flag(Legacy.OLD_DIARY), "and its locker holds the old diary")
-	main.profile.name = "Anika Shah"
 	main.profile.set_count("hospital_seed", 99)
 	var phone := add_node(PhonePanel.new(main.profile)) as PhonePanel
 	phone._show("diary")

@@ -1504,6 +1504,50 @@ func _cpr_buttons(view: CprView) -> String:
 
 # --- A career ---------------------------------------------------------------------
 
+## The first screen with a career on it, by touch: New career only asks,
+## keeping the career closes the card, and Continue goes on with it.
+func _back_to_the_career() -> void:
+	_main.show_title()
+	_where = "title with a career"
+	await _settle()
+	_audit()
+	var title := _main.screen as TitleScreen
+	await _press_real(title, "NewCareer")
+	await _settle()
+	if title.leaving == null:
+		_note(_where, "New career did not ask before leaving the career")
+		return
+	_where = "leaving a career"
+	_audit(title.leaving)
+	await _press_real(title.leaving, "Stay")
+	await _settle()
+	if _main.screen != title or title.leaving != null:
+		_note(_where, "keeping the career did not close the card")
+	await _press_real(title, "Continue")
+	await _settle()
+	if _main.screen == title:
+		_note(_where, "Continue did nothing")
+		_main.show_hospital()
+	# A career that was begun without a name is asked for one, and one from
+	# an old version is asked about its name and who the doctor is.
+	var unnamed := PlayerProfile.new()
+	unnamed.name = ""
+	unnamed.day = 3
+	unnamed.opening_seen = true
+	unnamed.claim_unnamed()
+	var old := PlayerProfile.new()
+	old.created = true
+	old.name_checked = false
+	old.gender = ""
+	for career: PlayerProfile in [unnamed, old]:
+		_where = "a career without a name" if career == unnamed else "an old career's name"
+		var asked := NameScreen.new(career, true)
+		root.add_child(asked)
+		await _settle()
+		_audit(asked)
+		_drop(asked)
+
+
 func _days(last_day: int) -> void:
 	_clear()
 	_main = Main.new()
@@ -1531,6 +1575,7 @@ func _days(last_day: int) -> void:
 	await _settle()
 	_audit()
 	(_main.screen as Opening).skip()
+	await _back_to_the_career()
 	var stuck := 0
 	var evenings := 0
 	while _main.profile.day <= last_day:

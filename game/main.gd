@@ -6,6 +6,10 @@ extends Node
 var store := SaveStore.new()
 var settings_path := GameSettings.DEFAULT_PATH
 var profile: PlayerProfile
+## The career being made on the name and look screens, or null. It takes the
+## place of the one under way only once it has a name and a face
+## (_begin_career), so going back, or closing the game halfway, loses nothing.
+var starting: PlayerProfile
 var has_save := false
 ## A line for the title screen about what happened to the save ("" if all
 ## was well), shown once.
@@ -22,6 +26,8 @@ func _ready() -> void:
 	VoiceBank.warm()
 	var loaded := store.load_or_start()
 	profile = loaded["profile"]
+	if loaded["outcome"] in [SaveStore.Outcome.LOADED, SaveStore.Outcome.RESTORED]:
+		profile.claim_unnamed()
 	has_save = loaded["outcome"] in [SaveStore.Outcome.LOADED, SaveStore.Outcome.RESTORED] and profile.created
 	save_notice = notice_for(loaded)
 	var had_settings := FileAccess.file_exists(settings_path)
@@ -121,6 +127,7 @@ func _lift_curtain() -> void:
 
 
 func show_title() -> void:
+	starting = null
 	var title := TitleScreen.new(profile if has_save else null, save_notice)
 	save_notice = ""
 	title.new_career_pressed.connect(_on_new_career)
@@ -140,25 +147,38 @@ func show_practice() -> void:
 	_swap(practice)
 
 
+## A new doctor's name and look come first. The career under way stays
+## exactly as it is until they are done.
 func _on_new_career() -> void:
-	# The career being left behind keeps its diary for the next locker.
-	if has_save and profile != null:
-		Legacy.keep_career(profile, Endings.chosen(profile) if Endings.career_over(profile) else "")
-	var old_diary := not Legacy.last_career().is_empty()
-	profile = PlayerProfile.new()
-	profile.set_flag(Legacy.OLD_DIARY, old_diary)
+	starting = PlayerProfile.new()
 	# The name box starts empty, not with the sample doctor's name.
-	profile.name = ""
+	starting.name = ""
 	show_name()
+
+
+## The new doctor is ready: the career being left keeps its diary for the
+## next locker and one last copy of its save, and the new one is saved.
+func _begin_career() -> void:
+	if starting == null:
+		return
+	if has_save:
+		Legacy.keep_career(profile, Endings.chosen(profile) if Endings.career_over(profile) else "")
+		store.keep_previous()
+	profile = starting
+	starting = null
+	profile.set_flag(Legacy.OLD_DIARY, not Legacy.last_career().is_empty())
+	profile.created = true
+	_save()
+	show_hospital()
 
 
 ## editing is true when changing the name of a career under way (the pause
 ## menu, or a name an old version half filled in): both buttons go back to
 ## the hospital, and the name counts as looked over either way.
 func show_name(editing: bool = false) -> void:
-	var naming := NameScreen.new(profile, editing)
+	var naming := NameScreen.new(profile if editing or starting == null else starting, editing)
 	if editing:
-		naming.back_pressed.connect(_on_name_done)
+		naming.back_pressed.connect(show_title if profile.name.is_empty() else _on_name_done)
 		naming.next_pressed.connect(_on_name_done)
 	else:
 		naming.back_pressed.connect(show_title)
@@ -174,14 +194,13 @@ func _on_name_done() -> void:
 
 ## editing is true when changing the look from the pause menu.
 func show_creator(editing: bool) -> void:
-	var creator := AvatarCreator.new(profile)
+	var creator := AvatarCreator.new(profile if editing or starting == null else starting)
 	creator.back_pressed.connect(show_hospital if editing else show_name)
-	creator.done_pressed.connect(_on_look_done)
+	creator.done_pressed.connect(_on_look_done if editing else _begin_career)
 	_swap(creator)
 
 
 func _on_look_done() -> void:
-	profile.created = true
 	_save()
 	show_hospital()
 

@@ -1312,6 +1312,17 @@ apart can get round any of it, as with every offline game.
 `test_the_game_has_no_back_doors` keeps networking, outside code and debug
 keys out of `game/`.
 
+A new career never touches the one being played until it is ready
+(1.38.3). **New career** asks first when there is one (`LeaveCareerCard`);
+what the player then makes is held in `Main.starting`, and only the look
+screen's Done puts it in place (`Main._begin_career`), after the old one's
+diary has gone to `Legacy` and the old save to `save.previous.json`
+(`SaveStore.keep_previous`, never read by the game). Going back, or closing
+the game halfway, leaves the old career as it was. A played career that was
+never finished being made (a fault before 1.38.3) is claimed when it loads
+(`PlayerProfile.claim_unnamed`): Continue shows, and it is asked for the
+missing name.
+
 ## Physics (stage 29)
 
 The project runs the Jolt physics engine (`physics/3d/physics_engine` in

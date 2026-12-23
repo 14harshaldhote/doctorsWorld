@@ -15,7 +15,8 @@ func _main() -> Main:
 
 
 func _clear() -> void:
-	for file: String in ["save.json", "save.json.tmp", "settings.json", "settings.json.tmp", "save.bak1.json", "save.bak2.json", "save.bak3.json", ".install"]:
+	for file: String in ["save.json", "save.json.tmp", "settings.json", "settings.json.tmp", "save.bak1.json", "save.bak2.json", "save.bak3.json",
+			"save.previous.json", "legacy.json", ".install"]:
 		var path := "user://test_flow/" + file
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(path)
@@ -41,7 +42,7 @@ func test_new_career_runs_name_then_look_then_the_opening_then_hospital() -> voi
 	naming._on_next()
 	var creator := main.screen as AvatarCreator
 	expect(creator != null, "avatar creator after the name")
-	expect_equal(main.profile.name, "Kiran Rao", "name tidied")
+	expect_equal(main.starting.name, "Kiran Rao", "name tidied")
 	creator._pick("hair_style", 4)
 	creator._pick("glasses", 2)
 	creator._on_done()
@@ -90,8 +91,8 @@ func test_a_new_career_starts_with_an_empty_name_box() -> void:
 	naming._on_name_changed(naming.name_field.text)
 	naming._on_gender_picked("woman")
 	naming._on_next()
-	expect_equal(main.profile.called(), "Dr. Meera")
-	expect(main.profile.name_checked and not main.profile.needs_name_check(),
+	expect_equal(main.starting.called(), "Dr. Meera")
+	expect(main.starting.name_checked and not main.starting.needs_name_check(),
 		"a name typed by the player is never questioned, even one with Verma in it")
 	(main.screen as AvatarCreator).back_pressed.emit()
 	naming = main.screen as NameScreen
@@ -108,6 +109,137 @@ func test_an_empty_name_cannot_go_on() -> void:
 	expect(naming.next_button.disabled, "Next is off with no name")
 	naming._on_next()
 	expect(main.screen == naming, "still on the name screen")
+
+
+## The game closed and opened again: a new Main on the same files.
+func _opened_again() -> Main:
+	var main := Main.new()
+	main.store = SaveStore.new(SAVE)
+	main.settings_path = "user://test_flow/settings.json"
+	add_node(main)
+	return main
+
+
+## A career 25 days in, saved the way the game does.
+func _long_career() -> Main:
+	var main := _main()
+	Legacy.path = "user://test_flow/legacy.json"
+	main.profile.name = "Kiran Rao"
+	main.profile.created = true
+	main.profile.opening_seen = true
+	main.profile.day = 25
+	main.profile.set_flag("met_iyer")
+	for jump_day: int in WardStory.jump_days():
+		main.profile.set_flag("jump_%d" % jump_day)
+	main.profile.diary.append({"d": 24, "t": "The lift worked today. Nobody trusts it."})
+	main._save()
+	main.show_title()
+	return main
+
+
+func _continue_text(main: Main) -> String:
+	var title := main.screen as TitleScreen
+	if title == null or title.continue_button == null:
+		return ""
+	return (title.continue_button.find_child("Detail", true, false) as Label).text
+
+
+func test_a_new_career_asks_before_the_old_one_is_left() -> void:
+	var main := _long_career()
+	var title := main.screen as TitleScreen
+	expect(title.continue_button.get_index() < title.new_button.get_index(), "Continue comes first")
+	title.new_button.pressed.emit()
+	expect(main.screen == title and title.leaving != null, "one tap on New career only asks")
+	expect((title.leaving.find_child("Headline", true, false) as Label).text.contains("Kiran Rao"), "by name")
+	expect((title.leaving.find_child("Body", true, false) as Label).text.contains("Day 25"), "and what is lost")
+	title.leaving.stay_button.pressed.emit()
+	expect(main.screen == title and title.leaving == null, "keeping it stays on the first screen")
+	expect(_continue_text(main).contains("Day 25"))
+	title.new_button.pressed.emit()
+	title.leaving.leave_button.pressed.emit()
+	expect(main.screen is NameScreen, "starting again goes to the name")
+	Legacy.path = "user://legacy.json"
+	_clear()
+
+
+func test_going_back_from_a_new_career_keeps_the_old_one() -> void:
+	var main := _long_career()
+	var before := FileAccess.get_file_as_string(SAVE)
+	(main.screen as TitleScreen).new_career_pressed.emit()
+	(main.screen as NameScreen).back_pressed.emit()
+	expect(_continue_text(main).contains("Kiran Rao"), "back from the name: the old career is still there")
+	expect(_continue_text(main).contains("Day 25"))
+	(main.screen as TitleScreen).new_career_pressed.emit()
+	var naming := main.screen as NameScreen
+	naming.name_field.text = "Meera Joshi"
+	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("woman")
+	naming._on_next()
+	expect(main.screen is AvatarCreator)
+	# The game is closed on the look screen, and opened again.
+	var again := _opened_again()
+	expect(_continue_text(again).contains("Kiran Rao"), "closing it halfway loses nothing")
+	(main.screen as AvatarCreator).back_pressed.emit()
+	(main.screen as NameScreen).back_pressed.emit()
+	expect(_continue_text(main).contains("Kiran Rao"), "nor does going back from the look")
+	expect_equal(FileAccess.get_file_as_string(SAVE), before, "the save was never touched")
+	expect(not FileAccess.file_exists(Legacy.path), "and no diary went into a locker")
+	(main.screen as TitleScreen).continue_pressed.emit()
+	expect_equal(main.profile.name, "Kiran Rao", "Continue goes on with the old doctor")
+	expect_equal(main.profile.day, 25)
+	Legacy.path = "user://legacy.json"
+	_clear()
+
+
+func test_a_new_career_takes_over_once_the_doctor_is_ready() -> void:
+	var main := _long_career()
+	(main.screen as TitleScreen).new_career_pressed.emit()
+	var naming := main.screen as NameScreen
+	naming.name_field.text = "Meera Joshi"
+	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("woman")
+	naming._on_next()
+	(main.screen as AvatarCreator)._on_done()
+	expect(main.screen is Opening, "the new doctor's opening")
+	expect_equal(main.profile.name, "Meera Joshi")
+	expect(main.profile.has_flag(Legacy.OLD_DIARY), "the old diary is in the locker")
+	expect_equal(str(Legacy.last_career().get("name", "")), "Kiran Rao")
+	var kept := SaveStore.decode(FileAccess.get_file_as_string(main.store.previous_path()))
+	expect_equal((kept["profile"] as PlayerProfile).day, 25, "one last copy of the old career is kept")
+	# Closed during the opening, before anything else was saved.
+	var again := _opened_again()
+	expect(_continue_text(again).contains("Meera Joshi"), "the new career is there when the game opens again")
+	Legacy.path = "user://legacy.json"
+	_clear()
+
+
+## Before 1.38.3, New career, Back, Continue played on without a name, and
+## the first screen never offered that career again.
+func test_a_career_begun_without_a_name_comes_back() -> void:
+	var main := _main()
+	main.profile.name = ""
+	main.profile.opening_seen = true
+	main.profile.day = 3
+	main.profile.total_xp = 640
+	main._save()
+	var again := _opened_again()
+	expect(_continue_text(again).contains("Day 3"), "it can be continued")
+	(again.screen as TitleScreen).continue_pressed.emit()
+	var naming := again.screen as NameScreen
+	expect(naming != null and naming.find_child("UnnamedNote", true, false) != null, "it asks for the name it missed")
+	expect(naming.next_button.disabled)
+	naming.back_pressed.emit()
+	expect(again.screen is TitleScreen, "back goes to the first screen, not round in a circle")
+	(again.screen as TitleScreen).continue_pressed.emit()
+	naming = again.screen as NameScreen
+	naming.name_field.text = "Kiran Rao"
+	naming._on_name_changed(naming.name_field.text)
+	naming._on_gender_picked("man")
+	naming._on_next()
+	expect(again.screen is Theatre, "then on with Day 3")
+	expect_equal(again.profile.total_xp >= 640, true, "with everything earned")
+	expect(_continue_text(_opened_again()).contains("Kiran Rao"), "and it is there next time")
+	_clear()
 
 
 func test_continue_and_the_pause_menu() -> void:

@@ -153,6 +153,20 @@ func backup_paths() -> PackedStringArray:
 	return found
 
 
+## A copy of the career about to be replaced by a new one, as it was last
+## saved. The backups move on with the new career; this one stays until the
+## next new career. Nothing in the game reads it: it is there so a career
+## given up by mistake is never gone for good.
+func keep_previous() -> Error:
+	if not FileAccess.file_exists(path):
+		return ERR_FILE_NOT_FOUND
+	return DirAccess.copy_absolute(path, previous_path())
+
+
+func previous_path() -> String:
+	return "%s.previous.json" % path.get_basename()
+
+
 ## Reads and checks one save file: {"profile"} or {"error"}.
 func _read(file_path: String) -> Dictionary:
 	var text := FileAccess.get_file_as_string(file_path)

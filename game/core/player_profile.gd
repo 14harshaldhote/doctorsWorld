@@ -118,11 +118,27 @@ func last_name() -> String:
 	return parts[parts.size() - 1] if parts.size() > 0 else "Doctor"
 
 
-## True for a career whose name still has a word of the sample name in it
-## and that the player has not looked over since: the name box of an old
-## version started as "Asha Verma", and typing over half of it left the
-## other half in ("Dr. Neha Verma" on the badge, "Dr. Verma" in the wards).
+## Before 1.38.3, going back from the name screen and tapping Continue began
+## a career nobody had named: played and saved, but never counted as one, so
+## the first screen only offered a new one. It is a career like any other;
+## the name screen asks what it missed.
+func claim_unnamed() -> void:
+	if created or not (opening_seen or day > 1):
+		return
+	created = true
+	if name.is_empty():
+		name_checked = false
+		gender = ""
+
+
+## True for a career without a name (claim_unnamed), or whose name still has
+## a word of the sample name in it and that the player has not looked over
+## since: the name box of an old version started as "Asha Verma", and typing
+## over half of it left the other half in ("Dr. Neha Verma" on the badge,
+## "Dr. Verma" in the wards).
 func needs_name_check() -> bool:
+	if created and name.is_empty():
+		return true
 	if name_checked or not created:
 		return false
 	for word in name.to_lower().split(" ", false):

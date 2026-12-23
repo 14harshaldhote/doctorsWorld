@@ -1,6 +1,7 @@
 class_name TitleScreen
 extends Control
-## The first screen: the hospital at dusk with New career and Continue.
+## The first screen: the hospital at dusk. A doctor who has a career goes on
+## with it (the big button); starting again asks first.
 
 signal new_career_pressed
 signal continue_pressed
@@ -16,6 +17,8 @@ var continue_button: Button
 var settings_button: Button
 var practice_button: Button
 var settings: SettingsPanel
+## The card that asks before a career is left, or null.
+var leaving: LeaveCareerCard
 
 
 func _init(saved_profile: PlayerProfile = null, save_notice: String = "") -> void:
@@ -87,13 +90,13 @@ func _ready() -> void:
 	buttons.custom_minimum_size = Vector2(UiKit.px(270), 0)
 	buttons.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(buttons)
-	new_button = UiKit.primary_button("New career", 52, 21)
-	new_button.name = "NewCareer"
-	new_button.pressed.connect(func() -> void: new_career_pressed.emit())
-	buttons.add_child(new_button)
 	if saved != null:
 		continue_button = _continue_button()
 		buttons.add_child(continue_button)
+	new_button = UiKit.primary_button("New career", 52, 21) if saved == null else UiKit.ghost_button("New career", 44, 16)
+	new_button.name = "NewCareer"
+	new_button.pressed.connect(_on_new_pressed)
+	buttons.add_child(new_button)
 	if not notice.is_empty():
 		var line := UiKit.label(notice, 14, UiKit.AMBER)
 		line.name = "SaveNotice"
@@ -137,6 +140,22 @@ func _ready() -> void:
 	UiKit.keep_off_edges(practice_button)
 
 
+## A career under way isn't left by one tap. One that has ended has nothing
+## to lose: its diary is already kept.
+func _on_new_pressed() -> void:
+	if saved == null or Endings.career_over(saved):
+		new_career_pressed.emit()
+		return
+	if leaving != null:
+		return
+	leaving = LeaveCareerCard.new(saved)
+	leaving.stayed.connect(func() -> void: leaving = null)
+	leaving.left.connect(func() -> void:
+		leaving = null
+		new_career_pressed.emit())
+	add_child(leaving)
+
+
 func open_settings() -> SettingsPanel:
 	if settings == null:
 		settings = SettingsPanel.new()
@@ -146,28 +165,25 @@ func open_settings() -> SettingsPanel:
 
 
 func _continue_button() -> Button:
-	var button := Button.new()
+	var button := UiKit.primary_button("", 62)
 	button.name = "Continue"
-	button.custom_minimum_size = Vector2(0, UiKit.px(56))
-	var normal := UiKit.box(Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.78), 14, UiKit.MINT, 2, Vector2(18, 0))
-	var pressed := normal.duplicate() as StyleBoxFlat
-	pressed.bg_color = Color(UiKit.MINT, 0.2)
-	for state in ["normal", "hover", "focus"]:
-		button.add_theme_stylebox_override(state, normal)
-	button.add_theme_stylebox_override("pressed", pressed)
-	button.focus_mode = Control.FOCUS_NONE
 	button.pressed.connect(func() -> void: continue_pressed.emit())
 	var text := UiKit.vbox(1)
 	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	text.offset_left = UiKit.px(18)
+	text.offset_left = UiKit.px(20)
+	text.offset_right = -UiKit.px(14)
 	text.alignment = BoxContainer.ALIGNMENT_CENTER
 	button.add_child(text)
-	var heading := UiKit.label("Continue", 18, UiKit.TEXT, UiKit.heading_font())
+	var heading := UiKit.label("Continue", 21, UiKit.AMBER_TEXT, UiKit.heading_font())
 	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.add_child(heading)
-	var detail := UiKit.label("%s · %s · Day %d" % [saved.full_title(), Rank.title(saved.rank()), saved.day], 13,
-		UiKit.TEXT_SOFT)
+	var detail := UiKit.label("Day %d · %s · %s" % [saved.day, Rank.title(saved.rank()), saved.full_title()], 13,
+		UiKit.AMBER_TEXT)
+	detail.name = "Detail"
+	# A long name ends in dots, never past the button's edge.
+	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	detail.clip_text = true
 	detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	text.add_child(detail)
 	return button

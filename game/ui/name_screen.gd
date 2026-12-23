@@ -55,15 +55,28 @@ func _ready() -> void:
 	var row := UiKit.hbox(24)
 	card.add_child(row)
 
-	var form := UiKit.vbox(7)
+	# With something to explain under the question, everything moves closer
+	# and the question fits one line, so the card stays clear of a long
+	# phone's home bar.
+	var explains := editing and (profile.needs_name_check() or profile.needs_gender())
+	var form := UiKit.vbox(5 if explains else 7)
 	form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(form)
 	form.add_child(UiKit.kicker("Your name" if editing else "Step 1 of 2"))
-	var question := UiKit.heading("What should everyone call you, Doctor?", 23)
+	var unnamed := editing and profile.name.is_empty()
+	var question := UiKit.heading("Your name, Doctor?" if explains else "What should everyone call you, Doctor?", 23)
 	question.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	question.custom_minimum_size = Vector2(UiKit.px(300), 0)
 	form.add_child(question)
-	if editing and profile.needs_name_check():
+	if unnamed:
+		# A career begun without a name (PlayerProfile.claim_unnamed).
+		var note := UiKit.label("Riverside has had you on duty without a name on file. Only the salary office noticed. "
+			+ "Your career is safe. Sign here.", 13, UiKit.TEXT_SOFT)
+		note.name = "UnnamedNote"
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.custom_minimum_size = Vector2(UiKit.px(300), 0)
+		form.add_child(note)
+	elif editing and profile.needs_name_check():
 		# Saves from before 1.18.1: the box started as "Asha Verma".
 		var note := UiKit.label("An old version of the game filled this box in with a sample name, and part of it "
 			+ "may still be in yours. Fix it here. If it really is your name, keep it.", 13, UiKit.TEXT_SOFT)
@@ -99,7 +112,8 @@ func _ready() -> void:
 		chips.add_child(chip)
 		_form_chips.append(chip)
 	form.add_child(UiKit.label("Your doctor is", 14, UiKit.TEXT_LABEL))
-	if editing and profile.needs_gender():
+	# One note at a time: with the name explained above, the question is enough.
+	if editing and profile.needs_gender() and not profile.needs_name_check():
 		var asked := UiKit.label("New in the story: from your second year on, the hospital gets personal. "
 			+ "It needs to know who it's getting personal with.", 13, UiKit.TEXT_SOFT)
 		asked.name = "GenderNote"
@@ -156,11 +170,12 @@ func _ready() -> void:
 	next_button.pressed.connect(_on_next)
 	badge_column.add_child(next_button)
 	var back := UiKit.ghost_button("Keep it as it is" if editing and profile.needs_name_check() and not profile.needs_gender()
-		else "Back")
+		and not unnamed else "Back")
 	back.name = "Back"
 	back.pressed.connect(func() -> void: back_pressed.emit())
 	# An old career that was never asked has to answer: the story needs it.
-	back.visible = not (editing and profile.needs_gender())
+	# (One without a name can go back to the first screen.)
+	back.visible = unnamed or not (editing and profile.needs_gender())
 	badge_column.add_child(back)
 	_refresh()
 
