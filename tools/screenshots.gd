@@ -1848,6 +1848,12 @@ func _shot(shot_name: String, node: Node, prepare: Callable = Callable()) -> voi
 	# Finish any fades and pops in the interface.
 	for running in get_processed_tweens():
 		running.custom_step(30.0)
+	# And the move into somebody's own room (Crossing), or the picture is of
+	# the last screen falling away.
+	if is_instance_valid(Crossing.now):
+		Crossing.now.queue_free()
+		Crossing.now = null
+		await process_frame
 	# Hold every character still: eyes open, gestures finished.
 	for found in node.find_children("*", "AvatarRig", true, false):
 		var rig := found as AvatarRig

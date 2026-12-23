@@ -66,7 +66,7 @@ func _mouse(at: Vector2, pressed: bool, which := MOUSE_BUTTON_LEFT) -> void:
 	event.global_position = at
 	event.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed and which == MOUSE_BUTTON_LEFT else 0
 	event.factor = 1.0
-	tree.root.push_input(event)
+	tree.root.push_input(event, true)
 
 
 func _middle(control: Control) -> Vector2:
@@ -77,6 +77,8 @@ func test_everything_in_a_list_lets_a_drag_through_except_things_that_drag() -> 
 	var parts := _list()
 	await _settle()
 	var scroll: ScrollContainer = parts["scroll"]
+	# Another test may already have the game look after every new list.
+	(parts["card"] as Control).mouse_filter = Control.MOUSE_FILTER_STOP
 	expect(AutoPlayer.audit_scrolls(parts["behind"]).size() > 0, "an unfixed list is reported")
 	TouchScroll.prepare(parts["behind"])
 	for name: String in ["button", "card", "strip", "words"]:
@@ -142,7 +144,7 @@ func test_a_wheel_and_a_trackpad_swipe_move_the_list_over_anything() -> void:
 	var swipe := InputEventPanGesture.new()
 	swipe.delta = Vector2(0, 2)
 	swipe.position = at
-	tree.root.push_input(swipe)
+	tree.root.push_input(swipe, true)
 	expect(scroll.scroll_vertical > 0, "a trackpad swipe over a button scrolls")
 	(parts["behind"] as Node).queue_free()
 

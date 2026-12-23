@@ -107,7 +107,9 @@ func _run_suite() -> bool:
 			Triggered.hour_override = 12
 			var case: TestCase = script.new()
 			case.tree = self
-			case.call(method_name)
+			# A test may wait for a frame. Without this wait it would count as
+			# passed at its first one, whatever it found afterwards.
+			await case.call(method_name)
 			case.cleanup()
 			var problems := case.failures.duplicate()
 			problems.append_array(catcher.take())

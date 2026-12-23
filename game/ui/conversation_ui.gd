@@ -657,6 +657,10 @@ func _tick_card(delta: float) -> void:
 	_card_for = maxf(0.0, _card_for - delta)
 	var small := brief and _card_for <= 0.0
 	if small == _card_small:
+		# A name that wraps says how high it is only once it has its new
+		# width, so the card is fitted round it again a moment later.
+		if _card.visible and _card.size.y > _card.get_combined_minimum_size().y + 1.0:
+			_card.reset_size()
 		return
 	_card_small = small
 	_card_role.visible = not small

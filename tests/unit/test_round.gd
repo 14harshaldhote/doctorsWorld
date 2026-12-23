@@ -524,3 +524,19 @@ func test_a_banner_keeps_off_the_patients_card_and_waits_for_answers() -> void:
 	_run(ward, 0.2)
 	ward.hud._process(0.1)
 	expect(ward.hud.toast_showing(), "and it hasn't missed its turn")
+
+
+func test_the_name_card_fits_its_words_when_it_shrinks() -> void:
+	# It used to stay as high as the screen when it shrank before the first
+	# picture with it was drawn.
+	var talk := add_node(ConversationUi.new()) as ConversationUi
+	talk.show_line("Maria", "Doctor! Finally.", {"card": {"name": "Mr. Joseph Fernandes", "role": "Bed 4", "mood": -1, "trust": 50}})
+	talk.brief = true
+	for frame in 200:
+		talk.tick(1.0 / 30.0)
+	for frame in 3:
+		talk.tick(1.0 / 30.0)
+		await Engine.get_main_loop().process_frame
+	var card := talk.find_child("Card", false, false) as Control
+	expect(card.visible and talk._card_small, "a name and the trust are left")
+	expect_near(card.size.y, card.get_combined_minimum_size().y, 1.0, "no taller than what is in it")
