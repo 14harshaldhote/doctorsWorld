@@ -150,3 +150,8 @@ func button_for(question_id: String) -> Button:
 
 func _side_card() -> Control:
 	return _notes_card
+
+
+## Whoever plays the patient answers as one.
+func _person_answers() -> bool:
+	return true

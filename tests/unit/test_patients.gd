@@ -880,3 +880,24 @@ func test_patients_with_the_same_illness_tell_it_different_ways() -> void:
 			expect_equal(patient.condition["results"], base["results"], "the tests show the same illness whatever they say")
 		expect(not patient.condition.has("versions"), "the case keeps no copy of the versions")
 	expect_equal(told.size(), 3, "all three ways come up")
+
+
+func test_no_two_patients_open_with_the_same_words() -> void:
+	var temper: Dictionary = PatientParts.personalities()["dramatic"]
+	var openers: Array = temper["openers"]
+	var said := {}
+	var heard := {}
+	for index in 12:
+		var patient := ShiftPatient.new()
+		patient.personality = "dramatic"
+		var case := {"answers": {"pain": "It hurts here.", "other": "No."}}
+		PatientMaker._compose(case, patient, SeededRandom.new(index + 1), {}, said, 5 + index)
+		var words := str(case["answers"]["pain"])
+		expect(words.ends_with("It hurts here."), "what hurts is always told")
+		for line: String in openers:
+			if words.contains(line):
+				expect(not heard.has(line), "once in a career: " + line)
+				heard[line] = true
+	expect_equal(heard.size(), openers.size(), "each of them is heard")
+	var profile := PlayerProfile.new()
+	expect(is_same(ShiftDay.make(profile, 9, 480).said, profile.said), "the career remembers them")

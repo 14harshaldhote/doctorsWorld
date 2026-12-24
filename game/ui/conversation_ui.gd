@@ -306,7 +306,7 @@ func show_line(speaker_name: String, text: String, info: Dictionary = {}) -> voi
 		_voice.stop()
 		_heard = false
 	else:
-		_heard = _voice.start(text, str(info["voice"]))
+		_heard = _voice.start(text, str(info["voice"]), bool(info.get("aloud", true)))
 	var cinema := mode == Mode.CINEMA and not _choices.visible
 	_box.visible = not cinema and not elsewhere
 	_subtitle.visible = cinema
@@ -695,11 +695,11 @@ func tick(delta: float) -> void:
 			# The words appear as the voice says them.
 			var target := _voice.advance(delta, _typed)
 			if _voice.failed:
-				_typed += delta * TYPE_SPEED
+				_typed += delta * Aloud.written_speed(TYPE_SPEED)
 			else:
 				_typed = minf(move_toward(_typed, target, delta * SpokenLine.REVEAL_SPEED), _line.length())
 		else:
-			_typed += delta * TYPE_SPEED
+			_typed += delta * Aloud.written_speed(TYPE_SPEED)
 		_reveal()
 		for index in range(before, _visible_count()):
 			_maybe_syllable(index)

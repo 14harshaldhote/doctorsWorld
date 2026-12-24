@@ -38,8 +38,9 @@ var _started := false
 var _late := false
 
 
-## Starts reading a line aloud as a cast member. False when it can't be.
-func start(line: String, speaker: String) -> bool:
+## Starts reading a line aloud as a cast member. False when it can't be, or
+## when it is one of the lines that are only written (Aloud).
+func start(line: String, speaker: String, aloud: bool = true) -> bool:
 	stop()
 	_token += 1
 	text = line
@@ -51,6 +52,9 @@ func start(line: String, speaker: String) -> bool:
 	_started = false
 	_late = false
 	failed = false
+	if not aloud:
+		Speech.written(line, speaker)
+		return false
 	_id = Speech.say(line, speaker, _on_start.bind(_token), _on_word.bind(_token), _on_done.bind(_token))
 	speaking = _id != 0
 	return speaking

@@ -431,7 +431,7 @@ changes them live and saves on Done.
 
 - **Volumes:** the Music, Effects and Voices audio buses, made at run time.
   Zero mutes a bus, and sound effects and voices are not even started.
-- **Read lines aloud:** off, or slower, normal or faster speech
+- **Spoken lines:** off, highlights (from the start) or everything; **Talking speed:** slower, normal or faster
   (`read_aloud`, `speech_speed`). The player's doctor is never voiced, so
   there is no voice choice for them. See Spoken lines below.
 - **Text size:** `UiKit.set_text_size()` records each label's design size, and
@@ -2322,6 +2322,37 @@ does the same in the theatre and at a bed. No LiDAR scanner is needed.
   `table_bridge_test.mm` shows GitHub's Mac a photo of a cup and lets the real
   network find it. `FakeTableLink.finds_things` pretends all of it in the game's
   own tests.
+
+## Less talking (1.45.0)
+
+With every line spoken an ordinary day had 7.7 minutes of voices in it, and two
+thirds of that wasn't the story: it was trainers explaining and counting. The
+setting **Spoken lines** is now Off, Highlights (from the start) or Everything.
+`Aloud` (game/audio/aloud.gd) decides, line by line:
+
+- **In a talk:** each person's first line, the answer to the reply just picked,
+  anything of ten words or less, and every line marked `"aloud": true` in the
+  story file.
+- **Whole scenes:** the chapters in `Aloud.WHOLE` (the opening, the first day,
+  the long stories, the evenings, the calls at night, the endings) are heard
+  from start to end. `StoryBook` marks their lines on loading.
+- **In a task:** short orders and praise, warnings, and the last word on how it
+  went. Never counting ("3 stitches.") or explaining ("Scalpel. Yes: ...").
+- **Patients:** the first answer whatever its length, then the short ones.
+- **Emergencies** (`CrisisView`, `CprView`): the first line and whatever can be
+  shouted.
+
+A patient's opening words ("Sorry, I'm shaking. I hate hospitals.") are heard
+once in a career: `PatientMaker` keeps them in `PlayerProfile.said`, and when a
+temper has no new ones left the patient comes straight to what hurts.
+
+Everything else is only written, at 130 letters a second, and one tap goes on to
+the next line ("Quick talk" is on from the start, also for settings saved before
+1.45). Every line keeps its recording, for Everything.
+
+`Speech.heard` holds true for a line that was said and false for one that was
+only written, and `tools/playthrough.gd` puts the said ones into each day's
+`aloud` list: that is how the minutes a day are measured.
 
 ## Performance
 

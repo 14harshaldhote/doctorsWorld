@@ -68,6 +68,7 @@ static func make(profile: PlayerProfile, day: int, start_minute: int) -> ShiftSi
 	sim.hospital = hospital_seed(profile)
 	sim.past = past(profile, day)
 	sim.names = names_used(profile)
+	sim.said = profile.said
 	if day == FIRST_DAY:
 		sim.first_arrivals = FIRST_ARRIVALS.duplicate(true)
 	sim.director = Director.new(seed_for(profile, day))

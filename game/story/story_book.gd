@@ -28,6 +28,8 @@ static func cast() -> Dictionary:
 static func chapter(chapter_name: String) -> Dictionary:
 	if not _cache.has(chapter_name):
 		_cache[chapter_name] = _read(FOLDER.path_join(chapter_name + ".json"))
+		if chapter_name in Aloud.WHOLE:
+			Aloud.mark(_cache[chapter_name])
 	return _cache[chapter_name]
 
 

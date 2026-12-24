@@ -323,3 +323,7 @@ class EcgStrip extends Control:
 						y -= size.y * 0.1 * sin((beat - 0.4) / 0.15 * PI)
 			points.append(Vector2(x, y))
 		draw_polyline(points, Color("#7FE0C8"), 2.0, true)
+
+
+func _urgent() -> bool:
+	return true

@@ -284,7 +284,7 @@
 		},
 		{
 			"say": "lakshmi",
-			"text": "Doctor, I've left a pressure cooker on at home. Can this be quick?",
+			"text": "Doctor, I've left a pressure cooker on at home. Can this be quick?", "aloud": true,
 			"mood": "worried",
 			"gesture": "open_hands"
 		},
@@ -445,7 +445,7 @@
 						},
 						{
 							"say": "arjun",
-							"text": "Mummy! Since when? ...Okay. Okay. Thank you for telling me straight, Doctor.",
+							"text": "Mummy! Since when? ...Okay. Okay. Thank you for telling me straight, Doctor.", "aloud": true,
 							"mood": "calm"
 						}
 					]
@@ -505,7 +505,7 @@
 		},
 		{
 			"say": "arjun",
-			"text": "Doctor, I'm getting on a plane. Thursday. Please look after her.",
+			"text": "Doctor, I'm getting on a plane. Thursday. Please look after her.", "aloud": true,
 			"mood": "worried"
 		}
 	],
@@ -1127,13 +1127,13 @@
 		},
 		{
 			"say": "venkat",
-			"text": "Cardiology came at six. They said the machines won't help her now. She signed the paper last year: no tubes, no machines. I was angry about it then.",
+			"text": "Cardiology came at six. They said the machines won't help her now. She signed the paper last year: no tubes, no machines. I was angry about it then.", "aloud": true,
 			"mood": "tired",
 			"to": "you"
 		},
 		{
 			"say": "saroja",
-			"text": "He's still angry. He just has better manners in the morning.",
+			"text": "He's still angry. He just has better manners in the morning.", "aloud": true,
 			"mood": "calm"
 		},
 		{
@@ -1176,7 +1176,7 @@
 						},
 						{
 							"say": "venkat",
-							"text": "Thank you for saying it straight. She hated it when people talked around things.",
+							"text": "Thank you for saying it straight. She hated it when people talked around things.", "aloud": true,
 							"mood": "tired",
 							"to": "you"
 						}
@@ -1233,7 +1233,7 @@
 		},
 		{
 			"say": "venkat",
-			"text": "She packed idlis for the nurses before we left home. Four in the morning, chest pain, and she's packing idlis. Please. Someone eat them.",
+			"text": "She packed idlis for the nurses before we left home. Four in the morning, chest pain, and she's packing idlis. Please. Someone eat them.", "aloud": true,
 			"mood": "tired"
 		},
 		{
@@ -1249,13 +1249,13 @@
 		},
 		{
 			"say": "iyer",
-			"text": "There was nothing to change. Not the drugs, not the timing, not you. Her heart had done seventy-eight years, and it was finished.",
+			"text": "There was nothing to change. Not the drugs, not the timing, not you. Her heart had done seventy-eight years, and it was finished.", "aloud": true,
 			"mood": "tired",
 			"to": "you"
 		},
 		{
 			"say": "iyer",
-			"text": "Every doctor keeps a wall of names in their head. Ours is also on the actual wall, by this desk. Hers is the first on yours.",
+			"text": "Every doctor keeps a wall of names in their head. Ours is also on the actual wall, by this desk. Hers is the first on yours.", "aloud": true,
 			"mood": "calm",
 			"gesture": "point"
 		},
@@ -1295,7 +1295,7 @@
 		},
 		{
 			"say": "iyer",
-			"text": "Some names on that wall will be your fault. Most won't. Learn the difference, or you'll carry all of them. Now eat one of her idlis. That's an order.",
+			"text": "Some names on that wall will be your fault. Most won't. Learn the difference, or you'll carry all of them. Now eat one of her idlis. That's an order.", "aloud": true,
 			"mood": "calm",
 			"to": "you"
 		}
@@ -1314,7 +1314,7 @@
 		},
 		{
 			"say": "sethi",
-			"text": "I'll be in the doctors' room. Asleep. I'll forgive you exactly once.",
+			"text": "I'll be in the doctors' room. Asleep. I'll forgive you exactly once.", "aloud": true,
 			"mood": "calm",
 			"gesture": "point"
 		},
@@ -1409,7 +1409,7 @@
 		},
 		{
 			"say": "banerjee",
-			"text": "My husband was a ship's radio officer. Forty years he listened to the sea at night. Now I listen for him.",
+			"text": "My husband was a ship's radio officer. Forty years he listened to the sea at night. Now I listen for him.", "aloud": true,
 			"mood": "calm",
 			"head": "down"
 		},
@@ -1598,7 +1598,7 @@
 		},
 		{
 			"say": "priya",
-			"text": "His phone again. It says Pooja. It's been ringing for an hour.",
+			"text": "His phone again. It says Pooja. It's been ringing for an hour.", "aloud": true,
 			"mood": "worried",
 			"gesture": "hold"
 		},
@@ -1629,7 +1629,7 @@
 						},
 						{
 							"say": "pooja",
-							"text": "Salim Sheikh. Salim. Mummy's coming. Tell Papa it's okay about the cake.",
+							"text": "Salim Sheikh. Salim. Mummy's coming. Tell Papa it's okay about the cake.", "aloud": true,
 							"mood": "calm"
 						},
 						{
@@ -1754,7 +1754,7 @@
 		},
 		{
 			"say": "salim",
-			"text": "Who's going to pay for all this? I have twelve hundred rupees in the bank.",
+			"text": "Who's going to pay for all this? I have twelve hundred rupees in the bank.", "aloud": true,
 			"mood": "worried",
 			"gesture": "open_hands"
 		},
@@ -2197,7 +2197,7 @@
 					"then": [
 						{
 							"say": "grace",
-							"text": "And this one came with a slice of birthday cake. 'Thank you for answering the phone. From Pooja, age 9.'",
+							"text": "And this one came with a slice of birthday cake. 'Thank you for answering the phone. From Pooja, age 9.'", "aloud": true,
 							"mood": "happy",
 							"gesture": "chest"
 						}
@@ -2349,7 +2349,7 @@
 			"then": [
 				{
 					"say": "rao",
-					"text": "You told Mr. Malhotra the truth, right in front of me. Ward 4 keeps its beds. Nobody's done that in years.",
+					"text": "You told Mr. Malhotra the truth, right in front of me. Ward 4 keeps its beds. Nobody's done that in years.", "aloud": true,
 					"mood": "happy",
 					"gesture": "explain"
 				}

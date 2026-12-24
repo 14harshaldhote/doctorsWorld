@@ -61,6 +61,8 @@ var _result: PanelContainer
 var _shown_coach := ""
 ## The voice reading the coach line aloud, when the device can speak.
 var _coach_voice := SpokenLine.new()
+## True once somebody has said something in this task (Aloud).
+var _opened := false
 var _coach_heard := false
 var _typed := 0.0
 var _since_syllable := 1.0
@@ -479,7 +481,7 @@ func _refresh() -> void:
 		if _shown_coach.is_empty():
 			_coach_voice.stop()
 		else:
-			_coach_heard = _coach_voice.start(_shown_coach, voice_id())
+			_coach_heard = _coach_voice.start(_shown_coach, voice_id(), _said_aloud(_shown_coach, bool(line[1])))
 	_fit_coach()
 	# With big text the case notes can reach down to the coach line, which
 	# then steps aside (the notes already hold what was found).
@@ -491,6 +493,28 @@ func _refresh() -> void:
 ## Who reads the coach line aloud: the trainer, or the patient speaking.
 func voice_id() -> String:
 	return voice_override if not voice_override.is_empty() else trainer
+
+
+## Whether a line is said or only written: a patient's answers are people
+## talking, the trainer's lines mostly instructions (Aloud).
+func _said_aloud(text: String, warns: bool) -> bool:
+	var first := not _opened
+	_opened = true
+	if _urgent():
+		return Aloud.urgent(text, first)
+	if _person_answers():
+		return Aloud.answer(text, first)
+	return Aloud.task(text, warns, task.finished)
+
+
+## True in an emergency.
+func _urgent() -> bool:
+	return false
+
+
+## True when it's a patient or a colleague answering, not the trainer.
+func _person_answers() -> bool:
+	return not voice_override.is_empty() and voice_override != trainer
 
 
 ## The voice for the coach line (for tests).
@@ -515,7 +539,7 @@ func _type_coach(delta: float) -> void:
 		if voiced:
 			_typed = minf(move_toward(_typed, target, delta * SpokenLine.REVEAL_SPEED), _shown_coach.length())
 	if not voiced:
-		_typed = minf(_typed + delta * TYPE_SPEED, _shown_coach.length())
+		_typed = minf(_typed + delta * Aloud.written_speed(TYPE_SPEED), _shown_coach.length())
 	_coach_text.visible_characters = int(_typed)
 	_since_syllable += delta
 	for index in range(before, int(_typed)):
