@@ -37,6 +37,10 @@ func lost_result() -> String:
 	return "flop"
 
 
+func tallest() -> float:
+	return 400.0
+
+
 func build() -> void:
 	_prompt = UiKit.label("", 15, UiKit.TEXT, UiKit.heading_medium_font())
 	_prompt.name = "Prompt"

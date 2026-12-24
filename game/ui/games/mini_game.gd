@@ -111,7 +111,17 @@ func _layout() -> void:
 	card.offset_right = -UiKit.px(14)
 	card.offset_top = UiKit.px(14)
 	card.offset_bottom = -UiKit.px(14)
+	# On an iPad a short game's card stops at its own height, in the middle.
+	var spare := view.y - UiKit.px(28) - UiKit.px(tallest()) * GameSettings.current.text_scale()
+	if tallest() > 0.0 and spare > 0.0:
+		card.offset_top += spare / 2.0
+		card.offset_bottom -= spare / 2.0
 	UiKit.keep_off_edges(card)
+
+
+## How tall the card has to be at most, 0 for as tall as the screen.
+func tallest() -> float:
+	return 0.0
 
 
 func tick(delta: float) -> void:

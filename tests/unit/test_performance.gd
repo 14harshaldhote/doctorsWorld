@@ -12,6 +12,7 @@ const BUDGETS := {
 	"theatre": [260, 20000],
 	"ward": [380, 26000],
 	"opening": [320, 30000],
+	"evening": [300, 24000],
 }
 
 
@@ -43,6 +44,17 @@ func test_every_scene_stays_within_its_budget() -> void:
 	_within_budget("ward", add_node(Ward.new(_doctor(4, ["op_rohit_done", "op_rohit_won"]))))
 	var opening := add_node(Opening.new(_doctor(1))) as Opening
 	_within_budget("opening", opening.current_set)
+
+
+func test_every_room_after_work_stays_within_its_budget() -> void:
+	for place: String in EveningSet.PLACES:
+		var room := add_node(EveningSet.new(_doctor(12), place)) as EveningSet
+		StaticBatch.optimise(room)
+		var counted := StaticBatch.count(room)
+		var budget: Array = BUDGETS["evening"]
+		expect(int(counted["meshes"]) <= int(budget[0]), "%s draws %d meshes (budget %d)" % [place, counted["meshes"], budget[0]])
+		expect(int(counted["triangles"]) <= int(budget[1]),
+			"%s draws %d triangles (budget %d)" % [place, counted["triangles"], budget[1]])
 
 
 func test_merging_halves_the_meshes_and_keeps_every_triangle() -> void:
