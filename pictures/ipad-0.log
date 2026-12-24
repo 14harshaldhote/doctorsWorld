@@ -46,11 +46,6 @@ saved shots/ipad-21-stitch.png
 saved shots/ipad-22-result.png
 saved shots/ipad-23-ward.png
 saved shots/ipad-24-consent.png
-ERROR: The theatre day never reached 25-team
-   at: push_error (core/variant/variant_utility.cpp:1023)
-   GDScript backtrace (most recent call first):
-       [0] <anonymous lambda> (res://tools/screenshots.gd:1709)
-       [1] _shot (res://tools/screenshots.gd:1859)
 saved shots/ipad-25-team.png
 saved shots/ipad-26-timeout.png
 saved shots/ipad-27-incision.png
@@ -59,11 +54,6 @@ saved shots/ipad-29-complication.png
 saved shots/ipad-30-count.png
 saved shots/ipad-31-closing.png
 saved shots/ipad-32-op-result.png
-ERROR: The theatre day never reached 33-after
-   at: push_error (core/variant/variant_utility.cpp:1023)
-   GDScript backtrace (most recent call first):
-       [0] <anonymous lambda> (res://tools/screenshots.gd:1709)
-       [1] _shot (res://tools/screenshots.gd:1859)
 saved shots/ipad-33-after.png
 saved shots/ipad-34-ward.png
 saved shots/ipad-35-round.png
@@ -78,11 +68,6 @@ saved shots/ipad-43-xray.png
 saved shots/ipad-44-xray-side.png
 saved shots/ipad-45-night.png
 saved shots/ipad-46-trauma.png
-ERROR: The ward never reached 47-pooja
-   at: push_error (core/variant/variant_utility.cpp:1023)
-   GDScript backtrace (most recent call first):
-       [0] <anonymous lambda> (res://tools/screenshots.gd:1652)
-       [1] _shot (res://tools/screenshots.gd:1859)
 saved shots/ipad-47-pooja.png
 saved shots/ipad-48-family.png
 saved shots/ipad-49-rao.png
