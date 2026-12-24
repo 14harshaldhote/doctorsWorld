@@ -2663,6 +2663,12 @@ func _place_camera(weight: float) -> void:
 		var home := bed_of(partner)
 		goal = home.at(Vector3(0.35, 2.5, 3.0))
 		target = home.at(Vector3(0.0, 0.8, -0.3))
+		if _at_the_foot(home):
+			# Somebody stands right there: from the corner, past their shoulder,
+			# or all there is to see of the patient is the back of a head.
+			var corner := -1.0 if not home.turned else 1.0
+			goal = home.at(Vector3(1.45 * corner, 2.5, 3.0))
+			target = home.at(Vector3(-0.05 * corner, 0.9, 0.0))
 		fov = 44.0
 		offset = 0.5
 	elif _camera_mode == "talk" and partner != null and partner.visible \
@@ -2757,6 +2763,17 @@ func _place_camera(weight: float) -> void:
 func _close_rooms(away: bool) -> void:
 	for lid in _lids:
 		lid.follow(camera, _environment, away)
+
+
+## True while somebody stands at the foot of a bed.
+func _at_the_foot(home: WardBed) -> bool:
+	var foot := home.mark("foot")
+	for id: String in people:
+		var rig := rig_for(id)
+		if rig != null and rig != home.patient and rig.visible and not rig.sitting and not rig.lying \
+				and Vector2(rig.position.x - foot.x, rig.position.z - foot.z).length() < 0.6:
+			return true
+	return false
 
 
 ## True while the camera would follow the doctor about, with no talk, task
