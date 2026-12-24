@@ -53,7 +53,7 @@ SCENES = os.path.join(ROOT, "tools", "voice_scenes")
 # the runs whose lines or direction changed.
 LOG = os.path.join(SCENES, "takes.json")
 # Lists the game picks one line from: never heard back to back.
-POOLS = ("songs/requests", "life/")
+POOLS = ("songs/requests", "life/", "inside/lines")
 NOT_VOICED = ("you", "patient", "relative", "kid")
 # A passage the voice reads well in one go (it can make about 40 s; long
 # passages drift). A longer run is cut into passages of whole lines.
@@ -120,6 +120,11 @@ def runs():
 
     for name in sorted(os.listdir(os.path.join(ROOT, "story"))):
         if name.endswith(".json") and name not in ("cast.json", "cases.json", "patients.json", "mistakes.json"):
+            if name == "thread_talks.json":
+                # Written with stand-ins: each side of the story has its own people.
+                for side in ("man", "woman"):
+                    walk_any(make_voices.for_side(name, side), name[:-5] + "/" + side)
+                continue
             with open(os.path.join(ROOT, "story", name)) as file:
                 walk_any(json.load(file), name[:-5])
     return [(where, run) for where, run in found if not where.startswith(POOLS)]

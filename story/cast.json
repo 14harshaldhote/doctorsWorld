@@ -98,5 +98,8 @@
 	"tara": {"name": "Tara Rane", "role": "Paramedic · Ambulance 12", "voice": 1.02, "trust": 40, "gender": "female"},
 	"veer": {"name": "Veer Rane", "role": "Paramedic · Ambulance 12", "voice": 0.94, "trust": 40, "gender": "male"},
 	"sarla": {"name": "Sarla Kamble", "role": "Ward cleaner · Union president", "voice": 0.98, "trust": 40, "gender": "female"},
+	"sonu": {"name": "Sonu", "role": "Welder · Railings and gates", "voice": 1.06, "trust": 40, "gender": "male", "pace": 1.04},
+	"baban": {"name": "Baban", "role": "Lift man", "voice": 0.9, "trust": 45, "gender": "male", "pace": 0.95},
+	"darzi": {"name": "Yusuf Master", "role": "Ladies' tailor · Station Road", "voice": 0.92, "trust": 40, "gender": "male", "pace": 0.94},
 	"shinde": {"name": "Mr. Shinde", "role": "First on the list", "voice": 1.0, "gender": "male"}
 }

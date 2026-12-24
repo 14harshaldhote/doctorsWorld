@@ -364,6 +364,29 @@ static func trunk(rings: Array, sides: int, colour: Color, part_name: String = "
 	return made
 
 
+## A shallow dome facing the front: an eye, an ear. Rounder from the front
+## than half a ball, for fewer pieces. The upper half alone is an eyelid.
+static func dome(radius: float, sides: int, colour: Color, upper_half: bool = false) -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	for side in sides:
+		var turn := PI * side / sides if upper_half else TAU * (side + 0.5) / sides
+		var next := PI * (side + 1) / sides if upper_half else TAU * (side + 1.5) / sides
+		var edge := Vector3(cos(turn), sin(turn), 0) * radius
+		var edge_next := Vector3(cos(next), sin(next), 0) * radius
+		var lift := Vector3(0, 0, radius * 0.72)
+		var back := Vector3(0, 0, -radius * 0.25)
+		for corner: Vector3 in [lift * 1.25, edge_next * 0.62 + lift, edge * 0.62 + lift,
+				edge * 0.62 + lift, edge_next * 0.62 + lift, edge_next + back, edge * 0.62 + lift, edge_next + back, edge + back]:
+			tool.add_vertex(corner)
+	tool.generate_normals()
+	var made := MeshInstance3D.new()
+	made.mesh = tool.commit()
+	made.material_override = material(colour)
+	return made
+
+
 ## Something soft and round along a way: a ponytail, a braid. Each step is
 ## [where, how thick]; the way stays in the plane of up and forwards. Both
 ## ends are closed.

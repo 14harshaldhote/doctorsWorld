@@ -14,6 +14,8 @@ extends Control
 signal closed
 ## A call is over (answered, declined or hung up): its id.
 signal call_ended(call_id: String)
+## A file has been read to its end, or stopped.
+signal reading_changed
 
 const APPS := [["chats", "Chats", "chat"], ["calls", "Calls", "call"], ["today", "Today", "pager"],
 	["feed", "Feed", "feed"], ["photos", "Photos", "photo"], ["maps", "Maps", "map"],
@@ -37,6 +39,8 @@ const CHECK_EVERY := 1.0
 ## A line in a call that can't be spoken waits about this long a letter.
 const CALL_LETTER := 0.055
 const CALL_GAP := 0.35
+## A breath between two things read aloud from a file.
+const READING_GAP := 0.55
 
 var profile: PlayerProfile
 ## Today's pages, kept by the HUD: [{"stamp", "text"}].
@@ -78,6 +82,11 @@ var _call_caption: Label
 var _call_timer: Label
 var _call_choices: Container
 var _voice := SpokenLine.new()
+## The file being read aloud now ("" for none), and what is left of it.
+var reading_file := ""
+var _reading: Array[String] = []
+var _reading_by := ""
+var _reading_wait := 0.0
 ## True while this phone is asking for fewer frames (FrameBudget).
 var _calm := false
 ## The radio's song (Riverside FM), playing while the phone is out.
@@ -322,6 +331,8 @@ func _on_shade_input(event: InputEvent) -> void:
 func _show(to: String, arg: String = "", clear_history: bool = true) -> void:
 	if clear_history and to == "home":
 		_history.clear()
+	if to != "file" or arg != reading_file:
+		stop_reading()
 	page = to
 	page_arg = arg
 	if _holder == null:
@@ -414,6 +425,7 @@ func _process(delta: float) -> void:
 		_tick_call(delta)
 	elif page == "radio":
 		_tick_radio()
+	_tick_reading(delta)
 	if _pin_bottom > 0.0:
 		_pin_bottom -= delta
 		_pin_scroll()
@@ -1033,6 +1045,45 @@ func end_call() -> void:
 	if call_phase in ["talking", "choosing", "after"]:
 		PhoneBook.record_call(profile, str(call_item["id"]), "a", _call_pick)
 		_finish_call()
+
+
+## Reads lines aloud one after the other, over the page of a file (the Files
+## app). Nobody has to listen: the page is there to be read as well.
+func read_aloud(id: String, lines: Array[String], speaker: String) -> void:
+	stop_reading()
+	if lines.is_empty():
+		return
+	if radio != null:
+		radio.stop()
+	reading_file = id
+	_reading = lines.duplicate()
+	_reading_by = speaker
+	_reading_wait = 0.0
+
+
+func stop_reading() -> void:
+	if reading_file.is_empty():
+		return
+	reading_file = ""
+	_reading.clear()
+	_voice.stop()
+	reading_changed.emit()
+
+
+func _tick_reading(delta: float) -> void:
+	if reading_file.is_empty():
+		return
+	if _voice.speaking:
+		_voice.advance(delta, 0.0)
+		if not _voice.is_done():
+			return
+		_voice.stop()
+		_reading_wait = READING_GAP
+	_reading_wait -= delta
+	if _reading_wait > 0.0:
+		return
+	if _reading.is_empty() or not _voice.start(_reading.pop_front(), _reading_by):
+		stop_reading()
 
 
 func _finish_call() -> void:

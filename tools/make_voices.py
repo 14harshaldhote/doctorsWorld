@@ -185,6 +185,43 @@ VOICES = {
     # The radiologists: gentle, precise, careful with words.
     "vikas": {"mix": {"hm_omega": 0.5, "bm_daniel": 0.25, "am_michael": 0.25}, "speed": 0.96},
     "shalini": {"mix": {"bf_lily": 0.4, "hf_alpha": 0.4, "af_alloy": 0.2}, "speed": 0.96},
+    # The long stories (story/thread_talks.json). "shape" makes a blend's
+    # sample come from a bigger or smaller person: how long the throat is
+    # (under 1 is longer) and the pitch it talks at. The ambulance crew: Tara,
+    # low, quick and teasing; Veer, warm, slow to say the big thing.
+    "tara": {"mix": {"hf_alpha": 0.4, "af_bella": 0.35, "af_kore": 0.25}, "speed": 1.0},
+    "veer": {"mix": {"hm_psi": 0.45, "am_eric": 0.3, "am_adam": 0.25}, "speed": 0.99, "shape": (0.96, 120)},
+    # Under the ground: Ganu of the morgue, gravel and patience; Tawde of the
+    # records room, thin, dry and frightened of ink.
+    "ganu": {"mix": {"hm_omega": 0.5, "bm_george": 0.25, "am_santa": 0.25}, "speed": 0.87, "shape": (0.93, 106)},
+    "tawde": {"mix": {"hm_psi": 0.5, "bm_lewis": 0.3, "bm_george": 0.2}, "speed": 0.91, "shape": (1.04, 138)},
+    # Mr. Pendse, a proofreader: gentle, exact, amused at himself. Mr. Soman
+    # announced trains for thirty years. Mr. Sawant dug wells.
+    "pendse": {"mix": {"bm_fable": 0.45, "hm_omega": 0.4, "bm_george": 0.15}, "speed": 0.91},
+    "soman": {"mix": {"hm_psi": 0.4, "bm_daniel": 0.35, "am_onyx": 0.25}, "speed": 0.91, "shape": (0.95, 107)},
+    "dattaram": {"mix": {"hm_omega": 0.7, "am_santa": 0.3}, "speed": 0.89, "shape": (0.97, 119)},
+    # Mr. Ballal, purchase: everybody's uncle. Bhau Shirke, corporator: a man
+    # who has never needed a microphone. Gopal, a father since last night.
+    "ballal": {"mix": {"hm_omega": 0.5, "am_michael": 0.25, "bm_fable": 0.25}, "speed": 0.98},
+    "bhau": {"mix": {"hm_omega": 0.5, "am_fenrir": 0.3, "am_onyx": 0.2}, "speed": 1.05, "shape": (0.95, 113)},
+    "gopal": {"mix": {"hm_psi": 0.6, "am_liam": 0.4}, "speed": 0.95, "shape": (0.96, 124)},
+    # Sonu welds railings and has never done gas. Baban has gone up and down
+    # for thirty years. Yusuf Master makes blouses nobody collects.
+    "sonu": {"mix": {"hm_psi": 0.5, "am_puck": 0.3, "am_liam": 0.2}, "speed": 1.04, "shape": (1.04, 150)},
+    "baban": {"mix": {"hm_omega": 0.55, "am_eric": 0.25, "am_santa": 0.2}, "speed": 0.94, "shape": (0.99, 128)},
+    "darzi": {"mix": {"hm_omega": 0.35, "bm_fable": 0.35, "bm_lewis": 0.3}, "speed": 0.92, "shape": (1.02, 134)},
+    # Kaveri is sixteen; her mother brought the tiffin.
+    "kaveri": {"mix": {"hf_beta": 0.6, "af_sky": 0.4}, "speed": 1.06, "shape": (1.06, 224)},
+    "kaveri_mum": {"mix": {"hf_alpha": 0.6, "af_jessica": 0.2, "bf_emma": 0.2}, "speed": 1.02},
+    # Meher tests computers: level, precise, very dry. Trupti counts
+    # medicines: brisk. Arti says little, and means it.
+    "meher": {"mix": {"hf_alpha": 0.5, "af_alloy": 0.3, "bf_emma": 0.2}, "speed": 0.98},
+    "trupti": {"mix": {"hf_beta": 0.5, "bf_alice": 0.3, "af_kore": 0.2}, "speed": 1.04, "shape": (1.04, 212)},
+    "arti": {"mix": {"hf_beta": 0.5, "af_heart": 0.3, "af_river": 0.2}, "speed": 0.95},
+    # Sarla leads the union: a voice for a gate. Sulabha reads other
+    # people's registers.
+    "sarla": {"mix": {"hf_beta": 0.6, "bf_isabella": 0.2, "af_aoede": 0.2}, "speed": 0.99, "shape": (0.95, 170)},
+    "sulabha": {"mix": {"hf_alpha": 0.5, "af_jessica": 0.3, "bf_lily": 0.2}, "speed": 1.03},
     # The people casualty makes up (PatientVoices, story/patients.json): a
     # young, a middle-aged and an old voice for men and for women, a warmer
     # and a sharper one where there's room, so a temper sounds like itself.
@@ -327,14 +364,27 @@ def story_lines():
 
     for name in sorted(os.listdir(os.path.join(ROOT, "story"))):
         if name.endswith(".json") and name not in ("cast.json", "cases.json", "patients.json", "mistakes.json",
-                                                   "after_hours.json", "nights.json"):
+                                                   "nights.json") + TWO_SIDED:
             with open(os.path.join(ROOT, "story", name)) as file:
                 walk(json.load(file), False)
-    # After hours: written once with stand-ins, recorded for each side of the
-    # story with its own people and words (game/story/after_hours.gd).
-    for side in ("man", "woman"):
-        walk(after_hours(side), False)
-    return found + antakshari_lines() + banter_lines()
+    # Written once with stand-ins, recorded for each side of the story with
+    # its own people and words (game/story/after_hours.gd).
+    for name in TWO_SIDED:
+        for side in ("man", "woman"):
+            walk(for_side(name, side), False)
+    return found + antakshari_lines() + banter_lines() + file_lines()
+
+
+# Who reads the Files app's mysteries aloud (CaseFiles.READER).
+FILE_READER = "tawde"
+
+
+def file_lines():
+    """(who, text, mood) for the Files app: how each mystery ended, then the
+    mystery and its question (story/files.json)."""
+    with open(os.path.join(ROOT, "story", "files.json")) as file:
+        files = json.load(file)["files"]
+    return [(FILE_READER, str(entry[part]), "calm") for parts in (("truth",), ("text", "ask")) for entry in files for part in parts]
 
 
 # Whose chatter in the lobby is recorded so far. The others only show their
@@ -353,12 +403,16 @@ AFTER_HOURS_IDS = ("say", "about", "with", "who", "to", "from", "chat")
 AFTER_HOURS_TEXT = ("text", "title", "sub", "page", "row", "reply", "card", "slide")
 
 
-def after_hours(side):
-    """The after-hours talks for one side ("man" or "woman"), filled in the
-    way AfterHours.resolve does it in the game."""
+# Stories with stand-ins for whoever the player's doctor could fall for.
+TWO_SIDED = ("after_hours.json", "thread_talks.json")
+
+
+def for_side(name, side):
+    """The talks in a story file for one side ("man" or "woman"), filled in
+    the way AfterHours.resolve does it in the game."""
     with open(os.path.join(ROOT, "story", "nights.json")) as file:
         rules = json.load(file)
-    with open(os.path.join(ROOT, "story", "after_hours.json")) as file:
+    with open(os.path.join(ROOT, "story", name)) as file:
         talks = json.load(file)
     aliases = {alias: by_side[side] for alias, by_side in rules["aliases"].items()}
     words = rules["tokens"][side]
@@ -1286,6 +1340,14 @@ def write_jobs(jobs, keep_others=False):
     os.replace(JOBS_FILE + ".tmp", JOBS_FILE)
 
 
+def reshaped(samples, throat, pitch):
+    """The same words from a bigger or smaller person (VOICES, "shape")."""
+    import parselmouth
+    sound = parselmouth.Sound(np.asarray(samples, dtype=np.float64), sampling_frequency=RATE)
+    made = parselmouth.praat.call(sound, "Change gender", 70, 420, throat, pitch, 1.0, 1.0)
+    return np.asarray(made.values[0], dtype=np.float32)
+
+
 def build_refs(model_dir, only):
     """Each character's voice sample for the acting voice to copy
     (tools/voice_refs/<who>.ogg): about twelve seconds of their own calm
@@ -1317,6 +1379,8 @@ def build_refs(model_dir, only):
                 samples = trim(say(model_dir, who, said, VOICES[who]["speed"]), keep=0.03)
                 if VOICES[who].get("child"):
                     samples = child(samples)
+                if "shape" in VOICES[who]:
+                    samples = reshaped(samples, *VOICES[who]["shape"])
                 pieces += [samples, np.zeros(int(RATE * 0.3), dtype=np.float32)]
                 total += len(samples) / RATE + 0.3
                 if total >= 11.0:
@@ -1380,7 +1444,9 @@ def main():
         len(lines), len(jobs), sum(len(v) for v in numbers.values()), len(skipped)))
     made = {name: part for name, part in made_before().items() if name in jobs}
     # One character after another, so the voice keeps what it copies.
-    todo = sorted((job for name, job in jobs.items() if name not in made), key=lambda job: job[1])
+    # The story's people first, the hundred and fifty files after them.
+    late = {text: place for place, (_who, text, _mood) in enumerate(file_lines(), 1)}
+    todo = sorted((job for name, job in jobs.items() if name not in made), key=lambda job: (late.get(job[2], 0), job[1]))
     if ENGINE == "turbo":
         write_jobs(jobs, keep_others=bool(only))
     print("%d clips already made, %d to make" % (len(made), len(todo)), flush=True)

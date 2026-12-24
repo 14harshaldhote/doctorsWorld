@@ -17,6 +17,8 @@ const RIGHT := Color("#2F7D54")
 const SUN := Color("#E8762C")
 
 var phone: PhonePanel
+# The file somebody asked to hear: its ending is read too.
+var _listening := ""
 
 
 func _init(on_phone: PhonePanel) -> void:
@@ -182,9 +184,11 @@ func file(id: String) -> Control:
 	var column := UiKit.vbox(6)
 	sheet.add_child(column)
 	column.add_child(phone._wrapped(str(entry.get("title", "")), 12, TYPED, width, UiKit.heading_font()))
+	var read := CaseFiles.is_read(profile, id)
+	if not read:
+		_add_listen(column, id)
 	column.add_child(phone._wrapped(str(entry.get("text", "")), 10.5, TYPED, width))
 	column.add_child(phone._wrapped(str(entry.get("ask", "")), 11, STRING, width, UiKit.heavy_font()))
-	var read := CaseFiles.is_read(profile, id)
 	for option: Array in CaseFiles.answers(id):
 		column.add_child(_answer(id, option, read, width))
 	if not read:
@@ -195,6 +199,7 @@ func file(id: String) -> Control:
 	line.color = STRING
 	line.custom_minimum_size = Vector2(0, maxf(1.0, UiKit.px(1.2)))
 	column.add_child(line)
+	_add_listen(column, id)
 	var truth := phone._wrapped(str(entry.get("truth", "")), 10.5, TYPED, width)
 	truth.name = "Truth"
 	column.add_child(truth)
@@ -244,8 +249,62 @@ func _answer(id: String, option: Array, read: bool, width: float) -> Control:
 func _give(id: String, number: int) -> void:
 	CaseFiles.answer(_profile(), id, number)
 	Sfx.ui("chime" if number == 1 else "tap", -14.0)
+	phone.stop_reading()
 	phone._show("file", id, false)
 	phone.show_down_to("Truth")
+	# Whoever was listening hears how it ended.
+	if _listening == id:
+		_listen(id)
+
+
+## The small button that has a file read aloud, by the old clerk from the
+## records room. It's only there when his recording is, and voices are on.
+func _add_listen(column: Control, id: String) -> void:
+	if not Speech.allowed() or CaseFiles.aloud(_profile(), id).is_empty():
+		return
+	var pill := PanelContainer.new()
+	pill.name = "Listen"
+	pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	pill.custom_minimum_size = Vector2(0, UiKit.px(32))
+	pill.add_theme_stylebox_override("panel", UiKit.box(SLIP, 15, STRING, 1.2, Vector2(10, 6)))
+	var row := UiKit.hbox(6)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pill.add_child(row)
+	column.add_child(pill)
+	_fill_listen(row, id)
+	phone._tappable(pill, _listen_pressed.bind(id))
+	var refill := func() -> void:
+		if is_instance_valid(row):
+			_fill_listen(row, id)
+	phone.reading_changed.connect(refill)
+	pill.tree_exiting.connect(func() -> void:
+		if phone.reading_changed.is_connected(refill):
+			phone.reading_changed.disconnect(refill))
+
+
+func _fill_listen(row: Control, id: String) -> void:
+	for child in row.get_children():
+		row.remove_child(child)
+		child.queue_free()
+	var on := phone.reading_file == id
+	row.add_child(UiIcon.make("stop" if on else "sound", 13, STRING))
+	var label := UiKit.label("Mr. Tawde is reading" if on else "Listen", 9.5, TYPED, UiKit.heavy_font())
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(label)
+
+
+func _listen_pressed(id: String) -> void:
+	if phone.reading_file == id:
+		_listening = ""
+		phone.stop_reading()
+	else:
+		_listen(id)
+
+
+func _listen(id: String) -> void:
+	_listening = id
+	phone.read_aloud(id, CaseFiles.aloud(_profile(), id), CaseFiles.READER)
+	phone.reading_changed.emit()
 
 
 # --- A drawer, the open questions, the sun -----------------------------------------------

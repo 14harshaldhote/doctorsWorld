@@ -183,6 +183,8 @@ var _j_torso: Node3D
 var _j_head: Node3D
 var _j_shadow: Node3D
 var _wide := 1.0
+# Whether the clothes hang (standing) or lie over the knees (_seat_clothes).
+var _seated := false
 var _j_hip_l: Node3D
 var _j_hip_r: Node3D
 var _j_knee_l: Node3D
@@ -466,6 +468,7 @@ func build() -> void:
 	if outfit == "gown" and mortarboard:
 		_build_mortarboard(head)
 	_wide = width
+	_seated = false
 	_cast_shadow(model)
 	_find_joints()
 	var props := _props.duplicate()
@@ -576,6 +579,35 @@ func _build_outfit(hips: Node3D, torso: Node3D, width: float, main: Color) -> vo
 				LowPoly.put(torso, stole, Vector3(0.055 * side * width, 0.24, front), Vector3(0, 0, 0.08 * side))
 				LowPoly.put(torso, LowPoly.box(Vector3(0.056, 0.012, 0.014), Color("#C9A15A")),
 					Vector3(0.055 * side * width + 0.01 * side, 0.0, front + 0.002))
+
+
+## Clothes know about chairs. Standing, a long kurta or a gown hangs straight
+## down; sitting, it lies over the thighs and falls a little way down in front
+## of the knees. A white coat's tails are sat on.
+func _seat_clothes() -> void:
+	_seated = sitting
+	var tails := joint("CoatTail")
+	if tails != null:
+		tails.visible = not sitting
+	var skirt := _j_hips.get_node_or_null("Tunic") as MeshInstance3D
+	if skirt == null:
+		skirt = _j_hips.get_node_or_null("Gown") as MeshInstance3D
+	if skirt == null:
+		return
+	skirt.visible = not sitting
+	var lap := _j_hips.get_node_or_null("Lap") as Node3D
+	if lap == null:
+		if not sitting:
+			return
+		lap = LowPoly.trunk([[-0.13, 0.13 * _wide, 0.07], [-0.07, 0.18 * _wide, 0.112], [0.06, 0.206 * _wide, 0.112], [0.34, 0.2 * _wide, 0.1],
+			[0.425, 0.18 * _wide, 0.055, 0.02]], 8, Color.WHITE, "Lap")
+		LowPoly.put(_j_hips, lap, Vector3(0, 0.004, 0), Vector3(PI / 2, 0, 0))
+		# The hem, in front of the shins.
+		var hem := LowPoly.trunk([[-0.22 if outfit == "gown" else -0.16, 0.212 * _wide, 0.1], [0.02, 0.196 * _wide, 0.088]], 8, Color.WHITE)
+		LowPoly.put(lap, hem, Vector3(0, 0.334, 0), Vector3(-PI / 2, 0, 0))
+		for part: MeshInstance3D in [lap, hem]:
+			part.material_override = skirt.material_override
+	lap.visible = sitting
 
 
 ## The scarf with a kurta. It lies on the chest and the back all the way, so
@@ -725,8 +757,11 @@ func _build_head(head: Node3D) -> void:
 		# Square and wide faces get a firmer jaw.
 		LowPoly.put(head, layer(HeadShell.jaw(config.face, shape), skin, "Jaw"), HEAD_CENTRE)
 	for side: int in [-1, 1]:
-		LowPoly.put(head, LowPoly.sphere(0.036, skin.darkened(0.06), 6, 2), Vector3((HEAD_RADIUS * shape.x + 0.003) * side, 0.143, 0.005),
-			Vector3(0.12, 0.35 * side, -0.1 * side), Vector3(0.42, 1.08, 0.76))
+		# An ear, with its hollow.
+		var ear := Vector3((HEAD_RADIUS * shape.x - 0.001) * side, 0.143, 0.004)
+		var turned := Vector3(0, (PI / 2 - 0.3) * side, 0.0)
+		LowPoly.put(head, LowPoly.dome(0.034, 8, skin.darkened(0.06)), ear, turned, Vector3(0.78, 1.12, 0.62))
+		LowPoly.put(head, LowPoly.dome(0.017, 5, skin.darkened(0.24)), ear + Vector3(0.0125 * side, 0.002, 0.004), turned, Vector3(0.7, 1.15, 0.5))
 	_build_face(head)
 	_build_hair(head)
 	_build_facial_hair(head)
@@ -760,6 +795,20 @@ func _face_depth(x: float, y: float) -> float:
 	return HEAD_CENTRE.z + HEAD_RADIUS * shape.z * sqrt(maxf(0.0, 1.0 - nx * nx - ny * ny)) - 0.008
 
 
+## The same for the head as it is drawn: flat pieces between its corners, with
+## an edge down the middle of the face. For what lies right on the skin.
+func _skin_depth(x: float, y: float) -> float:
+	var shape: Vector3 = FACE_SCALES[config.face]
+	var high := (y - HEAD_CENTRE.y) / (HEAD_RADIUS * shape.y)
+	# The skull (LowPoly.painted_sphere) has 7 bands from top to bottom.
+	var band := clampf(acos(clampf(high, -1.0, 1.0)) / PI * 7.0, 0.0, 6.999)
+	var upper := floorf(band) * PI / 7.0
+	var lower := upper + PI / 7.0
+	var part := inverse_lerp(cos(upper), cos(lower), high)
+	var round_it := lerpf(sin(upper), sin(lower), part)
+	return HEAD_CENTRE.z + HEAD_RADIUS * shape.z * (round_it - absf(x) / (HEAD_RADIUS * shape.x) * (1.0 - cos(PI / 4)) / sin(PI / 4))
+
+
 func _build_face(head: Node3D) -> void:
 	var old := head.get_node_or_null("Face")
 	if old != null:
@@ -786,13 +835,13 @@ func _build_face(head: Node3D) -> void:
 		var holder := Node3D.new()
 		holder.name = "Eye" + ("L" if side < 0 else "R")
 		LowPoly.put(face, holder, Vector3(x, eye_y, _face_depth(x, eye_y)))
-		LowPoly.put(holder, LowPoly.sphere(0.0225, EYE_DARK, 8, 2), Vector3.ZERO, Vector3.ZERO,
+		LowPoly.put(holder, LowPoly.dome(0.022, 10, EYE_DARK), Vector3.ZERO, Vector3.ZERO,
 			Vector3(eye.x, eye.y, 0.6))
-		LowPoly.put(holder, LowPoly.sphere(0.0068 * eye.w, Color.WHITE, 5, 1), Vector3(0.008, 0.008 * eye.y, 0.012))
+		LowPoly.put(holder, LowPoly.sphere(0.0068 * eye.w, Color.WHITE, 5, 1), Vector3(0.008, (0.008 if mood != AvatarConfig.Mood.TIRED else -0.005) * eye.y, 0.0165))
 		_eyes.append(holder)
 		if mood == AvatarConfig.Mood.TIRED:
-			LowPoly.put(holder, LowPoly.box(Vector3(0.056 * eye.x, 0.022, 0.03), skin.darkened(0.05)),
-				Vector3(0, 0.014 * eye.y, 0.006))
+			# Lids, half way down.
+			LowPoly.put(holder, LowPoly.dome(0.0255, 6, skin.darkened(0.09), true), Vector3(0, 0.002, 0.001), Vector3.ZERO, Vector3(eye.x, eye.y, 0.66))
 		var brow_y: float = 0.2 + float(feel["lift"])
 		var points := PackedVector2Array([Vector2(-brow.x / 2, 0), Vector2(0, brow.z), Vector2(brow.x / 2, 0)])
 		var brow_node := LowPoly.ribbon(points, brow.y, brow_colour, false, "Brow" + ("L" if side < 0 else "R"))
@@ -806,13 +855,21 @@ func _build_face(head: Node3D) -> void:
 	var mouth_y := 0.072
 	var mouth_z := _face_depth(0, mouth_y) + 0.003
 	var mouth_points := PackedVector2Array(feel["mouth"])
-	var closed := false
 	if mouth_points.is_empty():
-		closed = true
-		for step in 10:
-			var angle := TAU * step / 10.0
-			mouth_points.append(Vector2(cos(angle) * 0.013, sin(angle) * 0.017))
-	_mouth = LowPoly.ribbon(mouth_points, 0.009, MOUTH, closed, "Mouth")
+		# An O of surprise.
+		_mouth = LowPoly.dome(0.0165, 10, MOUTH)
+		_mouth.name = "Mouth"
+		LowPoly.put(face, _mouth, Vector3(0, mouth_y - 0.002, _skin_depth(0, mouth_y) - 0.001), Vector3(0.25, 0, 0), Vector3(0.82, 1.15, 0.24))
+		return
+	# It follows the face, which has an edge down its middle.
+	var way: Array = []
+	for index in mouth_points.size():
+		var at := mouth_points[index]
+		if index > 0 and mouth_points.size() == 2:
+			way.append([Vector3(0, at.y, _skin_depth(0, mouth_y + at.y) - mouth_z + 0.002), Vector3.BACK])
+		var corner := index == 0 or index == mouth_points.size() - 1
+		way.append([Vector3(at.x, at.y, _skin_depth(at.x, mouth_y + at.y) - mouth_z + 0.002), Vector3.BACK, 0.55 if corner else 1.0])
+	_mouth = LowPoly.strip(way, 0.0105, 0.0025, MOUTH, false, "Mouth")
 	LowPoly.put(face, _mouth, Vector3(0, mouth_y, mouth_z))
 
 
@@ -1005,6 +1062,8 @@ func set_pose(phase: float, walk: float, breath: float = 0.0) -> void:
 		return
 	var swing := sin(phase)
 	_j_shadow.visible = not sitting and not lying and ragdoll == null
+	if sitting != _seated:
+		_seat_clothes()
 	if sitting:
 		_j_hip_l.rotation.x = -1.5
 		_j_hip_r.rotation.x = -1.5

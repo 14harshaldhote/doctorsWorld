@@ -207,14 +207,27 @@ static func tonight(profile: PlayerProfile, day: int) -> Dictionary:
 	note_day(profile, day)
 	if day in (book().get("evening_free", []) as Array):
 		return {}
+	# Whatever can't wait goes first: the one whose days run out soonest.
+	var chosen := {}
+	var soonest := LATE_FROM * 1000
 	for part in parts():
 		if str(part["when"]) != "evening" or not is_open(profile, part, day):
 			continue
-		var found: Dictionary = AfterHours.resolve(part, AfterHours.side(profile))
-		if not found.has("talk"):
-			found["talk"] = part["id"]
-		return found
-	return {}
+		var last := int((part["days"] as Array)[1])
+		if last < day:
+			last += LATE_FROM * 100
+		if last < soonest:
+			chosen = part
+			soonest = last
+	if chosen.is_empty():
+		return {}
+	var found: Dictionary = AfterHours.resolve(chosen, AfterHours.side(profile))
+	if not found.has("talk"):
+		found["talk"] = chosen["id"]
+	# The minister has been: the walls are painted and the lift goes.
+	if str(found.get("place", "")) == "stairs" and played(profile, "lift_minister"):
+		found["place"] = "lift"
+	return found
 
 
 ## A part is over: it never comes again, and the next one can count its days.

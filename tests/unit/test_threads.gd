@@ -62,6 +62,19 @@ func test_nobody_says_the_same_thing_twice_and_nothing_is_an_emoji() -> void:
 		seen[text.to_lower()] = true
 
 
+func test_nobody_in_these_stories_is_without_a_voice() -> void:
+	VoiceBank.reset()
+	GameSettings.current = GameSettings.new()
+	var missing: Array[String] = []
+	for line in Threads.every_line():
+		var text := str(line["text"]).replace("{called}", "Dr. Verma")
+		if str(line["who"]) == Speech.PLAYER or VoiceBank.normalize(text).is_empty():
+			continue
+		if VoiceBank.find(str(line["who"]), text).is_empty():
+			missing.append("%s: %s" % [line["who"], text])
+	expect(missing.is_empty(), "%d lines have no recording, e.g. %s" % [missing.size(), missing.slice(0, 3)])
+
+
 func test_every_part_has_its_talk_its_people_and_its_place() -> void:
 	var ids := {}
 	for part in Threads.parts():
@@ -255,7 +268,7 @@ func test_the_evening_parts_play_to_their_end_whatever_is_said() -> void:
 			continue
 		var id := str(part["id"])
 		for reply in 3:
-			var day := int(part["days"][0]) + int({6: 1, 11: 1, 14: 1, 16: 1, 31: 2}.get(int(part["days"][0]), 0))
+			var day := int(part["days"][0]) + int({6: 1, 11: 1, 14: 1, 16: 2, 20: 1, 26: 2, 31: 2}.get(int(part["days"][0]), 0))
 			var profile := _profile(SIDES[reply % 2], day + 1)
 			for before: Variant in part.get("after", []):
 				Threads.mark_played(profile, str(before), maxi(0, day - 14))

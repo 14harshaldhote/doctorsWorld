@@ -25,6 +25,8 @@ const MORE := "fl_more"
 const NO_WAITING := 46
 const XP_RIGHT := 4
 const XP_READ := 2
+## Who reads a file aloud when asked to: the old clerk from the records room.
+const READER := "tawde"
 
 
 static func book() -> Dictionary:
@@ -33,6 +35,19 @@ static func book() -> Dictionary:
 
 static func all() -> Array:
 	return book().get("files", [])
+
+
+## What is read aloud from a file: the story and its question, and once it's
+## answered, what it really was. Empty when any of it has no recording.
+static func aloud(profile: PlayerProfile, id: String) -> Array[String]:
+	var entry := file(id)
+	var lines: Array[String] = []
+	for part: String in (["truth"] if is_read(profile, id) else ["text", "ask"]):
+		var line := str(entry.get(part, ""))
+		if VoiceBank.find(READER, line).is_empty():
+			return []
+		lines.append(line)
+	return lines
 
 
 static func drawers() -> Array:

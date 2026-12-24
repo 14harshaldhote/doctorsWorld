@@ -164,6 +164,57 @@ func test_the_app_reads_one_file_after_another() -> void:
 	expect_equal(CaseFiles.unread(doctor).size(), 1, "one more was asked for")
 
 
+func test_the_old_clerk_reads_a_file_and_how_it_ended_only_when_asked() -> void:
+	GameSettings.current = GameSettings.new()
+	var music_before := Music.player
+	Music.player = add_node(Music.new()) as Music
+	var doctor := _doctor()
+	var phone := _phone(doctor)
+	phone.open_app("files")
+	var id := str(CaseFiles.unread(doctor)[0]["id"])
+	var entry := CaseFiles.file(id)
+	# Without his recordings there's no button at all.
+	VoiceBank.use({"lines": []})
+	phone._go("file", id)
+	expect(phone.find_child("Listen", true, false) == null, "nothing to press without a recording")
+	var recorded: Array = []
+	for part: String in ["text", "ask", "truth"]:
+		var clip := AudioStreamWAV.new()
+		clip.format = AudioStreamWAV.FORMAT_16_BITS
+		clip.mix_rate = 8000
+		clip.data = PackedByteArray()
+		clip.data.resize(16000)
+		recorded.append({"who": CaseFiles.READER, "key": VoiceBank.normalize(str(entry[part])),
+			"parts": [{"stream": clip, "length": 1.0, "words": [0.5, 1.0]}]})
+	VoiceBank.use({"lines": recorded})
+	phone._show("file", id, false)
+	Speech.heard.clear()
+	Speech.noting = true
+	phone._process(0.05)
+	expect(Speech.heard.is_empty(), "he waits to be asked")
+	_tap(phone.find_child("Listen", true, false) as Control)
+	for step in 1200:
+		phone._process(0.05)
+		if phone.reading_file.is_empty():
+			break
+	expect_equal(Speech.heard.keys(), ["tawde\t" + str(entry["text"]), "tawde\t" + str(entry["ask"])], "the mystery, then the question")
+	_tap(phone.find_child("Answer2", true, false) as Control)
+	phone._process(0.05)
+	expect_equal(Speech.heard.keys().back(), "tawde\t" + str(entry["truth"]), "whoever was listening hears how it ended")
+	expect(Speech.speaking(), "at once")
+	_tap(phone.find_child("Listen", true, false) as Control)
+	expect(phone.reading_file.is_empty() and not Speech.speaking(), "and can stop him")
+	_tap(phone.find_child("Listen", true, false) as Control)
+	phone._process(0.05)
+	expect(Speech.speaking(), "or have it again")
+	phone.back()
+	expect(phone.reading_file.is_empty() and not Speech.speaking(), "he stops when the page is left")
+	Speech.noting = false
+	Speech.heard.clear()
+	VoiceBank.reset()
+	Music.player = music_before
+
+
 func test_the_open_questions_and_the_rising_sun() -> void:
 	var doctor := _doctor(12)
 	var phone := _phone(doctor)

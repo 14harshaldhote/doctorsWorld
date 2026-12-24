@@ -12,9 +12,9 @@ extends Node3D
 ## ward shows them far below its floor, like the seminar room; an evening
 ## builds them on their own.
 
-const PLACES := ["records", "morgue", "tanks", "store", "theatre4", "stairs", "office", "quiet", "bay"]
+const PLACES := ["records", "morgue", "tanks", "store", "theatre4", "stairs", "lift", "office", "quiet", "bay"]
 const TITLES := {"records": "Records room", "morgue": "Morgue", "tanks": "The roof", "store": "Medicine store",
-	"theatre4": "Theatre 4", "stairs": "Back stairs", "office": "Purchase office", "quiet": "The quiet room",
+	"theatre4": "Theatre 4", "stairs": "Back stairs", "lift": "Back stairs", "office": "Purchase office", "quiet": "The quiet room",
 	"bay": "Ambulance bay"}
 const YOU := Vector3(1.3, 0, 0.75)
 const GUESTS := [Vector3(-0.3, 0, -0.35), Vector3(-1.35, 0, 0.1), Vector3(-2.4, 0, -0.05), Vector3(0.65, 0, -1.75)]
@@ -25,6 +25,7 @@ const SPOTS := {
 	"records": {"seat": [Vector3(-1.05, 0, -1.25), 0.45, "sit"]},
 	"office": {"seat": [Vector3(-0.85, 0, -1.7), 0.35, "sit"]},
 	"stairs": {"seat": [Vector3(-2.3, 0, -1.9), 0.4, "sit"]},
+	"lift": {"seat": [Vector3(-2.3, 0, -1.9), 0.4, "sit"]},
 	"bay": {"seat": [Vector3(-0.75, 0.34, -0.95), 0.6, "sit"]},
 	"theatre4": {"table": [Vector3(0.12, 0.98, -0.75), PI / 2, "lie"]},
 	"tanks": {"edge": [Vector3(-1.75, 0.45, -1.35), 0.6, "sit"]},
@@ -43,6 +44,7 @@ const LIGHTS := {
 	"store": [Color("#121815"), Color("#CFE0D2"), 0.42, Color("#EAF6E8"), 0.46],
 	"theatre4": [Color("#0F1D1E"), Color("#DDEFEF"), 0.52, Color("#F4FFFF"), 0.6],
 	"stairs": [Color("#0B1014"), Color("#A4B7B4"), 0.3, Color("#D5E6DC"), 0.32],
+	"lift": [Color("#0D1215"), Color("#BFC9BE"), 0.36, Color("#F1E6D0"), 0.38],
 	"office": [Color("#1A1410"), Color("#E0CDB0"), 0.42, Color("#FFE3B8"), 0.5],
 	"quiet": [Color("#1A1613"), Color("#E6D3BE"), 0.42, Color("#FFE4C4"), 0.46],
 	"bay": [Color("#0A121C"), Color("#8399B8"), 0.32, Color("#AFC2E8"), 0.34],
@@ -89,6 +91,8 @@ func _init(where: String = "records", daytime: bool = false) -> void:
 			_build_theatre()
 		"stairs":
 			_build_stairs()
+		"lift":
+			_build_stairs(true)
 		"office":
 			_build_office()
 		"quiet":
@@ -253,10 +257,16 @@ func _sign(text: String, at: Vector3, size: int, colour: Color, turn: float = 0.
 
 
 ## A floor, a back wall and two sides reaching past what the shots see, and
-## a ceiling (none: open to the sky).
-func _shell(wall: Color, ground: Color, ceiling: bool = true) -> void:
+## a ceiling (none: open to the sky). doorway: the back wall has a hole in it
+## there (left and right edge, and how high).
+func _shell(wall: Color, ground: Color, ceiling: bool = true, doorway: Vector3 = Vector3.ZERO) -> void:
 	_box(Vector3(14, 0.1, 14), ground, Vector3(1.2, -0.05, 3.4))
-	_box(Vector3(12, 3.3, 0.2), wall, Vector3(1.2, 1.65, -3.1))
+	if doorway == Vector3.ZERO:
+		_box(Vector3(12, 3.3, 0.2), wall, Vector3(1.2, 1.65, -3.1))
+	else:
+		for part: Vector2 in [Vector2(-4.8, doorway.x), Vector2(doorway.y, 7.2)]:
+			_box(Vector3(part.y - part.x, 3.3, 0.2), wall, Vector3((part.x + part.y) / 2.0, 1.65, -3.1))
+		_box(Vector3(doorway.y - doorway.x, 3.3 - doorway.z, 0.2), wall, Vector3((doorway.x + doorway.y) / 2.0, (3.3 + doorway.z) / 2.0, -3.1))
 	_box(Vector3(0.2, 3.3, 13), wall.darkened(0.08), Vector3(-4.6, 1.65, 3.4))
 	_box(Vector3(0.2, 3.3, 13), wall.darkened(0.12), Vector3(7.0, 1.65, 3.4))
 	_box(Vector3(12, 3.3, 0.2), wall.darkened(0.12), Vector3(1.2, 1.65, 9.9))
@@ -522,7 +532,7 @@ func _build_theatre() -> void:
 
 ## The back stairs an hour before a minister: painted exactly as high as he
 ## is, and still wet.
-func _paint_stairs() -> void:
+func _paint_stairs(dry: bool = false) -> void:
 	_box(Vector3(3.0, 1.72, 0.02), Color("#F3C9A8"), Vector3(-3.05, 0.86, -2.975))
 	_box(Vector3(6.7, 1.72, 0.02), Color("#F3C9A8"), Vector3(3.65, 0.86, -2.975))
 	_notice.visible = false
@@ -530,6 +540,8 @@ func _paint_stairs() -> void:
 	for index in 9:
 		var x := -4.2 + index * 0.29 if index < 5 else 0.55 + (index - 5) * 0.33
 		_box(Vector3(0.035, 0.09 + 0.07 * (index % 3), 0.008), Color("#F3C9A8"), Vector3(x, 1.72 + 0.03 * (index % 2), -2.968))
+	if dry:
+		return
 	_box(Vector3(0.56, 0.2, 0.012), PAPER, Vector3(1.24, 1.42, -2.955), Vector3(0, 0, 0.05))
 	_sign("WET PAINT", Vector3(1.24, 1.42, -2.945), 24, Color("#8E1F2C"))
 	_round(0.13, 0.11, 0.26, Color("#D7DEE2"), Vector3(-3.0, 0.13, -1.05), 12)
@@ -537,15 +549,19 @@ func _paint_stairs() -> void:
 
 
 ## The back stairs at night: a lift with a notice on it, a door to the
-## stairs, a wheelchair nobody has claimed, and a light that hums.
-func _build_stairs() -> void:
-	_shell(Color("#87958E"), Color("#69756F"))
-	_box(Vector3(12, 1.15, 0.02), Color("#5E7F74"), Vector3(1.2, 0.58, -2.99))
-	# The lift: two steel doors, not quite shut.
-	_box(Vector3(1.75, 2.35, 0.1), Color("#4C575C"), Vector3(-0.6, 1.17, -2.97))
-	for side: float in [-0.39, 0.39]:
-		_box(Vector3(0.74, 2.15, 0.05), STEEL, Vector3(-0.6 + side, 1.08, -2.9))
-	_box(Vector3(0.035, 2.15, 0.02), Color("#07090A"), Vector3(-0.6, 1.08, -2.87))
+## stairs, a wheelchair nobody has claimed, and a light that hums. mended:
+## after the minister's visit, with the paint dry and the lift standing open.
+func _build_stairs(mended: bool = false) -> void:
+	if mended:
+		_open_lift()
+	else:
+		_shell(Color("#87958E"), Color("#69756F"))
+		_box(Vector3(12, 1.15, 0.02), Color("#5E7F74"), Vector3(1.2, 0.58, -2.99))
+		# The lift: two steel doors, not quite shut.
+		_box(Vector3(1.75, 2.35, 0.1), Color("#4C575C"), Vector3(-0.6, 1.17, -2.97))
+		for side: float in [-0.39, 0.39]:
+			_box(Vector3(0.74, 2.15, 0.05), STEEL, Vector3(-0.6 + side, 1.08, -2.9))
+		_box(Vector3(0.035, 2.15, 0.02), Color("#07090A"), Vector3(-0.6, 1.08, -2.87))
 	_notice = LowPoly.joint(self, "Notice", Vector3(-0.8, 1.76, -2.85), Vector3(0, 0, -0.04))
 	_box(Vector3(0.98, 0.62, 0.012), PAPER, Vector3.ZERO, Vector3.ZERO, _notice)
 	_box(Vector3(0.1, 0.05, 0.014), Color("#D9CFA8"), Vector3(0, 0.31, 0.001), Vector3(0, 0, 0.1), _notice)
@@ -573,8 +589,40 @@ func _build_stairs() -> void:
 	_round(0.02, 0.02, 0.1, Color("#5D6A62"), Vector3(1.25, 0.95, -2.52), 6, Vector3(PI / 2, 0, 0))
 	_box(Vector3(0.22, 0.14, 0.01), PAPER, Vector3(1.25, 0.72, -2.555))
 	_sign("DRY", Vector3(1.25, 0.72, -2.545), 26, Color("#8E1F2C"))
-	_tube(Vector3(-1.4, 3.18, -1.0), 1.15)
+	_tube(Vector3(-1.4, 3.18, -1.0), 0.0 if mended else 1.15)
 	_lamp(Vector3(1.8, 2.6, 1.2), Color("#CFE3D8"), 0.5, 5.0)
+	if mended:
+		_paint_stairs(true)
+
+
+## The lift on the ground floor with its door open and its light on: a wooden
+## panel, a mirror, a stool that has gone up and down for thirty years, and
+## the register nobody opens.
+func _open_lift() -> void:
+	_shell(Color("#87958E"), Color("#69756F"), true, Vector3(-1.34, 0.14, 2.16))
+	for part: Vector2 in [Vector2(-4.8, -1.34), Vector2(0.14, 7.2)]:
+		_box(Vector3(part.y - part.x, 1.15, 0.02), Color("#5E7F74"), Vector3((part.x + part.y) / 2.0, 0.58, -2.99))
+	var frame := Color("#4C575C")
+	for x: float in [-1.41, 0.21]:
+		_box(Vector3(0.14, 2.35, 0.12), frame, Vector3(x, 1.17, -2.96))
+	_box(Vector3(1.48, 0.19, 0.12), frame, Vector3(-0.6, 2.255, -2.96))
+	# The doors, slid into the wall as far as they go.
+	for x: float in [-1.31, 0.11]:
+		_box(Vector3(0.22, 2.15, 0.05), STEEL, Vector3(x, 1.08, -3.05))
+	var wood := Color("#9A6B45")
+	_box(Vector3(1.7, 0.06, 1.35), Color("#5C6467"), Vector3(-0.6, -0.02, -3.85))
+	_box(Vector3(1.7, 2.4, 0.06), wood, Vector3(-0.6, 1.17, -4.5))
+	for x: float in [-1.44, 0.24]:
+		_box(Vector3(0.06, 2.4, 1.35), wood.darkened(0.16), Vector3(x, 1.17, -3.85))
+	_box(Vector3(1.7, 0.06, 1.35), Color("#C9BFA6"), Vector3(-0.6, 2.32, -3.85))
+	_glow(Vector3(0.6, 0.03, 0.3), Color("#FFEFC8"), Vector3(-0.6, 2.28, -3.75), 1.6)
+	_lamp(Vector3(-0.6, 1.9, -3.5), Color("#FFE2AE"), 1.1, 3.0)
+	_box(Vector3(0.62, 0.78, 0.015), Color("#B9CDD2"), Vector3(-0.6, 1.5, -4.46))
+	_box(Vector3(1.55, 0.05, 0.05), Color("#C9A24A"), Vector3(-0.6, 0.92, -4.42))
+	_box(Vector3(0.34, 0.05, 0.3), Color("#6A3F28"), Vector3(-0.25, 0.48, -4.0))
+	for leg: Vector2 in [Vector2(-0.13, -0.11), Vector2(0.13, -0.11), Vector2(-0.13, 0.11), Vector2(0.13, 0.11)]:
+		_box(Vector3(0.035, 0.46, 0.035), Color("#59331F"), Vector3(-0.25 + leg.x, 0.23, -4.0 + leg.y))
+	_box(Vector3(0.24, 0.04, 0.17), Color("#8E1F2C"), Vector3(-0.25, 0.525, -4.0), Vector3(0, 0.25, 0))
 
 
 ## The purchase office: thirty years of files, a crate of mangoes, a small

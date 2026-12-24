@@ -2143,12 +2143,17 @@ is already past a part's days gets it later (`late`). Read the parts in order
 with `test_threads.gd`, which plays every one of them to its end on both sides,
 with every answer.
 
-Their lines have no recordings yet and are shown in silence
-(`StoryBook.RULE_BOOKS`, which the recording tests leave out).
+`Threads.tonight` offers the open evening part whose days run out soonest, so
+a scene that can wait never pushes out one that can't. The scenes are recorded
+for both sides like the after-hours story (`TWO_SIDED` in
+`tools/make_voices.py`), and `test_threads.gd` checks that no line is without
+its voice.
 
 - **Rooms** (`StoryRoom`): records, morgue, tanks, store, theatre four, stairs,
   office, quiet room, ambulance bay. `{"do": "room", "what": ...}` makes a room
-  do something (a drawer slides out, a wall gets painted).
+  do something (a drawer slides out, a wall gets painted). `lift` is the back
+  stairs after the minister's visit: painted, dry, with the lift standing open
+  (`Threads.tonight` picks it by itself).
 - **Things in hands** (`Props.ITEMS`): what is carried on both arms (`IN_ARMS`)
   hangs on the chest with the arms round it. A scene that hands something out
   takes it back at the end, also when it is skipped.
@@ -2157,6 +2162,9 @@ Their lines have no recordings yet and are shown in silence
   one more a day can be asked for. The first answer in the list is the right
   one; the phone shuffles them the same way each time. A file with `after`
   comes the morning after that scene. Answers stay when a day goes back.
+  The Listen button (`CaseFiles.aloud`, `PhonePanel.read_aloud`) has the old
+  records clerk read a file, and how it ended once it's answered. It's only
+  there for files whose recordings exist.
 
 **Carrying on.** `Bookmark` keeps the career as it was at a quiet moment
 together with the ward (`WardPlace`), casualty (`ShiftKeeper`), theatre or the
@@ -2265,6 +2273,27 @@ What the camera scenes had left of a sticker:
   handle there, and a mouse wheel changes nothing.
 - **The way in** (`EveningSet.marks["door"]`): a room whose door would send a
   late guest through its furniture gives its own.
+
+## People, looked at closely (1.43.0)
+
+- **Heads** (`AvatarRig._build_head`, `HeadShell`): hair, beards, turbans and
+  caps are shells grown from the shape of the skull, so nothing floats and no
+  skin shows through. Eyes are round domes with lids that droop when somebody
+  is tired; the mouth is a strip on the skin, and an open mouth a filled dome.
+- **Bodies** (`LowPoly.trunk`): rings from the bottom up, each with a width, a
+  depth and how far forward it stands; both ends are closed. `LowPoly.rope`
+  makes plaits, `LowPoly.dome` eyes, ears and lids.
+- **Sitting** (`AvatarRig._seat_clothes`): a kurta's or gown's skirt is swapped
+  for cloth over the thighs with a hem in front of the shins, made the first
+  time somebody sits down. A white coat's tails are sat on.
+- **Names and merging**: `StaticBatch` merges the unnamed pieces of a joint.
+  Name only what has to be found or hidden again: every name is one more thing
+  to draw.
+- **Voices**: a new speaker whose sample sounds like somebody else's can be
+  given `shape` in `VOICES` (throat, pitch) in `tools/make_voices.py`.
+
+Look at people with a row of outfits standing and sitting, from the front, the
+side and behind: most faults only show from one of the three.
 
 ## Performance
 

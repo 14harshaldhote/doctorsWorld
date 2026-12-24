@@ -1,5 +1,5 @@
 {
-	"_about": "What is said in the long stories (Threads). When and where each is played is in threads.json. 'amb' is the paramedic (Tara or Veer), {tokens} are in nights.json. Shown as text until the voices are recorded.",
+	"_about": "What is said in the long stories (Threads). When and where each is played is in threads.json. 'amb' is the paramedic (Tara or Veer), {tokens} are in nights.json. A line without a recording is shown as text.",
 	"drw_sign": [
 		{"if": "thr_late", "then": [
 			{"say": "ganu", "text": "The Chief, in my basement. The old doctors don't come down. They shout the signature through the door.", "mood": "calm", "gesture": "fold_arms"}
@@ -234,7 +234,7 @@
 				{"tone": "Be honest", "text": "I like this. I can't promise you more than this.", "flag": "amb_this", "trust": {"amb": 2}, "then": [{"say": "amb", "text": "That's a yes and a no in one sentence. The control room would love you. ...All right. This, then. This is good.", "mood": "calm", "head": "nod"}]}
 			]}
 		], "else": [
-			{"say": "amb", "text": "You're a good friend, {called}. I've had the other thing. Friends last longer, and they eat less.", "mood": "happy"}
+			{"say": "amb", "text": "You're a good friend, doctor. I've had the other thing. Friends last longer, and they eat less.", "mood": "happy"}
 		]},
 		{"do": "drop", "who": "amb"}
 	],
@@ -545,9 +545,9 @@
 		{"say": "sarla", "text": "Bed nineteen's pains started at ten fifty. She's at the bottom. He's at the bottom. There's one lift.", "mood": "angry", "gesture": "point"},
 		{"say": "bhau", "text": "She can use the stairs! They're freshly painted!", "mood": "angry", "gesture": "open_hands"},
 		{"about": "bhau", "choose": [
-			{"tone": "Her first", "text": "She goes first. Hold the door, please, Minister.", "flag": "lift_her", "trust": {"sarla": 7}, "then": [{"say": "bhau", "text": "You'll be transferred to a place with no vowels!", "mood": "angry", "gesture": "raise"}, {"do": "card", "title": "Eleven-oh-four", "text": "A girl. Third floor, in a bed, like a person. The minister took the stairs. There's a photograph. He looks wonderful.", "time": 4.6}, {"say": "sarla", "text": "I voted against you for the welfare committee, {called}. I'll be changing that.", "mood": "happy", "gesture": "fold_arms"}]},
-			{"tone": "Both", "text": "There's room for two. In you go, both of you.", "flag": "lift_both", "trust": {"sarla": 5}, "then": [{"do": "card", "title": "Between two and three", "text": "The lift stops. It's had a long month. Inside: one minister, one mother, and a lift man who hasn't been paid since June.", "time": 4.6}, {"say": "sarla", "text": "Forty minutes, {called}. He held her hand. He also held the torch. She's named the boy after the lift man.", "mood": "happy", "gesture": "open_hands"}, {"say": "bhau", "text": "He's sanctioned the salaries. From inside.", "mood": "shocked", "gesture": "shrug"}]},
-			{"tone": "Him first", "text": "It's only twenty minutes. Let him go up.", "flag": "lift_him", "trust": {"sarla": -6}, "then": [{"do": "card", "title": "Eleven-twenty", "text": "The baby was born on the second landing. Fresh paint on the blanket. Both fine, no thanks to anyone.", "time": 4.6}, {"say": "sarla", "text": "I'll remember the colour, {called}.", "mood": "tired", "gesture": "fold_arms"}]}
+			{"tone": "Her first", "text": "She goes first. Hold the door, please, Minister.", "flag": "lift_her", "trust": {"sarla": 7}, "then": [{"say": "bhau", "text": "You'll be transferred to a place with no vowels!", "mood": "angry", "gesture": "raise"}, {"do": "card", "title": "Eleven-oh-four", "text": "A girl. Third floor, in a bed, like a person. The minister took the stairs. There's a photograph. He looks wonderful.", "time": 4.6}, {"say": "sarla", "text": "I voted against you for the welfare committee, doctor. I'll be changing that.", "mood": "happy", "gesture": "fold_arms"}]},
+			{"tone": "Both", "text": "There's room for two. In you go, both of you.", "flag": "lift_both", "trust": {"sarla": 5}, "then": [{"do": "card", "title": "Between two and three", "text": "The lift stops. It's had a long month. Inside: one minister, one mother, and a lift man who hasn't been paid since June.", "time": 4.6}, {"say": "sarla", "text": "Forty minutes, doctor. He held her hand. He also held the torch. She's named the boy after the lift man.", "mood": "happy", "gesture": "open_hands"}, {"say": "bhau", "text": "He's sanctioned the salaries. From inside.", "mood": "shocked", "gesture": "shrug"}]},
+			{"tone": "Him first", "text": "It's only twenty minutes. Let him go up.", "flag": "lift_him", "trust": {"sarla": -6}, "then": [{"do": "card", "title": "Eleven-twenty", "text": "The baby was born on the second landing. Fresh paint on the blanket. Both fine, no thanks to anyone.", "time": 4.6}, {"say": "sarla", "text": "I'll remember the colour, doctor.", "mood": "tired", "gesture": "fold_arms"}]}
 		]}
 	],
 	"sun_name": [
@@ -617,5 +617,62 @@
 			]}
 		]},
 		{"do": "drop", "who": "ballal"}
+	],
+	"som_tom": [
+		{"say": "tom", "text": "Nine years of jokes in that theatre. I always said they were for whoever was awake. ...Turns out, yes.", "mood": "tired", "gesture": "shrug"},
+		{"say": "tom", "text": "I've asked everyone who was in there. The surgeon had both hands in. Sister was counting. I was holding the leg.", "mood": "worried", "gesture": "open_hands"},
+		{"say": "tom", "text": "So either somebody's being modest, which has never happened in that room, or there were eight of us.", "mood": "worried", "head": "tilt"},
+		{"about": "tom", "choose": [{"tone": "Was it you?", "text": "Are you sure it wasn't you, Tom?", "then": [{"say": "tom", "text": "I'd love it to be me. I'd have told the whole canteen by lunch.", "mood": "tired"}]}, {"tone": "A dream", "text": "Maybe he dreamt that part.", "then": [{"say": "tom", "text": "He didn't dream any of the rest, did he?", "mood": "worried", "head": "down"}]}, {"tone": "A ghost", "text": "You think it was a ghost?", "then": [{"say": "tom", "text": "I think it was somebody with a free hand. In my theatre, a ghost's more likely.", "mood": "calm", "gesture": "wag"}]}]},
+		{"say": "tom", "text": "So I've started. Every case. The moment they go under, I find a hand and I hold it. Nobody's said anything. Dr. Bhatt pretends he hasn't seen.", "mood": "calm", "gesture": "hold"},
+		{"say": "tom", "text": "An uncle woke up yesterday and asked who the man with the rough thumb was. That's the best review I've ever had.", "mood": "happy", "gesture": "chest"},
+		{"about": "tom", "choose": [{"tone": "The leg?", "text": "And who's holding the leg?", "then": [{"say": "tom", "text": "A sandbag. It complains less than I did.", "mood": "happy"}]}, {"tone": "Don't stop", "text": "Don't ever stop doing that.", "then": [{"say": "tom", "text": "I'll need softer soap.", "mood": "happy", "head": "nod"}]}]},
+		{"say": "tom", "text": "And if anybody asks, Doctor, I've always done it. Let me have that one.", "mood": "calm", "gesture": "wag"}
+	],
+	"th4_pipes": [
+		{"say": "sonu", "text": "Are you the one who locked it? They said a doctor put a lock on. ...The first man. Is he alive?", "mood": "worried", "gesture": "open_hands"},
+		{"about": "sonu", "choose": [{"tone": "He's alive", "text": "He's alive. He's at home, complaining.", "trust": {"sonu": 4}, "then": [{"say": "sonu", "text": "Complaining. Thank God. Complaining is good.", "mood": "happy", "gesture": "chest"}]}, {"tone": "Why ask?", "text": "Who are you, and why are you asking?", "trust": {"sonu": 1}, "then": [{"say": "sonu", "text": "Because I'm the one who joined the pipes.", "mood": "worried", "head": "down"}]}]},
+		{"say": "sonu", "text": "I do railings. Gates, window grilles, once a very nice balcony. I told them I've never done gas. They said, pipe is pipe.", "mood": "tired", "gesture": "shrug"},
+		{"say": "sonu", "text": "There's a bolt behind the big lamp. It was in the way, so I took one pipe round the other. I thought, I'll cross them back tomorrow.", "mood": "worried", "gesture": "point"},
+		{"say": "sonu", "text": "Tomorrow they sent me to a school. To do the gate.", "mood": "tired"},
+		{"about": "sonu", "choose": [{"tone": "The colours", "text": "Oxygen's white. Didn't the colours tell you?", "trust": {"sonu": -1}, "then": [{"say": "sonu", "text": "The white paint ran out. The man said, doctors know which is which.", "mood": "worried", "head": "shake"}]}, {"tone": "What man?", "text": "Who told you to do it like that?", "trust": {"sonu": 2}, "then": [{"say": "sonu", "text": "Nobody I ever saw. A voice on the phone, very sweet. He called me beta and asked if I'd eaten.", "mood": "worried", "head": "tilt"}]}]},
+		{"say": "sonu", "text": "I read about it in the newspaper my lunch came in. My own work. With a photograph.", "mood": "tired", "head": "down"},
+		{"say": "sonu", "text": "I can show you the bend. I don't want money. Only don't send me up there by myself.", "mood": "worried"},
+		{"about": "sonu", "choose": [{"tone": "With Dr. Khan", "text": "Dr. Khan will be behind you the whole time. With a meter.", "flag": "th4_mended", "trust": {"sonu": 4, "khan": 2}, "then": [{"say": "sonu", "text": "Is that the small madam who shouts at walls? ...Okay. I've earned that.", "mood": "worried", "gesture": "chest"}]}, {"tone": "An engineer", "text": "A real gas engineer will do it. You'll show him where.", "flag": "th4_mended", "trust": {"sonu": 5}, "then": [{"say": "sonu", "text": "Yes. Good. I'll hold his torch. I want to see how it's done by somebody who was taught.", "mood": "happy", "head": "nod"}]}]},
+		{"do": "card", "title": "One bolt, one bend", "text": "It takes an hour. Dr. Khan tests the wall eleven times. It says oxygen, and this time it means it.", "time": 4.6}
+	],
+	"c10_book": [
+		{"say": "kaveri", "text": "The sister said I could study here. At home everybody's being so nice to me that I can't concentrate.", "mood": "worried", "gesture": "shrug"},
+		{"say": "kaveri", "text": "Ask me something. Not about that. From chapter six.", "mood": "focused", "gesture": "point"},
+		{"about": "kaveri", "choose": [{"tone": "The heart", "text": "How many chambers does a heart have?", "trust": {"kaveri": 3}, "then": [{"say": "kaveri", "text": "Four. Everyone knows four. Ask me what it does when you're scared. That isn't in the book.", "mood": "calm", "gesture": "chest"}]}, {"tone": "Spelling", "text": "Spell 'oesophagus'.", "trust": {"kaveri": 3}, "then": [{"say": "kaveri", "text": "E, s, o... Don't make that face. Who puts a letter in front of a word and then doesn't say it?", "mood": "angry", "gesture": "open_hands"}]}, {"tone": "Your turn", "text": "My turn. You ask me one.", "trust": {"kaveri": 5}, "then": [{"say": "kaveri", "text": "Chemical name of washing soda. ...You don't know? You're a doctor! That's the best I've felt all week.", "mood": "happy", "gesture": "point"}]}]},
+		{"say": "kaveri", "text": "If I do badly, I want it to be because I'm bad at Science. Not because of him.", "mood": "worried", "gesture": "fold_arms"},
+		{"about": "kaveri", "choose": [{"tone": "Be bad at it", "text": "Then go in there on Monday and be bad at Science.", "trust": {"kaveri": 5}, "then": [{"say": "kaveri", "text": "But I'm not. I'm actually quite good.", "mood": "happy"}]}, {"tone": "You'll pass", "text": "You're going to be fine.", "trust": {"kaveri": 4}, "then": [{"say": "kaveri", "text": "You don't know that. ...Say it once more, though.", "mood": "worried", "head": "tilt"}]}]},
+		{"say": "priya", "text": "Two pencils, a sharpener, a water bottle, and my watch. It's four minutes fast. That's how nurses stay alive.", "mood": "calm", "gesture": "hold"},
+		{"say": "kaveri", "text": "What do I say if they ask why I'm in a separate room?", "mood": "worried"},
+		{"say": "priya", "text": "Say you're a VIP. Then look at their shoes. Works on consultants.", "mood": "happy", "gesture": "wag"},
+		{"say": "kaveri", "text": "One more page. Then I'll sleep. That's what I told Aai two hours ago.", "mood": "tired"}
+	],
+	"lift_ride": [
+		{"say": "baban", "text": "Baban. I'm the lift man. Thirty years, up and down, and I've never been anywhere.", "mood": "calm", "gesture": "shrug"},
+		{"if": "lift_him", "then": [{"say": "baban", "text": "No salary yet. But the minister shook my hand. I've been trying to buy milk with it.", "mood": "tired", "gesture": "open_hands"}], "else": [{"say": "baban", "text": "The salaries came. Five months, in one envelope. My wife counted it twice, and then she checked it was my name.", "mood": "happy", "gesture": "chest"}]},
+		{"say": "baban", "text": "Serviced every month, the paper says. One man came, once. He rode up. He rode down. He said, very nice lift. He ate a banana.", "mood": "calm", "gesture": "wag"},
+		{"say": "baban", "text": "After that only the stamp came.", "mood": "tired"},
+		{"about": "baban", "choose": [{"tone": "You told them?", "text": "Didn't you tell anybody?", "trust": {"baban": 3}, "then": [{"say": "baban", "text": "Every day, in the register. 'Rope is making a noise like my mother-in-law.' It's a very good register. Nobody's ever opened it.", "mood": "calm", "gesture": "shrug"}]}, {"tone": "Dangerous", "text": "Somebody could've died in there.", "trust": {"baban": 3}, "then": [{"say": "baban", "text": "Why do you think we stopped it, doctor? They say we stopped for the money. The money is only when they noticed.", "mood": "focused", "gesture": "point"}]}]},
+		{"if": "lift_both", "then": [{"say": "baban", "text": "So now there's a boy called Baban on the third floor. Poor child. I told her, choose something with a future.", "mood": "happy", "gesture": "open_hands"}]},
+		{"if": "lift_her", "then": [{"say": "baban", "text": "I took her up myself. I've never pressed a button so softly.", "mood": "happy", "gesture": "point"}]},
+		{"if": "lift_him", "then": [{"say": "baban", "text": "She went past me on the stairs, holding the rail. And I stood there in an empty lift, waiting for a minister.", "mood": "tired", "head": "down"}]},
+		{"about": "baban", "choose": [{"tone": "Take me up", "text": "Take me up, Baban. I've got nowhere to be.", "trust": {"baban": 5}, "then": [{"say": "baban", "text": "Nobody's ever said that to me. Mind the gap. It's only a small one now.", "mood": "happy", "gesture": "raise"}]}, {"tone": "Go home", "text": "Go home, Baban. Get some sleep.", "trust": {"baban": 4}, "then": [{"say": "baban", "text": "One more round. She gets lonely, standing on the ground floor in the dark.", "mood": "calm", "head": "tilt"}]}]}
+	],
+	"sun_tailor": [
+		{"do": "hold", "who": "darzi", "item": "box"},
+		{"say": "darzi", "text": "Yusuf. Ladies' tailor. Station Road, first floor. Somebody from this hospital keeps writing me angry letters about medicines.", "mood": "calm", "gesture": "open_hands"},
+		{"say": "darzi", "text": "Sunrise Medical, they're addressed to. There was a board, with a sun on it. A room, a chair, and a telephone with no wire. When the rent stopped, I took the room.", "mood": "calm", "gesture": "shrug"},
+		{"about": "darzi", "choose": [{"tone": "Who came?", "text": "Did you ever see anybody there?", "trust": {"darzi": 3}, "then": [{"say": "darzi", "text": "One gentleman, for the post, after I'd shut my shop. I only ever saw his back. Beautiful stitching on that shirt.", "mood": "focused", "head": "tilt"}]}, {"tone": "The parcel", "text": "And what's in the parcel?", "trust": {"darzi": 2}, "then": [{"say": "darzi", "text": "That's my trouble, doctor. I'm coming to that.", "mood": "worried", "gesture": "hold"}]}]},
+		{"say": "darzi", "text": "Every year an order comes under my door. One blouse, sunrise orange. The money's folded inside. Always the same week in October.", "mood": "worried"},
+		{"say": "darzi", "text": "Nobody comes for a fitting. Nobody comes to collect it. There are five of them now. I've started wishing them good morning.", "mood": "worried", "gesture": "open_hands"},
+		{"say": "darzi", "text": "This year there was a line under the measurements. 'One size smaller, please. She'd stopped eating by then.'", "mood": "worried", "head": "down"},
+		{"about": "darzi", "choose": [{"tone": "What name?", "text": "Whose name is on the order?", "flag": "sun_blouse", "trust": {"darzi": 3}, "then": [{"say": "darzi", "text": "No name. A letter. A 'U', in green, leaning backwards as if it's tired.", "mood": "calm", "gesture": "point"}]}, {"tone": "Keep them", "text": "Keep them, Master. Somebody may still come.", "flag": "sun_blouse", "trust": {"darzi": 3}, "then": [{"say": "darzi", "text": "That, doctor, is what I'm afraid of.", "mood": "worried"}]}]},
+		{"say": "darzi", "text": "The bill says 'care of the hospital'. So I've brought them. Where does one leave five blouses for a lady nobody's met?", "mood": "tired", "gesture": "shrug"},
+		{"do": "drop", "who": "darzi"},
+		{"do": "card", "title": "Lost property", "text": "The parcel sits on the shelf by the main door until Friday. On Saturday it's gone. The string's been wound up neatly, and left.", "time": 5.0}
 	]
 }
