@@ -69,6 +69,8 @@ const PATIENT_FOR := 3.0
 const SHELL := 12
 ## Nearer the back wall than this, a thing hangs on it (z, the ward's own).
 const ON_THE_WALL := -3.8
+## The group of whatever is flat on a wall, an end wall too.
+const ON_A_WALL := "on_a_wall"
 ## Seconds a table is looked at before the ward is put down on it. Without
 ## one it hangs in front of them and says so: it is never left in the air.
 const SETTLES := 0.6
@@ -308,7 +310,7 @@ func leave_out_the_shell(of: Node3D) -> void:
 
 
 static func _is_shell(node: Node3D) -> bool:
-	if node is VisualInstance3D or str(node.name).begins_with("Door"):
+	if node is VisualInstance3D or str(node.name).begins_with("Door") or node.is_in_group(ON_A_WALL):
 		return true
 	var parts := node.find_children("*", "VisualInstance3D", true, false)
 	return not parts.is_empty() and parts.all(func(part: Node) -> bool:

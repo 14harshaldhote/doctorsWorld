@@ -93,7 +93,7 @@ func build(windows: Array, leak_spots: Array, puddle_spots: Array) -> void:
 			var streak := LowPoly.box(Vector3(0.006, STREAK, 0.004), RAIN)
 			streak.name = "Rain"
 			add_child(streak)
-			streak.position = window + Vector3(_rng.range_float(-0.42, 0.42), _rng.range_float(-0.5, 0.5), 0.03)
+			streak.position = window + Vector3(_rng.range_float(-0.42, 0.42), _rng.range_float(-0.5, 0.5), 0.054)
 			streak.rotation.z = 0.12
 			_streaks.append(streak)
 	var leak_order := _rng.shuffled(leak_spots)

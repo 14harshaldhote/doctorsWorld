@@ -168,119 +168,100 @@ func _ready() -> void:
 # --- Building the room ---------------------------------------------------
 
 func _build_room() -> void:
-	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x, 0.1, ROOM.size.y), FLOOR), Vector3(0, -0.05, 0))
-	# A checker of slightly darker tiles so walking reads as movement.
-	for ix in 8:
-		for iz in 6:
-			if (ix + iz) % 2 == 0:
-				LowPoly.put(self, LowPoly.box(Vector3(1.96, 0.01, 1.96), FLOOR_TILE), Vector3(-7 + ix * 2, 0.005, -5 + iz * 2))
-	LowPoly.put(self, LowPoly.box(Vector3(2.6, 0.02, 1.4), TEAL.darkened(0.15)), Vector3(0, 0.012, 5.2))
-	# A guide line from the entrance to reception.
-	LowPoly.put(self, LowPoly.box(Vector3(0.16, 0.012, 6.2), Color("#F5B841")), Vector3(0, 0.012, 1.3))
-	# Back and side walls with a teal skirting and a lighter top band.
+	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x, 0.1, ROOM.size.y), FLOOR.darkened(0.12)), Vector3(0, -0.05, 0))
+	# Terrazzo squares, four shades of them, so walking reads as movement.
+	LowPoly.put(self, LowPoly.tiles(16, 12, 1.0, [FLOOR, FLOOR_TILE, FLOOR.lightened(0.12), FLOOR_TILE.lightened(0.1)], false, 0.016),
+		Vector3(ROOM.position.x, 0.003, ROOM.end.y), Vector3(-PI / 2, 0, 0))
+	# The mat, and what it says to everybody who leaves.
+	LowPoly.put(self, LowPoly.box(Vector3(2.6, 0.02, 1.4), TEAL.darkened(0.3)), Vector3(0, 0.012, 5.2))
+	LowPoly.put(self, LowPoly.box(Vector3(2.4, 0.022, 1.2), TEAL.darkened(0.1)), Vector3(0, 0.013, 5.2))
+	# Lines to follow: yellow to reception, blue to the wards, red to theatre.
+	HospitalProps.floor_line(self, [Vector2(0, 4.45), Vector2(0, -2.3)], Color("#F5B841"), 0.14)
+	HospitalProps.floor_line(self, [Vector2(-0.3, 4.45), Vector2(-0.3, -2.2), Vector2(-2.62, -2.2), Vector2(-2.62, -4.7), Vector2(-5.2, -4.7), Vector2(-5.2, -5.7)], Color("#5B8FC9"))
+	HospitalProps.floor_line(self, [Vector2(0.3, 4.45), Vector2(0.3, -2.2), Vector2(2.62, -2.2), Vector2(2.62, -4.7), Vector2(5.2, -4.7), Vector2(5.2, -5.7)], Color("#D66A5A"))
+	# Back and side walls, their lower half painted and a lighter band on top.
 	var back := LowPoly.joint(self, "BackWall", Vector3(0, 0, ROOM.position.y))
 	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, HIGH, 0.2), WALL), Vector3(0, HIGH / 2.0, -0.1))
 	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.5, 0.22), WALL_TOP), Vector3(0, HIGH - 0.25, -0.1))
-	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.16, 0.24), TEAL), Vector3(0, 0.08, -0.1))
+	HospitalProps.dado(back, ROOM.size.x, [[-6.26, -4.14], [4.14, 6.26]])
 	for side: int in [-1, 1]:
-		var wall := LowPoly.joint(self, "SideWall" + ("L" if side < 0 else "R"), Vector3(8.1 * side, 0, 0))
-		LowPoly.put(wall, LowPoly.box(Vector3(0.2, HIGH, ROOM.size.y), WALL.darkened(0.04)), Vector3(0, HIGH / 2.0, 0))
-		LowPoly.put(wall, LowPoly.box(Vector3(0.24, 0.16, ROOM.size.y), TEAL), Vector3(-0.02 * side, 0.08, 0))
+		var wall := LowPoly.joint(self, "SideWall" + ("L" if side < 0 else "R"), Vector3(ROOM.end.x * side, 0, 0), Vector3(0, -PI / 2 * side, 0))
+		LowPoly.put(wall, LowPoly.box(Vector3(ROOM.size.y, HIGH, 0.2), WALL.darkened(0.04)), Vector3(0, HIGH / 2.0, -0.1))
+		LowPoly.put(wall, LowPoly.box(Vector3(ROOM.size.y, 0.5, 0.22), WALL_TOP.darkened(0.04)), Vector3(0, HIGH - 0.25, -0.1))
+		HospitalProps.dado(wall, ROOM.size.y)
 	# The hospital's name on the back wall.
 	var sign := _label3d("Riverside City Hospital", 88, TEAL)
-	sign.position = Vector3(0.45, 2.62, -5.78)
+	sign.position = Vector3(0.45, 2.62, -5.96)
 	add_child(sign)
-	var cross := LowPoly.joint(self, "Emblem", Vector3(-3.15, 2.62, -5.8))
-	LowPoly.put(cross, LowPoly.cylinder(0.3, 0.3, 0.05, 12, TEAL), Vector3.ZERO, Vector3(PI / 2, 0, 0))
+	var cross := LowPoly.joint(self, "Emblem", Vector3(-3.15, 2.62, -5.98))
+	LowPoly.put(cross, LowPoly.cylinder(0.3, 0.3, 0.05, 14, TEAL), Vector3.ZERO, Vector3(PI / 2, 0, 0))
 	LowPoly.put(cross, LowPoly.box(Vector3(0.1, 0.36, 0.04), Color.WHITE), Vector3(0, 0, 0.03))
 	LowPoly.put(cross, LowPoly.box(Vector3(0.36, 0.1, 0.04), Color.WHITE), Vector3(0, 0, 0.03))
+	_dress_walls()
+
+
+## What hangs on the walls of a government hospital, and what it says.
+func _dress_walls() -> void:
+	var z := ROOM.position.y + 0.02
+	LowPoly.put(self, HospitalProps.token_board("014", "212"), Vector3(1.45, 2.02, z))
+	LowPoly.put(self, HospitalProps.file_shelves(2.6, 41), Vector3(-0.45, 0, z))
+	var left := ROOM.position.x + 0.01
+	var right := ROOM.end.x - 0.01
+	var in_from_left := Vector3(0, PI / 2, 0)
+	var in_from_right := Vector3(0, -PI / 2, 0)
+	for at: float in [-3.9, 0.7]:
+		LowPoly.put(self, HospitalProps.window(1.7, 1.35), Vector3(left, 2.05, at), in_from_left)
+	LowPoly.put(self, HospitalProps.founder(), Vector3(left, 2.15, -1.6), in_from_left)
+	LowPoly.put(self, HospitalProps.board(["SILENCE", "THE PATIENTS ARE", "BEING PATIENT"], Vector2(1.3, 0.62), TEAL, 26), Vector3(left, 2.05, 2.7), in_from_left)
+	LowPoly.put(self, HospitalProps.board(["NOTICES", "Lost: one left slipper.", "Found: eleven right ones."], Vector2(1.25, 0.6), Color("#F3E3B8"), 20), Vector3(left, 1.95, 4.5), in_from_left)
+	LowPoly.put(self, HospitalProps.board(["GROUND   Casualty · Laboratory", "FIRST   Wards 1 to 4", "SECOND   Theatres", "LIFT   Ask again tomorrow"], Vector2(1.9, 0.86), TEAL.darkened(0.15), 24),
+		Vector3(right, 2.1, -3.6), in_from_right)
+	LowPoly.put(self, HospitalProps.window(1.7, 1.35), Vector3(right, 2.05, 2.2), in_from_right)
 
 
 func _build_reception() -> void:
-	var desk := LowPoly.joint(self, "Reception", Vector3(0, 0, -3.4))
-	LowPoly.put(desk, LowPoly.box(Vector3(4.2, 1.02, 0.9), Color("#F4F7F7")), Vector3(0, 0.51, 0))
-	LowPoly.put(desk, LowPoly.box(Vector3(4.22, 0.42, 0.06), TEAL), Vector3(0, 0.62, 0.46))
-	LowPoly.put(desk, LowPoly.box(Vector3(4.4, 0.07, 1.1), WOOD), Vector3(0, 1.06, 0.05))
-	LowPoly.put(desk, LowPoly.box(Vector3(0.55, 0.36, 0.05), Color("#26343A")), Vector3(-1.1, 1.3, -0.15),
-		Vector3(0, 0.25, 0))
-	LowPoly.put(desk, LowPoly.box(Vector3(0.5, 0.31, 0.02), Color("#5FB7A6")), Vector3(-1.1, 1.3, -0.12),
-		Vector3(0, 0.25, 0))
-	LowPoly.put(desk, LowPoly.box(Vector3(0.24, 0.1, 0.32), Color("#F07C5A")), Vector3(1.3, 1.14, 0.1))
-	_plant(desk, Vector3(1.85, 1.1, -0.1), 0.5)
-	var label := _label3d("RECEPTION", 54, Color.WHITE)
-	label.position = Vector3(0, 0.62, 0.5)
-	desk.add_child(label)
-	LowPoly.put(desk, LowPoly.shadow_blob(2.6, Vector2(1.0, 0.36)), Vector3(0, 0, 0.1))
+	var desk := HospitalProps.counter()
+	desk.position = Vector3(0, 0, -3.4)
+	add_child(desk)
+	_plant(desk, Vector3(1.95, 1.1, -0.1), 0.5)
 	walk_area.add_blocker(Rect2(-2.35, -5.8, 4.7, 2.95))
 
 
 func _build_waiting_area() -> void:
-	var area := LowPoly.joint(self, "Waiting", Vector3(-5.1, 0, 0))
 	for row in 2:
 		var z := -0.2 + row * 1.7
-		for seat in 5:
-			_chair(area, Vector3(-1.6 + seat * 0.8, 0, z))
+		LowPoly.put(self, HospitalProps.seats(5, SEAT), Vector3(-5.1, 0, z))
 		walk_area.add_blocker(Rect2(-5.1 - 2.05, z - 0.42, 4.1, 0.78))
 	_plant(self, Vector3(-7.3, 0, 3.6), 1.0)
 	walk_area.add_blocker(Rect2(-7.7, 3.2, 0.8, 0.8))
-	var board := LowPoly.joint(self, "Notices", Vector3(-5.2, 1.7, -5.86))
-	LowPoly.put(board, LowPoly.box(Vector3(1.8, 1.1, 0.05), WOOD), Vector3.ZERO)
-	for index in 5:
-		var colour: Color = [Color("#F8D27A"), Color.WHITE, Color("#8FE3D2"), Color("#F4B6A0"), Color.WHITE][index]
-		LowPoly.put(board, LowPoly.box(Vector3(0.32, 0.36, 0.02), colour), Vector3(-0.62 + index * 0.31, 0.12 - (index % 2) * 0.3, 0.035),
-			Vector3(0, 0, (index - 2) * 0.05))
-
-
-func _chair(parent: Node3D, at: Vector3) -> void:
-	var chair := LowPoly.joint(parent, "Chair", at)
-	LowPoly.put(chair, LowPoly.box(Vector3(0.62, 0.08, 0.52), SEAT), Vector3(0, 0.44, 0))
-	LowPoly.put(chair, LowPoly.box(Vector3(0.62, 0.52, 0.07), SEAT.darkened(0.1)), Vector3(0, 0.72, -0.24))
-	for x in [-0.27, 0.27]:
-		LowPoly.put(chair, LowPoly.box(Vector3(0.05, 0.42, 0.42), Color("#8FA3A8")), Vector3(x, 0.2, 0))
-	LowPoly.put(chair, LowPoly.shadow_blob(0.38, Vector2(1.0, 0.85)), Vector3.ZERO)
 
 
 func _build_doors_and_corners() -> void:
-	_door(Vector3(-5.2, 0, -5.88), "WARD A")
-	_door(Vector3(5.2, 0, -5.88), "OR 1 · OR 2")
+	for one: Array in [[Vector3(-5.2, 0, -5.99), "WARD A", false], [Vector3(5.2, 0, -5.99), "OR 1 · OR 2", true]]:
+		LowPoly.put(self, HospitalProps.double_door(str(one[1]), one[2]), one[0])
 	_plant(self, Vector3(-7.25, 0, -5.3), 1.1)
 	_plant(self, Vector3(7.25, 0, -5.3), 1.1)
 	_plant(self, Vector3(-2.9, 0, -5.35), 0.9)
 	_plant(self, Vector3(2.9, 0, -5.35), 0.9)
 	for spot: Vector2 in [Vector2(-7.25, -5.3), Vector2(7.25, -5.3), Vector2(-2.9, -5.35), Vector2(2.9, -5.35)]:
 		walk_area.add_blocker(Rect2(spot.x - 0.4, spot.y - 0.45, 0.8, 0.9))
-	# A vending machine and a water cooler on the right wall.
-	var vend := LowPoly.joint(self, "Vending", Vector3(7.5, 0, -1.2), Vector3(0, -PI / 2, 0))
-	LowPoly.put(vend, LowPoly.box(Vector3(0.95, 1.95, 0.7), Color("#F07C5A")), Vector3(0, 0.975, 0))
-	var glass := LowPoly.box(Vector3(0.6, 1.2, 0.04), Color("#BFE7F0"))
-	glass.material_override = LowPoly.glow(Color("#BFE7F0"), 0.5)
-	LowPoly.put(vend, glass, Vector3(-0.1, 1.2, 0.36))
-	LowPoly.put(vend, LowPoly.shadow_blob(0.75, Vector2(1.0, 0.7)), Vector3.ZERO)
+	# A vending machine and a water cooler on the right wall, and the
+	# wheelchair everybody looks for upstairs.
+	LowPoly.put(self, HospitalProps.vending(), Vector3(7.6, 0, -1.2), Vector3(0, -PI / 2, 0))
 	walk_area.add_blocker(Rect2(6.95, -1.75, 0.9, 1.1))
-	var cooler := LowPoly.joint(self, "Cooler", Vector3(7.5, 0, 0.6))
-	LowPoly.put(cooler, LowPoly.box(Vector3(0.4, 1.0, 0.4), Color("#E8EEEE")), Vector3(0, 0.5, 0))
-	LowPoly.put(cooler, LowPoly.cylinder(0.16, 0.16, 0.4, 8, Color("#8FD0E8")), Vector3(0, 1.2, 0))
+	LowPoly.put(self, HospitalProps.cooler(), Vector3(7.65, 0, 0.6), Vector3(0, -PI / 2, 0))
 	walk_area.add_blocker(Rect2(7.2, 0.3, 0.6, 0.6))
+	LowPoly.put(self, HospitalProps.wheelchair(), Vector3(7.25, 0, -2.75), Vector3(0, -1.2, 0))
+	walk_area.add_blocker(Rect2(6.85, -3.15, 0.85, 0.85))
 	# Benches by the entrance on the right.
 	for z in [2.6, 4.0]:
 		var bench := LowPoly.joint(self, "Bench", Vector3(6.6, 0, z), Vector3(0, -PI / 2, 0))
-		LowPoly.put(bench, LowPoly.box(Vector3(1.6, 0.1, 0.5), WOOD), Vector3(0, 0.44, 0))
-		for x in [-0.65, 0.65]:
-			LowPoly.put(bench, LowPoly.box(Vector3(0.08, 0.42, 0.4), Color("#8FA3A8")), Vector3(x, 0.2, 0))
+		for slat in 4:
+			LowPoly.put(bench, LowPoly.soft_box(Vector3(1.6, 0.05, 0.11), WOOD.darkened(0.05 * (slat % 2)), 0.015), Vector3(0, 0.45, -0.19 + slat * 0.127))
+		for x in [-0.6, 0.6]:
+			LowPoly.put(bench, LowPoly.box(Vector3(0.06, 0.42, 0.42), HospitalProps.STEEL_DARK), Vector3(x, 0.21, 0))
 		LowPoly.put(bench, LowPoly.shadow_blob(0.9, Vector2(1.0, 0.4)), Vector3.ZERO)
 		walk_area.add_blocker(Rect2(6.3, z - 0.85, 0.65, 1.7))
-
-
-func _door(at: Vector3, title: String) -> void:
-	var door := LowPoly.joint(self, "Door", at)
-	LowPoly.put(door, LowPoly.box(Vector3(2.0, 2.4, 0.08), Color("#DCE6E8")), Vector3(0, 1.2, 0))
-	for side: int in [-1, 1]:
-		LowPoly.put(door, LowPoly.box(Vector3(0.86, 2.2, 0.06), Color("#5FB7A6")), Vector3(0.45 * side, 1.12, 0.05))
-		LowPoly.put(door, LowPoly.box(Vector3(0.3, 0.4, 0.02), Color("#BFE7F0")), Vector3(0.45 * side, 1.6, 0.085))
-	LowPoly.put(door, LowPoly.box(Vector3(1.4, 0.34, 0.05), TEAL), Vector3(0, 2.62, 0.04))
-	var label := _label3d(title, 48, Color.WHITE)
-	label.position = Vector3(0, 2.62, 0.08)
-	door.add_child(label)
 
 
 func _plant(parent: Node3D, at: Vector3, size: float) -> void:

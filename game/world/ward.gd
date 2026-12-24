@@ -335,6 +335,8 @@ var run_patient: ShiftPatient
 
 var _layer: CanvasLayer
 var _environment: Environment
+## The three windows between the beds: dark at night, grey in the rains.
+var windows: Array[Node3D] = []
 ## The ceilings and front walls of the ward, casualty and the theatre.
 var _lids: Array[RoomLid] = []
 var _sky := DAY_SKY
@@ -454,8 +456,11 @@ func _build_room() -> void:
 					Vector3(-8.0 + ix * 2.0, 0.005, -3.0 + iz * 2.0))
 	# The back wall, the end walls and a teal skirting.
 	LowPoly.put(self, LowPoly.box(Vector3(18.8, 3.2, 0.2), WALL), Vector3(0.3, 1.6, -4.1))
-	LowPoly.put(self, LowPoly.box(Vector3(18.8, 0.16, 0.24), TEAL), Vector3(0.3, 0.08, -3.98))
 	LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, 8.2), WALL.darkened(0.04)), Vector3(-9.1, 1.6, 0))
+	# The lower half of the walls is painted, up to where the trolleys hit.
+	HospitalProps.dado(_wall(Vector3(0.3, 0, -4.0), 0.0), 18.8)
+	HospitalProps.dado(_wall(Vector3(-9.0, 0, 0), PI / 2), 8.2)
+	HospitalProps.dado(_wall(Vector3(9.4, 0, 0), -PI / 2), 8.2, [[DOOR.z - 0.86, DOOR.z + 0.86]])
 	# The far end has the door to casualty in it, and a corridor beyond.
 	SwingDoor.doorway(self, 9.5, -4.1, 4.1, DOOR.z, WALL.darkened(0.04))
 	var sign := LabStation.label3d("WARD 4 · SURGERY", 60, TEAL)
@@ -463,10 +468,9 @@ func _build_room() -> void:
 	add_child(sign)
 	# Windows between the beds.
 	for x: float in [-5.9, -1.5, 2.9]:
-		var window := LowPoly.joint(self, "Window", Vector3(x, 1.85, -3.98))
-		LowPoly.put(window, LowPoly.box(Vector3(0.9, 1.0, 0.04), Color("#BFE7F0"), "Glass"), Vector3.ZERO)
-		LowPoly.put(window, LowPoly.box(Vector3(1.0, 0.07, 0.06), WALL.darkened(0.15)), Vector3(0, -0.53, 0.02))
-		LowPoly.put(window, LowPoly.box(Vector3(0.05, 1.0, 0.05), WALL.darkened(0.1)), Vector3(0, 0, 0.02))
+		var window := HospitalProps.window(0.94, 1.0)
+		LowPoly.put(self, window, Vector3(x, 1.95, -3.99))
+		windows.append(window)
 	# A clock over the nurses' station.
 	var clock := LowPoly.joint(self, "Clock", Vector3(-3.7, 2.55, -3.96))
 	LowPoly.put(clock, LowPoly.cylinder(0.2, 0.2, 0.05, 14, Color.WHITE), Vector3.ZERO, Vector3(PI / 2, 0, 0))
@@ -485,6 +489,14 @@ func _build_room() -> void:
 	PhysicsWorld.floor_slab(solids, 0.0, Rect2(-9.0, -4.0, 18.4, 8.1))
 	PhysicsWorld.walls(solids, 0.0, Rect2(-9.0, -4.0, 18.4, 8.1), 3.2)
 	PhysicsWorld.box(solids, DESK + Vector3(0, 0.5, 0), Vector3(2.9, 1.0, 0.7), "NursesStation")
+
+
+## Where something flat goes on a wall: it belongs to the room, so it goes
+## when the room does (TableView.leave_out_the_shell).
+func _wall(at: Vector3, turn: float) -> Node3D:
+	var made := LowPoly.joint(self, "OnWall", at, Vector3(0, turn, 0))
+	made.add_to_group(TableView.ON_A_WALL)
+	return made
 
 
 func _build_side_room() -> void:
@@ -513,20 +525,7 @@ func _build_desk() -> void:
 	# The nurses' station: a long counter with a raised front, a computer,
 	# files and a phone.
 	var desk := LowPoly.joint(self, "Desk", DESK)
-	LowPoly.put(desk, LowPoly.box(Vector3(2.8, 0.95, 0.62), Color("#E2EEEC")), Vector3(0, 0.475, 0))
-	LowPoly.put(desk, LowPoly.box(Vector3(2.9, 0.06, 0.7), Color("#8FB9B3")), Vector3(0, 0.98, 0))
-	LowPoly.put(desk, LowPoly.box(Vector3(2.8, 0.18, 0.06), TEAL), Vector3(0, 0.75, 0.33))
-	LowPoly.put(desk, LowPoly.box(Vector3(0.5, 0.32, 0.04), Color("#2B2F33")), Vector3(-0.7, 1.2, -0.12))
-	var screen := LowPoly.box(Vector3(0.44, 0.26, 0.01), Color("#BFE7F0"))
-	screen.material_override = LowPoly.glow(Color("#BFE7F0"), 0.6)
-	LowPoly.put(desk, screen, Vector3(-0.7, 1.2, -0.095))
-	for index in 4:
-		LowPoly.put(desk, LowPoly.box(Vector3(0.24, 0.3, 0.04), [Color("#F5B841"), Color("#5E9FD0"), Color("#F07C5A"),
-			Color("#3E8E5A")][index]), Vector3(0.45 + index * 0.06, 1.16, -0.1), Vector3(0, 0, 0.06 * index))
-	LowPoly.put(desk, LowPoly.box(Vector3(0.14, 0.05, 0.2), Color("#2B2F33")), Vector3(1.05, 1.04, 0.05))
-	var label := LabStation.label3d("NURSES' STATION", 30, TEAL, 0.0035)
-	label.position = Vector3(0, 0.76, 0.37)
-	desk.add_child(label)
+	LowPoly.put(desk, HospitalProps.station(2.8, TEAL, "NURSES' STATION"), Vector3.ZERO)
 	walk_area.add_blocker(Rect2(DESK.x - 1.45, DESK.z - 0.35, 2.9, 0.7))
 	# A glass of chai on one end of the counter, a stack of files on the
 	# other: close to where the doctor walks round it.
@@ -547,22 +546,15 @@ func _build_desk() -> void:
 
 func _build_family_corner() -> void:
 	var corner := LowPoly.joint(self, "Family", FAMILY)
-	for index in 3:
-		var chair := LowPoly.joint(corner, "Seat", Vector3(-0.6 + index * 0.6, 0, 0.35), Vector3(0, PI, 0))
-		LowPoly.put(chair, LowPoly.box(Vector3(0.48, 0.06, 0.46), Color("#F5B841")), Vector3(0, 0.45, 0))
-		LowPoly.put(chair, LowPoly.box(Vector3(0.48, 0.48, 0.06), Color("#F5B841")), Vector3(0, 0.72, -0.21))
-		LowPoly.put(chair, LowPoly.cylinder(0.03, 0.03, 0.44, 6, LabStation.STEEL_DARK), Vector3(0, 0.22, 0))
-	var cooler := LowPoly.joint(corner, "Cooler", Vector3(1.35, 0, 0.1))
-	LowPoly.put(cooler, LowPoly.box(Vector3(0.34, 0.95, 0.34), Color("#F4F7F7")), Vector3(0, 0.475, 0))
-	LowPoly.put(cooler, LowPoly.cylinder(0.13, 0.13, 0.36, 8, Color("#9FD6EA")), Vector3(0, 1.13, 0))
+	LowPoly.put(corner, HospitalProps.bench(1.8, Color("#F5B841")), Vector3(0, 0, 0.35), Vector3(0, PI, 0))
+	LowPoly.put(corner, HospitalProps.cooler(), Vector3(1.35, 0, 0.1), Vector3(0, PI, 0))
 	LowPoly.put(corner, PotPlant.make(1.0, "palm"), Vector3(-1.3, 0, 0.1))
 	walk_area.add_blocker(Rect2(FAMILY.x - 1.6, FAMILY.z + 0.05, 3.2, 0.6), 0.95)
 
 
 func _build_door() -> void:
 	var door := LowPoly.joint(self, "Door", Vector3(9.38, 0, DOOR.z))
-	LowPoly.put(door, LowPoly.box(Vector3(0.08, 2.3, 1.5), Color("#9CC7D9")), Vector3(0, 1.15, 0))
-	LowPoly.put(door, LowPoly.box(Vector3(0.1, 0.12, 1.7), TEAL), Vector3(0, 2.36, 0))
+	HospitalProps.swing_leaf(door, Color("#7FB9CC"), TEAL)
 	var label := LabStation.label3d("CASUALTY", 34, Color("#C0392B"), 0.004)
 	label.position = Vector3(9.3, 2.62, DOOR.z)
 	label.rotation.y = -PI / 2
@@ -2407,10 +2399,8 @@ func _light(on: bool) -> void:
 		sun.light_color = Color("#B8C8F0") if on else Color("#FFF4E3")
 	for lamp in _lamps:
 		lamp.visible = on
-	for window in find_children("Window", "", false, false):
-		var glass := window.get_node_or_null("Glass") as MeshInstance3D
-		if glass != null:
-			LabStation.set_colour(glass, Color("#24344A") if on else (Monsoon.OVERCAST if monsoon != null else Color("#BFE7F0")))
+	for window in windows:
+		HospitalProps.outside(window, "night" if on else ("rain" if monsoon != null else "day"))
 
 
 # --- Story hooks ------------------------------------------------------------------
@@ -3119,9 +3109,9 @@ func _start_rains() -> void:
 		return
 	monsoon = Monsoon.new(profile, profile.day, walk_area, ShiftDay.hospital_seed(profile) * 31 + profile.day)
 	add_child(monsoon)
-	var windows: Array = []
-	for window in find_children("Window", "", false, false):
-		windows.append((window as Node3D).position)
+	var panes: Array = []
+	for window in windows:
+		panes.append(window.position)
 	var marks: Array[Vector3] = [DOOR, DESK + Vector3(0, 0, 0.85), FAMILY]
 	for id: String in BEDS:
 		for how: String in ["side", "other", "foot"]:
@@ -3156,13 +3146,11 @@ func _start_rains() -> void:
 	for spot: Vector2 in open_floor:
 		if absf(spot.y - 0.6) < 1.2:
 			puddle_spots.append(spot)
-	monsoon.build(windows, open_floor, puddle_spots)
+	monsoon.build(panes, open_floor, puddle_spots)
 	# Overcast: greyer light through the windows by day.
 	if not night:
-		for window in find_children("Window", "", false, false):
-			var glass := window.get_node_or_null("Glass") as MeshInstance3D
-			if glass != null:
-				LabStation.set_colour(glass, Monsoon.OVERCAST)
+		for window in windows:
+			HospitalProps.outside(window, "rain")
 		_environment.ambient_light_energy = 0.34
 	var line := monsoon.morning_line()
 	if not line.is_empty():

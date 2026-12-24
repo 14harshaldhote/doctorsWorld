@@ -89,7 +89,9 @@ func _build() -> void:
 	# A teal line on the floor in front of the cubicles: wait behind it.
 	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x - 0.4, 0.012, 0.08), TEAL), Vector3(0, 0.006, -0.95))
 	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x + 0.4, 3.2, 0.2), WALL), Vector3(centre.x, 1.6, ROOM.position.y - 0.1))
-	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.16, 0.24), TEAL), Vector3(centre.x, 0.08, ROOM.position.y + 0.02))
+	HospitalProps.dado(_wall(Vector3(centre.x, 0, ROOM.position.y), 0.0), ROOM.size.x)
+	HospitalProps.dado(_wall(Vector3(ROOM.position.x, 0, centre.z), PI / 2), ROOM.size.y)
+	HospitalProps.dado(_wall(Vector3(ROOM.end.x, 0, centre.z), -PI / 2), ROOM.size.y, [[DOOR.z - centre.z - 0.86, DOOR.z - centre.z + 0.86]])
 	LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, ROOM.size.y + 0.2), WALL.darkened(0.04)),
 		Vector3(ROOM.position.x - 0.1, 1.6, centre.z))
 	# The door back up to the ward, in the far end, and a corridor beyond.
@@ -103,6 +105,13 @@ func _build() -> void:
 	_build_desk()
 	_build_door()
 	_build_solids()
+
+
+## Where something flat goes on a wall (Ward._wall).
+func _wall(at: Vector3, turn: float) -> Node3D:
+	var made := LowPoly.joint(self, "OnWall", at, Vector3(0, turn, 0))
+	made.add_to_group(TableView.ON_A_WALL)
+	return made
 
 
 func _build_cubicles() -> void:
@@ -126,7 +135,7 @@ func _build_cubicles() -> void:
 		LowPoly.put(self, glow, Vector3(x + 0.55, 1.55, ROOM.position.y + 0.065))
 	# Curtains between the cubicles, half drawn, on rails.
 	for edge: float in [-3.6, 0.0, 3.6]:
-		LowPoly.put(self, LowPoly.box(Vector3(0.04, 2.2, 2.2), CURTAIN), Vector3(edge, 1.2, -2.9))
+		LowPoly.put(self, LowPoly.pleats(2.2, 2.15, 9, 0.1, CURTAIN), Vector3(edge, 2.33, -2.9))
 		LowPoly.put(self, LowPoly.box(Vector3(0.05, 0.05, 3.0), LabStation.STEEL_DARK), Vector3(edge, 2.35, -2.5))
 		walk_area.add_blocker(Rect2(edge - 0.1, -4.0, 0.2, 2.25))
 	# A drip stand parked at the end of the middle curtain (physics for your
@@ -143,10 +152,7 @@ func _build_benches() -> void:
 	var z: float = SEATS[0].z
 	for middle: float in BENCH_X:
 		var bench := LowPoly.joint(self, "Bench%d" % (BENCH_X.find(middle) + 1), Vector3(middle, 0, z))
-		LowPoly.put(bench, LowPoly.box(Vector3(2.3, 0.07, 0.5), BENCH), Vector3(0, 0.45, 0))
-		LowPoly.put(bench, LowPoly.box(Vector3(2.3, 0.5, 0.06), BENCH), Vector3(0, 0.72, -0.22))
-		for x: float in [-1.0, 1.0]:
-			LowPoly.put(bench, LowPoly.box(Vector3(0.06, 0.44, 0.4), LabStation.STEEL_DARK), Vector3(x, 0.22, 0))
+		LowPoly.put(bench, HospitalProps.bench(2.3, BENCH), Vector3.ZERO)
 		# Further back than front, so someone getting up steps out forwards,
 		# not through the backrest.
 		walk_area.add_blocker(Rect2(middle - 1.2, z - 0.32, 2.4, 0.5))
@@ -155,13 +161,7 @@ func _build_benches() -> void:
 
 func _build_desk() -> void:
 	var desk := LowPoly.joint(self, "TriageDesk", DESK)
-	LowPoly.put(desk, LowPoly.box(Vector3(2.2, 0.95, 0.6), Color("#E2EEEC")), Vector3(0, 0.475, 0))
-	LowPoly.put(desk, LowPoly.box(Vector3(2.3, 0.06, 0.68), Color("#8FB9B3")), Vector3(0, 0.98, 0))
-	LowPoly.put(desk, LowPoly.box(Vector3(2.2, 0.18, 0.06), Color("#C0392B")), Vector3(0, 0.75, 0.32))
-	LowPoly.put(desk, LowPoly.box(Vector3(0.46, 0.3, 0.04), Color("#2B2F33")), Vector3(0.5, 1.18, -0.1))
-	var label := LabStation.label3d("TRIAGE", 30, Color.WHITE, 0.0035)
-	label.position = Vector3(0, 0.75, 0.36)
-	desk.add_child(label)
+	LowPoly.put(desk, HospitalProps.station(2.2, Color("#C0392B"), "TRIAGE"), Vector3.ZERO)
 	walk_area.add_blocker(Rect2(DESK.x - 1.15, DESK.z - 0.35, 2.3, 0.7))
 	_things.append(Rect2(DESK.x - 1.15, DESK.z - 0.35, 2.3, 0.7))
 	# A stack of files and a steel tray at either end of the desk.
@@ -188,8 +188,7 @@ func _build_desk() -> void:
 
 func _build_door() -> void:
 	var door := LowPoly.joint(self, "Door", Vector3(ROOM.end.x - 0.02, 0, DOOR.z))
-	LowPoly.put(door, LowPoly.box(Vector3(0.08, 2.3, 1.5), Color("#9CC7D9")), Vector3(0, 1.15, 0))
-	LowPoly.put(door, LowPoly.box(Vector3(0.1, 0.12, 1.7), TEAL), Vector3(0, 2.36, 0))
+	HospitalProps.swing_leaf(door, Color("#7FB9CC"), TEAL)
 	var label := LabStation.label3d("WARD 4", 34, TEAL, 0.004)
 	label.position = Vector3(ROOM.end.x - 0.1, 2.62, DOOR.z)
 	label.rotation.y = -PI / 2

@@ -228,10 +228,7 @@ func _build_ward() -> void:
 	for x: float in [-0.19, 0.19]:
 		for z: float in [-0.19, 0.19]:
 			LowPoly.put(chair, LowPoly.cylinder(0.018, 0.018, 0.44, 6, Color("#8FA1A6")), Vector3(x, 0.22, z))
-	var window := LowPoly.joint(self, "Window", Vector3(-7.8, 1.7, -3.98))
-	LowPoly.put(window, LowPoly.box(Vector3(1.6, 1.1, 0.04), Color("#BFE7F0")), Vector3.ZERO)
-	LowPoly.put(window, LowPoly.box(Vector3(1.7, 0.08, 0.06), WALL.darkened(0.15)), Vector3(0, -0.58, 0.02))
-	LowPoly.put(window, LowPoly.box(Vector3(0.05, 1.1, 0.05), WALL.darkened(0.1)), Vector3(0, 0, 0.02))
+	LowPoly.put(self, HospitalProps.window(1.6, 1.1), Vector3(-7.8, 1.75, -3.99))
 	# A plant by the ward door.
 	LowPoly.put(self, PotPlant.make(1.0, "rubber"), Vector3(-2.9, 0, -3.5))
 	walk_area.add_blocker(Rect2(-3.3, -3.9, 0.8, 0.8))

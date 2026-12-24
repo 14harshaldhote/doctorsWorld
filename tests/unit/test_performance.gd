@@ -10,7 +10,7 @@ const BUDGETS := {
 	"lobby": [350, 24000],
 	"lab": [280, 22000],
 	"theatre": [260, 20000],
-	"ward": [380, 26000],
+	"ward": [380, 28000],
 	"opening": [320, 30000],
 	"evening": [300, 24000],
 }
@@ -148,11 +148,12 @@ func test_characters_keep_their_joints_and_moving_parts() -> void:
 
 func test_night_and_the_operation_still_change_after_merging() -> void:
 	var ward := add_node(Ward.new(_doctor(6, ["op_rohit_done", "op_rohit_won", "beds_checked", "banerjee_room"]))) as Ward
-	var windows := ward.find_children("Window", "", false, false)
-	expect(not windows.is_empty(), "the ward has windows")
-	for window in windows:
+	expect_equal(ward.windows.size(), 3, "the ward has windows")
+	for window in ward.windows:
 		expect(window.get_node_or_null("Glass") != null, "each window keeps its glass for the night")
 	ward._set_night(true)
+	for window in ward.windows:
+		expect(((window.get_node("Glass") as MeshInstance3D).material_override as StandardMaterial3D).albedo_color.get_luminance() < 0.3, "and every one of them goes dark")
 	for lamp in ward._lamps:
 		expect(lamp.visible, "the night lamps come on")
 	var theatre := add_node(Theatre.new(_doctor(3))) as Theatre
