@@ -2195,6 +2195,32 @@ What the camera scenes had left of a sticker:
   (`GameSettings.explained`) and after that only to somebody who stands there and
   does nothing.
 
+## A clearer theatre, and older things made anew (1.41.0)
+
+- **The board** (`HeldBoard`): inside the theatre the scrub nurse holds up what
+  the doctor has to know before the next step, on a white board, instead of a
+  panel on the glass. It turns to whoever reads it, comes up and goes down in
+  half a second, grows when the letters would be under 13.5 points, and stays
+  off faces and off the wound. The answers stand below, without a box.
+- **One card** (`operation_view.gd`, `_state`): what the usual theatre says in
+  its top left corner is said in one place, drawn or over the camera.
+- **What they wear** (`TheatreWear`): a cap with a knot, and a mask in pleats
+  that follows the face, the nose and the beard under it. Hands are one mesh
+  with a palm, four fingers and a thumb (`AvatarRig._hand`).
+- **Under the skin** (`Tissue`): the edge of the cut in its layers, bowel, tubes
+  and organs, all from the same few functions, wet where they are wet. Godot's
+  front faces are clockwise seen from outside: a shape made the other way round
+  is invisible. Tubes stand on their middle, so a push bends them.
+- **Soft things** (`LowPoly.soft_box`, `LowPoly.pleats`): mattresses, pillows
+  and blankets with their edges taken off, curtains in folds. `WardBed` builds
+  the bed, the cupboard and the panel over it for every ward
+  (`furniture()`, `cupboard()`, `bedhead()`).
+- **Plants** (`PotPlant`) in three kinds, and the **sky behind a day's card**
+  (`CardSky`), at the hour the card names. Cards that only quote somebody stay
+  black.
+- **Messages in a talk** go along the top edge, next to the card of whoever is
+  talking, as wide as the corner's button lets them.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

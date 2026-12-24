@@ -86,17 +86,18 @@ func _build_bed() -> void:
 			LowPoly.put(bed, LowPoly.cylinder(0.03, 0.03, 0.045, 8, RAIL), Vector3(x * 1.5, 0.075, z), Vector3(PI / 2, 0, 0))
 	LowPoly.put(bed, LowPoly.box(Vector3(LONG - 0.06, 0.05, WIDE - 0.06), FRAME), Vector3(0, 0.545, 0))
 	# The mattress, with its corners cut, and a sheet over it.
-	LowPoly.put(bed, LowPoly.box(Vector3(LONG, 0.07, WIDE - 0.02), MATTRESS), Vector3(0, 0.605, 0))
-	LowPoly.put(bed, LowPoly.box(Vector3(LONG - 0.02, 0.05, WIDE), LINEN), Vector3(0, TOP - 0.025, 0))
+	LowPoly.put(bed, LowPoly.soft_box(Vector3(LONG, 0.08, WIDE - 0.02), MATTRESS, 0.02), Vector3(0, 0.605, 0))
+	LowPoly.put(bed, LowPoly.soft_box(Vector3(LONG - 0.02, 0.09, WIDE), LINEN, 0.03), Vector3(0, TOP - 0.045, 0))
 	LowPoly.put(bed, LowPoly.box(Vector3(LONG - 0.3, 0.09, WIDE + 0.012), LINEN.darkened(0.03)), Vector3(0.05, TOP - 0.05, 0))
 	pillow = LowPoly.joint(bed, "Pillow", Vector3(-0.74, TOP, 0))
-	for layer: Array in [[Vector3(0.4, 0.04, 0.58), 0.02], [Vector3(0.36, 0.04, 0.54), 0.055], [Vector3(0.28, 0.025, 0.44), 0.085]]:
-		LowPoly.put(pillow, LowPoly.box(layer[0], Color.WHITE), Vector3(0, layer[1], 0))
+	LowPoly.put(pillow, LowPoly.soft_box(Vector3(0.4, 0.098, 0.6), Color.WHITE, 0.046), Vector3(0, 0.048, 0))
+	# The seam round its edge, a little out from the plump part.
+	LowPoly.put(pillow, LowPoly.soft_box(Vector3(0.43, 0.014, 0.63), Color("#EEF3F4"), 0.006), Vector3(0, 0.046, 0))
 	# Head and foot boards, and the rails: up on the far side, folded down on
 	# the doctor's.
 	for end: float in [-1.0, 1.0]:
-		LowPoly.put(bed, LowPoly.box(Vector3(0.035, 0.34, WIDE - 0.08), FRAME), Vector3(end * (LONG / 2.0 + 0.025), 0.75, 0))
-		LowPoly.put(bed, LowPoly.box(Vector3(0.045, 0.05, WIDE - 0.02), LabStation.TEAL), Vector3(end * (LONG / 2.0 + 0.025), 0.93, 0))
+		LowPoly.put(bed, LowPoly.soft_box(Vector3(0.035, 0.34, WIDE - 0.08), FRAME), Vector3(end * (LONG / 2.0 + 0.025), 0.75, 0))
+		LowPoly.put(bed, LowPoly.soft_box(Vector3(0.045, 0.05, WIDE - 0.02), LabStation.TEAL), Vector3(end * (LONG / 2.0 + 0.025), 0.93, 0))
 	for side: float in [-1.0, 1.0]:
 		var up := 0.2 if side < 0.0 else -0.13
 		var z := side * (WIDE / 2.0 + 0.03)
