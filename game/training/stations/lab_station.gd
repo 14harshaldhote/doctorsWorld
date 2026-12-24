@@ -137,12 +137,17 @@ static func label3d(text: String, size: int, colour: Color, pixel: float = 0.004
 
 ## A plain steel-legged table, top at height, centred on the joint.
 static func table(parent: Node3D, size: Vector3, top_colour: Color = WHITE) -> void:
-	LowPoly.put(parent, LowPoly.box(Vector3(size.x, 0.05, size.z), top_colour), Vector3(0, size.y - 0.025, 0))
+	LowPoly.put(parent, LowPoly.soft_box(Vector3(size.x, 0.05, size.z), top_colour, 0.014), Vector3(0, size.y - 0.025, 0))
+	LowPoly.put(parent, LowPoly.box(Vector3(size.x - 0.06, 0.07, size.z - 0.06), STEEL), Vector3(0, size.y - 0.085, 0))
 	for x: float in [-1.0, 1.0]:
 		for z: float in [-1.0, 1.0]:
 			LowPoly.put(parent, LowPoly.cylinder(0.022, 0.022, size.y - 0.05, 6, STEEL_DARK),
 				Vector3(x * (size.x / 2.0 - 0.06), (size.y - 0.05) / 2.0, z * (size.z / 2.0 - 0.06)))
 	LowPoly.put(parent, LowPoly.box(Vector3(size.x - 0.14, 0.03, size.z - 0.14), STEEL), Vector3(0, 0.22, 0))
+	# Boxes of what is always running out.
+	for index in 3:
+		LowPoly.put(parent, LowPoly.box(Vector3(0.2, 0.13 + 0.03 * index, 0.24), [Color("#DCE7EA"), Color("#6FA8C9"), Color("#E6D9B8")][index]),
+			Vector3(-size.x * 0.26 + index * 0.23, 0.3 + 0.015 * index, -0.04), Vector3(0, 0.06 * (index - 1), 0))
 	LowPoly.put(parent, LowPoly.shadow_blob(maxf(size.x, size.z) * 0.62, Vector2(1.0, size.z / size.x)), Vector3.ZERO)
 
 

@@ -8,8 +8,8 @@ extends TestCase
 const BUDGETS := {
 	"title": [140, 22000],
 	"lobby": [350, 24000],
-	"lab": [280, 22000],
-	"theatre": [260, 20000],
+	"lab": [280, 23000],
+	"theatre": [260, 21000],
 	"ward": [380, 28000],
 	"opening": [320, 30000],
 	"evening": [300, 24000],

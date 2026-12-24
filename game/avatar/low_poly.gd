@@ -260,6 +260,40 @@ static func soft_into(tool: SurfaceTool, at: Transform3D, size: Vector3, edge: f
 				_flat_face(tool, at, PackedVector3Array([corner.call(0, way), corner.call(1, way), corner.call(2, way)]))
 
 
+## A limb lying along x, from one cut to the next: [x, height of its middle,
+## half its height, half its depth]. Its top is flat enough to lie something
+## on, and both ends are closed.
+static func limb(cuts: Array, sides: int, colour: Color) -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	var rims: Array[PackedVector3Array] = []
+	for cut: Array in cuts:
+		var rim := PackedVector3Array()
+		for index in sides:
+			var turn := (index + 0.5) * TAU / sides
+			# Corners pushed out so that the middle of the top facet is at full height.
+			var out := 1.0 / cos(PI / sides)
+			rim.append(Vector3(float(cut[0]), float(cut[1]) + cos(turn) * float(cut[2]) * out, sin(turn) * float(cut[3]) * out))
+		rims.append(rim)
+	for part in rims.size() - 1:
+		for index in sides:
+			var next := (index + 1) % sides
+			for corner: Vector3 in [rims[part][index], rims[part + 1][next], rims[part][next],
+					rims[part][index], rims[part + 1][index], rims[part + 1][next]]:
+				tool.add_vertex(corner)
+	for index in range(1, sides - 1):
+		for corner: int in [0, index, index + 1]:
+			tool.add_vertex(rims[0][corner])
+		for corner: int in [0, index + 1, index]:
+			tool.add_vertex(rims[-1][corner])
+	tool.generate_normals()
+	var made := MeshInstance3D.new()
+	made.mesh = tool.commit()
+	made.material_override = material(colour)
+	return made
+
+
 ## A finger as part of a larger mesh: it hangs down from the palm, a little
 ## thinner towards its tip. Its upper end is inside the palm, so it has none.
 static func finger_into(tool: SurfaceTool, at: Transform3D, size: Vector3, thinner: float = 0.74) -> void:

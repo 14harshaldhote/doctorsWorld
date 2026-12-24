@@ -10,6 +10,7 @@ extends LabStation
 const SCALE := 0.03
 const PAD_TOP := 0.86
 const SUTURE := Color("#22337A")
+const SKIN := Color("#E3B798")
 
 var _pad: Node3D
 var _stitches: Node3D
@@ -33,16 +34,28 @@ func _init() -> void:
 func _build() -> void:
 	var desk := LowPoly.joint(self, "Table", Vector3(0, 0, -0.05))
 	table(desk, Vector3(1.1, 0.8, 0.66))
-	LowPoly.put(self, LowPoly.box(Vector3(0.5, 0.012, 0.38), Color("#3E8E7A")), Vector3(0, 0.806, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(0.56, 0.008, 0.42), Color("#3E8E7A")), Vector3(0, 0.804, 0.01))
+	LowPoly.put(self, LowPoly.box(Vector3(0.52, 0.0085, 0.38), Color("#4B9C87")), Vector3(0, 0.8045, 0.01))
 	_pad = LowPoly.joint(self, "Pad", Vector3(0, PAD_TOP, 0))
 	var size := StitchTask.PAD_SIZE * SCALE
-	LowPoly.put(_pad, LowPoly.box(Vector3(size.x, 0.05, size.y), Color("#F0C9B4")), Vector3(0, -0.025, 0))
-	LowPoly.put(_pad, LowPoly.box(Vector3(size.x + 0.01, 0.012, size.y + 0.01), Color("#C98F7A")), Vector3(0, -0.048, 0))
+	# Skin, fat and muscle, as anybody who has cut a cake would expect, held
+	# down by a clip at either end.
+	LowPoly.put(_pad, LowPoly.soft_box(Vector3(size.x + 0.012, 0.016, size.y + 0.012), SKIN, 0.006), Vector3(0, -0.008, 0))
+	LowPoly.put(_pad, LowPoly.box(Vector3(size.x + 0.004, 0.016, size.y + 0.004), Color("#EFC873")), Vector3(0, -0.022, 0))
+	LowPoly.put(_pad, LowPoly.box(Vector3(size.x, 0.022, size.y), Color("#B4524A")), Vector3(0, -0.038, 0))
+	LowPoly.put(_pad, LowPoly.soft_box(Vector3(size.x + 0.07, 0.008, size.y + 0.03), Color("#8A5F3C"), 0.003), Vector3(0, -0.048, 0))
+	for side: float in [-1.0, 1.0]:
+		LowPoly.put(_pad, LowPoly.soft_box(Vector3(0.022, 0.012, size.y * 0.7), STEEL, 0.004), Vector3(side * (size.x / 2.0 - 0.001), 0.003, 0))
+		for z: float in [-0.06, 0.06]:
+			LowPoly.put(_pad, LowPoly.cylinder(0.007, 0.007, 0.012, 7, STEEL_DARK), Vector3(side * (size.x / 2.0 - 0.001), 0.012, z))
 	var task := StitchTask.new()
 	var line := PackedVector2Array()
 	for point in task.curve():
 		var local := pad_to_local(point)
 		line.append(Vector2(local.x, -local.z))
+	# The lips of the cut stand up a little, and are sore.
+	LowPoly.put(_pad, LowPoly.ribbon(line, 0.026, SKIN.lerp(Color("#D9776A"), 0.3)), Vector3(0, 0.0004, 0), Vector3(-PI / 2, 0, 0))
+	LowPoly.put(_pad, LowPoly.ribbon(line, 0.016, SKIN.lerp(Color("#D9776A"), 0.65)), Vector3(0, 0.0007, 0), Vector3(-PI / 2, 0, 0))
 	_wound = LowPoly.ribbon(line, 0.009, Color("#9E2B2B"))
 	LowPoly.put(_pad, _wound, Vector3(0, 0.001, 0), Vector3(-PI / 2, 0, 0))
 	var inner := LowPoly.ribbon(line, 0.0035, Color("#5E1414"))
@@ -52,8 +65,17 @@ func _build() -> void:
 	var holder := Instruments.make("needle_holder")
 	holder.scale = Vector3.ONE * 1.4
 	LowPoly.put(self, holder, Vector3(0.33, 0.812, 0.04), Vector3(0, 0.4, 0), Vector3.ONE * 1.4)
-	LowPoly.put(self, LowPoly.cylinder(0.02, 0.02, 0.025, 8, SUTURE), Vector3(-0.32, 0.825, 0.08))
-	LowPoly.put(self, LowPoly.cylinder(0.024, 0.024, 0.004, 8, WHITE), Vector3(-0.32, 0.84, 0.08))
+	LowPoly.put(self, LowPoly.cylinder(0.02, 0.02, 0.025, 12, SUTURE), Vector3(-0.35, 0.82, 0.08))
+	for y: float in [0.8055, 0.834]:
+		LowPoly.put(self, LowPoly.cylinder(0.026, 0.026, 0.004, 12, WHITE), Vector3(-0.35, y, 0.08))
+	var forceps := Instruments.make("forceps")
+	LowPoly.put(self, forceps, Vector3(0.43, 0.812, 0.06), Vector3(0, 0.25, 0), Vector3.ONE * 1.3)
+	# Everybody on this table has a card.
+	LowPoly.put(self, LowPoly.box(Vector3(0.2, 0.004, 0.15), Color("#FBFAF5")), Vector3(-0.39, 0.803, -0.06), Vector3(0, 0.12, 0))
+	var card := label3d("NAME: FOAM\nAGE: NEW\nCOMPLAINTS:\nNONE SO FAR", 26, Color("#127C80"), 0.0008)
+	card.position = Vector3(-0.39, 0.8065, -0.06)
+	card.rotation = Vector3(-PI / 2, 0.12, 0)
+	add_child(card)
 
 
 ## A pad position in centimetres (x across, y towards the player) as a
@@ -102,7 +124,11 @@ func show_task(task: TrainingTask, _delta: float) -> void:
 		var along := stitch.direction_at(t)
 		var mark := LowPoly.joint(_stitches, "Stitch", middle, Vector3(0, -atan2(along.y, along.x), 0))
 		# The thread runs across the cut, with a knot on one side.
-		LowPoly.put(mark, LowPoly.box(Vector3(0.004, 0.003, 0.034), SUTURE), Vector3.ZERO)
-		LowPoly.put(mark, LowPoly.sphere(0.004, SUTURE, 5, 3), Vector3(0, 0.002, -0.017))
-		LowPoly.put(mark, LowPoly.box(Vector3(0.012, 0.002, 0.003), SUTURE), Vector3(0.004, 0.003, -0.019), Vector3(0, 0.6, 0))
+		LowPoly.put(mark, LowPoly.box(Vector3(0.0036, 0.003, 0.026), SUTURE), Vector3(0, 0.003, 0))
+		for side: float in [-1.0, 1.0]:
+			LowPoly.put(mark, LowPoly.box(Vector3(0.0036, 0.003, 0.009), SUTURE), Vector3(0, 0.0012, 0.0158 * side), Vector3(0.45 * side, 0, 0))
+			LowPoly.put(mark, LowPoly.cylinder(0.0032, 0.0032, 0.001, 6, Color("#8E3A33")), Vector3(0, -0.0008, 0.0195 * side))
+		LowPoly.put(mark, LowPoly.sphere(0.0046, SUTURE, 6, 4), Vector3(0, 0.0045, -0.013))
+		LowPoly.put(mark, LowPoly.box(Vector3(0.013, 0.002, 0.0024), SUTURE), Vector3(0.006, 0.0052, -0.016), Vector3(0, 0.5, 0.2))
+		LowPoly.put(mark, LowPoly.box(Vector3(0.011, 0.002, 0.0024), SUTURE), Vector3(0.004, 0.0052, -0.0095), Vector3(0, -0.7, 0.2))
 	_shown = stitch.stitches.size()
