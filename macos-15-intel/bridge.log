@@ -1,0 +1,73 @@
+ok     off to begin with
+ok     seeing
+ok     level and upright planes
+ok     the file has room for two pictures  (8907808.0000, wanted 8907808.0000)
+ok     nobody's outline yet
+ok     sure, and a measured floor
+ok     the floor's height  (-1.4000, wanted -1.4000)
+ok     the spot ahead  (-1.3597, wanted -1.3597)
+ok     the lens  (1.5500, wanted 1.5500)
+ok     the lens is a little off the middle  (0.0040, wanted 0.0040)
+ok     the light  (420.0000, wanted 420.0000)
+ok     two flat things  (2.0000, wanted 2.0000)
+ok     one level, one upright
+ok     an outline of twelve corners
+ok     a corner is on the floor  (-1.4000, wanted -1.4000)
+ok     the wall is where it is  (-3.0000, wanted -3.0000)
+ok     the loose points
+ok     a point of the chair  (1.5000, wanted 1.5000)
+ok     the point's number
+ok     the battery  (0.4200, wanted 0.4200)
+ok     how bright the picture is  (0.5882, wanted 0.5882)
+ok     and that there is nothing in it
+ok     the pictures take turns in the file
+ok     nobody in an empty room
+ok     a person is seen  (1.0000, wanted 1.0000)
+       kind 1, sure 0.73, at 0.19 -0.25, size 0.44 1.56
+ok     about where they are
+ok     there is something to see now  (0.2606, wanted 0.1000)
+ok     a person across the room is seen  (1.0000, wanted 1.0000)
+       kind 1, sure 0.68, at 0.39 0.21, size 0.17 0.59
+ok     a cat is seen
+       kind 2, sure 0.68, at 0.00 -0.31, size 0.86 1.63
+ok     and gone again
+ok     the camera doesn't start again when the table is put down  (1.0000, wanted 1.0000)
+ok     the spot is held and measured
+ok     where it was put, across  (0.1000, wanted 0.1000)
+ok     where it was put, ahead  (-1.3000, wanted -1.3000)
+ok     its height  (-1.4000, wanted -1.4000)
+ok     not turned
+ok     the phone learns the floor is higher  (-1.3300, wanted -1.3300)
+ok     the map shifts and the mark goes with it  (0.1500, wanted 0.1500)
+ok     lost for a moment
+ok     a slow phone goes on measuring  (1.0000, wanted 1.0000)
+ok     and gets half pictures  (2687008.0000, wanted 2687008.0000)
+ok     every point is the average of its four
+ok     a hand has an outline  (256.0000, wanted 256.0000)
+ok     somebody, and nobody beside them
+ok     how far away it is  (0.4010, wanted 0.4000)
+ok     the distance goes on for one point past the edge
+ok     the phone looks for what stands in front, again and again  (3.0000, wanted 3.0000)
+ok     it is behind both pictures
+ok     as large as the network's answer
+ok     how that picture was taken  (401.4500, wanted 401.4500)
+ok     and its middle  (257.9640, wanted 257.9640)
+ok     from where the phone was
+ok     a cup's worth of the picture  (53993.0000, wanted 73000.0000)
+ok     the cup stands in front, rim and all
+ok     the table doesn't
+ok     it is nearer than the table  (0.5861, wanted 0.5000)
+       0.00 looks a second
+ok     a phone that has had enough stops measuring  (2.0000, wanted 2.0000)
+ok     and draws no outlines
+ok     still held  (0.1500, wanted 0.1500)
+ok     after a walk it all starts afresh  (3.0000, wanted 3.0000)
+ok     with a camera that takes it easy  (30.0000, wanted 30.0000)
+ok     looking for the floor again
+ok     nothing is left behind
+ok     off again
+ok     back within a moment, nothing starts over  (3.0000, wanted 3.0000)
+ok     and there is a picture again
+ok     off
+ok     much later it looks at everything afresh  (4.0000, wanted 4.0000)
+All good.
