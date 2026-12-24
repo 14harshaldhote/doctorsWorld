@@ -2,7 +2,7 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
   days: played to day 5
 
-== mac (1440x900 screen, canvas 1688x1055, insets (0.0, 0.0, 0.0)) in 13 s, 51 real touches, 415 button checks ==
+== mac (1440x900 screen, canvas 1688x1055, insets (0.0, 0.0, 0.0)) in 13 s, 51 real touches, 416 button checks ==
 PASS mac
 WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
