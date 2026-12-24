@@ -137,7 +137,7 @@ func _add_to_room(ids: Array) -> void:
 func add_late(id: String) -> AvatarRig:
 	if actors.has(id) or not CastLooks.has(id):
 		return actors.get(id)
-	var rig := add_actor(id, CastLooks.config(id), DOOR, -PI / 2, "casual")
+	var rig := add_actor(id, CastLooks.config(id), marks["door"], -PI / 2, "casual")
 	rig.set_mood(CastLooks.mood(id))
 	rig.visible = false
 	return rig
@@ -361,6 +361,8 @@ func _build_canteen() -> void:
 	marks["mani"] = Vector3(-1.86, 0.15, -2.8)
 	marks["seat_a"] = Vector3(-1.75, 0, 0.0)
 	marks["seat_b"] = Vector3(-0.85, 0, -0.85)
+	# In past the front of the other table, not through whoever is eating there.
+	marks["door"] = Vector3(3.7, 0, 0.9)
 	# From where Mani shows between the two at the table, not behind them.
 	shots["wide"] = {"from": Vector3(1.35, 2.35, 4.9), "at": Vector3(-1.35, 1.0, -1.2), "fov": 48.0}
 	shots["talk"] = {"from": Vector3(1.3, 1.95, 4.3), "at": Vector3(-1.05, 0.98, -0.6), "fov": 44.0, "offset": 0.62}
