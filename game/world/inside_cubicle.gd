@@ -818,8 +818,7 @@ func hold(camera: FitCamera, delta: float) -> void:
 		clear.append(ward.hud.toast_rect())
 	if reading and ward.panel != null:
 		clear.append(ward.panel.sheet.get_global_rect())
-	if not view.indoors():
-		clear.append_array(bar.faces(camera, heads()))
+	clear.append_array(bar.faces(camera, heads()))
 	_offer(open and not reading and not asking, camera, clear)
 	var tags := words()["tags"] as Dictionary
 	var busy := patient == null or patient.decided() or asking or listening > 0.0 or not open or reading

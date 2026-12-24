@@ -1030,8 +1030,7 @@ func hold(camera: FitCamera, _delta: float) -> void:
 		clear.append_array(ward.talk_ui.taken())
 	if ward.view != null:
 		clear.append_array(ward.view.taken())
-	if not view.indoors():
-		clear.append_array(bar.faces(camera, heads()))
+	clear.append_array(bar.faces(camera, heads()))
 	var tag := ""
 	if open and not over and _can_sit() and (view.drawn or _down_for <= 0.0):
 		tag = str(said()["stand" if seated else "sit"])
