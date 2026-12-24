@@ -1150,7 +1150,17 @@ func _place_camera(weight: float) -> void:
 func _update_tags() -> void:
 	var walking := mode == "walk" or mode == "approach"
 	var next := "" if can_go_home() else next_needed()
-	for id: String in stations:
+	# The benches along the back wall stand close together: a sign that would
+	# cover another one goes a row up. The first set stays where it is, so the
+	# way home and the station to do next come first.
+	hud.start_crowd()
+	hud.set_tag("door", "Home time", camera.unproject_position(DOOR_TAG),
+		walking and can_go_home() and not camera.is_position_behind(DOOR_TAG), next.is_empty(), next.is_empty(), true)
+	var ids := stations.keys()
+	if ids.has(next):
+		ids.erase(next)
+		ids.push_front(next)
+	for id: String in ids:
 		var station: LabStation = stations[id]
 		var point := station.at(station.tag_point)
 		var text := TrainingTask.title_of(id)
@@ -1160,9 +1170,7 @@ func _update_tags() -> void:
 		# The station to do next keeps its tag in sight: off the screen or
 		# under the task list, it waits at the edge with an arrow.
 		hud.set_tag("station_" + id, text, camera.unproject_position(point),
-			walking and not camera.is_position_behind(point), id == next, id == next)
-	hud.set_tag("door", "Home time", camera.unproject_position(DOOR_TAG),
-		walking and can_go_home() and not camera.is_position_behind(DOOR_TAG), next.is_empty(), next.is_empty())
+			walking and not camera.is_position_behind(point), id == next, id == next, true)
 
 
 func _on_menu_choice(choice: String) -> void:

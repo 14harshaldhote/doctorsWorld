@@ -842,7 +842,14 @@ func _update_tags() -> void:
 			next_task = task[0]
 			break
 	var started := profile.has_flag("met_iyer")
-	for id: String in people:
+	# Names never cover each other; whoever has to be seen next comes first.
+	var ids := people.keys()
+	for id: String in ["leela", "nair"] if next_task == "patient" else [next_task]:
+		if ids.has(id):
+			ids.erase(id)
+			ids.push_front(id)
+	hud.start_crowd()
+	for id: String in ids:
 		var rig: AvatarRig = people[id]["rig"]
 		var head := rig.face_point() + Vector3(0, 0.58 * rig.scale.y, 0)
 		var shown := not camera.is_position_behind(head) and started
@@ -852,7 +859,7 @@ func _update_tags() -> void:
 		var highlight := next_task == id or (next_task == "patient" and id in ["nair", "leela"])
 		# The person to see next keeps their tag in sight: off the screen or
 		# under a panel, it waits at the edge with an arrow.
-		hud.set_tag(id, text, camera.unproject_position(head), shown, highlight, highlight)
+		hud.set_tag(id, text, camera.unproject_position(head), shown, highlight, highlight, true)
 
 
 func _on_menu_choice(choice: String) -> void:

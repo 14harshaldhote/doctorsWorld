@@ -820,6 +820,8 @@ func set_tag(id: String, text: String, at: Vector2, shown: bool, highlight: bool
 		tag.position = _pin_spot(at, tag.size)
 		arrow.angle = (at - (tag.position + tag.size / 2.0)).angle()
 		tag.visible = true
+		if crowded:
+			_crowd.append(Rect2(tag.position, tag.size))
 		return
 	tag.visible = shown and not _talking and fits
 	if (crowded or stem > 0.0) and tag.visible:

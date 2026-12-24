@@ -290,6 +290,19 @@ func _tag_centre(lab: SkillsLab, id: String) -> Vector2:
 	return tag.position + tag.size / 2.0
 
 
+## No sign in the room covers another one.
+func _signs_apart(lab: SkillsLab, what: String) -> void:
+	var seen: Array[Rect2] = []
+	for id: String in lab.hud._tags:
+		if not lab.hud.tag_showing(id):
+			continue
+		var tag: Control = lab.hud._tags[id]
+		var box := Rect2(tag.position, tag.size)
+		expect(not seen.any(func(other: Rect2) -> bool: return other.intersects(box)), "%s: %s covers another sign" % [what, id])
+		seen.append(box)
+	expect(seen.size() >= 3, "%s: the signs are there (%d)" % [what, seen.size()])
+
+
 func test_a_narrow_screen_widens_the_view_and_keeps_the_way_out_in_sight() -> void:
 	# A Mac window or an iPad is narrower than a phone: the camera widens so
 	# the lab still fits across, and the station to do next and the door
@@ -314,6 +327,7 @@ func test_a_narrow_screen_widens_the_view_and_keeps_the_way_out_in_sight() -> vo
 		var screen := lab.get_viewport().get_visible_rect()
 		expect(screen.encloses(Rect2(history.position, history.size)), "%s: on the screen" % size)
 		expect_equal(lab.station_at(_tag_centre(lab, "station_history")), "history", "%s: a click on it picks history" % size)
+		_signs_apart(lab, str(size))
 		profile.set_flag("trained_history")
 		profile.set_flag("training_done")
 		_run(lab, 0.2)
@@ -321,6 +335,7 @@ func test_a_narrow_screen_widens_the_view_and_keeps_the_way_out_in_sight() -> vo
 		expect(door.visible, "%s: the way home shows once training is done" % size)
 		expect(screen.encloses(Rect2(door.position, door.size)), "%s: the door's tag is on the screen" % size)
 		expect_equal(lab.station_at(_tag_centre(lab, "door")), "door", "%s: a click on it goes home" % size)
+		_signs_apart(lab, "%s, going home" % size)
 		lab.get_parent().remove_child(lab)
 		lab.free()
 	tree.root.size = Vector2i(1688, 780)
