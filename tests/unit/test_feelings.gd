@@ -543,8 +543,25 @@ func test_the_goat_crosses_casualty_bleating_and_leaves() -> void:
 	var start := goat.position
 	_frames(ward, 3.0)
 	expect(goat.position.distance_to(start) > 1.0, "walking")
-	_frames(ward, 20.0)
-	expect(gone[0], "out the far side")
+	var owner := ward.casualty.seated_nearest(goat.path[goat.stop_at])
+	expect(not owner.is_empty() and goat.token != null, "somebody's token is within reach")
+	var eaten := [false]
+	goat.bitten.connect(func() -> void: eaten[0] = true)
+	var in_front := true
+	var watched := false
+	for frame in int(22.0 / STEP):
+		if gone[0] or not is_instance_valid(goat) or goat.is_queued_for_deletion():
+			break
+		_frames(ward, STEP)
+		if is_instance_valid(goat) and eaten[0]:
+			in_front = in_front and goat.position.z > CasualtyRoom.SEATS[0].z + 0.4 or goat.position.x > 6.3
+			watched = watched or ward.casualty.seated_rigs().all(func(rig: AvatarRig) -> bool: return rig.look_target() != null)
+	expect(eaten[0], "it eats the token")
+	expect(in_front, "in front of the benches, where everybody sees it")
+	expect(watched, "and everybody does")
+	expect(gone[0], "out again")
+	_frames(ward, 0.2)
+	expect(ward.casualty.seated_rigs().all(func(rig: AvatarRig) -> bool: return rig.look_target() == null), "nothing more to stare at")
 	expect(ward.feelings.goat == null or not is_instance_valid(ward.feelings.goat), "and gone")
 	# Silliness is only for those there to see it.
 	ward.leave_casualty()
@@ -567,7 +584,7 @@ func test_a_goat_on_its_own() -> void:
 		goat.tick(STEP)
 		if goat.position.distance_to(before) < 0.0001 and goat.position.x > 1.5 and goat.position.x < 2.5:
 			paused = true
-	expect(paused, "it stops half way to look round")
+	expect(paused and goat.token == null, "it stops half way to look round")
 	expect(gone[0], "and leaves")
 
 

@@ -28,6 +28,8 @@ const DAY_ENERGY := 0.42
 
 ## How much of the ceiling shows (0 to 1).
 var shown := 0.0
+## The walls of the corridor behind the room's door (SwingDoor.doorway).
+var _beyond: Node3D
 var _room := Rect2()
 var _height := 3.2
 var _top: MeshInstance3D
@@ -42,12 +44,14 @@ var _lit := PackedVector2Array()
 ## Closes a room: rect is its floor in the parent's space, open along its
 ## largest z. how: "height", "wall" and "trim" (colours), "boards" (notices
 ## on the front wall), "lamps" (false where the room has its own), "door"
-## (x of a glass door in the front wall).
+## (x of a glass door in the front wall), "beyond" (the walls of a corridor
+## behind the room's door, only there while the camera is this low).
 static func over(parent: Node3D, rect: Rect2, how: Dictionary = {}) -> RoomLid:
 	var made := RoomLid.new()
 	made.name = "RoomLid"
 	made._room = rect
 	made._height = float(how.get("height", 3.2))
+	made._beyond = how.get("beyond")
 	parent.add_child(made)
 	made._build_top(bool(how.get("lamps", true)))
 	made._build_front(how.get("wall", Color("#EEF2EC")), how.get("trim", Color("#1F8A8A")), int(how.get("boards", 0)), how.get("door"))
@@ -58,6 +62,7 @@ static func over(parent: Node3D, rect: Rect2, how: Dictionary = {}) -> RoomLid:
 ## Every frame, once the camera stands where it will: closes the room when
 ## the camera is inside it. away: another view shows the room its own way.
 func follow(camera: Camera3D, environment: Environment, away: bool = false) -> void:
+	_fold_beyond(to_local(camera.global_position).y)
 	if away or environment.background_mode != Environment.BG_COLOR:
 		_show(0.0, 0.0)
 		return
@@ -74,6 +79,16 @@ func follow(camera: Camera3D, environment: Environment, away: bool = false) -> v
 		for part: MeshInstance3D in _paints:
 			for paint: ShaderMaterial in _paints[part]:
 				paint.set_shader_parameter("tint", tint)
+
+
+## The corridor's walls stand up as the camera comes down to the people, and
+## lie flat while it looks on from above: only the floor is there to see.
+func _fold_beyond(eye: float) -> void:
+	if _beyond == null:
+		return
+	var up := smoothstep(_height + 0.6, _height - 0.2, eye) if eye > -0.5 else 0.0
+	_beyond.visible = up > 0.01
+	_beyond.scale.y = maxf(up, 0.01)
 
 
 func _show(top: float, front: float) -> void:

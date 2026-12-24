@@ -220,6 +220,20 @@ jobs:
           plutil -p "$PLIST" | grep UsageDescription
           if plutil -p "$PLIST" | grep -E 'UsageDescription" => ""'; then echo "A reason is empty: Apple refuses that"; exit 1; fi
 
+      - name: Apple's privacy form and the encryption answer are in the Xcode project
+        # Without the form (PrivacyInfo.xcprivacy) an upload to the App Store
+        # is refused. It has to say why the engine reads file dates, the clock
+        # and the free space, and that nothing is collected and nobody tracked.
+        run: |
+          FORM=$(find build/ios -name PrivacyInfo.xcprivacy -not -path "*.xcframework/*" | head -1); echo "$FORM"
+          plutil -lint "$FORM"; plutil -p "$FORM"
+          for what in FileTimestamp SystemBootTime DiskSpace; do grep -q "NSPrivacyAccessedAPICategory$what" "$FORM"; done
+          test "$(plutil -extract NSPrivacyTracking raw "$FORM")" = false
+          test "$(plutil -extract NSPrivacyCollectedDataTypes raw "$FORM")" = 0
+          grep -q "PrivacyInfo.xcprivacy in Resources" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
+          PLIST=$(ls build/ios/DoctorsWorld/*Info.plist | head -1)
+          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$PLIST")" = false
+
       - name: Build the app for iPhone and iPad (unsigned)
         # Godot's iOS template ships an arm64 device library (its simulator
         # library is Intel only), so CI builds the real device app with code
@@ -248,6 +262,27 @@ jobs:
           strings "$APP/DoctorsWorld" | grep -c DW_TABLE_STATE
           # And the network that tells what stands in front of the ward.
           find "$APP" -name "DepthThings.mlmodelc" -exec du -sh {} \; | grep .
+
+      - name: Apple's privacy form names everything the app uses
+        # Apple reads the finished app for five kinds of calls and wants a
+        # reason in the form for each kind it finds.
+        run: |
+          APP=build/derived/Build/Products/Debug-iphoneos/DoctorsWorld.app
+          FORM="$APP/PrivacyInfo.xcprivacy"; ls -la "$FORM"
+          nm -u "$APP/DoctorsWorld" | sort -u > uses.txt; strings "$APP/DoctorsWorld" | sort -u >> uses.txt
+          bad=0
+          reason() {
+            found=$(grep -xE " *($2)" uses.txt | tr -d ' ' | sort -u | tr '\n' ' ' || true)
+            if [ -z "$found" ]; then echo "$1: not used"; return; fi
+            if grep -q "NSPrivacyAccessedAPICategory$1" "$FORM"; then echo "$1: $found, reason given"
+            else echo "$1: $found, and the form gives no reason"; bad=1; fi
+          }
+          reason FileTimestamp '_(f|l)?stat|_fstatat|_getattrlist(bulk|at)?|_fgetattrlist|_NSFile(Creation|Modification)Date|_NSURL(ContentModification|Creation)DateKey'
+          reason SystemBootTime '_mach_absolute_time|systemUptime'
+          reason DiskSpace '_f?statv?fs|_NSFileSystem(Free)?Size|_NSURLVolume(Available|Total)Capacity[A-Za-z]*Key'
+          reason ActiveKeyboards 'activeInputModes'
+          reason UserDefaults '_OBJC_CLASS_\$_NSUserDefaults|NSUserDefaults'
+          exit $bad
 
       - name: Export the Mac app (Intel and Apple silicon, ad-hoc signed)
         run: |
