@@ -55,7 +55,7 @@ const CLOSE_TO_HOME := "If that was close to home, you can talk to somebody. In 
 	+ "More numbers are in Settings, under Safety."
 
 const PRIVACY_TITLE := "Privacy policy"
-const PRIVACY_UPDATED := "Last updated 23 December 2026. This policy covers Doctors World on iPhone and iPad."
+const PRIVACY_UPDATED := "Last updated 24 December 2026. This policy covers Doctors World on iPhone and iPad."
 const CONTACT := "github.com/14harshaldhote/doctorsWorld/issues"
 ## [heading, [paragraphs]]
 const PRIVACY := [
@@ -78,7 +78,9 @@ const PRIVACY := [
 			+ "the floor is and how you're holding your device, and the game draws over the camera's picture. The " \
 			+ "theatre and the beds also use that, how bright the room is, and your device's own finder of people, cats and dogs " \
 			+ "(Apple's Vision), to stop you before you walk into something and to keep sharp things away from real " \
-			+ "people. It only learns that somebody is there and where in the picture, not who. Each " \
+			+ "people. It only learns that somebody is there and where in the picture, not who. A small " \
+			+ "program inside the game works out how far away the things on your table are, so that your mug can stand " \
+			+ "in front of the ward. Each " \
 			+ "picture is written over the last one in a temporary file, which is deleted when you put the ward away " \
 			+ "or step out. No picture is ever kept, and none leaves your device."]],
 	["Reminders", [
@@ -116,6 +118,9 @@ const THANKS := [
 			+ "Each character's voice began as a sample made with Kokoro, an open voice model by hexgrad " \
 			+ "(Apache License 2.0), run with kokoro-onnx by thewh1teagle (MIT licence). Nurse Neha and Dr. Bose were " \
 			+ "voiced with ElevenLabs (elevenlabs.io).",
+		"What tells your real mug from the table behind it is Depth Anything V2 (Small), an open model by Lihe Yang, " \
+			+ "Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng and Hengshuang Zhao, in the version Apple " \
+			+ "made for iPhones (both Apache License 2.0).",
 		"The fonts are Fredoka, copyright 2016 The Fredoka Project Authors, and Nunito, copyright 2014 The Nunito " \
 			+ "Project Authors, both under the SIL Open Font License 1.1 (on the licence page).",
 		"The music, sound effects, characters, rooms and story were made for Doctors World."]],

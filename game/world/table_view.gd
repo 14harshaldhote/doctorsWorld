@@ -553,7 +553,7 @@ func _tick_camera(delta: float) -> void:
 			stands.follow(link, _since)
 			turn = wrapf(turn + stands.facing - was, -PI, PI)
 		_since = 0.0
-	_behind.among(link, placed and blend >= 1.0, SCALE / size)
+	_behind.among(link, placed and blend >= 1.0, SCALE / size, RealThings.until(link, anchor), delta)
 	_covered_for = _covered_for + delta if link.covered() else 0.0
 	var settling := UiKit.motion_weight(1.0 - exp(-delta * GLIDE))
 	_slip = _slip.lerp(Vector3.ZERO, settling)

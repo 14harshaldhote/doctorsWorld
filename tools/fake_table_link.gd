@@ -51,6 +51,12 @@ var who: Array = []
 var bodies: Array = []
 ## How fine that outline is (a real phone's is 256 by 192).
 var outline := Vector2i(64, 48)
+## True when the phone finds the boxes in front too (TableLink.fronts), as a
+## real one does a few times a second, and how fine its idea of them is.
+var finds_things := false
+var fineness := Vector2i(130, 98)
+var _front_from := 0
+var _front := PackedByteArray()
 ## Other ground: [where (x, z), how much higher (metres)]. A kerb's road is
 ## lower, and one under the floor makes that the uneven kind.
 var ground: Array = []
@@ -178,7 +184,47 @@ func frame(draw: bool = true) -> PackedByteArray:
 	bytes.append_array(_room_bytes())
 	bytes.append_array(_picture_bytes(draw))
 	bytes.append_array(near_bytes)
+	if finds_things:
+		look_for_things()
+	if not _front.is_empty():
+		bytes.encode_u32(232, _front_from)
+		bytes.encode_u32(236, 1)
+		bytes.append_array(_front)
 	return bytes
+
+
+## Marks the boxes, the way dw_table::copy_front writes them.
+func look_for_things() -> void:
+	_front_from = _number
+	_front.resize(FRONT + fineness.x * fineness.y * 2)
+	_front.fill(0)
+	var count := 0
+	for y in fineness.y:
+		for x in fineness.x:
+			var far := _box_at(_ray((x + 0.5) / fineness.x, (y + 0.5) / fineness.y))
+			var past := far
+			for step: Vector2i in [Vector2i(-4, 0), Vector2i(4, 0), Vector2i(0, -4), Vector2i(0, 4)]:
+				if far == INF:
+					past = minf(past, _box_at(_ray((x + step.x + 0.5) / fineness.x, (y + step.y + 0.5) / fineness.y)))
+			var at_point := FRONT + (y * fineness.x + x) * 2
+			_front[at_point] = 255 if far < INF else 0
+			_front[at_point + 1] = 0 if past == INF else clampi(roundi(1.0 + 254.0 * log(past / NEAREST) / log(FURTHEST / NEAREST)), 1, 255)
+			count += 1 if far < INF else 0
+	for entry: Array in [[0, _number], [4, fineness.x], [8, fineness.y], [12, count]]:
+		_front.encode_u32(entry[0], entry[1])
+	for entry: Array in [[16, FOCAL / WIDE * fineness.x], [20, FOCAL / HIGH * fineness.y], [24, 0.5 * fineness.x], [28, 0.5 * fineness.y]]:
+		_front.encode_float(entry[0], entry[1])
+	_put(_front, 32, at.affine_inverse())
+
+
+## How far in front of the phone the nearest box is along that ray, or INF.
+func _box_at(ray: Vector3) -> float:
+	var nearest := INF
+	for box in things:
+		var hit: Variant = box.intersects_ray(at.origin, ray)
+		if hit != null:
+			nearest = minf(nearest, ((hit as Vector3) - at.origin).dot(-at.basis.z))
+	return nearest
 
 
 ## Who is there and how far away, as the phone's own finder says it.

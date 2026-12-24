@@ -157,20 +157,24 @@ jobs:
 
       - name: The phone camera part does what it should
         # Everything in addons/dw_table but ARKit itself: a pretend session
-        # hands it photos with a person and a cat (both free pictures from
-        # scikit-image), and Apple's own finder has to see them.
+        # hands it photos with a person, a cat and a cup (free pictures from
+        # scikit-image). Apple's own finder has to see the first two, and our
+        # network that the cup stands in front of its table.
         run: |
           set -euo pipefail
           mkdir -p /tmp/photos && cd /tmp/photos
           python3 -m pip download scikit-image==0.22.0 --no-deps --only-binary :all: \
             --python-version 3.11 --platform manylinux_2_17_x86_64 -d . -q
-          unzip -q -j ./*.whl skimage/data/astronaut.png skimage/data/chelsea.png -d .
+          unzip -q -j ./*.whl skimage/data/astronaut.png skimage/data/chelsea.png skimage/data/coffee.png -d .
           cd "$GITHUB_WORKSPACE"
+          clang++ -std=c++17 -O2 -Wall -o /tmp/things tests/ios/things_test.cpp
+          /tmp/things
           clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class -Wno-deprecated-declarations \
             -o /tmp/table_bridge tests/ios/table_bridge_test.mm addons/dw_table/table_ios.cpp \
             -framework Foundation -framework CoreVideo -framework CoreGraphics -framework ImageIO \
-            -framework Vision -framework AppKit
-          /tmp/table_bridge /tmp/photos/astronaut.png /tmp/photos/chelsea.png /tmp/frames
+            -framework Vision -framework AppKit -framework CoreML
+          DW_TABLE_BRAIN="$PWD/addons/dw_table/depth/DepthThings.mlmodelc" \
+            /tmp/table_bridge /tmp/photos/astronaut.png /tmp/photos/chelsea.png /tmp/frames /tmp/photos/coffee.png
           clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class \
             -o /tmp/feel_bridge tests/ios/feel_bridge_test.mm addons/dw_feel/feel_ios.cpp \
             -framework Foundation -framework CoreHaptics
@@ -198,6 +202,8 @@ jobs:
         run: |
           grep -rl --include=dummy.cpp "DW_TABLE_STATE" build/ios
           grep -q "ARKit" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
+          grep -rl --include=dummy.cpp "find_things" build/ios
+          grep -q "DepthThings.mlmodelc" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
           grep -r --include=*Info.plist -A1 "NSCameraUsageDescription" build/ios | grep "Ward 4"
 
       - name: What Godot's iOS library lacks is in the Xcode project
@@ -238,6 +244,8 @@ jobs:
           # So did the table code (Ward 4 on your table), linked to the phone's table finder.
           otool -L "$APP/DoctorsWorld" | grep ARKit
           strings "$APP/DoctorsWorld" | grep -c DW_TABLE_STATE
+          # And the network that tells what stands in front of the ward.
+          find "$APP" -name "DepthThings.mlmodelc" -exec du -sh {} \; | grep .
 
       - name: Export the Mac app (Intel and Apple silicon, ad-hoc signed)
         run: |

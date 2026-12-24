@@ -896,6 +896,7 @@ func after_camera(delta: float) -> void:
 	bar.move.visible = not view.drawn and view.placed and open
 	_read_board(open, delta)
 	bar.to_touch = _to_touch(open)
+	view.to_touch = bar.to_touch
 	var clear := screen.taken()
 	if board.visible:
 		clear.append(board.on_screen(_camera()))

@@ -185,6 +185,11 @@ static uint64_t names[60];
 	lens.columns[3] = simd_make_float4(0, 0, (float)(-2 * far * near / (far - near)), 0);
 	return lens;
 }
+// The same lens, in the points of a picture 1920 by 1440.
+- (simd_float3x3)intrinsics {
+	return simd_matrix(simd_make_float3(1.55f * 960, 0, 0), simd_make_float3(0, 1.55f * 960, 0),
+			simd_make_float3(960 * (1 - 0.004f), 720 * (1 - 0.006f), 1));
+}
 @end
 
 @interface ARFrame : NSObject
