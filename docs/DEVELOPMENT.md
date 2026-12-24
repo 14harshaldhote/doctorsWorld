@@ -2260,6 +2260,11 @@ What the camera scenes had left of a sticker:
   somebody stands at the foot of the bed.
 - **iPads:** `MiniGame.tallest()` lets a small game ask for a lower card, and
   the coach's words end where the right-hand panel begins.
+- **Sliders** (`FingerSlider`, from `UiKit.slider()`) share a press with their
+  list: sideways is the slider's, up or down is the list's, a tap puts the
+  handle there, and a mouse wheel changes nothing.
+- **The way in** (`EveningSet.marks["door"]`): a room whose door would send a
+  late guest through its furniture gives its own.
 
 ## Performance
 
