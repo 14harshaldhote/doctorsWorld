@@ -1,6 +1,6 @@
 # Doctors World privacy policy
 
-Last updated 23 December 2026. This policy covers Doctors World on iPhone and iPad.
+Last updated 24 December 2026. This policy covers Doctors World on iPhone and iPad.
 
 ## The short version
 
@@ -18,7 +18,7 @@ Every voice you hear was recorded for the game and comes inside it. A line that 
 
 The camera is used for three things, and only when you ask for them: putting Ward 4 on your own table, standing the operating theatre on your own floor, and bringing a patient's bed there. Your device asks you first. If you say no, the ward stands on a drawn desk, and the theatre and the beds bring their own walls instead.
 
-While any of them is out, your device's own table and floor finder (Apple's ARKit) works out where the table or the floor is and how you're holding your device, and the game draws over the camera's picture. The theatre and the beds also use that, how bright the room is, and your device's own finder of people, cats and dogs (Apple's Vision), to stop you before you walk into something and to keep sharp things away from real people. It only learns that somebody is there and where in the picture, not who. Each picture is written over the last one in a temporary file, which is deleted when you put the ward away or step out. No picture is ever kept, and none leaves your device.
+While any of them is out, your device's own table and floor finder (Apple's ARKit) works out where the table or the floor is and how you're holding your device, and the game draws over the camera's picture. The theatre and the beds also use that, how bright the room is, and your device's own finder of people, cats and dogs (Apple's Vision), to stop you before you walk into something and to keep sharp things away from real people. It only learns that somebody is there and where in the picture, not who. A small program inside the game works out how far away the things on your table are, so that your mug can stand in front of the ward. Each picture is written over the last one in a temporary file, which is deleted when you put the ward away or step out. No picture is ever kept, and none leaves your device.
 
 ## Reminders
 

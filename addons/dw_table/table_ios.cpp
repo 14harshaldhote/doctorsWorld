@@ -57,6 +57,12 @@
 #endif
 
 #include <string>
+#include <vector>
+
+// In the exported project both files are one (export_plugin.gd).
+#ifndef DW_THINGS
+#include "things.cpp"
+#endif
 
 namespace dw_table {
 
@@ -85,7 +91,9 @@ struct Header {
 	uint32_t near_width; // 220: the outline of real people, 0 when there is none
 	uint32_t near_height; // 224
 	uint32_t near_room; // 228: the bytes kept for it behind each picture
-	float spare[4]; // 232
+	uint32_t front; // 232: goes up with every new look at what stands in front
+	uint32_t front_after; // 236: how many pictures come before it in the file
+	float spare[2]; // 240
 	float brightness; // 248: about 1000 in an ordinary room
 	float warmth; // 252: the light's colour temperature
 };
@@ -144,6 +152,25 @@ static const float NEAREST = 0.15f; // metres
 static const float FURTHEST = 12.0f;
 static const unsigned long WITH_OUTLINES = 3UL; // ARFrameSemanticPersonSegmentationWithDepth
 
+// Behind both pictures: the things in the room, a mug or a chair, that can
+// stand in front of the ward (1.44.0). A small network says a few times a
+// second what is how near (assets for it: addons/dw_table/depth), things.cpp
+// what that makes a thing. They come with where the phone was then. Two bytes
+// a point, as for people.
+struct Front {
+	uint32_t number; // 0
+	uint32_t width; // 4
+	uint32_t height; // 8
+	uint32_t points; // 12: how many of its points are part of a thing
+	float lens[4]; // 16: that picture's focal lengths and middle, in its points
+	float view[16]; // 32: from the room to the phone
+};
+static_assert(sizeof(Front) == 96, "the game reads this many bytes");
+static const int THINGS_WIDTH = 518;
+static const int THINGS_HEIGHT = 392;
+static const size_t MARKS = (size_t)THINGS_WIDTH * THINGS_HEIGHT * 2;
+static const size_t FRONT_ROOM = sizeof(Front) + MARKS;
+
 static const uint32_t MAGIC = 0x31545744;
 
 static std::string last_order;
@@ -173,6 +200,18 @@ static bool finding_people = false;
 static double next_find = 0.0;
 static unsigned int finds = 0;
 static uint32_t round_of_finding = 0;
+
+// The network, and when it looks. All of it on a thread of its own, on the
+// part of the chip that is made for this: the game never waits for it.
+static dispatch_queue_t thinker = nullptr;
+static id brain = nullptr;
+static bool thinking = false;
+static int brain_state = 0; // 0 asleep, 1 awake, -1 this phone can't
+static double next_thought = 0.0;
+static double last_thought = 0.0;
+static uint32_t fronts = 0;
+static simd_float4x4 thought_from = matrix_identity_float4x4;
+static dw_things::Reading reading = { 0.0f, 0.0f, 0.0f };
 
 static dispatch_source_t slow_timer = nullptr;
 static dispatch_source_t fast_timer = nullptr;
@@ -786,6 +825,274 @@ static void find_people(CVPixelBufferRef picture, long way, CGAffineTransform cr
 	});
 }
 
+// --- What stands in front --------------------------------------------------------
+
+static id text(const char *words) {
+	return ((id(*)(id, SEL, const char *))objc_msgSend)(class_named("NSString"), selector("stringWithUTF8String:"), words);
+}
+
+// Loads the network, once: it is in the app, and needs iOS 17. An older phone
+// system plays on without it.
+static id load_brain() {
+	id kind = class_named("MLModel");
+	if (kind == nullptr) {
+		dlopen("/System/Library/Frameworks/CoreML.framework/CoreML", RTLD_LAZY);
+		kind = class_named("MLModel");
+	}
+	const char *elsewhere = getenv("DW_TABLE_BRAIN"); // The Mac's test.
+	id where = elsewhere != nullptr
+			? ((id(*)(id, SEL, id))objc_msgSend)(class_named("NSURL"), selector("fileURLWithPath:"), text(elsewhere))
+			: ((id(*)(id, SEL, id, id))objc_msgSend)(message(class_named("NSBundle"), "mainBundle"), selector("URLForResource:withExtension:"),
+					  text("DepthThings"), text("mlmodelc"));
+	if (kind == nullptr || where == nullptr) {
+		return nullptr;
+	}
+	id settings = message(message(class_named("MLModelConfiguration"), "alloc"), "init");
+	// The processor and the neural engine: the graphics chip has the game.
+	((void (*)(id, SEL, long))objc_msgSend)(settings, selector("setComputeUnits:"), 3L);
+	id loaded = ((id(*)(id, SEL, id, id, id *))objc_msgSend)(kind, selector("modelWithContentsOfURL:configuration:error:"), where, settings, nullptr);
+	message(settings, "release");
+	return loaded == nullptr ? nullptr : message(loaded, "retain");
+}
+
+// How near everything in a small picture is, or nothing when it won't say.
+static bool ask_brain(CVPixelBufferRef small, std::vector<float> *near) {
+	id value = ((id(*)(id, SEL, CVPixelBufferRef))objc_msgSend)(class_named("MLFeatureValue"), selector("featureValueWithPixelBuffer:"), small);
+	if (value == nullptr) {
+		return false;
+	}
+	id words = ((id(*)(id, SEL, id, id))objc_msgSend)(class_named("NSDictionary"), selector("dictionaryWithObject:forKey:"), value, text("image"));
+	id given = ((id(*)(id, SEL, id, id *))objc_msgSend)(message(class_named("MLDictionaryFeatureProvider"), "alloc"),
+			selector("initWithDictionary:error:"), words, nullptr);
+	if (given == nullptr) {
+		return false;
+	}
+	id answer = ((id(*)(id, SEL, id, id *))objc_msgSend)(brain, selector("predictionFromFeatures:error:"), given, nullptr);
+	message(given, "release");
+	id depth = answer == nullptr ? nullptr : ((id(*)(id, SEL, id))objc_msgSend)(answer, selector("featureValueForName:"), text("depth"));
+	CVPixelBufferRef picture = depth == nullptr ? nullptr : ((CVPixelBufferRef(*)(id, SEL))objc_msgSend)(depth, selector("imageBufferValue"));
+	if (picture == nullptr || CVPixelBufferGetWidth(picture) != (size_t)THINGS_WIDTH || CVPixelBufferGetHeight(picture) != (size_t)THINGS_HEIGHT ||
+			CVPixelBufferGetPixelFormatType(picture) != kCVPixelFormatType_OneComponent16Half ||
+			CVPixelBufferLockBaseAddress(picture, kCVPixelBufferLock_ReadOnly) != kCVReturnSuccess) {
+		return false;
+	}
+	const uint8_t *from = (const uint8_t *)CVPixelBufferGetBaseAddress(picture);
+	size_t row = CVPixelBufferGetBytesPerRow(picture);
+	near->resize((size_t)THINGS_WIDTH * THINGS_HEIGHT);
+	for (int y = 0; y < THINGS_HEIGHT; y++) {
+		const uint16_t *line = (const uint16_t *)(from + (size_t)y * row);
+		for (int x = 0; x < THINGS_WIDTH; x++) {
+			(*near)[(size_t)y * THINGS_WIDTH + x] = dw_things::from_half(line[x]);
+		}
+	}
+	CVPixelBufferUnlockBaseAddress(picture, kCVPixelBufferLock_ReadOnly);
+	return true;
+}
+
+// One look at the room: what it needs, and what came out.
+struct Thought {
+	float view[16];
+	float lens[4];
+	std::vector<float> points;
+	std::vector<float> corners;
+	std::vector<int> how_many;
+	std::vector<int> upright;
+	float spot[3];
+	std::vector<uint8_t> who;
+	int who_width;
+	int who_height;
+	std::vector<uint8_t> marks;
+	int found;
+};
+
+static void think(CVPixelBufferRef picture, bool turned, Thought *thought) {
+	std::vector<float> near;
+	CVPixelBufferRef small = nullptr;
+	id nothing = message(class_named("NSDictionary"), "dictionary");
+	id how = ((id(*)(id, SEL, id, id))objc_msgSend)(class_named("NSDictionary"), selector("dictionaryWithObject:forKey:"), nothing,
+			(id)kCVPixelBufferIOSurfacePropertiesKey);
+	bool good = CVPixelBufferCreate(nullptr, (size_t)THINGS_WIDTH, (size_t)THINGS_HEIGHT, kCVPixelFormatType_32BGRA, (CFDictionaryRef)how, &small) ==
+			kCVReturnSuccess;
+	if (good && CVPixelBufferLockBaseAddress(small, 0) == kCVReturnSuccess) {
+		good = CVPixelBufferLockBaseAddress(picture, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess;
+		if (good) {
+			dw_things::shrink_picture((const uint8_t *)CVPixelBufferGetBaseAddressOfPlane(picture, 0), CVPixelBufferGetBytesPerRowOfPlane(picture, 0),
+					(const uint8_t *)CVPixelBufferGetBaseAddressOfPlane(picture, 1), CVPixelBufferGetBytesPerRowOfPlane(picture, 1),
+					(int)CVPixelBufferGetWidthOfPlane(picture, 0), (int)CVPixelBufferGetHeightOfPlane(picture, 0), turned, THINGS_WIDTH, THINGS_HEIGHT,
+					(uint8_t *)CVPixelBufferGetBaseAddress(small), CVPixelBufferGetBytesPerRow(small));
+			CVPixelBufferUnlockBaseAddress(picture, kCVPixelBufferLock_ReadOnly);
+		}
+		CVPixelBufferUnlockBaseAddress(small, 0);
+	}
+	CVPixelBufferRelease(picture); // The camera only has a few.
+	good = good && ask_brain(small, &near);
+	if (small != nullptr) {
+		CVPixelBufferRelease(small);
+	}
+	thought->marks.resize(MARKS);
+	thought->found = -1;
+	if (!good) {
+		return;
+	}
+	dw_things::Ask ask;
+	memset(&ask, 0, sizeof(ask));
+	ask.near = near.data();
+	ask.width = THINGS_WIDTH;
+	ask.height = THINGS_HEIGHT;
+	memcpy(ask.view, thought->view, sizeof(ask.view));
+	memcpy(ask.lens, thought->lens, sizeof(ask.lens));
+	ask.point = (const float(*)[3])thought->points.data();
+	ask.points = (int)(thought->points.size() / 3);
+	ask.corner = (const float(*)[3])thought->corners.data();
+	ask.corners = thought->how_many.data();
+	ask.upright = thought->upright.data();
+	ask.flats = (int)thought->how_many.size();
+	memcpy(ask.spot, thought->spot, sizeof(ask.spot));
+	ask.somebody = thought->who.empty() ? nullptr : thought->who.data();
+	ask.who_width = thought->who_width;
+	ask.who_height = thought->who_height;
+	thought->found = dw_things::find_things(ask, &reading, thought->marks.data());
+}
+
+// Loads the network ahead of time: the first time a phone sees it, that
+// takes it a few seconds.
+static void wake_brain() {
+	if (brain_state != 0 || thinking) {
+		return;
+	}
+	if (thinker == nullptr) {
+		thinker = dispatch_queue_create("dw_table.thinker", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INITIATED, 0));
+	}
+	thinking = true;
+	dispatch_async(thinker, ^{
+		id pool = message(message(class_named("NSAutoreleasePool"), "alloc"), "init");
+		brain = load_brain();
+		int now = brain == nullptr ? -1 : 1;
+		message(pool, "drain");
+		dispatch_async(dispatch_get_main_queue(), ^{
+			brain_state = now;
+			thinking = false;
+		});
+	});
+}
+
+static void rest_brain() {
+	if (brain_state != 1) {
+		return;
+	}
+	brain_state = 0;
+	dispatch_async(thinker, ^{
+		message(brain, "release");
+		brain = nullptr;
+		reading = { 0.0f, 0.0f, 0.0f };
+	});
+}
+
+// How long until the next look: often while the phone is moved about, now and
+// then while it is held still, seldom when it is hot.
+static double pause_after(double took, simd_float4x4 view) {
+	float turned = 0.0f;
+	for (int axis = 0; axis < 3; axis++) {
+		turned = fmaxf(turned, simd_distance(view.columns[axis], thought_from.columns[axis]));
+	}
+	bool moved = turned > 0.02f || simd_distance(view.columns[3], thought_from.columns[3]) > 0.01f;
+	double least = moved ? 0.1 : 0.3;
+	least = easy || room.heat >= 2 ? fmax(least, 0.35) : least;
+	return fmax(least, took * (easy ? 4.0 : 2.0));
+}
+
+// Looks for things in front of the ward, once it stands somewhere.
+static void find_fronts(id frame, id camera, CVPixelBufferRef picture, CVPixelBufferRef who, long way, simd_float4x4 view, simd_float3 spot) {
+	wake_brain(); // It may have been sent to sleep while it was thinking.
+	if (thinking || brain_state != 1 || room.heat >= 3 || (way != 3 && way != 4) || !responds(camera, "intrinsics")) {
+		return;
+	}
+	double now = seconds();
+	if (now < last_thought + pause_after(next_thought, view)) {
+		return;
+	}
+	Thought *thought = new Thought;
+	memcpy(thought->view, &view, sizeof(thought->view));
+	simd_float3x3 lens = ((simd_float3x3(*)(id, SEL))BIG_ANSWER)(camera, selector("intrinsics"));
+	float across = (float)THINGS_WIDTH / (float)CVPixelBufferGetWidth(picture);
+	float down = (float)THINGS_HEIGHT / (float)CVPixelBufferGetHeight(picture);
+	thought->lens[0] = lens.columns[0].x * across;
+	thought->lens[1] = lens.columns[1].y * down;
+	thought->lens[2] = way == 4 ? (float)THINGS_WIDTH - lens.columns[2].x * across : lens.columns[2].x * across;
+	thought->lens[3] = way == 4 ? (float)THINGS_HEIGHT - lens.columns[2].y * down : lens.columns[2].y * down;
+	id cloud = message(frame, "rawFeaturePoints");
+	long loose = cloud == nullptr ? 0 : message_long(cloud, "count");
+	if (loose > 0) {
+		const simd_float3 *point = ((const simd_float3 *(*)(id, SEL))objc_msgSend)(cloud, selector("points"));
+		long some = loose < POINTS ? loose : POINTS;
+		for (long index = 0; index < some; index++) {
+			simd_float3 one = point[index * loose / some];
+			thought->points.insert(thought->points.end(), { one.x, one.y, one.z });
+		}
+	}
+	for (uint32_t index = 0; index < room.flats; index++) {
+		const Flat &flat = room.flat[index];
+		thought->how_many.push_back((int)flat.count);
+		thought->upright.push_back(flat.kind == 2 ? 1 : 0);
+		thought->corners.insert(thought->corners.end(), &flat.edge[0][0], &flat.edge[0][0] + flat.count * 3);
+	}
+	thought->spot[0] = spot.x;
+	thought->spot[1] = spot.y;
+	thought->spot[2] = spot.z;
+	thought->who_width = 0;
+	thought->who_height = 0;
+	if (who != nullptr && CVPixelBufferGetPixelFormatType(who) == kCVPixelFormatType_OneComponent8 &&
+			CVPixelBufferLockBaseAddress(who, kCVPixelBufferLock_ReadOnly) == kCVReturnSuccess) {
+		size_t width = CVPixelBufferGetWidth(who);
+		size_t height = CVPixelBufferGetHeight(who);
+		const uint8_t *from = (const uint8_t *)CVPixelBufferGetBaseAddress(who);
+		if (fits(who)) {
+			thought->who_width = (int)width;
+			thought->who_height = (int)height;
+			thought->who.resize(width * height);
+			for (size_t y = 0; y < height; y++) {
+				for (size_t x = 0; x < width; x++) {
+					size_t to = way == 4 ? (height - 1 - y) * width + width - 1 - x : y * width + x;
+					thought->who[to] = from[y * CVPixelBufferGetBytesPerRow(who) + x];
+				}
+			}
+		}
+		CVPixelBufferUnlockBaseAddress(who, kCVPixelBufferLock_ReadOnly);
+	}
+	thinking = true;
+	thought_from = view;
+	uint32_t round = round_of_finding;
+	bool turned = way == 4;
+	CVPixelBufferRetain(picture);
+	dispatch_async(thinker, ^{
+		id pool = message(message(class_named("NSAutoreleasePool"), "alloc"), "init");
+		double from = seconds();
+		think(picture, turned, thought);
+		message(pool, "drain");
+		double took = seconds() - from;
+		dispatch_async(dispatch_get_main_queue(), ^{
+			// Nothing can be said about this picture: the last answer grows old
+			// by itself (RealThings).
+			size_t place = shared_size - FRONT_ROOM;
+			if (thought->found >= 0 && shared != nullptr && session != nullptr && round == round_of_finding) {
+				Front front;
+				front.number = ++fronts;
+				front.width = (uint32_t)THINGS_WIDTH;
+				front.height = (uint32_t)THINGS_HEIGHT;
+				front.points = (uint32_t)thought->found;
+				memcpy(front.lens, thought->lens, sizeof(front.lens));
+				memcpy(front.view, thought->view, sizeof(front.view));
+				memcpy(shared + place, &front, sizeof(front));
+				memcpy(shared + place + sizeof(front), thought->marks.data(), MARKS);
+			}
+			delete thought;
+			thinking = false;
+			last_thought = seconds();
+			next_thought = took;
+		});
+	});
+}
+
 // Copies the picture on a thread of its own, and then tells the game, with
 // where the phone was when it was taken.
 static void copy_picture(CVPixelBufferRef picture, CVPixelBufferRef who, CVPixelBufferRef how_far, Header header) {
@@ -869,8 +1176,10 @@ static void hand_over(id frame) {
 	size_t bright = (size_t)header.bright_width * header.bright_height;
 	size_t colour = (size_t)header.colour_width * header.colour_height * 2;
 	header.near_room = (uint32_t)NEAR_ROOM;
-	if (open_file(BEFORE_PICTURE + (bright + colour + NEAR_ROOM) * 2)) {
+	if (open_file(BEFORE_PICTURE + (bright + colour + NEAR_ROOM) * 2 + FRONT_ROOM)) {
 		header.slot = 1 - slot;
+		header.front = fronts;
+		header.front_after = 2;
 		long way = orientation();
 		CGSize screen = CGSizeMake(screen_width, screen_height);
 		header.tracking = (uint32_t)message_long(camera, "trackingState");
@@ -920,6 +1229,10 @@ static void hand_over(id frame) {
 		if (outlining && responds(frame, "segmentationBuffer") && responds(frame, "estimatedDepthData")) {
 			who = ((CVPixelBufferRef(*)(id, SEL))objc_msgSend)(frame, selector("segmentationBuffer"));
 			how_far = ((CVPixelBufferRef(*)(id, SEL))objc_msgSend)(frame, selector("estimatedDepthData"));
+		}
+		if (!finding && (header.known & 1) != 0 && header.tracking == 2) {
+			simd_float3 stands = simd_make_float3(spot.columns[3].x, height_known ? height : spot.columns[3].y, spot.columns[3].z);
+			find_fronts(frame, camera, picture, who, way, view, stands);
 		}
 		copy_picture(picture, who, how_far, header);
 	}
@@ -1030,6 +1343,7 @@ static void begin() {
 	choose_picture_kind();
 	run(true);
 	start_looking();
+	wake_brain();
 }
 
 static void stop_looking() {
@@ -1047,6 +1361,7 @@ static void end() {
 		message(session, "pause");
 		message(session, "release");
 		session = nullptr;
+		rest_brain();
 	}
 	close_file();
 }

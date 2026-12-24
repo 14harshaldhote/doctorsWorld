@@ -2295,6 +2295,34 @@ What the camera scenes had left of a sticker:
 Look at people with a row of outfits standing and sitting, from the front, the
 side and behind: most faults only show from one of the three.
 
+## Real things in front (1.44.0)
+
+A mug on the desk hides the part of Ward 4 that stands behind it, and a chair
+does the same in the theatre and at a bed. No LiDAR scanner is needed.
+
+- **How near everything is**: `addons/dw_table/depth` holds a small free network
+  (19 MB, Depth Anything V2 Small, Apache 2.0; see `NOTICE.md` there). It looks
+  at the camera's picture up to ten times a second while the phone moves, three
+  times while it is still, less on a hot phone, on the part of the chip made for
+  this and on a thread of its own (`think()` in `table_ios.cpp`). It needs
+  iOS 17. On an older system everything is as it was.
+- **What that is in metres**: the network's numbers have no unit. `things.cpp`
+  finds the line that turns them into metres from the points and flat things
+  ARKit has measured, throws out the ones that don't fit, and gives no answer
+  when too few agree. Whatever is then a tenth nearer than the desk or the floor
+  under the scene is a thing. Walls, people (they have `InFront`) and
+  whatever fills half the picture never count.
+- **On the screen**: `TableLink.fronts` brings the marks and where the phone was
+  when it looked. `RealThings` stands a sheet at that distance in the room, with
+  the newest picture on it, so nothing lags behind when the phone moves. Things
+  behind the middle of the scene are left out, things that come and go do so
+  softly, and over what the player has to touch (`InsideView.to_touch`) they
+  turn to glass.
+- **Checks**: `tests/ios/things_test.cpp` has the sums and runs on any computer.
+  `table_bridge_test.mm` shows GitHub's Mac a photo of a cup and lets the real
+  network find it. `FakeTableLink.finds_things` pretends all of it in the game's
+  own tests.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

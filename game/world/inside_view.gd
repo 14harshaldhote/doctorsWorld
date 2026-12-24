@@ -279,6 +279,9 @@ var ground: WalkArea
 ## How far the doctor's eyes are below where they stand: sitting down, in the
 ## drawn one (metres).
 var sunk := 0.0
+## What the player has to touch just now, on the screen: nothing real that
+## stands on their desk may hide it (RealThings).
+var to_touch: Array[Rect2] = []
 ## 0 standing, 1 walking: how much the view and the hands bob.
 var walking := 0.0
 var steps := 0.0
@@ -1413,7 +1416,8 @@ func _tick_camera(delta: float) -> void:
 	people.watch(link, delta, anchor.y if placed else -INF)
 	# Those the phone has an outline of are in the scene itself. For the
 	# others, cats and dogs too, a round window where they are has to do.
-	_behind.among(link, placed and blend >= 1.0 and _through < 1.0, link.bigger)
+	_behind.among(link, placed and blend >= 1.0 and _through < 1.0, link.bigger * smaller(), RealThings.until(link, anchor), delta,
+		RealThings.shares(to_touch, get_viewport().get_visible_rect().size))
 	_behind.see_through(link, _through, people.shown(link, link.near == null) if placed and not small else ([] as Array[Rect2]))
 	if _pace.tick(delta, link):
 		_start_camera()
