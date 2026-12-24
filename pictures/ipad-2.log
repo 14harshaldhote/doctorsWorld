@@ -34,11 +34,6 @@ saved shots/ipad-126-board-report.png
 saved shots/ipad-127-the-simulator.png
 saved shots/ipad-128-complaints-desk.png
 saved shots/ipad-129-day-50-tomorrow.png
-ERROR: The ward never reached 130-the-rains-arrive
-   at: push_error (core/variant/variant_utility.cpp:1023)
-   GDScript backtrace (most recent call first):
-       [0] <anonymous lambda> (res://tools/screenshots.gd:1652)
-       [1] _shot (res://tools/screenshots.gd:1859)
 saved shots/ipad-130-the-rains-arrive.png
 saved shots/ipad-131-festival-crash.png
 saved shots/ipad-132-outbreak-rota.png
