@@ -46,6 +46,11 @@ saved shots/iphone-21-stitch.png
 saved shots/iphone-22-result.png
 saved shots/iphone-23-ward.png
 saved shots/iphone-24-consent.png
+ERROR: The theatre day never reached 25-team
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tools/screenshots.gd:1709)
+       [1] _shot (res://tools/screenshots.gd:1859)
 saved shots/iphone-25-team.png
 saved shots/iphone-26-timeout.png
 saved shots/iphone-27-incision.png
@@ -54,6 +59,11 @@ saved shots/iphone-29-complication.png
 saved shots/iphone-30-count.png
 saved shots/iphone-31-closing.png
 saved shots/iphone-32-op-result.png
+ERROR: The theatre day never reached 33-after
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tools/screenshots.gd:1709)
+       [1] _shot (res://tools/screenshots.gd:1859)
 saved shots/iphone-33-after.png
 saved shots/iphone-34-ward.png
 saved shots/iphone-35-round.png
@@ -68,6 +78,11 @@ saved shots/iphone-43-xray.png
 saved shots/iphone-44-xray-side.png
 saved shots/iphone-45-night.png
 saved shots/iphone-46-trauma.png
+ERROR: The ward never reached 47-pooja
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] <anonymous lambda> (res://tools/screenshots.gd:1652)
+       [1] _shot (res://tools/screenshots.gd:1859)
 saved shots/iphone-47-pooja.png
 saved shots/iphone-48-family.png
 saved shots/iphone-49-rao.png
