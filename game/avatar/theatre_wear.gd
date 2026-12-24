@@ -9,6 +9,7 @@ const BAND := Color("#5F8CC0")
 const MASK := Color("#A9D3E8")
 const FOLD := Color("#86B7D3")
 const LOOP := Color("#E8F4F8")
+const LONG_HAIR := ["Curly", "Afro", "Long", "Ponytail", "Bun", "Braid", "Bob"]
 ## Down the mask, from its wire to its hem: how far, and how far each line
 ## stands off the face. Every fold is a step out and a step back in.
 const LINES := [[0.0, 0.0], [0.14, 0.002], [0.3, 0.006], [0.34, 0.001], [0.5, 0.007], [0.54, 0.001], [0.7, 0.006],
@@ -16,14 +17,22 @@ const LINES := [[0.0, 0.0], [0.14, 0.002], [0.3, 0.006], [0.34, 0.001], [0.5, 0.
 const ACROSS := [-1.0, -0.78, -0.5, -0.25, 0.0, 0.25, 0.5, 0.78, 1.0]
 
 
-## The cap: fuller at the back, with the band that holds it.
-static func cap() -> Node3D:
-	var made := LowPoly.sphere(0.215, CAP, 12, 6, true, "TheatreCap")
-	LowPoly.put(made, LowPoly.cylinder(0.2145, 0.2165, 0.05, 12, BAND, "Band"), Vector3(0, 0.024, 0))
+## The cap on this head: round what is worn already (a headscarf, a turban),
+## fuller at the back for long hair, with the band that holds it.
+static func cap(rig: AvatarRig) -> Node3D:
+	var style: String = AvatarConfig.HAIR_STYLES[rig.config.hair_style]
+	var shape: Vector3 = AvatarRig.FACE_SCALES[rig.config.face]
+	var full := 0.034 if style in LONG_HAIR else 0.008
+	var over: float = {"Headscarf": 0.021, "Turban": 0.06}.get(style, 0.0)
+	var made := Node3D.new()
+	made.name = "TheatreCap"
+	made.add_child(AvatarRig.layer(HeadShell.cap(rig.config.face, shape, full, over, false), CAP, "Cloth"))
+	made.add_child(AvatarRig.layer(HeadShell.cap(rig.config.face, shape, full, over, true), BAND, "Band"))
 	# The knot at the back, with its two ends.
-	LowPoly.put(made, LowPoly.box(Vector3(0.04, 0.03, 0.03), BAND), Vector3(0, 0.02, -0.22))
+	var knot := HeadShell.on(shape, 180.0, 113.0, over + 0.026)
+	LowPoly.put(made, LowPoly.box(Vector3(0.04, 0.03, 0.03), BAND), knot)
 	for side: int in [-1, 1]:
-		LowPoly.put(made, LowPoly.box(Vector3(0.018, 0.085, 0.008), BAND), Vector3(0.018 * side, -0.03, -0.222), Vector3(0.15, 0, 0.28 * side))
+		LowPoly.put(made, LowPoly.box(Vector3(0.018, 0.085, 0.008), BAND), knot + Vector3(0.018 * side, -0.05, -0.002), Vector3(0.15, 0, 0.28 * side))
 	return made
 
 
@@ -73,6 +82,7 @@ static func _point(rig: AvatarRig, across: float, down: float, wide: float, off:
 	# straight down from there: cloth doesn't follow the lips.
 	var face := rig._face_depth(x, maxf(y, 0.05)) + 0.026
 	face = maxf(face, rig._beard_front(y) + 0.016 - out * 0.05)
+	face += _off_the_skin(rig, x, maxf(y, 0.02))
 	if rig.config.facial_hair >= 2:
 		# A moustache under it.
 		face = maxf(face, rig._face_depth(0.0, 0.097) + 0.034 - maxf(0.0, absf(x) - 0.045) * 1.2 - absf(y - 0.097) * 0.5)
@@ -81,6 +91,16 @@ static func _point(rig: AvatarRig, across: float, down: float, wide: float, off:
 	var tent := tip - absf(x) * 0.95 - (maxf(0.0, y - 0.112) * 1.9 + maxf(0.0, 0.1 - y) * 0.3)
 	var z := maxf(face, tent) - maxf(0.0, 0.03 - y) * 0.9
 	return Vector3(x, y, z + off * (1.0 - out * 0.6))
+
+
+## How much further forward it has to hang at the sides, over a beard and the
+## corners of a firm jaw.
+static func _off_the_skin(rig: AvatarRig, x: float, y: float) -> float:
+	var shape: Vector3 = AvatarRig.FACE_SCALES[rig.config.face]
+	var at := Vector3(x, y, rig._face_depth(x, y)) - AvatarRig.HEAD_CENTRE
+	var size: Vector2 = rig.beard_size()
+	var off := HeadShell.stands_off(shape, at, size.x, size.y, rig.firm_jaw())
+	return off / maxf(0.4, (at / shape).normalized().z) * smoothstep(0.012, 0.05, absf(x))
 
 
 static func _loop(parent: Node3D, from: Vector3, to: Vector3) -> void:

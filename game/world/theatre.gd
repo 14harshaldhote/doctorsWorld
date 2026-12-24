@@ -383,7 +383,7 @@ static func dress_for_theatre(rig: AvatarRig, gowned: bool = true) -> void:
 	var head := rig.joint("Head")
 	if head == null or head.has_node("TheatreCap"):
 		return
-	LowPoly.put(head, TheatreWear.cap(), Vector3(0, 0.2, 0.0), Vector3(-0.15, 0, 0), Vector3(1.0, 0.72, 1.06))
+	LowPoly.put(head, TheatreWear.cap(rig), AvatarRig.HEAD_CENTRE)
 	_tuck_hair(rig, true)
 	head.add_child(TheatreWear.mask(rig))
 

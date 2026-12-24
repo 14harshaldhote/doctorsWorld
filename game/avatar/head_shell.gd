@@ -22,6 +22,7 @@ const SHORT_LINE := [[0, 47], [20, 48], [44, 55], [68, 90], [90, 80], [115, 103]
 const PULLED_LINE := [[0, 42], [20, 43], [44, 51], [68, 74], [90, 79], [115, 100], [148, 117], [180, 119]]
 const LONG_LINE := [[0, 44], [20, 47], [44, 58], [68, 90]]
 const FRINGE_LINE := [[0, 60], [20, 60], [44, 62], [68, 90]]
+const CAP_LINE := [[0, 48], [20, 50], [44, 58], [68, 72], [90, 81], [115, 98], [148, 113], [180, 116]]
 const TURBAN_LINE := [[0, 46], [20, 55], [44, 66], [68, 77], [90, 83], [115, 92], [148, 101], [180, 104]]
 const BEARD_TOP := [[0, 129], [14, 124], [32, 112], [54, 106], [76, 92], [98, 86]]
 const BEARD_END := [[0, 160], [14, 160], [32, 157], [54, 145], [76, 123], [98, 103]]
@@ -117,6 +118,23 @@ static func fall(face: int, shape: Vector3, at: Vector3) -> Mesh:
 	return _made[key]
 
 
+## A theatre cap: gathered cloth, fuller at the back when there is hair to
+## hold (full), and over whatever is worn already (over, in metres). The band
+## at its edge is a mesh of its own.
+static func cap(face: int, shape: Vector3, full: float, over: float, band: bool) -> Mesh:
+	var key := "cap|%d|%.3f|%.3f|%s" % [face, full, over, band]
+	if not _made.has(key):
+		var outer := func(turn: float, part: float) -> Vector3:
+			var end := line(CAP_LINE, turn) if over < 0.05 else line(TURBAN_LINE, turn) + 5.0
+			if band:
+				return on(shape, turn, lerpf(end - 6.0, end + 3.0, part), over + 0.02)
+			var behind := smoothstep(60.0, 170.0, absf(turn))
+			var puff := sin(PI * pow(part, 1.5)) * (0.016 + full * behind)
+			return on(shape, turn, end * part, over + 0.021 + puff + 0.004 * _tuft(turn) * part)
+		_made[key] = grid(ROUND, 1, true, outer, 0.02 + over) if band else grid(ROUND, 4, true, outer, 0.0)
+	return _made[key]
+
+
 ## A beard: how thick at the cheeks, and at the chin. Reach is how far round
 ## it goes: all the way to the ears, or a goatee.
 static func beard(face: int, shape: Vector3, cheek: float, chin: float, firm: bool, reach: float = 180.0) -> Mesh:
@@ -148,10 +166,27 @@ static func beard_front(shape: Vector3, cheek: float, chin: float, height: float
 
 
 static func _bearded(shape: Vector3, turn: float, part: float, cheek: float, chin: float, firm: bool) -> Vector3:
-	var middle := exp(-pow(turn / 34.0, 2.0))
-	var thick := lerpf(cheek, chin, middle * sin(PI * clampf(part * 0.8 + 0.1, 0.0, 1.0)))
 	var down := lerpf(line(BEARD_TOP, turn), line(BEARD_END, turn), part)
-	return on(shape, turn, down, thick + (_corner(turn, down) if firm else 0.0))
+	return on(shape, turn, down, _beard_thick(turn, part, cheek, chin) + (_corner(turn, down) if firm else 0.0))
+
+
+static func _beard_thick(turn: float, part: float, cheek: float, chin: float) -> float:
+	var middle := exp(-pow(turn / 34.0, 2.0))
+	return lerpf(cheek, chin, middle * sin(PI * clampf(part * 0.8 + 0.1, 0.0, 1.0)))
+
+
+## How far beard and jaw stand off the head at a place on it (from its
+## middle), so that a mask can lie over them. cheek 0 is no beard.
+static func stands_off(shape: Vector3, at: Vector3, cheek: float, chin: float, firm: bool) -> float:
+	var way := (at / shape).normalized()
+	var turn := rad_to_deg(atan2(way.x, way.z))
+	var down := rad_to_deg(acos(clampf(way.y, -1.0, 1.0)))
+	var off := _corner(turn, down) if firm else 0.0
+	if cheek > 0.0 and absf(turn) <= 98.0:
+		# A little over its edge too: the mask is made of flat pieces.
+		var part := inverse_lerp(line(BEARD_TOP, turn), line(BEARD_END, turn), down)
+		off += _beard_thick(turn, clampf(part, 0.0, 1.0), cheek, chin) * smoothstep(-0.45, -0.1, part) * smoothstep(1.4, 1.1, part)
+	return off
 
 
 ## The firmer jaw of square and wide faces, in skin: it stands out from the

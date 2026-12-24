@@ -25,6 +25,7 @@ const HEAD_RADIUS := 0.17
 const HEAD_CENTRE := Vector3(0.0, 0.16, 0.01)
 const HAIR_TIE := Color("#8C3A46")
 ## Beards: how thick at the cheeks, and at the chin.
+const STUBBLE := Vector2(0.005, 0.006)
 const SHORT_BEARD := Vector2(0.011, 0.016)
 const FULL_BEARD := Vector2(0.017, 0.05)
 
@@ -630,9 +631,9 @@ func _build_head(head: Node3D) -> void:
 	var shape: Vector3 = FACE_SCALES[config.face]
 	var skull := LowPoly.painted_sphere(HEAD_RADIUS, 8, 6, _skull_paint, "Skull")
 	LowPoly.put(head, skull, HEAD_CENTRE, Vector3.ZERO, shape)
-	if config.face == 2 or config.face == 5:
+	if firm_jaw():
 		# Square and wide faces get a firmer jaw.
-		LowPoly.put(head, _shell(HeadShell.jaw(config.face, shape), skin, "Jaw"), HEAD_CENTRE)
+		LowPoly.put(head, layer(HeadShell.jaw(config.face, shape), skin, "Jaw"), HEAD_CENTRE)
 	for side: int in [-1, 1]:
 		LowPoly.put(head, LowPoly.sphere(0.036, skin.darkened(0.06), 6, 2), Vector3((HEAD_RADIUS * shape.x + 0.003) * side, 0.143, 0.005),
 			Vector3(0.12, 0.35 * side, -0.1 * side), Vector3(0.42, 1.08, 0.76))
@@ -738,12 +739,12 @@ func _build_hair(head: Node3D) -> void:
 		colour = colour.lerp(config.skin_colour(), 0.3)
 	var cut := HeadShell.hair(style, config.face, shape)
 	if cut != null:
-		LowPoly.put(hair, _shell(cut, colour, "Cut"), centre)
+		LowPoly.put(hair, layer(cut, colour, "Cut"), centre)
 	match style:
 		"Long":
 			var at := Vector3(0, 0.04, -0.12)
 			var sheet := _add_joint(hair, "HairSwing", centre + at)
-			sheet.add_child(_shell(HeadShell.fall(config.face, shape, at), colour, "Fall"))
+			sheet.add_child(layer(HeadShell.fall(config.face, shape, at), colour, "Fall"))
 		"Ponytail":
 			var tail := _add_joint(hair, "HairSwing", centre + Vector3(0, 0.075, -0.165 * shape.z))
 			tail.add_child(LowPoly.rope([[Vector3(0, -0.004, 0.012), 0.03], [Vector3(0, 0.004, -0.022), 0.03]], 5, HAIR_TIE, "Tie"))
@@ -770,8 +771,8 @@ func _build_hair(head: Node3D) -> void:
 				Vector3(1.0, 1.0, 0.8))
 
 
-## A layer over the head (HeadShell) in a colour.
-static func _shell(mesh: Mesh, colour: Color, part_name: String) -> MeshInstance3D:
+## A layer over the head (HeadShell) in one colour.
+static func layer(mesh: Mesh, colour: Color, part_name: String) -> MeshInstance3D:
 	var made := MeshInstance3D.new()
 	made.mesh = mesh
 	made.material_override = LowPoly.material(colour)
@@ -792,12 +793,22 @@ static func _plait(from: Vector3, to: Vector3, thick: float, thin: float, turns:
 	return LowPoly.rope(way, 5, colour, "Plait")
 
 
+## The beard this face wears: how thick at the cheeks, and at the chin.
+func beard_size() -> Vector2:
+	return {1: STUBBLE, 4: SHORT_BEARD, 5: FULL_BEARD}.get(config.facial_hair, Vector2.ZERO)
+
+
+## Square and wide faces have a firmer jaw (HeadShell.jaw).
+func firm_jaw() -> bool:
+	return config.face == 2 or config.face == 5
+
+
 ## How far forward a beard reaches at a height on the face's centre line, so
 ## a mask can hang over it. -1 when there is no beard there.
 func _beard_front(y: float) -> float:
+	var size := beard_size()
 	if config.facial_hair < 4:
 		return -1.0
-	var size := SHORT_BEARD if config.facial_hair == 4 else FULL_BEARD
 	var front := HeadShell.beard_front(FACE_SCALES[config.face], size.x, size.y, y - HEAD_CENTRE.y)
 	return front + HEAD_CENTRE.z if front > 0.0 else -1.0
 
@@ -811,18 +822,17 @@ func _build_facial_hair(head: Node3D) -> void:
 	_joints["FacialHair"] = beard
 	var colour := config.facial_hair_colour()
 	var shape: Vector3 = FACE_SCALES[config.face]
-	var firm := config.face == 2 or config.face == 5
+	var firm := firm_jaw()
+	var size := beard_size()
 	match config.facial_hair:
 		1:
 			var stubble := config.skin_colour().lerp(colour, 0.35)
-			LowPoly.put(beard, _shell(HeadShell.beard(config.face, shape, 0.005, 0.006, firm), stubble, "Beard"), HEAD_CENTRE)
+			LowPoly.put(beard, layer(HeadShell.beard(config.face, shape, size.x, size.y, firm), stubble, "Beard"), HEAD_CENTRE)
 			return
 		3:
-			LowPoly.put(beard, _shell(HeadShell.beard(config.face, shape, 0.012, 0.026, firm, 14.0), colour, "Beard"), HEAD_CENTRE)
-		4:
-			LowPoly.put(beard, _shell(HeadShell.beard(config.face, shape, SHORT_BEARD.x, SHORT_BEARD.y, firm), colour, "Beard"), HEAD_CENTRE)
-		5:
-			LowPoly.put(beard, _shell(HeadShell.beard(config.face, shape, FULL_BEARD.x, FULL_BEARD.y, firm), colour, "Beard"), HEAD_CENTRE)
+			LowPoly.put(beard, layer(HeadShell.beard(config.face, shape, 0.012, 0.026, firm, 14.0), colour, "Beard"), HEAD_CENTRE)
+		4, 5:
+			LowPoly.put(beard, layer(HeadShell.beard(config.face, shape, size.x, size.y, firm), colour, "Beard"), HEAD_CENTRE)
 	# The moustache lies on the lip and comes down at the corners.
 	var way: Array = []
 	for step: Vector3 in [Vector3(-0.052, 0.077, 0.35), Vector3(-0.034, 0.089, 0.95), Vector3(-0.012, 0.095, 1.1), Vector3(0.0, 0.092, 0.95),
