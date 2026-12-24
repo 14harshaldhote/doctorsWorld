@@ -41,7 +41,7 @@ ok   test_theatre (8 tests)
 ok   test_touch_scroll (7 tests)
 ok   test_trolley (18 tests)
 
-All 468 tests passed in 313.95 s.
+All 468 tests passed in 217.79 s.
 WARNING: 1 RID of type "CanvasItem" was leaked.
    at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
 WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
