@@ -540,3 +540,21 @@ func test_the_name_card_fits_its_words_when_it_shrinks() -> void:
 	var card := talk.find_child("Card", false, false) as Control
 	expect(card.visible and talk._card_small, "a name and the trust are left")
 	expect_near(card.size.y, card.get_combined_minimum_size().y, 1.0, "no taller than what is in it")
+
+
+func test_the_name_card_is_never_drawn_taller_than_its_words() -> void:
+	# Somebody else's card in the same moment, before a picture was drawn:
+	# their names have no width yet, so they stand on end, letter by letter.
+	var talk := add_node(ConversationUi.new()) as ConversationUi
+	talk.visible = false
+	talk.show_line("Sunita", "Thank God.", {"card": {"name": "Sunita Kulkarni", "role": "Rohit's mother", "mood": 1, "trust": 51}})
+	talk.tick(1.0 / 30.0)
+	talk.visible = false
+	talk.show_line("Fatima", "So you're the new one.", {"card": {"name": "Dr. Fatima Khan", "role": "Anaesthetist", "mood": 2, "trust": 45}})
+	talk.tick(1.0 / 30.0)
+	var card := talk.card()
+	for picture in 4:
+		await Engine.get_main_loop().process_frame
+		expect(card.size.y < UiKit.px(140), "picture %d: %s" % [picture, card.size])
+		if picture == 2:
+			talk.tick(1.0 / 30.0)

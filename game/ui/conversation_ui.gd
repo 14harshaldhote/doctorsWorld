@@ -657,16 +657,23 @@ func _tick_card(delta: float) -> void:
 	_card_for = maxf(0.0, _card_for - delta)
 	var small := brief and _card_for <= 0.0
 	if small == _card_small:
-		# A name that wraps says how high it is only once it has its new
-		# width, so the card is fitted round it again a moment later.
-		if _card.visible and _card.size.y > _card.get_combined_minimum_size().y + 1.0:
-			_card.reset_size()
+		_fit_card()
 		return
 	_card_small = small
 	_card_role.visible = not small
 	_card_mood.get_parent().visible = not small and not _card_mood.text.is_empty()
 	_card.custom_minimum_size.x = UiKit.px(170 if small else 220)
-	_card.size = Vector2.ZERO
+	_fit_card()
+
+
+## The card is as large as what is in it, always. A name that wraps knows how
+## high it is only once it has its width, so no height is ever kept: with
+## nothing between its edges the card follows its words by itself.
+func _fit_card() -> void:
+	if _card.offset_bottom != _card.offset_top:
+		_card.offset_bottom = _card.offset_top
+	if _card.offset_right != _card.offset_left:
+		_card.offset_right = _card.offset_left
 
 
 func _layout_trust() -> void:
