@@ -486,6 +486,7 @@ func _lie(entry: Dictionary) -> void:
 	entry["seat"] = -1
 	if patient.cubicle >= 0:
 		trolleys[patient.cubicle].lay_down(rig)
+	_read_monitors()
 
 
 ## A heart stops (stage 29): off the bench forwards, down where they were
