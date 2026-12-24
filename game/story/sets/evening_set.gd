@@ -575,8 +575,8 @@ func add_hostel_people() -> void:
 	_build_home_end()
 
 
-## Home, as the laptop's camera sees it: the sitting room at FAMILY, Mum in
-## the middle, Dad too close to the camera, Anu half out of the picture. The
+## Home, as the laptop's camera sees it: the sitting room at FAMILY, all
+## three on the sofa, Mum in the middle so nobody else gets a word in. The
 ## "call" shot looks at it; a call frame goes over it on screen.
 func _build_home_end() -> void:
 	var home := LowPoly.joint(self, "HomeEnd", FAMILY)
@@ -626,14 +626,18 @@ func _build_home_end() -> void:
 	LowPoly.put(home, tube, Vector3(0.3, 2.55, -0.85))
 	LowPoly.put(home, PotPlant.make(1.0, "palm", PotPlant.CLAY), Vector3(-1.75, 0, -0.6))
 	var family := family_looks(profile.avatar)
-	var mum := add_actor("mum", family["mum"], FAMILY + Vector3(0.0, 0, -0.35), 0.0, "kurta")
+	# All three on the sofa, as people are when a phone leans on a flask.
+	var mum := add_actor("mum", family["mum"], FAMILY + Vector3(0.02, 0.02, -0.42), 0.0, "kurta")
+	mum.sitting = true
 	mum.set_mood(AvatarConfig.Mood.HAPPY)
-	var dad := add_actor("dad", family["dad"], FAMILY + Vector3(-0.62, 0, 0.1), 0.25, "casual")
+	var dad := add_actor("dad", family["dad"], FAMILY + Vector3(-0.72, 0.02, -0.4), 0.2, "casual")
+	dad.sitting = true
 	dad.set_mood(AvatarConfig.Mood.HAPPY)
-	var anu := add_actor("anu", family["anu"], FAMILY + Vector3(0.66, 0, -0.1), -0.3, "casual")
+	var anu := add_actor("anu", family["anu"], FAMILY + Vector3(0.72, 0.09, -0.4), -0.2, "casual")
 	anu.scale = Vector3.ONE * 0.86
+	anu.sitting = true
 	anu.set_mood(AvatarConfig.Mood.CALM)
-	shots["call"] = {"from": FAMILY + Vector3(0.05, 1.45, 2.55), "at": FAMILY + Vector3(0.0, 1.18, -0.2), "fov": 40.0}
+	shots["call"] = {"from": FAMILY + Vector3(0.05, 1.28, 2.3), "at": FAMILY + Vector3(0.0, 0.98, -0.3), "fov": 40.0}
 
 
 # --- The hostel common room ------------------------------------------------------------

@@ -13,6 +13,9 @@ const TURBAN := 11
 ## Natural hair colours only: black, dark brown, brown; grey and white come
 ## with age.
 const YOUNG_COLOURS := [0, 0, 0, 1, 1, 2]
+## Cloth for a headscarf or a turban, never a hair colour: a brown scarf
+## round a chin looks like a beard. (Beard and eyebrows keep their own.)
+const CLOTH := [7, 8, 9, 6]
 const GREY := 5
 const WHITE := 6
 ## Skin tones by index in AvatarConfig.SKIN_TONES: the town's range.
@@ -46,6 +49,8 @@ static func make(person: Dictionary, age: int, look_seed: int, triage: String = 
 	config.hair_colour = int(rng.pick(YOUNG_COLOURS))
 	if age >= 70 or (age >= 50 and rng.chance(0.6)):
 		config.hair_colour = WHITE if age >= 70 and rng.chance(0.6) else GREY
+	if config.covers_hair():
+		config.hair_colour = CLOTH[absi(look_seed) % CLOTH.size()]
 	config.glasses = (1 + rng.next_int(5)) if age >= 45 and rng.chance(0.55) else 0
 	if age < 16:
 		config.height = rng.next_int(2)
