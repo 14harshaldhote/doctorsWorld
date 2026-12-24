@@ -443,7 +443,8 @@
 				"say": "priya",
 				"text": "Why is there a goat. Doctor, don't look at me. I'm a nurse, not a farmer."
 			},
-			"goat": true
+			"goat": true,
+			"eaten": "The goat has eaten {who}'s token. Technically, the goat is next."
 		},
 		"ringtone": {
 			"text": "Dr. Khan's phone goes off. Her ringtone is a wedding band at full volume.",

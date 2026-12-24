@@ -123,7 +123,9 @@ func _apply() -> void:
 ## An end wall (along z, at x, 0.2 thick) with a doorway cut in it for a
 ## door like this one at door_z, and a short dim corridor beyond, so a door
 ## that swings away from the room swings into somewhere (not into the wall).
-static func doorway(parent: Node3D, x: float, z_from: float, z_to: float, door_z: float, wall: Color) -> void:
+## Returns the corridor's own walls: from high up they'd be a grey box
+## standing outside the hospital, so RoomLid folds them down there.
+static func doorway(parent: Node3D, x: float, z_from: float, z_to: float, door_z: float, wall: Color) -> Node3D:
 	var gap := 0.78
 	var height := 3.2
 	var top := 2.44
@@ -140,7 +142,11 @@ static func doorway(parent: Node3D, x: float, z_from: float, z_to: float, door_z
 	var far := x + 0.1 + length
 	LowPoly.put(parent, LowPoly.box(Vector3(length, 0.1, gap * 2.0 + 0.6), Color("#B9C3C2")),
 		Vector3(x + 0.1 + length * 0.5, -0.05, door_z))
+	var beyond := Node3D.new()
+	beyond.name = "Beyond"
+	parent.add_child(beyond)
 	for side: float in [-1.0, 1.0]:
-		LowPoly.put(parent, LowPoly.box(Vector3(length, height, 0.1), dim),
+		LowPoly.put(beyond, LowPoly.box(Vector3(length, height, 0.1), dim),
 			Vector3(x + 0.1 + length * 0.5, height * 0.5, door_z + side * (gap + 0.35)))
-	LowPoly.put(parent, LowPoly.box(Vector3(0.1, height, gap * 2.0 + 0.8), dim.darkened(0.15)), Vector3(far, height * 0.5, door_z))
+	LowPoly.put(beyond, LowPoly.box(Vector3(0.1, height, gap * 2.0 + 0.8), dim.darkened(0.15)), Vector3(far, height * 0.5, door_z))
+	return beyond

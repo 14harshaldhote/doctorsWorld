@@ -88,7 +88,7 @@ func test_the_iphone_project_needs_nothing_done_by_hand() -> void:
 func test_the_acknowledgements_credit_everything_the_game_is_made_with() -> void:
 	var thanks := AboutTexts.thanks_page(0)
 	for credit: String in ["Godot Engine", "Juan Linietsky", "Chatterbox", "Resemble AI", "Kokoro", "hexgrad", "kokoro-onnx",
-			"ElevenLabs", "elevenlabs.io", "Fredoka", "Nunito",
+			"Fredoka", "Nunito",
 			"SIL Open Font License", "night shift", "not medical advice", "Permission is hereby granted"]:
 		expect(thanks.contains(credit), "the thanks page mentions %s" % credit)
 	var parts := AboutTexts.godot_parts()
@@ -138,3 +138,19 @@ static func _all_code(folder: String) -> String:
 	for sub: String in DirAccess.get_directories_at(folder):
 		found += _all_code(folder.path_join(sub))
 	return found
+
+
+## Voices from a free plan that doesn't allow selling must never come back by
+## accident: recordings made elsewhere sit in tools/voice_eleven, and each
+## maker is named on the About screen once its licence has been read.
+func test_voices_may_be_sold() -> void:
+	expect(not DirAccess.dir_exists_absolute("res://tools/voice_eleven"),
+			"no recordings from elsewhere without a licence to sell them")
+
+
+func test_apple_is_told_what_the_app_does_with_secrets() -> void:
+	var preset := ConfigFile.new()
+	expect_equal(preset.load("res://export_presets.cfg"), OK)
+	var more := str(preset.get_value("preset.0.options", "application/additional_plist_content", ""))
+	expect(more.contains("ITSAppUsesNonExemptEncryption") and more.contains("<false/>"),
+			"saves are signed, not encrypted, so there is nothing to declare")

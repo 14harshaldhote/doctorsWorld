@@ -773,22 +773,20 @@ CPU, so it is done ahead of time into a holding folder and brought in with
 one full `make_voices.py` run (never `--only`, which deletes clips other
 characters' takes still use), then `check_voices.py --retake` until all pass.
 
-Two characters' whole story lines are recorded with ElevenLabs instead:
-Neha (all 131 lines, so a theatre scene never switches voice halfway) and
-Dr. Bose. A recording sits in
+Every voice in the game may be sold with it: Chatterbox and Kokoro are free for
+any use. Some characters were ElevenLabs voices once (the family, Mr. Nair, the
+Thomases, the Fernandes family, Rubina Ali, the complaint relatives and the
+casualty boy until 1.38.2, Neha and Dr. Bose until 1.45.0). Those came from its
+free plan, which doesn't allow selling, so none of them is left.
+
+The way in for recordings made elsewhere is still there, for a voice whose
+licence allows it: a recording in
 `tools/voice_eleven/<who>/<first 12 of the sha1 of the line as written>.ogg`
-and `make_voices.py` plays it in place of the acting voice's take (same
-trim, room and level); pieces (numbers, the words around a name) stay with
-the acting voice. They were recorded several lines at a time and cut at
-the pauses between lines (where ElevenLabs gives its own word times, the
-cut goes in the longest quiet stretch just before the next line's first
-word; otherwise Whisper's word times place it), every cut heard again on
-its own. The checker
-holds them to everything but the likeness (they are a different voice from
-the Kokoro sample), and never retakes one: a failure is listed for a person
-to listen to. The About screen credits ElevenLabs. The doctor's family, Mr.
-Nair, the Thomases, the Fernandes family, Rubina Ali, the complaint
-relatives and the casualty boy were ElevenLabs voices until 1.38.2.
+is played by `make_voices.py` in place of the acting voice's take (same trim,
+room and level); pieces (numbers, the words around a name) stay with the acting
+voice. The checker holds it to everything but the likeness, and never retakes
+it: a failure is listed for a person to listen to. Whoever made it goes on the
+About screen, and `test_voices_may_be_sold` has to be told about it.
 
 **How natural it sounds.** Right words aren't enough. Two models trained on
 what listeners said about recordings, UTMOS and Microsoft's DistillMOS, give
@@ -2353,6 +2351,30 @@ the next line ("Quick talk" is on from the start, also for settings saved before
 `Speech.heard` holds true for a line that was said and false for one that was
 only written, and `tools/playthrough.gd` puts the said ones into each day's
 `aloud` list: that is how the minutes a day are measured.
+
+## Ready for the App Store (1.46.0)
+
+- **Apple's privacy form.** Godot writes `PrivacyInfo.xcprivacy` into the
+  Xcode project (why the engine reads file dates, the clock and the free
+  space). Nothing is collected and nobody is tracked, so the rest of it is
+  empty. CI fails when the form, or one of its three reasons, is missing.
+- **Encryption.** Saves are signed, not encrypted, and nothing is sent, so the
+  Info.plist answers the question with `ITSAppUsesNonExemptEncryption` = no
+  (`application/additional_plist_content` in the iOS preset).
+- **Voices.** Every recording may be sold with the game (see Voices);
+  `test_voices_may_be_sold` keeps it so.
+- **Store pictures.** `tools/store_pictures.py` puts one line over eight scenes
+  from the game, for iPhone (2868x1320) and iPad (2752x2064). Its first lines
+  say how. They must suit everybody: no blood, nobody hurt.
+- **The goat.** It used to cross casualty behind the benches, where a name tag
+  hid it. Now it comes along the front of them, stops at the knees of whoever
+  sits nearest the gap (`CasualtyRoom.seated_nearest`), eats their token
+  (`Goat.bitten`) and goes out by the door again, while everybody waiting
+  follows it with their eyes.
+- **From above, a doorway leads nowhere.** The short corridor behind the doors
+  of Ward 4 and casualty stood outside the building like a grey box, on an iPad
+  most of all. `RoomLid` folds its walls down while the camera looks on from
+  above and stands them up as it comes down to the people.
 
 ## Performance
 
