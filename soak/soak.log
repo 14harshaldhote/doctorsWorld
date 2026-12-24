@@ -1,123 +1,145 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 day  rank                 screen      objects   nodes  orphans  memory  minutes
-  4  Intern               Ward          12335    5578        0    320 MB     0.0
-  5  Intern               Ward          12533    5555        0    331 MB     0.1
-  6  Intern               Ward          12741    5629        0    332 MB     0.2
-  7  Intern               Ward          12882    5675        0    333 MB     0.2
-  8  Intern               Ward          12779    5583        0    333 MB     0.3
-  9  Junior Resident      Ward          12888    5596        0    336 MB     0.4
- 10  Junior Resident      Ward          12973    5643        0    337 MB     0.5
- 11  Junior Resident      Ward          12999    5601        0    345 MB     0.5
- 12  Junior Resident      Ward          13057    5621        0    345 MB     0.6
- 13  Junior Resident      Ward          13139    5666        0    346 MB     0.7
- 14  Senior Resident      Ward          13298    5641        0    346 MB     0.8
- 15  Senior Resident      Ward          13514    5750        0    347 MB     0.8
- 16  Senior Resident      Ward          13250    5572        0    349 MB     0.9
- 17  Senior Resident      Ward          13386    5641        0    349 MB     1.0
- 18  Senior Resident      Ward          13383    5622        0    349 MB     1.1
- 19  Surgeon              Ward          13456    5658        0    350 MB     1.1
- 20  Surgeon              Ward          13442    5638        0    350 MB     1.2
- 21  Surgeon              Ward          13395    5603        0    350 MB     1.3
- 22  Surgeon              Ward          13404    5606        0    350 MB     1.4
- 23  Surgeon              Ward          13461    5644        0    350 MB     1.4
- 24  Head of Department   Ward          13536    5665        0    351 MB     1.5
- 25  Head of Department   Ward          13672    5724        0    352 MB     1.6
- 26  Head of Department   Ward          13525    5619        0    352 MB     1.7
- 27  Head of Department   Ward          13483    5597        0    353 MB     1.9
- 28  Chief of Medicine    Ward          13520    5610        0    353 MB     2.0
- 29  Chief of Medicine    Ward          13520    5612        0    353 MB     2.0
- 30  Chief of Medicine    Ward          13520    5612        0    353 MB     2.1
- 31  Chief of Medicine    Ward          13521    5612        0    353 MB     2.2
- 32  Chief of Medicine    Ward          13524    5612        0    353 MB     2.3
- 33  Chief of Medicine    Ward          13517    5609        0    353 MB     2.4
- 34  Chief of Medicine    Ward          13547    5612        0    353 MB     2.5
- 35  Chief of Medicine    Ward          13531    5611        0    354 MB     2.7
- 36  Chief of Medicine    Ward          13524    5611        0    355 MB     2.8
- 37  Chief of Medicine    Ward          13529    5611        0    355 MB     3.0
- 38  Chief of Medicine    Ward          13531    5611        0    355 MB     3.2
- 39  Chief of Medicine    Ward          13536    5611        0    355 MB     3.4
- 40  Chief of Medicine    Ward          13540    5611        0    355 MB     3.5
- 41  Chief of Medicine    Ward          13549    5611        0    355 MB     3.7
- 42  Chief of Medicine    Ward          13558    5612        0    355 MB     3.9
- 43  Chief of Medicine    Ward          13676    5671        0    356 MB     4.1
- 44  Chief of Medicine    Ward          13679    5671        0    356 MB     4.2
- 45  Chief of Medicine    Ward          13662    5671        0    356 MB     4.4
- 46  Chief of Medicine    Ward          13667    5671        0    356 MB     4.5
- 47  Chief of Medicine    Ward          13664    5671        0    356 MB     4.7
- 48  Chief of Medicine    Ward          13689    5671        0    356 MB     4.8
- 49  Chief of Medicine    Ward          13662    5671        0    356 MB     5.1
- 50  Chief of Medicine    Ward          13552    5612        0    356 MB     5.1
- 51  Chief of Medicine    Ward          13587    5612        0    356 MB     5.3
- 52  Chief of Medicine    Ward          13567    5612        0    356 MB     5.6
- 53  Chief of Medicine    Ward          13591    5612        0    356 MB     5.8
- 54  Chief of Medicine    Ward          13560    5612        0    356 MB     5.9
- 55  Chief of Medicine    Ward          13596    5612        0    357 MB     6.2
- 56  Chief of Medicine    Ward          13583    5612        0    357 MB     6.4
- 57  Chief of Medicine    Ward          13571    5612        0    357 MB     6.6
- 58  Chief of Medicine    Ward          13569    5612        0    357 MB     6.8
- 59  Chief of Medicine    Ward          13562    5612        0    357 MB     7.0
- 60  Chief of Medicine    Ward          13571    5612        0    357 MB     7.2
- 61  Chief of Medicine    Ward          13567    5612        0    358 MB     7.5
- 62  Chief of Medicine    Ward          13577    5612        0    358 MB     7.7
- 63  Chief of Medicine    Ward          13587    5612        0    358 MB     7.9
- 64  Chief of Medicine    Ward          13569    5612        0    358 MB     8.1
- 65  Chief of Medicine    Ward          13579    5612        0    358 MB     8.3
- 66  Chief of Medicine    Ward          13567    5612        0    358 MB     8.4
- 67  Chief of Medicine    Ward          13568    5612        0    358 MB     8.7
- 68  Chief of Medicine    Ward          13567    5612        0    358 MB     8.9
- 69  Chief of Medicine    Ward          13567    5612        0    358 MB     9.0
- 70  Chief of Medicine    Ward          13567    5612        0    358 MB     9.2
- 71  Chief of Medicine    Ward          13584    5612        0    360 MB     9.4
- 72  Chief of Medicine    Ward          13577    5612        0    360 MB     9.6
- 73  Chief of Medicine    Ward          13580    5612        0    360 MB     9.9
- 74  Chief of Medicine    Ward          13567    5612        0    360 MB    10.1
- 75  Chief of Medicine    Ward          13576    5612        0    360 MB    10.3
- 76  Chief of Medicine    Ward          13571    5612        0    361 MB    10.6
- 77  Chief of Medicine    Ward          13573    5612        0    361 MB    10.8
- 78  Chief of Medicine    Ward          13571    5612        0    361 MB    10.9
- 79  Chief of Medicine    Ward          13573    5612        0    361 MB    11.1
- 80  Chief of Medicine    Ward          13571    5612        0    361 MB    11.2
- 81  Chief of Medicine    Ward          13574    5612        0    361 MB    11.4
- 82  Chief of Medicine    Ward          13571    5612        0    361 MB    11.7
- 83  Chief of Medicine    Ward          13621    5612        0    361 MB    11.9
- 84  Chief of Medicine    Ward          13578    5612        0    361 MB    11.9
- 85  Chief of Medicine    Ward          13581    5612        0    361 MB    12.2
- 86  Chief of Medicine    Ward          13571    5612        0    361 MB    12.4
- 87  Chief of Medicine    Ward          13594    5612        0    361 MB    12.6
- 88  Chief of Medicine    Ward          13572    5612        0    361 MB    12.9
- 89  Chief of Medicine    Ward          13573    5612        0    361 MB    13.1
- 90  Chief of Medicine    Ward          13571    5612        0    361 MB    13.3
- 91  Chief of Medicine    Ward          13585    5612        0    361 MB    13.5
- 92  Chief of Medicine    Ward          13577    5612        0    361 MB    13.8
- 93  Chief of Medicine    Ward          13572    5612        0    361 MB    14.0
- 94  Chief of Medicine    Ward          13571    5612        0    361 MB    14.1
- 95  Chief of Medicine    Ward          13573    5612        0    361 MB    14.3
- 96  Chief of Medicine    Ward          13572    5612        0    361 MB    14.5
- 97  Chief of Medicine    Ward          13585    5612        0    362 MB    14.8
- 98  Chief of Medicine    Ward          13575    5612        0    362 MB    15.0
- 99  Chief of Medicine    Ward          13572    5612        0    362 MB    15.2
-100  Chief of Medicine    Ward          13574    5612        0    362 MB    15.5
-101  Chief of Medicine    Ward          13582    5612        0    362 MB    15.7
-102  Chief of Medicine    Ward          13573    5612        0    362 MB    15.9
-103  Chief of Medicine    Ward          13571    5612        0    362 MB    16.2
-104  Chief of Medicine    Ward          13577    5612        0    362 MB    16.4
-105  Chief of Medicine    Ward          13571    5612        0    362 MB    16.7
-106  Chief of Medicine    Ward          13695    5671        0    362 MB    16.9
-107  Chief of Medicine    Ward          13694    5671        0    362 MB    17.1
-108  Chief of Medicine    Ward          13699    5671        0    363 MB    17.2
-109  Chief of Medicine    Ward          13682    5671        0    363 MB    17.5
-110  Chief of Medicine    Ward          13700    5671        0    363 MB    17.7
-111  Chief of Medicine    Ward          13691    5671        0    363 MB    17.9
-112  Chief of Medicine    Ward          13681    5671        0    363 MB    18.1
-113  Chief of Medicine    Ward          13571    5612        0    362 MB    18.4
-114  Chief of Medicine    Ward          13584    5612        0    362 MB    18.6
-115  Chief of Medicine    Ward          13571    5612        0    362 MB    18.8
-116  Chief of Medicine    Ward          13596    5612        0    363 MB    19.1
-117  Chief of Medicine    Ward          13598    5612        0    363 MB    19.3
-118  Chief of Medicine    Ward          13571    5612        0    363 MB    19.5
-119  Chief of Medicine    Ward          13574    5612        0    363 MB    19.7
-120  Chief of Medicine    Ward          13593    5612        0    363 MB    20.0
-121  Chief of Medicine    Ward          13574    5612        0    363 MB    20.3
-122  Chief of Medicine    Ward          13572    5612        0    363 MB    20.5
-123  Chief of Medicine    Ward          13605    5612        0    363 MB    20.7
+  4  Intern               Ward          12336    5578        0    321 MB     0.0
+  5  Intern               Ward          12535    5555        0    332 MB     0.1
+  6  Intern               Ward          12738    5629        0    333 MB     0.2
+  7  Intern               Ward          12875    5675        0    334 MB     0.3
+  8  Intern               Ward          12777    5583        0    333 MB     0.3
+  9  Junior Resident      Ward          12896    5596        0    336 MB     0.4
+ 10  Junior Resident      Ward          12976    5643        0    338 MB     0.5
+ 11  Junior Resident      Ward          13011    5601        0    345 MB     0.6
+ 12  Junior Resident      Ward          13057    5621        0    346 MB     0.7
+ 13  Junior Resident      Ward          13136    5666        0    346 MB     0.8
+ 14  Senior Resident      Ward          13311    5641        0    347 MB     0.9
+ 15  Senior Resident      Ward          13510    5750        0    348 MB     0.9
+ 16  Senior Resident      Ward          13251    5572        0    349 MB     1.1
+ 17  Senior Resident      Ward          13410    5641        0    349 MB     1.2
+ 18  Senior Resident      Ward          13375    5622        0    350 MB     1.3
+ 19  Surgeon              Ward          13466    5658        0    350 MB     1.3
+ 20  Surgeon              Ward          13431    5638        0    350 MB     1.4
+ 21  Surgeon              Ward          13386    5603        0    350 MB     1.5
+ 22  Surgeon              Ward          13419    5606        0    350 MB     1.6
+ 23  Surgeon              Ward          13451    5644        0    351 MB     1.7
+ 24  Head of Department   Ward          13529    5665        0    351 MB     1.7
+ 25  Head of Department   Ward          13686    5724        0    352 MB     1.9
+ 26  Head of Department   Ward          13514    5619        0    351 MB     2.0
+ 27  Head of Department   Ward          13501    5597        0    352 MB     2.2
+ 28  Chief of Medicine    Ward          13499    5610        0    352 MB     2.3
+ 29  Chief of Medicine    Ward          13544    5612        0    353 MB     2.4
+ 30  Chief of Medicine    Ward          13514    5612        0    353 MB     2.4
+ 31  Chief of Medicine    Ward          13514    5612        0    353 MB     2.5
+ 32  Chief of Medicine    Ward          13516    5612        0    353 MB     2.7
+ 33  Chief of Medicine    Ward          13558    5609        0    353 MB     2.9
+ 34  Chief of Medicine    Ward          13530    5612        0    353 MB     3.0
+ 35  Chief of Medicine    Ward          13556    5611        0    354 MB     3.2
+ 36  Chief of Medicine    Ward          13529    5611        0    355 MB     3.3
+ 37  Chief of Medicine    Ward          13531    5611        0    355 MB     3.6
+ 38  Chief of Medicine    Ward          13543    5611        0    355 MB     3.9
+ 39  Chief of Medicine    Ward          13537    5611        0    355 MB     4.1
+ 40  Chief of Medicine    Ward          13535    5611        0    355 MB     4.2
+ 41  Chief of Medicine    Ward          13550    5611        0    355 MB     4.5
+ 42  Chief of Medicine    Ward          13543    5612        0    355 MB     4.8
+ 43  Chief of Medicine    Ward          13647    5671        0    356 MB     5.0
+ 44  Chief of Medicine    Ward          13648    5671        0    356 MB     5.1
+ 45  Chief of Medicine    Ward          13667    5671        0    356 MB     5.4
+ 46  Chief of Medicine    Ward          13665    5671        0    356 MB     5.5
+ 47  Chief of Medicine    Ward          13684    5671        0    357 MB     5.7
+ 48  Chief of Medicine    Ward          13662    5671        0    356 MB     5.8
+ 49  Chief of Medicine    Ward          13673    5671        0    357 MB     6.2
+ 50  Chief of Medicine    Ward          13570    5612        0    356 MB     6.3
+ 51  Chief of Medicine    Ward          13554    5612        0    356 MB     6.5
+ 52  Chief of Medicine    Ward          13579    5612        0    356 MB     6.8
+ 53  Chief of Medicine    Ward          13561    5612        0    357 MB     7.1
+ 54  Chief of Medicine    Ward          13558    5612        0    357 MB     7.3
+ 55  Chief of Medicine    Ward          13591    5612        0    357 MB     7.6
+ 56  Chief of Medicine    Ward          13577    5612        0    357 MB     7.8
+ 57  Chief of Medicine    Ward          13566    5612        0    357 MB     8.1
+ 58  Chief of Medicine    Ward          13574    5612        0    357 MB     8.4
+ 59  Chief of Medicine    Ward          13567    5612        0    357 MB     8.7
+ 60  Chief of Medicine    Ward          13575    5612        0    357 MB     8.9
+ 61  Chief of Medicine    Ward          13593    5612        0    358 MB     9.2
+ 62  Chief of Medicine    Ward          13585    5612        0    358 MB     9.5
+ 63  Chief of Medicine    Ward          13594    5612        0    358 MB     9.7
+ 64  Chief of Medicine    Ward          13577    5612        0    358 MB    10.0
+ 65  Chief of Medicine    Ward          13591    5612        0    358 MB    10.3
+ 66  Chief of Medicine    Ward          13575    5612        0    358 MB    10.4
+ 67  Chief of Medicine    Ward          13595    5612        0    358 MB    10.7
+ 68  Chief of Medicine    Ward          13593    5612        0    358 MB    11.0
+ 69  Chief of Medicine    Ward          13590    5612        0    358 MB    11.1
+ 70  Chief of Medicine    Ward          13576    5612        0    359 MB    11.4
+ 71  Chief of Medicine    Ward          13577    5612        0    360 MB    11.6
+ 72  Chief of Medicine    Ward          13588    5612        0    361 MB    11.9
+ 73  Chief of Medicine    Ward          13576    5612        0    361 MB    12.2
+ 74  Chief of Medicine    Ward          13592    5612        0    361 MB    12.5
+ 75  Chief of Medicine    Ward          13579    5612        0    361 MB    12.8
+ 76  Chief of Medicine    Ward          13583    5612        0    361 MB    13.1
+ 77  Chief of Medicine    Ward          13579    5612        0    361 MB    13.3
+ 78  Chief of Medicine    Ward          13581    5612        0    361 MB    13.4
+ 79  Chief of Medicine    Ward          13579    5612        0    361 MB    13.7
+ 80  Chief of Medicine    Ward          13588    5612        0    361 MB    13.8
+ 81  Chief of Medicine    Ward          13579    5612        0    361 MB    14.1
+ 82  Chief of Medicine    Ward          13601    5612        0    361 MB    14.4
+ 83  Chief of Medicine    Ward          13577    5612        0    361 MB    14.6
+ 84  Chief of Medicine    Ward          13577    5612        0    361 MB    14.7
+ 85  Chief of Medicine    Ward          13591    5612        0    361 MB    15.1
+ 86  Chief of Medicine    Ward          13577    5612        0    361 MB    15.3
+ 87  Chief of Medicine    Ward          13577    5612        0    361 MB    15.6
+ 88  Chief of Medicine    Ward          13579    5612        0    361 MB    15.9
+ 89  Chief of Medicine    Ward          13579    5612        0    361 MB    16.2
+ 90  Chief of Medicine    Ward          13597    5612        0    361 MB    16.5
+ 91  Chief of Medicine    Ward          13588    5612        0    361 MB    16.7
+ 92  Chief of Medicine    Ward          13579    5612        0    362 MB    17.0
+ 93  Chief of Medicine    Ward          13589    5612        0    362 MB    17.3
+ 94  Chief of Medicine    Ward          13577    5612        0    362 MB    17.4
+ 95  Chief of Medicine    Ward          13579    5612        0    362 MB    17.7
+ 96  Chief of Medicine    Ward          13577    5612        0    362 MB    18.0
+ 97  Chief of Medicine    Ward          13577    5612        0    362 MB    18.3
+ 98  Chief of Medicine    Ward          13602    5612        0    362 MB    18.6
+ 99  Chief of Medicine    Ward          13579    5612        0    362 MB    18.8
+100  Chief of Medicine    Ward          13577    5612        0    362 MB    19.1
+101  Chief of Medicine    Ward          13586    5612        0    362 MB    19.4
+102  Chief of Medicine    Ward          13603    5612        0    362 MB    19.7
+103  Chief of Medicine    Ward          13577    5612        0    362 MB    20.0
+104  Chief of Medicine    Ward          13577    5612        0    362 MB    20.3
+105  Chief of Medicine    Ward          13577    5612        0    362 MB    20.6
+106  Chief of Medicine    Ward          13689    5671        0    362 MB    20.9
+107  Chief of Medicine    Ward          13690    5671        0    363 MB    21.1
+108  Chief of Medicine    Ward          13700    5671        0    363 MB    21.2
+109  Chief of Medicine    Ward          13708    5671        0    363 MB    21.6
+110  Chief of Medicine    Ward          13693    5671        0    363 MB    21.8
+111  Chief of Medicine    Ward          13698    5671        0    363 MB    22.1
+112  Chief of Medicine    Ward          13689    5671        0    363 MB    22.4
+113  Chief of Medicine    Ward          13577    5612        0    362 MB    22.7
+114  Chief of Medicine    Ward          13600    5612        0    363 MB    23.0
+115  Chief of Medicine    Ward          13596    5612        0    363 MB    23.3
+116  Chief of Medicine    Ward          13578    5612        0    363 MB    23.6
+117  Chief of Medicine    Ward          13577    5612        0    363 MB    23.9
+118  Chief of Medicine    Ward          13594    5612        0    363 MB    24.2
+119  Chief of Medicine    Ward          13579    5612        0    363 MB    24.4
+120  Chief of Medicine    Ward          13587    5612        0    363 MB    24.7
+121  Chief of Medicine    Ward          13586    5612        0    363 MB    25.1
+122  Chief of Medicine    Ward          13577    5612        0    363 MB    25.3
+123  Chief of Medicine    Ward          13590    5612        0    363 MB    25.6
+124  Chief of Medicine    Ward          13580    5612        0    363 MB    25.9
+125  Chief of Medicine    Ward          13578    5612        0    363 MB    26.2
+126  Chief of Medicine    Ward          13591    5612        0    363 MB    26.5
+127  Chief of Medicine    Ward          13599    5612        0    363 MB    26.7
+128  Chief of Medicine    Ward          13590    5612        0    363 MB    27.0
+129  Chief of Medicine    Ward          13577    5612        0    363 MB    27.2
+130  Chief of Medicine    Ward          13585    5612        0    363 MB    27.5
+131  Chief of Medicine    Ward          13589    5612        0    363 MB    27.7
+132  Chief of Medicine    Ward          13577    5612        0    363 MB    27.9
+133  Chief of Medicine    Ward          13591    5612        0    364 MB    28.2
+134  Chief of Medicine    Ward          13586    5612        0    364 MB    28.5
+135  Chief of Medicine    Ward          13593    5612        0    364 MB    28.7
+136  Chief of Medicine    Ward          13577    5612        0    364 MB    29.0
+137  Chief of Medicine    Ward          13589    5612        0    364 MB    29.4
+138  Chief of Medicine    Ward          13589    5612        0    364 MB    29.5
+139  Chief of Medicine    Ward          13577    5612        0    364 MB    29.8
+
+baseline day 10: 12976 objects, 5643 nodes, 0 orphans, 338 MB
+last day 139: 13577 objects, 5612 nodes, 0 orphans, 364 MB (peak 364 MB)
+136 days in 30.0 minutes (133 evenings: { "thread": 21, "canteen": 15, "bed": 113, "hostel": 51, "call": 17, "party": 20, "cricket": 35, "eat": 34, "study": 20 })
+the doctor's body: 120 bumps, 0 walks let through
+PASS
