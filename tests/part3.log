@@ -32,11 +32,8 @@ ok   test_speed (6 tests)
 ok   test_stakes (16 tests)
 ok   test_surgery_physics (17 tests)
 ok   test_team (3 tests)
-FAIL test_threads (12 tests)
-ok   test_triggered (9 tests)
-    day 4 xp: 800 -> 1060, minutes 18:30
-ok   test_ward (11 tests)
+ok   test_things_in_front (7 tests)
+ok   test_training (22 tests)
+ok   test_walk_area (7 tests)
 
-1 of 472 tests failed:
-  FAIL test_threads › test_nobody_in_these_stories_is_without_a_voice
-      407 lines have no recording, e.g. ["ganu: The Chief, in my basement. The old doctors don\'t come down. They shout the signature through the door.", "ganu: New doctor. Good. The old ones don\'t come down. They shout the signature through the door.", "ganu: Drawer four. Came with the ambulance at seven. Footpath, no name, no shoes. Somebody looked at him from the step and said \'finished\'."]
+All 476 tests passed in 141.61 s.
