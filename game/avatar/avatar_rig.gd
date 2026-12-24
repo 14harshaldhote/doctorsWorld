@@ -185,6 +185,7 @@ var _j_shadow: Node3D
 var _wide := 1.0
 # Whether the clothes hang (standing) or lie over the knees (_seat_clothes).
 var _seated := false
+var _on_lap := false
 var _j_hip_l: Node3D
 var _j_hip_r: Node3D
 var _j_knee_l: Node3D
@@ -469,6 +470,7 @@ func build() -> void:
 		_build_mortarboard(head)
 	_wide = width
 	_seated = false
+	_on_lap = false
 	_cast_shadow(model)
 	_find_joints()
 	var props := _props.duplicate()
@@ -599,8 +601,8 @@ func _seat_clothes() -> void:
 	if lap == null:
 		if not sitting:
 			return
-		lap = LowPoly.trunk([[-0.13, 0.13 * _wide, 0.07], [-0.07, 0.18 * _wide, 0.112], [0.06, 0.206 * _wide, 0.112], [0.34, 0.2 * _wide, 0.1],
-			[0.425, 0.18 * _wide, 0.055, 0.02]], 8, Color.WHITE, "Lap")
+		lap = LowPoly.trunk([[-0.13, 0.13 * _wide, 0.07], [-0.07, 0.176 * _wide, 0.108], [0.06, 0.196 * _wide, 0.098, 0.012],
+			[0.34, 0.196 * _wide, 0.09, 0.01], [0.42, 0.178 * _wide, 0.05, 0.024]], 8, Color.WHITE, "Lap")
 		LowPoly.put(_j_hips, lap, Vector3(0, 0.004, 0), Vector3(PI / 2, 0, 0))
 		# The hem, in front of the shins.
 		var hem := LowPoly.trunk([[-0.22 if outfit == "gown" else -0.16, 0.212 * _wide, 0.1], [0.02, 0.196 * _wide, 0.088]], 8, Color.WHITE)
@@ -608,6 +610,7 @@ func _seat_clothes() -> void:
 		for part: MeshInstance3D in [lap, hem]:
 			part.material_override = skirt.material_override
 	lap.visible = sitting
+	_on_lap = sitting
 
 
 ## The scarf with a kurta. It lies on the chest and the back all the way, so
@@ -914,8 +917,8 @@ func _build_hair(head: Node3D) -> void:
 				[Vector3(0, -0.185, 0.01), 0.004]], 5, colour))
 		"Headscarf":
 			# Round the neck and over the shoulders.
-			LowPoly.put(hair, LowPoly.cylinder(0.135, 0.262, 0.24, 9, colour), Vector3(0, -0.02, -0.01), Vector3.ZERO,
-				Vector3(1.0, 1.0, 0.8))
+			LowPoly.put(hair, LowPoly.cylinder(0.14, 0.292, 0.25, 10, colour), Vector3(0, -0.025, -0.012), Vector3.ZERO,
+				Vector3(1.0, 1.0, 0.86))
 
 
 ## A layer over the head (HeadShell) in one colour.
@@ -1078,7 +1081,9 @@ func set_pose(phase: float, walk: float, breath: float = 0.0) -> void:
 		hips.position.y = HIP_HEIGHT + absf(cos(phase)) * 0.028 * walk
 	_j_shoulder_l.rotation.x = swing * 0.42 * walk
 	_j_shoulder_r.rotation.x = -swing * 0.42 * walk
-	var elbow := -0.9 if sitting else -0.2 - 0.25 * walk
+	# Hands rest beside the legs. Where the cloth is wide they'd be under it,
+	# so they lie on top.
+	var elbow := (-1.28 if _on_lap and _wide > 1.05 else -0.9) if sitting else -0.2 - 0.25 * walk
 	_j_elbow_l.rotation.x = elbow
 	_j_elbow_r.rotation.x = elbow
 	var torso := _j_torso

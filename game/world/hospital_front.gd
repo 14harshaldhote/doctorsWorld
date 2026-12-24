@@ -156,7 +156,7 @@ func _build_street() -> void:
 	for tree: Array in [[Vector3(-3.6, 0, 0.6), 4.0, 3], [Vector3(-7.4, 0, 1.4), 4.8, 8], [Vector3(13.2, 0, -0.6), 5.2, 5],
 			[Vector3(16.6, 0, 0.8), 4.2, 13], [Vector3(-12.6, 0, 0.4), 4.4, 21]]:
 		LowPoly.put(self, StreetProps.neem(tree[1], tree[2]), tree[0])
-	for x: float in [-3.6, 16.2]:
+	for x: float in [-1.9, 16.2]:
 		LowPoly.put(self, StreetProps.lamp(not daytime), Vector3(x, 0, 3.4), Vector3(0, PI, 0))
 	LowPoly.put(self, StreetProps.tea_stall(not daytime), TEA, Vector3(0, -0.12, 0))
 	LowPoly.put(self, StreetProps.dog(), TEA + Vector3(-1.7, 0, 0.5))
