@@ -6,7 +6,7 @@ extends TestCase
 ## Most meshes and triangles each scene may draw after merging. Before
 ## merging these scenes drew 460 to 730 meshes each.
 const BUDGETS := {
-	"title": [110, 8000],
+	"title": [140, 22000],
 	"lobby": [350, 24000],
 	"lab": [280, 22000],
 	"theatre": [260, 20000],

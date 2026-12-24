@@ -14,9 +14,9 @@ func _ready() -> void:
 	add_child(front)
 	marks = {
 		"path_start": Vector3(-1.4, 0, 3.4),
-		"path_mid": Vector3(2.7, 0, 2.35),
+		"path_mid": Vector3(3.1, 0, 3.05),
 		"doors": Vector3(4.5, 0, 0.55),
-		"sign": Vector3(4.85, 6.45, -0.4),
+		"sign": Vector3(5.4, 9.62, -0.3),
 	}
 	var you := add_player(marks["path_start"], PI / 2 - 0.3, "doctor")
 	you.hold("letter")
@@ -24,7 +24,7 @@ func _ready() -> void:
 	shots = {
 		"street": {"from": Vector3(-4.8, 1.7, 9.6), "at": Vector3(1.8, 1.9, 1.6), "to_from": Vector3(-3.6, 1.65, 8.4),
 			"time": 9.0, "fov": 40.0},
-		"look_up": {"from": Vector3(0.2, 0.6, 5.2), "at": Vector3(4.0, 3.4, 0.0), "to_from": Vector3(0.5, 0.65, 4.8),
+		"look_up": {"from": Vector3(-0.2, 1.0, 8.4), "at": Vector3(4.9, 3.9, 0.0), "to_from": Vector3(0.1, 1.05, 8.0),
 			"time": 5.0, "fov": 55.0},
 	}
 
