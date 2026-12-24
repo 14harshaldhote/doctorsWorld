@@ -9,7 +9,11 @@ extends EditorExportPlugin
 ## with any Godot version.
 
 const SOURCE := "res://addons/dw_table/table_ios.cpp"
-const FRAMEWORKS := ["ARKit", "AVFoundation", "CoreVideo", "CoreGraphics", "Vision"]
+## What stands in front of the ward (1.44.0): the sums, and the network they
+## work with, which goes into the app as it is.
+const SUMS := "res://addons/dw_table/things.cpp"
+const NETWORK := "res://addons/dw_table/depth/DepthThings.mlmodelc"
+const FRAMEWORKS := ["ARKit", "AVFoundation", "CoreML", "CoreVideo", "CoreGraphics", "Vision"]
 
 
 func _get_name() -> String:
@@ -25,6 +29,10 @@ func _export_begin(_features: PackedStringArray, _is_debug: bool, _path: String,
 	if code.is_empty():
 		push_error("Doctors World table: %s is missing; the build will only have the drawn desk." % SOURCE)
 		return
-	add_apple_embedded_platform_cpp_code("\n" + code + "\n")
+	add_apple_embedded_platform_cpp_code("\n" + FileAccess.get_file_as_string(SUMS) + "\n" + code + "\n")
+	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(NETWORK)):
+		add_apple_embedded_platform_bundle_file(NETWORK)
+	else:
+		push_error("Doctors World table: %s is missing; real things won't stand in front of the ward." % NETWORK)
 	for framework: String in FRAMEWORKS:
 		add_apple_embedded_platform_linker_flags("-framework " + framework)

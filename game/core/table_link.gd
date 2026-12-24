@@ -44,6 +44,9 @@ const FLATS := 24
 const EDGE := 12
 const POINTS := 400
 const SEEN := 8
+## Behind the two pictures: "Front" in table_ios.cpp, and then two bytes a
+## point.
+const FRONT := 96
 ## How far away somebody's outline can say they are, in metres.
 const NEAREST := 0.15
 const FURTHEST := 12.0
@@ -57,6 +60,15 @@ var chroma: ImageTexture
 ## phone takes it easy.
 var near: ImageTexture
 var crop := Transform2D.IDENTITY
+## What stands in the room in front of the scene, for RealThings: what is a
+## thing, and how far away it is. The phone finds them a few times a second
+## (1.44.0), so they come with where it was then and how that picture was
+## taken: focal lengths and middle, as shares of its width and height.
+## "fronts_looks" goes up with every look. Null when there are none.
+var fronts: ImageTexture
+var fronts_from := Transform3D.IDENTITY
+var fronts_lens := Vector4(0.87, 1.15, 0.5, 0.5)
+var fronts_looks := 0
 ## Where the phone is and how its lens sees, in metres, from wherever it was
 ## when the camera started.
 var pose := Transform3D.IDENTITY
@@ -121,6 +133,7 @@ var bigger := 1.0
 var _last := ""
 var _order := ""
 var _outline: ImageTexture
+var _marks: ImageTexture
 
 
 func supported() -> bool:
@@ -144,6 +157,7 @@ func resize(to: float) -> float:
 	var by := to / bigger
 	bigger = to
 	pose.origin *= by
+	fronts_from.origin *= by
 	for index in level_flats.size():
 		level_flats[index] = _grown(level_flats[index], by)
 	for index in upright_flats.size():
@@ -181,6 +195,7 @@ func stop() -> void:
 	held = null
 	level = null
 	near = null
+	fronts = null
 	steady = false
 	there = false
 	sight = 0.5
@@ -271,7 +286,32 @@ func read(bytes: PackedByteArray, file: FileAccess = null) -> bool:
 		if outline.size() == points:
 			_outline = _picture(_outline, outline, near_wide, near_high, Image.FORMAT_RG8)
 			near = _outline
+	if bytes.decode_u32(232) != fronts_looks:
+		_read_things(bytes, file, HEADER + ROOM + (bright + coloured + kept) * mini(bytes.decode_u32(236), 2))
 	return true
+
+
+## What stands in front, when the phone has looked again.
+func _read_things(bytes: PackedByteArray, file: FileAccess, from: int) -> void:
+	if file != null:
+		file.seek(from)
+	var front := file.get_buffer(FRONT) if file != null else bytes.slice(from, from + FRONT)
+	if front.size() < FRONT:
+		return
+	fronts_looks = bytes.decode_u32(232)
+	fronts = null
+	var wide := front.decode_u32(4)
+	var high := front.decode_u32(8)
+	var seen_from := _transform(front, 32)
+	if front.decode_u32(12) == 0 or wide < 8 or high < 8 or wide * high > 1 << 19 or not _makes_sense(seen_from):
+		return
+	var marks := file.get_buffer(wide * high * 2) if file != null else bytes.slice(from + FRONT, from + FRONT + wide * high * 2)
+	if marks.size() < wide * high * 2:
+		return
+	fronts_from = _in_room(seen_from.affine_inverse())
+	fronts_lens = Vector4(front.decode_float(16) / wide, front.decode_float(20) / high, front.decode_float(24) / wide, front.decode_float(28) / high)
+	_marks = _picture(_marks, marks, wide, high, Image.FORMAT_RG8)
+	fronts = _marks
 
 
 ## A place in the real room, in a room this much bigger.

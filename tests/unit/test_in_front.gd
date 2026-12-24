@@ -91,7 +91,7 @@ func test_hands_are_in_the_scene_once_it_stands_in_the_room() -> void:
 	phone.take(false)
 	view.tick(0.05)
 	expect(real.visible, "the hand is in the scene")
-	expect_near(float((real.material_override as ShaderMaterial).get_shader_parameter("bigger")), phone.bigger * InFront.LEANS, 0.001)
+	expect_near(float((real.material_override as ShaderMaterial).get_shader_parameter("bigger")), phone.bigger * view.smaller() * InFront.LEANS, 0.001)
 	phone.bodies = []
 	phone.take(false)
 	view.tick(0.05)
