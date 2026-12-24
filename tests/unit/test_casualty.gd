@@ -157,6 +157,7 @@ func test_seeing_a_patient_from_the_bench_to_the_plan() -> void:
 	expect(_walk_until(ward, func() -> bool: return ward.panel != null), "the doctor walks over and the card opens")
 	expect_equal(ward.mode, "patient")
 	expect(ward.casualty.rig_of(patient).lying, "the patient is lying on the trolley")
+	expect_equal(ward.casualty._watched[patient.cubicle], patient.id, "and the monitor over it shows their heart")
 	var panel := ward.panel
 	expect(panel.find_child("Name", true, false) != null, "the card names them")
 	var clock := ward.profile.minutes

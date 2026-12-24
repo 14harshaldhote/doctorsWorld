@@ -2231,6 +2231,36 @@ What the camera scenes had left of a sticker:
 - **Signs keep apart** in the skills lab and the lobby too (`LobbyHud.start_crowd()` and `set_tag(..., crowded)`): the first one set stays, one that would cover it goes a row up or waits. Set the next thing to do first.
 - **Aarav's letters** show his drawings: a letter in `story/letters.json` with `"drawing"` gets a `CrayonDrawing` (`game/ui/crayon_drawing.gd`) beside its words. The words the drawing says are left out of the text (`Letters.beside_drawing()`), and a test keeps both the same.
 
+## The street, the rooms and the evenings (1.42.0)
+
+- **Riverside from the street** (`HospitalFront`, `StreetProps`): the title
+  screen and the first morning show one building, 13 metres wide with its
+  front at z 0 and its doors at x 4.5: three floors, a stair tower, the old
+  wing, tanks on the roof, a porch. `StreetProps` holds what stands around
+  it (trees, wall, lamps, `ambulance()`, `auto_rickshaw()`, `tea_stall()`,
+  the town). `StreetProps.panes()` puts any number of lit or dark flat
+  pieces in one unshaded mesh: use it for windows, never a glowing box each.
+  `CardSky` draws the same building on the day cards. `odd_light_at()` says
+  when the light is on in the room that has no key.
+- **Rooms are closed** (`RoomLid`): a ceiling with lamps and a front wall fade
+  in once the camera is down among the people, and are gone from above. They
+  are one-sided, tinted by the room's own light, and on the layer that AR
+  leaves out.
+- **Furniture for every room** (`HospitalProps`): `dado()` (the painted lower
+  half of a wall, with gaps for doors), `window()` with `outside()` for the
+  hour, `station()`, `counter()`, `bench()`, `monitor()` with `watch()`,
+  `crash_trolley()`, `skeleton()` and more. Whatever is flat on a wall hangs
+  on a joint in the group `TableView.ON_A_WALL`, or it would float in AR.
+- **Blankets** (`WardBed.cover()`) lie on hips, legs and feet instead of being
+  a box with shoes sticking out of it.
+- **Evening sets** (`EveningSet`, `CanteenRoom`, `SeminarRoom`): every room
+  after work was made again and has its own budget in `test_performance`.
+- **A clear view:** `AvatarRig.keep_clear()` leaves out a bystander whose head
+  would fill the lens, `Ward._at_the_foot()` looks from the corner when
+  somebody stands at the foot of the bed.
+- **iPads:** `MiniGame.tallest()` lets a small game ask for a lower card, and
+  the coach's words end where the right-hand panel begins.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.

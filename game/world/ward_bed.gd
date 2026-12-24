@@ -64,10 +64,10 @@ func _init(bed_id: String = "bed1", bed_label: String = "Bed 1", is_trolley: boo
 func _build() -> void:
 	var width := 0.95 if not trolley else 0.7
 	_blanket_flat = furniture(self, width, trolley)
-	_blanket_up = LowPoly.put(self, LowPoly.soft_box(Vector3(width - 0.01, 0.24, 1.0), BLANKET, 0.06), Vector3(0, 0.86, 0.52))
+	_blanket_up = LowPoly.put(self, cover(width, 0.02), Vector3(0, MATTRESS_TOP, 0))
 	_blanket_up.visible = false
 	# Folded down to the knees, for examining a lying patient's belly.
-	_blanket_legs = LowPoly.put(self, LowPoly.soft_box(Vector3(width - 0.01, 0.2, 0.62), BLANKET, 0.055), Vector3(0, 0.84, 0.72))
+	_blanket_legs = LowPoly.put(self, cover(width, 0.41), Vector3(0, MATTRESS_TOP, 0))
 	_blanket_legs.visible = false
 	if trolley:
 		# Side rails and a drip pole.
@@ -93,6 +93,72 @@ func _build() -> void:
 	number.position = Vector3(0, 1.2, -1.04)
 	add_child(number)
 	bedhead(self)
+
+
+## A blanket over somebody lying down, from z on to the foot of the bed: it
+## lies on the hips, the two legs and the feet, and hangs over the sides.
+## Its first strip is the sheet, turned back.
+static func cover(wide: float, from: float) -> MeshInstance3D:
+	var half := wide / 2.0
+	# How high it lies over the hips, the thighs, the knees, the shins, the feet.
+	var lengths: Array[float] = [0.02, 0.2, 0.41, 0.6, 0.76, 0.86, 0.98, 1.03]
+	var over: Array[float] = [0.27, 0.27, 0.235, 0.235, 0.22, 0.3, 0.305, 0.12]
+	var rows: Array[float] = [from, from + 0.09]
+	for z in lengths:
+		if z > from + 0.13:
+			rows.append(z)
+	var across: Array[float] = [-1.0, -1.0, -0.8, -0.56, -0.27, 0.0, 0.27, 0.56, 0.8, 1.0, 1.0]
+	var points: Array[PackedVector3Array] = []
+	for row in rows.size():
+		var z := rows[row]
+		var part := 0
+		while part < lengths.size() - 2 and z > lengths[part + 1]:
+			part += 1
+		var high := lerpf(over[part], over[part + 1], clampf(inverse_lerp(lengths[part], lengths[part + 1], z), 0.0, 1.0))
+		var line := PackedVector3Array()
+		for column in across.size():
+			var x := across[column] * half
+			var far := absf(across[column])
+			var y := high
+			if column in [0, across.size() - 1]:
+				y = -0.1 - 0.02 * ((row * 3 + column) % 3)
+				x *= 1.03
+			elif far > 0.9:
+				y = 0.045
+			elif far > 0.7:
+				y = high * 0.5
+			elif far > 0.5:
+				# The arms lie beside the hips, and two shoes are wider than two shins.
+				y = high * (0.86 if z < 0.35 else (0.97 if z > 0.8 else 0.74))
+			elif far < 0.1 and z > 0.45 and z < 0.8:
+				# Between the legs.
+				y = high * 0.8
+			line.append(Vector3(x, y + 0.006 * (((row * 5 + column * 7) % 3) - 1), z))
+		points.append(line)
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	for row in points.size() - 1:
+		tool.set_color(SHEET if row == 0 else BLANKET)
+		for column in across.size() - 1:
+			var a := points[row][column]
+			var b := points[row][column + 1]
+			var c := points[row + 1][column + 1]
+			var d := points[row + 1][column]
+			for corner: Vector3 in [a, b, c, a, c, d]:
+				tool.add_vertex(corner)
+	# The foot end hangs down too.
+	var last := points[-1]
+	for column in across.size() - 1:
+		var a := last[column]
+		var b := last[column + 1]
+		for corner: Vector3 in [a, b, Vector3(b.x, -0.1, b.z + 0.012), a, Vector3(b.x, -0.1, b.z + 0.012), Vector3(a.x, -0.1, a.z + 0.012)]:
+			tool.add_vertex(corner)
+	tool.generate_normals()
+	var made := MeshInstance3D.new()
+	made.mesh = tool.commit()
+	made.material_override = LowPoly.painted_material(true)
+	return made
 
 
 ## The bed itself: its frame on wheels, the mattress and pillow, head and

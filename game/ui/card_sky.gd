@@ -54,7 +54,7 @@ func show_at(amount: float, delta: float) -> void:
 	_wait -= delta
 	if _wait <= 0.0:
 		_wait = BLINK * _dice.randf_range(0.7, 1.6)
-		var which := _dice.randi_range(0, 199)
+		var which := _dice.randi_range(0, 35)
 		_changed[which] = not bool(_changed.get(which, false))
 		queue_redraw()
 
@@ -112,22 +112,55 @@ func _roofs(least: float, more: float, colour: Color, lit: float, row: int) -> v
 		index += 1
 
 
-## Riverside, at the left edge, where no words are.
+## Riverside, at the left edge, where no words are: the same building as on
+## the title screen, three floors, the stair tower, the porch and the tanks.
 func _hospital(colour: Color, behind: Color) -> void:
-	var wide := UiKit.px(104)
-	var high := size.y * 0.36
-	var left := UiKit.px(26)
-	var top := size.y - high
-	var wall := colour.lerp(behind, 0.24)
+	var one := minf(UiKit.px(27), size.y * 0.075)
+	var ground := size.y - UiKit.px(8)
+	var left := UiKit.px(22)
+	var wide := one * 6.1
+	var high := one * 3.7
+	var top := ground - high
+	var wall := colour.lerp(behind, 0.26)
+	var edge := wall.lightened(0.07)
+	for index in 3:
+		var at := Vector2(left + one * (0.4 + index * 0.72), top - one * 0.46)
+		draw_rect(Rect2(at, Vector2(one * 0.52, one * 0.46)), colour)
+		draw_rect(Rect2(at + Vector2(one * 0.14, -one * 0.08), Vector2(one * 0.24, one * 0.1)), colour)
+	draw_rect(Rect2(left + one * 2.7, top - one * 0.6, one * 2.5, one * 0.6), wall.darkened(0.16))
+	draw_rect(Rect2(left + one * 2.95, top - one * 0.36, one * 2.0, one * 0.1), Color(CROSS, 0.6))
 	draw_rect(Rect2(left, top, wide, high), wall)
-	draw_rect(Rect2(left + wide * 0.32, top - UiKit.px(13), wide * 0.36, UiKit.px(13)), wall)
-	draw_rect(Rect2(left - UiKit.px(3), top, wide + UiKit.px(6), UiKit.px(3)), wall.lightened(0.08))
-	var middle := Vector2(left + wide * 0.5, top - UiKit.px(6.5))
-	draw_rect(Rect2(middle - Vector2(UiKit.px(4.5), UiKit.px(1.5)), Vector2(UiKit.px(9), UiKit.px(3))), CROSS)
-	draw_rect(Rect2(middle - Vector2(UiKit.px(1.5), UiKit.px(4.5)), Vector2(UiKit.px(3), UiKit.px(9))), CROSS)
-	_windows(Rect2(left + UiKit.px(8), top + UiKit.px(11), wide - UiKit.px(14), high - UiKit.px(34)), UiKit.px(13), 0.55, 0.75, 0)
-	# The door of casualty never closes.
-	draw_rect(Rect2(left + wide * 0.36, size.y - UiKit.px(24), wide * 0.28, UiKit.px(16)), Color(LAMP, 0.7))
+	for line: float in [0.0, 1.22, 2.44]:
+		draw_rect(Rect2(left - one * 0.08, top + one * line, wide + one * 0.16, one * 0.09), edge)
+	# Two floors of windows. Somebody is always up.
+	for row in 2:
+		for column in 6:
+			var which := row * 6 + column
+			var on := _share(which, 40) < 0.6
+			if bool(_changed.get(which, false)):
+				on = not on
+			var at := Vector2(left + one * (0.24 + column * 0.98), top + one * (0.32 + row * 1.22))
+			var pane := Vector2(one * 0.6, one * 0.7)
+			draw_rect(Rect2(at, pane), Color(LAMP, 0.78) if on else Color(1, 1, 1, 0.04))
+			draw_rect(Rect2(at + Vector2(pane.x * 0.46, 0), Vector2(pane.x * 0.08, pane.y)), wall)
+			draw_rect(Rect2(at + Vector2(0, pane.y * 0.28), Vector2(pane.x, pane.y * 0.07)), wall)
+	# The stairs, and the cross over them.
+	var tower := Rect2(left + wide - one * 0.12, top - one * 0.75, one * 1.1, high + one * 0.75)
+	draw_rect(tower, wall.lightened(0.05))
+	draw_rect(Rect2(tower.position - Vector2(one * 0.06, 0), Vector2(tower.size.x + one * 0.12, one * 0.08)), edge)
+	var middle := tower.position + Vector2(tower.size.x * 0.5, one * 0.5)
+	draw_rect(Rect2(middle - Vector2(one * 0.24, one * 0.08), Vector2(one * 0.48, one * 0.16)), CROSS)
+	draw_rect(Rect2(middle - Vector2(one * 0.08, one * 0.24), Vector2(one * 0.16, one * 0.48)), CROSS)
+	for row in 10:
+		for column in 3:
+			draw_rect(Rect2(tower.position + Vector2(one * (0.27 + column * 0.21), one * (1.05 + row * 0.24)), Vector2(one * 0.13, one * 0.13)),
+				Color(LAMP, 0.5 if row > 2 else 0.12))
+	# The porch. The door of casualty never closes.
+	draw_rect(Rect2(left + one * 2.3, ground - one * 0.95, one * 1.7, one * 0.95), Color(LAMP, 0.62))
+	draw_rect(Rect2(left + one * 3.12, ground - one * 0.95, one * 0.06, one * 0.95), wall)
+	draw_rect(Rect2(left + one * 1.95, ground - one * 1.2, one * 2.4, one * 0.26), Color("#A3392F").lerp(behind, 0.25))
+	for x: float in [2.05, 4.15]:
+		draw_rect(Rect2(left + one * x, ground - one * 0.95, one * 0.1, one * 0.95), edge)
 
 
 func _windows(area: Rect2, step: float, lit: float, strong: float, from: int) -> void:
@@ -137,8 +170,6 @@ func _windows(area: Rect2, step: float, lit: float, strong: float, from: int) ->
 		for column in across:
 			var which := from + row * across + column
 			var on := _share(which, 40) < lit
-			if from == 0 and bool(_changed.get(which, false)):
-				on = not on
 			var at := area.position + Vector2(column, row) * step
 			draw_rect(Rect2(at, Vector2(step * 0.55, step * 0.6)), Color(LAMP, strong) if on else Color(1, 1, 1, 0.045 * strong))
 
