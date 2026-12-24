@@ -36,6 +36,8 @@ const BENCH_X := [1.65, 5.15]
 const DESK := Vector3(-4.6, 0, 2.3)
 ## Where the doctor stands to go back through the door, and where they come in.
 const DOOR := Vector3(6.55, 0, 0.6)
+## Where the crash trolley waits for a bad minute, by the far wall.
+const CRASH := Vector3(-6.85, 0, 0.5)
 const WALK_SPEED := 1.3
 const SEAT_HIGH := 0.45
 
@@ -43,6 +45,9 @@ var walk_area: WalkArea
 ## The furniture's own places on the floor (x, z).
 var _things: Array[Rect2] = []
 var trolleys: Array[WardBed] = []
+## The monitor over each trolley, and whose heart it shows (a patient's id).
+var monitors: Array[Node3D] = []
+var _watched: Array[int] = []
 ## Loose things standing on the floor that the doctor's body can walk into
 ## (a drip stand parked between the middle cubicles).
 var floor_props: Array[LooseProp] = []
@@ -85,7 +90,9 @@ func _init() -> void:
 
 func _build() -> void:
 	var centre := Vector3(ROOM.position.x + ROOM.size.x / 2.0, -0.05, ROOM.position.y + ROOM.size.y / 2.0)
-	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.1, ROOM.size.y + 0.2), FLOOR), centre)
+	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.1, ROOM.size.y + 0.2), FLOOR.darkened(0.12)), centre)
+	LowPoly.put(self, LowPoly.tiles(18, 10, 0.8, [FLOOR, FLOOR.darkened(0.035), FLOOR.lightened(0.1), Color("#D6E2DE")], false, 0.012),
+		Vector3(ROOM.position.x, 0.003, ROOM.end.y), Vector3(-PI / 2, 0, 0))
 	# A teal line on the floor in front of the cubicles: wait behind it.
 	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x - 0.4, 0.012, 0.08), TEAL), Vector3(0, 0.006, -0.95))
 	LowPoly.put(self, LowPoly.box(Vector3(ROOM.size.x + 0.4, 3.2, 0.2), WALL), Vector3(centre.x, 1.6, ROOM.position.y - 0.1))
@@ -100,6 +107,13 @@ func _build() -> void:
 	var sign := LabStation.label3d("CASUALTY", 64, Color("#C0392B"))
 	sign.position = Vector3(0, 2.8, ROOM.position.y + 0.02)
 	add_child(sign)
+	# What every casualty has on its walls, and what this one says there.
+	LowPoly.put(_wall(Vector3(-7.18, 1.85, 1.9), PI / 2), HospitalProps.board(["WE SEE THE SICKEST FIRST.", "IF YOU ARE STILL WAITING,", "CONGRATULATIONS."], Vector2(1.5, 0.62), Color("#C0392B"), 24), Vector3.ZERO)
+	LowPoly.put(_wall(Vector3(7.18, 1.7, -1.3), -PI / 2), HospitalProps.gloves_and_sharps(), Vector3.ZERO)
+	var crash := LowPoly.joint(self, "CrashTrolley", CRASH, Vector3(0, PI / 2, 0))
+	LowPoly.put(crash, HospitalProps.crash_trolley(), Vector3.ZERO)
+	walk_area.add_blocker(Rect2(CRASH.x - 0.3, CRASH.z - 0.5, 0.6, 1.0))
+	_things.append(Rect2(CRASH.x - 0.27, CRASH.z - 0.42, 0.54, 0.84))
 	_build_cubicles()
 	_build_benches()
 	_build_desk()
@@ -127,12 +141,12 @@ func _build_cubicles() -> void:
 		var number := LabStation.label3d(str(index + 1), 54, TEAL, 0.005)
 		number.position = Vector3(x, 2.35, ROOM.position.y + 0.03)
 		add_child(number)
-		# A monitor on the wall beside the trolley's head.
-		var screen := LowPoly.box(Vector3(0.42, 0.3, 0.04), Color("#2B2F33"))
-		LowPoly.put(self, screen, Vector3(x + 0.55, 1.55, ROOM.position.y + 0.04))
-		var glow := LowPoly.box(Vector3(0.36, 0.24, 0.01), Color("#7FE0C8"))
-		glow.material_override = LowPoly.glow(Color("#7FE0C8"), 0.5)
-		LowPoly.put(self, glow, Vector3(x + 0.55, 1.55, ROOM.position.y + 0.065))
+		# The gases over the trolley's head, and a monitor beside it.
+		WardBed.bedhead(_wall(Vector3(x + TROLLEY_AT.x, 0, ROOM.position.y + 1.09), 0.0))
+		var screen := HospitalProps.monitor()
+		LowPoly.put(_wall(Vector3(x + 0.72, 1.86, ROOM.position.y), 0.0), screen, Vector3.ZERO)
+		monitors.append(screen)
+		_watched.append(-1)
 	# Curtains between the cubicles, half drawn, on rails.
 	for edge: float in [-3.6, 0.0, 3.6]:
 		LowPoly.put(self, LowPoly.pleats(2.2, 2.15, 9, 0.1, CURTAIN), Vector3(edge, 2.33, -2.9))
@@ -214,6 +228,7 @@ func _build_solids() -> void:
 	for edge: float in [-3.6, 0.0, 3.6]:
 		PhysicsWorld.box(solids, Vector3(edge, 1.2, -2.9), Vector3(0.04, 2.2, 2.2), "Curtain")
 	PhysicsWorld.box(solids, DESK + Vector3(0, 0.5, 0), Vector3(2.3, 1.0, 0.68), "TriageDesk")
+	PhysicsWorld.box(solids, CRASH + Vector3(0, 0.6, 0), Vector3(0.5, 1.2, 0.86), "CrashTrolley")
 
 
 # --- Places ------------------------------------------------------------------------
@@ -335,6 +350,22 @@ func sync(sim: ShiftSim, delta: float, everyone: Array = []) -> void:
 		_settled = true
 	for id: int in bodies.keys():
 		_step(id, delta, walkers)
+	_read_monitors()
+
+
+## The monitors show the hearts of whoever is lying under them.
+func _read_monitors() -> void:
+	for index in monitors.size():
+		var who := -1
+		var vitals := {}
+		for id: int in bodies:
+			var patient: ShiftPatient = bodies[id]["patient"]
+			if bodies[id]["state"] == "lying" and patient.cubicle == index:
+				who = id
+				vitals = patient.vitals
+		if who != _watched[index]:
+			_watched[index] = who
+			HospitalProps.watch(monitors[index], vitals)
 
 
 ## The doctor has just come in: whoever is already waiting is sitting down,

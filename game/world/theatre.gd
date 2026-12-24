@@ -145,14 +145,14 @@ func _build_rooms() -> void:
 	# Floors: ward and corridor, then the theatre's darker green floor.
 	LowPoly.put(self, LowPoly.box(Vector3(11.4, 0.1, 8.0), WARD_FLOOR), Vector3(-4.5, -0.05, 0))
 	LowPoly.put(self, LowPoly.box(Vector3(9.0, 0.1, 8.0), THEATRE_FLOOR), Vector3(5.7, -0.05, 0))
-	for ix in 5:
-		for iz in 4:
-			if (ix + iz) % 2 == 0:
-				LowPoly.put(self, LowPoly.box(Vector3(1.9, 0.01, 1.9), WARD_FLOOR.darkened(0.05)), Vector3(-9.2 + ix * 2.0 + 0.95, 0.005, -3.0 + iz * 2.0))
+	LowPoly.put(self, LowPoly.tiles(12, 8, 0.95, Ward.FLOOR_TILES, false, 0.012), Vector3(-10.2, 0.003, 3.8), Vector3(-PI / 2, 0, 0))
 	# Back wall all along, side walls, and the wall between corridor and theatre.
 	LowPoly.put(self, LowPoly.box(Vector3(20.6, 3.2, 0.2), WALL), Vector3(0.1, 1.6, -4.1))
 	LowPoly.put(self, LowPoly.box(Vector3(9.2, 3.2, 0.22), THEATRE_WALL), Vector3(5.7, 1.6, -3.98))
-	LowPoly.put(self, LowPoly.box(Vector3(20.6, 0.16, 0.24), TEAL), Vector3(0.1, 0.08, -3.98))
+	LowPoly.put(self, LowPoly.box(Vector3(9.2, 0.16, 0.24), TEAL), Vector3(5.8, 0.08, -3.98))
+	HospitalProps.dado(LowPoly.joint(self, "OnWall", Vector3(-4.4, 0, -4.0)), 11.4)
+	HospitalProps.dado(LowPoly.joint(self, "OnWall", Vector3(-10.1, 0, 0), Vector3(0, PI / 2, 0)), 8.0)
+	HospitalProps.dado(LowPoly.joint(self, "OnWall", Vector3(1.29, 0, 0), Vector3(0, -PI / 2, 0)), 8.0, [[-1.5, 0.5]])
 	for x: float in [-10.2, 10.2]:
 		LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, 8.0), WALL.darkened(0.04)), Vector3(x, 1.6, 0))
 	# The theatre wall, with a doorway near the front.
@@ -189,7 +189,7 @@ func _build_doors() -> void:
 		var leaf := LowPoly.joint(self, "DoorL" if side < 0 else "DoorR", Vector3(1.4, 0, DOORWAY.x if side < 0 else DOORWAY.y))
 		var wide := (DOORWAY.y - DOORWAY.x) / 2.0
 		var middle := -side * wide / 2.0
-		LowPoly.put(leaf, LowPoly.box(Vector3(0.06, 2.58, wide - 0.012), Color("#9CC7D9")), Vector3(0, 1.3, middle))
+		LowPoly.put(leaf, LowPoly.box(Vector3(0.06, 2.58, wide - 0.012), Color("#7FB9CC")), Vector3(0, 1.3, middle))
 		for face: int in [-1, 1]:
 			LowPoly.put(leaf, LowPoly.box(Vector3(0.012, 0.6, 0.32), Color("#E8F4F8")), Vector3(0.032 * face, 1.62, middle))
 			LowPoly.put(leaf, LowPoly.box(Vector3(0.012, 0.4, wide - 0.06), Color("#8FA1A6")), Vector3(0.032 * face, 0.24, middle))

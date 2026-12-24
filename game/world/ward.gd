@@ -205,6 +205,7 @@ const DAY_CASES := {
 
 const WALL := Color("#EEF2EC")
 const FLOOR := Color("#D9E2DC")
+const FLOOR_TILES := [Color("#D9E2DC"), Color("#D0DAD4"), Color("#DFE7E1"), Color("#D5DEDD")]
 const TEAL := Color("#127C80")
 const DAY_SKY := Color("#A9C3C8")
 const NIGHT_SKY := Color("#16222E")
@@ -448,12 +449,8 @@ func _ready() -> void:
 # --- The room -------------------------------------------------------------------
 
 func _build_room() -> void:
-	LowPoly.put(self, LowPoly.box(Vector3(18.6, 0.1, 8.2), FLOOR), Vector3(0.3, -0.05, 0))
-	for ix in 9:
-		for iz in 4:
-			if (ix + iz) % 2 == 0:
-				LowPoly.put(self, LowPoly.box(Vector3(1.9, 0.01, 1.9), FLOOR.darkened(0.05)),
-					Vector3(-8.0 + ix * 2.0, 0.005, -3.0 + iz * 2.0))
+	LowPoly.put(self, LowPoly.box(Vector3(18.6, 0.1, 8.2), FLOOR.darkened(0.1)), Vector3(0.3, -0.05, 0))
+	LowPoly.put(self, LowPoly.tiles(20, 9, 0.93, FLOOR_TILES, false, 0.012), Vector3(-9.0, 0.003, 4.1), Vector3(-PI / 2, 0, 0))
 	# The back wall, the end walls and a teal skirting.
 	LowPoly.put(self, LowPoly.box(Vector3(18.8, 3.2, 0.2), WALL), Vector3(0.3, 1.6, -4.1))
 	LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, 8.2), WALL.darkened(0.04)), Vector3(-9.1, 1.6, 0))
