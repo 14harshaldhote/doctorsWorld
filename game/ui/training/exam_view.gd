@@ -207,6 +207,19 @@ func spot_button(spot_id: String) -> Button:
 	return holder.get_node("Dot") as Button if holder != null else null
 
 
+## Where the places nobody has examined yet are on the screen, names and all,
+## and the button to decide.
+func waiting() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for spot_id: String in _spots:
+		var holder: Control = _spots[spot_id]
+		if holder.is_visible_in_tree() and not _exam().is_examined(spot_id):
+			out.append(holder.get_global_rect())
+	if _decide != null and _decide.is_visible_in_tree():
+		out.append(_decide.get_global_rect())
+	return out
+
+
 func choice_button(diagnosis_id: String) -> Button:
 	return _choice_buttons.get(diagnosis_id)
 
@@ -228,12 +241,14 @@ func _spread_dots() -> void:
 	var centres: Array[Vector2] = []
 	for holder in shown:
 		centres.append(holder.position + Vector2(holder.size.x / 2.0, half))
+	# A dot over a panel stays far enough up for its name, which hangs under it.
+	var named := shown[0].size.y - UiKit.px(DOT)
 	var panels: Array[Rect2] = []
 	for panel: Control in [_header, _notes_card, monitor, _coach_box, _decide]:
 		if panel != null and panel.is_visible_in_tree():
-			panels.append(Rect2(panel.global_position - global_position, panel.size).grow(UiKit.px(4)))
+			panels.append(Rect2(panel.global_position - global_position, panel.size).grow(UiKit.px(4)).grow_side(SIDE_TOP, named))
 	for rect in keep_clear:
-		panels.append(Rect2(rect.position - global_position, rect.size).grow(UiKit.px(4)))
+		panels.append(Rect2(rect.position - global_position, rect.size).grow(UiKit.px(4)).grow_side(SIDE_TOP, named))
 	var screen := get_viewport_rect().size if is_inside_tree() else size
 	var edge := UiKit.safe_insets()
 	var inside := Rect2(Vector2(edge.x + half, edge.y + half),

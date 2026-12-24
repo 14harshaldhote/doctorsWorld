@@ -158,5 +158,21 @@ func test_a_hint_is_never_over_a_face() -> void:
 	expect(Rect2(Vector2.ZERO, bar.size).encloses(on), "and it's all there")
 	bar.tick(0.0)
 	expect_equal(bar._hint.get_global_rect().position, on.position, "it stays while it is read")
+	# Face to face, with a place to press under all but one of them: a face
+	# can wait, a place to press can't.
+	bar.say("")
+	bar.tick(0.0)
+	bar._faces = [Rect2(Vector2.ZERO, bar.size)] as Array[Rect2]
+	bar.to_touch = [Rect2(bar.size.x * 0.45, 0, bar.size.x * 0.55, bar.size.y)] as Array[Rect2]
+	bar.say("One more, to be read over somebody's chin.")
+	bar.tick(0.0)
+	on = bar._hint.get_global_rect()
+	expect(not on.intersects(bar.to_touch[0]), "%s is over a place to press" % on)
+	# The view turned, and now such a place comes under it: it steps aside.
+	bar.to_touch = [Rect2(0, 0, bar.size.x * 0.6, bar.size.y)] as Array[Rect2]
+	for frame in 60:
+		bar.tick(1.0 / 60.0)
+	on = bar._hint.get_global_rect()
+	expect(not on.intersects(bar.to_touch[0]), "%s stayed in a finger's way" % on)
 	bar.get_parent().free()
 	camera.free()

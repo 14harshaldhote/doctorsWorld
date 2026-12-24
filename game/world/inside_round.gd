@@ -1014,6 +1014,7 @@ func hold(camera: FitCamera, _delta: float) -> void:
 	ward.hud.toasts_wait = not view.drawn and ward.is_talking()
 	ward.talk_ui.make_room(UiKit.px(52), left)
 	bar.over = ward.talk_ui.line_height()
+	bar.to_touch = (ward.view as ExamView).waiting() if ward.view is ExamView else ([] as Array[Rect2])
 	if ward.view != null:
 		ward.view.elsewhere = open and not _line.is_empty()
 		ward.view.make_room(left)

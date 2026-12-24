@@ -17,6 +17,8 @@ const PAD := 92.0
 const TOOL_CLEAR := 14.0
 ## The picture on each sign (Mark).
 const PICTURES := {"trolley": "trolley", "table": "bed", "ask": "chat", "listen": "listen", "kit": "flask", "notes": "notes", "sit": "seat"}
+## What a hint over a place to be touched counts, when all of a face is 1.
+const TOUCHED := 10.0
 ## How long the words of something new stay out, and how near the middle of
 ## the view a sign has to be to say them again (a share of its height).
 const NEWS := 1.8
@@ -36,6 +38,8 @@ var _column: Control
 var _hint_at := -1
 ## Where the faces are on the screen, as they were last asked for.
 var _faces: Array[Rect2] = []
+## Places on the patient that wait for a finger.
+var to_touch: Array[Rect2] = []
 ## How much of the bottom somebody else's words take: the hint sits on them.
 var over := 0.0
 var _bubble: PanelContainer
@@ -207,13 +211,14 @@ func tick(delta: float) -> void:
 	var room := UiKit.px(PAD + 10) if pad.visible else 0.0
 	_column.offset_top = -UiKit.px(16) - UiKit.safe_insets().z - maxf(room, over)
 	_column.offset_bottom = _column.offset_top
-	_lay_hint()
+	_lay_hint(delta)
 
 
 ## The hint sits over the buttons at the left, or at the foot of the screen
-## further along where that would be somebody's face. It stays where it is
-## while it is read.
-func _lay_hint() -> void:
+## further along where that would be somebody's face or a place to be
+## touched. With no such place left it goes where it hides least. It stays
+## where it is while it is read, unless a finger has to go there.
+func _lay_hint(delta: float) -> void:
 	if not _hint.visible:
 		_hint_at = -1
 		return
@@ -229,16 +234,32 @@ func _lay_hint() -> void:
 	var places: Array[Vector2] = [Vector2(left, foot - buttons - _hint.size.y),
 		Vector2(minf(left + UiKit.px(PAD), right), foot - _hint.size.y), Vector2((size.x - _hint.size.x) / 2.0, foot - _hint.size.y),
 		Vector2(right, foot - _hint.size.y)]
-	if _hint_at < 0:
-		_hint_at = 0
-		var not_over: Array[Rect2] = _lists()
-		not_over.append_array(_faces)
+	var fresh := _hint_at < 0
+	var least := INF if fresh else _hides(Rect2(places[_hint_at], _hint.size))
+	# Once it's there only a place to be touched moves it.
+	if fresh or least >= TOUCHED:
+		least -= 0.0 if fresh else TOUCHED / 2.0
 		for index in places.size():
-			var on := Rect2(places[index], _hint.size)
-			if not not_over.any(func(face: Rect2) -> bool: return face.grow(UiKit.px(12)).intersects(on)):
+			var hides := _hides(Rect2(places[index], _hint.size))
+			if hides < least:
+				least = hides
 				_hint_at = index
-				break
-	_hint.position = places[_hint_at]
+	_hint.position = places[_hint_at] if fresh else _hint.position.lerp(places[_hint_at], 1.0 - exp(-10.0 * delta))
+
+
+## How much of what matters something standing there would hide: what has to
+## be touched and the lists count for more than all of a face does.
+func _hides(on: Rect2) -> float:
+	var air := UiKit.px(12)
+	var out := 0.0
+	for face in _faces:
+		out += face.grow(air).intersection(on).get_area() / on.get_area()
+	var hands: Array[Rect2] = _lists()
+	hands.append_array(to_touch)
+	for place_there in hands:
+		if place_there.grow(air).intersects(on):
+			out += TOUCHED
+	return out
 
 
 ## What else stands at the foot of the screen.
