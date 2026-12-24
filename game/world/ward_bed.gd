@@ -173,13 +173,13 @@ static func furniture(parent: Node3D, width: float, trolley: bool) -> MeshInstan
 	# It hangs over both sides, with the sheet turned over at the top.
 	for side: float in [-1.0, 1.0]:
 		LowPoly.put(flat, LowPoly.box(Vector3(0.014, 0.17, 1.17), BLANKET.darkened(0.06)), Vector3(side * (width / 2.0 - 0.014), -0.09, 0), Vector3(0, 0, side * 0.05))
-	LowPoly.put(flat, LowPoly.soft_box(Vector3(width - 0.02, 0.046, 0.17), Color.WHITE, 0.016), Vector3(0, 0.002, -0.54))
+	LowPoly.put(flat, LowPoly.box(Vector3(width - 0.02, 0.046, 0.17), Color.WHITE), Vector3(0, 0.002, -0.54))
 	if not trolley:
 		# The head: two posts with a panel between them, and a lower one at the
 		# foot with the chart on it.
 		for end: Array in [[-1.0, 0.72, 0.76], [1.0, 0.42, 0.62]]:
 			var z := float(end[0]) * 1.0
-			LowPoly.put(parent, LowPoly.soft_box(Vector3(0.88, float(end[1]) - 0.12, 0.04), Color("#DCE7E6"), 0.018), Vector3(0, float(end[2]), z))
+			LowPoly.put(parent, LowPoly.box(Vector3(0.88, float(end[1]) - 0.12, 0.04), Color("#DCE7E6")), Vector3(0, float(end[2]), z))
 			LowPoly.put(parent, LowPoly.box(Vector3(0.84, 0.045, 0.046), TEAL), Vector3(0, float(end[2]) + float(end[1]) / 2.0 - 0.12, z))
 			for side: float in [-1.0, 1.0]:
 				LowPoly.put(parent, LowPoly.cylinder(0.022, 0.022, float(end[1]) + 0.3, 6, STEEL), Vector3(side * 0.46, float(end[2]) - 0.13, z))
@@ -188,7 +188,7 @@ static func furniture(parent: Node3D, width: float, trolley: bool) -> MeshInstan
 	for x: float in [-width * 0.44, width * 0.44]:
 		for z: float in [-0.9, 0.9]:
 			LowPoly.put(parent, LowPoly.box(Vector3(0.034, 0.44, 0.034), STEEL_DARK), Vector3(x, 0.26, z))
-			LowPoly.put(parent, LowPoly.cylinder(0.05, 0.05, 0.03, 8, Color("#2B2B2B")), Vector3(x, 0.05, z), Vector3(0, 0, PI / 2))
+			LowPoly.put(parent, LowPoly.cylinder(0.05, 0.05, 0.03, 6, Color("#2B2B2B")), Vector3(x, 0.05, z), Vector3(0, 0, PI / 2))
 	LowPoly.put(parent, LowPoly.shadow_blob(1.0, Vector2(0.55, 1.0)), Vector3.ZERO)
 	return flat
 
@@ -197,7 +197,7 @@ static func furniture(parent: Node3D, width: float, trolley: bool) -> MeshInstan
 static func cupboard(parent: Node3D, at: Vector3, jug: bool = true) -> Node3D:
 	var locker := LowPoly.joint(parent, "Locker", at)
 	LowPoly.put(locker, LowPoly.box(Vector3(0.45, 0.62, 0.42), Color("#E2C7A4")), Vector3(0, 0.37, 0))
-	LowPoly.put(locker, LowPoly.soft_box(Vector3(0.49, 0.03, 0.46), Color("#CFAF87"), 0.01), Vector3(0, 0.695, 0))
+	LowPoly.put(locker, LowPoly.box(Vector3(0.49, 0.03, 0.46), Color("#CFAF87")), Vector3(0, 0.695, 0))
 	LowPoly.put(locker, LowPoly.box(Vector3(0.39, 0.06, 0.36), STEEL_DARK), Vector3(0, 0.03, 0))
 	LowPoly.put(locker, LowPoly.box(Vector3(0.4, 0.13, 0.012), Color("#EBD5B6")), Vector3(0, 0.595, 0.212))
 	LowPoly.put(locker, LowPoly.box(Vector3(0.4, 0.4, 0.012), Color("#EBD5B6")), Vector3(0, 0.3, 0.212))
@@ -205,9 +205,9 @@ static func cupboard(parent: Node3D, at: Vector3, jug: bool = true) -> Node3D:
 	LowPoly.put(locker, LowPoly.box(Vector3(0.014, 0.1, 0.02), STEEL_DARK), Vector3(0.15, 0.34, 0.224))
 	if jug:
 		# The steel jug with its glass upside down, as everywhere.
-		LowPoly.put(locker, LowPoly.cylinder(0.042, 0.055, 0.15, 9, STEEL), Vector3(0.08, 0.785, 0.02))
+		LowPoly.put(locker, LowPoly.cylinder(0.042, 0.055, 0.15, 7, STEEL), Vector3(0.08, 0.785, 0.02))
 		LowPoly.put(locker, LowPoly.box(Vector3(0.012, 0.09, 0.03), STEEL), Vector3(0.14, 0.79, 0.02))
-		LowPoly.put(locker, LowPoly.cylinder(0.026, 0.033, 0.075, 8, Color("#BFE7F0")), Vector3(-0.06, 0.748, 0.07))
+		LowPoly.put(locker, LowPoly.cylinder(0.026, 0.033, 0.075, 6, Color("#BFE7F0")), Vector3(-0.06, 0.748, 0.07))
 	return locker
 
 
@@ -219,7 +219,7 @@ static func bedhead(parent: Node3D) -> void:
 	LowPoly.put(panel, LowPoly.box(Vector3(1.46, 0.022, 0.054), TEAL), Vector3(0, -0.06, 0))
 	for outlet: Array in [[-0.6, Color("#FFFFFF")], [-0.47, Color("#F5D04A")]]:
 		LowPoly.put(panel, LowPoly.box(Vector3(0.066, 0.066, 0.014), STEEL_DARK), Vector3(float(outlet[0]), 0.018, 0.026))
-		LowPoly.put(panel, LowPoly.cylinder(0.025, 0.025, 0.032, 8, outlet[1]), Vector3(float(outlet[0]), 0.018, 0.028), Vector3(PI / 2, 0, 0))
+		LowPoly.put(panel, LowPoly.cylinder(0.025, 0.025, 0.032, 6, outlet[1]), Vector3(float(outlet[0]), 0.018, 0.028), Vector3(PI / 2, 0, 0))
 	# The oxygen's flow meter, with its little bottle.
 	LowPoly.put(panel, LowPoly.box(Vector3(0.024, 0.13, 0.024), Color("#CFE9F2")), Vector3(-0.6, 0.09, 0.055))
 	LowPoly.put(panel, LowPoly.cylinder(0.03, 0.026, 0.07, 6, Color("#9FD6EA")), Vector3(-0.6, -0.05, 0.055))
@@ -230,7 +230,7 @@ static func bedhead(parent: Node3D) -> void:
 	LowPoly.put(panel, LowPoly.box(Vector3(0.008, 0.34, 0.008), Color("#F4F7F7").darkened(0.12)), Vector3(0.2, -0.17, 0.034), Vector3(0, 0, 0.12))
 	LowPoly.put(panel, LowPoly.box(Vector3(0.026, 0.05, 0.024), Color("#D9593D")), Vector3(0.22, -0.35, 0.036))
 	LowPoly.put(panel, LowPoly.box(Vector3(0.016, 0.24, 0.016), STEEL_DARK), Vector3(0.6, 0.12, 0.09), Vector3(0.7, 0, 0))
-	LowPoly.put(panel, LowPoly.cylinder(0.03, 0.06, 0.08, 8, TEAL), Vector3(0.6, 0.2, 0.19), Vector3(0.5, 0, 0))
+	LowPoly.put(panel, LowPoly.cylinder(0.03, 0.06, 0.08, 6, TEAL), Vector3(0.6, 0.2, 0.19), Vector3(0.5, 0, 0))
 
 
 ## What somebody who walked off in the night left behind: the drip, still

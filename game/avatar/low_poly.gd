@@ -330,6 +330,40 @@ static func strip(way: Array, wide: float, thick: float, colour: Color, joined: 
 	return made
 
 
+## A body, a sleeve: rings from the bottom up, each [height, half its width,
+## half its depth, how far forward it stands]. A flat side faces the front, and
+## both ends are closed.
+static func trunk(rings: Array, sides: int, colour: Color, part_name: String = "") -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	var rims: Array[PackedVector3Array] = []
+	for ring: Array in rings:
+		var rim := PackedVector3Array()
+		for side in sides:
+			var turn := TAU * (side + 0.5) / sides
+			rim.append(Vector3(sin(turn) * float(ring[1]), float(ring[0]), cos(turn) * float(ring[2]) + (float(ring[3]) if ring.size() > 3 else 0.0)))
+		rims.append(rim)
+	for part in rims.size() - 1:
+		for side in sides:
+			var next := (side + 1) % sides
+			for corner: Vector3 in [rims[part][side], rims[part + 1][next], rims[part][next],
+					rims[part][side], rims[part + 1][side], rims[part + 1][next]]:
+				tool.add_vertex(corner)
+	for side in range(1, sides - 1):
+		for corner: int in [0, side, side + 1]:
+			tool.add_vertex(rims[0][corner])
+		for corner: int in [0, side + 1, side]:
+			tool.add_vertex(rims[-1][corner])
+	tool.generate_normals()
+	var made := MeshInstance3D.new()
+	made.mesh = tool.commit()
+	made.material_override = material(colour)
+	if not part_name.is_empty():
+		made.name = part_name
+	return made
+
+
 ## Something soft and round along a way: a ponytail, a braid. Each step is
 ## [where, how thick]; the way stays in the plane of up and forwards. Both
 ## ends are closed.

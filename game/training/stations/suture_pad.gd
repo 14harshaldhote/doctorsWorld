@@ -53,9 +53,14 @@ func _build() -> void:
 	for point in task.curve():
 		var local := pad_to_local(point)
 		line.append(Vector2(local.x, -local.z))
-	# The lips of the cut stand up a little, and are sore.
-	LowPoly.put(_pad, LowPoly.ribbon(line, 0.026, SKIN.lerp(Color("#D9776A"), 0.3)), Vector3(0, 0.0004, 0), Vector3(-PI / 2, 0, 0))
-	LowPoly.put(_pad, LowPoly.ribbon(line, 0.016, SKIN.lerp(Color("#D9776A"), 0.65)), Vector3(0, 0.0007, 0), Vector3(-PI / 2, 0, 0))
+	# The lips of the cut stand up a little, and are sore. Wide and soft, they
+	# need only every third point of it.
+	var lips := PackedVector2Array()
+	for index in line.size():
+		if index % 3 == 0 or index == line.size() - 1:
+			lips.append(line[index])
+	LowPoly.put(_pad, LowPoly.ribbon(lips, 0.026, SKIN.lerp(Color("#D9776A"), 0.3)), Vector3(0, 0.0004, 0), Vector3(-PI / 2, 0, 0))
+	LowPoly.put(_pad, LowPoly.ribbon(lips, 0.016, SKIN.lerp(Color("#D9776A"), 0.65)), Vector3(0, 0.0007, 0), Vector3(-PI / 2, 0, 0))
 	_wound = LowPoly.ribbon(line, 0.009, Color("#9E2B2B"))
 	LowPoly.put(_pad, _wound, Vector3(0, 0.001, 0), Vector3(-PI / 2, 0, 0))
 	var inner := LowPoly.ribbon(line, 0.0035, Color("#5E1414"))

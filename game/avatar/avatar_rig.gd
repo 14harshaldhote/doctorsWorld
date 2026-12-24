@@ -23,6 +23,12 @@ const HIP_HEIGHT := 0.705
 const HEAD_SCALE := 1.18
 const HEAD_RADIUS := 0.17
 const HEAD_CENTRE := Vector3(0.0, 0.16, 0.01)
+## The body from the hips up: height, and half its width there. The shoulders
+## slope up to the neck. Half as deep again is the depth (DEEP).
+const CHEST := [[-0.055, 0.166], [0.12, 0.163], [0.36, 0.193], [0.452, 0.19], [0.492, 0.142], [0.522, 0.07]]
+const COAT_LINE := [[-0.11, 0.219], [0.14, 0.207], [0.37, 0.211], [0.462, 0.207], [0.506, 0.152], [0.536, 0.082]]
+const DEEP := 0.66
+static var _shoe_mesh: Mesh
 const HAIR_TIE := Color("#8C3A46")
 ## Beards: how thick at the cheeks, and at the chin.
 const STUBBLE := Vector2(0.005, 0.006)
@@ -405,14 +411,14 @@ func build() -> void:
 		LowPoly.put(hip, LowPoly.cylinder(0.078 * width, 0.062, 0.34, 6, trousers), Vector3(0, -0.17, 0))
 		var knee := _add_joint(hip, "Knee" + suffix, Vector3(0, -0.34, 0))
 		LowPoly.put(knee, LowPoly.cylinder(0.06, 0.052, 0.31, 6, trousers), Vector3(0, -0.155, 0))
-		LowPoly.put(knee, LowPoly.box(Vector3(0.11, 0.06, 0.21), SHOE), Vector3(0, -0.335, 0.035))
+		LowPoly.put(knee, _shoe(), Vector3(0, -0.365, 0.0))
+	if outfit not in ["kurta", "gown", "theatre"]:
+		hips.add_child(LowPoly.trunk([[-0.085, 0.09 * width, 0.062], [0.0, 0.157 * width, 0.103]], 8, trousers))
 
-	# Torso in scrubs, with a V of skin at the neck.
-	LowPoly.put(torso, LowPoly.cylinder(0.19, 0.16, 0.5, 7, scrubs, "Chest"), Vector3(0, 0.25, 0), Vector3.ZERO,
-		Vector3(width, 1.0, 0.64))
+	# Torso in scrubs, with a V of skin at the neck and its trim.
+	torso.add_child(LowPoly.trunk(_rings(CHEST, width), 8, scrubs, "Chest"))
 	if outfit != "theatre":
-		LowPoly.put(torso, LowPoly.cylinder(0.045, 0.0, 0.08, 3, skin, "NeckV"), Vector3(0, 0.46, 0.098),
-			Vector3(0.12, PI, 0))
+		_build_neckline(torso, width, skin, scrubs)
 	var coat := config.coat and doctor
 	if coat:
 		_build_coat(torso, width, scrubs)
@@ -428,12 +434,19 @@ func build() -> void:
 		var forearm := sleeve if long_sleeves else skin
 		var hand_colour := GLOVE if outfit == "theatre" else skin
 		var cuff := 0.068 if outfit == "gown" else 0.05
-		LowPoly.put(shoulder, LowPoly.cylinder(0.058, cuff, 0.3, 6, sleeve), Vector3(0, -0.15, 0))
+		# Round over the shoulder, so it's still one body with an arm up.
+		var top := 0.063 if coat else 0.059
+		shoulder.add_child(LowPoly.trunk([[-0.3, cuff, cuff], [-0.12, 0.056, 0.058], [-0.025, top, top], [0.014, top * 0.66, top * 0.75]],
+			6, sleeve))
 		var elbow := _add_joint(shoulder, "Elbow" + suffix, Vector3(0, -0.3, 0))
-		LowPoly.put(elbow, LowPoly.cylinder(cuff, cuff * 1.15 if outfit == "gown" else 0.044, 0.25, 6, forearm),
-			Vector3(0, -0.125, 0))
 		if long_sleeves:
-			LowPoly.put(elbow, LowPoly.cylinder(0.042, 0.042, 0.03, 6, hand_colour), Vector3(0, -0.26, 0))
+			var wide := cuff * 1.15 if outfit == "gown" else 0.046
+			elbow.add_child(LowPoly.trunk([[-0.25, wide, wide], [0.018, cuff * 0.96, cuff * 0.96]], 6, forearm))
+			LowPoly.put(elbow, LowPoly.cylinder(0.034, 0.031, 0.05, 6, hand_colour), Vector3(0, -0.262, 0))
+		else:
+			# A bare arm: fuller under the elbow, thin at the wrist.
+			elbow.add_child(LowPoly.trunk([[-0.276, 0.031, 0.024], [-0.2, 0.034, 0.031], [-0.07, 0.045, 0.045], [0.02, 0.04, 0.042]],
+				6, forearm))
 		LowPoly.put(elbow, _hand(side, hand_colour, "Hand" + suffix), Vector3(0, -0.31, 0))
 		if side < 0 and config.watch and outfit not in ["gown", "theatre"]:
 			var watch := Node3D.new()
@@ -462,6 +475,32 @@ func build() -> void:
 	set_pose(0.0, 0.0)
 	_update_upper(0.0, true)
 	rebuilt.emit()
+
+
+## A shoe, seen from the side as a line from heel to toe, narrower in front.
+## Everybody shares the one mesh.
+static func _shoe() -> MeshInstance3D:
+	if _shoe_mesh == null:
+		var line := [Vector2(-0.066, 0.0), Vector2(0.128, 0.0), Vector2(0.142, 0.022), Vector2(0.1, 0.045), Vector2(0.05, 0.062), Vector2(-0.062, 0.072)]
+		var tool := SurfaceTool.new()
+		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+		tool.set_smooth_group(-1)
+		var sides: Array[PackedVector3Array] = []
+		for side: int in [-1, 1]:
+			var points := PackedVector3Array()
+			for at: Vector2 in line:
+				points.append(Vector3(side * lerpf(0.053, 0.044, smoothstep(0.03, 0.14, at.x)), at.y, at.x))
+			sides.append(points)
+		for index in line.size():
+			var next := (index + 1) % line.size()
+			for corner: Vector3 in [sides[0][index], sides[1][next], sides[0][next], sides[0][index], sides[1][index], sides[1][next]]:
+				tool.add_vertex(corner)
+		for index in range(1, line.size() - 1):
+			for corner: Vector3 in [sides[0][0], sides[0][index], sides[0][index + 1], sides[1][0], sides[1][index + 1], sides[1][index]]:
+				tool.add_vertex(corner)
+		tool.generate_normals()
+		_shoe_mesh = tool.commit()
+	return layer(_shoe_mesh, SHOE)
 
 
 ## A hand, as one mesh: a palm, four fingers a little bent, and a thumb in
@@ -547,8 +586,8 @@ func _scarf(width: float, colour: Color) -> MeshInstance3D:
 	var across := config.facial_hair == 0 and config.hair_style in [5, 6, 7, 8, 9, 10]
 	# Up over the front edge of the shoulder, and down behind it.
 	var over: Array = []
-	for back: float in [0.1, 0.0, -0.1]:
-		over.append([Vector3(-0.112 * width, 0.507, back), Vector3(0, 1.0, back * 7.0)])
+	for back: float in [0.075, 0.0, -0.075]:
+		over.append([Vector3(-0.112 * width, 0.485 if back != 0.0 else 0.512, back), Vector3(-0.5, 1.0, back * 9.0)])
 	if across:
 		for step: Vector2 in [Vector2(-38, 0.455), Vector2(-14, 0.35), Vector2(12, 0.235), Vector2(42, 0.13), Vector2(88, 0.085),
 				Vector2(138, 0.13), Vector2(168, 0.235), Vector2(194, 0.35), Vector2(218, 0.455)]:
@@ -564,12 +603,46 @@ func _scarf(width: float, colour: Color) -> MeshInstance3D:
 	return LowPoly.strip(way, 0.095, 0.014, colour, false, "Scarf")
 
 
+## Rings for LowPoly.trunk from a line of heights and widths.
+static func _rings(line: Array, width: float) -> Array:
+	var made: Array = []
+	for step: Array in line:
+		made.append([step[0], float(step[1]) * width, float(step[1]) * DEEP])
+	return made
+
+
+## How wide such a line is at a height.
+static func _wide_at(line: Array, high: float) -> float:
+	for index in line.size() - 1:
+		if high <= float(line[index + 1][0]):
+			return lerpf(line[index][1], line[index + 1][1], clampf(inverse_lerp(line[index][0], line[index + 1][0], high), 0.0, 1.0))
+	return float(line[-1][1])
+
+
+## The front of the body or the coat at a height: the flat side of the trunk.
+static func _front_at(line: Array, high: float) -> float:
+	return _wide_at(line, high) * DEEP * cos(PI / 8.0)
+
+
+## A V of skin at the neck, with the trim that runs down to its point.
+func _build_neckline(torso: Node3D, width: float, skin: Color, main: Color) -> void:
+	var way: Array = []
+	for step: Vector2 in [Vector2(0.385, 0.06), Vector2(0.445, 0.62), Vector2(0.49, 1.0), Vector2(0.516, 1.05)]:
+		way.append([Vector3(0, step.x, _front_at(CHEST, step.x) + 0.002), Vector3(0, 0.4 if step.x > 0.44 else 0.0, 1), step.y])
+	torso.add_child(LowPoly.strip(way, 0.092, 0.004, skin))
+	var trim: Array = []
+	for step: Vector3 in [Vector3(-0.056, 0.51, 0.0), Vector3(-0.047, 0.488, 0), Vector3(-0.03, 0.445, 0), Vector3(0.0, 0.378, 0),
+			Vector3(0.03, 0.445, 0), Vector3(0.047, 0.488, 0), Vector3(0.056, 0.51, 0.0)]:
+		trim.append([Vector3(step.x, step.y, _front_at(CHEST, step.y) + 0.004), Vector3(0, 0.4 if step.y > 0.44 else 0.0, 1)])
+	torso.add_child(LowPoly.strip(trim, 0.016, 0.006, main.darkened(0.14), false))
+
+
 ## A place on the chest, at an angle from straight ahead and a height over
 ## the hips, and which way is out there (for LowPoly.strip).
 static func _on_the_chest(turn: float, high: float, width: float) -> Array:
-	var round_it := lerpf(0.16, 0.19, high / 0.5) + 0.007
-	return [Vector3(sin(turn) * round_it * width, high, cos(turn) * round_it * 0.64),
-		Vector3(sin(turn) / width, 0.0, cos(turn) / 0.64)]
+	var round_it := _wide_at(CHEST, high) + 0.004
+	return [Vector3(sin(turn) * round_it * width, high, cos(turn) * round_it * DEEP),
+		Vector3(sin(turn) / width, 0.0, cos(turn) / DEEP)]
 
 
 func _build_mortarboard(head: Node3D) -> void:
@@ -593,14 +666,31 @@ func _build_coat(torso: Node3D, width: float, scrubs: Color) -> void:
 	coat.name = "Coat"
 	torso.add_child(coat)
 	_joints["Coat"] = coat
-	LowPoly.put(coat, LowPoly.cylinder(0.205, 0.218, 0.62, 7, COAT), Vector3(0, 0.2, 0), Vector3.ZERO,
-		Vector3(width, 1.0, 0.68))
-	var front := 0.218 * 0.68 + 0.004
-	# The open front shows the scrubs underneath.
-	LowPoly.put(coat, LowPoly.box(Vector3(0.085 * width, 0.4, 0.012), scrubs), Vector3(0, 0.29, front - 0.004))
+	coat.add_child(LowPoly.trunk(_rings(COAT_LINE, width), 8, COAT))
+	# The open front shows the scrubs underneath, and the V of the neck.
+	var open: Array = []
+	for step: Vector2 in [Vector2(-0.1, 1.15), Vector2(0.2, 1.0), Vector2(0.38, 1.0), Vector2(0.452, 1.15), Vector2(0.503, 1.35), Vector2(0.53, 1.2)]:
+		open.append([Vector3(0, step.x, _front_at(COAT_LINE, step.x) + 0.0015), Vector3(0, 0.5 if step.x > 0.45 else 0.0, 1), step.y])
+	coat.add_child(LowPoly.strip(open, 0.07 * width, 0.003, scrubs, false))
+	var skin: Array = []
+	for step: Vector2 in [Vector2(0.4, 0.08), Vector2(0.452, 0.7), Vector2(0.503, 1.2), Vector2(0.532, 1.1)]:
+		skin.append([Vector3(0, step.x, _front_at(COAT_LINE, step.x) + 0.0035), Vector3(0, 0.5 if step.x > 0.45 else 0.0, 1), step.y])
+	coat.add_child(LowPoly.strip(skin, 0.062, 0.003, config.skin_colour(), false))
+	# The collar: round the neck, over the chest, and down to the first button.
+	var collar: Array = []
 	for side: int in [-1, 1]:
-		LowPoly.put(coat, LowPoly.box(Vector3(0.05, 0.2, 0.012), COAT_SHADE), Vector3(0.05 * side * width, 0.4, front),
-			Vector3(0, 0, 0.35 * side))
+		var half: Array = []
+		for step: Array in [[0.034, 0.21, 0.35], [0.055, 0.33, 1.0], [0.074, 0.43, 1.25], [0.08, 0.492, 1.0]]:
+			half.append([Vector3(float(step[0]) * side * lerpf(1.0, width, 0.6), step[1], _front_at(COAT_LINE, step[1]) + 0.007),
+				Vector3(0.25 * side, 0.6 if float(step[1]) > 0.45 else 0.0, 1), step[2]])
+		half.append([Vector3(0.088 * side, 0.533, 0.0), Vector3(0.7 * side, 1, 0), 0.8])
+		if side > 0:
+			half.reverse()
+		collar.append_array(half)
+		if side < 0:
+			collar.append([Vector3(0, 0.537, -0.062), Vector3(0, 1, -0.7), 0.8])
+	coat.add_child(LowPoly.strip(collar, 0.05, 0.01, COAT_SHADE, false))
+	var front := _front_at(COAT_LINE, 0.38) + 0.004
 	# The ID card hangs from a clip, and swings (BadgeSwing).
 	var clip := _add_joint(coat, "BadgeSwing", Vector3(0.1 * width, 0.382, front + 0.004))
 	LowPoly.put(coat, LowPoly.box(Vector3(0.018, 0.012, 0.012), METAL), Vector3(0.1 * width, 0.384, front + 0.003))
@@ -610,8 +700,8 @@ func _build_coat(torso: Node3D, width: float, scrubs: Color) -> void:
 	# The tails: open at the front, hanging to mid-thigh, and they swing
 	# (CoatTail).
 	var tails := _add_joint(coat, "CoatTail", Vector3(0, -0.09, 0))
-	LowPoly.put(tails, LowPoly.band(0.219, 0.236, COAT_TAIL, COAT_OPEN, TAU - COAT_OPEN, 7, COAT), Vector3.ZERO,
-		Vector3.ZERO, Vector3(width, 1.0, 0.68))
+	LowPoly.put(tails, LowPoly.band(0.221, 0.236, COAT_TAIL, COAT_OPEN, TAU - COAT_OPEN, 8, COAT), Vector3.ZERO,
+		Vector3.ZERO, Vector3(width, 1.0, DEEP + 0.01))
 
 
 func _build_stethoscope(torso: Node3D) -> void:
@@ -696,7 +786,7 @@ func _build_face(head: Node3D) -> void:
 		var holder := Node3D.new()
 		holder.name = "Eye" + ("L" if side < 0 else "R")
 		LowPoly.put(face, holder, Vector3(x, eye_y, _face_depth(x, eye_y)))
-		LowPoly.put(holder, LowPoly.sphere(0.022, EYE_DARK, 8, 4), Vector3.ZERO, Vector3.ZERO,
+		LowPoly.put(holder, LowPoly.sphere(0.0225, EYE_DARK, 8, 2), Vector3.ZERO, Vector3.ZERO,
 			Vector3(eye.x, eye.y, 0.6))
 		LowPoly.put(holder, LowPoly.sphere(0.0068 * eye.w, Color.WHITE, 5, 1), Vector3(0.008, 0.008 * eye.y, 0.012))
 		_eyes.append(holder)
@@ -744,25 +834,25 @@ func _build_hair(head: Node3D) -> void:
 		"Long":
 			var at := Vector3(0, 0.04, -0.12)
 			var sheet := _add_joint(hair, "HairSwing", centre + at)
-			sheet.add_child(layer(HeadShell.fall(config.face, shape, at), colour, "Fall"))
+			sheet.add_child(layer(HeadShell.fall(config.face, shape, at), colour))
 		"Ponytail":
 			var tail := _add_joint(hair, "HairSwing", centre + Vector3(0, 0.075, -0.165 * shape.z))
-			tail.add_child(LowPoly.rope([[Vector3(0, -0.004, 0.012), 0.03], [Vector3(0, 0.004, -0.022), 0.03]], 5, HAIR_TIE, "Tie"))
+			tail.add_child(LowPoly.rope([[Vector3(0, -0.004, 0.012), 0.03], [Vector3(0, 0.004, -0.022), 0.03]], 5, HAIR_TIE))
 			tail.add_child(LowPoly.rope([[Vector3(0, 0.0, -0.012), 0.024], [Vector3(0, 0.012, -0.045), 0.04],
-				[Vector3(0, -0.035, -0.086), 0.048], [Vector3(0, -0.14, -0.086), 0.038], [Vector3(0, -0.25, -0.046), 0.006]], 6, colour, "Tail"))
+				[Vector3(0, -0.035, -0.086), 0.048], [Vector3(0, -0.14, -0.086), 0.038], [Vector3(0, -0.25, -0.046), 0.006]], 6, colour))
 		"Bun":
 			var up := Vector3(0, 0.88, -0.48)
 			var foot := centre + Vector3(0, 0.148, -0.094)
-			hair.add_child(LowPoly.rope([[foot - up * 0.012, 0.05], [foot + up * 0.014, 0.048]], 7, HAIR_TIE, "Tie"))
+			hair.add_child(LowPoly.rope([[foot - up * 0.012, 0.05], [foot + up * 0.014, 0.048]], 7, HAIR_TIE))
 			hair.add_child(LowPoly.rope([[foot + up * 0.008, 0.036], [foot + up * 0.026, 0.074], [foot + up * 0.052, 0.062],
-				[foot + up * 0.06, 0.066], [foot + up * 0.084, 0.032]], 7, colour, "Bun"))
+				[foot + up * 0.06, 0.066], [foot + up * 0.084, 0.032]], 7, colour))
 		"Braid":
 			# Two links: the top of the braid and its end swing on their own.
 			var top := _add_joint(hair, "HairSwing", centre + Vector3(0, 0.02, -0.165 * shape.z))
 			var end := _add_joint(top, "HairTip", Vector3(0, -0.195, -0.03))
 			top.add_child(_plait(Vector3(0, 0.02, 0.0), Vector3(0, -0.195, -0.03), 0.043, 0.035, 4, colour))
 			end.add_child(_plait(Vector3(0, 0.0, 0.0), Vector3(0, -0.11, 0.0), 0.035, 0.026, 2, colour))
-			end.add_child(LowPoly.rope([[Vector3(0, -0.108, 0), 0.021], [Vector3(0, -0.126, 0.001), 0.021]], 5, HAIR_TIE, "Tie"))
+			end.add_child(LowPoly.rope([[Vector3(0, -0.108, 0), 0.021], [Vector3(0, -0.126, 0.001), 0.021]], 5, HAIR_TIE))
 			end.add_child(LowPoly.rope([[Vector3(0, -0.124, 0.001), 0.017], [Vector3(0, -0.15, 0.004), 0.026],
 				[Vector3(0, -0.185, 0.01), 0.004]], 5, colour))
 		"Headscarf":
@@ -772,11 +862,12 @@ func _build_hair(head: Node3D) -> void:
 
 
 ## A layer over the head (HeadShell) in one colour.
-static func layer(mesh: Mesh, colour: Color, part_name: String) -> MeshInstance3D:
+static func layer(mesh: Mesh, colour: Color, part_name: String = "") -> MeshInstance3D:
 	var made := MeshInstance3D.new()
 	made.mesh = mesh
 	made.material_override = LowPoly.material(colour)
-	made.name = part_name
+	if not part_name.is_empty():
+		made.name = part_name
 	return made
 
 
@@ -790,7 +881,7 @@ static func _plait(from: Vector3, to: Vector3, thick: float, thin: float, turns:
 		if step % 2 == 1:
 			at.x += 0.009 * (1.0 if step % 4 == 1 else -1.0)
 		way.append([at, lerpf(thick, thin, part) * (1.0 if step % 2 == 1 else 0.68)])
-	return LowPoly.rope(way, 5, colour, "Plait")
+	return LowPoly.rope(way, 5, colour)
 
 
 ## The beard this face wears: how thick at the cheeks, and at the chin.
@@ -838,7 +929,7 @@ func _build_facial_hair(head: Node3D) -> void:
 	for step: Vector3 in [Vector3(-0.052, 0.077, 0.35), Vector3(-0.034, 0.089, 0.95), Vector3(-0.012, 0.095, 1.1), Vector3(0.0, 0.092, 0.95),
 			Vector3(0.012, 0.095, 1.1), Vector3(0.034, 0.089, 0.95), Vector3(0.052, 0.077, 0.35)]:
 		way.append([Vector3(step.x, step.y, _face_depth(step.x, step.y) + 0.007), Vector3(step.x * 2.0, -0.1, 1.0), step.z])
-	beard.add_child(LowPoly.strip(way, 0.023, 0.011, colour, false, "Moustache"))
+	beard.add_child(LowPoly.strip(way, 0.023, 0.011, colour, false))
 
 
 func _build_glasses(head: Node3D) -> void:

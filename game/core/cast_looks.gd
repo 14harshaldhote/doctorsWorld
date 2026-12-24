@@ -123,7 +123,7 @@ const LOOKS := {
 		"glasses": 4, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "patient"],
 	"rosy": [{"skin": 2, "face": 5, "body": 1, "height": 0, "hair_style": 9, "hair_colour": 6, "brows": 4,
 		"glasses": 1, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "patient"],
-	"gurdeep": [{"skin": 3, "face": 4, "body": 2, "height": 4, "hair_style": 0, "hair_colour": 0,
+	"gurdeep": [{"skin": 3, "face": 4, "body": 2, "height": 4, "hair_style": 11, "hair_colour": 8,
 		"facial_hair": 5, "brows": 3, "coat": false, "stethoscope": false}, AvatarConfig.Mood.WORRIED, "patient"],
 	"anwar": [{"skin": 5, "face": 5, "body": 1, "height": 2, "hair_style": 1, "hair_colour": 6, "facial_hair": 5,
 		"glasses": 3, "brows": 4, "coat": false, "stethoscope": false}, AvatarConfig.Mood.TIRED, "patient"],
