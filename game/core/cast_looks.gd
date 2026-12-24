@@ -81,7 +81,7 @@ const LOOKS := {
 	"venu": [{"skin": 6, "face": 4, "body": 1, "height": 2, "hair_style": 1, "hair_colour": 6, "facial_hair": 2,
 		"glasses": 3, "brows": 3, "scrubs": 5, "coat": false, "stethoscope": false},
 		AvatarConfig.Mood.WORRIED, "casual"],
-	"neha": [{"skin": 3, "face": 1, "height": 2, "hair_style": 10, "hair_colour": 0, "eyes": 3, "brows": 1,
+	"neha": [{"skin": 3, "face": 1, "height": 2, "hair_style": 9, "hair_colour": 0, "eyes": 3, "brows": 1,
 		"scrubs": 2, "coat": false, "stethoscope": false}, AvatarConfig.Mood.FOCUSED, "doctor"],
 	"bose": [{"skin": 4, "face": 2, "body": 1, "height": 3, "hair_style": 2, "hair_colour": 1, "facial_hair": 3,
 		"glasses": 2, "brows": 2, "scrubs": 3, "coat": false}, AvatarConfig.Mood.HAPPY, "doctor"],

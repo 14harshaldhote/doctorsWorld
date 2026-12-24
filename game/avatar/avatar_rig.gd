@@ -917,8 +917,8 @@ func _build_hair(head: Node3D) -> void:
 				[Vector3(0, -0.185, 0.01), 0.004]], 5, colour))
 		"Headscarf":
 			# Round the neck and over the shoulders.
-			LowPoly.put(hair, LowPoly.cylinder(0.14, 0.292, 0.25, 10, colour), Vector3(0, -0.025, -0.012), Vector3.ZERO,
-				Vector3(1.0, 1.0, 0.86))
+			hair.add_child(LowPoly.trunk([[-0.14, 0.258, 0.19, -0.012], [-0.068, 0.262, 0.194, -0.012],
+				[-0.012, 0.226, 0.178, -0.012], [0.045, 0.165, 0.15, -0.012], [0.1, 0.14, 0.12, -0.012]], 10, colour))
 
 
 ## A layer over the head (HeadShell) in one colour.

@@ -21,6 +21,7 @@ const JAW: Array[float] = [-98.0, -76.0, -54.0, -32.0, -14.0, 0.0, 14.0, 32.0, 5
 const SHORT_LINE := [[0, 47], [20, 48], [44, 55], [68, 90], [90, 80], [115, 103], [148, 121], [180, 124]]
 const PULLED_LINE := [[0, 42], [20, 43], [44, 51], [68, 74], [90, 79], [115, 100], [148, 117], [180, 119]]
 const LONG_LINE := [[0, 44], [20, 47], [44, 58], [68, 90]]
+const SCARF_LINE := [[0, 46], [20, 50], [44, 68], [68, 90]]
 const FRINGE_LINE := [[0, 60], [20, 60], [44, 62], [68, 90]]
 const CAP_LINE := [[0, 48], [20, 50], [44, 58], [68, 72], [90, 81], [115, 98], [148, 113], [180, 116]]
 const TURBAN_LINE := [[0, 46], [20, 55], [44, 66], [68, 77], [90, 83], [115, 92], [148, 101], [180, 104]]
@@ -84,7 +85,11 @@ static func hair(style: String, face: int, shape: Vector3) -> Mesh:
 				return _falling(shape, turn, part, FRINGE_LINE, end, 0.022 + 0.003 * _tuft(turn) * part, tucked)
 		"Headscarf":
 			outer = func(turn: float, part: float) -> Vector3:
-				return _falling(shape, turn, part, LONG_LINE, -0.17, 0.022, 0.03 + 0.004 * _tuft(turn) * part)
+				# Fuller at the temples, where the cloth turns down past the ear:
+				# laid flat there, the head shows through between two folds.
+				var temple := smoothstep(25.0, 44.0, absf(turn)) * (1.0 - smoothstep(90.0, 125.0, absf(turn)))
+				return _falling(shape, turn, part, SCARF_LINE, -0.17, 0.022 + 0.012 * temple * smoothstep(0.1, 0.4, part),
+					0.03 + 0.004 * temple + 0.004 * _tuft(turn) * part)
 		"Turban":
 			# Wound cloth: each turn lies over the one before, higher on one
 			# side, and the edges meet in a point over the forehead.
