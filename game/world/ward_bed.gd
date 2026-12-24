@@ -128,8 +128,9 @@ static func cover(wide: float, from: float) -> MeshInstance3D:
 			elif far > 0.7:
 				y = high * 0.5
 			elif far > 0.5:
-				# The arms lie beside the hips, and two shoes are wider than two shins.
-				y = high * (0.86 if z < 0.35 else (0.97 if z > 0.8 else 0.74))
+				# The arms lie beside the hips with the hands beside the thighs, and
+				# two shoes are wider than two shins.
+				y = high * (0.92 if z < 0.35 else (1.06 if z < 0.5 else (0.97 if z > 0.8 else 0.82)))
 			elif far < 0.1 and z > 0.45 and z < 0.8:
 				# Between the legs.
 				y = high * 0.8

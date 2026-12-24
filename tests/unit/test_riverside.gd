@@ -43,6 +43,34 @@ func test_a_blanket_covers_shoes_and_all() -> void:
 			cloth.free()
 
 
+func test_nobodys_hands_come_through_the_blanket() -> void:
+	for look: Vector2i in [Vector2i(0, 4), Vector2i(1, 2), Vector2i(2, 0), Vector2i(2, 4)]:
+		var bed := add_node(WardBed.new()) as WardBed
+		var config := AvatarConfig.new()
+		config.body = look.x
+		config.height = look.y
+		var rig := add_node(AvatarRig.new(config)) as AvatarRig
+		rig.outfit = "patient"
+		bed.lay_down(rig)
+		rig.settle()
+		var cloth := bed._blanket_up as MeshInstance3D
+		var faces := cloth.mesh.get_faces()
+		for side: String in ["L", "R"]:
+			var hand := rig.joint("Elbow" + side).get_node("Hand" + side) as MeshInstance3D
+			var place := cloth.global_transform.affine_inverse() * hand.global_transform
+			for corner in hand.mesh.get_faces():
+				var point := place * corner
+				var top := -1.0
+				for index in range(0, faces.size(), 3):
+					var hit: Variant = Geometry3D.ray_intersects_triangle(Vector3(point.x, 2, point.z), Vector3.DOWN, faces[index], faces[index + 1], faces[index + 2])
+					if hit != null:
+						top = maxf(top, (hit as Vector3).y)
+				if top > -1.0 and point.y > top - 0.002:
+					failures.append("build %d, height %d: a hand comes through at %s" % [look.x, look.y, point])
+					break
+		rig.free()
+
+
 func test_a_monitor_shows_only_somebody() -> void:
 	var monitor := add_node(HospitalProps.monitor()) as Node3D
 	var light := (monitor.get_node("Head/Screen") as MeshInstance3D).material_override as ShaderMaterial
