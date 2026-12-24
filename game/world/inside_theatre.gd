@@ -20,6 +20,9 @@ const YOU := Vector3(0.2, 0, 0.84)
 const WOUND := Vector3(0.18, OperatingTable.SKIN_Y, -0.01)
 ## How far round it there is something to touch.
 const WORK_ROUND := 0.11
+## From where a tool is picked up to its tip, and to the end of its name.
+const TIPS := 0.17
+const NAMES := 0.15
 ## Where the doctor looks first: over the wound, at whoever leads.
 const FIRST_LOOK := Vector3(0.16, 1.12, -0.3)
 ## The monitor's arm is pulled up to clear the drape between it and them,
@@ -920,6 +923,7 @@ func after_camera(delta: float) -> void:
 		var button := bar.button(which)
 		if button.visible:
 			clear.append(button.get_global_rect())
+	clear.append_array(bar.to_touch)
 	_speak(open, clear, delta)
 
 
@@ -1003,16 +1007,35 @@ func _tick_hands(delta: float) -> void:
 
 ## Over a small patient the tool works by itself, as large as the team's own.
 ## The window of skin and whatever is done in it: no hint and nobody's words
-## go over it while there is something to do there.
+## go over it while there is something to do there. The same for the
+## row of tools, with their names, while one of them is wanted.
 func _to_touch(open: bool) -> Array[Rect2]:
 	var out: Array[Rect2] = []
 	var camera := _camera()
+	if open and _op().phase == "call" and _fetching.is_empty() and reaches(_middle_tool()):
+		return _tools_on_screen(camera)
 	if not open or not (_op().phase in ["act", "search", "decide"]) or camera.is_position_behind(transform * WOUND):
 		return out
 	var there := Rect2(camera.unproject_position(transform * WOUND), Vector2.ZERO)
 	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
 		there = there.expand(camera.unproject_position(transform * (WOUND + Vector3(corner.x * WORK_ROUND, 0, corner.y * WORK_ROUND))))
 	out.append(there)
+	return out
+
+
+## Where the row of tools is on the screen, from the tips to the names.
+func _tools_on_screen(camera: Camera3D) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for tool: String in [trolley.laid.front(), trolley.laid.back()]:
+		for reach: float in [-TIPS, NAMES]:
+			var there := transform * (trolley.instrument_point(tool) + trolley.basis * Vector3(0, 0, reach))
+			if camera.is_position_behind(there):
+				return []
+			var at := camera.unproject_position(there)
+			if out.is_empty():
+				out.append(Rect2(at, Vector2.ZERO))
+			out[0] = out[0].expand(at)
+	out[0] = out[0].grow_individual(UiKit.px(16), 0, UiKit.px(16), 0)
 	return out
 
 

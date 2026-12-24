@@ -188,6 +188,22 @@ func test_an_intern_fetches_and_asks_first() -> void:
 	expect(inside.at_the_table())
 
 
+func test_nobodys_words_cover_the_tools() -> void:
+	var theatre := _practice()
+	_to_the_call(theatre)
+	var inside := _inside(theatre)
+	inside._on_sign("trolley")
+	var said := 0
+	for step in 60:
+		_step(theatre, 0.1)
+		if inside.bar.spoken().is_empty() or inside.bar.to_touch.is_empty():
+			continue
+		if step > 40:
+			said += 1
+			expect(not inside.bar.bubble_rect().intersects(inside.bar.to_touch[0]), "words over the tools at %d" % step)
+	expect(said > 5, "somebody has said what to fetch")
+
+
 func test_who_may_take_what() -> void:
 	expect_equal(Instruments.ALL.filter(func(tool: String) -> bool: return Instruments.may_take(tool, Rank.INTERN)),
 		["retractor", "suction", "swab"])

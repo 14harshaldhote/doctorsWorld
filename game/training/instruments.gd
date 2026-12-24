@@ -131,7 +131,7 @@ static func make(instrument: String) -> Node3D:
 				Vector3(PI / 2, 0, 0))
 			LowPoly.put(root, LowPoly.cylinder(0.003, 0.005, 0.04, 6, STEEL), Vector3(0, 0.006, -0.08),
 				Vector3(PI / 2, 0, 0))
-			LowPoly.put(root, LowPoly.cylinder(0.004, 0.004, 0.08, 6, Color("#9FD3E6")), Vector3(0.02, 0.004, 0.09),
+			LowPoly.put(root, LowPoly.cylinder(0.004, 0.004, 0.036, 6, Color("#9FD3E6")), Vector3(-0.007, 0.005, 0.073),
 				Vector3(PI / 2, 0, 0.5))
 		"swab":
 			LowPoly.put(root, LowPoly.box(Vector3(0.06, 0.012, 0.06), Color("#F7F7F2")), Vector3(0, 0.006, 0))
