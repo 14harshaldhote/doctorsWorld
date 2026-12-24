@@ -15,7 +15,7 @@ ok   test_feel (14 tests)
 ok   test_frame_budget (3 tests)
 ok   test_ground_shadow (3 tests)
 ok   test_hod (32 tests)
-ok   test_inside (31 tests)
+ok   test_inside (32 tests)
 ok   test_life (28 tests)
 ok   test_mistakes (18 tests)
 ok   test_no_floor (17 tests)
@@ -37,6 +37,6 @@ ok   test_triggered (9 tests)
     day 4 xp: 800 -> 1060, minutes 18:30
 ok   test_ward (11 tests)
 
-1 of 471 tests failed:
+1 of 472 tests failed:
   FAIL test_threads › test_nobody_in_these_stories_is_without_a_voice
       407 lines have no recording, e.g. ["ganu: The Chief, in my basement. The old doctors don\'t come down. They shout the signature through the door.", "ganu: New doctor. Good. The old ones don\'t come down. They shout the signature through the door.", "ganu: Drawer four. Came with the ambulance at seven. Footpath, no name, no shoes. Somebody looked at him from the step and said \'finished\'."]
