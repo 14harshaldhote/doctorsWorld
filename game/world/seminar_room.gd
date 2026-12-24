@@ -66,13 +66,12 @@ func _shell() -> void:
 	var middle := back + long / 2.0
 	var across := ROOM.position.x + ROOM.size.x / 2.0
 	_box(Vector3(ROOM.size.x, 0.1, long), FLOOR.darkened(0.25), Vector3(across, -0.05, middle))
-	LowPoly.put(self, LowPoly.tiles(6, 34, 1.4, [FLOOR, FLOOR.lightened(0.05), FLOOR.darkened(0.06), FLOOR.lightened(0.02), FLOOR.darkened(0.03)],
-		false, 0.012, 0.3), Vector3(ROOM.position.x, 0.004, back + 34 * 0.3), Vector3(-PI / 2, 0, 0))
+	boards(self, Vector3(ROOM.position.x, 0, back), 6, 34)
 	_box(Vector3(ROOM.size.x, 3.2, 0.2), WALL, Vector3(across, 1.6, back - 0.1))
 	for side: float in [-1.0, 1.0]:
 		_box(Vector3(0.2, 3.2, long), WALL.darkened(0.04), Vector3(across + side * (ROOM.size.x / 2.0 + 0.1), 1.6, middle))
-		_panels(Vector3(across + side * (ROOM.size.x / 2.0 - 0.02), 0, back + 0.45), Vector3(0, -side * PI / 2, 0), 11, side)
-	_panels(Vector3(ROOM.position.x + 0.42, 0, back + 0.02), Vector3.ZERO, 10, 0.0)
+		panels(self, Vector3(across + side * (ROOM.size.x / 2.0 - 0.02), 0, back + 0.45), -side * PI / 2, 11, side)
+	panels(self, Vector3(ROOM.position.x + 0.42, 0, back + 0.02), 0.0, 10)
 	var ceiling := LowPoly.box(Vector3(ROOM.size.x, 0.1, long), WALL)
 	ceiling.material_override = LowPoly.glow(WALL.darkened(0.22), 0.4)
 	LowPoly.put(self, ceiling, Vector3(across, 3.25, middle))
@@ -82,16 +81,22 @@ func _shell() -> void:
 			_lit(Vector3(1.24, 0.02, 0.34), Color("#F7FBFF"), Vector3(x, 3.165, z), 0.95)
 
 
-## Wooden panels up to the chair rail, along a wall from "from".
-func _panels(from: Vector3, turn: Vector3, count: int, side: float) -> void:
-	var wall := LowPoly.joint(self, "Panels", from, turn)
+## Wooden panels up to the chair rail, along a wall of parent, from "from".
+## way: 1 the row runs along the wall's own x, -1 the other way.
+static func panels(parent: Node3D, from: Vector3, turn: float, count: int, way: float = 1.0) -> void:
+	var wall := LowPoly.joint(parent, "Panels", from, Vector3(0, turn, 0))
 	for index in count:
-		# Along a side wall the row runs away from the back wall either way.
-		var x := index * 0.84 * (1.0 if side == 0.0 else -side if side < 0.0 else side)
-		LowPoly.put(wall, LowPoly.box(Vector3(0.82, 0.92, 0.03), PANEL), Vector3(x, 0.46, 0))
+		var x := index * 0.84 * way
+		LowPoly.put(wall, LowPoly.box(Vector3(0.84, 0.92, 0.03), PANEL), Vector3(x, 0.46, 0))
 		LowPoly.put(wall, LowPoly.box(Vector3(0.62, 0.62, 0.015), PANEL.lightened(0.07)), Vector3(x, 0.48, 0.02))
 		LowPoly.put(wall, LowPoly.box(Vector3(0.84, 0.05, 0.06), PANEL.darkened(0.2)), Vector3(x, 0.94, 0.01))
 		LowPoly.put(wall, LowPoly.box(Vector3(0.84, 0.1, 0.05), PANEL.darkened(0.25)), Vector3(x, 0.05, 0.01))
+
+
+## Its floorboards, from the back left corner.
+static func boards(parent: Node3D, corner: Vector3, columns: int, rows: int) -> void:
+	LowPoly.put(parent, LowPoly.tiles(columns, rows, 1.4, [FLOOR, FLOOR.lightened(0.05), FLOOR.darkened(0.06), FLOOR.lightened(0.02), FLOOR.darkened(0.03)],
+		false, 0.012, 0.3), corner + Vector3(0, 0.004, rows * 0.3), Vector3(-PI / 2, 0, 0))
 
 
 ## The wall everyone looks at: the screen with the slide, the window, the

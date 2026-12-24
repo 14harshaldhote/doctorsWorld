@@ -214,7 +214,7 @@ func _table(at: Vector3, size: Vector3, top: Color, legs: Color) -> Node3D:
 	for x in [-size.x / 2 + 0.06, size.x / 2 - 0.06]:
 		for z in [-size.z / 2 + 0.06, size.z / 2 - 0.06]:
 			LowPoly.put(table, LowPoly.box(Vector3(0.05, size.y, 0.05), legs), Vector3(x, size.y / 2, z))
-	LowPoly.put(table, LowPoly.shadow_blob(maxf(size.x, size.z) * 0.6, Vector2(1.0, size.z / size.x)), Vector3.ZERO)
+	LowPoly.put(table, LowPoly.shadow_blob(size.x * 0.6, Vector2(1.0, size.z / size.x)), Vector3.ZERO)
 	return table
 
 
@@ -248,6 +248,18 @@ func _table_things(at: Vector3) -> void:
 	LowPoly.put(self, LowPoly.cylinder(0.022, 0.026, 0.06, 7, Color("#DCE9EA")), at + Vector3(0.08, 0.03, 0.03))
 	LowPoly.put(self, LowPoly.cylinder(0.05, 0.04, 0.05, 8, Color("#C9CED2")), at + Vector3(-0.02, 0.025, 0.11))
 	LowPoly.put(self, LowPoly.box(Vector3(0.11, 0.05, 0.11), Color("#F7F4EE")), at + Vector3(0.12, 0.025, -0.07), Vector3(0, 0.3, 0))
+
+
+## A sofa facing the room: soft seats, a back, two arms, one cushion.
+func _sofa(at: Vector3, wide: float, colour: Color, parent: Node3D = self) -> void:
+	var sofa := LowPoly.joint(parent, "Sofa", at)
+	LowPoly.put(sofa, LowPoly.box(Vector3(wide, 0.2, 0.72), colour.darkened(0.3)), Vector3(0, 0.16, 0))
+	for half: float in [-1.0, 1.0]:
+		LowPoly.put(sofa, LowPoly.soft_box(Vector3(wide / 2.0 - 0.14, 0.2, 0.66), colour, 0.05), Vector3(half * (wide / 4.0 - 0.065), 0.37, 0.04))
+		LowPoly.put(sofa, LowPoly.soft_box(Vector3(wide / 2.0 - 0.14, 0.46, 0.18), colour.lightened(0.05), 0.06), Vector3(half * (wide / 4.0 - 0.065), 0.68, -0.26), Vector3(-0.12, 0, 0))
+		LowPoly.put(sofa, LowPoly.soft_box(Vector3(0.18, 0.56, 0.78), colour.darkened(0.08), 0.05), Vector3(half * (wide / 2.0), 0.34, 0))
+	LowPoly.put(sofa, LowPoly.soft_box(Vector3(0.36, 0.34, 0.12), Color("#E8B23A"), 0.05), Vector3(-wide / 2.0 + 0.36, 0.62, -0.08), Vector3(-0.3, 0.2, 0.1))
+	LowPoly.put(sofa, LowPoly.shadow_blob(wide * 0.56, Vector2(1.0, 0.45)), Vector3.ZERO)
 
 
 func _ceiling_fan(at: Vector3) -> void:
@@ -577,22 +589,36 @@ func _build_home_end() -> void:
 	LowPoly.put(home, ceiling, Vector3(0, 2.85, 1.9))
 	LowPoly.put(home, LowPoly.box(Vector3(8.4, 0.12, 0.22), Color("#B98D5E")), Vector3(0, 0.06, -0.88))
 	# A steel almirah and a shelf with the good plates nobody uses.
-	LowPoly.put(home, LowPoly.box(Vector3(0.9, 1.9, 0.5), Color("#8E9AA0")), Vector3(-2.6, 0.95, -0.66))
-	LowPoly.put(home, LowPoly.box(Vector3(0.02, 1.7, 0.02), Color("#5E676B")), Vector3(-2.6, 0.95, -0.4))
+	LowPoly.put(home, LowPoly.box(Vector3(0.9, 1.9, 0.5), Color("#7E9499")), Vector3(-2.75, 0.95, -0.66))
+	LowPoly.put(home, LowPoly.box(Vector3(0.02, 1.7, 0.02), Color("#4E5F64")), Vector3(-2.75, 0.95, -0.4))
+	LowPoly.put(home, LowPoly.box(Vector3(0.28, 0.9, 0.01), Color("#CFE4EA")), Vector3(-2.52, 1.2, -0.4))
+	LowPoly.put(home, LowPoly.box(Vector3(0.05, 0.14, 0.03), Color("#C9CED2")), Vector3(-2.8, 1.0, -0.39))
+	LowPoly.put(home, LowPoly.soft_box(Vector3(0.7, 0.26, 0.42), Color("#A65A3A"), 0.03), Vector3(-2.75, 2.04, -0.66))
 	LowPoly.put(home, LowPoly.box(Vector3(1.1, 0.05, 0.25), Color("#6B4A33")), Vector3(2.5, 1.55, -0.78))
 	for plate in 4:
 		LowPoly.put(home, LowPoly.cylinder(0.11, 0.11, 0.02, 10, Color("#F4F1EA")), Vector3(2.1 + plate * 0.27, 1.69, -0.8),
 			Vector3(PI / 2, 0, 0))
 	# The sofa with the plastic still on the arms, the family photo, the
 	# calendar from the sweet shop, the tube light everybody's lit by.
-	LowPoly.put(home, LowPoly.box(Vector3(2.4, 0.45, 0.7), Color("#7A3B4B")), Vector3(0, 0.22, -0.55))
-	LowPoly.put(home, LowPoly.box(Vector3(2.4, 0.55, 0.18), Color("#7A3B4B")), Vector3(0, 0.6, -0.85))
-	for side in [-1.0, 1.0]:
-		LowPoly.put(home, LowPoly.box(Vector3(0.18, 0.62, 0.7), Color("#8C4A5A")), Vector3(1.25 * side, 0.31, -0.55))
-	LowPoly.put(home, LowPoly.box(Vector3(0.7, 0.5, 0.04), Color("#6B4A33")), Vector3(-0.2, 1.95, -0.89))
-	LowPoly.put(home, LowPoly.box(Vector3(0.6, 0.4, 0.02), Color("#BFD9E6")), Vector3(-0.2, 1.95, -0.865))
-	LowPoly.put(home, LowPoly.box(Vector3(0.38, 0.55, 0.02), Color.WHITE), Vector3(1.1, 1.85, -0.89))
-	LowPoly.put(home, LowPoly.box(Vector3(0.38, 0.2, 0.025), Color("#E05A3A")), Vector3(1.1, 2.03, -0.88))
+	_sofa(Vector3(0, 0, -0.52), 2.5, Color("#8A4657"), home)
+	LowPoly.put(home, LowPoly.box(Vector3(0.5, 0.006, 0.3), Color("#F4ECDC")), Vector3(0.62, 0.94, -0.78), Vector3(-0.12, 0, 0))
+	LowPoly.put(home, LowPoly.box(Vector3(0.78, 0.56, 0.04), Color("#6B4A33")), Vector3(-0.42, 1.86, -0.89))
+	LowPoly.put(home, LowPoly.box(Vector3(0.66, 0.44, 0.02), Color("#CFE3E8")), Vector3(-0.42, 1.86, -0.865))
+	# The photo: a small doctor in a big gown between two proud people.
+	for person in 3:
+		var clothes: Color = [Color("#3E8E5A"), Color("#2B2F33"), Color("#E8A27A")][person]
+		LowPoly.put(home, LowPoly.box(Vector3(0.15, 0.2, 0.008), clothes), Vector3(-0.59 + person * 0.17, 1.74, -0.85))
+		LowPoly.put(home, LowPoly.sphere(0.05, Color("#A8734F"), 7, 5), Vector3(-0.59 + person * 0.17, 1.89, -0.85), Vector3.ZERO, Vector3(1, 1.1, 0.25))
+	LowPoly.put(home, LowPoly.box(Vector3(0.14, 0.012, 0.01), Color("#2B2F33")), Vector3(-0.42, 1.95, -0.84))
+	LowPoly.put(home, LowPoly.box(Vector3(0.4, 0.58, 0.02), Color.WHITE), Vector3(1.1, 1.85, -0.89))
+	LowPoly.put(home, LowPoly.box(Vector3(0.4, 0.24, 0.025), Color("#E05A3A")), Vector3(1.1, 2.02, -0.88))
+	LowPoly.put(home, LowPoly.sphere(0.07, Color("#F5D23A"), 8, 5), Vector3(1.1, 2.03, -0.865), Vector3.ZERO, Vector3(1, 1, 0.2))
+	for row in 4:
+		for column in 6:
+			LowPoly.put(home, LowPoly.box(Vector3(0.03, 0.025, 0.004), Color("#B3263A") if column == 5 else Color("#5E676B")),
+				Vector3(0.96 + column * 0.056, 1.83 - row * 0.065, -0.877))
+	LowPoly.put(home, LowPoly.pleats(0.7, 1.75, 5, 0.09, Color("#C97B5A")), Vector3(-1.72, 2.45, -0.8), Vector3(0, PI / 2, 0))
+	LowPoly.put(home, LowPoly.box(Vector3(0.9, 0.04, 0.04), Color("#8A5A3A")), Vector3(-1.72, 2.47, -0.8))
 	var tube := LowPoly.box(Vector3(1.1, 0.05, 0.07), Color("#F4FBFF"))
 	tube.material_override = LowPoly.glow(Color("#F4FBFF"), 1.1)
 	LowPoly.put(home, tube, Vector3(0.3, 2.55, -0.85))
@@ -615,13 +641,39 @@ func _build_common_room() -> void:
 	# Paint coming off in maps of countries nobody has heard of.
 	for patch: Vector3 in [Vector3(-3.2, 2.4, -2.99), Vector3(1.9, 0.9, -2.99), Vector3(-1.1, 2.75, -2.99)]:
 		LowPoly.put(self, LowPoly.box(Vector3(0.5, 0.3, 0.01), Color("#C9D3C3")), patch, Vector3(0, 0, 0.4))
+	LowPoly.put(self, LowPoly.tiles(23, 25, 0.5, [Color("#C3BBA8"), Color("#AEB5A2")]), Vector3(-4.6, 0.003, 9.5), Vector3(-PI / 2, 0, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(11.8, 1.1, 0.03), Color("#7FA47C")), Vector3(1.25, 0.62, -2.99))
+	LowPoly.put(self, LowPoly.box(Vector3(0.03, 1.1, 12.6), Color("#799D76")), Vector3(-4.49, 0.62, 3.3))
 	_sign("NO COOKING IN ROOMS\nTHIS MEANS YOU, ROOM 14", Vector3(1.7, 2.1, -2.97), 30, Color("#2B2F33"))
 	LowPoly.put(self, LowPoly.box(Vector3(1.5, 0.55, 0.02), Color("#F7F4EE")), Vector3(1.7, 2.1, -2.99))
-	# An old TV, switched off, with a cricket bat leaning on it.
-	LowPoly.put(self, LowPoly.box(Vector3(0.9, 0.7, 0.5), Color("#2B2F33")), Vector3(-3.3, 1.05, -2.5))
-	LowPoly.put(self, LowPoly.box(Vector3(0.75, 0.55, 0.02), Color("#3E4A52")), Vector3(-3.3, 1.07, -2.24))
-	LowPoly.put(self, LowPoly.box(Vector3(1.0, 0.7, 0.5), Color("#8A5A3A")), Vector3(-3.3, 0.35, -2.5))
-	LowPoly.put(self, LowPoly.box(Vector3(0.1, 0.85, 0.03), Color("#E2C48A")), Vector3(-2.65, 0.45, -2.25), Vector3(0, 0, -0.25))
+	# The old TV with the match on, sound off, on a cabinet of dead batteries.
+	LowPoly.put(self, LowPoly.soft_box(Vector3(0.95, 0.74, 0.5), Color("#2B2F33"), 0.04), Vector3(-3.3, 1.08, -2.5))
+	var match_on := LowPoly.box(Vector3(0.72, 0.52, 0.02), Color("#4E9A57"))
+	match_on.material_override = LowPoly.glow(Color("#4E9A57"), 0.7)
+	LowPoly.put(self, match_on, Vector3(-3.36, 1.1, -2.24))
+	LowPoly.put(self, LowPoly.box(Vector3(0.12, 0.4, 0.022), Color("#D9C58E")), Vector3(-3.36, 1.07, -2.238))
+	for player: Vector2 in [Vector2(-3.34, 1.0), Vector2(-3.4, 1.22), Vector2(-3.58, 1.14), Vector2(-3.12, 1.06)]:
+		LowPoly.put(self, LowPoly.box(Vector3(0.022, 0.06, 0.022), Color("#F4FBFA")), Vector3(player.x, player.y, -2.232))
+	LowPoly.put(self, LowPoly.box(Vector3(0.72, 0.07, 0.023), Color("#24427A")), Vector3(-3.36, 0.875, -2.237))
+	for knob in 3:
+		LowPoly.put(self, LowPoly.cylinder(0.022, 0.022, 0.03, 8, Color("#8E9599")), Vector3(-2.9, 1.28 - knob * 0.1, -2.24), Vector3(PI / 2, 0, 0))
+	for side: float in [-1.0, 1.0]:
+		LowPoly.put(self, LowPoly.box(Vector3(0.012, 0.5, 0.012), Color("#C9CED2")), Vector3(-3.3 + 0.13 * side, 1.66, -2.55), Vector3(0, 0, -0.5 * side))
+	LowPoly.put(self, LowPoly.box(Vector3(1.1, 0.7, 0.52), Color("#8A5A3A")), Vector3(-3.3, 0.35, -2.5))
+	for side: float in [-1.0, 1.0]:
+		LowPoly.put(self, LowPoly.box(Vector3(0.48, 0.56, 0.02), Color("#9A6B47")), Vector3(-3.3 + 0.26 * side, 0.36, -2.235))
+	LowPoly.put(self, LowPoly.soft_box(Vector3(0.11, 0.56, 0.05), Color("#E2C48A"), 0.015), Vector3(-2.56, 0.3, -2.3), Vector3(-0.12, 0, -0.2))
+	LowPoly.put(self, LowPoly.cylinder(0.018, 0.018, 0.3, 6, Color("#B3263A")), Vector3(-2.47, 0.72, -2.35), Vector3(-0.12, 0, -0.2))
+	# The sofa that four batches have slept on, and today's paper in pieces.
+	_sofa(Vector3(-0.75, 0, -2.45), 1.9, Color("#7A5E8C"))
+	for sheet in 3:
+		LowPoly.put(self, LowPoly.box(Vector3(0.3, 0.008, 0.4), Color("#ECE7D8").darkened(0.05 * sheet)), Vector3(-0.35 + sheet * 0.12, 0.475 + sheet * 0.009, -2.3),
+			Vector3(0, 0.3 * sheet - 0.2, 0))
+	# Water that is filtered. Officially.
+	LowPoly.put(self, LowPoly.box(Vector3(0.4, 0.9, 0.4), Color("#DDE5E8")), Vector3(3.2, 0.45, -2.7))
+	LowPoly.put(self, LowPoly.cylinder(0.15, 0.17, 0.4, 10, Color("#8FC7E3")), Vector3(3.2, 1.12, -2.7))
+	LowPoly.put(self, LowPoly.box(Vector3(0.05, 0.05, 0.08), Color("#B3263A")), Vector3(3.2, 0.78, -2.47))
+	_ceiling_fan(Vector3(-0.6, 3.0, 1.2))
 	# The carrom board, on its stand, in the middle of everything.
 	var board := LowPoly.joint(self, "Carrom", Vector3(-0.55, 0, 0.2))
 	LowPoly.put(board, LowPoly.box(Vector3(0.95, 0.06, 0.95), Color("#6B4A33")), Vector3(0, 0.74, 0))
@@ -630,17 +682,29 @@ func _build_common_room() -> void:
 		for z in [-0.37, 0.37]:
 			LowPoly.put(board, LowPoly.cylinder(0.035, 0.035, 0.07, 8, Color("#1B1411")), Vector3(x, 0.75, z))
 	LowPoly.put(board, LowPoly.torus(0.08, 0.095, Color("#B3263A"), 12, 3), Vector3(0, 0.78, 0))
+	LowPoly.put(board, LowPoly.torus(0.2, 0.208, Color("#8C5A3A"), 16, 3), Vector3(0, 0.777, 0))
+	for side in 4:
+		var line := LowPoly.joint(board, "Line", Vector3.ZERO, Vector3(0, side * PI / 2, 0))
+		LowPoly.put(line, LowPoly.box(Vector3(0.46, 0.003, 0.006), Color("#8C2F2F")), Vector3(0, 0.779, 0.3))
+		LowPoly.put(line, LowPoly.box(Vector3(0.46, 0.003, 0.006), Color("#8C2F2F")), Vector3(0, 0.779, 0.262))
+		for end: float in [-1.0, 1.0]:
+			LowPoly.put(line, LowPoly.cylinder(0.022, 0.022, 0.003, 8, Color("#B3263A")), Vector3(0.23 * end, 0.779, 0.281))
 	LowPoly.put(board, LowPoly.box(Vector3(0.25, 0.7, 0.25), Color("#4A3426")), Vector3(0, 0.35, 0))
+	LowPoly.put(board, LowPoly.box(Vector3(0.6, 0.05, 0.6), Color("#3A281C")), Vector3(0, 0.025, 0))
 	LowPoly.put(board, LowPoly.shadow_blob(0.6), Vector3.ZERO)
 	for index in 7:
 		var angle := TAU * index / 7.0
 		LowPoly.put(board, LowPoly.cylinder(0.025, 0.025, 0.015, 8, Color("#F2EEE4") if index % 2 == 0 else Color("#2B2F33")),
 			Vector3(cos(angle) * 0.07, 0.785, sin(angle) * 0.07))
 	_tube_light(Vector3(-0.6, 3.1, 0.0))
-	_window(Vector3(-4.48, 1.7, 0.4), 1.4, 1.0, 7, 419)
-	_crowd([Vector3(-2.6, 0.9, 1.2), Vector3(-2.9, 0.4, 0.2), Vector3(1.9, -1.6, -0.6), Vector3(-1.8, 0.2, -1.9)], 717)
-	for spot: Vector3 in [Vector3(-2.6, 0, 1.2), Vector3(-2.9, 0, 0.2), Vector3(1.9, 0, -0.6), Vector3(-1.8, 0, -1.9)]:
-		_chair(spot, 0.0, Color("#B3263A"))
+	_window(Vector3(-4.48, 1.95, 0.4), 1.4, 1.0, 7, 419, PI / 2)
+	# The audience. They have opinions about every shot.
+	_sitter(27, Vector3(-2.75, 0, 1.0), 1.95, "casual", Vector3(-0.55, 0.8, 0.2))
+	_sitter(23, Vector3(-3.0, 0, -0.35), 1.35, "kurta", Vector3(-0.55, 0.8, 0.2))
+	_sitter(8, Vector3(1.75, 0, -0.75), -1.2, "casual", Vector3(-0.55, 0.8, 0.2))
+	_chair(Vector3(-2.75, 0, 1.0), 1.95, Color("#B3263A"))
+	_chair(Vector3(-3.0, 0, -0.35), 1.35, Color("#B3263A"))
+	_chair(Vector3(1.75, 0, -0.75), -1.2, Color("#B3263A"))
 	_lamp(Vector3(-0.6, 2.4, 0.4), Color("#F4FBFF"), 0.7, 5.0)
 	play_spots = {"you": [Vector3(-0.55, 0, 0.98), PI], "rival": [Vector3(-0.55, 0, -0.6), 0.0]}
 	shots["game"] = {"from": Vector3(1.9, 2.5, 2.9), "at": Vector3(-0.55, 0.8, 0.2), "fov": 46.0, "offset": 0.95}
@@ -650,48 +714,142 @@ func _build_common_room() -> void:
 
 func _build_terrace() -> void:
 	StageLighting.add_to(self, Color("#0E1A33"), Vector3(-40, 30, 0), 0.45, Color("#8C9AC4"), 0.55, Color("#FFC98A"))
-	LowPoly.put(self, LowPoly.box(Vector3(11, 0.1, 9), Color("#8F8A82")), Vector3(0, -0.05, 0.5))
-	# The parapet round the roof, diyas burning along its top.
-	LowPoly.put(self, LowPoly.box(Vector3(11, 0.9, 0.2), Color("#B9B2A2")), Vector3(0, 0.45, -3.4))
-	LowPoly.put(self, LowPoly.box(Vector3(0.2, 0.9, 9), Color("#ADA697")), Vector3(-5.0, 0.45, 0.5))
+	LowPoly.put(self, LowPoly.box(Vector3(11, 0.1, 9), Color("#7D7870")), Vector3(0, -0.05, 0.5))
+	LowPoly.put(self, LowPoly.tiles(15, 12, 0.72, [Color("#9A938A"), Color("#938C82"), Color("#A0998F"), Color("#968F86")], false, 0.02),
+		Vector3(-4.95, 0.003, 5.3), Vector3(-PI / 2, 0, 0))
+	# The parapet round the roof: pillars, a cap, stains where the rain runs.
+	LowPoly.put(self, LowPoly.box(Vector3(11, 0.84, 0.16), Color("#B9B2A2")), Vector3(0, 0.42, -3.4))
+	LowPoly.put(self, LowPoly.box(Vector3(11, 0.07, 0.3), Color("#CFC8B8")), Vector3(0, 0.87, -3.4))
+	LowPoly.put(self, LowPoly.box(Vector3(0.16, 0.84, 9), Color("#ADA697")), Vector3(-5.0, 0.42, 0.5))
+	LowPoly.put(self, LowPoly.box(Vector3(0.3, 0.07, 9), Color("#C4BDAD")), Vector3(-5.0, 0.87, 0.5))
+	for index in 6:
+		LowPoly.put(self, LowPoly.box(Vector3(0.24, 0.86, 0.24), Color("#C4BDAD")), Vector3(-5.0 + index * 2.0, 0.43, -3.38))
+		LowPoly.put(self, LowPoly.box(Vector3(0.05, 0.3 + 0.1 * (index % 3), 0.004), Color("#9C9585")), Vector3(-4.2 + index * 1.7, 0.66, -3.318))
 	for index in 14 if festive else 0:
-		var at := Vector3(-4.6 + index * 0.7, 0.92, -3.35) if index < 10 else Vector3(-4.95, 0.92, -2.6 + (index - 10) * 0.9)
+		var at := Vector3(-4.6 + index * 0.7, 0.925, -3.36) if index < 10 else Vector3(-4.96, 0.925, -2.6 + (index - 10) * 0.9)
 		LowPoly.put(self, LowPoly.cylinder(0.06, 0.04, 0.04, 8, Color("#C0603E")), at)
 		var flame := LowPoly.sphere(0.03, Color("#FFB347"), 5, 3)
 		flame.material_override = LowPoly.glow(Color("#FFB347"), 2.2)
 		LowPoly.put(self, flame, at + Vector3(0, 0.05, 0), Vector3.ZERO, Vector3(0.7, 1.5, 0.7))
 		if index % 2 == 0:
 			_lights.append(flame)
-	# The city beyond, windows lit, and a water tank on its stilts.
-	var rng := SeededRandom.new(1010)
-	for index in 9:
-		var height := rng.next_float() * 3.0 + 1.5
-		var x := -6.0 + index * 1.5
-		LowPoly.put(self, LowPoly.box(Vector3(1.3, height, 1.0), Color("#1B2740")), Vector3(x, height / 2.0 - 1.5, -8.0))
-		for light in 4:
-			_glow_box(Vector3(0.12, 0.12, 0.02), rng.pick([Color("#F5D58A"), Color("#F5B841"), Color("#F07C5A")]),
-				Vector3(x - 0.4 + rng.next_float() * 0.8, rng.next_float() * height - 1.4, -7.48), 1.4)
-	LowPoly.put(self, LowPoly.cylinder(0.55, 0.55, 1.0, 12, Color("#56636E")), Vector3(3.6, 1.9, -2.8))
-	LowPoly.put(self, LowPoly.cylinder(0.58, 0.58, 0.06, 12, Color("#6E7C88")), Vector3(3.6, 2.43, -2.8))
-	for x in [3.2, 4.0]:
-		LowPoly.put(self, LowPoly.box(Vector3(0.08, 1.4, 0.08), Color("#6E7378")), Vector3(x, 0.7, -2.8))
+	_city()
+	_tank(Vector3(3.6, 0, -2.75))
+	# What a hospital roof collects: a dish, a drying pot plant or three.
+	LowPoly.put(self, LowPoly.cylinder(0.025, 0.025, 0.7, 6, Color("#8E979C")), Vector3(1.55, 1.2, -3.38))
+	LowPoly.put(self, LowPoly.cylinder(0.34, 0.06, 0.12, 12, Color("#C9CED2")), Vector3(1.55, 1.58, -3.3), Vector3(-0.9, 0.4, 0))
+	LowPoly.put(self, PotPlant.make(0.8, "rubber", PotPlant.CLAY), Vector3(-4.5, 0, -2.85))
+	LowPoly.put(self, PotPlant.make(0.55, "palm", PotPlant.CLAY), Vector3(-3.95, 0, -3.0))
 	if not festive:
 		_dress_quiet_terrace()
 		return
 	# Strings of lights from the tank to the stairs, a rangoli, the sweets.
 	_string_lights(Vector3(-4.8, 2.6, -3.2), Vector3(3.0, 2.6, -2.2), 22, [Color("#F5B841"), Color("#F07C5A"), Color("#8FE3D2")], true)
 	_string_lights(Vector3(-4.8, 2.5, 1.8), Vector3(3.0, 2.4, -2.0), 18, [Color("#F5B841"), Color("#E85D9A")], true)
-	for ring in 4:
-		var colours := [Color("#E85D9A"), Color("#F5B841"), Color("#3E8E5A"), Color("#5E9FD0")]
-		LowPoly.put(self, LowPoly.cylinder(0.65 - ring * 0.15, 0.65 - ring * 0.15, 0.01, 16, colours[ring]),
-			Vector3(-0.6, 0.005 + ring * 0.002, 0.15))
+	_rangoli(Vector3(-0.6, 0.006, 0.15))
+	for lantern: Vector3 in [Vector3(-3.2, 2.05, -2.7), Vector3(-1.1, 2.0, -2.95), Vector3(1.0, 2.05, -2.8)]:
+		_sky_lantern(lantern, [Color("#E85D9A"), Color("#F5A623"), Color("#8FE3D2")][int(lantern.x + 3.2) % 3])
 	var sweets := _table(Vector3(-3.0, 0, -1.4), Vector3(1.4, 0.74, 0.7), Color("#F2EEE4"), Color("#8E9599"))
-	for index in 5:
-		LowPoly.put(sweets, LowPoly.box(Vector3(0.22, 0.07, 0.18), [Color("#F5B841"), Color("#E85D9A"), Color.WHITE][index % 3]),
-			Vector3(-0.5 + index * 0.25, 0.8, 0.0))
+	LowPoly.put(sweets, LowPoly.box(Vector3(1.46, 0.02, 0.76), Color("#B3263A")), Vector3(0, 0.775, 0))
+	LowPoly.put(sweets, LowPoly.box(Vector3(1.46, 0.2, 0.02), Color("#B3263A")), Vector3(0, 0.68, 0.38))
+	LowPoly.put(sweets, LowPoly.box(Vector3(1.46, 0.03, 0.022), Color("#F5B841")), Vector3(0, 0.6, 0.38))
+	for tray in 3:
+		var at := Vector3(-0.46 + tray * 0.46, 0.79, 0.0)
+		LowPoly.put(sweets, LowPoly.cylinder(0.19, 0.17, 0.02, 12, Color("#D5DADD")), at)
+		for sweet in 7:
+			var angle := TAU * sweet / 6.0
+			var spot := at + (Vector3.ZERO if sweet == 6 else Vector3(cos(angle), 0, sin(angle)) * 0.11) + Vector3(0, 0.04, 0)
+			if tray == 1:
+				LowPoly.put(sweets, LowPoly.box(Vector3(0.08, 0.03, 0.06), Color("#F2EEE4") if sweet % 2 else Color("#9CCB8B")), spot, Vector3(0, angle, 0))
+			else:
+				LowPoly.put(sweets, LowPoly.sphere(0.042, Color("#F0A030") if tray == 0 else Color("#8A4A24"), 7, 4), spot)
 	_lamp(Vector3(-0.6, 2.2, 0.0), Color("#FFC98A"), 1.0, 7.0)
 	shots["wide"] = {"from": Vector3(4.6, 3.1, 6.6), "at": Vector3(-0.8, 1.0, -0.8), "fov": 48.0}
 	shots["game"] = {"from": Vector3(2.2, 2.4, 4.6), "at": Vector3(-0.6, 0.95, -0.2), "fov": 46.0, "offset": 0.95}
+
+
+## The city beyond: two rows of blocks, windows lit, a few stars that got
+## through the haze.
+func _city() -> void:
+	var rng := SeededRandom.new(1010)
+	for row in 2:
+		for index in 11 if row == 0 else 9:
+			var height := rng.next_float() * 2.4 + (3.6 if row == 0 else 1.4)
+			var wide := 1.1 + rng.next_float() * 0.7
+			var at := Vector3(-9.0 + index * (1.9 if row == 0 else 1.75), height / 2.0 - 1.6, -13.0 if row == 0 else -8.5)
+			var front := at.z + 0.51
+			LowPoly.put(self, LowPoly.box(Vector3(wide, height, 1.0), Color("#1A2745") if row == 0 else Color("#22304C")), at)
+			LowPoly.put(self, LowPoly.box(Vector3(wide + 0.08, 0.08, 1.06), Color("#2C3B5A")), at + Vector3(0, height / 2.0, 0))
+			if index % 3 == 0:
+				LowPoly.put(self, LowPoly.box(Vector3(0.03, 0.7, 0.03), Color("#3A4866")), at + Vector3(wide * 0.25, height / 2.0 + 0.35, 0))
+			for floor_of in int(height / 0.42) - 2:
+				for column in 3:
+					if rng.next_float() < 0.42:
+						_glow_box(Vector3(0.13, 0.17, 0.02), rng.pick([Color("#F5D58A"), Color("#F5B841"), Color("#F0C9A0"), Color("#BFD6EE")]),
+							Vector3(at.x + (column - 1) * wide * 0.28, at.y + height / 2.0 - 0.35 - floor_of * 0.42, front), 1.0 if row == 0 else 1.3)
+	# Diwali is always on a night without a moon.
+	if not festive:
+		var moon := LowPoly.sphere(0.62, Color("#F4EBD2"), 14, 8)
+		moon.material_override = LowPoly.glow(Color("#F4EBD2"), 0.9)
+		LowPoly.put(self, moon, Vector3(-4.2, 5.4, -15.0))
+	for star in 26:
+		var bright := 0.03 + 0.03 * rng.next_float()
+		_glow_box(Vector3(bright, bright, 0.01), Color("#DCE6FF"), Vector3(-12.0 + rng.next_float() * 24.0, 3.8 + rng.next_float() * 4.5, -15.5), 1.2)
+
+
+## The black water tank every roof has, on its brick feet, with the pipe
+## that has been "temporarily" tied up since 2009.
+func _tank(at: Vector3) -> void:
+	var tank := LowPoly.joint(self, "Tank", at)
+	for x: float in [-0.42, 0.42]:
+		LowPoly.put(tank, LowPoly.box(Vector3(0.26, 0.62, 0.95), Color("#9C5A44")), Vector3(x, 0.31, 0))
+	LowPoly.put(tank, LowPoly.box(Vector3(1.35, 0.1, 1.15), Color("#A8A193")), Vector3(0, 0.67, 0))
+	LowPoly.put(tank, LowPoly.cylinder(0.56, 0.58, 1.1, 14, Color("#2C343C")), Vector3(0, 1.27, 0))
+	for ring in 4:
+		LowPoly.put(tank, LowPoly.cylinder(0.6, 0.6, 0.06, 14, Color("#38424B")), Vector3(0, 0.86 + ring * 0.27, 0))
+	LowPoly.put(tank, LowPoly.cylinder(0.24, 0.56, 0.2, 14, Color("#2C343C")), Vector3(0, 1.92, 0))
+	LowPoly.put(tank, LowPoly.cylinder(0.25, 0.25, 0.07, 12, Color("#46525C")), Vector3(0, 2.05, 0))
+	LowPoly.put(tank, LowPoly.cylinder(0.03, 0.03, 1.5, 6, Color("#B9C2C6")), Vector3(-0.66, 0.75, 0.35))
+	LowPoly.put(tank, LowPoly.cylinder(0.03, 0.03, 0.2, 6, Color("#B9C2C6")), Vector3(-0.58, 1.48, 0.35), Vector3(0, 0, PI / 2))
+	LowPoly.put(tank, LowPoly.shadow_blob(0.9), Vector3.ZERO)
+
+
+## A rangoli: petals in three rounds of coloured powder, small lamps round it.
+func _rangoli(at: Vector3) -> void:
+	var drawn := LowPoly.joint(self, "Rangoli", at)
+	LowPoly.put(drawn, LowPoly.cylinder(0.74, 0.74, 0.004, 24, Color("#F4ECDC")), Vector3.ZERO)
+	LowPoly.put(drawn, LowPoly.cylinder(0.7, 0.7, 0.005, 24, Color("#B3265E")), Vector3(0, 0.001, 0))
+	for petal in 12:
+		var angle := TAU * petal / 12.0
+		LowPoly.put(drawn, LowPoly.cylinder(0.12, 0.12, 0.004, 10, Color("#F5A623") if petal % 2 else Color("#F5D23A")),
+			Vector3(cos(angle) * 0.54, 0.004, sin(angle) * 0.54), Vector3(0, -angle, 0), Vector3(1.25, 1, 0.8))
+	LowPoly.put(drawn, LowPoly.cylinder(0.42, 0.42, 0.005, 20, Color("#1F8A8A")), Vector3(0, 0.004, 0))
+	for petal in 8:
+		var angle := TAU * (petal + 0.5) / 8.0
+		LowPoly.put(drawn, LowPoly.cylinder(0.1, 0.1, 0.004, 10, Color("#F4ECDC") if petal % 2 else Color("#E85D9A")),
+			Vector3(cos(angle) * 0.27, 0.008, sin(angle) * 0.27), Vector3(0, -angle, 0), Vector3(1.35, 1, 0.7))
+	LowPoly.put(drawn, LowPoly.cylinder(0.13, 0.13, 0.005, 14, Color("#F5B841")), Vector3(0, 0.01, 0))
+	for lamp in 8:
+		var angle := TAU * (lamp + 0.25) / 8.0
+		var spot := Vector3(cos(angle), 0, sin(angle)) * 0.86
+		LowPoly.put(drawn, LowPoly.cylinder(0.055, 0.035, 0.035, 8, Color("#C0603E")), spot + Vector3(0, 0.018, 0))
+		var flame := LowPoly.sphere(0.024, Color("#FFB347"), 5, 3)
+		flame.material_override = LowPoly.glow(Color("#FFB347"), 2.2)
+		LowPoly.put(drawn, flame, spot + Vector3(0, 0.055, 0), Vector3.ZERO, Vector3(0.7, 1.5, 0.7))
+		if lamp % 3 == 0:
+			_lights.append(flame)
+
+
+## A paper sky lantern with tails, a bulb in it.
+func _sky_lantern(at: Vector3, colour: Color) -> void:
+	var lantern := LowPoly.joint(self, "Lantern", at)
+	LowPoly.put(lantern, LowPoly.box(Vector3(0.008, 0.6, 0.008), Color("#C9CED2")), Vector3(0, 0.5, 0))
+	for half: Array in [[0.02, 0.2, 0.17], [0.2, 0.2, 0.12], [0.2, 0.02, -0.03]]:
+		var paper := LowPoly.cylinder(half[0], half[1], 0.17 if half[2] != 0.12 else 0.06, 6, colour)
+		paper.material_override = LowPoly.glow(colour, 0.75)
+		LowPoly.put(lantern, paper, Vector3(0, float(half[2]) + 0.06, 0))
+	for tail in 5:
+		LowPoly.put(lantern, LowPoly.box(Vector3(0.02, 0.3, 0.004), colour.lightened(0.25)), Vector3(-0.08 + tail * 0.04, -0.2, 0.02 * (tail % 2)), Vector3(0, 0, 0.06 * (tail - 2)))
 
 
 ## The same roof on any other night: two chairs nobody took down, a tea
@@ -742,27 +900,56 @@ func add_crew(ids: Array) -> void:
 # --- The nurses' break room ---------------------------------------------------------------
 
 func _build_breakroom() -> void:
-	_room(Color("#D5E6E8"), Color("#BFCACB"))
-	# Lockers, a kettle that's older than the interns, a noticeboard.
+	_room(Color("#DCE9E6"), Color("#AEBBBB"))
+	LowPoly.put(self, LowPoly.tiles(23, 25, 0.5, [Color("#D3DCDA"), Color("#BACBCA")]), Vector3(-4.6, 0.003, 9.5), Vector3(-PI / 2, 0, 0))
+	LowPoly.put(self, LowPoly.box(Vector3(11.8, 0.9, 0.03), Color("#9CC4C0")), Vector3(1.25, 0.52, -2.99))
+	LowPoly.put(self, LowPoly.box(Vector3(0.03, 0.9, 12.6), Color("#95BDB9")), Vector3(-4.49, 0.52, 3.3))
+	# Lockers: names on tape, one that has never shut, a bag on the last.
 	for index in 6:
-		LowPoly.put(self, LowPoly.box(Vector3(0.48, 1.9, 0.5), Color("#5E9FD0").darkened(0.05 * (index % 2))),
-			Vector3(1.0 + index * 0.5, 0.95, -2.75))
-		LowPoly.put(self, LowPoly.box(Vector3(0.06, 0.12, 0.02), Color("#C9CED2")), Vector3(1.15 + index * 0.5, 1.1, -2.49))
-	LowPoly.put(self, LowPoly.box(Vector3(1.3, 0.9, 0.03), Color("#C9A15A")), Vector3(-2.6, 1.8, -2.98))
-	for index in 5:
-		LowPoly.put(self, LowPoly.box(Vector3(0.22, 0.28, 0.01), [Color.WHITE, Color("#F5D58A"), Color("#CFE3F5")][index % 3]),
-			Vector3(-3.0 + (index % 3) * 0.36, 1.95 - (index / 3) * 0.36, -2.96))
-	_sign("HAPPY BIRTHDAY\nSISTER GRACE", Vector3(-0.6, 2.7, -2.98), 60, Color("#B3263A"))
-	# Balloons on strings, drifting.
+		var colour := Color("#5E9FD0").darkened(0.05 * (index % 2))
+		var at := Vector3(1.0 + index * 0.5, 0.95, -2.75)
+		LowPoly.put(self, LowPoly.box(Vector3(0.48, 1.9, 0.5), colour), at)
+		LowPoly.put(self, LowPoly.box(Vector3(0.42, 1.78, 0.02), colour.lightened(0.1)), at + Vector3(0.03 * int(index == 3), 0, 0.255 + 0.04 * int(index == 3)),
+			Vector3(0, -0.22 * int(index == 3), 0))
+		for slot in 3:
+			LowPoly.put(self, LowPoly.box(Vector3(0.2, 0.015, 0.01), colour.darkened(0.35)), at + Vector3(0, 0.66 + slot * 0.05, 0.27))
+		LowPoly.put(self, LowPoly.box(Vector3(0.04, 0.12, 0.02), Color("#C9CED2")), at + Vector3(0.15, 0.12, 0.275))
+		LowPoly.put(self, LowPoly.box(Vector3(0.22, 0.05, 0.008), Color("#F7F4EE")), at + Vector3(0, 0.5, 0.27))
+	LowPoly.put(self, LowPoly.soft_box(Vector3(0.4, 0.26, 0.26), Color("#C9763E"), 0.05), Vector3(2.0, 2.04, -2.72))
+	# The noticeboard, and the sofa where a night's sleep takes eleven minutes.
+	LowPoly.put(self, LowPoly.box(Vector3(1.4, 0.95, 0.03), Color("#8A5A3A")), Vector3(-3.35, 1.85, -2.985))
+	LowPoly.put(self, LowPoly.box(Vector3(1.3, 0.85, 0.03), Color("#C9A15A")), Vector3(-3.35, 1.85, -2.975))
+	for index in 6:
+		var paper := Vector3(-3.72 + (index % 3) * 0.37, 2.04 - int(index / 3.0) * 0.4, -2.952)
+		LowPoly.put(self, LowPoly.box(Vector3(0.24, 0.3, 0.008), [Color.WHITE, Color("#F5D58A"), Color("#CFE3F5"), Color("#F0A3B5")][index % 4]), paper, Vector3(0, 0, 0.05 * (index % 3 - 1)))
+		LowPoly.put(self, LowPoly.sphere(0.018, Color("#B3263A"), 5, 3), paper + Vector3(0, 0.12, 0.01))
+		for line in 3:
+			LowPoly.put(self, LowPoly.box(Vector3(0.15, 0.012, 0.004), Color("#7B8683")), paper + Vector3(0, 0.03 - line * 0.05, 0.006), Vector3(0, 0, 0.05 * (index % 3 - 1)))
+	_sofa(Vector3(-3.3, 0, -2.42), 1.7, Color("#4F8C94"))
+	_sign("HAPPY BIRTHDAY\nSISTER GRACE", Vector3(-1.05, 2.42, -2.98), 60, Color("#B3263A"))
+	# Paper flags from corner to corner, balloons where nobody can sit.
+	for flag in 24:
+		var t := flag / 23.0
+		var colour: Color = [Color("#E85D9A"), Color("#F5B841"), Color("#1F8A8A"), Color("#5E9FD0")][flag % 4]
+		LowPoly.put(self, LowPoly.cylinder(0.0, 0.1, 0.18, 3, colour), Vector3(lerpf(-4.3, 4.6, t), 3.02 - sin(t * PI * 3.0) * sin(t * PI * 3.0) * 0.16, -2.88),
+			Vector3(PI, 0, 0), Vector3(1, 1, 0.12))
 	var rng := SeededRandom.new(1717)
-	for index in 9:
-		var at := Vector3(-3.8 + index * 0.85 + rng.next_float() * 0.2, 2.3 + rng.next_float() * 0.5, -2.6 + rng.next_float() * 0.5)
-		LowPoly.put(self, LowPoly.sphere(0.17, rng.pick([Color("#E85D9A"), Color("#F5B841"), Color("#8FE3D2"), Color("#5E9FD0")]), 8, 5),
-			at, Vector3.ZERO, Vector3(1.0, 1.2, 1.0))
-		LowPoly.put(self, LowPoly.box(Vector3(0.006, 0.9, 0.006), Color("#DADFD9")), at - Vector3(0, 0.6, 0))
+	for index in 8:
+		var at := Vector3([-4.15, -3.9, -4.2, 0.35, 0.6, 0.42, 4.2, 4.4][index], 1.95 + rng.next_float() * 0.45 + 0.25 * int(index < 3), -2.35 + rng.next_float() * 0.4)
+		var colour: Color = [Color("#E85D9A"), Color("#F5B841"), Color("#8FE3D2"), Color("#5E9FD0")][index % 4]
+		LowPoly.put(self, LowPoly.sphere(0.17, colour, 9, 6), at, Vector3.ZERO, Vector3(1.0, 1.2, 1.0))
+		LowPoly.put(self, LowPoly.cylinder(0.0, 0.03, 0.04, 5, colour.darkened(0.1)), at - Vector3(0, 0.215, 0))
+		LowPoly.put(self, LowPoly.box(Vector3(0.006, 0.9, 0.006), Color("#DADFD9")), at - Vector3(0, 0.66, 0))
 	# The table with the cake (her face on it, printed) and the paper plates.
 	var table := _table(Vector3(-0.7, 0, -0.95), Vector3(1.5, 0.74, 0.8), Color("#F7F4EE"), Color("#8E9599"))
-	LowPoly.put(table, LowPoly.cylinder(0.26, 0.26, 0.14, 14, Color("#F5D58A")), Vector3(0, 0.84, 0))
+	LowPoly.put(table, LowPoly.box(Vector3(1.56, 0.02, 0.86), Color("#F5C6D3")), Vector3(0, 0.775, 0))
+	LowPoly.put(table, LowPoly.box(Vector3(1.56, 0.18, 0.02), Color("#F0B3C4")), Vector3(0, 0.69, 0.43))
+	LowPoly.put(table, LowPoly.box(Vector3(0.02, 0.18, 0.86), Color("#F0B3C4")), Vector3(0.78, 0.69, 0))
+	LowPoly.put(table, LowPoly.cylinder(0.32, 0.32, 0.012, 14, Color("#D5DADD")), Vector3(0, 0.788, 0))
+	LowPoly.put(table, LowPoly.cylinder(0.26, 0.26, 0.14, 14, Color("#F5D58A")), Vector3(0, 0.86, 0))
+	for dot in 12:
+		var angle := TAU * dot / 12.0
+		LowPoly.put(table, LowPoly.sphere(0.024, Color("#FBF8F1"), 5, 3), Vector3(cos(angle) * 0.245, 0.94, sin(angle) * 0.245))
 	LowPoly.put(table, LowPoly.cylinder(0.27, 0.27, 0.02, 14, Color("#E85D9A")), Vector3(0, 0.92, 0))
 	LowPoly.put(table, LowPoly.cylinder(0.11, 0.11, 0.005, 12, Color("#7A5038")), Vector3(0, 0.935, 0))
 	for index in 3:
@@ -771,8 +958,10 @@ func _build_breakroom() -> void:
 		flame.material_override = LowPoly.glow(Color("#FFB347"), 2.4)
 		LowPoly.put(table, flame, Vector3(-0.08 + index * 0.08, 1.035, 0.14))
 	for index in 4:
-		LowPoly.put(table, LowPoly.cylinder(0.08, 0.08, 0.01, 10, Color.WHITE), Vector3(-0.6 + index * 0.4, 0.775, 0.28))
-	LowPoly.put(self, LowPoly.cylinder(0.1, 0.11, 0.25, 8, Color("#C9CED2")), Vector3(3.3, 1.18, -2.7))
+		LowPoly.put(table, LowPoly.cylinder(0.08, 0.08, 0.01, 10, Color.WHITE), Vector3(-0.6 + index * 0.4, 0.792, 0.31))
+	# The kettle, older than the interns, on top of the lockers.
+	LowPoly.put(self, LowPoly.cylinder(0.1, 0.12, 0.22, 10, Color("#C9CED2")), Vector3(3.05, 2.01, -2.7))
+	LowPoly.put(self, LowPoly.sphere(0.03, Color("#2B2F33"), 6, 4), Vector3(3.05, 2.14, -2.7))
 	_tube_light(Vector3(-0.5, 3.1, -0.2))
 	_lamp(Vector3(-0.6, 2.2, 0.4), Color("#FFE8C8"), 0.6, 5.0)
 	# The toast: the doctor by the cake, everyone turned to listen.
@@ -822,9 +1011,14 @@ func _build_wedding() -> void:
 # --- The seminar room, for a farewell ------------------------------------------------------
 
 func _build_seminar() -> void:
-	_room(Color("#DDE5E8"), Color("#9AA6AA"))
+	_room(SeminarRoom.WALL, SeminarRoom.FLOOR.darkened(0.25))
+	# The same room as the meetings: its boards, its panels.
+	SeminarRoom.boards(self, Vector3(-4.6, 0, -3.0), 9, 43)
+	SeminarRoom.panels(self, Vector3(-4.1, 0, -2.98), 0.0, 14)
+	SeminarRoom.panels(self, Vector3(-4.48, 0, -2.5), PI / 2, 14, -1.0)
 	# The screen with the slide, the banner, the flowers, the mic.
-	LowPoly.put(self, LowPoly.box(Vector3(2.6, 1.5, 0.03), Color("#F7F4EE")), Vector3(-1.4, 1.85, -2.98))
+	LowPoly.put(self, LowPoly.box(Vector3(2.72, 1.42, 0.03), Color("#2B2F33")), Vector3(-1.4, 1.85, -2.985))
+	LowPoly.put(self, LowPoly.box(Vector3(2.6, 1.3, 0.03), Color("#F7F4EE")), Vector3(-1.4, 1.85, -2.975))
 	_sign("THANK YOU, DR. RAO\n34 YEARS · 1 PEN", Vector3(-1.4, 1.9, -2.95), 54, Color("#127C80"))
 	LowPoly.put(self, LowPoly.box(Vector3(3.6, 0.36, 0.02), Color("#127C80")), Vector3(-1.4, 2.85, -2.97))
 	_sign("WARD 4 WILL MISS YOU", Vector3(-1.4, 2.85, -2.95), 40, Color("#F4FBFA"))
