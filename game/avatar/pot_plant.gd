@@ -65,11 +65,12 @@ static func kind_at(at: Vector3) -> String:
 
 ## One leaf: folded along its middle, wide in the middle, hanging over at the
 ## tip.
-static func _leaf(tool: SurfaceTool, from: Vector3, way: Vector3, far: float, wide: float, droop: float, colour: Color, size: float) -> void:
+static func _leaf(tool: SurfaceTool, from: Vector3, way: Vector3, far: float, wide: float, droop: float, colour: Color, size: float, narrow: bool = false) -> void:
 	var side := way.cross(Vector3.UP)
 	side = side.normalized() if side.length() > 0.05 else Vector3.RIGHT
 	var over := side.cross(way).normalized()
-	var steps := [[0.0, 0.16], [0.28, 0.85], [0.6, 1.0], [0.86, 0.55], [1.0, 0.0]]
+	# A palm has more than a hundred of the narrow ones: two pieces do.
+	var steps := [[0.0, 0.25], [0.45, 1.0], [1.0, 0.0]] if narrow else [[0.0, 0.16], [0.28, 0.85], [0.6, 1.0], [0.86, 0.55], [1.0, 0.0]]
 	for index in steps.size() - 1:
 		var a := _spine(from, way, far, droop, float(steps[index][0])) * size
 		var b := _spine(from, way, far, droop, float(steps[index + 1][0])) * size
@@ -77,7 +78,7 @@ static func _leaf(tool: SurfaceTool, from: Vector3, way: Vector3, far: float, wi
 			var a_out := a + (side * turn * wide * 0.5 * float(steps[index][1]) + over * wide * 0.14 * float(steps[index][1])) * size
 			var b_out := b + (side * turn * wide * 0.5 * float(steps[index + 1][1]) + over * wide * 0.14 * float(steps[index + 1][1])) * size
 			tool.set_color(colour if turn > 0.0 else colour.lightened(0.1))
-			for corner: Vector3 in [a, b, b_out, a, b_out, a_out]:
+			for corner: Vector3 in ([a, b, a_out] if float(steps[index + 1][1]) <= 0.0 else [a, b, b_out, a, b_out, a_out]):
 				tool.add_vertex(corner)
 
 
@@ -96,7 +97,7 @@ static func _frond(tool: SurfaceTool, from: Vector3, way: Vector3, steep: float,
 		var side := along.cross(Vector3.UP).normalized()
 		for turn: float in [-1.0, 1.0]:
 			_leaf(tool, here, (along * 0.8 + side * turn + Vector3.UP * 0.1).normalized(), 0.2 * (1.15 - t * 0.6), 0.04, 0.05,
-				colour.lightened(0.05 * (index % 2)), size)
+				colour.lightened(0.05 * (index % 2)), size, true)
 	_stalk(tool, from, _spine(from, up, far, 0.26, 0.55), size)
 
 

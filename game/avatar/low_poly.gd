@@ -297,7 +297,7 @@ static func limb(cuts: Array, sides: int, colour: Color) -> MeshInstance3D:
 ## A strip of cloth lying on something: a scarf, a sash. Each step of its way
 ## is [where its middle is, which way is out there]; the middle stands a
 ## little proud of the edges, as a fold does. With joined, its end meets its
-## start.
+## start. A third number in a step makes it wider or narrower there.
 static func strip(way: Array, wide: float, thick: float, colour: Color, joined: bool = false, part_name: String = "") -> MeshInstance3D:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -309,7 +309,7 @@ static func strip(way: Array, wide: float, thick: float, colour: Color, joined: 
 		var last := index - 1 if index > 0 else (way.size() - 1 if joined else 0)
 		var next := (index + 1) % way.size() if joined else mini(index + 1, way.size() - 1)
 		var along := (way[next][0] as Vector3) - (way[last][0] as Vector3)
-		var side := along.cross(out).normalized() * wide / 2.0
+		var side := along.cross(out).normalized() * wide / 2.0 * (float(way[index][2]) if (way[index] as Array).size() > 2 else 1.0)
 		lines.append(PackedVector3Array([middle - side, middle + out * thick, middle + side]))
 	for index in way.size() if joined else way.size() - 1:
 		var here := lines[index]
@@ -321,6 +321,43 @@ static func strip(way: Array, wide: float, thick: float, colour: Color, joined: 
 				var turned := (face[0] - face[2]).cross(face[0] - face[1]).dot(out) < 0.0
 				for corner: int in ([0, 2, 1] if turned else [0, 1, 2]):
 					tool.add_vertex(face[corner])
+	tool.generate_normals()
+	var made := MeshInstance3D.new()
+	made.mesh = tool.commit()
+	made.material_override = material(colour)
+	if not part_name.is_empty():
+		made.name = part_name
+	return made
+
+
+## Something soft and round along a way: a ponytail, a braid. Each step is
+## [where, how thick]; the way stays in the plane of up and forwards. Both
+## ends are closed.
+static func rope(way: Array, sides: int, colour: Color, part_name: String = "") -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	var rims: Array[PackedVector3Array] = []
+	for index in way.size():
+		var at: Vector3 = way[index][0]
+		var along := ((way[mini(index + 1, way.size() - 1)][0] as Vector3) - (way[maxi(index - 1, 0)][0] as Vector3)).normalized()
+		var up := Vector3.RIGHT.cross(along).normalized()
+		var rim := PackedVector3Array()
+		for side in sides:
+			var turn := TAU * side / sides
+			rim.append(at + (Vector3.RIGHT * cos(turn) + up * sin(turn)) * float(way[index][1]))
+		rims.append(rim)
+	for part in rims.size() - 1:
+		for side in sides:
+			var next := (side + 1) % sides
+			for corner: Vector3 in [rims[part][side], rims[part][next], rims[part + 1][next],
+					rims[part][side], rims[part + 1][next], rims[part + 1][side]]:
+				tool.add_vertex(corner)
+	for side in range(1, sides - 1):
+		for corner: int in [0, side + 1, side]:
+			tool.add_vertex(rims[0][corner])
+		for corner: int in [0, side, side + 1]:
+			tool.add_vertex(rims[-1][corner])
 	tool.generate_normals()
 	var made := MeshInstance3D.new()
 	made.mesh = tool.commit()
