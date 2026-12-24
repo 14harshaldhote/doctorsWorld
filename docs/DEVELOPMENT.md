@@ -2211,7 +2211,7 @@ What the camera scenes had left of a sticker:
   and organs, all from the same few functions, wet where they are wet. Godot's
   front faces are clockwise seen from outside: a shape made the other way round
   is invisible. Tubes stand on their middle, so a push bends them.
-- **Soft things** (`LowPoly.soft_box`, `LowPoly.pleats`): mattresses, pillows
+- **Soft things** (`LowPoly.soft_box`, 44 triangles, and `LowPoly.pleats`): mattresses, pillows
   and blankets with their edges taken off, curtains in folds. `WardBed` builds
   the bed, the cupboard and the panel over it for every ward
   (`furniture()`, `cupboard()`, `bedhead()`).

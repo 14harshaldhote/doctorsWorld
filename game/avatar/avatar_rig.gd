@@ -465,9 +465,9 @@ static func _hand(side: int, colour: Color, part_name: String) -> MeshInstance3D
 		var across := (finger - 1.5) * 0.0178
 		var far: float = [0.05, 0.058, 0.055, 0.044][finger]
 		var bent := Basis(Vector3.RIGHT, -0.16 - 0.04 * finger) * Basis(Vector3.BACK, across * 2.2)
-		LowPoly.soft_into(tool, Transform3D(bent, Vector3(across * -side, -0.018 - far * 0.45, 0.003)), Vector3(0.0162, far, 0.021), 0.004)
+		LowPoly.finger_into(tool, Transform3D(bent, Vector3(across * -side, -0.018 - far * 0.45, 0.003)), Vector3(0.0166, far, 0.021))
 	var thumb := Basis(Vector3.BACK, 0.55 * -side) * Basis(Vector3.RIGHT, -0.3)
-	LowPoly.soft_into(tool, Transform3D(thumb, Vector3(-0.04 * side, 0.0, 0.011)), Vector3(0.02, 0.054, 0.022), 0.005)
+	LowPoly.finger_into(tool, Transform3D(thumb, Vector3(-0.04 * side, 0.0, 0.011)), Vector3(0.02, 0.054, 0.022))
 	tool.generate_normals()
 	var node := MeshInstance3D.new()
 	node.name = part_name
@@ -656,7 +656,7 @@ func _build_face(head: Node3D) -> void:
 		LowPoly.put(face, holder, Vector3(x, eye_y, _face_depth(x, eye_y)))
 		LowPoly.put(holder, LowPoly.sphere(0.022, EYE_DARK, 8, 4), Vector3.ZERO, Vector3.ZERO,
 			Vector3(eye.x, eye.y, 0.6))
-		LowPoly.put(holder, LowPoly.sphere(0.0065 * eye.w, Color.WHITE, 6, 3), Vector3(0.008, 0.008 * eye.y, 0.012))
+		LowPoly.put(holder, LowPoly.sphere(0.0068 * eye.w, Color.WHITE, 5, 1), Vector3(0.008, 0.008 * eye.y, 0.012))
 		_eyes.append(holder)
 		if mood == AvatarConfig.Mood.TIRED:
 			LowPoly.put(holder, LowPoly.box(Vector3(0.056 * eye.x, 0.022, 0.03), skin.darkened(0.05)),

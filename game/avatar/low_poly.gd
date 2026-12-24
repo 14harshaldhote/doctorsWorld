@@ -8,6 +8,7 @@ extends RefCounted
 const SHADOW := 0.16
 const SHADOW_IN_SUN := 0.34
 
+static var _discs: ArrayMesh
 static var _materials := {}
 
 
@@ -94,21 +95,32 @@ static func painted_sphere(radius: float, sides: int, rings: int, paint: Callabl
 static func shadow_blob(radius: float, stretch: Vector2 = Vector2.ONE, part_name: String = "Shadow") -> Node3D:
 	var holder := Node3D.new()
 	holder.name = part_name
-	for ring in 2:
-		var disc := CylinderMesh.new()
-		disc.top_radius = radius * (1.0 if ring == 0 else 0.68)
-		disc.bottom_radius = disc.top_radius
-		disc.height = 0.002
-		disc.radial_segments = 14
-		disc.rings = 1
-		var node := MeshInstance3D.new()
-		node.mesh = disc
-		node.material_override = _shadow_material()
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		node.position = Vector3(0, 0.004 + ring * 0.001, 0)
-		node.scale = Vector3(stretch.x, 1.0, stretch.y)
-		holder.add_child(node)
+	var node := MeshInstance3D.new()
+	node.mesh = _two_discs()
+	node.material_override = _shadow_material()
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.scale = Vector3(radius * stretch.x, 1.0, radius * stretch.y)
+	holder.add_child(node)
 	return holder
+
+
+## Two flat discs, the smaller one a millimetre over the other: the one mesh
+## under everybody and everything.
+static func _two_discs() -> ArrayMesh:
+	if _discs != null:
+		return _discs
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_normal(Vector3.UP)
+	for ring: Vector2 in [Vector2(1.0, 0.005), Vector2(0.68, 0.006)]:
+		for index in 14:
+			var a := index * TAU / 14.0
+			var b := (index + 1) * TAU / 14.0
+			tool.add_vertex(Vector3(0, ring.y, 0))
+			tool.add_vertex(Vector3(cos(a) * ring.x, ring.y, sin(a) * ring.x))
+			tool.add_vertex(Vector3(cos(b) * ring.x, ring.y, sin(b) * ring.x))
+	_discs = tool.commit()
+	return _discs
 
 
 ## A shadow with no edge at all, for what stands on a real floor or desk: it
@@ -248,6 +260,22 @@ static func soft_into(tool: SurfaceTool, at: Transform3D, size: Vector3, edge: f
 				_flat_face(tool, at, PackedVector3Array([corner.call(0, way), corner.call(1, way), corner.call(2, way)]))
 
 
+## A finger as part of a larger mesh: it hangs down from the palm, a little
+## thinner towards its tip. Its upper end is inside the palm, so it has none.
+static func finger_into(tool: SurfaceTool, at: Transform3D, size: Vector3) -> void:
+	var half := size / 2.0
+	var ways: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
+	var tip := PackedVector3Array()
+	for index in 4:
+		var one := ways[index]
+		var next := ways[(index + 1) % 4]
+		_flat_face(tool, at, PackedVector3Array([
+			Vector3(one.x * half.x, half.y, one.y * half.z), Vector3(next.x * half.x, half.y, next.y * half.z),
+			Vector3(next.x * half.x * 0.74, -half.y, next.y * half.z * 0.7), Vector3(one.x * half.x * 0.74, -half.y, one.y * half.z * 0.7)]))
+		tip.append(Vector3(one.x * half.x * 0.74, -half.y, one.y * half.z * 0.7))
+	_flat_face(tool, at, tip)
+
+
 ## One flat face of something rounded outwards, seen from outside whichever
 ## way round its corners are given.
 static func _flat_face(tool: SurfaceTool, at: Transform3D, corners: PackedVector3Array) -> void:
@@ -294,7 +322,8 @@ static func cylinder(top_radius: float, bottom_radius: float, height: float, sid
 	mesh.bottom_radius = bottom_radius
 	mesh.height = height
 	mesh.radial_segments = sides
-	mesh.rings = 1
+	# Straight sides need nothing in between.
+	mesh.rings = 0
 	return _instance(mesh, colour, part_name)
 
 
