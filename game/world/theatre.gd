@@ -204,22 +204,16 @@ func _build_ward() -> void:
 	# Bed four (Rohit's) and the empty bed three, with curtain rails and a window.
 	for at: Vector3 in [BED, BED + Vector3(-2.6, 0, 0)]:
 		var bed := LowPoly.joint(self, "Bed", at)
-		LowPoly.put(bed, LowPoly.box(Vector3(0.95, 0.12, 2.0), Color("#C9D6DA")), Vector3(0, 0.5, 0))
-		LowPoly.put(bed, LowPoly.box(Vector3(0.9, 0.14, 1.94), Color("#F4F7F7")), Vector3(0, 0.62, 0))
-		LowPoly.put(bed, LowPoly.box(Vector3(0.6, 0.1, 0.36), Color("#FFFFFF")), Vector3(0, 0.74, -0.72))
-		LowPoly.put(bed, LowPoly.box(Vector3(0.92, 0.04, 1.2), Color("#9CC7D9")), Vector3(0, 0.7, 0.32))
-		LowPoly.put(bed, LowPoly.box(Vector3(1.0, 0.7, 0.06), Color("#8FA1A6")), Vector3(0, 0.75, -1.0))
-		for x: float in [-0.42, 0.42]:
-			for z: float in [-0.9, 0.9]:
-				LowPoly.put(bed, LowPoly.cylinder(0.02, 0.02, 0.44, 6, Color("#8FA1A6")), Vector3(x, 0.22, z))
-		LowPoly.put(bed, LowPoly.shadow_blob(1.0, Vector2(0.55, 1.0)), Vector3.ZERO)
+		WardBed.furniture(bed, 0.95, false)
+		WardBed.bedhead(bed)
 		walk_area.add_blocker(Rect2(at.x - 0.55, at.z - 1.1, 1.1, 2.2))
 	var rail := LowPoly.joint(self, "Curtains", Vector3(BED.x, 0, BED.z))
-	LowPoly.put(rail, LowPoly.box(Vector3(0.04, 2.6, 2.4), Color("#BFE3E8")), Vector3(-1.25, 1.4, 0.1))
+	LowPoly.put(rail, LowPoly.pleats(2.4, 2.35, 15, 0.12, Color("#BFE3E8")), Vector3(-1.25, 2.68, 0.1))
+	LowPoly.put(rail, LowPoly.pleats(2.4, 0.16, 15, 0.126, Color("#7FC4CC")), Vector3(-1.25, 0.49, 0.1))
+	LowPoly.put(rail, LowPoly.box(Vector3(0.04, 0.04, 2.5), Color("#8FA1A6")), Vector3(-1.25, 2.7, 0.1))
 	LowPoly.put(rail, LowPoly.box(Vector3(2.5, 0.04, 0.04), Color("#8FA1A6")), Vector3(0, 2.7, 1.3))
 	# A bedside locker with flowers, and a chair for visitors.
-	var locker := LowPoly.joint(self, "Locker", BED + Vector3(0.85, 0, -0.75))
-	LowPoly.put(locker, LowPoly.box(Vector3(0.45, 0.7, 0.42), Color("#E2C7A4")), Vector3(0, 0.35, 0))
+	var locker := WardBed.cupboard(self, BED + Vector3(0.85, 0, -0.75), false)
 	LowPoly.put(locker, LowPoly.cylinder(0.05, 0.04, 0.16, 7, Color("#BFE7F0")), Vector3(0.05, 0.78, 0))
 	for index in 3:
 		LowPoly.put(locker, LowPoly.sphere(0.04, [Color("#F07C5A"), Color("#F5B841"), Color("#F48FB1")][index], 6, 4),
@@ -237,10 +231,7 @@ func _build_ward() -> void:
 	LowPoly.put(window, LowPoly.box(Vector3(1.7, 0.08, 0.06), WALL.darkened(0.15)), Vector3(0, -0.58, 0.02))
 	LowPoly.put(window, LowPoly.box(Vector3(0.05, 1.1, 0.05), WALL.darkened(0.1)), Vector3(0, 0, 0.02))
 	# A plant by the ward door.
-	var plant := LowPoly.joint(self, "Plant", Vector3(-2.9, 0, -3.5))
-	LowPoly.put(plant, LowPoly.cylinder(0.2, 0.15, 0.36, 7, Color("#E2E8E8")), Vector3(0, 0.18, 0))
-	LowPoly.put(plant, LowPoly.sphere(0.3, Color("#3E8E5A"), 6, 4), Vector3(0, 0.55, 0))
-	LowPoly.put(plant, LowPoly.sphere(0.22, Color("#4FA56B"), 6, 4), Vector3(0.12, 0.78, 0.05))
+	LowPoly.put(self, PotPlant.make(1.0, "rubber"), Vector3(-2.9, 0, -3.5))
 	walk_area.add_blocker(Rect2(-3.3, -3.9, 0.8, 0.8))
 
 
@@ -393,15 +384,9 @@ static func dress_for_theatre(rig: AvatarRig, gowned: bool = true) -> void:
 	var head := rig.joint("Head")
 	if head == null or head.has_node("TheatreCap"):
 		return
-	var cap := LowPoly.sphere(0.215, Color("#7DA7D6"), 9, 5, true, "TheatreCap")
-	LowPoly.put(head, cap, Vector3(0, 0.2, 0.0), Vector3(-0.15, 0, 0), Vector3(1.0, 0.72, 1.06))
+	LowPoly.put(head, TheatreWear.cap(), Vector3(0, 0.2, 0.0), Vector3(-0.15, 0, 0), Vector3(1.0, 0.72, 1.06))
 	_tuck_hair(rig, true)
-	# Half a dome over the nose, mouth and chin, its open side towards the ears.
-	var mask := LowPoly.sphere(AvatarRig.HEAD_RADIUS * 1.1, Color("#9FC6E8"), 10, 4, true, "Mask")
-	LowPoly.put(head, mask, Vector3(0, 0.058, 0.015), Vector3(PI / 2, 0, 0), Vector3(1.12, 1.08, 0.33))
-	for side: int in [-1, 1]:
-		LowPoly.put(head, LowPoly.box(Vector3(0.008, 0.008, 0.16), Color("#E8F4F8")),
-			Vector3(0.188 * side, 0.12, -0.04), Vector3(0.35, 0, 0))
+	head.add_child(TheatreWear.mask(rig))
 
 
 ## All of it under the cap, or it pokes through. The hairline is painted on

@@ -122,3 +122,25 @@ func test_a_bad_day_ends_in_intensive_care() -> void:
 	expect(theatre.profile.trust("iyer", 50) < 60, "Dr. Iyer's trust doesn't grow")
 	expect(theatre.story.runner.history.any(func(line: Array) -> bool: return str(line[1]).contains("intensive care")),
 		"his mother hears he's in intensive care")
+
+
+## A long message in a talk goes along the top edge beside the card about
+## whoever speaks, and not down over the faces in the middle.
+func test_a_long_message_in_a_talk_stays_at_the_top() -> void:
+	var theatre := Theatre.new(PlayerProfile.new())
+	add_node(theatre)
+	theatre.set_process(false)
+	theatre.talk_ui.show_line("Dr. Fatima Khan", "Tube's in, everything steady.", {"card": {"name": "Dr. Fatima Khan", "role": "Anaesthetist", "trust": 45}})
+	theatre.hud.set_talking(true)
+	for step in 30:
+		theatre.talk_ui.tick(0.05)
+	theatre.hud.toast("Your locker door sticks again. You lift it, then pull, and a folded page drops from behind the back panel. Someone else's handwriting, signed M.K.", 6.0)
+	await tree.process_frame
+	theatre.hud._process(0.05)
+	await tree.process_frame
+	var card := theatre.talk_ui.card().get_global_rect()
+	var message := theatre.hud.toast_rect()
+	expect(theatre.talk_ui.card().is_visible_in_tree(), "the card is up")
+	expect(not message.intersects(card), "beside the card: %s %s" % [message, card])
+	expect(message.position.y < UiKit.px(20) + UiKit.safe_insets().y, "along the top edge")
+	expect(message.size.x > message.size.y * 1.5, "wide and low: %s" % message.size)

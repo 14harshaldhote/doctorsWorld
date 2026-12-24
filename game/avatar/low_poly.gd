@@ -42,15 +42,18 @@ static func glow(colour: Color, energy: float = 1.5) -> StandardMaterial3D:
 
 ## A matte material that takes its colour from each vertex, for meshes
 ## painted in more than one colour (like a head with hair on top).
-static func painted_material() -> StandardMaterial3D:
-	if _materials.has("painted"):
-		return _materials["painted"]
+static func painted_material(double_sided: bool = false) -> StandardMaterial3D:
+	var key := "painted/both" if double_sided else "painted"
+	if _materials.has(key):
+		return _materials[key]
 	var made := StandardMaterial3D.new()
 	made.vertex_color_use_as_albedo = true
 	made.vertex_color_is_srgb = true
 	made.roughness = 0.9
 	made.metallic_specular = 0.2
-	_materials["painted"] = made
+	if double_sided:
+		made.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_materials[key] = made
 	return made
 
 
@@ -187,6 +190,101 @@ static func box(size: Vector3, colour: Color, part_name: String = "") -> MeshIns
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	return _instance(mesh, colour, part_name)
+
+
+## A box without sharp edges (a mattress, a pillow, a cushion): the slant
+## along each edge catches the light, which is most of what makes a thing
+## look soft. edge: how much is taken off.
+static func soft_box(size: Vector3, colour: Color, edge: float = 0.02, part_name: String = "") -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	soft_into(tool, Transform3D.IDENTITY, size, edge)
+	tool.generate_normals()
+	var node := MeshInstance3D.new()
+	node.mesh = tool.commit()
+	node.material_override = material(colour)
+	if not part_name.is_empty():
+		node.name = part_name
+	return node
+
+
+## The same box as part of a larger mesh (several make a hand).
+static func soft_into(tool: SurfaceTool, at: Transform3D, size: Vector3, edge: float) -> void:
+	var half := size / 2.0
+	var less := half - Vector3.ONE * minf(edge, minf(half.x, minf(half.y, half.z)) * 0.9)
+	# A corner on the face of one axis: out to the face there, short of it on
+	# the other two.
+	var corner := func(axis: int, way: Vector3) -> Vector3:
+		var out := less * way
+		out[axis] = half[axis] * way[axis]
+		return out
+	var signs: Array[float] = [-1.0, 1.0]
+	for axis in 3:
+		var b := (axis + 1) % 3
+		var c := (axis + 2) % 3
+		for a_way in signs:
+			var face := PackedVector3Array()
+			for ways: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+				var way := Vector3.ZERO
+				way[axis] = a_way
+				way[b] = ways.x
+				way[c] = ways.y
+				face.append(corner.call(axis, way))
+			_flat_face(tool, at, face)
+			for b_way in signs:
+				var strip := PackedVector3Array()
+				for step: Array in [[axis, -1.0], [axis, 1.0], [b, 1.0], [b, -1.0]]:
+					var way := Vector3.ZERO
+					way[axis] = a_way
+					way[b] = b_way
+					way[c] = step[1]
+					strip.append(corner.call(int(step[0]), way))
+				_flat_face(tool, at, strip)
+	for x in signs:
+		for y in signs:
+			for z in signs:
+				var way := Vector3(x, y, z)
+				_flat_face(tool, at, PackedVector3Array([corner.call(0, way), corner.call(1, way), corner.call(2, way)]))
+
+
+## One flat face of something rounded outwards, seen from outside whichever
+## way round its corners are given.
+static func _flat_face(tool: SurfaceTool, at: Transform3D, corners: PackedVector3Array) -> void:
+	var middle := Vector3.ZERO
+	for corner in corners:
+		middle += corner / corners.size()
+	var turned := (corners[1] - corners[0]).cross(corners[2] - corners[0]).dot(middle) > 0.0
+	for index in range(1, corners.size() - 1):
+		var order := [0, index + 1, index] if turned else [0, index, index + 1]
+		for corner: int in order:
+			tool.add_vertex(at * corners[corner])
+
+
+## Cloth that hangs in folds from a rail: along z from the middle, down from
+## y = 0, both sides shown.
+static func pleats(width: float, height: float, folds: int, deep: float, colour: Color, part_name: String = "") -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	var steps := folds * 2
+	for index in steps:
+		var places: Array[Vector3] = []
+		for step: int in [index, index + 1]:
+			var z := (float(step) / steps - 0.5) * width
+			var x := deep * (0.5 if step % 2 == 0 else -0.5)
+			# Gathered at the rail, fuller at the hem.
+			places.append(Vector3(x * 0.55, 0.0, z))
+			places.append(Vector3(x * (1.0 + 0.25 * sin(step * 2.3)), -height, z * 1.03))
+		for corner: int in [0, 1, 3, 0, 3, 2]:
+			tool.add_vertex(places[corner])
+	tool.generate_normals()
+	var node := MeshInstance3D.new()
+	node.mesh = tool.commit()
+	node.material_override = material(colour, 0.95, true)
+	if not part_name.is_empty():
+		node.name = part_name
+	return node
 
 
 static func cylinder(top_radius: float, bottom_radius: float, height: float, sides: int, colour: Color,

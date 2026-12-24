@@ -108,6 +108,35 @@ func test_the_doctor_stands_at_the_table_with_the_team_round_it() -> void:
 	expect(not inside.bar.spoken().is_empty())
 
 
+## The time-out is read off a board that somebody holds, not off a panel.
+func test_the_nurse_holds_up_the_board() -> void:
+	var theatre := _practice()
+	_step(theatre, 2.5)
+	var inside := _inside(theatre)
+	var view := theatre.view as OperationView
+	var op := theatre.operation
+	expect_equal(op.phase, "timeout")
+	expect_equal(inside.board.lifted, 1.0)
+	expect_equal(inside._runner.held(), "board")
+	expect_equal(inside.board._text.text, str(op.timeout_line()["reads"]))
+	expect(view.board_out and not view._choice_text.visible, "it can be read there, so it isn't said on the glass as well")
+	var there := inside.board.on_screen(theatre.camera)
+	for choice: String in op.timeout_choices():
+		var button := view.choice_button(choice)
+		expect(button != null and button.is_visible_in_tree(), "the answers are on the glass")
+		expect(button.size.y >= UiKit.px(44), "large enough for a thumb")
+		expect(not button.get_global_rect().intersects(there), "and not over the board")
+	for face in inside.bar.faces(theatre.camera, inside.heads()):
+		expect(not face.grow(-UiKit.px(4)).intersects(there), "nobody's face is behind it")
+	# Turned away from it, the words come to the glass.
+	inside.view.stand(InsideTheatre.YOU, Vector3(0.2, 1.5, 6.0))
+	_step(theatre, 0.6)
+	expect(not view.board_out and view._choice_text.visible, "with one's back to it the panel is there")
+	_to_the_call(theatre)
+	_step(theatre, 1.0)
+	expect(not inside.board.visible and inside._runner.held().is_empty(), "read through, it is put down")
+
+
 func test_turning_and_walking() -> void:
 	var theatre := _practice()
 	_step(theatre, 1.5)

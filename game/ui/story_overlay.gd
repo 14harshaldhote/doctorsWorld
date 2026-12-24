@@ -24,6 +24,8 @@ var _fade_to := Color(0, 0, 0, 1)
 var _fade_time := 0.0
 var _fade_t := 0.0
 var _card: VBoxContainer
+## The hospital behind the words, at the hour the card tells.
+var _sky: CardSky
 var _card_title: Label
 var _card_sub: Label
 var _card_time := 0.0
@@ -62,6 +64,9 @@ func _ready() -> void:
 
 
 func _build_card() -> void:
+	_sky = CardSky.new()
+	UiKit.fill(_sky)
+	add_child(_sky)
 	_card = UiKit.vbox(10)
 	_card.name = "Card"
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -213,6 +218,7 @@ func card(title: String, sub: String, time: float) -> void:
 	_card_t = 0.0
 	_card_hooks.visible = false
 	_end_card = false
+	_sky.show_for(title)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.color = Color(0, 0, 0, 1)
 	_fade_to = _fade.color
@@ -327,6 +333,7 @@ func tick(delta: float) -> void:
 		var fade_in := clampf(_card_t / 0.5, 0.0, 1.0)
 		var fade_out := clampf((_card_time - _card_t) / 0.5, 0.0, 1.0)
 		_card.modulate.a = minf(fade_in, fade_out)
+		_sky.show_at(_card.modulate.a * _fade.color.a, delta)
 		if _card_t >= _card_time and _end_card:
 			# The card has gone: the screen under it takes taps again (an
 			# evening's menu comes back after its cards).

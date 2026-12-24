@@ -61,7 +61,7 @@ func build() -> void:
 	_skin = MeshInstance3D.new()
 	_skin.name = "Skin"
 	_skin.mesh = _skin_mesh
-	_skin.material_override = LowPoly.painted_material()
+	_skin.material_override = Tissue.wet(Color.WHITE, 0.62)
 	add_child(_skin)
 	_colours.resize(TissueSheet.COLUMNS * TissueSheet.ROWS)
 	for row in TissueSheet.ROWS:
@@ -71,7 +71,7 @@ func build() -> void:
 			for patch: Array in PATCHES:
 				var near := 1.0 - smoothstep(0.0, float(patch[1]), spot.distance_to(patch[0] as Vector2))
 				colour = colour.lerp(SKIN_TONE.lerp(IODINE, 0.6), near)
-			_colours[row * TissueSheet.COLUMNS + column] = colour
+			_colours[row * TissueSheet.COLUMNS + column] = _painted(spot, colour)
 	for row in TissueSheet.ROWS - 1:
 		for column in TissueSheet.COLUMNS - 1:
 			var a := row * TissueSheet.COLUMNS + column
@@ -92,6 +92,16 @@ func build() -> void:
 		part.visible = false
 		add_child(part)
 		_thread_parts.append(part)
+
+
+## Skin that was painted by hand: iodine in broad strokes, thinner where the
+## brush ran dry, and the shade of the drapes along the edge.
+static func _painted(spot: Vector2, colour: Color) -> Color:
+	var stroke := sin(spot.y * 2.1 + sin(spot.x * 0.35) * 1.6) * 0.5 + sin(spot.y * 5.3 + spot.x * 0.4) * 0.22
+	colour = colour.lerp(SKIN_TONE, clampf(0.1 + stroke * 0.2, 0.0, 0.3))
+	var edge := minf(minf(spot.x, SKIN.x - spot.x), minf(spot.y, SKIN.y - spot.y))
+	# The body rounds away from the light towards the far side.
+	return colour.darkened(0.3 * (1.0 - smoothstep(0.0, 1.8, edge)) + 0.07 * (1.0 - smoothstep(0.0, SKIN.y, spot.y)))
 
 
 ## A new operation: flat skin, no pool, no thread.
@@ -243,10 +253,25 @@ func _draw_pool() -> void:
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
+	arrays[Mesh.ARRAY_NORMAL] = _pool_normals(points)
 	arrays[Mesh.ARRAY_INDEX] = _pool_indices
 	_pool_mesh.clear_surfaces()
 	_pool_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	_pool_node.material_override = _fluid_material(pool.kind)
+
+
+## Which way its surface faces everywhere, so that the lamp shines on it.
+static func _pool_normals(points: PackedVector3Array) -> PackedVector3Array:
+	var normals := PackedVector3Array()
+	normals.resize(points.size())
+	for row in FluidPool.ROWS:
+		for column in FluidPool.COLUMNS:
+			var index := row * FluidPool.COLUMNS + column
+			var along := points[row * FluidPool.COLUMNS + mini(column + 1, FluidPool.COLUMNS - 1)] - points[row * FluidPool.COLUMNS + maxi(column - 1, 0)]
+			var across := points[mini(row + 1, FluidPool.ROWS - 1) * FluidPool.COLUMNS + column] - points[maxi(row - 1, 0) * FluidPool.COLUMNS + column]
+			var way := along.cross(across).normalized()
+			normals[index] = way if way.y > 0.0 else -way
+	return normals
 
 
 static func _fluid_material(kind: String) -> StandardMaterial3D:

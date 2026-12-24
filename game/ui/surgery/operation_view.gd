@@ -33,7 +33,14 @@ var _state_new_for := 0.0
 var _choices: PanelContainer
 var _choice_kicker: Label
 var _choice_text: Label
-var _choice_list: VBoxContainer
+var _choice_list: BoxContainer
+## Standing in the theatre, somebody holds the board up (HeldBoard): what it
+## says is read there, and this screen has only the answers.
+var board_out: bool:
+	set(value):
+		if value != board_out:
+			board_out = value
+			_dress_choices()
 var _choice_key := ""
 var _hold: Button
 var _hold_fill: ColorRect
@@ -147,6 +154,11 @@ func _build_step() -> void:
 	_ways.offset_top = UiKit.px(12)
 	add_child(_ways)
 	_step = UiKit.chip("Step in", false, 40)
+	# It stands on white walls and on blue drapes alike.
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var style := _step.get_theme_stylebox(state) as StyleBoxFlat
+		if style != null:
+			style.bg_color = Color(12 / 255.0, 30 / 255.0, 36 / 255.0, 0.85)
 	_step.name = "StepIn"
 	_step.pressed.connect(toggle_inside)
 	if practice:
@@ -253,14 +265,12 @@ func tick(delta: float) -> void:
 		_header.visible = inside.keeper.card == null
 		_state.visible = false
 	elif not result_open():
-		# In their own room everything the usual screen says is on one card:
-		# what this is, what to do now, how the patient and the team are. The
-		# monitor beside the bed is easily out of sight.
-		var own_room := not inside.view.drawn
+		# Everything the usual screen says is on one card: what this is, what
+		# to do now, how the patient and the team are. The monitor beside the
+		# bed is easily out of sight.
 		_header.visible = true
-		_state.visible = own_room
-		if own_room:
-			_meters.visible = false
+		_state.visible = true
+		_meters.visible = false
 	if not result_open():
 		_tick_state(_op(), delta)
 		_header.reset_size()
@@ -458,8 +468,52 @@ func _build_choices() -> void:
 	_choice_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_choice_text.custom_minimum_size = Vector2(UiKit.px(224), 0)
 	column.add_child(_choice_text)
-	_choice_list = UiKit.vbox(6)
+	_choice_list = BoxContainer.new()
+	_choice_list.vertical = true
+	_choice_list.add_theme_constant_override("separation", int(UiKit.px(6)))
 	column.add_child(_choice_list)
+
+
+## The panel with its words, or only its buttons side by side.
+func _dress_choices() -> void:
+	_choice_kicker.visible = not board_out
+	_choice_text.visible = not board_out
+	_choice_list.vertical = not board_out
+	_choices.custom_minimum_size.x = 0.0 if board_out else UiKit.px(252)
+	_choices.add_theme_stylebox_override("panel", UiKit.box(Color.TRANSPARENT if board_out
+		else Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.94), 16, Color.TRANSPARENT, 0, Vector2.ZERO if board_out else Vector2(14, 12)))
+	for button: Button in _choice_list.get_children():
+		_dress_answer(button)
+	# Its size is only what is in it.
+	_choices.offset_left = _choices.offset_right
+	_choices.offset_top = _choices.offset_bottom
+
+
+## An answer that stands on its own is dark enough to be read over anything,
+## and large enough for a thumb.
+func _dress_answer(button: Button) -> void:
+	button.custom_minimum_size = Vector2(UiKit.px(116) if board_out else 0.0, UiKit.px(46 if board_out else 38))
+	for state in ["normal", "hover", "focus"]:
+		var style := button.get_theme_stylebox(state) as StyleBoxFlat
+		if style != null:
+			style.bg_color.a = 1.0 if board_out else 0.85
+			style.content_margin_left = UiKit.px(16 if board_out else 6)
+			style.content_margin_right = style.content_margin_left
+
+
+## What the board says now: {head, label, text, marks} (HeldBoard.write), or
+## {} when nobody has to read one.
+func board_words() -> Dictionary:
+	var op := _op()
+	if op == null or op.finished:
+		return {}
+	var line := op.timeout_line()
+	if not line.is_empty():
+		return {"head": "Time-out", "label": str(line["label"]), "text": str(line["reads"]),
+			"marks": op.timeout_lines.map(func(one: Dictionary) -> String: return str(one.get("answer", "")))}
+	if op.phase == "count":
+		return {"head": "The count", "label": "Swabs", "text": "%d out\n%d back" % [op.swabs_out, op.swabs_back], "marks": []}
+	return {}
 
 
 # --- What the player does -------------------------------------------------
@@ -673,7 +727,7 @@ func _on_torn() -> void:
 func _make_room() -> void:
 	if _result != null or _meters == null:
 		return
-	_meters.visible = not (_choices.visible and _choices.position.y < _meters.position.y + _meters.size.y + UiKit.px(4))
+	_meters.visible = inside == null and not (_choices.visible and _choices.position.y < _meters.position.y + _meters.size.y + UiKit.px(4))
 
 
 func _coach_line() -> Array:
@@ -792,6 +846,8 @@ func _sync_choices(op: OperationTask, open: bool) -> void:
 		button.name = str(entry[0]).to_pascal_case()
 		button.pressed.connect(answer.bind(str(entry[0])))
 		_choice_list.add_child(button)
+		if board_out:
+			_dress_answer(button)
 
 
 ## The button for an answer on the right-hand card, for tests.

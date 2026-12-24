@@ -171,7 +171,8 @@ static func _merge(parts: Array) -> ArrayMesh:
 		var painted: PackedColorArray = arrays[Mesh.ARRAY_COLOR] if arrays[Mesh.ARRAY_COLOR] != null else PackedColorArray()
 		var order: PackedInt32Array = arrays[Mesh.ARRAY_INDEX] if arrays[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
 		var material := mesh_node.material_override as StandardMaterial3D
-		var tint := Color.WHITE if material.vertex_color_use_as_albedo else material.albedo_color
+		# A painted one is coloured by both (Tissue); most are painted on white.
+		var tint := material.albedo_color
 		var turn := place.basis.inverse().transposed()
 		var count := order.size() if order.size() > 0 else points.size()
 		for step in count:

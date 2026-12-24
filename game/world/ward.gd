@@ -548,10 +548,7 @@ func _build_family_corner() -> void:
 	var cooler := LowPoly.joint(corner, "Cooler", Vector3(1.35, 0, 0.1))
 	LowPoly.put(cooler, LowPoly.box(Vector3(0.34, 0.95, 0.34), Color("#F4F7F7")), Vector3(0, 0.475, 0))
 	LowPoly.put(cooler, LowPoly.cylinder(0.13, 0.13, 0.36, 8, Color("#9FD6EA")), Vector3(0, 1.13, 0))
-	var plant := LowPoly.joint(corner, "Plant", Vector3(-1.3, 0, 0.1))
-	LowPoly.put(plant, LowPoly.cylinder(0.2, 0.15, 0.36, 7, Color("#E2E8E8")), Vector3(0, 0.18, 0))
-	LowPoly.put(plant, LowPoly.sphere(0.3, Color("#3E8E5A"), 6, 4), Vector3(0, 0.55, 0))
-	LowPoly.put(plant, LowPoly.sphere(0.22, Color("#4FA56B"), 6, 4), Vector3(0.12, 0.78, 0.05))
+	LowPoly.put(corner, PotPlant.make(1.0, "palm"), Vector3(-1.3, 0, 0.1))
 	walk_area.add_blocker(Rect2(FAMILY.x - 1.6, FAMILY.z + 0.05, 3.2, 0.6), 0.95)
 
 
@@ -4961,6 +4958,7 @@ func _build_to_bed() -> void:
 	_to_bed.visible = false
 	_to_bed.pressed.connect(step_to_round)
 	_layer.add_child(_to_bed)
+	hud.corner = _to_bed
 
 
 ## The task list becomes casualty's board: who's waiting, sickest first,

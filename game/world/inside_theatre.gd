@@ -18,6 +18,8 @@ const DATA := "res://story/inside.json"
 ## The rest is InsidePlaces'.
 const YOU := Vector3(0.2, 0, 0.84)
 const WOUND := Vector3(0.18, OperatingTable.SKIN_Y, -0.01)
+## How far round it there is something to touch.
+const WORK_ROUND := 0.11
 ## Where the doctor looks first: over the wound, at whoever leads.
 const FIRST_LOOK := Vector3(0.16, 1.12, -0.3)
 ## The monitor's arm is pulled up to clear the drape between it and them,
@@ -78,6 +80,8 @@ var view: InsideView
 var bar: InsideBar
 var trolley: InstrumentTrolley
 var hands: GlovedHands
+## The time-out board, held up by the nurse who fetches things.
+var board: HeldBoard
 ## True once whoever leads has said yes for this operation.
 var allowed := false
 ## True while the doctor has to ask before taking the tool they want.
@@ -189,11 +193,13 @@ func open() -> void:
 	Theatre.dress_for_theatre(_runner, false)
 	_stand(_runner, places["runner"], Vector3(0.2, 0, 0.3))
 	_gather()
+	board = HeldBoard.new()
 	_real_shadows(true)
 	_build_walls()
 	_build_screen()
 	_build_for_their_room()
 	StaticBatch.optimise(self)
+	add_child(board)
 	view = InsideView.new()
 	view.fit = FloorFit.new(InsidePlaces.NEEDS, InsidePlaces.wishes())
 	add_child(view)
@@ -863,6 +869,7 @@ func tick(delta: float) -> void:
 	_mind_the_grip()
 	_look_about()
 	_tick_hands(delta)
+	_tick_board(delta)
 	if _monitor != null:
 		_monitor.set_vitals(op.vitals)
 		_monitor.status = op.condition()
@@ -884,15 +891,18 @@ func after_camera(delta: float) -> void:
 	bar.pad.visible = view.drawn and open
 	keeper.sunlight(RoomGuard.outside and not view.drawn)
 	bar.move.visible = not view.drawn and view.placed and open
+	_read_board(open, delta)
+	bar.to_touch = _to_touch(open)
 	var clear := screen.taken()
+	if board.visible:
+		clear.append(board.on_screen(_camera()))
 	if bar.pad.visible:
 		clear.append(bar.pad.get_global_rect())
 	if bar.move.visible:
 		clear.append(bar.move.get_global_rect())
 	if not bar.saying().is_empty():
 		clear.append(bar.said_at())
-	if not view.indoors():
-		clear.append_array(bar.faces(_camera(), heads()))
+	clear.append_array(bar.faces(_camera(), heads()))
 	_offer(open, clear)
 	var tags: Dictionary = data()["tags"]
 	var calling := open and op.phase == "call"
@@ -992,6 +1002,41 @@ func _tick_hands(delta: float) -> void:
 
 
 ## Over a small patient the tool works by itself, as large as the team's own.
+## The window of skin and whatever is done in it: no hint and nobody's words
+## go over it while there is something to do there.
+func _to_touch(open: bool) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var camera := _camera()
+	if not open or not (_op().phase in ["act", "search", "decide"]) or camera.is_position_behind(transform * WOUND):
+		return out
+	var there := Rect2(camera.unproject_position(transform * WOUND), Vector2.ZERO)
+	for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		there = there.expand(camera.unproject_position(transform * (WOUND + Vector3(corner.x * WORK_ROUND, 0, corner.y * WORK_ROUND))))
+	out.append(there)
+	return out
+
+
+## The nurse holds up what the team has to agree on, for as long as it takes
+## (between two lines too), and puts it down after that.
+func _tick_board(delta: float) -> void:
+	var words := screen.board_words()
+	if not words.is_empty():
+		board.write(words)
+	var up := not words.is_empty() or (board.lifted > 0.0 and _op().phase == "beat" and _op().step == "timeout")
+	if up and _runner.held() != "board":
+		_runner.hold("board")
+	board.follow(_runner.position + Vector3(0, _runner.face_point().y - _runner.global_position.y, 0), view.eyes().origin, up, delta)
+	if not up and not board.visible and _runner.held() == "board":
+		_runner.drop()
+
+
+## The panel on the glass goes while the board can be read, and comes back
+## when they have turned away or stand too far off.
+func _read_board(open: bool, delta: float) -> void:
+	var glass := Rect2(Vector2.ZERO, screen.size)
+	screen.board_out = open and board.reads(_camera(), glass, delta)
+
+
 func _show_small_tool(tool: String, tip: Variant) -> void:
 	if tool != _small_held:
 		_small_held = tool
@@ -1020,7 +1065,7 @@ func _look_about() -> void:
 			continue
 		var near := rig.global_position.distance_to(Vector3(here.x, rig.global_position.y, here.z)) < 1.6
 		var at := wound
-		if rig == talking and not bool(screen.spoken_line()["done"]):
+		if rig == talking and not bool(screen.spoken_line()["done"]) or rig == _runner and board.lifted > 0.0:
 			at = here
 		elif op.phase in ["timeout", "decide", "count", "call"]:
 			at = here if near or rig != _runner else wound

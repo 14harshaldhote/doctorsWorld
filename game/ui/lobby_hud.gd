@@ -71,6 +71,10 @@ var _toast_time := 0.0
 var _toast_span := Vector2(0.0, 1.0)
 ## The toast's own top (under the clock), once the safe area is counted.
 var _toast_top := -1.0
+## The button in the top right corner of a talk ("At the bedside"), if there
+## is one, and how far across it starts at most.
+var corner: Control
+const CORNER_FROM := 0.74
 ## A card that has the top left corner while people talk. Toasts keep beside
 ## it, or go under it.
 var beside: Control
@@ -542,6 +546,19 @@ func set_toast_span(left: float, right: float) -> void:
 	_fit_toast()
 
 
+## While people talk only their card is at the top, so a message goes beside
+## it along the edge, wide and low, and not over the faces in the middle.
+## What is left of it on the right is for the corner's button.
+func _talk_row(right: float) -> Vector2:
+	if beside == null or not beside.is_visible_in_tree() or beside.size.x <= 1.0 or not _talking:
+		return Vector2.ZERO
+	var view := get_viewport_rect().size.x
+	var free := minf(right, view - UiKit.px(12) - UiKit.safe_insets().x)
+	if corner != null and corner.is_visible_in_tree():
+		free = minf(free, minf(corner.get_global_rect().position.x - UiKit.px(8), view * CORNER_FROM))
+	return Vector2(beside.get_global_rect().end.x + UiKit.px(10), free)
+
+
 ## Centres the toast in its stretch of the screen (under the clock), its
 ## words wrapped to fit: narrow enough to clear the name badge and the pager
 ## card when there's room between them, or across its stretch just below
@@ -570,9 +587,10 @@ func _fit_toast() -> void:
 		else:
 			half = minf(half, rect.position.x - centre)
 	var room := half * 2.0
-	if toast_row.y - toast_row.x >= UiKit.px(240):
-		room = toast_row.y - toast_row.x + UiKit.px(16)
-		centre = (toast_row.x + toast_row.y) * 0.5
+	var row := toast_row if toast_row != Vector2.ZERO else _talk_row(right)
+	if row.y - row.x >= UiKit.px(240):
+		room = row.y - row.x + UiKit.px(16)
+		centre = (row.x + row.y) * 0.5
 		_toast.offset_top = UiKit.px(12) + UiKit.safe_insets().y
 	elif room >= UiKit.px(240):
 		_toast.offset_top = _toast_top
@@ -960,6 +978,8 @@ func _process(delta: float) -> void:
 			return
 		_toast_time -= delta
 		var card := beside.get_global_rect() if beside != null and beside.is_visible_in_tree() else Rect2()
+		if corner != null and corner.is_visible_in_tree():
+			card = card.merge(corner.get_global_rect())
 		if card != _beside_was:
 			_beside_was = card
 			_fit_toast()

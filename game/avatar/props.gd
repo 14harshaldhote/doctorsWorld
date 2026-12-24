@@ -7,8 +7,9 @@ extends RefCounted
 
 const ITEMS := ["pager", "letter", "certificate", "coffee", "phone", "bat", "baby", "box", "sweets", "file", "mango", "photo", "cup",
 	"snack"]
-## Carried in both arms against the chest, not in a hand.
-const IN_ARMS := ["baby", "box", "sweets"]
+## Carried in both arms against the chest, not in a hand. The "board" is only
+## the way it is held: HeldBoard is the thing itself.
+const IN_ARMS := ["baby", "box", "sweets", "board"]
 
 
 static func make(item: String) -> Node3D:
@@ -99,6 +100,8 @@ static func make(item: String) -> Node3D:
 			LowPoly.put(prop, LowPoly.sphere(0.055, Color("#D9913F"), 9, 6), Vector3(0, -0.03, 0.042), Vector3.ZERO, Vector3(1.0, 0.6, 0.72))
 			LowPoly.put(prop, LowPoly.sphere(0.055, Color("#E6B26A"), 9, 6), Vector3(0, -0.062, 0.042), Vector3.ZERO, Vector3(1.0, 0.5, 0.72))
 			LowPoly.put(prop, LowPoly.box(Vector3(0.09, 0.008, 0.05), Color("#4E8E3A")), Vector3(0, -0.045, 0.05))
+		"board":
+			pass  # HeldBoard follows the arms by itself.
 		_:
 			push_error("Unknown prop: %s" % item)
 	return prop

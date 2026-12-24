@@ -25,6 +25,12 @@ func _ready() -> void:
 	middle.name = "Middle"
 	middle.alignment = BoxContainer.ALIGNMENT_CENTER
 	middle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Its words are read over white walls and blue drapes alike.
+	var behind := Panel.new()
+	behind.name = "Behind"
+	behind.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	behind.add_theme_stylebox_override("panel", UiKit.box(Color(7 / 255.0, 32 / 255.0, 37 / 255.0, 0.62), 40, Color.TRANSPARENT, 0, Vector2.ZERO))
+	add_child(behind)
 	add_child(middle)
 	var ask := UiKit.label("ASK " + ask_name, 11, UiKit.TEXT_KICKER, UiKit.heavy_font())
 	ask.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -77,6 +83,9 @@ func _layout() -> void:
 	var middle := get_node("Middle") as Control
 	middle.size = Vector2(UiKit.px(90), UiKit.px(44))
 	middle.position = centre - middle.size / 2.0
+	var behind := get_node("Behind") as Control
+	behind.size = Vector2.ONE * UiKit.px(80)
+	behind.position = centre - behind.size / 2.0
 	var count := instruments.size()
 	for index in count:
 		var button: Button = _buttons[instruments[index]]

@@ -400,8 +400,9 @@ func build() -> void:
 	# Torso in scrubs, with a V of skin at the neck.
 	LowPoly.put(torso, LowPoly.cylinder(0.19, 0.16, 0.5, 7, scrubs, "Chest"), Vector3(0, 0.25, 0), Vector3.ZERO,
 		Vector3(width, 1.0, 0.64))
-	LowPoly.put(torso, LowPoly.cylinder(0.045, 0.0, 0.08, 3, skin, "NeckV"), Vector3(0, 0.46, 0.098),
-		Vector3(0.12, PI, 0))
+	if outfit != "theatre":
+		LowPoly.put(torso, LowPoly.cylinder(0.045, 0.0, 0.08, 3, skin, "NeckV"), Vector3(0, 0.46, 0.098),
+			Vector3(0.12, PI, 0))
 	var coat := config.coat and doctor
 	if coat:
 		_build_coat(torso, width, scrubs)
@@ -423,7 +424,7 @@ func build() -> void:
 			Vector3(0, -0.125, 0))
 		if long_sleeves:
 			LowPoly.put(elbow, LowPoly.cylinder(0.042, 0.042, 0.03, 6, hand_colour), Vector3(0, -0.26, 0))
-		LowPoly.put(elbow, LowPoly.box(Vector3(0.07, 0.085, 0.036), hand_colour, "Hand" + suffix), Vector3(0, -0.31, 0))
+		LowPoly.put(elbow, _hand(side, hand_colour, "Hand" + suffix), Vector3(0, -0.31, 0))
 		if side < 0 and config.watch and outfit not in ["gown", "theatre"]:
 			var watch := Node3D.new()
 			watch.name = "Watch"
@@ -451,6 +452,28 @@ func build() -> void:
 	set_pose(0.0, 0.0)
 	_update_upper(0.0, true)
 	rebuilt.emit()
+
+
+## A hand, as one mesh: a palm, four fingers a little bent, and a thumb in
+## front of them.
+static func _hand(side: int, colour: Color, part_name: String) -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	LowPoly.soft_into(tool, Transform3D(Basis.IDENTITY, Vector3(0, 0.012, 0)), Vector3(0.072, 0.062, 0.034), 0.008)
+	for finger in 4:
+		var across := (finger - 1.5) * 0.0178
+		var far: float = [0.05, 0.058, 0.055, 0.044][finger]
+		var bent := Basis(Vector3.RIGHT, -0.16 - 0.04 * finger) * Basis(Vector3.BACK, across * 2.2)
+		LowPoly.soft_into(tool, Transform3D(bent, Vector3(across * -side, -0.018 - far * 0.45, 0.003)), Vector3(0.0162, far, 0.021), 0.004)
+	var thumb := Basis(Vector3.BACK, 0.55 * -side) * Basis(Vector3.RIGHT, -0.3)
+	LowPoly.soft_into(tool, Transform3D(thumb, Vector3(-0.04 * side, 0.0, 0.011)), Vector3(0.02, 0.054, 0.022), 0.005)
+	tool.generate_normals()
+	var node := MeshInstance3D.new()
+	node.name = part_name
+	node.mesh = tool.commit()
+	node.material_override = LowPoly.material(colour)
+	return node
 
 
 func _cast_shadow(model: Node3D) -> void:
@@ -491,6 +514,14 @@ func _build_outfit(hips: Node3D, torso: Node3D, width: float, main: Color) -> vo
 			var gown := LowPoly.cylinder(0.2, 0.25, 0.5, 8, main, "Gown")
 			LowPoly.put(hips, gown, Vector3(0, -0.2, 0), Vector3.ZERO, Vector3(width, 1.0, 0.74))
 			LowPoly.put(torso, LowPoly.box(Vector3(0.16, 0.02, 0.02), main.darkened(0.2)), Vector3(0, 0.06, -0.125))
+			# It closes at the neck, and round the waist with a tie at the side.
+			LowPoly.put(torso, LowPoly.cylinder(0.066, 0.115, 0.075, 8, main.lightened(0.06), "Collar"), Vector3(0, 0.515, 0),
+				Vector3.ZERO, Vector3(1.0, 1.0, 0.9))
+			LowPoly.put(torso, LowPoly.cylinder(0.172, 0.17, 0.034, 8, main.darkened(0.14), "Belt"), Vector3(0, 0.05, 0),
+				Vector3.ZERO, Vector3(width, 1.0, 0.7))
+			for end: int in [-1, 1]:
+				LowPoly.put(torso, LowPoly.box(Vector3(0.022, 0.13, 0.008), main.darkened(0.14)), Vector3(0.085 * width + 0.02 * end, -0.02, 0.112),
+					Vector3(-0.06, 0, 0.16 * end))
 		"gown":
 			var robe := LowPoly.cylinder(0.2, 0.27, 0.6, 8, gown_colour, "Gown")
 			LowPoly.put(hips, robe, Vector3(0, -0.26, 0), Vector3.ZERO, Vector3(width, 1.0, 0.78))

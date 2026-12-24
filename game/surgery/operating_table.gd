@@ -277,25 +277,29 @@ func _build_wound() -> void:
 	_wound = LowPoly.joint(self, "Wound", skin_local(Vector2(13.0, 9.5), 0.0))
 	var along := guide[guide.size() - 1] - guide[0]
 	_wound.rotation.y = -atan2(along.y, along.x)
-	LowPoly.put(_wound, LowPoly.cylinder(0.064, 0.064, 0.008, 14, WOUND), Vector3(0, 0.002, 0), Vector3.ZERO, Vector3(1.0, 1.0, 0.58))
-	LowPoly.put(_wound, LowPoly.cylinder(0.054, 0.054, 0.006, 14, WOUND_DEEP), Vector3(0, 0.004, 0), Vector3.ZERO, Vector3(1.0, 1.0, 0.52))
+	LowPoly.put(_wound, Tissue.opening(Vector2(0.064, 0.037)), Vector3(0, 0.001, 0))
 	_retractors = LowPoly.joint(_wound, "Retractors", Vector3.ZERO)
 	for side: int in [-1, 1]:
-		LowPoly.put(_retractors, LowPoly.box(Vector3(0.09, 0.012, 0.014), STEEL), Vector3(0, 0.012, 0.042 * side))
-		LowPoly.put(_retractors, LowPoly.box(Vector3(0.02, 0.012, 0.09), STEEL_DARK), Vector3(0.0, 0.018, 0.09 * side))
+		# A blade that hooks over the edge, a slim shaft, and a ring to hold.
+		LowPoly.put(_retractors, LowPoly.box(Vector3(0.05, 0.003, 0.012), STEEL), Vector3(0, 0.0105, 0.038 * side))
+		LowPoly.put(_retractors, LowPoly.box(Vector3(0.05, 0.011, 0.003), STEEL), Vector3(0, 0.0055, 0.0335 * side), Vector3(0.25 * side, 0, 0))
+		LowPoly.put(_retractors, LowPoly.box(Vector3(0.026, 0.004, 0.014), STEEL_DARK), Vector3(0, 0.0125, 0.05 * side))
+		LowPoly.put(_retractors, LowPoly.box(Vector3(0.011, 0.004, 0.06), STEEL), Vector3(0, 0.0135, 0.086 * side))
+		LowPoly.put(_retractors, LowPoly.torus(0.008, 0.012, STEEL_DARK, 12, 5), Vector3(0, 0.0135, 0.127 * side))
 	# Bowel loops and, where the big bowel ends, the appendix.
 	_appendix_in = LowPoly.joint(self, "AppendixIn", Vector3.ZERO)
 	_place_on_skin(_appendix_in, TARGETS["appendix"], TARGET_DEPTH["appendix"])
-	for index in 3:
-		LowPoly.put(_appendix_in, LowPoly.sphere(0.008, APPENDIX, 6, 4), Vector3(-0.014 + index * 0.012, 0.0, 0.004 * sin(index * 1.4)))
+	var curled := PackedVector3Array()
+	for index in 9:
+		curled.append(Vector3(-0.018 + index * 0.0045, 0.0015 * sin(index * 0.6), 0.005 * sin(index * 0.75)))
+	_appendix_in.add_child(Tissue.tube(curled, [0.0078, 0.006], APPENDIX, 0.0, 9))
 	var bowel := LowPoly.joint(self, "Bowel", Vector3.ZERO)
 	_place_on_skin(bowel, TARGETS["bowel"], TARGET_DEPTH["bowel"])
-	LowPoly.put(bowel, LowPoly.torus(0.006, 0.016, BOWEL, 10, 5), Vector3.ZERO, Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
-	LowPoly.put(bowel, LowPoly.torus(0.005, 0.014, BOWEL.darkened(0.08), 10, 5), Vector3(0.022, 0.0, -0.012), Vector3.ZERO,
-		Vector3(1.0, 0.6, 1.0))
+	bowel.add_child(Tissue.loop(0.006, 0.017, BOWEL, 1))
+	LowPoly.put(bowel, Tissue.loop(0.005, 0.015, BOWEL.darkened(0.06), 2), Vector3(0.022, 0.0, -0.012))
 	var colon := LowPoly.joint(self, "Colon", Vector3.ZERO)
 	_place_on_skin(colon, Vector2(12.6, 8.6), 0.008)
-	LowPoly.put(colon, LowPoly.sphere(0.02, BOWEL.lightened(0.05), 8, 5), Vector3.ZERO, Vector3.ZERO, Vector3(1.2, 0.5, 1.0))
+	LowPoly.put(colon, Tissue.blob(0.02, Vector3(1.2, 0.5, 1.0), BOWEL.lightened(0.05), 3), Vector3.ZERO)
 	for part: Node3D in [bowel, colon, _appendix_in]:
 		part.visible = false
 		part.set_meta("inside", true)
@@ -303,10 +307,11 @@ func _build_wound() -> void:
 	_appendix_up = LowPoly.joint(self, "AppendixUp", Vector3.ZERO)
 	var base := skin_local(TARGETS["base"], 0.02)
 	var tip := skin_local(TARGETS["cut"] + (TARGETS["cut"] - TARGETS["base"]) * 0.7, 0.03)
-	for index in 7:
-		var t := index / 6.0
-		var point := base.lerp(tip, t) + Vector3(0, 0.006 * sin(t * PI), 0)
-		LowPoly.put(_appendix_up, LowPoly.sphere(0.011 - 0.002 * t, APPENDIX, 7, 4), point)
+	var lying := PackedVector3Array()
+	for index in 13:
+		var t := index / 12.0
+		lying.append(base.lerp(tip, t) + Vector3(0.0, 0.006 * sin(t * PI), 0.0025 * sin(t * 7.0)))
+	_appendix_up.add_child(Tissue.tube(lying, [0.0105, 0.0085], APPENDIX, 0.07, 10))
 	# Dr. Iyer's forceps hold its tip up, handles towards the doctor's side.
 	var forceps := Instruments.make("forceps")
 	_appendix_up.add_child(forceps)
@@ -759,6 +764,8 @@ func _make_part(part: Dictionary) -> Node3D:
 	var colour := _part_colour(part)
 	var size: Vector2 = part.get("size", Vector2(0.01, 0.0))
 	var lift := float(part.get("lift", 0.012))
+	# What is on the X-ray screen, or made of steel, is straight.
+	var soft := str(part["id"]) in ["duct", "cbd", "artery", "stump", "stalk", "pancreas", "band", "colon", "cord", "tendon"]
 	var root := Node3D.new()
 	root.name = str(part["id"]).to_pascal_case()
 	var at_value: Variant = part.get("at", Vector2.ZERO)
@@ -768,6 +775,16 @@ func _make_part(part: Dictionary) -> Node3D:
 		var along := _op.guide()[_op.guide().size() - 1] - _op.guide()[0]
 		angle = -atan2(along.y, along.x)
 	match kind:
+		"disc" when str(part["id"]) == "gape":
+			# All its layers in one; what is deep in it stays in view over it.
+			root.position = skin_local(at, 0.001)
+			root.rotation.y = angle
+			root.add_child(Tissue.opening(size))
+		"disc" when str(part["id"]) == "gape_deep":
+			root.position = skin_local(at, 0.0)
+		"disc" when str(part["id"]) == "belly_wall":
+			root.position = skin_local(at, lift)
+			root.add_child(Tissue.lining(size, colour))
 		"disc":
 			root.position = skin_local(at, lift)
 			root.rotation.y = angle
@@ -790,26 +807,29 @@ func _make_part(part: Dictionary) -> Node3D:
 		"tube":
 			var from: Vector2 = part.get("from", at - Vector2(cos(-angle), sin(-angle)) * size.y / SCALE / 2.0)
 			var to: Vector2 = part.get("to", at + Vector2(cos(-angle), sin(-angle)) * size.y / SCALE / 2.0)
-			var length := from.distance_to(to)
-			var count := maxi(3, int(length / maxf(0.08, size.x / SCALE * 1.1)))
-			for index in count + 1:
-				var t := float(index) / count
-				LowPoly.put(root, LowPoly.sphere(size.x, colour, 6, 4), skin_local(from.lerp(to, t), lift))
+			# Its middle is its own, so that it gives there when it's touched.
+			root.position = skin_local(from.lerp(to, 0.5), lift)
+			var line := PackedVector3Array()
+			var bends := 0.12 * size.x if soft else 0.0
+			for index in 13:
+				var t := index / 12.0
+				var here := skin_local(from.lerp(to, t), lift) - root.position
+				line.append(here + Vector3(bends * sin(t * 9.0), bends * sin(t * 5.0 + 1.0), bends * cos(t * 7.0)))
+			root.add_child(Tissue.tube(line, [size.x, size.x], colour, 0.22 if str(part["id"]) == "colon" else 0.0, 10))
 		"blob", "sack":
 			root.position = skin_local(at, lift)
 			var flat := size.y if size.y > 0.0 else 0.6
-			LowPoly.put(root, LowPoly.sphere(size.x, colour, 9, 6), Vector3.ZERO, Vector3.ZERO, Vector3(1.0, flat, 0.8))
+			root.add_child(Tissue.blob(size.x, Vector3(1.0, flat, 0.8), colour, str(part["id"]).length()))
 			if kind == "sack":
 				LowPoly.put(root, LowPoly.torus(size.x * 0.7, size.x * 0.95, colour.darkened(0.2), 12, 3), Vector3(0, size.x * 0.4, 0))
 		"pear":
 			var neck: Vector2 = part.get("to", at)
 			root.position = skin_local(at, lift)
-			LowPoly.put(root, LowPoly.sphere(size.x, colour, 9, 6), Vector3.ZERO, Vector3.ZERO, Vector3(1.2, 0.6, 0.9))
-			for index in 3:
-				var t := (index + 1) / 3.5
-				var point := skin_local(at.lerp(neck, t), lift) - root.position
-				LowPoly.put(root, LowPoly.sphere(size.x * (0.75 - 0.15 * index), colour.darkened(0.05 * index), 7, 5), point,
-					Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
+			root.add_child(Tissue.blob(size.x, Vector3(1.15, 0.62, 0.95), colour, 2))
+			var narrow := PackedVector3Array()
+			for index in 7:
+				narrow.append(skin_local(at.lerp(neck, index / 7.0), lift) - root.position)
+			root.add_child(Tissue.tube(narrow, [size.x * 0.86, size.x * 0.32], colour, 0.0, 10, 0.66))
 		"sliver":
 			root.position = skin_local(at, lift)
 			root.rotation.y = 0.7 + at.x
@@ -817,6 +837,9 @@ func _make_part(part: Dictionary) -> Node3D:
 			if bool(part.get("glow", false)):
 				piece.material_override = LowPoly.glow(colour, 1.6)
 			LowPoly.put(root, piece, Vector3.ZERO)
+		"ring" when size.y - size.x > 0.012:
+			root.position = skin_local(at, lift)
+			root.add_child(Tissue.loop(size.x, size.y, colour, str(part["id"]).length() + int(at.x * 3.0)))
 		"ring":
 			root.position = skin_local(at, lift)
 			LowPoly.put(root, LowPoly.torus(size.x, size.y, colour, 12, 5), Vector3.ZERO, Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
@@ -889,7 +912,7 @@ func _show_generic(op: OperationTask, delta: float) -> void:
 				spurt.position.y = 0.024 + 0.015 * absf(sin(_clock * 7.0))
 		if str(part.get("colour", "")) == "bowel":
 			for child in node.get_children():
-				LabStation.set_colour(child as MeshInstance3D, _part_colour(part))
+				Tissue.set_colour(child as MeshInstance3D, _part_colour(part))
 	_show_trace(op)
 	_show_stitches(op)
 	_show_hands(op, delta)

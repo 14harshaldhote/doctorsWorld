@@ -103,8 +103,7 @@ func _build_furniture() -> void:
 	LowPoly.put(cabinet, LowPoly.box(Vector3(1.4, 0.8, 0.45), WOOD), Vector3(0, 0.4, 0))
 	LowPoly.put(cabinet, LowPoly.box(Vector3(0.6, 0.6, 0.02), WOOD.lightened(0.12)), Vector3(-0.33, 0.4, 0.23))
 	LowPoly.put(cabinet, LowPoly.box(Vector3(0.6, 0.6, 0.02), WOOD.lightened(0.12)), Vector3(0.33, 0.4, 0.23))
-	LowPoly.put(cabinet, LowPoly.cylinder(0.14, 0.11, 0.24, 7, Color("#C0603E")), Vector3(0.4, 0.92, 0))
-	LowPoly.put(cabinet, LowPoly.sphere(0.22, Color("#3E8E5A"), 6, 4), Vector3(0.4, 1.18, 0))
+	LowPoly.put(cabinet, PotPlant.make(0.62, "blades", PotPlant.CLAY), Vector3(0.4, 0.8, 0))
 	LowPoly.put(cabinet, LowPoly.box(Vector3(0.36, 0.3, 0.06), Color("#5B4636")), Vector3(-0.3, 0.95, 0), Vector3(-0.15, 0, 0))
 
 

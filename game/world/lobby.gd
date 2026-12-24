@@ -279,10 +279,8 @@ func _door(at: Vector3, title: String) -> void:
 
 
 func _plant(parent: Node3D, at: Vector3, size: float) -> void:
-	var plant := LowPoly.joint(parent, "Plant", at)
-	LowPoly.put(plant, LowPoly.cylinder(0.2 * size, 0.15 * size, 0.36 * size, 7, Color("#E2E8E8")), Vector3(0, 0.18 * size, 0))
-	LowPoly.put(plant, LowPoly.sphere(0.3 * size, Color("#3E8E5A"), 6, 4), Vector3(0, 0.55 * size, 0))
-	LowPoly.put(plant, LowPoly.sphere(0.22 * size, Color("#4FA56B"), 6, 4), Vector3(0.12 * size, 0.78 * size, 0.05))
+	var plant := PotPlant.make(size, PotPlant.kind_at(at))
+	LowPoly.put(parent, plant, at)
 	if at.y < 0.01:
 		LowPoly.put(plant, LowPoly.shadow_blob(0.32 * size), Vector3.ZERO)
 
