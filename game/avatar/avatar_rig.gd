@@ -25,7 +25,7 @@ const HEAD_RADIUS := 0.17
 const HEAD_CENTRE := Vector3(0.0, 0.16, 0.01)
 ## The body from the hips up: height, and half its width there. The shoulders
 ## slope up to the neck. Half as deep again is the depth (DEEP).
-const CHEST := [[-0.055, 0.166], [0.12, 0.163], [0.36, 0.193], [0.452, 0.19], [0.492, 0.142], [0.522, 0.07]]
+const CHEST := [[-0.062, 0.18], [0.1, 0.164], [0.36, 0.193], [0.452, 0.19], [0.492, 0.142], [0.522, 0.07]]
 const COAT_LINE := [[-0.11, 0.219], [0.14, 0.207], [0.37, 0.211], [0.462, 0.207], [0.506, 0.152], [0.536, 0.082]]
 const DEEP := 0.66
 static var _shoe_mesh: Mesh
@@ -411,7 +411,7 @@ func build() -> void:
 	for side: int in [-1, 1]:
 		var suffix := "L" if side < 0 else "R"
 		var hip := _add_joint(hips, "Hip" + suffix, Vector3(0.09 * width * side, 0.0, 0.0))
-		LowPoly.put(hip, LowPoly.cylinder(0.078 * width, 0.062, 0.34, 6, trousers), Vector3(0, -0.17, 0))
+		LowPoly.put(hip, LowPoly.cylinder(0.072 * width, 0.062, 0.34, 6, trousers), Vector3(0, -0.17, 0))
 		var knee := _add_joint(hip, "Knee" + suffix, Vector3(0, -0.34, 0))
 		LowPoly.put(knee, LowPoly.cylinder(0.06, 0.052, 0.31, 6, trousers), Vector3(0, -0.155, 0))
 		LowPoly.put(knee, _shoe(), Vector3(0, -0.365, 0.0))
