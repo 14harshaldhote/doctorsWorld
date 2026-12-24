@@ -19,6 +19,8 @@ signal menu_choice(choice: String)
 signal day_finished
 
 const ROOM := Rect2(-8, -6, 16, 12)
+## A hall, so higher than a ward: the camera walks about under its ceiling.
+const HIGH := 4.4
 const WALK_SPEED := 1.8
 const CAMERA_OFFSET := Vector3(0, 3.7, 5.0)
 const TALK_DISTANCE := 1.0
@@ -61,6 +63,8 @@ var player: AvatarRig
 ## The player's body in the physics (DoctorBody): walks go through it.
 var body: DoctorBody
 var camera: FitCamera
+var _environment: Environment
+var _lid: RoomLid
 var hud: LobbyHud
 var talk_ui: ConversationUi
 var story: StoryPlayer
@@ -100,7 +104,7 @@ func _init(for_profile: PlayerProfile = null, with_arrival: bool = false) -> voi
 
 
 func _ready() -> void:
-	StageLighting.add_to(self, Color("#A9C3C8"), Vector3(-55, 28, 0))
+	_environment = StageLighting.add_to(self, Color("#A9C3C8"), Vector3(-55, 28, 0))
 	Music.cue("hospital")
 	walk_area = WalkArea.new(Rect2(-7.7, -5.75, 15.4, 11.6), 0.28)
 	_build_room()
@@ -158,6 +162,7 @@ func _ready() -> void:
 	_place_camera(1.0)
 	_build_banter()
 	StaticBatch.optimise(self)
+	_lid = RoomLid.over(self, ROOM, {"height": HIGH, "wall": WALL, "trim": TEAL, "boards": 5, "door": 0.0})
 
 
 # --- Building the room ---------------------------------------------------
@@ -174,12 +179,12 @@ func _build_room() -> void:
 	LowPoly.put(self, LowPoly.box(Vector3(0.16, 0.012, 6.2), Color("#F5B841")), Vector3(0, 0.012, 1.3))
 	# Back and side walls with a teal skirting and a lighter top band.
 	var back := LowPoly.joint(self, "BackWall", Vector3(0, 0, ROOM.position.y))
-	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, 3.4, 0.2), WALL), Vector3(0, 1.7, -0.1))
-	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.5, 0.22), WALL_TOP), Vector3(0, 3.15, -0.1))
+	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, HIGH, 0.2), WALL), Vector3(0, HIGH / 2.0, -0.1))
+	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.5, 0.22), WALL_TOP), Vector3(0, HIGH - 0.25, -0.1))
 	LowPoly.put(back, LowPoly.box(Vector3(ROOM.size.x + 0.4, 0.16, 0.24), TEAL), Vector3(0, 0.08, -0.1))
 	for side: int in [-1, 1]:
 		var wall := LowPoly.joint(self, "SideWall" + ("L" if side < 0 else "R"), Vector3(8.1 * side, 0, 0))
-		LowPoly.put(wall, LowPoly.box(Vector3(0.2, 3.4, ROOM.size.y), WALL.darkened(0.04)), Vector3(0, 1.7, 0))
+		LowPoly.put(wall, LowPoly.box(Vector3(0.2, HIGH, ROOM.size.y), WALL.darkened(0.04)), Vector3(0, HIGH / 2.0, 0))
 		LowPoly.put(wall, LowPoly.box(Vector3(0.24, 0.16, ROOM.size.y), TEAL), Vector3(-0.02 * side, 0.08, 0))
 	# The hospital's name on the back wall.
 	var sign := _label3d("Riverside City Hospital", 88, TEAL)
@@ -833,6 +838,10 @@ func _place_camera(weight: float) -> void:
 	camera.position = camera.position.lerp(goal, weight)
 	camera.h_offset = lerpf(camera.h_offset, offset, weight)
 	camera.look_at(_camera_target)
+	for id: String in people:
+		(people[id]["rig"] as AvatarRig).keep_clear(camera, AvatarRig.CLEAR_TALK if _camera_mode == "talk" and id != talking_with else 0.0)
+	if _lid != null:
+		_lid.follow(camera, _environment)
 
 
 func _update_tags() -> void:

@@ -105,6 +105,10 @@ const ARM_REST := [0.0, 0.0, -0.09, -0.2, 0.0, 0.0]
 ## How far round the chest a character can reach (arms out, head turned),
 ## for the on-screen check. Generous, so nobody freezes at the edge.
 const REACH := 1.6
+## Nearer than this to the camera a bystander is not drawn (keep_clear()):
+## in a talk, and while hands are at work.
+const CLEAR_TALK := 1.7
+const CLEAR_WORK := 1.65
 
 ## Emitted after the character has been rebuilt.
 signal rebuilt
@@ -179,6 +183,7 @@ var _j_elbow_r: Node3D
 # Seconds of easing owed by frames skipped while off screen.
 var _owed := 0.0
 var _blinking := false
+var _clear := false
 var _rested := false
 ## A limp body holding this character (Ragdoll, stage 29): while it does,
 ## the rig doesn't pose itself; the ragdoll places every joint.
@@ -1076,6 +1081,18 @@ func _show_unconscious() -> void:
 			eye.scale.y = 0.15
 	if _mouth != null and is_instance_valid(_mouth):
 		_mouth.scale.y = 1.4
+
+
+## Somebody standing right in front of the camera during a talk they have no
+## part in isn't drawn: all anyone would see is the back of a head, over a
+## corner of the picture. within: how near is too near, in metres (0: never).
+func keep_clear(camera: Camera3D, within: float) -> void:
+	var near := within > 0.0 and not lying and not sitting and (global_transform * Vector3(0.0, 1.45, 0.0)).distance_to(camera.global_position) < within
+	if near == _clear:
+		return
+	_clear = near
+	for node in find_children("*", "VisualInstance3D", true, false):
+		(node as VisualInstance3D).layers = 0 if near else 1
 
 
 ## Whether anyone could see this character now. A busy ward holds sixty of

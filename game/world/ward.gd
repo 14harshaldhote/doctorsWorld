@@ -335,6 +335,8 @@ var run_patient: ShiftPatient
 
 var _layer: CanvasLayer
 var _environment: Environment
+## The ceilings and front walls of the ward, casualty and the theatre.
+var _lids: Array[RoomLid] = []
 var _sky := DAY_SKY
 var _lamps: Array[Node3D] = []
 var _routes := {}
@@ -433,6 +435,11 @@ func _ready() -> void:
 	tabletop = WardTable.new(self)
 	_begin_day()
 	StaticBatch.optimise(self)
+	_lids = [
+		RoomLid.over(self, Rect2(-9.0, -4.0, 18.4, 8.1), {"wall": WALL, "trim": TEAL, "boards": 6}),
+		RoomLid.over(casualty, CasualtyRoom.ROOM, {"wall": CasualtyRoom.WALL, "trim": CasualtyRoom.TEAL, "boards": 5}),
+		RoomLid.over(theatre_set, TheatreSet.ROOM, {"wall": TheatreSet.WALL, "trim": TheatreSet.TEAL}),
+	]
 	_place_camera(1.0)
 
 
@@ -452,7 +459,7 @@ func _build_room() -> void:
 	# The far end has the door to casualty in it, and a corridor beyond.
 	SwingDoor.doorway(self, 9.5, -4.1, 4.1, DOOR.z, WALL.darkened(0.04))
 	var sign := LabStation.label3d("WARD 4 · SURGERY", 60, TEAL)
-	sign.position = Vector3(-2.0, 2.75, -3.98)
+	sign.position = Vector3(-2.0, 2.93, -3.98)
 	add_child(sign)
 	# Windows between the beds.
 	for x: float in [-5.9, -1.5, 2.9]:
@@ -2612,6 +2619,7 @@ func _place_camera(weight: float) -> void:
 		tabletop.cut()
 		_place_eyes()
 		tabletop.view.hold(camera, _environment, _sky, false)
+		_close_rooms(true)
 		return
 	if active == "run" and _camera_mode == "close":
 		# Riding with the trolley: no easing, or the corridor swims.
@@ -2735,6 +2743,20 @@ func _place_camera(weight: float) -> void:
 	if rounds != null:
 		rounds.hold(camera, _step)
 	_cut_away_side(place == "ward" and not (rounds != null and rounds.showing()) and (in_side_room(target) or in_side_room(player.position)), weight)
+	var clear: float = {"talk": AvatarRig.CLEAR_TALK, "close": AvatarRig.CLEAR_WORK}.get(_camera_mode, 0.0) if place == "ward" else 0.0
+	for id: String in people:
+		var rig := rig_for(id)
+		if rig != null and is_instance_valid(rig):
+			rig.keep_clear(camera, clear if id != talking_with else 0.0)
+	_close_rooms(tabletop.view.blend > 0.0 or bedside != null and bedside.showing() or rounds != null and rounds.showing() \
+		or view is OperationView and (view as OperationView).first_person())
+
+
+## Ceilings and front walls, while the camera is down among the people and
+## no other view shows the room its own way.
+func _close_rooms(away: bool) -> void:
+	for lid in _lids:
+		lid.follow(camera, _environment, away)
 
 
 ## True while the camera would follow the doctor about, with no talk, task

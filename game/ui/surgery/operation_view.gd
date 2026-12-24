@@ -277,6 +277,11 @@ func tick(delta: float) -> void:
 	_put_ways()
 
 
+## True while the theatre is seen through the doctor's own eyes.
+func first_person() -> bool:
+	return inside != null and inside.view.blend > 0.0
+
+
 ## The scene hands its camera over last thing every frame.
 func hold_camera(camera: FitCamera, environment: Environment, sky: Color) -> void:
 	if inside == null or environment == null:

@@ -91,6 +91,7 @@ var _next := Callable()
 var _end_in := -1.0
 var _scrub_tries := 0
 var _environment: Environment
+var _lid: RoomLid
 
 
 func _init(for_profile: PlayerProfile = null) -> void:
@@ -134,6 +135,7 @@ func _ready() -> void:
 	story.finished.connect(_on_talk_finished)
 	_begin_day()
 	StaticBatch.optimise(self)
+	_lid = RoomLid.over(self, Rect2(-10.0, -4.0, 20.2, 8.0), {"wall": WALL, "trim": TEAL, "boards": 7})
 	_place_camera(1.0)
 
 
@@ -1060,6 +1062,11 @@ func _place_camera(weight: float) -> void:
 	camera.look_at(_camera_target)
 	if view is OperationView:
 		(view as OperationView).hold_camera(camera, _environment, SKY)
+	var clear: float = {"talk": AvatarRig.CLEAR_TALK, "close": AvatarRig.CLEAR_WORK}.get(_camera_mode, 0.0)
+	for id: String in people:
+		rig_for(id).keep_clear(camera, clear if id != talking_with else 0.0)
+	if _lid != null:
+		_lid.follow(camera, _environment, view is OperationView and (view as OperationView).first_person())
 
 
 func _update_tags() -> void:

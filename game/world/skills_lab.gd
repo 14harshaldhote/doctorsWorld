@@ -60,6 +60,8 @@ var player: AvatarRig
 ## The player's body in the physics (DoctorBody): walks go through it.
 var body: DoctorBody
 var camera: FitCamera
+var _environment: Environment
+var _lid: RoomLid
 var hud: LobbyHud
 var talk_ui: ConversationUi
 var overlay: StoryOverlay
@@ -128,7 +130,7 @@ func trainer_for(id: String) -> String:
 
 
 func _ready() -> void:
-	StageLighting.add_to(self, Color("#A9C3C8"), Vector3(-55, 32, 0))
+	_environment = StageLighting.add_to(self, Color("#A9C3C8"), Vector3(-55, 32, 0))
 	Music.cue("hospital")
 	walk_area = WalkArea.new(Rect2(-6.75, -4.75, 13.5, 9.5), 0.28)
 	_build_room()
@@ -180,6 +182,7 @@ func _ready() -> void:
 	elif not profile.has_flag("lab_welcome"):
 		_begin_day()
 	StaticBatch.optimise(self)
+	_lid = RoomLid.over(self, ROOM, {"height": 3.4, "wall": WALL, "trim": TEAL, "boards": 5})
 	_place_camera(1.0)
 
 
@@ -1145,6 +1148,11 @@ func _place_camera(weight: float) -> void:
 	camera.h_offset = lerpf(camera.h_offset, offset, weight)
 	camera.designed_fov = lerpf(camera.designed_fov, fov, weight)
 	camera.look_at(_camera_target)
+	var clear: float = {"talk": AvatarRig.CLEAR_TALK, "close": AvatarRig.CLEAR_WORK}.get(_camera_mode, 0.0)
+	for id: String in people:
+		rig_for(id).keep_clear(camera, clear if id != talking_with else 0.0)
+	if _lid != null:
+		_lid.follow(camera, _environment)
 
 
 func _update_tags() -> void:
