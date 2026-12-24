@@ -1,6 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-ok   test_about (8 tests)
+ok   test_about (10 tests)
 ok   test_asides (4 tests)
 ok   test_bookmark (9 tests)
 ok   test_case_files (9 tests)
@@ -10,7 +10,7 @@ ok   test_crises (28 tests)
 ok   test_daily (34 tests)
 ok   test_doctor_body (14 tests)
 ok   test_donor_quiet (11 tests)
-FAIL test_drills (12 tests)
+ok   test_drills (12 tests)
 ok   test_envelope (5 tests)
 ok   test_feel (14 tests)
 ok   test_frame_budget (3 tests)
@@ -37,6 +37,4 @@ ok   test_things_in_front (7 tests)
 ok   test_training (22 tests)
 ok   test_walk_area (7 tests)
 
-1 of 484 tests failed:
-  FAIL test_drills › test_the_trainer_reads_the_drill_card_aloud
-      then the story (Day 8's, not Day 2's)
+All 486 tests passed in 109.09 s.
