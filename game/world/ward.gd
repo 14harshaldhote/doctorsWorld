@@ -4732,7 +4732,7 @@ func _spend(minutes: int) -> void:
 func step_to_bedside(chosen: bool = true) -> void:
 	if chosen:
 		_remember_bedside(true)
-	if bedside != null or place != "casualty" or shift == null:
+	if bedside != null or place != "casualty" or shift == null or view != null or code_patient != null:
 		return
 	_routes.erase("you")
 	heading = ""

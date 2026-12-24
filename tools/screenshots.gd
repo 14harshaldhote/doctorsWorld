@@ -765,8 +765,10 @@ func _bedside_shots() -> void:
 			var other := ward.shift.make_patient("heart_attack")
 			for one: ShiftPatient in [seen, other]:
 				one.age = 52
-				one.worsens = 0.0
 				ward.shift.patients.append(one)
+			# Nobody else's heart stops on the way over.
+			for one in ward.shift.patients:
+				one.worsens = 0.0
 			ward.see_patient(seen)
 			for frame in 900:
 				if ward.panel != null:
