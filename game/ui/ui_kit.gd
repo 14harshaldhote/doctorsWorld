@@ -248,12 +248,11 @@ static func _keep_centred(control: Control) -> void:
 
 ## A volume slider, 0 to 100, with a big round handle for thumbs.
 static func slider() -> HSlider:
-	var made := HSlider.new()
+	var made := FingerSlider.new()
 	made.min_value = 0
 	made.max_value = 100
 	made.step = 5
 	made.custom_minimum_size = Vector2(0, px(30))
-	made.focus_mode = Control.FOCUS_NONE
 	var track := box(Color(1, 1, 1, 0.12), 4)
 	track.content_margin_top = px(3)
 	track.content_margin_bottom = px(3)
@@ -266,6 +265,7 @@ static func slider() -> HSlider:
 	var handle := _dot_texture(int(px(11)), AMBER)
 	made.add_theme_icon_override("grabber", handle)
 	made.add_theme_icon_override("grabber_highlight", handle)
+	made.add_theme_icon_override("grabber_disabled", handle)
 	return made
 
 

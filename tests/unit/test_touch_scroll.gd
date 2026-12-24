@@ -175,3 +175,57 @@ func test_a_list_inside_a_list_passes_presses_to_the_outer_one() -> void:
 	expect_equal(inner.mouse_filter, Control.MOUSE_FILTER_PASS, "the inner list passes them on")
 	expect_equal(button.mouse_filter, Control.MOUSE_FILTER_PASS)
 	outer.queue_free()
+
+
+func test_a_finger_going_down_a_list_leaves_the_sliders_alone() -> void:
+	var parts := _list()
+	var slider := UiKit.slider()
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	(parts["button"] as Control).get_parent().add_child(slider)
+	slider.get_parent().move_child(slider, 0)
+	slider.value = 80
+	TouchScroll.prepare(parts["behind"])
+	await _settle()
+	var scroll: ScrollContainer = parts["scroll"]
+	var touch_before := Input.emulate_touch_from_mouse
+	Input.emulate_touch_from_mouse = true
+	var at := _middle(slider)
+	_mouse(at, true)
+	for step in 6:
+		_drag(at - Vector2(0, 8.0 * (step + 1)), Vector2(0, -8))
+	expect(scroll.scroll_vertical > 0, "a finger starting on a slider scrolls the list")
+	_mouse(at - Vector2(0, 48), false)
+	expect_equal(slider.value, 80.0, "and changes nothing on its way")
+	await _settle()
+	scroll.scroll_vertical = 0
+	await _settle()
+	at = _middle(slider)
+	_mouse(at, true)
+	expect_equal(slider.value, 80.0, "a press alone changes nothing yet")
+	for step in 6:
+		_drag(at - Vector2(8.0 * (step + 1), 0), Vector2(-8, 0))
+	expect(slider.value < 50.0, "sideways moves the handle")
+	var there := slider.value
+	expect_equal(scroll.scroll_vertical, 0, "and not the list")
+	_mouse(at - Vector2(48, 0), false)
+	expect_equal(slider.value, there, "it stays where it was let go")
+	_mouse(at, true)
+	_mouse(at, false)
+	expect_near(slider.value, 50.0, 5.0, "a tap puts the handle there")
+	Input.emulate_touch_from_mouse = touch_before
+	_mouse(_middle(slider) + Vector2(slider.size.x * 0.25, 0), true)
+	expect(slider.value > 60.0, "a mouse moves it at once")
+	_mouse(at, false)
+	there = slider.value
+	_mouse(_middle(slider), true, MOUSE_BUTTON_WHEEL_DOWN)
+	expect_equal(slider.value, there, "a wheel on its way down the list doesn't")
+	(parts["behind"] as Node).queue_free()
+
+
+func _drag(at: Vector2, by: Vector2) -> void:
+	var event := InputEventMouseMotion.new()
+	event.position = at
+	event.global_position = at
+	event.relative = by
+	event.button_mask = MOUSE_BUTTON_MASK_LEFT
+	tree.root.push_input(event, true)

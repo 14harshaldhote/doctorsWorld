@@ -27,12 +27,11 @@ func _build() -> void:
 	_diagram.clip_contents = true
 	_diagram.custom_minimum_size = Vector2(0, UiKit.px(120))
 	column.add_child(_diagram)
-	_slider = HSlider.new()
+	_slider = UiKit.slider()
 	_slider.name = "Slider"
 	_slider.min_value = 0
 	_slider.max_value = 60
 	_slider.step = 1
-	_slider.custom_minimum_size = Vector2(0, UiKit.px(30))
 	_slider.value_changed.connect(set_angle)
 	column.add_child(_slider)
 	_insert = UiKit.primary_button("Insert", 44, 16)

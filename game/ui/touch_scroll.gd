@@ -12,7 +12,8 @@ extends RefCounted
 ## (it still gets its own taps; a drag past the dead zone cancels its press,
 ## so a scroll never counts as a tap). The outermost list then stops the
 ## press itself, so nothing behind it hears a tap meant for a button.
-## Sliders, text boxes and other lists keep their own presses.
+## Text boxes and other lists keep their own presses, and so does a plain
+## slider (FingerSlider shares them with its list).
 ##
 ## Mark a control with set_meta(KEEP, true) to keep its press, and a list
 ## with set_meta(PASS_ON, true) to let presses go on past it.
@@ -91,6 +92,8 @@ static func blocks_drag(control: Control) -> bool:
 
 
 static func _drags_itself(control: Control) -> bool:
+	if control is FingerSlider:
+		return false
 	for kind: String in OWN_DRAG:
 		if control.is_class(kind):
 			return true
