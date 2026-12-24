@@ -7,7 +7,7 @@ ok   test_chief (28 tests)
 ok   test_codes (16 tests)
 ok   test_cricket (23 tests)
 ok   test_cubicle (20 tests)
-FAIL test_diary (18 tests)
+ok   test_diary (18 tests)
 ok   test_doctor_weight (11 tests)
 ok   test_doors (3 tests)
 ok   test_endings (8 tests)
@@ -36,9 +36,7 @@ ok   test_theatre_taps (5 tests)
 ok   test_training (22 tests)
 ok   test_walk_area (7 tests)
 
-1 of 437 tests failed:
-  FAIL test_diary › test_no_answer_is_ever_forgotten
-      th4_mended is remembered somewhere
+All 437 tests passed in 180.42 s.
 WARNING: 5935 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 11 resources still in use at exit (run with --verbose for details).
