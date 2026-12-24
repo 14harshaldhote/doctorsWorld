@@ -81,6 +81,41 @@ func test_tapping_a_station_walks_there_and_the_trainer_explains_it() -> void:
 	expect(grace.position.distance_to(station.at(station.trainer_spot)) < 0.05, "Sister Grace stands by the sink")
 
 
+func test_both_doctors_are_in_the_picture_at_every_station() -> void:
+	# The talk at the stitching bench used to be filmed from inside the wall.
+	for id: String in TrainingTask.IDS:
+		var lab := _lab()
+		lab.start_station(id)
+		for frame in 600:
+			lab.update(STEP)
+			if lab.story.is_playing():
+				break
+		expect(lab.story.is_playing(), "%s: somebody explains it" % id)
+		lab.settle_camera()
+		var eye := lab.camera.global_transform * Vector3(lab.camera.h_offset, 0, 0)
+		expect(SkillsLab.ROOM.grow(-0.2).has_point(Vector2(eye.x, eye.z)), "%s: the camera stands in the room, not in a wall" % id)
+		var trainer: AvatarRig = lab.people[lab.trainer_for(id)]["rig"]
+		var screen := Rect2(Vector2.ZERO, lab.camera.get_viewport().get_visible_rect().size)
+		for rig: AvatarRig in [lab.player, trainer]:
+			expect(screen.has_point(lab.camera.unproject_position(rig.position + Vector3(0, 1.5, 0))), "%s: faces on the screen" % id)
+		lab.queue_free()
+
+
+func test_dr_iyer_steps_behind_the_bed_so_the_monitor_never_hides_her() -> void:
+	var lab := _lab()
+	expect(Autoplay.go_to_task(lab, "monitor"), "the monitor opens")
+	var bed := lab.station_for("monitor")
+	var iyer: AvatarRig = lab.people["iyer"]["rig"]
+	expect(iyer.position.distance_to(bed.at(bed.trainer_close_spot())) < 0.05, "she stands behind the bed")
+	lab.settle_camera()
+	var head := lab.camera.unproject_position(iyer.position + Vector3(0, 1.5, 0))
+	var size := lab.camera.get_viewport().get_visible_rect().size
+	expect(head.x < size.x * 0.48, "her face is left of the big monitor (%.2f)" % (head.x / size.x))
+	expect(head.x > size.x * 0.2, "and on the screen (%.2f)" % (head.x / size.x))
+	lab.view.leave_pressed.emit()
+	expect(iyer.position.distance_to(bed.at(bed.trainer_greeting_spot())) < 0.05, "afterwards she is back in the room")
+
+
 func test_every_station_can_be_played_well_to_at_least_two_stars() -> void:
 	var lab := _lab()
 	var xp := lab.profile.total_xp

@@ -21,6 +21,8 @@ signal day_finished
 signal drill_finished
 
 const ROOM := Rect2(-7, -5, 14, 10)
+## The camera's own room: it never comes closer to a wall than this.
+const EYE_ROOM := 0.3
 const WALK_SPEED := 1.8
 const PEOPLE_SPEED := 1.5
 const TAP_RADIUS := 80.0
@@ -678,7 +680,7 @@ func open_task(id: String) -> void:
 	_routes.erase("you")
 	player.position = station.at(station.spot)
 	var rig: AvatarRig = people[trainer]["rig"]
-	rig.position = station.at(station.trainer_spot)
+	rig.position = station.at(station.trainer_close_spot())
 	rig.rotation.y = station.trainer_facing()
 	rig.moving = 0.0
 	rig.sitting = station.trainer_sits
@@ -806,9 +808,10 @@ func _close_task() -> void:
 		rig.sitting = false
 		rig.look_at_point(null)
 		var station: LabStation = stations[active]
-		if station.trainer_sits:
-			# Up from the patient's chair, a step into the room.
-			rig.position = station.at(station.trainer_intro_spot)
+		if station.trainer_greeting_spot() != station.trainer_close_spot():
+			# Up from the patient's chair or out from behind the bed, a step
+			# into the room.
+			rig.position = station.at(station.trainer_greeting_spot())
 	_camera_mode = "follow"
 
 
@@ -1136,6 +1139,10 @@ func _place_camera(weight: float) -> void:
 		goal = middle + looking * 3.9 + Vector3(0, 1.9, 0)
 		target = lean + Vector3(0, height, 0)
 		offset = 0.62
+		# By the corner bench this would be inside the wall: stay in the room.
+		var aside := (target - goal).cross(Vector3.UP).normalized() * offset
+		goal.x = clampf(goal.x, ROOM.position.x + EYE_ROOM - aside.x, ROOM.end.x - EYE_ROOM - aside.x)
+		goal.z = minf(goal.z, ROOM.end.y - EYE_ROOM - aside.z)
 	else:
 		var focus := player.position
 		focus.x = clampf(focus.x, -2.6, 2.6)

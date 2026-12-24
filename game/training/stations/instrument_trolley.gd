@@ -25,9 +25,9 @@ func _init(for_tray: Array = Instruments.ALL) -> void:
 	spot = Vector3(0, 0, 0.85)
 	trainer_spot = Vector3(0.2, 0, -0.72)
 	close_from = Vector3(0, 1.74, 0.84)
-	close_at = Vector3(0, 0.94, -0.2)
-	close_fov = 44.0
-	close_offset = 0.08
+	close_at = Vector3(0, 0.8, -0.2)
+	close_fov = 49.0
+	close_offset = 0.3
 	tag_point = Vector3(0, 1.3, 0.1)
 	footprints = [Rect2(-0.7, -0.4, 1.4, 0.75)]
 

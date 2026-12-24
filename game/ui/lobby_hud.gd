@@ -690,7 +690,7 @@ func set_hint_hidden(hidden: bool) -> void:
 ## own buttons.
 func _show_hint() -> void:
 	if _hint != null:
-		_hint.visible = not hint_taken and not table_out and not _talking
+		_hint.visible = not hint_taken and not table_out and not _talking and not hint_text().is_empty()
 
 
 ## Puts a toast away early (a colleague who said they were coming has come).
@@ -703,6 +703,7 @@ func hide_toast() -> void:
 ## The line at the bottom left that says how to move around.
 func set_hint(text: String) -> void:
 	(_hint.get_node("Text") as Label).text = text
+	_show_hint()
 
 
 func hint_text() -> String:

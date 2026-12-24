@@ -342,6 +342,8 @@ var _environment: Environment
 var windows: Array[Node3D] = []
 ## The ceilings and front walls of the ward, casualty and the theatre.
 var _lids: Array[RoomLid] = []
+## The corridor behind the ward's far door: its walls.
+var _beyond: Node3D
 var _sky := DAY_SKY
 var _lamps: Array[Node3D] = []
 var _routes := {}
@@ -441,8 +443,9 @@ func _ready() -> void:
 	_begin_day()
 	StaticBatch.optimise(self)
 	_lids = [
-		RoomLid.over(self, Rect2(-9.0, -4.0, 18.4, 8.1), {"wall": WALL, "trim": TEAL, "boards": 6}),
-		RoomLid.over(casualty, CasualtyRoom.ROOM, {"wall": CasualtyRoom.WALL, "trim": CasualtyRoom.TEAL, "boards": 5}),
+		RoomLid.over(self, Rect2(-9.0, -4.0, 18.4, 8.1), {"wall": WALL, "trim": TEAL, "boards": 6, "beyond": _beyond}),
+		RoomLid.over(casualty, CasualtyRoom.ROOM, {"wall": CasualtyRoom.WALL, "trim": CasualtyRoom.TEAL, "boards": 5,
+			"beyond": casualty.beyond}),
 		RoomLid.over(theatre_set, TheatreSet.ROOM, {"wall": TheatreSet.WALL, "trim": TheatreSet.TEAL}),
 	]
 	_place_camera(1.0)
@@ -461,7 +464,7 @@ func _build_room() -> void:
 	HospitalProps.dado(_wall(Vector3(-9.0, 0, 0), PI / 2), 8.2)
 	HospitalProps.dado(_wall(Vector3(9.4, 0, 0), -PI / 2), 8.2, [[DOOR.z - 0.86, DOOR.z + 0.86]])
 	# The far end has the door to casualty in it, and a corridor beyond.
-	SwingDoor.doorway(self, 9.5, -4.1, 4.1, DOOR.z, WALL.darkened(0.04))
+	_beyond = SwingDoor.doorway(self, 9.5, -4.1, 4.1, DOOR.z, WALL.darkened(0.04))
 	var sign := LabStation.label3d("WARD 4 · SURGERY", 60, TEAL)
 	sign.position = Vector3(-2.0, 2.93, -3.98)
 	add_child(sign)
@@ -5013,7 +5016,8 @@ func _refresh_casualty_hud() -> void:
 	hud.set_pager(str(beat().get("page", "")) if walking else "")
 	hud.set_clock("Day %d · %s · Casualty" % [profile.day, profile.clock_text()])
 	_shown_minute = profile.minutes
-	hud.set_hint("Tap someone to see them · the door goes back to Ward 4" if walking else "")
+	# (Nothing written over a goat.)
+	hud.set_hint("Tap someone to see them · the door goes back to Ward 4" if walking and feelings.goat == null else "")
 
 
 ## The door's tag on the ward, and everyone's tags in casualty.
