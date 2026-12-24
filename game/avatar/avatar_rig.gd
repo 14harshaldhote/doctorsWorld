@@ -508,12 +508,8 @@ func _build_outfit(hips: Node3D, torso: Node3D, width: float, main: Color) -> vo
 		"kurta":
 			var tunic := LowPoly.cylinder(0.19, 0.25, 0.44, 7, main, "Tunic")
 			LowPoly.put(hips, tunic, Vector3(0, -0.2, 0), Vector3.ZERO, Vector3(width, 1.0, 0.72))
-			# A scarf over one shoulder.
 			var scarf := main.darkened(0.35) if main.get_luminance() > 0.5 else Color("#F5B841")
-			LowPoly.put(torso, LowPoly.box(Vector3(0.09, 0.62, 0.02), scarf, "Scarf"), Vector3(0.0, 0.25, 0.13),
-				Vector3(0, 0, 0.62), Vector3(width, 1.0, 1.0))
-			LowPoly.put(torso, LowPoly.box(Vector3(0.09, 0.42, 0.02), scarf), Vector3(-0.15 * width, 0.25, -0.12),
-				Vector3(0, 0, -0.2))
+			torso.add_child(_scarf(width, scarf))
 		"theatre":
 			# The gown falls to the knees and ties at the back.
 			var gown := LowPoly.cylinder(0.2, 0.25, 0.5, 8, main, "Gown")
@@ -536,6 +532,39 @@ func _build_outfit(hips: Node3D, torso: Node3D, width: float, main: Color) -> vo
 				LowPoly.put(torso, stole, Vector3(0.055 * side * width, 0.24, front), Vector3(0, 0, 0.08 * side))
 				LowPoly.put(torso, LowPoly.box(Vector3(0.056, 0.012, 0.014), Color("#C9A15A")),
 					Vector3(0.055 * side * width + 0.01 * side, 0.0, front + 0.002))
+
+
+## The scarf with a kurta. It lies on the chest and the back all the way, so
+## it's still a scarf from close by and in bed. A woman's goes across, from
+## one shoulder to the other hip; a man's hangs over his shoulder.
+func _scarf(width: float, colour: Color) -> MeshInstance3D:
+	var way: Array = []
+	var across := config.facial_hair == 0 and config.hair_style in [5, 6, 7, 8, 9, 10]
+	# Up over the front edge of the shoulder, and down behind it.
+	var over: Array = []
+	for back: float in [0.1, 0.0, -0.1]:
+		over.append([Vector3(-0.112 * width, 0.507, back), Vector3(0, 1.0, back * 7.0)])
+	if across:
+		for step: Vector2 in [Vector2(-38, 0.455), Vector2(-14, 0.35), Vector2(12, 0.235), Vector2(42, 0.13), Vector2(88, 0.085),
+				Vector2(138, 0.13), Vector2(168, 0.235), Vector2(194, 0.35), Vector2(218, 0.455)]:
+			way.append(_on_the_chest(deg_to_rad(step.x), step.y, width))
+		over.reverse()
+		way.append_array(over)
+		return LowPoly.strip(way, 0.1, 0.014, colour, true, "Scarf")
+	for step: Vector2 in [Vector2(-42, 0.07), Vector2(-40, 0.27), Vector2(-37, 0.45)]:
+		way.append(_on_the_chest(deg_to_rad(step.x), step.y, width))
+	way.append_array(over)
+	for step: Vector2 in [Vector2(217, 0.45), Vector2(220, 0.3), Vector2(222, 0.16)]:
+		way.append(_on_the_chest(deg_to_rad(step.x), step.y, width))
+	return LowPoly.strip(way, 0.095, 0.014, colour, false, "Scarf")
+
+
+## A place on the chest, at an angle from straight ahead and a height over
+## the hips, and which way is out there (for LowPoly.strip).
+static func _on_the_chest(turn: float, high: float, width: float) -> Array:
+	var round_it := lerpf(0.16, 0.19, high / 0.5) + 0.007
+	return [Vector3(sin(turn) * round_it * width, high, cos(turn) * round_it * 0.64),
+		Vector3(sin(turn) / width, 0.0, cos(turn) / 0.64)]
 
 
 func _build_mortarboard(head: Node3D) -> void:
@@ -847,13 +876,17 @@ func _build_glasses(head: Node3D) -> void:
 				LowPoly.put(glasses, LowPoly.box(Vector3(0.062, 0.009, 0.009), FRAME), centre + Vector3(0, 0.016, 0))
 			"Big round":
 				LowPoly.put(glasses, LowPoly.torus(0.034, 0.041, FRAME, 10, 4), centre, Vector3(PI / 2, 0, 0))
-		# Arms run back along the side of the head to the ears.
-		var temple_x: float = HEAD_RADIUS * FACE_SCALES[config.face].x * 0.9
+		# The arms leave the lenses and lie along the head, all the way back
+		# to the ears.
+		var temple_x: float = HEAD_RADIUS * FACE_SCALES[config.face].x * 0.93
 		var lens_edge := eye.z + 0.03
-		LowPoly.put(glasses, LowPoly.box(Vector3(temple_x - lens_edge, 0.008, 0.008), FRAME),
-			Vector3((lens_edge + temple_x) / 2.0 * side, 0.155, depth - 0.012))
-		LowPoly.put(glasses, LowPoly.box(Vector3(0.008, 0.008, 0.13), FRAME),
-			Vector3(temple_x * side, 0.158, depth - 0.075))
+		var way: Array = []
+		for part: float in [0.0, 0.45, 0.8, 1.0]:
+			var x := lerpf(lens_edge, temple_x, part)
+			var z := lerpf(depth - 0.006, _face_depth(x, 0.156) + 0.005, minf(part * 2.0, 1.0))
+			way.append([Vector3(x * side, 0.156, z), Vector3(x * side, 0.0, maxf(z, 0.02))])
+		way.append([Vector3((temple_x + 0.012) * side, 0.158, 0.0), Vector3(side, 0, 0)])
+		glasses.add_child(LowPoly.strip(way, 0.011, 0.005, FRAME))
 	LowPoly.put(glasses, LowPoly.box(Vector3(eye.z * 2 - 0.06, 0.007, 0.007), FRAME), Vector3(0, 0.155, depth))
 
 

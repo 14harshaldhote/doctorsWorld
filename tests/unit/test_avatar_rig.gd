@@ -220,3 +220,25 @@ func test_props_go_in_the_hands_and_survive_a_rebuild() -> void:
 	rig.drop("R")
 	expect_equal(rig.held("L"), "")
 	expect(rig.joint("ElbowR").get_node_or_null("HeldR") == null, "hands empty")
+
+
+func test_a_scarf_and_glasses_lie_on_whoever_wears_them() -> void:
+	for look: Array in [["a woman's", 7, 0], ["a man's", 0, 2]]:
+		for body in 3:
+			var config := AvatarConfig.new()
+			config.hair_style = look[1]
+			config.facial_hair = look[2]
+			config.glasses = 1
+			config.body = body
+			var rig := AvatarRig.new(config)
+			rig.outfit = "kurta"
+			add_node(rig)
+			var scarf := rig.find_child("Scarf", true, false) as MeshInstance3D
+			var chest := rig.find_child("Chest", true, false) as MeshInstance3D
+			var around := (chest.transform * chest.get_aabb()).grow(0.04)
+			expect(around.encloses(scarf.transform * scarf.get_aabb()), "%s scarf stays on the body (build %d)" % [look[0], body])
+			var head := AABB(Vector3(-0.2, -0.05, -0.2), Vector3(0.4, 0.45, 0.42))
+			for part in rig.joint("Glasses").find_children("*", "MeshInstance3D", true, false):
+				var frame := part as MeshInstance3D
+				var place := rig.joint("Glasses").global_transform.affine_inverse() * frame.global_transform
+				expect(head.encloses(place * frame.get_aabb()), "the glasses stay on the head")

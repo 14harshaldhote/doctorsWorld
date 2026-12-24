@@ -294,6 +294,42 @@ static func limb(cuts: Array, sides: int, colour: Color) -> MeshInstance3D:
 	return made
 
 
+## A strip of cloth lying on something: a scarf, a sash. Each step of its way
+## is [where its middle is, which way is out there]; the middle stands a
+## little proud of the edges, as a fold does. With joined, its end meets its
+## start.
+static func strip(way: Array, wide: float, thick: float, colour: Color, joined: bool = false, part_name: String = "") -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_smooth_group(-1)
+	var lines: Array[PackedVector3Array] = []
+	for index in way.size():
+		var middle: Vector3 = way[index][0]
+		var out: Vector3 = (way[index][1] as Vector3).normalized()
+		var last := index - 1 if index > 0 else (way.size() - 1 if joined else 0)
+		var next := (index + 1) % way.size() if joined else mini(index + 1, way.size() - 1)
+		var along := (way[next][0] as Vector3) - (way[last][0] as Vector3)
+		var side := along.cross(out).normalized() * wide / 2.0
+		lines.append(PackedVector3Array([middle - side, middle + out * thick, middle + side]))
+	for index in way.size() if joined else way.size() - 1:
+		var here := lines[index]
+		var there := lines[(index + 1) % way.size()]
+		var out: Vector3 = (way[index][1] as Vector3) + (way[(index + 1) % way.size()][1] as Vector3)
+		for half in 2:
+			for face: PackedVector3Array in [PackedVector3Array([here[half], there[half], there[half + 1]]),
+					PackedVector3Array([here[half], there[half + 1], here[half + 1]])]:
+				var turned := (face[0] - face[2]).cross(face[0] - face[1]).dot(out) < 0.0
+				for corner: int in ([0, 2, 1] if turned else [0, 1, 2]):
+					tool.add_vertex(face[corner])
+	tool.generate_normals()
+	var made := MeshInstance3D.new()
+	made.mesh = tool.commit()
+	made.material_override = material(colour)
+	if not part_name.is_empty():
+		made.name = part_name
+	return made
+
+
 ## A finger as part of a larger mesh: it hangs down from the palm, a little
 ## thinner towards its tip. Its upper end is inside the palm, so it has none.
 static func finger_into(tool: SurfaceTool, at: Transform3D, size: Vector3, thinner: float = 0.74) -> void:
