@@ -1,0 +1,79 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+saved shots/ipad-113-head-of-surgery.png
+saved shots/ipad-114-new-intern.png
+saved shots/ipad-115-end-of-the-day.png
+saved shots/ipad-116-the-end.png
+saved shots/ipad-117-first-morning-as-chief.png
+saved shots/ipad-118-mrs-banerjee-is-back.png
+saved shots/ipad-119-a-hard-call.png
+saved shots/ipad-120-tomorrow.png
+saved shots/ipad-121-mr-malhotras-son.png
+saved shots/ipad-122-tom-on-the-table.png
+saved shots/ipad-123-tonights-rota.png
+saved shots/ipad-124-the-highway-crash.png
+saved shots/ipad-125-sister-grace.png
+saved shots/ipad-126-board-report.png
+saved shots/ipad-127-the-simulator.png
+saved shots/ipad-128-complaints-desk.png
+saved shots/ipad-129-day-50-tomorrow.png
+saved shots/ipad-130-the-rains-arrive.png
+saved shots/ipad-131-festival-crash.png
+saved shots/ipad-132-outbreak-rota.png
+saved shots/ipad-133-a-walk-in.png
+saved shots/ipad-134-walk-in-on-the-table.png
+saved shots/ipad-135-somebody-important.png
+saved shots/ipad-136-next-week.png
+saved shots/ipad-137-reminder-ask.png
+saved shots/ipad-138-settings-reminders.png
+saved shots/ipad-139-privacy.png
+saved shots/ipad-140-acknowledgements.png
+saved shots/ipad-141-drill-card.png
+saved shots/ipad-142-drill-score.png
+saved shots/ipad-143-place-off-screen.png
+saved shots/ipad-144-welcome-back.png
+saved shots/ipad-145-history-drill.png
+saved shots/ipad-146-career-map.png
+saved shots/ipad-147-career-map-chief.png
+saved shots/ipad-148-letters-wall.png
+saved shots/ipad-149-letter-open.png
+saved shots/ipad-150-end-card-post.png
+saved shots/ipad-151-crisis-power-cut.png
+saved shots/ipad-152-crisis-ramesh.png
+saved shots/ipad-153-crisis-crowd.png
+saved shots/ipad-154-crisis-donors.png
+saved shots/ipad-155-crisis-insurance.png
+saved shots/ipad-156-crisis-snakebite.png
+saved shots/ipad-157-crisis-dengue.png
+saved shots/ipad-158-crisis-inspection.png
+saved shots/ipad-159-today-page.png
+saved shots/ipad-160-daily-case.png
+saved shots/ipad-161-mystery-solved.png
+saved shots/ipad-162-badges.png
+saved shots/ipad-162b-team.png
+saved shots/ipad-162o-last-time.png
+saved shots/ipad-162c-table.png
+saved shots/ipad-162d-table-phone.png
+saved shots/ipad-162e-inside-table.png
+saved shots/ipad-162f-inside-trolley.png
+saved shots/ipad-162g-your-room.png
+saved shots/ipad-162h-outdoors.png
+saved shots/ipad-162i-at-the-bedside.png
+saved shots/ipad-162j-bed-on-your-floor.png
