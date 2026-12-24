@@ -220,3 +220,22 @@ func test_the_hands_go_under_the_tap_and_out_again() -> void:
 			var at := sink.hands.transform * (arm.transform * Vector3(0, -down, 0))
 			if at.z > 0.02 and at.z < 0.065:
 				expect(at.y > 1.11, "the arm clears the edge of the basin (%.2f)" % at.y)
+
+
+## A letter with a drawing shows it, and leaves to the words only what the
+## drawing doesn't say.
+func test_a_drawn_letter_shows_its_drawing() -> void:
+	var drawn := 0
+	for slot: Dictionary in Letters.slots():
+		for letter: Dictionary in slot["letters"]:
+			var body := str(letter["body"])
+			expect_equal(letter.has("drawing"), body.begins_with("[A drawing"), str(letter["title"]))
+			if not letter.has("drawing"):
+				continue
+			drawn += 1
+			var kind := str(letter["drawing"])
+			var rest := Letters.beside_drawing(body)
+			expect(rest.length() > 40 and not rest.contains("crayon"), "the note at the bottom is still there")
+			var said := " ".join(CrayonDrawing.WORDS[kind]) + " " + str(CrayonDrawing.LAST[kind])
+			expect(body.contains(said), "the drawing says what the letter said: %s" % said)
+	expect_equal(drawn, 2)

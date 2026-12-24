@@ -13,6 +13,8 @@ var page := -1
 var text: RichTextLabel
 var done_button: Button
 var page_chips: Array[Button] = []
+## Something to look at on the left of the words, if there is anything.
+var picture: Control
 
 
 func _init(title: String = "", page_list: Array = []) -> void:
@@ -95,7 +97,16 @@ func _ready() -> void:
 	text.add_theme_font_size_override("bold_font_size", UiKit.scaled_text(15))
 	text.add_theme_color_override("default_color", UiKit.TEXT)
 	text.add_theme_constant_override("line_separation", int(UiKit.px(3)))
-	column.add_child(text)
+	if picture != null:
+		var beside := UiKit.hbox(18)
+		beside.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		column.add_child(beside)
+		picture.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		beside.add_child(picture)
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		beside.add_child(text)
+	else:
+		column.add_child(text)
 	show_page(0)
 
 

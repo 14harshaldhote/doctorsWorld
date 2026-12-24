@@ -79,6 +79,13 @@ static func post_line(profile: PlayerProfile, day: int) -> String:
 	return "Post: %d letters, one from %s. They're on your career map." % [coming.size(), first]
 
 
+## What is left to read next to a drawing, which shows what the letter's first
+## lines describe and spell out: the grown-up's note at the bottom.
+static func beside_drawing(words: String) -> String:
+	var parts := words.split("\n\n")
+	return "\n\n".join(parts.slice(2)) if parts.size() > 2 else words
+
+
 ## A letter's text with the player's name in it.
 static func body(profile: PlayerProfile, letter: Dictionary) -> String:
 	return str(letter.get("body", "")).replace("{called}", profile.called())

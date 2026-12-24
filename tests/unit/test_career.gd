@@ -475,8 +475,10 @@ func test_the_wall_shows_every_slot_and_reading_one_marks_it() -> void:
 	expect(reader != null, "a tap opens it")
 	var text := reader.page_text()
 	expect(text.begins_with("From Aarav, age 6"), text.left(40))
-	expect(text.contains("[A drawing in crayon."), "the bracketed bits are shown as written, not eaten as formatting")
-	expect(text.contains("BATERY"), "spelling as a six-year-old spells it")
+	expect(text.contains("[In smaller, neater writing:]"), "the bracketed bits are shown as written, not eaten as formatting")
+	var drawing := reader.picture as CrayonDrawing
+	expect(drawing != null and drawing.is_visible_in_tree(), "his drawing is there to see")
+	expect(" ".join(CrayonDrawing.WORDS[drawing.kind]).contains("BATERY"), "spelling as a six-year-old spells it")
 	expect(Letters.is_read(doctor, _slot("aarav")))
 	aarav.pressed.emit()
 	expect(map.reader == reader, "a second tap doesn't open a second letter")

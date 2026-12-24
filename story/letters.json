@@ -18,9 +18,9 @@
 				"body": "Doctor,\n\nMy son sent mangoes from Dubai. A whole box, by air, like they don't grow mangoes in India. Some are for you. Do not tell him I said so, he'll want a photo of you eating them.\n\nThe gallbladder is gone. The pressure cooker survived, my neighbour turned it off. Everybody is fine except my sugar, which you will be happy to know I am watching.\n\nLakshmi Pillai"}
 		]},
 		{"id": "aarav", "after": 8, "letters": [
-			{"when": "aarav_battery_found", "from": "Aarav, age 6", "title": "A robot (it's you)",
+			{"when": "aarav_battery_found", "from": "Aarav, age 6", "title": "A robot (it's you)", "drawing": "battery",
 				"body": "[A drawing in crayon. A robot with a stethoscope holds a small round battery in one claw. Underneath, in very big letters:]\n\nTHIS IS YOU. YOU FOUND THE BATERY. I AM NOT ALOWED REMOTES NOW.\n\n[In smaller, neater writing:] He asked if he could post it himself. He also asked if he could post a coin. The answer was no. Thank you, Doctor. - Leela"},
-			{"when": "", "from": "Aarav, age 6", "title": "A robot with an X-ray",
+			{"when": "", "from": "Aarav, age 6", "title": "A robot with an X-ray", "drawing": "xray",
 				"body": "[A drawing in crayon. A robot holds an X-ray almost as big as itself.]\n\nTHIS IS MY XRAY. IT IS VERY BIG. I AM FAMUS IN CLASS.\n\n[In smaller writing:] The scope team got it out in time. Next time, please, Doctor, look a little longer. A mother asks. - Leela"}
 		]},
 		{"id": "pooja", "after": 8, "letters": [

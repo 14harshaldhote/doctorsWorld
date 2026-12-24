@@ -2228,6 +2228,7 @@ What the camera scenes had left of a sticker:
   black.
 - **Messages in a talk** go along the top edge, next to the card of whoever is
   talking, as wide as the corner's button lets them.
+- **Aarav's letters** show his drawings: a letter in `story/letters.json` with `"drawing"` gets a `CrayonDrawing` (`game/ui/crayon_drawing.gd`) beside its words. The words the drawing says are left out of the text (`Letters.beside_drawing()`), and a test keeps both the same.
 
 ## Performance
 

@@ -730,8 +730,15 @@ func open_letter(slot: Dictionary) -> ReaderPanel:
 	if letter.is_empty() or reader != null:
 		return reader
 	Letters.mark_read(profile, slot)
-	var text := "[b]From %s[/b]\n\n%s" % [_escape(str(letter.get("from", ""))), _escape(Letters.body(profile, letter))]
+	var words := Letters.body(profile, letter)
+	if letter.has("drawing"):
+		words = Letters.beside_drawing(words)
+	var text := "[b]From %s[/b]\n\n%s" % [_escape(str(letter.get("from", ""))), _escape(words)]
 	reader = ReaderPanel.new(str(letter.get("title", "A letter")), [["", func() -> String: return text]])
+	if letter.has("drawing"):
+		var tall := clampf(size.y - UiKit.px(130), UiKit.px(190), UiKit.px(430))
+		tall = minf(tall, size.x * 0.44 / 1.3)
+		reader.picture = CrayonDrawing.make(str(letter["drawing"]), Vector2(tall * 1.3, tall))
 	reader.closed.connect(func() -> void:
 		reader = null
 		var keep := scroll.scroll_vertical
