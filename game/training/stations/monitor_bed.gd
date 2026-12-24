@@ -16,11 +16,17 @@ func _init() -> void:
 	id = "monitor"
 	name = "MonitorBed"
 	trainer_spot = Vector3(1.4, 0, -0.3)
-	close_from = Vector3(0.55, 1.75, 1.75)
-	close_at = Vector3(-0.15, 0.9, -0.15)
-	close_offset = 1.05
+	close_from = Vector3(0.45, 1.6, 3.1)
+	close_at = Vector3(0.05, 1.12, -0.45)
+	close_offset = 0.62
 	tag_point = Vector3(0, 1.3, 0.1)
 	footprints = [Rect2(-1.15, -0.65, 2.2, 1.05)]
+
+
+## Behind the bed, by the patient's chest. At the foot end, where they
+## explain it, the big monitor would hang in front of their face.
+func trainer_close_spot() -> Vector3:
+	return Vector3(0.05, 0, -0.78)
 
 
 func _build() -> void:

@@ -1412,8 +1412,10 @@ func _feelings_shots() -> void:
 		WardFeelings.hold = false
 		goat.feelings.on_event({"kind": "silly", "silly": "goat", "patient": serious, "text": ""})
 		WardFeelings.hold = true
-		for frame in 150:
+		for frame in 600:
 			goat.update(1.0 / 30.0)
+			if goat.feelings.goat != null and goat.feelings.goat.pausing_for() > Goat.BITE + 0.8:
+				break
 		if goat.feelings.goat == null:
 			push_error("199-goat: no goat")
 		Speech.stop()
@@ -1871,6 +1873,11 @@ func _shot(shot_name: String, node: Node, prepare: Callable = Callable()) -> voi
 		Crossing.now.queue_free()
 		Crossing.now = null
 		await process_frame
+	if OS.has_environment("STORE_PICTURES") and node is Ward:
+		# For the App Store: the same scene, without the day's messages over it.
+		for part: Control in [node.hud._pager, node.hud._banner]:
+			if part != null:
+				part.visible = false
 	# Hold every character still: eyes open, gestures finished.
 	for found in node.find_children("*", "AvatarRig", true, false):
 		var rig := found as AvatarRig

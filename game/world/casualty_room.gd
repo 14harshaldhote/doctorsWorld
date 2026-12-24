@@ -42,6 +42,8 @@ const WALK_SPEED := 1.3
 const SEAT_HIGH := 0.45
 
 var walk_area: WalkArea
+## The corridor behind the door: its walls (RoomLid).
+var beyond: Node3D
 ## The furniture's own places on the floor (x, z).
 var _things: Array[Rect2] = []
 var trolleys: Array[WardBed] = []
@@ -102,7 +104,7 @@ func _build() -> void:
 	LowPoly.put(self, LowPoly.box(Vector3(0.2, 3.2, ROOM.size.y + 0.2), WALL.darkened(0.04)),
 		Vector3(ROOM.position.x - 0.1, 1.6, centre.z))
 	# The door back up to the ward, in the far end, and a corridor beyond.
-	SwingDoor.doorway(self, ROOM.end.x + 0.1, centre.z - (ROOM.size.y + 0.2) * 0.5, centre.z + (ROOM.size.y + 0.2) * 0.5,
+	beyond = SwingDoor.doorway(self, ROOM.end.x + 0.1, centre.z - (ROOM.size.y + 0.2) * 0.5, centre.z + (ROOM.size.y + 0.2) * 0.5,
 		DOOR.z, WALL.darkened(0.04))
 	var sign := LabStation.label3d("CASUALTY", 64, Color("#C0392B"))
 	sign.position = Vector3(0, 2.8, ROOM.position.y + 0.02)
@@ -235,6 +237,28 @@ func _build_solids() -> void:
 
 func floor_y() -> float:
 	return position.y
+
+
+## Everybody sitting on the benches.
+func seated_rigs() -> Array[AvatarRig]:
+	var found: Array[AvatarRig] = []
+	for entry: Dictionary in bodies.values():
+		if entry["state"] == "seat" and int(entry["seat"]) >= 0:
+			found.append(entry["rig"])
+	return found
+
+
+## Whoever sits nearest to a point in the room: {"patient", "rig", "at" (the
+## seat)}, or {} when the benches are empty.
+func seated_nearest(point: Vector3) -> Dictionary:
+	var best := {}
+	for entry: Dictionary in bodies.values():
+		if entry["state"] != "seat" or int(entry["seat"]) < 0:
+			continue
+		var at: Vector3 = SEATS[int(entry["seat"])]
+		if best.is_empty() or at.distance_to(point) < (best["at"] as Vector3).distance_to(point):
+			best = {"patient": entry["patient"], "rig": entry["rig"], "at": at}
+	return best
 
 
 ## A point in the room, in the world.

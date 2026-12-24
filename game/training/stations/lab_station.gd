@@ -64,9 +64,15 @@ func trainer_greeting_spot() -> Vector3:
 	return trainer_intro_spot if trainer_sits else trainer_spot
 
 
+## Where the trainer is while the task runs: clear of the panels, so whoever
+## talks keeps their face.
+func trainer_close_spot() -> Vector3:
+	return trainer_spot
+
+
 ## Which way the trainer faces while the task runs (towards the player).
 func trainer_facing() -> float:
-	var from := at(trainer_spot)
+	var from := at(trainer_close_spot())
 	var to := at(spot)
 	return atan2(to.x - from.x, to.z - from.z)
 

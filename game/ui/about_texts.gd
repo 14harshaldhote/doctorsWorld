@@ -116,8 +116,7 @@ const THANKS := [
 		"The voices were performed for this game with Chatterbox Turbo, an open voice model by Resemble AI (MIT " \
 			+ "licence); Sister Priya with the full Chatterbox model, by the same makers under the same licence. " \
 			+ "Each character's voice began as a sample made with Kokoro, an open voice model by hexgrad " \
-			+ "(Apache License 2.0), run with kokoro-onnx by thewh1teagle (MIT licence). Nurse Neha and Dr. Bose were " \
-			+ "voiced with ElevenLabs (elevenlabs.io).",
+			+ "(Apache License 2.0), run with kokoro-onnx by thewh1teagle (MIT licence).",
 		"What tells your real mug from the table behind it is Depth Anything V2 (Small), an open model by Lihe Yang, " \
 			+ "Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng and Hengshuang Zhao, in the version Apple " \
 			+ "made for iPhones (both Apache License 2.0).",

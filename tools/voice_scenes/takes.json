@@ -4203,6 +4203,40 @@
    }
   ]
  },
+ "neha\tDr. Bose sang a whole ghazal during the closing today. Eleven minutes. The patient was asleep. Lucky patient.": {
+  "where": "evenings/ch_neha_1",
+  "who": "neha",
+  "lines": [
+   "Dr. Bose sang a whole ghazal during the closing today. Eleven minutes. The patient was asleep. Lucky patient.",
+   "I time closings in songs now. A hernia is two ghazals. A gallbladder is three and an encore."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "3f583351cced9910",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Dr. Bose sang a whole gazelle during the closing today. 11 minutes. The patient was asleep. Lucky patient.",
+   "Eye time closings in songs now, a hernia is two ghazals, a gallbladder is three and an encore."
+  ]
+ },
+ "neha\tSomebody keeps stealing the good scissors from theatre two. I labelled them. They still go missing. With the label.": {
+  "where": "evenings/ch_neha_2",
+  "who": "neha",
+  "lines": [
+   "Somebody keeps stealing the good scissors from theatre two. I labelled them. They still go missing. With the label.",
+   "I'm going to put a tracker on them. Or a curse. Whichever is cheaper."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "7d8a2e10a1920ba8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Somebody keeps stealing the good scissors from theatre too. I labeled them. They still go missing. With the label.",
+   "I'm going to put a tracker on them, or a curse, whichever is cheaper."
+  ]
+ },
  "pendse\tYou see? I was bound to be right eventually.": {
   "where": "thread_talks/man/drw_real/then",
   "who": "pendse",

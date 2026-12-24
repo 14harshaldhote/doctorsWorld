@@ -10,10 +10,10 @@ func _init() -> void:
 	spot = Vector3(0, 0, 1.0)
 	trainer_spot = Vector3(0, 0, -0.08)
 	trainer_sits = true
-	close_from = Vector3(0.05, 1.42, 1.32)
+	close_from = Vector3(0.05, 1.5, 2.02)
 	close_at = Vector3(0.0, 1.06, -0.1)
 	close_fov = 40.0
-	close_offset = 0.0
+	close_offset = 0.02
 	tag_point = Vector3(0, 1.55, -0.1)
 	footprints = [Rect2(0.42, -0.62, 0.9, 0.62), Rect2(-1.1, -0.8, 1.6, 0.35)]
 
@@ -45,6 +45,8 @@ func _build() -> void:
 		LowPoly.put(screen, LowPoly.box(Vector3(0.6, 1.5, 0.03), Color("#CFE6E2")), Vector3(x, 0.95, 0),
 			Vector3(0, (panel - 1) * 0.25, 0))
 		LowPoly.put(screen, LowPoly.box(Vector3(0.6, 0.04, 0.05), STEEL_DARK), Vector3(x, 1.72, 0), Vector3(0, (panel - 1) * 0.25, 0))
-	var notice := label3d("ROLE PLAY · HISTORY", 40, TEAL, 0.0035)
-	notice.position = Vector3(-0.15, 1.45, 0.03)
+	# On the left panel: behind the chair the case notes would cut it in half.
+	var notice := label3d("ROLE PLAY\nHISTORY", 40, TEAL, 0.0024)
+	notice.position = Vector3(-0.62, 1.28, 0.03)
+	notice.rotation.y = -0.25
 	screen.add_child(notice)

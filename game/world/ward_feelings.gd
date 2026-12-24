@@ -21,6 +21,8 @@ extends RefCounted
 
 ## Seconds between looks for a colleague who wants to ask.
 const LIVES_EVERY := 0.5
+## How far into the room the goat walks: in front of everybody's knees.
+const GOAT_LINE := 3.05
 ## How close a colleague comes to talk, in metres.
 const SIDE_REACH := 1.15
 ## A colleague who hasn't arrived after this long just starts talking.
@@ -51,6 +53,7 @@ static var hold := false
 var songs: SongPlayer
 var banner: LyricsBanner
 var goat: Goat
+var _stare: Array[AvatarRig] = []
 var _lives_in := 0.0
 var _rng := SeededRandom.new(26)
 ## Seconds until the next look for a triggered moment, and how long the
@@ -101,6 +104,7 @@ func tick(delta: float) -> void:
 		else:
 			goat.queue_free()
 			goat = null
+		_stare_at_goat()
 	_tick_side(delta)
 	_tick_returning()
 	_open_moment()
@@ -231,18 +235,49 @@ func _silly(event: Dictionary) -> void:
 	ward._queue_toast(str(entry.get("text", "")), 3, false,
 		[str(line.get("text", "")), Feelings.voice_for(line, patient, _rng)] if not line.is_empty() else [])
 	if bool(entry.get("goat", false)):
-		_bring_goat()
+		_bring_goat(str(entry.get("eaten", "")))
 	if entry.has("sound"):
 		Sfx.play(ward, str(entry["sound"]), -6.0)
 
 
-## A goat, in through casualty's door and out the far side.
-func _bring_goat() -> void:
+## A goat, in through casualty's door and along the front of the benches,
+## where everybody sees it. It eats the token of whoever sits nearest the
+## gap between them (eaten is what is said about that) and goes out again.
+func _bring_goat(eaten: String) -> void:
 	if goat != null and is_instance_valid(goat):
 		return
+	var room := ward.casualty
 	goat = Goat.new()
-	goat.path = [CasualtyRoom.DOOR + Vector3(-0.4, 0, 0.5), Vector3(-6.9, 0, 0.9)]
-	ward.casualty.add_child(goat)
+	var corner := Vector3(6.78, 0, GOAT_LINE)
+	var stop := Vector3(3.4, 0, GOAT_LINE)
+	var owner := room.seated_nearest(stop)
+	if not owner.is_empty():
+		stop.x = owner["at"].x + 0.5
+		goat.token_at = owner["at"] + Vector3(0, 0.62, 0.42)
+		if not eaten.is_empty():
+			var who: ShiftPatient = owner["patient"]
+			var rig: AvatarRig = owner["rig"]
+			goat.bitten.connect(func() -> void:
+				ward._queue_toast(eaten.format({"who": who.called()}), 3, false)
+				if is_instance_valid(rig):
+					rig.set_mood(AvatarConfig.Mood.SHOCKED))
+	goat.path = [CasualtyRoom.DOOR + Vector3(0.23, 0, 0.35), corner, stop, corner, CasualtyRoom.DOOR + Vector3(0.23, 0, 0.35)]
+	goat.stop_at = 2
+	room.add_child(goat)
+	_stare.clear()
+
+
+## Everybody waiting follows the goat with their eyes, till it's gone.
+func _stare_at_goat() -> void:
+	if goat != null:
+		for rig in ward.casualty.seated_rigs():
+			if rig not in _stare:
+				_stare.append(rig)
+	for rig in _stare:
+		if is_instance_valid(rig):
+			rig.look_at_point(goat.global_position + Vector3(0, 0.7, 0) if goat != null else null)
+	if goat == null:
+		_stare.clear()
 
 
 ## A breather after a hard stretch: anywhere in the hospital. The radio's
