@@ -50,6 +50,10 @@ var _progress_track: Control
 var _coach_box: PanelContainer
 var _coach_name: Label
 var _coach_text: Label
+## How wide the coach's box is when nothing is in its way (0: not known yet).
+var _coach_wide := 0.0
+## The panel of controls on the right, if this task has one.
+var _right: PanelContainer
 var _leave: Button
 ## True while the words are shown beside whoever says them (InsideRound).
 var elsewhere := false
@@ -341,7 +345,26 @@ func _right_panel(width: float, top: float = 62.0) -> PanelContainer:
 	made.offset_top = UiKit.px(top)
 	made.custom_minimum_size = Vector2(UiKit.px(width), 0)
 	add_child(made)
+	_right = made
 	return made
+
+
+## On a squarer screen (an iPad, a small window) a wide panel would lie over
+## the end of the coach's words: the box ends where the panel begins.
+func _fit_coach() -> void:
+	if _right == null or not _right.visible or size.x <= 0.0:
+		return
+	if _coach_wide <= 0.0:
+		_coach_wide = _coach_box.custom_minimum_size.x
+	# A panel with much in it grows past the width it asked for.
+	var from := minf(_right.offset_left, _right.offset_right - _right.get_combined_minimum_size().x)
+	var free := size.x + from - UiKit.px(8) - _coach_box.offset_left
+	var wide := maxf(UiKit.px(200), minf(_coach_wide, free))
+	if is_equal_approx(wide, _coach_box.custom_minimum_size.x):
+		return
+	_coach_text.custom_minimum_size.x = wide - UiKit.px(32)
+	_coach_box.custom_minimum_size.x = wide
+	_coach_box.offset_right = _coach_box.offset_left
 
 
 ## A compact outlined button for task controls.
@@ -457,6 +480,7 @@ func _refresh() -> void:
 			_coach_voice.stop()
 		else:
 			_coach_heard = _coach_voice.start(_shown_coach, voice_id())
+	_fit_coach()
 	# With big text the case notes can reach down to the coach line, which
 	# then steps aside (the notes already hold what was found).
 	var card := _side_card()

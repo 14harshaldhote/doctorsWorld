@@ -239,3 +239,24 @@ func test_a_drawn_letter_shows_its_drawing() -> void:
 			var said := " ".join(CrayonDrawing.WORDS[kind]) + " " + str(CrayonDrawing.LAST[kind])
 			expect(body.contains(said), "the drawing says what the letter said: %s" % said)
 	expect_equal(drawn, 2)
+
+
+## The words somebody says end where the panel on the right begins, on a
+## square iPad as on a long phone (on strike day they ran under the rota).
+func test_a_wide_panel_never_covers_the_words() -> void:
+	for screen: Vector2i in [Vector2i(1024, 768), Vector2i(1334, 750), Vector2i(2388, 1668)]:
+		tree.root.size = screen
+		for view: TrainingView in [RotaView.new(RotaTask.new("strike_rota", 5, "hard")), ChartView.new(ChartTask.new("strike_chart", 5, "hard")),
+				TriageView.new(TriageTask.new("triage", 5, "hard"))]:
+			add_node(view)
+			for step in 3:
+				view.tick(0.1)
+				await tree.process_frame
+			view.tick(0.1)
+			var words := view._coach_box.get_global_rect()
+			var panel := view._right.get_global_rect()
+			expect(words.end.x <= panel.position.x + 0.5, "%s %s: the words end at %.0f, the panel begins at %.0f" % [
+				screen, view.task.id, words.end.x, panel.position.x])
+			view.get_parent().remove_child(view)
+			view.free()
+	tree.root.size = Vector2i(1688, 780)

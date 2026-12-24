@@ -315,6 +315,31 @@ static func pleats(width: float, height: float, folds: int, deep: float, colour:
 	return node
 
 
+## A tiled surface as one flat mesh, facing +z, from its lower left corner:
+## the grout is whatever lies behind it. checker: the two colours take turns,
+## otherwise each tile is picked (glazed tiles never match quite). high: how
+## high each one is, for planks (0: as high as it is wide); every other row
+## of planks starts half a plank further on.
+static func tiles(columns: int, rows: int, step: float, colours: Array, checker: bool = true, gap: float = 0.012,
+		high_step: float = 0.0) -> MeshInstance3D:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	tool.set_normal(Vector3.BACK)
+	for row in rows:
+		for column in columns:
+			var pick := (row + column) % 2 if checker else (row * 7 + column * 5 + (row * column) % 3) % colours.size()
+			tool.set_color(colours[pick])
+			var tile := Vector2(step, high_step if high_step > 0.0 else step)
+			var low := Vector2(column + (0.5 * (row % 2) if high_step > 0.0 else 0.0), row) * tile + Vector2(gap, gap) / 2.0
+			var high := low + tile - Vector2(gap, gap)
+			for corner: Vector2 in [low, Vector2(low.x, high.y), high, low, high, Vector2(high.x, low.y)]:
+				tool.add_vertex(Vector3(corner.x, corner.y, 0.0))
+	var node := MeshInstance3D.new()
+	node.mesh = tool.commit()
+	node.material_override = painted_material()
+	return node
+
+
 static func cylinder(top_radius: float, bottom_radius: float, height: float, sides: int, colour: Color,
 		part_name: String = "") -> MeshInstance3D:
 	var mesh := CylinderMesh.new()
