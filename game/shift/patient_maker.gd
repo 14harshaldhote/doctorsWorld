@@ -35,8 +35,9 @@ const MEN := ["father", "brother", "elder brother", "husband", "son", "grandson"
 ## stage, extra, company, speaker, temper, voice and job, and sets
 ## patient.condition to the case. known: a patient met on an earlier day
 ## (their temper, voice and job are kept; "worse" brings their old illness
-## back late).
-static func build(patient: ShiftPatient, base: Dictionary, rng: SeededRandom, known: Dictionary = {}) -> void:
+## back late). said: what this career has heard already, and when.
+static func build(patient: ShiftPatient, base: Dictionary, rng: SeededRandom, known: Dictionary = {}, said: Dictionary = {},
+		day: int = 0) -> void:
 	var case := base.duplicate(true)
 	case.erase("late")
 	case.erase("versions")
@@ -78,7 +79,7 @@ static func build(patient: ShiftPatient, base: Dictionary, rng: SeededRandom, kn
 	patient.patience = float(PatientParts.personalities().get(patient.personality, {}).get("patience", 1.0))
 	var kept_job := str(known.get("job", ""))
 	patient.job = kept_job if not kept_job.is_empty() or patient.age < 12 else _job(rng, base, patient.sex(), patient.age)
-	_compose(case, patient, rng, known)
+	_compose(case, patient, rng, known, said, day)
 	patient.invented = bool(case.get("invented", false))
 	patient.condition = case
 
@@ -356,21 +357,36 @@ static func _jobs_fitting(table: Array, wanted: Array, sex: String, age: int) ->
 
 ## What they say, in their temper: an opening line before the first answer
 ## (and a hello if they've been here before), a last word after "Anything
-## else?".
-static func _compose(case: Dictionary, patient: ShiftPatient, rng: SeededRandom, known: Dictionary) -> void:
+## else?". Each of these is heard once in a career: when a temper has no new
+## one left, the patient comes straight to what hurts.
+static func _compose(case: Dictionary, patient: ShiftPatient, rng: SeededRandom, known: Dictionary, said: Dictionary,
+		day: int) -> void:
 	var temper: Dictionary = PatientParts.personalities().get(patient.personality, {})
 	var openers: Array = temper.get("openers", [])
 	var afters: Array = temper.get("afters", [])
-	var opener := str(rng.pick(openers)) if not openers.is_empty() else ""
-	var after := str(rng.pick(afters)) if not afters.is_empty() and rng.chance(AFTER_CHANCE) else ""
+	var opener := _unheard(openers, str(rng.pick(openers)), said, day) if not openers.is_empty() else ""
+	var after := _unheard(afters, str(rng.pick(afters)), said, day) if not afters.is_empty() and rng.chance(AFTER_CHANCE) else ""
 	var hello := ""
 	if not known.is_empty():
 		var lines: Array = PatientParts.returns().get("again" if bool(known.get("worse", false)) else "hello", [])
-		hello = str(rng.pick(lines)) if not lines.is_empty() else ""
+		hello = _unheard(lines, str(rng.pick(lines)), said, day) if not lines.is_empty() else ""
 	var answers: Dictionary = case.get("answers", {})
 	answers["pain"] = join([hello, opener, str(answers.get("pain", ""))])
 	answers["other"] = join([str(answers.get("other", "")), after])
 	case["answers"] = answers
+
+
+## The line picked, or the next of its kind nobody has said in this career;
+## "" when every one of them has been.
+static func _unheard(lines: Array, picked: String, said: Dictionary, day: int) -> String:
+	var at := lines.find(picked)
+	for step in lines.size():
+		var line := str(lines[(at + step) % lines.size()])
+		var key := PlayerProfile.said_key("", line)
+		if not said.has(key):
+			said[key] = day
+			return line
+	return ""
 
 
 ## Pieces of speech joined into one line, leaving out the empty ones.

@@ -162,6 +162,7 @@ func _end_day(day: int) -> void:
 	_today["xp"] = profile.total_xp - int(_before["xp"])
 	_today["phone"] = phone
 	_today["lines"] = Speech.heard.keys()
+	_today["aloud"] = Speech.heard.keys().filter(func(line: String) -> bool: return Speech.heard[line])
 	_today["minutes_end"] = profile.minutes
 	_today["rank_end"] = Rank.title(profile.rank())
 	_record.append(_today)

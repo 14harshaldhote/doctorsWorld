@@ -118,7 +118,7 @@
 						},
 						{
 							"say": "grace",
-							"text": "...Thank you. They'll still say no. But at least they'll have to say it to you.",
+							"text": "...Thank you. They'll still say no. But at least they'll have to say it to you.", "aloud": true,
 							"mood": "happy",
 							"head": "nod"
 						}
@@ -164,7 +164,7 @@
 		},
 		{
 			"say": "grace",
-			"text": "Either way, the sickest keep their nurses. Life and limb cover. We plan it together on Thursday at seven, before I walk out. We're nurses, Doctor, not monsters.",
+			"text": "Either way, the sickest keep their nurses. Life and limb cover. We plan it together on Thursday at seven, before I walk out. We're nurses, Doctor, not monsters.", "aloud": true,
 			"mood": "calm",
 			"gesture": "explain",
 			"to": "you"
@@ -443,7 +443,7 @@
 		},
 		{
 			"say": "sinha",
-			"text": "And, Doctor. Whatever you find, tell me the whole sentence. Not half of it.",
+			"text": "And, Doctor. Whatever you find, tell me the whole sentence. Not half of it.", "aloud": true,
 			"mood": "calm",
 			"head": "tilt",
 			"to": "you"
@@ -530,7 +530,7 @@
 			"then": [
 				{
 					"say": "iyer",
-					"text": "One clip on the stump, and one lying loose in her belly. Dr. Sethi's notes say two clips applied, secure.",
+					"text": "One clip on the stump, and one lying loose in her belly. Dr. Sethi's notes say two clips applied, secure.", "aloud": true,
 					"mood": "focused",
 					"gesture": "hold"
 				},
@@ -591,7 +591,7 @@
 			"then": [
 				{
 					"say": "sethi",
-					"text": "I wrote two clips. I believed it when I wrote it. I was thinking about the slides.",
+					"text": "I wrote two clips. I believed it when I wrote it. I was thinking about the slides.", "aloud": true,
 					"mood": "tired",
 					"head": "down"
 				}
@@ -628,7 +628,7 @@
 		},
 		{
 			"say": "sethi",
-			"text": "I'm not asking for me. Well. Not only for me. Wait till Monday. Then I'll tell her everything, I promise. Just not this week.",
+			"text": "I'm not asking for me. Well. Not only for me. Wait till Monday. Then I'll tell her everything, I promise. Just not this week.", "aloud": true,
 			"mood": "worried",
 			"gesture": "open_hands",
 			"to": "you"
@@ -787,7 +787,7 @@
 				},
 				{
 					"say": "sinha",
-					"text": "Thirty-one years of girls telling me the dog ate their homework. You know which ones I liked? The ones who said, I didn't do it, Ma'am. I'm sorry.",
+					"text": "Thirty-one years of girls telling me the dog ate their homework. You know which ones I liked? The ones who said, I didn't do it, Ma'am. I'm sorry.", "aloud": true,
 					"mood": "calm",
 					"gesture": "explain",
 					"to": "sethi"
@@ -849,7 +849,7 @@
 				},
 				{
 					"say": "sinha",
-					"text": "Thirty-one years of girls telling me the dog ate their homework. The ones I liked said, I didn't do it, Ma'am, I'm sorry. He said it properly. Subject, verb, sorry.",
+					"text": "Thirty-one years of girls telling me the dog ate their homework. The ones I liked said, I didn't do it, Ma'am, I'm sorry. He said it properly. Subject, verb, sorry.", "aloud": true,
 					"mood": "calm",
 					"gesture": "explain",
 					"to": "you"
@@ -1211,7 +1211,7 @@
 				},
 				{
 					"say": "rajan",
-					"text": "Two more nurses on every night shift from the first of the month, and a pay review in March. With the union at the table, and the Head of Department beside me.",
+					"text": "Two more nurses on every night shift from the first of the month, and a pay review in March. With the union at the table, and the Head of Department beside me.", "aloud": true,
 					"mood": "calm",
 					"gesture": "explain",
 					"to": "grace"
@@ -1465,7 +1465,7 @@
 			"else": [
 				{
 					"say": "rajan",
-					"text": "I know what you did. I was on the picket line. I'd like you to say it anyway, for the minutes.",
+					"text": "I know what you did. I was on the picket line. I'd like you to say it anyway, for the minutes.", "aloud": true,
 					"mood": "calm",
 					"gesture": "hold",
 					"to": "you"
@@ -1784,7 +1784,7 @@
 					"else": [
 						{
 							"say": "rajan",
-							"text": "Six votes to one. Mr. Malhotra would like it minuted that he voted for the other candidate. Loudly.",
+							"text": "Six votes to one. Mr. Malhotra would like it minuted that he voted for the other candidate. Loudly.", "aloud": true,
 							"mood": "happy",
 							"gesture": "shrug",
 							"to": "you"
@@ -2049,7 +2049,7 @@
 		},
 		{
 			"say": "iyer",
-			"text": "Rohit sent a card last week. He builds bridges now. His mother still rings him twice a day. Once to ask if the bridges are safe.",
+			"text": "Rohit sent a card last week. He builds bridges now. His mother still rings him twice a day. Once to ask if the bridges are safe.", "aloud": true,
 			"mood": "happy",
 			"gesture": "shrug"
 		},
@@ -2145,7 +2145,7 @@
 		},
 		{
 			"say": "iyer",
-			"text": "From intern to Chief of Medicine, {called}. Do you know what's changed?",
+			"text": "From intern to Chief of Medicine, {called}. Do you know what's changed?", "aloud": true,
 			"mood": "calm",
 			"head": "tilt",
 			"to": "you"

@@ -30,7 +30,7 @@ var colour_safe := false
 ## Small shakes that go with taps, stitches and shocks on an iPhone (Feel).
 var vibration := true
 ## One tap moves straight to the next line, even mid-sentence (1.32).
-var quick_talk := false
+var quick_talk := true
 ## Operations open from the doctor's own eyes, standing in the theatre (1.35).
 var inside := false
 ## See casualty's patients at life size, from the doctor's own eyes (1.37.0).
@@ -41,6 +41,8 @@ var explained := {}
 var graphics := "smooth"
 ## Characters read their lines aloud (see Speech).
 var read_aloud := true
+## Only the lines worth hearing are said, the rest are written (Aloud, 1.45).
+var highlights := true
 ## Index into Speech.SPEEDS: slower, normal, faster.
 var speech_speed := 1
 ## Reminders on the phone (see Reminders): off until the player says yes.
@@ -83,7 +85,7 @@ func to_dict() -> Dictionary:
 	return {"music": music, "effects": effects, "voices": voices, "text_size": text_size,
 		"reduce_motion": reduce_motion, "colour_safe": colour_safe, "vibration": vibration, "quick_talk": quick_talk, "inside": inside, "bedside": bedside,
 		"graphics": graphics,
-		"read_aloud": read_aloud, "speech_speed": speech_speed, "reminders": reminders,
+		"read_aloud": read_aloud, "highlights": highlights, "speech_speed": speech_speed, "reminders": reminders,
 		"reminders_asked": reminders_asked, "play_hours": play_hours.duplicate(), "explained": explained.duplicate()}
 
 
@@ -112,9 +114,13 @@ static func from_dict(data: Variant) -> GameSettings:
 			var times: Variant = raw["explained"][what]
 			if made.explained.size() < 40 and typeof(times) in [TYPE_INT, TYPE_FLOAT]:
 				made.explained[str(what).left(40)] = clampi(int(times), 0, 99)
-	for toggle: String in ["reduce_motion", "colour_safe", "vibration", "read_aloud", "reminders", "quick_talk", "inside", "bedside"]:
+	for toggle: String in ["reduce_motion", "colour_safe", "vibration", "read_aloud", "highlights", "reminders", "quick_talk", "inside", "bedside"]:
 		if typeof(raw.get(toggle)) == TYPE_BOOL:
 			made.set(toggle, raw[toggle])
+	if not raw.has("highlights"):
+		# Settings from before 1.45, when one tap only finished the sentence
+		# unless somebody went looking for the switch.
+		made.quick_talk = true
 	if str(raw.get("graphics", "")) in GRAPHICS:
 		made.graphics = str(raw["graphics"])
 	return made

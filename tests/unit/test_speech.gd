@@ -99,6 +99,7 @@ func test_a_line_is_said_aloud_and_the_text_keeps_pace() -> void:
 
 func test_a_tap_shows_the_line_and_the_next_line_cuts_in() -> void:
 	var fake := _fake()
+	GameSettings.current.quick_talk = false
 	var ui := _ui()
 	var moved := [0]
 	ui.advanced.connect(func() -> void: moved[0] += 1)
@@ -249,10 +250,14 @@ func test_the_settings_screen_has_speech_choices() -> void:
 	add_node(panel)
 	expect(panel.choice_rows.has("read_aloud"), "a read aloud row")
 	expect(not panel.choice_rows.has("your_voice"), "and no voice for your own doctor")
-	expect_equal((panel.choice_rows["read_aloud"] as Array).size(), 4, "off, slower, normal, faster")
+	expect_equal((panel.choice_rows["read_aloud"] as Array).size(), 3, "off, highlights, everything")
+	expect(GameSettings.current.highlights, "highlights from the start")
+	panel.pick("read_aloud", 2)
+	expect(GameSettings.current.read_aloud and not GameSettings.current.highlights, "every line again")
 	panel.pick("read_aloud", 1)
-	expect(GameSettings.current.read_aloud, "still reading aloud")
-	expect_equal(GameSettings.current.speech_speed, 0, "but slower")
+	expect(GameSettings.current.read_aloud and GameSettings.current.highlights, "and back")
+	panel.pick("speech_speed", 0)
+	expect_equal(GameSettings.current.speech_speed, 0, "slower")
 	expect(fake.spoken.size() > 0, "you hear the new speed at once")
 	expect(str(fake.last()["voice"]) == "iyer", "in someone else's voice")
 	panel.pick("read_aloud", 0)

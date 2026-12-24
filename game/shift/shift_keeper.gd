@@ -9,7 +9,7 @@ extends RefCounted
 const KINDS := ["ShiftSim", "ShiftPatient", "Director", "SeededRandom"]
 ## Left out: shared with the career (joined up again by thaw), or looked up
 ## in the library of illnesses.
-const SHARED := {"ShiftSim": ["names"], "Director": ["flags"], "ShiftPatient": ["condition"]}
+const SHARED := {"ShiftSim": ["names", "said"], "Director": ["flags"], "ShiftPatient": ["condition"]}
 ## How something packed is pointed at from inside other data.
 const POINTER := "@"
 
@@ -61,6 +61,7 @@ static func thaw(data: Dictionary, profile: PlayerProfile) -> ShiftSim:
 			return null
 	var sim := made[0] as ShiftSim
 	sim.names = ShiftDay.names_used(profile)
+	sim.said = profile.said
 	if sim.director != null:
 		sim.director.flags = profile.flags
 	for thing in made:

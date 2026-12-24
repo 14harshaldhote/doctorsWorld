@@ -192,7 +192,12 @@ func _read_aloud() -> void:
 func _on_opener_done() -> void:
 	if _done or not is_inside_tree():
 		return
-	line = Speech.say(Drills.fact_for(day), trainer)
+	var told := Drills.fact_for(day)
+	if Aloud.brief():
+		# It is on the card, and quicker to read.
+		Speech.written(told, trainer)
+		return
+	line = Speech.say(told, trainer)
 
 
 func _process(_delta: float) -> void:

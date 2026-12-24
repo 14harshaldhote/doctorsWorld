@@ -325,7 +325,7 @@
 		},
 		{
 			"say": "gomes",
-			"text": "Will I walk again? My granddaughter's getting married in March. I have a blue sari waiting.",
+			"text": "Will I walk again? My granddaughter's getting married in March. I have a blue sari waiting.", "aloud": true,
 			"mood": "worried",
 			"gesture": "chest"
 		},
@@ -387,7 +387,7 @@
 		},
 		{
 			"say": "francis",
-			"text": "She's eighty-one, Sister. She gets confused. Last Sunday on the phone she didn't even know what day it was. I'm her son. I'll sign.",
+			"text": "She's eighty-one, Sister. She gets confused. Last Sunday on the phone she didn't even know what day it was. I'm her son. I'll sign.", "aloud": true,
 			"mood": "worried",
 			"gesture": "chest",
 			"to": "grace"
@@ -558,7 +558,7 @@
 		},
 		{
 			"say": "francis",
-			"text": "I phone on Sundays. Mostly. She lay on that floor for five hours.",
+			"text": "I phone on Sundays. Mostly. She lay on that floor for five hours.", "aloud": true,
 			"mood": "worried",
 			"head": "down"
 		},
@@ -836,7 +836,7 @@
 		},
 		{
 			"say": "gomes",
-			"text": "One thing. My hearing aid stays in. I want to hear what you say about my bones.",
+			"text": "One thing. My hearing aid stays in. I want to hear what you say about my bones.", "aloud": true,
 			"mood": "focused",
 			"gesture": "wag"
 		}
@@ -880,7 +880,7 @@
 			"else": [
 				{
 					"say": "khan",
-					"text": "Clotting's one point four. Whoever stopped her warfarin in time, thank you.",
+					"text": "Clotting's one point four. Whoever stopped her warfarin in time, thank you.", "aloud": true,
 					"mood": "happy",
 					"head": "nod"
 				}
@@ -1032,7 +1032,7 @@
 			"then": [
 				{
 					"say": "francis",
-					"text": "And thank you for making me ask her. I'd forgotten I was allowed to.",
+					"text": "And thank you for making me ask her. I'd forgotten I was allowed to.", "aloud": true,
 					"mood": "calm",
 					"head": "down",
 					"to": "you"
@@ -1420,7 +1420,7 @@
 								},
 								{
 									"say": "sethi",
-									"text": "...Rigid. Right. Book theatre. I'm twenty minutes away. One more thing, {called}. Thank you for not listening to me.",
+									"text": "...Rigid. Right. Book theatre. I'm twenty minutes away. One more thing, {called}. Thank you for not listening to me.", "aloud": true,
 									"mood": "focused",
 									"head": "nod"
 								}
@@ -1497,7 +1497,7 @@
 	"imran_arrive": [
 		{
 			"say": "priya",
-			"text": "Imran Ali, twenty-four. Fell two floors off the scaffolding at the new mall. His friends carried him in on a door.",
+			"text": "Imran Ali, twenty-four. Fell two floors off the scaffolding at the new mall. His friends carried him in on a door.", "aloud": true,
 			"mood": "focused",
 			"gesture": "explain"
 		},
@@ -1801,7 +1801,7 @@
 					"then": [
 						{
 							"say": "sethi",
-							"text": "He keeps his spleen. At twenty-four, that matters for fifty years.",
+							"text": "He keeps his spleen. At twenty-four, that matters for fifty years.", "aloud": true,
 							"mood": "calm",
 							"head": "nod"
 						}
@@ -2067,7 +2067,7 @@
 		},
 		{
 			"say": "imran",
-			"text": "If I don't sign, he won't hire me again. If I sign, who pays for all this?",
+			"text": "If I don't sign, he won't hire me again. If I sign, who pays for all this?", "aloud": true,
 			"mood": "worried",
 			"head": "down"
 		},
@@ -2877,7 +2877,7 @@
 		},
 		{
 			"say": "iyer",
-			"text": "Surgeon. Which means you're the one people call now. Congratulations, Doctor.",
+			"text": "Surgeon. Which means you're the one people call now. Congratulations, Doctor.", "aloud": true,
 			"mood": "happy",
 			"gesture": "clap"
 		}

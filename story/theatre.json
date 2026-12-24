@@ -106,7 +106,7 @@
 						},
 						{
 							"say": "rohit",
-							"text": "I didn't want to miss the exam. It started round my belly button. Now it's low down on the right, and it hurts when I cough.",
+							"text": "I didn't want to miss the exam. It started round my belly button. Now it's low down on the right, and it hurts when I cough.", "aloud": true,
 							"mood": "worried",
 							"gesture": "chest"
 						},
@@ -141,7 +141,7 @@
 						},
 						{
 							"say": "sunita",
-							"text": "Oh! Yes, yes. Penicillin. His whole face swelled up. It was so long ago, I forgot.",
+							"text": "Oh! Yes, yes. Penicillin. His whole face swelled up. It was so long ago, I forgot.", "aloud": true,
 							"mood": "shocked",
 							"gesture": "chest"
 						},
@@ -523,7 +523,7 @@
 			"then": [
 				{
 					"say": "sunita",
-					"text": "A whole day he hid it from me. I'm going to shout at him.",
+					"text": "A whole day he hid it from me. I'm going to shout at him.", "aloud": true,
 					"mood": "angry",
 					"gesture": "wag"
 				},
@@ -776,7 +776,7 @@
 			"then": [
 				{
 					"say": "iyer",
-					"text": "And you asked about allergies. Half the interns I've had would've killed him with that injection.",
+					"text": "And you asked about allergies. Half the interns I've had would've killed him with that injection.", "aloud": true,
 					"gesture": "point"
 				}
 			]

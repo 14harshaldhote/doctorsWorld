@@ -45,6 +45,9 @@ func _initialize() -> void:
 	TouchScroll.watch(self)
 	# The shots are taken on story time, without waiting for voices.
 	Speech.enabled = false
+	# And line by line: with quick talk on, one tap leaves a line before it
+	# is written out, and a shot waiting for it never comes.
+	GameSettings.current.quick_talk = false
 	# Nothing of the director's comes round by itself except where a shot
 	# asks for it (stage 26's own shots).
 	WardFeelings.hold = true

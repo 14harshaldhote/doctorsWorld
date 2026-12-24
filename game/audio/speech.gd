@@ -95,6 +95,13 @@ static func say(text: String, who: String, on_start: Callable = Callable(), on_w
 	return _next_id
 
 
+## Notes a line that is only written (Aloud), so the checks know it too.
+static func written(text: String, who: String) -> void:
+	if (listening or noting) and who != PLAYER and not who.is_empty() and not text.is_empty():
+		var line := who + "\t" + text
+		heard[line] = bool(heard.get(line, false))
+
+
 ## Stops whatever is being said.
 static func stop() -> void:
 	if _current.is_empty():

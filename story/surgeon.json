@@ -368,7 +368,7 @@
 		},
 		{
 			"say": "kurup",
-			"text": "Doctor. The last surgeon had a very serious moustache and very cold hands. Warm your hands.",
+			"text": "Doctor. The last surgeon had a very serious moustache and very cold hands. Warm your hands.", "aloud": true,
 			"mood": "calm",
 			"head": "tilt",
 			"to": "you"
@@ -572,7 +572,7 @@
 		},
 		{
 			"say": "iyer",
-			"text": "Cotton, from 2004, wrapped in scar. Records sent her old notes up. Open gallbladder, twelfth of March. Swab count, correct. Signed by the registrar.",
+			"text": "Cotton, from 2004, wrapped in scar. Records sent her old notes up. Open gallbladder, twelfth of March. Swab count, correct. Signed by the registrar.", "aloud": true,
 			"mood": "focused",
 			"gesture": "explain"
 		},
@@ -608,7 +608,7 @@
 						},
 						{
 							"say": "iyer",
-							"text": "Thank you, {called}. Most people take a week to find those words.",
+							"text": "Thank you, {called}. Most people take a week to find those words.", "aloud": true,
 							"mood": "calm",
 							"head": "nod",
 							"to": "you"
@@ -715,7 +715,7 @@
 		},
 		{
 			"say": "rao",
-			"text": "I've told two hundred students, never sign a count you didn't finish. I was teaching them my own mistake, and I'd forgotten I made it.",
+			"text": "I've told two hundred students, never sign a count you didn't finish. I was teaching them my own mistake, and I'd forgotten I made it.", "aloud": true,
 			"mood": "calm",
 			"gesture": "chest"
 		},
@@ -878,7 +878,7 @@
 				},
 				{
 					"say": "kurup",
-					"text": "Twenty-two years of tummy aches. And Venu's cooking blamed for every single one.",
+					"text": "Twenty-two years of tummy aches. And Venu's cooking blamed for every single one.", "aloud": true,
 					"mood": "angry",
 					"gesture": "chest"
 				},
@@ -898,7 +898,7 @@
 				},
 				{
 					"say": "kurup",
-					"text": "You came and said it to my face. In 2004 nobody said anything to my face.",
+					"text": "You came and said it to my face. In 2004 nobody said anything to my face.", "aloud": true,
 					"mood": "calm",
 					"head": "tilt"
 				}
@@ -1040,7 +1040,7 @@
 		},
 		{
 			"say": "kurup",
-			"text": "Promise me one thing. Whatever you change in that theatre, change it so this doesn't happen to the next Shanta.",
+			"text": "Promise me one thing. Whatever you change in that theatre, change it so this doesn't happen to the next Shanta.", "aloud": true,
 			"mood": "focused",
 			"gesture": "point",
 			"to": "you"
@@ -1223,7 +1223,7 @@
 		},
 		{
 			"say": "rao",
-			"text": "I'm retiring at the end of the month. Early. My wife is delighted. My golf is not.",
+			"text": "I'm retiring at the end of the month. Early. My wife is delighted. My golf is not.", "aloud": true,
 			"mood": "calm",
 			"gesture": "shrug"
 		},
@@ -1261,7 +1261,7 @@
 			"then": [
 				{
 					"say": "rao",
-					"text": "Some of you have heard why. In 2004 I left a swab inside a patient and signed the count correct. This week a surgeon in this room found it, and made sure I told her. That's how this department should work. It's how it will work after me.",
+					"text": "Some of you have heard why. In 2004 I left a swab inside a patient and signed the count correct. This week a surgeon in this room found it, and made sure I told her. That's how this department should work. It's how it will work after me.", "aloud": true,
 					"mood": "focused",
 					"gesture": "explain"
 				},
@@ -1445,7 +1445,7 @@
 		},
 		{
 			"say": "priya",
-			"text": "The loud ones will grab your sleeve. The quiet ones are the ones who die. Remember that.",
+			"text": "The loud ones will grab your sleeve. The quiet ones are the ones who die. Remember that.", "aloud": true,
 			"mood": "focused",
 			"gesture": "wag",
 			"to": "you"
@@ -1543,7 +1543,7 @@
 		},
 		{
 			"say": "priya",
-			"text": "Two died at the scene. Everyone who reached us alive is still alive. Go and drink some tea. Then the corridor.",
+			"text": "Two died at the scene. Everyone who reached us alive is still alive. Go and drink some tea. Then the corridor.", "aloud": true,
 			"mood": "tired",
 			"gesture": "explain"
 		}
@@ -1743,7 +1743,7 @@
 		},
 		{
 			"say": "rajan",
-			"text": "First question. A surgeon in your department makes a serious mistake, and asks you to keep it quiet. What do you do?",
+			"text": "First question. A surgeon in your department makes a serious mistake, and asks you to keep it quiet. What do you do?", "aloud": true,
 			"mood": "focused",
 			"gesture": "point",
 			"to": "you"
@@ -2041,14 +2041,14 @@
 		},
 		{
 			"say": "rajan",
-			"text": "Head of Department, Surgery, {called}. From the first of the month.",
+			"text": "Head of Department, Surgery, {called}. From the first of the month.", "aloud": true,
 			"mood": "happy",
 			"gesture": "offer",
 			"to": "you"
 		},
 		{
 			"say": "rao",
-			"text": "My office. The door sticks, so kick it on the left. And keep it open.",
+			"text": "My office. The door sticks, so kick it on the left. And keep it open.", "aloud": true,
 			"mood": "happy",
 			"gesture": "point",
 			"to": "you"

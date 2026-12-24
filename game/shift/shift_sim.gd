@@ -119,6 +119,9 @@ var past: Array = []
 var names := {}
 ## How many other names are tried before an old one may come round again.
 const NAME_TRIES := 60
+## What has been said in this career (PlayerProfile.said, which ShiftDay
+## fills in): no patient opens with words the doctor has heard before.
+var said := {}
 var _names_today := {}
 var _start_minute := 0
 ## Records that have come back today, by id.
@@ -497,7 +500,7 @@ func make_patient(condition_id: String = "", known: Dictionary = {}) -> ShiftPat
 		patient.known_day = int(known.get("day", 0))
 		patient.known_what = str(Conditions.get_condition(str(known.get("condition", ""))).get("plain", ""))
 		patient.complication = bool(known.get("worse", false))
-	PatientMaker.build(patient, base, detail, known)
+	PatientMaker.build(patient, base, detail, known, said, day)
 	var case := patient.condition
 	var starts: Array = case.get("start", [20, 30])
 	patient.severity = float(arrivals.next_int_in(int(starts[0]), int(starts[1])))

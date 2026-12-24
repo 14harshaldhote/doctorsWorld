@@ -284,6 +284,7 @@ func test_the_trainer_reads_the_drill_card_aloud() -> void:
 	var FakeSpeech := load("res://tests/unit/fake_speech.gd")
 	var settings_before := GameSettings.current
 	GameSettings.current = GameSettings.new()
+	GameSettings.current.highlights = false
 	var fake: RefCounted = FakeSpeech.new()
 	Speech.use_stand_in(fake)
 	VoiceBank.use({})
@@ -301,6 +302,14 @@ func test_the_trainer_reads_the_drill_card_aloud() -> void:
 	expect(fake.spoken.size() == 2 and str(fake.spoken[1]["text"]).contains("Liston"), "then the story (Day 8's, not Day 2's)")
 	card.skip_button.pressed.emit()
 	expect(not Speech.speaking(), "Skip stops the voice")
+	# With highlights only, the story is there to read, not to sit through.
+	GameSettings.current.highlights = true
+	fake.spoken.clear()
+	var short_card := add_node(DrillCard.new("instruments", 8, profile)) as DrillCard
+	for frame in 300:
+		Speech.tick(STEP)
+	expect(fake.spoken.size() == 1 and str(fake.spoken[0]["text"]).begins_with("Trolley"), "the opener is said, the story only written")
+	short_card.skip_button.pressed.emit()
 	Speech.use_stand_in(null)
 	VoiceBank.reset()
 	GameSettings.current = settings_before
