@@ -6,6 +6,7 @@
 //     -miphoneos-version-min=15.0 tests/ios/sdk_check.m
 
 #import <ARKit/ARKit.h>
+#import <CoreML/CoreML.h>
 
 _Static_assert(ARFrameSemanticPersonSegmentationWithDepth == 3, "WITH_OUTLINES");
 _Static_assert(ARSegmentationClassNone == 0 && ARSegmentationClassPerson == 255, "nobody, somebody");
@@ -22,3 +23,21 @@ static size_t looked_at(ARFrame *frame, ARWorldTrackingConfiguration *settings) 
 }
 
 size_t (*const used)(ARFrame *, ARWorldTrackingConfiguration *) = looked_at;
+
+// How near everything is (1.44.0), on iOS 17 and later.
+static size_t asked(CVPixelBufferRef picture, NSURL *where, ARFrame *frame) {
+	if (@available(iOS 17.0, *)) {
+		_Static_assert(MLComputeUnitsCPUAndNeuralEngine == 3, "setComputeUnits:");
+		MLModelConfiguration *settings = [[MLModelConfiguration alloc] init];
+		settings.computeUnits = MLComputeUnitsCPUAndNeuralEngine;
+		MLModel *brain = [MLModel modelWithContentsOfURL:where configuration:settings error:nil];
+		MLFeatureValue *value = [MLFeatureValue featureValueWithPixelBuffer:picture];
+		MLDictionaryFeatureProvider *given = [[MLDictionaryFeatureProvider alloc] initWithDictionary:@{@"image" : value} error:nil];
+		id<MLFeatureProvider> answer = [brain predictionFromFeatures:given error:nil];
+		simd_float3x3 lens = frame.camera.intrinsics;
+		return CVPixelBufferGetWidth([answer featureValueForName:@"depth"].imageBufferValue) + (size_t)lens.columns[0].x;
+	}
+	return 0;
+}
+
+size_t (*const asks)(CVPixelBufferRef, NSURL *, ARFrame *) = asked;

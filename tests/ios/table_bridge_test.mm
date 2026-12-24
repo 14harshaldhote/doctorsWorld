@@ -7,8 +7,9 @@
 //   clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class -o bridge \
 //     tests/ios/table_bridge_test.mm addons/dw_table/table_ios.cpp \
 //     -framework Foundation -framework CoreVideo -framework CoreGraphics \
-//     -framework ImageIO -framework Vision -framework AppKit
-//   ./bridge person.png cat.png folder-for-the-frames
+//     -framework ImageIO -framework Vision -framework AppKit -framework CoreML
+//   DW_TABLE_BRAIN=addons/dw_table/depth/DepthThings.mlmodelc \
+//     ./bridge person.png cat.png folder-for-the-frames cup.png
 
 #import <AppKit/AppKit.h>
 #import <CoreVideo/CoreVideo.h>
@@ -135,6 +136,8 @@ static void order(const std::string &what) {
 static const size_t ROOM = 256;
 // The outline of real people behind each picture.
 static const size_t OUTLINE = 256 * 192 * 2;
+// What stands in front, behind both pictures.
+static const size_t FRONT = 96 + 518 * 392 * 2;
 
 // Somebody's hand, a box from the left edge of the picture: what the phone's
 // own finder hands over.
@@ -180,6 +183,55 @@ static void who(NSData *from) {
 	}
 }
 
+// A cup on a table 60 cm under the phone: the network says how near every
+// point is, and the table under it what that is in metres.
+static void look_in_front(CVPixelBufferRef cup, NSString *folder) {
+	float floor_before = the_floor, pitch_before = the_pitch;
+	simd_float3 shift_before = the_shift;
+	the_picture = cup;
+	the_floor = -0.6f;
+	the_pitch = -1.2f;
+	the_shift = simd_make_float3(0, 0, 0);
+	order("DW1 look 2436 1125 2 0 0 0");
+	wait_for(1.0);
+	order("DW1 on 2436 1125 2 0 -600 -233");
+	NSData *now = nil;
+	uint32_t looks = 0;
+	// The first look waits for the network, and a rented Mac has neither a
+	// neural engine nor much patience.
+	for (int tries = 0; tries < 1200 && looks < 3; tries++) {
+		wait_for(0.1);
+		now = handed();
+		looks = now.length > 256 ? count_at(now, 232) : 0;
+	}
+	expect(looks >= 3, "the phone looks for what stands in front, again and again", looks, 3);
+	if (looks == 0) {
+		return;
+	}
+	const size_t front = 256 + 10336 + 960 * 720 * 3 + OUTLINE * 2;
+	expect(count_at(now, 236) == 2 && count_at(now, front) >= looks, "it is behind both pictures");
+	expect(count_at(now, front + 4) == 518 && count_at(now, front + 8) == 392, "as large as the network's answer");
+	near_to(number_at(now, front + 16), 1.55 * 259, "how that picture was taken", 0.5);
+	near_to(number_at(now, front + 24), 259 * 0.996, "and its middle", 0.5);
+	expect(memcmp((const uint8_t *)now.bytes + front + 32, (const uint8_t *)now.bytes + 32, 64) == 0, "from where the phone was");
+	const uint8_t *marks = (const uint8_t *)now.bytes + front + 96;
+	uint32_t found = count_at(now, front + 12);
+	expect(found > 40000 && found < 110000, "a cup's worth of the picture", found, 73000);
+	size_t rim = (45 * 518 + 240) * 2, inside = (110 * 518 + 240) * 2, table = (330 * 518 + 470) * 2;
+	expect(marks[rim] == 255 && marks[inside] == 255, "the cup stands in front, rim and all");
+	expect(marks[table] == 0, "the table doesn't");
+	double far = 0.15 * exp((marks[inside + 1] - 1) / 254.0 * log(12.0 / 0.15));
+	expect(far > 0.35 && far < 0.62, "it is nearer than the table", far, 0.5);
+	[now writeToFile:[folder stringByAppendingPathComponent:@"cup.frame"] atomically:YES];
+	double from = CFAbsoluteTimeGetCurrent();
+	uint32_t before = count_at(handed(), 232);
+	wait_for(6.0);
+	printf("       %.2f looks a second\n", (count_at(handed(), 232) - before) / (CFAbsoluteTimeGetCurrent() - from));
+	the_floor = floor_before;
+	the_pitch = pitch_before;
+	the_shift = shift_before;
+}
+
 int main(int count, const char **words) {
 	setvbuf(stdout, nullptr, _IONBF, 0);
 	@autoreleasepool {
@@ -195,8 +247,8 @@ int main(int count, const char **words) {
 		expect(strcmp(getenv("DW_TABLE_STATE"), "seeing") == 0, "seeing");
 		expect(runs == 1 && planes_wanted == 3, "level and upright planes");
 		NSData *now = handed();
-		expect(now.length == 256 + 10336 + 1920 * 1440 * 3 + OUTLINE * 2, "the file has room for two pictures", now.length,
-				256 + 10336 + 1920 * 1440 * 3 + OUTLINE * 2);
+		expect(now.length == 256 + 10336 + 1920 * 1440 * 3 + OUTLINE * 2 + FRONT, "the file has room for two pictures", now.length,
+				256 + 10336 + 1920 * 1440 * 3 + OUTLINE * 2 + FRONT);
 		expect(outlines_wanted == 3 && count_at(now, 220) == 0 && count_at(now, 228) == OUTLINE, "nobody's outline yet");
 		if (now.length == 0) {
 			printf("Nothing to read: it is \"%s\".\n", getenv("DW_TABLE_STATE"));
@@ -281,8 +333,8 @@ int main(int count, const char **words) {
 		wait_for(1.0);
 		now = handed();
 		expect(runs == 1 && planes_wanted == 3, "a slow phone goes on measuring", runs, 1);
-		expect(now.length == 256 + 10336 + 960 * 720 * 3 + OUTLINE * 2, "and gets half pictures", now.length,
-				256 + 10336 + 960 * 720 * 3 + OUTLINE * 2);
+		expect(now.length == 256 + 10336 + 960 * 720 * 3 + OUTLINE * 2 + FRONT, "and gets half pictures", now.length,
+				256 + 10336 + 960 * 720 * 3 + OUTLINE * 2 + FRONT);
 		// Four points of the picture are one of the half: their average.
 		CVPixelBufferLockBaseAddress(person, kCVPixelBufferLock_ReadOnly);
 		the_picture = person;
@@ -314,13 +366,21 @@ int main(int count, const char **words) {
 		expect(outline[beside + 1] == outline[in_hand + 1] && outline[corner + 1] == outline[in_hand + 1] && outline[clear + 1] == 0,
 				"the distance goes on for one point past the edge");
 		[now writeToFile:[folder stringByAppendingPathComponent:@"hand.frame"] atomically:YES];
+		the_outline = nullptr;
+		the_distance = nullptr;
+		if (count > 4) {
+			look_in_front(camera_picture(words[4]), folder);
+			the_picture = empty;
+			order("DW1 look 2436 1125 2 0 0 0");
+			wait_for(0.6);
+			order("DW1 on 2436 1125 2 100 -1400 -1300");
+			wait_for(0.6);
+		}
 		order("DW1 on 2436 1125 3 100 -1400 -1300");
 		wait_for(1.0);
 		now = handed();
 		expect(runs == 2 && planes_wanted == 0, "a phone that has had enough stops measuring", runs, 2);
 		expect(outlines_wanted == 0 && count_at(now, 220) == 0, "and draws no outlines", outlines_wanted, 0);
-		the_outline = nullptr;
-		the_distance = nullptr;
 		near_to(number_at(now, 184), 0.15, "still held");
 		[now writeToFile:[folder stringByAppendingPathComponent:@"held.frame"] atomically:YES];
 		order("DW1 again 2436 1125 3 0 0 0");

@@ -17,6 +17,7 @@ var _cover: ColorRect
 var _front: CanvasLayer
 var _through: ColorRect
 var _people := InFront.new()
+var _things := RealThings.new()
 
 
 func _init() -> void:
@@ -40,6 +41,7 @@ func _init() -> void:
 	UiKit.fill(_through)
 	_front.add_child(_through)
 	add_child(_people)
+	add_child(_things)
 	_cover = ColorRect.new()
 	_cover.name = "Cover"
 	for rect: ColorRect in [_picture, _cover]:
@@ -56,10 +58,15 @@ func show_picture(link: TableLink) -> void:
 
 
 ## Real people and hands stand in the scene, before and behind what is in it
-## (InFront). on: the scene is where the camera is. bigger: how many of its
-## metres one of the room's is.
-func among(link: TableLink, on: bool, bigger: float = 1.0) -> void:
+## (InFront), and so do real things (RealThings). on: the scene is where the
+## camera is. bigger: how many of its metres one of the room's is.
+## until: how far from the phone the scene's middle is, in the room's metres.
+## open: what the player has to touch, on the screen, as shares of it: no
+## real thing hides that.
+func among(link: TableLink, on: bool, bigger: float = 1.0, until: float = 100.0, delta: float = 0.0, open: Array[Rect2] = []) -> void:
 	_people.follow(link, visible and on, bigger)
+	_things.open = open
+	_things.follow(link, visible and on, bigger, until, delta)
 
 
 ## Lets the real room show through whatever the game has put in it: 0 not
