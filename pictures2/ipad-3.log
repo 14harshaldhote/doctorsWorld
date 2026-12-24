@@ -1,0 +1,80 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+libpulse.so.0: cannot open shared object file: No such file or directory
+libpulse.so.0: cannot open shared object file: No such file or directory
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+saved shots/ipad-162k-cpr-on-your-floor.png
+saved shots/ipad-162p-across-your-room.png
+saved shots/ipad-162l-the-family-round-your-floor.png
+saved shots/ipad-162m-leaning-in.png
+saved shots/ipad-162n-sitting-with-them.png
+saved shots/ipad-163-cold-open.png
+saved shots/ipad-164-quick-head.png
+saved shots/ipad-165-lab-extras.png
+saved shots/ipad-166-day1-card.png
+saved shots/ipad-167-zoya-intro.png
+saved shots/ipad-168-share-result.png
+saved shots/ipad-169-share-today.png
+saved shots/ipad-170-casualty.png
+saved shots/ipad-171-casualty-card.png
+saved shots/ipad-172-casualty-result.png
+saved shots/ipad-173-casualty-door.png
+saved shots/ipad-174-casualty-day-end.png
+saved shots/ipad-175-phone-home.png
+saved shots/ipad-176-phone-family.png
+saved shots/ipad-177-phone-tin.png
+saved shots/ipad-178-phone-call.png
+saved shots/ipad-179-phone-feed.png
+saved shots/ipad-180-phone-photos.png
+saved shots/ipad-182b-phone-files.png
+saved shots/ipad-182c-phone-file.png
+saved shots/ipad-181-phone-lab.png
+saved shots/ipad-182-phone-banner.png
+saved shots/ipad-183-patient-mix.png
+saved shots/ipad-184-patient-child.png
+saved shots/ipad-185-patient-returning.png
+saved shots/ipad-186-patient-outbreak.png
+saved shots/ipad-187-outbreak-news.png
+saved shots/ipad-188-family-room.png
+saved shots/ipad-189-family-told.png
+saved shots/ipad-190-the-wall.png
+saved shots/ipad-191-lab-call.png
+saved shots/ipad-192-read-back.png
+saved shots/ipad-193-phone-maps.png
+saved shots/ipad-194-moment.png
+saved shots/ipad-195-moment-listened.png
+saved shots/ipad-196-colleague-asks.png
+saved shots/ipad-197-song-lyrics.png
+saved shots/ipad-198-phone-radio.png
+saved shots/ipad-199-goat.png
+saved shots/ipad-200-evening-canteen.png
+saved shots/ipad-201-evening-chai.png
+saved shots/ipad-202-evening-radio.png
+saved shots/ipad-203-evening-hostel.png
+saved shots/ipad-204-evening-call.png
+saved shots/ipad-205-evening-lights-out.png
+saved shots/ipad-206-party-diwali.png
+saved shots/ipad-207-game-antakshari.png
+saved shots/ipad-208-party-pager.png
+saved shots/ipad-209-game-carrom.png
+saved shots/ipad-210-game-speech.png
+saved shots/ipad-211-game-dance.png
+saved shots/ipad-212-varun-arrives.png
+saved shots/ipad-212b-after-hours.png
+saved shots/ipad-213-mum-on-ward.png
+saved shots/ipad-214-morning-tired.png
+saved shots/ipad-215-phone-mum.png
