@@ -22,9 +22,17 @@ func _build() -> void:
 	glow.material_override = LowPoly.glow(Color("#F4FBFF"), 0.9)
 	LowPoly.put(box, glow, Vector3(0, 0, 0.045))
 	for index in 2:
-		var film := LowPoly.box(Vector3(0.38, 0.5, 0.005), Color("#1A2428"))
-		LowPoly.put(box, film, Vector3(-0.21 + index * 0.42, 0, 0.052))
-		LowPoly.put(box, LowPoly.box(Vector3(0.05, 0.36, 0.004), Color("#8FA1A6")), Vector3(-0.21 + index * 0.42, 0.02, 0.056))
+		# Two films clipped to it, front and side, lit from behind.
+		var at := Vector3(-0.21 + index * 0.42, 0, 0.052)
+		LowPoly.put(box, LowPoly.box(Vector3(0.4, 0.5, 0.005), Color("#0B1214")), at)
+		var film := MeshInstance3D.new()
+		film.name = "Film%d" % index
+		var sheet := QuadMesh.new()
+		sheet.size = Vector2(0.39, 0.39)
+		film.mesh = sheet
+		film.material_override = _picture("front" if index == 0 else "side")
+		LowPoly.put(box, film, at + Vector3(0, 0.03, 0.004))
+		LowPoly.put(box, LowPoly.box(Vector3(0.05, 0.02, 0.014), STEEL_DARK), at + Vector3(0, 0.255, 0.004))
 	var sign := label3d("X-RAY VIEWER", 30, TEAL, 0.0035)
 	sign.position = Vector3(0, 1.95, 0.05)
 	add_child(sign)
@@ -32,3 +40,15 @@ func _build() -> void:
 	LowPoly.put(stool, LowPoly.cylinder(0.18, 0.18, 0.05, 10, Color("#1F8A8A")), Vector3(0, 0.6, 0))
 	LowPoly.put(stool, LowPoly.cylinder(0.025, 0.025, 0.58, 6, STEEL_DARK), Vector3(0, 0.3, 0))
 	LowPoly.put(stool, LowPoly.cylinder(0.2, 0.2, 0.03, 10, STEEL_DARK), Vector3(0, 0.02, 0))
+
+
+static var _pictures := {}
+
+
+static func _picture(which: String) -> StandardMaterial3D:
+	if not _pictures.has(which):
+		var made := StandardMaterial3D.new()
+		made.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		made.albedo_texture = XrayFilm.FILMS[which]
+		_pictures[which] = made
+	return _pictures[which]

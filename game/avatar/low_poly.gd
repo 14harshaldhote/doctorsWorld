@@ -262,7 +262,7 @@ static func soft_into(tool: SurfaceTool, at: Transform3D, size: Vector3, edge: f
 
 ## A finger as part of a larger mesh: it hangs down from the palm, a little
 ## thinner towards its tip. Its upper end is inside the palm, so it has none.
-static func finger_into(tool: SurfaceTool, at: Transform3D, size: Vector3) -> void:
+static func finger_into(tool: SurfaceTool, at: Transform3D, size: Vector3, thinner: float = 0.74) -> void:
 	var half := size / 2.0
 	var ways: Array[Vector2] = [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]
 	var tip := PackedVector3Array()
@@ -271,8 +271,8 @@ static func finger_into(tool: SurfaceTool, at: Transform3D, size: Vector3) -> vo
 		var next := ways[(index + 1) % 4]
 		_flat_face(tool, at, PackedVector3Array([
 			Vector3(one.x * half.x, half.y, one.y * half.z), Vector3(next.x * half.x, half.y, next.y * half.z),
-			Vector3(next.x * half.x * 0.74, -half.y, next.y * half.z * 0.7), Vector3(one.x * half.x * 0.74, -half.y, one.y * half.z * 0.7)]))
-		tip.append(Vector3(one.x * half.x * 0.74, -half.y, one.y * half.z * 0.7))
+			Vector3(next.x * half.x * thinner, -half.y, next.y * half.z * thinner), Vector3(one.x * half.x * thinner, -half.y, one.y * half.z * thinner)]))
+		tip.append(Vector3(one.x * half.x * thinner, -half.y, one.y * half.z * thinner))
 	_flat_face(tool, at, tip)
 
 

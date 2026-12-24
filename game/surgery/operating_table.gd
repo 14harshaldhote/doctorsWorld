@@ -790,6 +790,9 @@ func _make_part(part: Dictionary) -> Node3D:
 			root.rotation.y = angle
 			LowPoly.put(root, LowPoly.cylinder(size.x, size.x, 0.004, 16, colour), Vector3.ZERO, Vector3.ZERO,
 				Vector3(1.0, 1.0, size.y / maxf(0.0001, size.x)))
+		"xray":
+			root.position = skin_local(at, lift)
+			root.add_child(XrayScreen.make(part["bones"]))
 		"scope":
 			# The camera's round picture: black all round it, like a screen.
 			root.position = skin_local(at, 0.006)
@@ -905,6 +908,8 @@ func _show_generic(op: OperationTask, delta: float) -> void:
 			node.position.y = skin_local(Vector2.ZERO, float(part.get("lift", 0.012))).y + (0.01 if op.condition_met(str(part["lifted"])) else 0.0)
 		if bool(part.get("pulse", false)):
 			node.scale = Vector3.ONE * (1.0 + 0.12 * absf(sin(_clock * 6.0)))
+		if str(part.get("kind", "")) == "xray":
+			(node.get_child(0) as XrayScreen).tick(str(op.variants.get("film", "lined")), op.condition_met("step:xray"), delta)
 		if str(part.get("kind", "")) == "bleed":
 			node.scale = Vector3.ONE * (1.0 + 0.25 * sin(_clock * 7.0))
 			var spurt := node.get_node_or_null("Spurt") as Node3D

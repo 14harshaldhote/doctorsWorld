@@ -553,28 +553,20 @@ func _lay_out_hip() -> void:
 	targets["aim_neck"] = neck_base.lerp(head, 0.45)
 	targets["bleeder"] = procedure["wound_centre"] + Vector2(1.4, 0.3)
 	var on_screen := "done:retract&!done:plate&!comp:bleeding&!closing"
-	var bone := Color("#DAD6CA")
-	var lined := "&is:film=lined"
+	# Half the picture's width, in centimetres of skin.
+	var wide := XrayScreen.RADIUS / 0.02
 	parts.append_array([
-		{"id": "screen", "kind": "disc", "at": screen, "size": Vector2(0.105, 0.105), "colour": Color("#0B0F12"), "show": on_screen, "lift": 0.03},
-		{"id": "shaft", "kind": "tube", "from": screen + Vector2(-0.2, 1.8), "to": screen + Vector2(4.4, 1.8), "size": Vector2(0.017, 0.0),
-			"colour": bone, "show": on_screen, "lift": 0.032},
-		{"id": "neck", "kind": "tube", "from": neck_base, "to": head - along * 0.9, "size": Vector2(0.012, 0.0),
-			"colour": bone, "show": on_screen, "lift": 0.033},
-		{"id": "head", "kind": "disc", "at": head, "size": Vector2(0.029, 0.029), "colour": bone, "show": on_screen + lined, "lift": 0.034},
-		{"id": "head_off", "kind": "disc", "at": head + up * 0.45 - along * 0.2, "size": Vector2(0.029, 0.029), "colour": bone,
-			"show": on_screen + "&!is:film=lined", "lift": 0.034},
-		{"id": "break", "kind": "tube", "from": head - along * 1.0 + up * 0.7, "to": head - along * 1.0 - up * 0.7, "size": Vector2(0.0035, 0.0),
-			"colour": Color("#0B0F12"), "show": on_screen + "&!is:film=lined", "lift": 0.036},
-		{"id": "socket", "kind": "ring", "at": head, "size": Vector2(0.032, 0.036), "colour": Color("#8E8A80"), "show": on_screen, "lift": 0.033},
-		{"id": "aim_centre", "kind": "mark", "at": targets["aim_centre"], "colour": Color("#FFFFFF"), "show": "step:wire", "tap": true, "lift": 0.047},
-		{"id": "aim_high", "kind": "mark", "at": targets["aim_high"], "colour": Color("#FFFFFF"), "show": "step:wire", "tap": true, "lift": 0.047},
-		{"id": "aim_joint", "kind": "mark", "at": targets["aim_joint"], "colour": Color("#FFFFFF"), "show": "step:wire", "tap": true, "lift": 0.047},
-		{"id": "aim_neck", "kind": "mark", "at": targets["aim_neck"], "colour": Color("#FFFFFF"), "show": "step:wire", "tap": true, "lift": 0.047},
+		{"id": "screen", "kind": "xray", "at": screen, "show": on_screen, "lift": 0.032, "bones": {
+			"head": (head - screen) / wide, "neck": (neck_base - screen) / wide, "tilt": tilt,
+			"shaft": [Vector2(-0.2, 1.8) / wide, Vector2(4.9, 1.8) / wide]}},
+		{"id": "aim_centre", "kind": "mark", "at": targets["aim_centre"], "colour": Color("#FFB733"), "show": "step:wire", "tap": true, "lift": 0.0295},
+		{"id": "aim_high", "kind": "mark", "at": targets["aim_high"], "colour": Color("#FFB733"), "show": "step:wire", "tap": true, "lift": 0.0295},
+		{"id": "aim_joint", "kind": "mark", "at": targets["aim_joint"], "colour": Color("#FFB733"), "show": "step:wire", "tap": true, "lift": 0.0295},
+		{"id": "aim_neck", "kind": "mark", "at": targets["aim_neck"], "colour": Color("#FFB733"), "show": "step:wire", "tap": true, "lift": 0.0295},
 		{"id": "guide_wire", "kind": "tube", "from": entry, "to": targets["aim_centre"], "size": Vector2(0.0018, 0.0),
-			"colour": Color("#F4F8FA"), "show": "done:wire&" + on_screen, "lift": 0.055},
+			"colour": Color("#F4F8FA"), "show": "done:wire&" + on_screen, "lift": 0.0345},
 		{"id": "channel", "kind": "tube", "from": entry, "to": targets["aim_centre"] - along * 0.5, "size": Vector2(0.006, 0.0),
-			"colour": Color("#59606A"), "show": "done:drill&" + on_screen, "lift": 0.048},
+			"colour": Color("#59606A"), "show": "done:drill&" + on_screen, "lift": 0.0335},
 		{"id": "plate_in", "kind": "tube", "from": procedure["wound_centre"] + Vector2(-2.0, 0.0), "to": procedure["wound_centre"] + Vector2(2.2, 0.0),
 			"size": Vector2(0.007, 0.0), "colour": Color("#B9C4CA"), "show": "done:plate&!closing", "lift": 0.016},
 		{"id": "screw_head", "kind": "disc", "at": procedure["wound_centre"] + Vector2(-2.0, 0.0), "size": Vector2(0.01, 0.01),

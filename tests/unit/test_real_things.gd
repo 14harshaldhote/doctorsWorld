@@ -146,3 +146,77 @@ func test_somebodys_words_stand_on_black() -> void:
 	overlay.card("“Doctor, he's going off.”", "", 2.0)
 	overlay.tick(0.6)
 	expect(not overlay._sky.visible, "and a voice in the dark has only the dark")
+
+
+## A break can look fine from the front and gape from the side: what the
+## screen shows is what the words say.
+func test_the_hips_x_ray_shows_what_has_to_be_read() -> void:
+	var hip := OperationTask.new(4, {"procedure": "hip"})
+	var part: Dictionary = {}
+	for entry: Dictionary in hip.parts:
+		if str(entry["id"]) == "screen":
+			part = entry
+	expect_equal(str(part.get("kind", "")), "xray")
+	var screen: XrayScreen = add_node(XrayScreen.make(part["bones"]))
+	var gaps := {}
+	for film: String in ["lined", "rotated", "stuck"]:
+		for from_side: bool in [false, true]:
+			screen.tick(film, false, 0.0)
+			screen.tick(film, true, 1.0 + (XrayScreen.EACH_VIEW if from_side else 0.0))
+			expect_equal(screen.view, "side" if from_side else "front")
+			gaps[film + ":" + screen.view] = float(screen._picture.get_shader_parameter("gap"))
+	expect_equal(gaps["lined:front"], 0.0)
+	expect_equal(gaps["lined:side"], 0.0)
+	expect_equal(gaps["rotated:front"], 0.0, "fine from the front")
+	expect(gaps["rotated:side"] > 0.05, "and not from the side")
+	expect(gaps["stuck:front"] > 0.05 and gaps["stuck:side"] > 0.05, "gaping in both")
+	screen.tick("lined", false, 1.0)
+	expect_equal(screen.view, "front", "the wire is aimed on the front view")
+
+
+## The four rings where the wire could end lie on the picture itself, each
+## over the bone it is about, for every patient.
+func test_the_wires_rings_lie_on_the_bones() -> void:
+	for seed_value in range(1, 13):
+		var hip := OperationTask.new(seed_value, {"procedure": "hip"})
+		var bones: Dictionary = {}
+		var lifts := {}
+		var middle := Vector2.ZERO
+		for entry: Dictionary in hip.parts:
+			lifts[str(entry["id"])] = float(entry.get("lift", 0.0))
+			if str(entry["id"]) == "screen":
+				bones = entry["bones"]
+				middle = entry["at"]
+		var wide := XrayScreen.RADIUS / OperatingTable.SCALE
+		var head: Vector2 = bones["head"]
+		var away := func(which: String) -> float: return ((hip.targets[which] as Vector2 - middle) / wide).distance_to(head)
+		expect(away.call("aim_centre") < 0.1, "the right one is in the middle of the ball")
+		expect(away.call("aim_joint") > 0.29, "through the joint is outside the ball")
+		expect(away.call("aim_high") > 0.15 and away.call("aim_high") < 0.27, "high is near its top edge")
+		expect(away.call("aim_neck") > 0.2, "short is down in the neck")
+		for which: String in ["aim_centre", "aim_high", "aim_joint", "aim_neck", "guide_wire"]:
+			expect(absf(lifts[which] - lifts["screen"]) < 0.004, "%s lies on the picture" % which)
+			if hip.targets.has(which):
+				expect(((hip.targets[which] as Vector2 - middle) / wide).length() < 0.95, "%s is on the picture" % which)
+
+
+## The hands over the basin: under the tap to get wet, out of it to scrub,
+## and never through the basin's edge.
+func test_the_hands_go_under_the_tap_and_out_again() -> void:
+	var sink: ScrubSink = add_node(ScrubSink.new())
+	var task := ScrubTask.new()
+	var spots := {}
+	for stage: int in [1, 2, 3, 7]:
+		task.stage = stage
+		for step in 40:
+			sink.show_task(task, 0.05)
+		spots[stage] = sink.hands.position.z
+		expect_equal(sink._nails[0].visible, stage < 7, "no nails on a glove")
+	expect(spots[1] < spots[2] - 0.05, "out of the water for the scrubbing")
+	expect_near(spots[1], spots[3], 0.001)
+	for side: String in ["L", "R"]:
+		var arm := sink._hand[side] as Node3D
+		for down: float in [0.05, 0.1, 0.15, 0.2]:
+			var at := sink.hands.transform * (arm.transform * Vector3(0, -down, 0))
+			if at.z > 0.02 and at.z < 0.065:
+				expect(at.y > 1.11, "the arm clears the edge of the basin (%.2f)" % at.y)

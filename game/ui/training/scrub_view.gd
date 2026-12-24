@@ -38,11 +38,11 @@ func _build() -> void:
 		var button := small_button(entry[1])
 		button.name = str(entry[0]).capitalize()
 		button.clip_contents = true
-		var fill := ColorRect.new()
+		var fill := Panel.new()
 		fill.name = "Fill"
 		UiKit.fill(fill)
 		fill.anchor_right = 0.0
-		fill.color = Color(UiKit.MINT, 0.32)
+		fill.add_theme_stylebox_override("panel", _filling(button, 0.3))
 		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		fill.show_behind_parent = false
 		button.add_child(fill)
@@ -61,6 +61,16 @@ func _build() -> void:
 		button.pressed.connect(press.bind(entry[0]))
 		traps.add_child(button)
 		_buttons[entry[0]] = button
+
+
+## What fills a button while it is held: as round at the corners as it is.
+static func _filling(button: Button, strong: float) -> StyleBoxFlat:
+	var made := StyleBoxFlat.new()
+	made.bg_color = Color(UiKit.MINT, strong)
+	var edge := button.get_theme_stylebox("normal") as StyleBoxFlat
+	if edge != null:
+		made.set_corner_radius_all(edge.corner_radius_top_left)
+	return made
 
 
 func _scrub() -> ScrubTask:
@@ -95,10 +105,11 @@ func _tick(delta: float) -> void:
 		sink.scrubbing = holding
 	for entry: Array in AREA_BUTTONS:
 		var area: String = entry[0]
-		var fill: ColorRect = _fills[area]
+		var fill: Panel = _fills[area]
 		var amount := clampf(float(scrub.scrubbed.get(area, 0.0)) / ScrubTask.SCRUB_TIME, 0.0, 1.0)
 		fill.anchor_right = amount
-		fill.color = Color(UiKit.MINT, 0.5 if amount >= 1.0 else 0.3)
+		fill.visible = amount > 0.0
+		(fill.get_theme_stylebox("panel") as StyleBoxFlat).bg_color = Color(UiKit.MINT, 0.5 if amount >= 1.0 else 0.3)
 
 
 func _hide_controls() -> void:

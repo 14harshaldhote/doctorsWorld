@@ -82,7 +82,8 @@ func _ready() -> void:
 	column.add_child(title)
 	var tagline := UiKit.label("From your first day as an intern to Chief of Medicine.", 16, Color("#DCEDEA"))
 	tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	tagline.custom_minimum_size = Vector2(UiKit.px(320), 0)
+	# As wide as the buttons: any wider and it runs into the hospital.
+	tagline.custom_minimum_size = Vector2(UiKit.px(270), 0)
 	tagline.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(tagline)
 

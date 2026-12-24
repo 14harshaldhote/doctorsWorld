@@ -2215,6 +2215,14 @@ What the camera scenes had left of a sticker:
   and blankets with their edges taken off, curtains in folds. `WardBed` builds
   the bed, the cupboard and the panel over it for every ward
   (`furniture()`, `cupboard()`, `bedhead()`).
+- **X-rays**: the child's two films are worked out by `tools/make_xrays.py`
+  (every part of the body adds its thickness; the film is made from the sum)
+  into `assets/xray`; `XrayFilm` puts the battery or the coin on them. Over the
+  hip (`XrayScreen`, `xray_screen.gdshader`) the bones are drawn live from where
+  this patient's are, and the view goes from front to side while the break has
+  to be judged, so the picture and the words say the same.
+- **Washing** (`ScrubSink`): a real basin, hands with joints and nails, foam that
+  stays on them, a towel round them.
 - **Plants** (`PotPlant`) in three kinds, and the **sky behind a day's card**
   (`CardSky`), at the hour the card names. Cards that only quote somebody stay
   black.
