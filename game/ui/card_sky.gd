@@ -115,7 +115,8 @@ func _roofs(least: float, more: float, colour: Color, lit: float, row: int) -> v
 ## Riverside, at the left edge, where no words are: the same building as on
 ## the title screen, three floors, the stair tower, the porch and the tanks.
 func _hospital(colour: Color, behind: Color) -> void:
-	var one := minf(UiKit.px(27), size.y * 0.075)
+	# Low enough to stay under the last line of the fullest card, a promotion.
+	var one := minf(UiKit.px(21), size.y * 0.054)
 	var ground := size.y - UiKit.px(8)
 	var left := UiKit.px(22)
 	var wide := one * 6.1
