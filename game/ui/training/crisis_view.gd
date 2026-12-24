@@ -358,3 +358,7 @@ func _hide_controls() -> void:
 
 func _side_card() -> Control:
 	return _card
+
+
+func _urgent() -> bool:
+	return true

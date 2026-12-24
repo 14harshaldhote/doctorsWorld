@@ -279,6 +279,8 @@ var _streak := 0
 var _streak_at := -9999
 ## The patient's answer being read aloud (Speech's line number), or 0.
 var _answer_line := 0
+## Who gave the last answer: the first one of each patient is always heard.
+var _answered_by: ShiftPatient
 ## Deaths today waiting for the family scene: [{patient, text}].
 var _deaths: Array[Dictionary] = []
 ## The family after a death, while it's open.
@@ -4721,6 +4723,11 @@ func _speak_answer(text: String) -> void:
 	var rig: AvatarRig = casualty.rig_of(seeing) if seeing.speaker == "self" else null
 	if bedside != null:
 		rig = bedside.mouth()
+	var first := _answered_by != seeing
+	_answered_by = seeing
+	if not Aloud.answer(text, first):
+		Speech.written(text, seeing.voice)
+		return
 	_answer_line = Speech.say(text, seeing.voice, Callable(), func(_end: int) -> void:
 		if rig != null and is_instance_valid(rig):
 			rig.say_syllable())

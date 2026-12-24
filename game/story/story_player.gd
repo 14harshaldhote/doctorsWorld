@@ -37,6 +37,10 @@ var _wait := 0.0
 var _until := Callable()
 var _speaker: AvatarRig
 var _just_chose := false
+## Who has already had a word in this talk (Aloud).
+var _met := {}
+## True until somebody has answered the reply just picked.
+var _awaited := false
 var _last_change := 0
 var _walks := {}
 var _turns := {}
@@ -75,6 +79,8 @@ func play(steps: Array) -> void:
 	_playing = true
 	_busy = false
 	_just_chose = false
+	_met = {}
+	_awaited = false
 	_run_who = ""
 	_run_count = 0
 	_run_offered = false
@@ -122,6 +128,7 @@ func choose(index: int) -> void:
 		effect = standing if effect.is_empty() else "%s  %s" % [effect, standing]
 	ui.show_result(str(result.get("said", "")), effect, str(result.get("detail", "")))
 	_just_chose = true
+	_awaited = true
 	# The player's reply is shown, never said aloud: on to the answer.
 	_next()
 
@@ -252,7 +259,11 @@ func _show_line(event: Dictionary) -> void:
 	_speaker = rig
 	if stage.has_method("on_line"):
 		stage.on_line(speaker_id, listener_id)
-	var info := {"voice": speaker_id}
+	var info := {"voice": speaker_id,
+		"aloud": Aloud.talk(str(event["text"]), not _met.has(speaker_id), _awaited, bool(event.get("aloud", false)))}
+	if speaker_id != Speech.PLAYER:
+		_met[speaker_id] = true
+		_awaited = false
 	if ui.mode == ConversationUi.Mode.TALK:
 		info["card"] = card_for(_about(), _last_change if _just_chose else 0)
 	if not _just_chose:

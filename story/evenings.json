@@ -73,7 +73,7 @@
 	],
 	"ch_khan_1": [
 		{"say": "khan", "text": "A man asked me to count backwards from ten in Urdu this morning before I put him to sleep. I did. He was out by seven.", "mood": "calm"},
-		{"say": "khan", "text": "Then he woke up and asked if I was single. Anaesthesia does strange things. Mostly to men.", "mood": "happy"},
+		{"say": "khan", "text": "Then he woke up and asked if I was single. Anaesthesia does strange things. Mostly to men.", "aloud": true, "mood": "happy"},
 		{"choose": [
 			{"tone": "Laugh", "text": "What did you tell him?", "trust": {"khan": 2}, "then": [
 				{"say": "khan", "text": "That I'm in a relationship with my monitor. It beeps when it's upset. Very honest.", "mood": "happy"}
@@ -220,7 +220,7 @@
 	],
 	"vc_loss": [
 		{"say": "mum", "text": "You're quiet. You're never quiet on the phone. You were quiet when you were six and broke the mixie.", "mood": "worried"},
-		{"say": "mum", "text": "Somebody didn't make it today, na. You don't have to tell me. I can hear it.", "mood": "calm"},
+		{"say": "mum", "text": "Somebody didn't make it today, na. You don't have to tell me. I can hear it.", "aloud": true, "mood": "calm"},
 		{"choose": [
 			{"tone": "Tell her", "text": "We lost a patient today.", "then": [
 				{"say": "mum", "text": "Then you'll eat something, you'll sleep, and tomorrow you'll go back. Sad, and then back. That's the job, na?", "mood": "calm"}
@@ -229,7 +229,7 @@
 				{"say": "mum", "text": "Tired. Okay. Tired people eat too. I'll stay on the line till you eat something. I've waited longer for less.", "mood": "calm"}
 			]}
 		]},
-		{"say": "mum", "text": "Your father wants to say something. He won't. But he wants to. That counts.", "mood": "happy"}
+		{"say": "mum", "text": "Your father wants to say something. He won't. But he wants to. That counts.", "aloud": true, "mood": "happy"}
 	],
 	"vc_promoted": [
 		{"say": "dad", "text": "Promoted! I've told Gupta uncle, the milkman, and two people at the bank who didn't ask.", "mood": "happy"},
@@ -370,7 +370,7 @@
 		},
 		{
 			"say": "tom",
-			"text": "It was me. It was a very polite notice. I've framed it.",
+			"text": "It was me. It was a very polite notice. I've framed it.", "aloud": true,
 			"mood": "happy",
 			"gesture": "shrug"
 		},
@@ -473,7 +473,7 @@
 				{"say": "varun", "text": "Harsh. Fair, but harsh. The flowers stay, though. They were expensive.", "mood": "tired"}
 			]}
 		]},
-		{"say": "rao", "text": "{called}. Look after Ward 4. And look after Meera. She won't let you, so do it quietly.", "mood": "calm"}
+		{"say": "rao", "text": "{called}. Look after Ward 4. And look after Meera. She won't let you, so do it quietly.", "aloud": true, "mood": "calm"}
 	],
 	"pt_carrom_night": [
 		{"do": "shot", "name": "talk"},

@@ -31,11 +31,14 @@ extends RefCounted
 ## career is skipped (PlayerProfile.said), unless the step has "again": true
 ## (an instruction a task needs every time it comes round).
 ##
+## Most long lines are only written, not said (Aloud). "aloud": true on a
+## line keeps its voice: the ones that make somebody laugh or swallow.
+##
 ## Text can use {name}, {first}, {last}, {called} (how people address the
 ## player, "Dr. Verma") and {title} ("Dr. Asha Verma").
 
 const MOODS := ["calm", "happy", "worried", "focused", "tired", "angry", "shocked"]
-const LINE_KEYS := ["say", "text", "mood", "gesture", "head", "to", "again"]
+const LINE_KEYS := ["say", "text", "mood", "gesture", "head", "to", "again", "aloud"]
 const OPTION_KEYS := ["tone", "text", "skill", "trust", "flag", "xp", "effect", "detail", "then", "gesture", "mood", "if",
 	"again", "standing", "unflag", "minutes"]
 const SILENT_KEYS := ["trust", "flag", "unflag", "xp", "minutes", "standing"]
@@ -304,6 +307,7 @@ func _line_event(step: Dictionary) -> Dictionary:
 		"gesture": str(step.get("gesture", "")),
 		"head": str(step.get("head", "")),
 		"to": str(step.get("to", "")),
+		"aloud": bool(step.get("aloud", false)),
 	}
 
 

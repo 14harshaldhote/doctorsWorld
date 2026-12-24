@@ -123,10 +123,10 @@ func _ready() -> void:
 	# to scroll (with small text) to find it.
 	right.add_child(_section("Reading"))
 	right.add_child(_choice_row("text_size", "Text size", GameSettings.TEXT_SIZE_NAMES, settings.text_size))
-	# Reading aloud and its speed share one row: Off, or how fast.
-	right.add_child(_choice_row("read_aloud", "Read lines aloud", ["Off"] + Speech.SPEED_NAMES,
-		settings.speech_speed + 1 if settings.read_aloud else 0,
-		"Everyone you meet says their lines out loud. Your own doctor's words are only shown."))
+	right.add_child(_choice_row("read_aloud", "Spoken lines", ["Off", "Highlights", "Everything"],
+		0 if not settings.read_aloud else (1 if settings.highlights else 2),
+		"Highlights: greetings, answers, jokes, emergencies and the big scenes. The rest is quick to read."))
+	right.add_child(_choice_row("speech_speed", "Talking speed", Speech.SPEED_NAMES, settings.speech_speed))
 	right.add_child(_choice_row("quick_talk", "Quick talk", ["Off", "On"], 1 if settings.quick_talk else 0,
 		"One tap goes straight to the next line, even mid-sentence."))
 	right.add_child(_section("Comfort"))
@@ -222,8 +222,9 @@ func _on_choice(key: String, index: int) -> void:
 			settings.graphics = GameSettings.GRAPHICS[index]
 		"read_aloud":
 			settings.read_aloud = index > 0
-			if index > 0:
-				settings.speech_speed = index - 1
+			settings.highlights = index < 2
+		"speech_speed":
+			settings.speech_speed = index
 		"reminders":
 			if settings == GameSettings.current:
 				Reminders.set_enabled(settings, index == 1)
@@ -235,10 +236,11 @@ func _on_choice(key: String, index: int) -> void:
 		# Let the player hear the change.
 		match key:
 			"read_aloud":
+				if not settings.read_aloud:
+					Speech.stop()
+			"speech_speed":
 				if settings.read_aloud:
 					Speech.say("This is how fast people will talk.", "iyer")
-				else:
-					Speech.stop()
 	if key == "graphics" and is_inside_tree():
 		settings.apply_display(get_window())
 	if key == "text_size" and is_inside_tree() and settings == GameSettings.current:

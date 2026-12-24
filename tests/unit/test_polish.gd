@@ -138,7 +138,10 @@ func test_settings_from_the_title_screen_apply_at_once_and_save() -> void:
 
 func test_quick_talk_moves_on_in_one_tap_but_never_past_the_replies() -> void:
 	var settings := _fresh_settings()
-	expect(not settings.quick_talk, "quick talk starts off")
+	expect(settings.quick_talk, "quick talk is on from the start")
+	expect(GameSettings.from_dict({"quick_talk": false}).quick_talk, "for settings from before 1.45 too")
+	expect(not GameSettings.from_dict({"quick_talk": false, "highlights": true}).quick_talk, "but a no since then is a no")
+	settings.quick_talk = false
 	var talk := add_node(ConversationUi.new()) as ConversationUi
 	var moved := [0]
 	talk.advanced.connect(func() -> void: moved[0] += 1)

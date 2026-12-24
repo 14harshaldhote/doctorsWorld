@@ -416,14 +416,14 @@
 		},
 		{
 			"say": "sethi",
-			"text": "At two in the morning? He had a kidney stone at two in the morning.",
+			"text": "At two in the morning? He had a kidney stone at two in the morning.", "aloud": true,
 			"mood": "tired",
 			"gesture": "open_hands",
 			"to": "iyer"
 		},
 		{
 			"say": "iyer",
-			"text": "{called}. Bed three. Look at him yourself, na. Always look.",
+			"text": "{called}. Bed three. Look at him yourself, na. Always look.", "aloud": true,
 			"mood": "focused",
 			"gesture": "point",
 			"to": "you"
@@ -1794,7 +1794,7 @@
 						},
 						{
 							"say": "mehra",
-							"text": "My husband was a bricklayer too. Before Suresh got rich. Did you know that? No. Why would you.",
+							"text": "My husband was a bricklayer too. Before Suresh got rich. Did you know that? No. Why would you.", "aloud": true,
 							"mood": "calm",
 							"gesture": "open_hands"
 						},

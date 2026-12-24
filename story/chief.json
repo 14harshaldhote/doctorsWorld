@@ -299,7 +299,7 @@
 		},
 		{
 			"say": "banerjee",
-			"text": "I dropped my husband's old glass bowl making payesh. Fifty-one years that bowl lasted. One bad evening.",
+			"text": "I dropped my husband's old glass bowl making payesh. Fifty-one years that bowl lasted. One bad evening.", "aloud": true,
 			"mood": "tired",
 			"gesture": "shrug"
 		},
@@ -1137,7 +1137,7 @@
 		},
 		{
 			"say": "malhotra",
-			"text": "I've spent twelve years telling doctors who gets which bed. I know exactly what I'm asking. I'm asking anyway. He's my son.",
+			"text": "I've spent twelve years telling doctors who gets which bed. I know exactly what I'm asking. I'm asking anyway. He's my son.", "aloud": true,
 			"mood": "tired",
 			"gesture": "chest",
 			"to": "you"
@@ -1266,7 +1266,7 @@
 		},
 		{
 			"say": "dev",
-			"text": "He won't. He'll put it on silent. Which is somehow worse.",
+			"text": "He won't. He'll put it on silent. Which is somehow worse.", "aloud": true,
 			"mood": "tired",
 			"gesture": "wag"
 		}
