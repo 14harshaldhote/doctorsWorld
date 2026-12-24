@@ -1,0 +1,50 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ok   test_about (8 tests)
+ok   test_avatar_rig (16 tests)
+ok   test_callouts (3 tests)
+ok   test_casualty (21 tests)
+ok   test_code_blue (13 tests)
+ok   test_cpr (9 tests)
+ok   test_crowd (10 tests)
+ok   test_daily_reward (8 tests)
+ok   test_doctor_fall (10 tests)
+ok   test_door_crowd (10 tests)
+ok   test_echoes (6 tests)
+ok   test_exam (11 tests)
+ok   test_feelings (27 tests)
+    head of department months: 19330 XP, level 18, Chief of Medicine
+    junior year: 4750 XP, level 7, Senior Resident
+    senior year: 8030 XP, level 10, Surgeon
+    surgeon months: 13290 XP, level 14, Head of Department
+    career: 2203 XP, level 4, Junior Resident, day 9 07:00
+ok   test_game_flow (26 tests)
+ok   test_hands (9 tests)
+ok   test_honest_results (5 tests)
+ok   test_junior (19 tests)
+ok   test_lobby (15 tests)
+ok   test_monsoon (8 tests)
+ok   test_no_repeat (9 tests)
+ok   test_own_desk (16 tests)
+ok   test_phone (29 tests)
+ok   test_popups (6 tests)
+ok   test_real_room (28 tests)
+ok   test_reminders (13 tests)
+ok   test_room_lid (3 tests)
+ok   test_save_seal (12 tests)
+ok   test_senior (25 tests)
+ok   test_skills_lab (15 tests)
+ok   test_spills (5 tests)
+ok   test_story (16 tests)
+ok   test_table (24 tests)
+ok   test_theatre (8 tests)
+ok   test_touch_scroll (7 tests)
+ok   test_trolley (18 tests)
+
+All 468 tests passed in 313.95 s.
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
