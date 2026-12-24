@@ -27,6 +27,125 @@
   "tried": [],
   "heard": []
  },
+ "arti\tEight dates, they'd been waiting for one report. It came on Friday. They read out your eleven boxes. The ticks and the crosses. His lawyer asked why I'd said no to two of them. The judge said, because she could.": {
+  "where": "thread_talks/man/kit_court/then",
+  "who": "arti",
+  "lines": [
+   "Eight dates, they'd been waiting for one report. It came on Friday. They read out your eleven boxes. The ticks and the crosses. His lawyer asked why I'd said no to two of them. The judge said, because she could.",
+   "Guilty. It took nine minutes. I'd packed food for the whole day."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "77af139791379946",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "8 dates they've been waiting for one report, it came on Friday, they read out your 11 boxes, the ticks and the crosses, his lawyer asked why I'd said no to two of them, the judge said because she could",
+   "Guilty. It took 9 minutes. I packed food for the whole day."
+  ]
+ },
+ "baban\tServiced every month, the paper says. One man came, once. He rode up. He rode down. He said, very nice lift. He ate a banana.": {
+  "where": "thread_talks/man/lift_ride",
+  "who": "baban",
+  "lines": [
+   "Serviced every month, the paper says. One man came, once. He rode up. He rode down. He said, very nice lift. He ate a banana.",
+   "After that only the stamp came."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "eee4e496cb20b1cb",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Serviced every month, the paper says, one man came once. He rode up, he rode down, he said, very nice lift. He ate a banana.",
+   "After that, only the stamp came."
+  ]
+ },
+ "ballal\t...Five years. You did look at the wall.": {
+  "where": "thread_talks/man/sun_after/else/choose0.then",
+  "who": "ballal",
+  "lines": [
+   "...Five years. You did look at the wall.",
+   "I tell her everything. She never says stop. When she was alive, she always said stop."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "8bb07d7c5ac1ccc6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Five years. You did look at the wall.",
+   "I tell her everything. She never says stop. When she was alive, she always said stop."
+  ]
+ },
+ "ballal\tDoctor! Sit, sit. I was only doing Friday's papers. Fridays are peaceful. Nobody asks for anything.": {
+  "where": "thread_talks/man/bat_office",
+  "who": "ballal",
+  "lines": [
+   "Doctor! Sit, sit. I was only doing Friday's papers. Fridays are peaceful. Nobody asks for anything.",
+   "Ah. The batch. Terrible. I wrote to the company myself. They've closed. One day there, one day a tailor's shop."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "5173ac93f87e99a3",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, sit, sit. I was only doing Friday's papers. Fridays are peaceful. Nobody asks for anything.",
+   "Ah, the batch. Terrible. I wrote to the company myself. They've closed. One day there, one day a tailor shop."
+  ]
+ },
+ "ballal\tDoctor, come, come. Vasant Ballal, purchase. I buy everything here that isn't a person. Have a mango.": {
+  "where": "thread_talks/man/th4_ribbon",
+  "who": "ballal",
+  "lines": [
+   "Doctor, come, come. Vasant Ballal, purchase. I buy everything here that isn't a person. Have a mango.",
+   "Out of season! A friend in cold storage. My wife says I'd buy snow in Shimla if someone gave me a receipt."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "0a028666a0525e6b",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Doctor, come, come! Besant balal, purchase. I buy everything here that isn't a person. Have a mango!",
+   "out of season a friend in cold storage my wife says I'd buy snow in Shimla if someone gave me a receipt"
+  ]
+ },
+ "ballal\tI came for the photograph. They've sealed the mangoes. I told them, they won't keep.": {
+  "where": "thread_talks/man/sun_after/then",
+  "who": "ballal",
+  "lines": [
+   "I came for the photograph. They've sealed the mangoes. I told them, they won't keep.",
+   "Eleven weeks, doctor. I did it honestly for eleven weeks, and I buried her. So the next one, I bought in a day. From myself. It came on time! The first ones were good."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "08a0582fe5a45dd6",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I came for the photograph. They've sealed the mangoes. I told them they won't keep.",
+   "Ah, eleven weeks doctor. I did it honestly for eleven weeks and I buried her. So the next one, I bought in a day. From myself. It came on time. The first ones were good."
+  ]
+ },
+ "ballal\tMy Udaya. Twenty-eight years. She was up before the sun every day. Of course she was. Look at the name.": {
+  "where": "thread_talks/man/bat_office/choose0.then",
+  "who": "ballal",
+  "lines": [
+   "My Udaya. Twenty-eight years. She was up before the sun every day. Of course she was. Look at the name.",
+   "She waited eleven weeks in this building for one part. One part! Three signatures, sealed tenders, all honest. It came on a Tuesday. We'd done the thirteenth day on the Sunday."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "8b8486e3ec5d5ebe",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "My Udaya Twenty-eight years. She was up before the sun every day. Of course she was. Look at the name.",
+   "Huh, she waited eleven weeks in this building for one part. One part. Three signatures, sealed tenders, all honest. It came on a Tuesday. We'd done the thirteenth day on the Sunday."
+  ]
+ },
  "banerjee\tBeta! Look at you! A white coat with your name stitched on it. In gold!": {
   "where": "chief/cb_banerjee_arrive",
   "who": "banerjee",
@@ -106,6 +225,57 @@
   "tried": [],
   "heard": []
  },
+ "darzi\tEvery year an order comes under my door. One blouse, sunrise orange. The money's folded inside. Always the same week in October.": {
+  "where": "thread_talks/man/sun_tailor",
+  "who": "darzi",
+  "lines": [
+   "Every year an order comes under my door. One blouse, sunrise orange. The money's folded inside. Always the same week in October.",
+   "Nobody comes for a fitting. Nobody comes to collect it. There are five of them now. I've started wishing them good morning."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "84ba517c49908153",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Every year, an order comes under my door. One blouse, sunrise orange, the money's folded inside, always the same week in October.",
+   "Nobody comes for a fitting. Nobody comes to collect it. There are five of them now. I've started wishing them good morning."
+  ]
+ },
+ "darzi\tYusuf. Ladies' tailor. Station Road, first floor. Somebody from this hospital keeps writing me angry letters about medicines.": {
+  "where": "thread_talks/man/sun_tailor",
+  "who": "darzi",
+  "lines": [
+   "Yusuf. Ladies' tailor. Station Road, first floor. Somebody from this hospital keeps writing me angry letters about medicines.",
+   "Sunrise Medical, they're addressed to. There was a board, with a sun on it. A room, a chair, and a telephone with no wire. When the rent stopped, I took the room."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "08cac32654ad98fe",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Yusuf, ladies tailor, station road, first floor. Somebody from this hospital keeps writing me angry letters about medicines.",
+   "Sunrise Medical, they're addressed to. There was a board with a sun on it, a room, a chair, and a telephone with no wire. When the rent stopped, I took the room."
+  ]
+ },
+ "dattaram\tAh. Somebody came. I was about to have to decide something by myself.": {
+  "where": "thread_talks/man/bed_roof",
+  "who": "dattaram",
+  "lines": [
+   "Ah. Somebody came. I was about to have to decide something by myself.",
+   "Forty years I dug wells, doctor. I can hear water through a wall. Your tap only coughed at me."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "022a02c8b1c94d0c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Ah, somebody came, I was about to have to decide something by myself.",
+   "Forty years I dug wells doctor, I can hear water through a wall, your tap only coughed at me."
+  ]
+ },
  "dev\tI got into the entrance coaching. The hard one. Dad drove me there and didn't say a word the whole way. Then he bought me a stethoscope.": {
   "where": "echoes/arcs/dev/stages/lines",
   "who": "dev",
@@ -179,6 +349,61 @@
   "heard": [
    "Rarely and very rarely. You chose those words carefully.",
    "Good. I tell my students words are measurements."
+  ]
+ },
+ "ganu\tDrawer four. Came with the ambulance at seven. Footpath, no name, no shoes. Somebody looked at him from the step and said 'finished'.": {
+  "where": "thread_talks/man/drw_sign",
+  "who": "ganu",
+  "lines": [
+   "Drawer four. Came with the ambulance at seven. Footpath, no name, no shoes. Somebody looked at him from the step and said 'finished'.",
+   "One signature, and he's official. This line here says 'examined by'. Nobody reads that line. But it has to be full.",
+   "The drawers do that. Cold metal. Thirty-one years, they do that."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "5742eba08916a5fd",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Draw four. Came with the ambulance at seven. Footpath no name, no shoes. Somebody looked at him from the step and said, finished.",
+   "One signature and he's official. This line here says examined by. Nobody reads that line, but it has to be full.",
+   "The drawers do that cold metal. Thirty-one years they do that."
+  ]
+ },
+ "ganu\tI washed his feet, doctor. I said a small prayer. He must have been very polite about it.": {
+  "where": "thread_talks/man/drw_sign",
+  "who": "ganu",
+  "lines": [
+   "I washed his feet, doctor. I said a small prayer. He must have been very polite about it.",
+   "There's a library card in his pocket. 'R. Pendse. All books returned.' ...I'll write that on the blanket.",
+   "Thirty-one years I've said goodnight to them. First time one of them answered."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "086f4ee04fbe0949",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I washed his feet, doctor. I said a small prayer. He must have been very polite about it.",
+   "There's a library card in his pocket—R. Pensé. All books returned. I'll write that on the blanket.",
+   "Huh. Thirty-one years I've said good night to them. First time one of them answered."
+  ]
+ },
+ "ganu\tThere. Official. Goodnight, doctor.": {
+  "where": "thread_talks/man/drw_sign/choose2.then",
+  "who": "ganu",
+  "lines": [
+   "There. Official. Goodnight, doctor.",
+   "Doctor. Cold metal doesn't count."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "38c58cbb21e01801",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "There, official good night doctor.",
+   "Dr. Cold Metal doesn't count."
   ]
  },
  "grace\tAn IV line. You'll do about a hundred of these before you ever do an operation.": {
@@ -2886,6 +3111,40 @@
    "Friday then, may the best manager win!"
   ]
  },
+ "kaveri\tThe sister said I could study here. At home everybody's being so nice to me that I can't concentrate.": {
+  "where": "thread_talks/man/c10_book",
+  "who": "kaveri",
+  "lines": [
+   "The sister said I could study here. At home everybody's being so nice to me that I can't concentrate.",
+   "Ask me something. Not about that. From chapter six."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "a2d86384a4a9d583",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Ah, the sister said I could study here. At home, everybody's being so nice to me that I can't concentrate.",
+   "Ask me something, not about that. From Chapter 6"
+  ]
+ },
+ "kaveri\tThe tuition class has shut. There's a lock on it, and a notice. The officer put up the notice. She spelled everything right.": {
+  "where": "thread_talks/man/c10_monday",
+  "who": "kaveri",
+  "lines": [
+   "The tuition class has shut. There's a lock on it, and a notice. The officer put up the notice. She spelled everything right.",
+   "I'm not doing Commerce, by the way. I'm going to be a doctor. Don't laugh."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "ef90bdfc91990a8e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The tuition class has shut. There's a lock on it and a notice. The officer put up the notice. She spelled everything right.",
+   "I'm not doing commerce by the way I'm going to be a doctor don't laugh"
+  ]
+ },
  "khan\tA man asked me to count backwards from ten in Urdu this morning before I put him to sleep. I did. He was out by seven.": {
   "where": "evenings/ch_khan_1",
   "who": "khan",
@@ -2920,6 +3179,25 @@
    "Here, a card. The knicker is on the twentieth, the reception's after. You're invited. Bring an appetite and a gift that isn't a pressure cooker."
   ]
  },
+ "khan\tI put my own cylinder on. Then I put the meter on the wall, for company. It nearly cried.": {
+  "where": "thread_talks/man/th4_first/then",
+  "who": "khan",
+  "lines": [
+   "I put my own cylinder on. Then I put the meter on the wall, for company. It nearly cried.",
+   "The dial said a hundred percent. The dial's a very confident liar. He's asleep on my cylinder, he's pink, and he snores.",
+   "I've told his wife there was a small delay with the wall."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "a2aca40e3433e1aa",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I put my own cylinder on. Then I put the meter on the wall for company. It nearly cried.",
+   "The dial said a hundred percent, the dial's a very confident liar, he's asleep on my cylinder, he's pink, and he snores.",
+   "I've told his wife there was a small delay with the wall."
+  ]
+ },
  "khan\tMy daughter asked what anaesthesia feels like. I said it's the best sleep you'll ever have, without the dreams.": {
   "where": "quiet/scenes/lines",
   "who": "khan",
@@ -2935,6 +3213,23 @@
   "heard": [
    "My daughter asked what anesthesia feels like. I said it's the best sleep you'll ever have without the dreams.",
    "She said that sounds like her max lectures. I've decided to take that as a compliment."
+  ]
+ },
+ "khan\tOutlet one says oxygen. The meter says thirty-three percent, and the rest is a party. They'd have gone to sleep, and we'd have helped them stay there.": {
+  "where": "thread_talks/man/th4_first/then",
+  "who": "khan",
+  "lines": [
+   "Outlet one says oxygen. The meter says thirty-three percent, and the rest is a party. They'd have gone to sleep, and we'd have helped them stay there.",
+   "The first case was a hernia. Thirty-four years old. Two children. He's out in the corridor, complaining that we're running late."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "3be7584b85e66554",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Outlet one says oxygen, the meter says 33%, and the rest is a party. They'd have gone to sleep, and we'd have helped them stay there.",
+   "The first case was a hernia, thirty-four years old, two children, he's out in the corridor complaining that we're running late."
   ]
  },
  "khan\tThe lady in bed one asked what I do all day. I said I keep people asleep, then wake them up again.": {
@@ -3598,6 +3893,59 @@
    "Bed two, the gallstones lady. Tablets, home, back in six weeks for the operation. Everybody wins."
   ]
  },
+ "mani\tCleaned! I've been here since before the lifts, doctor. I've never once seen a man with a brush go up those stairs.": {
+  "where": "thread_talks/man/bed_cert",
+  "who": "mani",
+  "lines": [
+   "Cleaned! I've been here since before the lifts, doctor. I've never once seen a man with a brush go up those stairs.",
+   "Money went up. That, I believe."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "dee5e4bdee29101a",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Cleaned, I've been here since before the lifts, Doctor. I've never once seen a man with a brush go up those stairs.",
+   "Money went up. That, I believe."
+  ]
+ },
+ "mani\tListen. When they say it's fixed, look for the wet floor. No wet floor, no plumber.": {
+  "where": "thread_talks/man/bed_cert",
+  "who": "mani",
+  "lines": [
+   "Listen. When they say it's fixed, look for the wet floor. No wet floor, no plumber.",
+   "From tomorrow I bring my own water. In cans. Don't tell anyone. They'll make a form for it."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "14ca6f80e3b06279",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Listen, when they say it's fixed, look for the wet floor. No wet floor, no plumber.",
+   "From tomorrow I bring my own water. In cans, don't tell anyone, they'll make a form for it."
+  ]
+ },
+ "mani\tRead it out, doctor. Slowly. I want to see if it changes.": {
+  "where": "thread_talks/man/w7_letter",
+  "who": "mani",
+  "lines": [
+   "Read it out, doctor. Slowly. I want to see if it changes.",
+   "Successful! I didn't even know I was nervous.",
+   "Four days admitted, it says. Ward 7, bed 2. Twenty-two years I've carried tea to every bed in this building. There's no Ward 7."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "f7b12bb980b932b5",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Read it out, Doctor. Slowly. I want to see if it changes.",
+   "Heh, successful. I didn't even know I was nervous.",
+   "Four days admitted, it says. Ward Seven Bed Two. Twenty-two years I've carried tea to every bed in this building. There's no Ward Seven."
+  ]
+ },
  "mani\tRiverside canteen! Dal of the day!": {
   "where": "songs/songs/dal/lines",
   "who": "mani",
@@ -3659,6 +4007,59 @@
      "extra words: heard 'YELLOW DOW, YELLOW DOW, A LITTLE BIT OF SALT'"
     ]
    }
+  ]
+ },
+ "meher\t...You asked. Give me a second. I had a whole argument ready, and now I don't know where to put it.": {
+  "where": "thread_talks/man/meher_bed/choose0.then",
+  "who": "meher",
+  "lines": [
+   "...You asked. Give me a second. I had a whole argument ready, and now I don't know where to put it.",
+   "The women's bay, please. The bed by the wall."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "da029538bef2d62b",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "You asked, give me a second, I had a whole argument ready and now I don't know where to put it.",
+   "The women's bay please, the bed by the wall."
+  ]
+ },
+ "meher\tI know. I was carried past all of them. I counted.": {
+  "where": "thread_talks/man/w7_meher",
+  "who": "meher",
+  "lines": [
+   "I know. I was carried past all of them. I counted.",
+   "Forty-one people were operated on in Ward 7 last quarter. Never an infection. Never a complaint. Blood pressure, one-twenty by eighty. All forty-one. It's the healthiest ward in India.",
+   "Nineteen of the hysterectomies are men."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "ecadd42b4b19cf26",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I know, I was carried past all of them, I counted.",
+   "41 people were operated on in ward 7 last quarter. Never an infection. Never a complaint. Blood pressure? 120 by 80. All 41. It's the healthiest ward in India.",
+   "19 of the hysterectomies Amen."
+  ]
+ },
+ "meher\tThe computer and I know each other. I test computers. That one hasn't been updated since I was.": {
+  "where": "thread_talks/man/meher_bed",
+  "who": "meher",
+  "lines": [
+   "The computer and I know each other. I test computers. That one hasn't been updated since I was.",
+   "I'm not here to make a speech. I've got a fever. Put me where I can sleep without somebody's uncle turning round to look."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "670758adfea7ca4e",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "The computer and I know each other. I test computers. That one hasn't been updated since I was...",
+   "I'm not here to make a speech. I've got a fever. Put me where I can sleep without somebody's uncle turning round to look."
   ]
  },
  "mehra\tDying. Right in front of me, and I was complaining about my lunch.": {
@@ -3802,6 +4203,54 @@
    }
   ]
  },
+ "pendse\tYou see? I was bound to be right eventually.": {
+  "where": "thread_talks/man/drw_real/then",
+  "who": "pendse",
+  "lines": [
+   "You see? I was bound to be right eventually.",
+   "Write it properly on the chart, doctor. 'Infarction' has one f. They never believe me."
+  ],
+  "style": "tired",
+  "take": 1,
+  "digest": "3582ec9a559459b2",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "couldn't tell where the lines meet"
+    ]
+   }
+  ],
+  "heard": [
+   "You see, I was bound to be right eventually.",
+   "Write it properly on the chart, Doctor. Infarction has one F. They never believe me."
+  ]
+ },
+ "pendse\tYou're the one with the warm fingers. I've been told. I was out at the time.": {
+  "where": "thread_talks/man/drw_bed",
+  "who": "pendse",
+  "lines": [
+   "You're the one with the warm fingers. I've been told. I was out at the time.",
+   "Raghav Pendse. Thirty-four years a proofreader. I've read my own death certificate, doctor. Two spelling mistakes."
+  ],
+  "style": "dry",
+  "take": 1,
+  "digest": "970e9b40f777a6e6",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "couldn't tell where the lines meet"
+    ]
+   }
+  ],
+  "heard": [
+   "You're the one with the warm fingers, I've been told. I was out at the time.",
+   "Rakav Pensei, 34 years a proofreader. I've read my own death certificate, Doctor. Two spelling mistakes."
+  ]
+ },
  "priya\tA bus lost its brakes at the toll plaza. It went through the queue of motorbikes like skittles.": {
   "where": "chief/cb_salim_triage_arrive",
   "who": "priya",
@@ -3852,7 +4301,7 @@
   "tried": [],
   "heard": [
    "Achha so the files are on the floor now like you'll be soon if you don't sleep",
-   "Don't help. Last time you helped, Bed-6's notes ended up in Bed-9's file."
+   "Don't help! Last time you helped, Bed 6's notes ended up in Bed 9's file."
   ]
  },
  "priya\tArre! You okay? Nod if yes. Blink twice if you want me to delete the video.": {
@@ -4270,6 +4719,23 @@
    "Bet5 wants you, I said you'd come, eventually."
   ]
  },
+ "priya\tHe asked me the time. And then he didn't need it.": {
+  "where": "thread_talks/man/drw_real/else",
+  "who": "priya",
+  "lines": [
+   "He asked me the time. And then he didn't need it.",
+   "There's a book in his coat. It's from the library. It's due tomorrow."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "95bc485b26ab829b",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "He asked me the time, and then he didn't need it.",
+   "There's a book in his coat, it's from the library, it's due tomorrow."
+  ]
+ },
  "priya\tI told them you were in the loo. Sorry. It was the first thing I thought of.": {
   "where": "corridor/trust/cover/priya",
   "who": "priya",
@@ -4662,6 +5128,23 @@
    "First question, a surgeon in your department makes a serious mistake and asks you to keep it quiet. What do you do?"
   ]
  },
+ "rajan\tOne little sun, on all of it.": {
+  "where": "thread_talks/man/sun_name",
+  "who": "rajan",
+  "lines": [
+   "One little sun, on all of it.",
+   "Go on, then. I've got four names on this paper, and I'm allowed one suspension before lunch. The auditor comes after that, and by then there'll be no paper left to audit."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "c321f65c36b72d6f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "One little sun on all of it.",
+   "Go on, then. I've got four names on this paper, and I'm allowed one suspension before lunch. The auditor comes after that, and by then there'll be no paper left toward it.\""
+  ]
+ },
  "rajan\tSit down, Doctor. I won't be long. I never am, when it's bad news.": {
   "where": "endings/verdict_door",
   "who": "rajan",
@@ -5037,6 +5520,23 @@
    "You're the night doctor? Pooja said a doctor talked to her, a kind one.",
    "Fourteen orders a day, Doctor. Rain or sun. Last night a car came round the corner and then nothing.",
    "Who is going to pay for all this? I have twelve hundred rupees in the bank."
+  ]
+ },
+ "sarla\tThat's the third today. He carried his wife up. Four floors, on his back, with her X-ray in his teeth.": {
+  "where": "thread_talks/man/lift_stairs",
+  "who": "sarla",
+  "lines": [
+   "That's the third today. He carried his wife up. Four floors, on his back, with her X-ray in his teeth.",
+   "The lift men haven't been paid for five months. So they've stopped. So has the lift. It's a very loyal lift."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "9a3c8ae08333004f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "That's the third to-day. He carried his wife up, four floors on his back with her x-ray in his teeth.",
+   "The lift men haven't been paid for five months. So they've stopped. So has the lift. It's a very loyal lift."
   ]
  },
  "saroja\tHe's still angry. He just has better manners in the morning.": {
@@ -5434,6 +5934,139 @@
    "Full sentence doctor, subject, verb, sorry. Well done."
   ]
  },
+ "soman\tI sleep with the light on. My wife sleeps with a towel on her face. We're managing.": {
+  "where": "thread_talks/man/som_eve",
+  "who": "soman",
+  "lines": [
+   "I sleep with the light on. My wife sleeps with a towel on her face. We're managing.",
+   "There's one thing I didn't say upstairs. Somebody held my hand. From the fifth minute till the end. A thumb, going back and forth, like this."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "785fd6d4c90ea48c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I sleep with the light on. My wife sleeps with a towel on her face. We're managing.",
+   "There's one thing I didn't say upstairs. Somebody held my hand, from the fifth minute till the end, a thumb going back and forth like this."
+  ]
+ },
+ "soman\tSix people signed the register. I asked to see it. I counted seven voices.": {
+  "where": "thread_talks/man/som_day",
+  "who": "soman",
+  "lines": [
+   "Six people signed the register. I asked to see it. I counted seven voices.",
+   "The seventh didn't say much. 'Use two. They'll pay for two.' And then, 'The sun pays on Friday.'"
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "ac00cc90162a4212",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "6 people signed the register. I asked to see it. I counted 7 voices.",
+   "The seventh didn't say much. Use two. They'll pay for two. And then, the sun pays on Friday."
+  ]
+ },
+ "soman\tThank you for coming. I was a station announcer for thirty years. I'm good with voices. I'd like to return a few.": {
+  "where": "thread_talks/man/som_day",
+  "who": "soman",
+  "lines": [
+   "Thank you for coming. I was a station announcer for thirty years. I'm good with voices. I'd like to return a few.",
+   "'Like butter.' That was a man. Then a laugh. Then, 'Hold still, uncle, you're asleep.' I wasn't, you see."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "7a73f666640f433c",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Thank you for coming. I was a station announcer for thirty years. I am good with voices. I'd like to return a few.",
+   "Like butter. That was a man. Then a laugh. Then hold still, uncle. You're asleep. I wasn't, you see."
+  ]
+ },
+ "sonu\tI do railings. Gates, window grilles, once a very nice balcony. I told them I've never done gas. They said, pipe is pipe.": {
+  "where": "thread_talks/man/th4_pipes",
+  "who": "sonu",
+  "lines": [
+   "I do railings. Gates, window grilles, once a very nice balcony. I told them I've never done gas. They said, pipe is pipe.",
+   "There's a bolt behind the big lamp. It was in the way, so I took one pipe round the other. I thought, I'll cross them back tomorrow."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "fe8901cca21625cb",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I do realings. Gates window grills once a very nice balcony. I told them I've never done gas. They said pipe is pipe",
+   "There's a bolt behind the big lamp. It was in the way, so I took one pipe round the other. I thought, I'll cross them back tomorrow."
+  ]
+ },
+ "sonu\tI read about it in the newspaper my lunch came in. My own work. With a photograph.": {
+  "where": "thread_talks/man/th4_pipes",
+  "who": "sonu",
+  "lines": [
+   "I read about it in the newspaper my lunch came in. My own work. With a photograph.",
+   "I can show you the bend. I don't want money. Only don't send me up there by myself."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "de6744ac0e180f1f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I read about it in the newspaper my lunch came in, my own work, with a photograph.",
+   "I can show you the bend, I don't want money, only don't send me out there by myself."
+  ]
+ },
+ "sulabha\tMy father says you climbed the roof for him in the dark. He also says your roof is a disgrace.": {
+  "where": "thread_talks/man/bed_morning/then",
+  "who": "sulabha",
+  "lines": [
+   "My father says you climbed the roof for him in the dark. He also says your roof is a disgrace.",
+   "I work at the municipal office. I read other people's registers, I can't help it. The tap on this ward has been reported nine times this month. Nine ticks. 'Attended.'"
+  ],
+  "style": "dry",
+  "ok": false,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "extra words: heard 'My father says you climbed the roof for him in the dark. He also says your roof for him in the dark. He also says your roof is a disgrace.'"
+    ]
+   },
+   {
+    "take": 1,
+    "why": [
+     "couldn't tell where the lines meet"
+    ]
+   },
+   {
+    "take": 2,
+    "why": [
+     "extra words: heard 'My father says you climbed the roof for him in the dark. He also says your roof for him in the dark. He also says your roof is a disgrace.'"
+    ]
+   },
+   {
+    "take": 3,
+    "why": [
+     "extra words: heard 'My father says you climbed the roof for him in the dark, he also says your roof for him in the dark, he also says your roof is a disgrace.'"
+    ]
+   },
+   {
+    "take": 4,
+    "why": [
+     "extra words: heard 'My father says you climbed the roof for him in the dark. He also says you roof for him in the dark. He also says your roof is a disgrace.'"
+    ]
+   },
+   {
+    "take": 5,
+    "why": [
+     "extra words: heard 'My father says you climbed the roof for him in the dark. He also says your roof for him in the dark. He also says your roof is a disgrace.'"
+    ]
+   }
+  ]
+ },
  "sunita\tA whole day he hid it from me. I'm going to shout at him.": {
   "where": "theatre/after_won/then",
   "who": "sunita",
@@ -5473,6 +6106,146 @@
   "heard": [
    "A whole day, and he said nothing.",
    "Okay, okay, take it out. Where do I sign?"
+  ]
+ },
+ "tara\tDon't say anything clever. Just stand there a minute. You're blocking the wind.": {
+  "where": "thread_talks/man/amb_two",
+  "who": "tara",
+  "lines": [
+   "Don't say anything clever. Just stand there a minute. You're blocking the wind.",
+   "The flyover. He was nineteen. He argued with me about cricket till the second signal. Then I was the only one arguing."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "445bf467f7d01179",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Don't say anything clever, just stand there a minute. You're blocking the wind.",
+   "The flyover. He was 19. He argued with me about cricket till the second signal. Then I was the only one arguing."
+  ]
+ },
+ "tara\tI'm going to ask you something. I want an answer with a yes or a no in it. I don't do maybe. Maybe is what people tell the control room.": {
+  "where": "thread_talks/man/amb_three/then",
+  "who": "tara",
+  "lines": [
+   "I'm going to ask you something. I want an answer with a yes or a no in it. I don't do maybe. Maybe is what people tell the control room.",
+   "Can I kiss you?"
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "22d22a9ad33ec08f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I'm going to ask you something. I want an answer with a yes or a no in it. I don't do maybe. Maybe is what people tell the control room.",
+   "Can I kiss you?"
+  ]
+ },
+ "tara\tIf you're bleeding, it's the other door. If you're hungry, sit.": {
+  "where": "thread_talks/man/amb_one",
+  "who": "tara",
+  "lines": [
+   "If you're bleeding, it's the other door. If you're hungry, sit.",
+   "Tara Rane. Ambulance twelve. I bring them, you keep them. It's the longest relationship I've got.",
+   "You're the one who runs. I've seen you. You keep running beside the trolley even after we've stopped pushing it."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "40997c4383402cf1",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "If you bleeding, it's the other door. If you're hungry, sit.",
+   "Terra Rain. Ambulance 12. I bring them. You keep them. It's the longest relationship I've got.",
+   "You're the one who runs, I've seen you. You keep running beside the trolley even after we've stopped pushing it.\""
+  ]
+ },
+ "tara\tLook at this. Don't take it. Look.": {
+  "where": "thread_talks/man/amb_five",
+  "who": "tara",
+  "lines": [
+   "Look at this. Don't take it. Look.",
+   "Two thousand for every patient who 'happens' to end up at CarePlus instead of here. In the glovebox. Every Friday. The other drivers have been taking it since March.",
+   "And they've stamped the envelope. A little sun, coming up. Like it's a wedding gift."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "c0d904c2bb231bbc",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Look at this, don't take it, look.",
+   "2,000 for every patient who happens to end up a Care Plus instead of here. In the glove box, every Friday. The other drivers have been taking it since March.",
+   "And they've stamped the envelope. A little sun coming up, like it's a wedding gift."
+  ]
+ },
+ "tara\tNo autos. No buses. One ambulance, parked for the night, and two people who smell of Dettol. Somebody should write a song.": {
+  "where": "thread_talks/man/amb_four",
+  "who": "tara",
+  "lines": [
+   "No autos. No buses. One ambulance, parked for the night, and two people who smell of Dettol. Somebody should write a song.",
+   "My place is eleven minutes from here. I've timed it. I time everything. Come, or don't. Both are fine. One of them has better dal."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "039bc7bbc4a780ec",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "No autos, no buses, one ambulance parked for the night and two people who smell of Dettol. Somebody should write a song.",
+   "My place is eleven minutes from here. I've timed it. I time everything. Come or don't. Both are fine. One of them has better dell."
+  ]
+ },
+ "tara\tNo radio. I've given it to Sandeep for two hours. If anyone's dying, they'll have to do it with Sandeep.": {
+  "where": "thread_talks/man/amb_three",
+  "who": "tara",
+  "lines": [
+   "No radio. I've given it to Sandeep for two hours. If anyone's dying, they'll have to do it with Sandeep.",
+   "Nine years, I've known this city by what went wrong where. That corner, a bus. That bridge, a wedding car. From up here it's only lights. I come up to look at only lights."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "668fcca4c37692d0",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "No radio, I've given it to Sandeep for two hours, if anyone's dying they'll have to do it with Sandeep.",
+   "Nine years, I've known the city by what went wrong where. That corner, a bus. That bridge, a wedding car. From up here, it's only lights. I come up to look at only lights."
+  ]
+ },
+ "tawde\tI only file, doctor. They come down tied with string, I put them up. I've a daughter in engineering. I only file.": {
+  "where": "thread_talks/man/w7_records",
+  "who": "tawde",
+  "lines": [
+   "I only file, doctor. They come down tied with string, I put them up. I've a daughter in engineering. I only file.",
+   "There's nothing inside. That's what's wrong with them. Real files have chai on them."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "7a16309882a6eb84",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I only file, doctor. They come down tied with string. I put them up. I have a daughter in engineering. I only file.",
+   "Huh. There's nothing inside. That's what's wrong with them. Real files have chai on them."
+  ]
+ },
+ "tawde\tSurgeons only. Can't you read? ...Nobody can read down here. That's the bulb.": {
+  "where": "thread_talks/man/w7_records",
+  "who": "tawde",
+  "lines": [
+   "Surgeons only. Can't you read? ...Nobody can read down here. That's the bulb.",
+   "Thirty-three years. I can find any patient since 1989 in four minutes. Give me a name."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "83e18013c6029f00",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Surgeons only. Can't you read? Nobody can read down here. That's the bulb.",
+   "33 years. I can find any patient since 1989 in 4 minutes. Give me a name."
   ]
  },
  "tom\t...That's not funny.": {
@@ -5734,6 +6507,23 @@
    "I asked how much. She said, Papa, don't look at the price, look at the vibe. The vibe is two months of my salary."
   ]
  },
+ "tom\tNine years of jokes in that theatre. I always said they were for whoever was awake. ...Turns out, yes.": {
+  "where": "thread_talks/man/som_tom",
+  "who": "tom",
+  "lines": [
+   "Nine years of jokes in that theatre. I always said they were for whoever was awake. ...Turns out, yes.",
+   "I've asked everyone who was in there. The surgeon had both hands in. Sister was counting. I was holding the leg."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "ee9e2eda06a7cbad",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Nine years of jokes in that theatre. I always said they were for whoever was awake. Turns out yes.",
+   "I've asked everyone who was in there. The surgeon had both hands in. Sister was counting. I was holding the leg."
+  ]
+ },
  "tom\tPriya says I hum in theatre. I don't hum. I resonate.": {
   "where": "quiet/scenes/lines",
   "who": "tom",
@@ -5751,6 +6541,23 @@
    "Dr. Khan says it's in B flat. Dr. Khan says everything's in B flat. Dr. Khan is a very calm man with very strange hobbies."
   ]
  },
+ "tom\tSo I've started. Every case. The moment they go under, I find a hand and I hold it. Nobody's said anything. Dr. Bhatt pretends he hasn't seen.": {
+  "where": "thread_talks/man/som_tom",
+  "who": "tom",
+  "lines": [
+   "So I've started. Every case. The moment they go under, I find a hand and I hold it. Nobody's said anything. Dr. Bhatt pretends he hasn't seen.",
+   "An uncle woke up yesterday and asked who the man with the rough thumb was. That's the best review I've ever had."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "16a6ccc4436a2b84",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "So I've started, every case, the moment they go under I find a hand and I hold it. Nobody said anything. Dr. Bat pretends he hasn't seen.",
+   "Huh. An uncle woke up yesterday and asked who the man with the rough thumb was. That's the best review I've ever had."
+  ]
+ },
  "tom\tTom D'Souza. Scrub nurse. I hand you things, you don't drop them. That's basically our whole relationship.": {
   "where": "training/instruments_intro",
   "who": "tom",
@@ -5766,6 +6573,57 @@
   "heard": [
    "Tom DeSouza, Scrub Nurse. I hand you things, you don't drop them. That's basically our whole relationship.",
    "First, match each job to the right instrument. Then Dr. Iyer calls for things, and you tell me. Fast!"
+  ]
+ },
+ "trupti\tEveryone. One constable transferred, one clerk on leave, one doctor who never asked.": {
+  "where": "thread_talks/man/kit_fridge/choose2.then",
+  "who": "trupti",
+  "lines": [
+   "Everyone. One constable transferred, one clerk on leave, one doctor who never asked.",
+   "I'll send it in the morning. If the morning's van comes."
+  ],
+  "style": "tired",
+  "take": 0,
+  "digest": "623f283ccdc31787",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Everyone, one constable transferred, one clerk on leave, one doctor who never asked.",
+   "I'll send it in the morning, if the morning's van comes."
+  ]
+ },
+ "trupti\tFor months I've been defrosting this fridge around somebody's mangoes. Tonight I moved the mangoes.": {
+  "where": "thread_talks/man/kit_fridge",
+  "who": "trupti",
+  "lines": [
+   "For months I've been defrosting this fridge around somebody's mangoes. Tonight I moved the mangoes.",
+   "It was cold. That's the only luck in this. That end of the fridge never went off."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "8dd38fd6760bc8fc",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "For months I'd been defrosting this fridge around somebody's mangoes. Tonight I moved the mangoes.",
+   "It was cold, that's the only luck in this, that end of the fridge never went off."
+  ]
+ },
+ "trupti\tShut the door. Not because of anyone. Because of the fridge.": {
+  "where": "thread_talks/man/bat_store",
+  "who": "trupti",
+  "lines": [
+   "Shut the door. Not because of anyone. Because of the fridge.",
+   "That's the log. Four degrees, four degrees, four degrees. Sixty days, the same pen. Now look at the fourteenth. The power was out for nine hours. The fridge stayed at four. What a fridge."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "dc52ca501c78d397",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "shut the door not because of anyone because of the fridge",
+   "That's the log. Four degrees, four degrees, four degrees. Fifty days. The same pen. Now look at the fourteenth. The power was out for nine hours. The fridge stayed at four. What a fridge!"
   ]
  },
  "varun\t...Nobody was supposed to notice the goat.": {
@@ -5938,6 +6796,157 @@
   "heard": [
    "Your patient, your x-ray, my weekend. Mr. Bonsla sent home from Riverside on Tuesday with gastritis. He came to us with a leaking ulcer.",
    "He's fine. I closed it. I'm not calling to gloat. I'm calling to gloat a little, and then to tell you who signed the discharge."
+  ]
+ },
+ "veer\tDon't say anything clever. Just stand there a minute. You're blocking the wind.": {
+  "where": "thread_talks/woman/amb_two",
+  "who": "veer",
+  "lines": [
+   "Don't say anything clever. Just stand there a minute. You're blocking the wind.",
+   "The flyover. He was nineteen. He argued with me about cricket till the second signal. Then I was the only one arguing."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "00515679dbb9bd53",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Don't say anything clever, just stand there a minute, you're blocking the wind.",
+   "The flyover. He was nineteen. He argued with me about cricket till the second signal. Then I was the only one arguing."
+  ]
+ },
+ "veer\tI'm going to ask you something. I want an answer with a yes or a no in it. I don't do maybe. Maybe is what people tell the control room.": {
+  "where": "thread_talks/woman/amb_three/then",
+  "who": "veer",
+  "lines": [
+   "I'm going to ask you something. I want an answer with a yes or a no in it. I don't do maybe. Maybe is what people tell the control room.",
+   "Can I kiss you?"
+  ],
+  "style": "plain",
+  "take": 1,
+  "digest": "5d73ce4dac7fffd1",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "pace 6.7 words a second"
+    ]
+   }
+  ],
+  "heard": [
+   "I'm going to ask you something. I want an answer with a yes or a no in it. I don't do maybe. Maybe is what people tell the control room.\"",
+   "Can I kiss you?"
+  ]
+ },
+ "veer\tIf you're bleeding, it's the other door. If you're hungry, sit.": {
+  "where": "thread_talks/woman/amb_one",
+  "who": "veer",
+  "lines": [
+   "If you're bleeding, it's the other door. If you're hungry, sit.",
+   "Veer Rane. Ambulance twelve. I bring them, you keep them. It's the longest relationship I've got.",
+   "You're the one who runs. I've seen you. You keep running beside the trolley even after we've stopped pushing it."
+  ],
+  "style": "plain",
+  "take": 1,
+  "digest": "9584112e9e5a1e2f",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "couldn't tell where the lines meet"
+    ]
+   }
+  ],
+  "heard": [
+   "If you're bleeding, it's the other door. If you're hungry, sit.",
+   "Via. Rain. Ambulance 12. I bring them, you keep them. It's the longest relationship I've got.",
+   "You're the one who runs. I've seen you. You keep running beside the trolley even after we've stopped pushing it.\""
+  ]
+ },
+ "veer\tLook at this. Don't take it. Look.": {
+  "where": "thread_talks/woman/amb_five",
+  "who": "veer",
+  "lines": [
+   "Look at this. Don't take it. Look.",
+   "Two thousand for every patient who 'happens' to end up at CarePlus instead of here. In the glovebox. Every Friday. The other drivers have been taking it since March.",
+   "And they've stamped the envelope. A little sun, coming up. Like it's a wedding gift."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "d2b68f75657a7277",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Look at this. Don't take it. Look.",
+   "2000 for every patient who happens to end up at Care Plus instead of here. In the glove box. Every Friday. The other drivers have been taking it since March.",
+   "And they've stabbed the envelope, a little sun coming up, like it's a wedding gift."
+  ]
+ },
+ "veer\tNo autos. No buses. One ambulance, parked for the night, and two people who smell of Dettol. Somebody should write a song.": {
+  "where": "thread_talks/woman/amb_four",
+  "who": "veer",
+  "lines": [
+   "No autos. No buses. One ambulance, parked for the night, and two people who smell of Dettol. Somebody should write a song.",
+   "My place is eleven minutes from here. I've timed it. I time everything. Come, or don't. Both are fine. One of them has better dal."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "f74b30f0af527e64",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "No autos. No buses. One ambulance parked for the night and two people who smell of detal. Somebody should write a song.",
+   "My place is eleven minutes from here. I've timed it. I time everything. Come or don't. Both are fine. One of them has better doll."
+  ]
+ },
+ "veer\tNo radio. I've given it to Sandeep for two hours. If anyone's dying, they'll have to do it with Sandeep.": {
+  "where": "thread_talks/woman/amb_three",
+  "who": "veer",
+  "lines": [
+   "No radio. I've given it to Sandeep for two hours. If anyone's dying, they'll have to do it with Sandeep.",
+   "Nine years, I've known this city by what went wrong where. That corner, a bus. That bridge, a wedding car. From up here it's only lights. I come up to look at only lights."
+  ],
+  "style": "soft",
+  "ok": false,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "extra words: heard \"Nine years I've known this city by what went wrong where. That corner, a bus. That bridge, a wedding car. From up here it's only lights. I come up to look at only lights. I come up to look at only lights.\""
+    ]
+   },
+   {
+    "take": 1,
+    "why": [
+     "extra words: heard \"Nine years I've known the city by what went wrong where. That corner, a bus, that bridge, a wedding car. From up here it's only lights. I come up to look at only lights. I come up to look at only lights.\""
+    ]
+   },
+   {
+    "take": 2,
+    "why": [
+     "extra words: heard \"Nine years I've known the city by what went wrong where. That corner, a bus. That bridge, a wedding car. From up here it's only lights. I come up to look at only lights. I come up to look at only lights.\""
+    ]
+   },
+   {
+    "take": 3,
+    "why": [
+     "extra words: heard \"Nine years I've known this city by what went wrong where. That corner, a bus. That bridge, a wedding car. From up here it's only lights. I come up to look at only lights. I come up to look at only lights.\""
+    ]
+   },
+   {
+    "take": 4,
+    "why": [
+     "extra words: heard \"Nine years. I've known this city by what went wrong where. That corner, a bus. That bridge, a wedding car. From up here it's only lights. I come up to look at only lights. I come up to look at only lights.\""
+    ]
+   },
+   {
+    "take": 5,
+    "why": [
+     "extra words: heard \"Nine years I've known this city by what went wrong where. That corner, a bus, that bridge, a wedding car. From up here it's only lights. I come up to look at only lights. I come up to look at only lights.\""
+    ]
+   }
   ]
  },
  "venkat\tTwenty minutes. I was buying tea. Twenty minutes, and I was buying tea.": {

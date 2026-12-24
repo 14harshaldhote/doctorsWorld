@@ -102,7 +102,7 @@
 		{"say": "dattaram", "text": "So I came to where it lives. I took off the lid. And I thought, no. That isn't water. That's something water has walked out of.", "mood": "worried", "head": "shake"},
 		{"about": "dattaram", "choose": [
 			{"tone": "Sit", "text": "Move up, Kaka. Tell me about the wells.", "trust": {"dattaram": 5}, "then": [{"say": "dattaram", "text": "The best was nineteen metres, in black rock. When it came, I cried. My wife said it was the dust.", "mood": "happy", "gesture": "chest"}]},
-			{"tone": "The cup", "text": "Give me the cup. And your arm. Slowly, now.", "trust": {"dattaram": 3}, "then": [{"do": "drop", "who": "dattaram"}, {"do": "hold", "who": "you", "item": "cup"}, {"say": "dattaram", "text": "Cold hands, good grip. You'd have made a digger.", "mood": "happy", "head": "nod"}]}
+			{"tone": "The cup", "text": "Give me the cup. And your arm. Slowly, now.", "trust": {"dattaram": 3}, "then": [{"do": "drop", "who": "dattaram"}, {"do": "hold", "who": "you", "item": "cup"}, {"say": "dattaram", "text": "Cold hands, good grip. You could have been a digger.", "mood": "happy", "head": "nod"}]}
 		]},
 		{"say": "dattaram", "text": "That paper on the side. It says something about cleaning. I can't read much. But I know a tank.", "mood": "calm", "gesture": "point"},
 		{"do": "card", "title": "The paper on the tank", "text": "CLEANED AND TESTED. Last month. Under it, a rubber stamp: a small rising sun.", "time": 4.0},
@@ -229,7 +229,7 @@
 		{"if": "amb_night|amb_chai|amb_rings", "then": [
 			{"say": "amb", "text": "One more thing. When you're tired, you tap your pen three times. I saw a man do it at a signal today, and I was happy the whole way to a heart attack. I thought you should know. That's the speech.", "mood": "calm"},
 			{"about": "amb", "choose": [
-				{"tone": "Say it", "text": "Here's mine. I count sirens. I stop at twelve.", "flag": "amb_love", "trust": {"amb": 8}, "then": [{"say": "amb", "text": "...Say it to my face, not to the tyre.", "mood": "happy"}, {"do": "card", "title": "So you do.", "text": "Two people from the night shift clap. {amb} tells them where they can go, and how fast the ambulance can get them there.", "time": 4.2}]},
+				{"tone": "Say it", "text": "Here's mine. I count sirens. I stop at twelve.", "flag": "amb_love", "trust": {"amb": 8}, "then": [{"say": "amb", "text": "...Say that to my face, not to the tyre.", "mood": "happy"}, {"do": "card", "title": "So you do.", "text": "Two people from the night shift clap. {amb} tells them where they can go, and how fast the ambulance can get them there.", "time": 4.2}]},
 				{"tone": "Hold hands", "text": "Give me your hand. In uniform. In front of the whole bay.", "flag": "amb_love", "trust": {"amb": 8}, "then": [{"say": "amb", "text": "People will talk, doctor.", "mood": "happy"}, {"say": "you", "text": "They've been talking since the vada pav."}]},
 				{"tone": "Be honest", "text": "I like this. I can't promise you more than this.", "flag": "amb_this", "trust": {"amb": 2}, "then": [{"say": "amb", "text": "That's a yes and a no in one sentence. The control room would love you. ...All right. This, then. This is good.", "mood": "calm", "head": "nod"}]}
 			]}

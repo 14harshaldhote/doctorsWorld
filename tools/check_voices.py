@@ -67,7 +67,7 @@ SAME = {"mom": "mum", "mommy": "mummy", "ok": "okay", "theater": "theatre", "col
         "too": "two", "to": "two", "for": "four", "won": "one", "ate": "eight",
         # British spellings it writes the American way, and words that sound the same.
         "learnt": "learned", "spelt": "spelled", "burnt": "burned", "dreamt": "dreamed", "spoilt": "spoiled",
-        "cellar": "seller", "t": "tea"}
+        "cellar": "seller", "t": "tea", "write": "right", "tire": "tyre"}
 # Sounds rather than words: a listener hears them, but the transcriber often
 # leaves them out or writes one where a sigh or a groan was, so they may be
 # missing or extra.
