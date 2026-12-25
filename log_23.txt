@@ -1,0 +1,42 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 23 0 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	Three good days. Now let's see if you can do a hard th
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	'Look.' That's all it says. What cheek! I like this pe
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	Don't hurry. People who hurry get eight. Eight's a perf
+
+S3 Token -> Mel Inference...
+
+clip ok 1 mum	Start with the small envelopes. The big ones hide behind
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	The nurse you work with most gave us one sentence. 'I 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rao	Your mother rang my office. She got the number from the 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tara	You didn't say one clever thing. Not on any of the land
+
+S3 Token -> Mel Inference...
+
+clip ok 1 veer	Yours first. No, mine. No. Put them next to each other,
+DONE
