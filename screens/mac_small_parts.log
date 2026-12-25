@@ -1,13 +1,9 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
   trolley run, day 12: 11.2 s, score 100, quick
-  trolley run, day 30: 13.4 s, score 100, quick
-  cricket, day 12: varun bowling, 10 to win, made 10 off 3, won
+  trolley run, day 30: 13.3 s, score 100, quick
+  cricket, day 12: varun bowling, 10 to win, made 11 off 4, won
   cricket, day 30: tom bowling, 14 to win, made 14 off 4, won
 
-== mac_small (1024x640 screen, canvas 1688x1055, insets (0.0, 0.0, 0.0)) in 108 s, 1350 real touches, 2761 button checks ==
-  at a ward bed, drawn: nobody is asked who is next (x1)
-  at a ward bed, outside: nobody is asked who is next (x1)
-  the model on a real table: two fingers at (0.5, 0.5) did nothing (1.00) (x10)
-  the model on the drawn desk: nobody thought anything (x1)
-FAIL mac_small: 4 problems
+== mac_small (1024x640 screen, canvas 1688x1055, insets (0.0, 0.0, 0.0)) in 116 s, 1354 real touches, 2767 button checks ==
+PASS mac_small
