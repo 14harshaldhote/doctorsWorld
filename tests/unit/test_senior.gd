@@ -384,6 +384,8 @@ func test_day_seventeen_the_mm_and_the_vote() -> void:
 
 
 func test_blaming_the_intern_at_the_mm_is_remembered() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(17, ["jump_14", "nanda_pain", "nanda_icu"])
 	expect(_play_day(ward, CARELESS), "the day ends")
 	expect(ward.profile.has_flag("mm_blame_zoya"))

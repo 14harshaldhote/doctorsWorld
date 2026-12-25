@@ -366,6 +366,8 @@ func test_six_months_later_the_nurses_vote_to_strike_and_a_rival_tours_the_ward(
 
 
 func test_telling_the_nurses_to_stop_is_remembered() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(24)
 	var before := ward.profile.trust("grace", 50)
 	expect(_play_day(ward, CARELESS), "the day ends")
@@ -388,6 +390,8 @@ func test_day_twenty_five_the_day_case_comes_back_and_the_surgeon_tells_her() ->
 
 
 func test_writing_known_complication_costs_dr_iyer_s_trust() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(25, ["jump_24", "strike_opposed"])
 	var before := ward.profile.trust("iyer", 50)
 	expect(_play_day(ward, CARELESS, "shaky"), "the day ends")
@@ -432,6 +436,8 @@ func test_the_board_votes_you_chief_of_medicine() -> void:
 
 
 func test_the_board_has_seen_the_videos() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(27, ["jump_24", "strike_opposed", "sinha_covered", "strike_agency"])
 	var before := ward.profile.trust("rajan", 40)
 	expect(_play_day(ward, CARELESS), "the day ends")
@@ -446,6 +452,8 @@ func test_waiting_until_after_the_vote_she_asks_you_herself() -> void:
 
 
 func test_the_last_day_you_pick_a_head_of_surgery_and_meet_your_intern() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(28, ["jump_24", "sinha_together", "strike_no_agency", "promoted"])
 	ward.profile.rank_held = Rank.CHIEF
 	var places := []
