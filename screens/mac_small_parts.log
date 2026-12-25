@@ -1,5 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 
-== mac_small (1024x640 screen, canvas 1688x1055, insets (0.0, 0.0, 0.0)) in 86 s, 916 real touches, 985 button checks ==
-PASS mac_small
+== mac_small (1024x640 screen, canvas 1688x1055, insets (0.0, 0.0, 0.0)) in 78 s, 672 real touches, 828 button checks ==
+  code blue from the trolley: the CPR screen never opened (mode walk) (x1)
+FAIL mac_small: 1 problems
