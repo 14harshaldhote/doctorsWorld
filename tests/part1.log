@@ -39,4 +39,4 @@ ok   test_threads (12 tests)
 ok   test_triggered (9 tests)
 ok   test_walks (8 tests)
 
-All 448 tests passed in 251.35 s.
+All 448 tests passed in 147.57 s.
