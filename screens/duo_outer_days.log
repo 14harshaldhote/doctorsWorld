@@ -2,5 +2,5 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
   days: played to day 5
 
-== duo_outer (2034x1398 screen, canvas 1688x1160, insets (146.8909, 0.0, 49.79351)) in 15 s, 51 real touches, 489 button checks ==
+== duo_outer (2034x1398 screen, canvas 1688x1160, insets (146.8909, 0.0, 49.79351)) in 15 s, 51 real touches, 486 button checks ==
 PASS duo_outer
