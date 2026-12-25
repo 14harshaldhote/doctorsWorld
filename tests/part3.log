@@ -42,9 +42,9 @@ ok   test_team (3 tests)
 ok   test_things_in_front (7 tests)
 ok   test_training (22 tests)
 ok   test_walk_area (7 tests)
-ok   test_web (8 tests)
+ok   test_web (9 tests)
 
-All 520 tests passed in 318.52 s.
+All 521 tests passed in 322.86 s.
 WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
