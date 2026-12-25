@@ -67,6 +67,8 @@ func test_the_gate_from_the_stall_to_the_doors() -> void:
 	var middle := walk.walk_button.get_global_rect().get_center()
 	walk.press(0, middle, true)
 	expect(_until(walk, func() -> bool: return not walk.choices.is_empty()), "the chai man stops the doctor")
+	var his := walk.find_child("HisChai", true, false) as Node3D
+	expect(his != null and his.is_visible_in_tree(), "and he really is holding one out")
 	var stopped := walk.at
 	for frame in 30:
 		walk.tick(1.0 / 30.0)
@@ -75,6 +77,7 @@ func test_the_gate_from_the_stall_to_the_doors() -> void:
 	expect(doctor.has_flag("gate_chai") and not doctor.has_flag("gate_later"), "the chai is taken")
 	expect(_until(walk, func() -> bool: return walk.line.is_empty() and walk.choices.is_empty() and not walk.held()), "he says his piece")
 	expect(walk.camera.has_node("HandL"), "a glass in the other hand")
+	expect(not his.visible, "one glass, and it's in the doctor's hand now")
 	expect(_until(walk, func() -> bool: return not walk.choices.is_empty()), "then the guard")
 	expect_equal(str(EyesWalk.walk("gate")["beats"][3]["steps"][1]["text"]).left(8), "Visitors", "who has his own line")
 	walk.choose(1)

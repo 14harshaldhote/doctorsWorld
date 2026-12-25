@@ -50,6 +50,8 @@ func test_still_screens_ask_for_fewer_frames_while_they_show() -> void:
 
 
 func test_the_hospital_clock_waits_while_the_game_is_away() -> void:
+	# A small scene stops the clock too, and this is about the other reason.
+	WardFeelings.hold = true
 	FrameBudget.reset()
 	var doctor := PlayerProfile.new()
 	doctor.name = "Asha Verma"

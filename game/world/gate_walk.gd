@@ -8,6 +8,8 @@ const DOORS := Vector3(4.5, 0, 0.55)
 
 var front: HospitalFront
 var _glass_self: AvatarRig
+## The chai in Rafiq Chacha's hand, till it's in yours.
+var _his: Node3D
 var _siren := false
 
 
@@ -33,7 +35,14 @@ func _build_place() -> void:
 	if seller != null:
 		seller.get_parent().remove_child(seller)
 		seller.queue_free()
-	person("rafiq", HospitalFront.TEA + Vector3(0.15, 0, -0.78), -0.1)
+	var rafiq := person("rafiq", HospitalFront.TEA + Vector3(0.15, 0, -0.78), -0.1)
+	rafiq.set_gesture("hand_over")
+	_his = _chai()
+	_his.name = "HisChai"
+	rafiq.joint("ElbowR").add_child(_his)
+	# Upright in a forearm that is held out.
+	_his.position = Vector3(0, -0.345, 0.0)
+	_his.rotation.x = 1.82
 	var guard := person("dagdu", Vector3(8.75, 0, 1.75), 0.0)
 	guard.set_gesture("fold_arms")
 	_cap(guard)
@@ -84,13 +93,19 @@ func _step_sound() -> void:
 	Sfx.play(self, "gravel" if at < length() - 2.2 else "step", -12.0)
 
 
+## A small glass of chai, as one hand gives it to another.
+func _chai() -> Node3D:
+	var made := Node3D.new()
+	LowPoly.put(made, LowPoly.cylinder(0.034, 0.026, 0.09, 8, Color("#C98F5E")), Vector3(0, 0.075, -0.05))
+	LowPoly.put(made, LowPoly.cylinder(0.036, 0.035, 0.018, 8, Color("#E9F0F0")), Vector3(0, 0.126, -0.05))
+	return made
+
+
 func _do(what: String) -> void:
 	match what:
 		"chai":
-			var glass_ := Node3D.new()
-			LowPoly.put(glass_, LowPoly.cylinder(0.034, 0.026, 0.09, 8, Color("#C98F5E")), Vector3(0, 0.075, -0.05))
-			LowPoly.put(glass_, LowPoly.cylinder(0.036, 0.035, 0.018, 8, Color("#E9F0F0")), Vector3(0, 0.126, -0.05))
-			hand("L", glass_)
+			hand("L", _chai())
+			_his.visible = false
 			Sfx.play(self, "splash", -20.0)
 			(people["rafiq"] as AvatarRig).set_gesture("", "nod")
 		"glass":
