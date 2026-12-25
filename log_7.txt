@@ -1,0 +1,46 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 7 1 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+passage ok grace
+
+S3 Token -> Mel Inference...
+
+clip ok 1 dad	I'm not a doctor. I'm a father with a key. That's what I
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	I've trained forty of them. You can hear a good one by
+
+S3 Token -> Mel Inference...
+
+clip ok 1 hema	Mine has a pin. A real one! My mother has shown it to t
+
+S3 Token -> Mel Inference...
+
+clip ok 1 khan	Four rings, and he picked up. He said, 'What's wrong?' 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_warm	You didn't tell me anything, Doctor. Thank you v
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	Ward 4's count is short by one ampoule. A whole one. N
+
+S3 Token -> Mel Inference...
+
+clip ok 1 sethi	I read it out! I thought it was a finding! They loved 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tom	I've got it all down. With the laddoo. 'Offered: one lad
+DONE

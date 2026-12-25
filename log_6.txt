@@ -1,0 +1,46 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 6 1 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+passage ok grace
+
+S3 Token -> Mel Inference...
+
+clip ok 1 dad	I've paid for three. I paid on Monday. I was only ringin
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	Thank you, Doctor. Go and eat something. You've gone t
+
+S3 Token -> Mel Inference...
+
+clip ok 1 hema	You sat. It's late, and it's nine in the morning. But y
+
+S3 Token -> Mel Inference...
+
+clip ok 1 khan	The gentleman on the trolley's a witness. He's had a pr
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_warm	I broke four signals, Doctor. I only want to kno
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	There's an incident form in here with a nurse's five n
+
+S3 Token -> Mel Inference...
+
+clip ok 1 sethi	They clapped longer for you. I timed it. Four seconds.
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tom	He wrote on the back, Doctor. In all my years, I've neve
+DONE
