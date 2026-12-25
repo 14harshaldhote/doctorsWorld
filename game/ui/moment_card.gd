@@ -27,6 +27,8 @@ var because := ""
 ## -> {"kicker", "title", "lines"}, or {} for an ordinary one.
 var page_for := Callable()
 var _page := false
+## The words have been laid out and can be measured.
+var _laid_out := false
 ## The recorded voice each kind of speaker uses here, picked once.
 var _voices := {}
 
@@ -112,6 +114,7 @@ func _fill() -> void:
 			holder.remove_child(child)
 			child.queue_free()
 	_choices.visible = choice.is_empty()
+	_settle()
 	if choice.is_empty():
 		_body.add_child(_wrapped(Feelings.fill(str(entry.get("text", "")), patient), 15, UiKit.TEXT_SOFT))
 		_body.add_child(_spoken(entry.get("line", {})))
@@ -148,12 +151,24 @@ func _fit() -> void:
 		return
 	var available := size.y + _full_bottom - _full_top
 	var wanted := _card.get_combined_minimum_size().y + _body.get_combined_minimum_size().y
-	if wanted > available and _make_room():
+	if _laid_out and wanted > available and _make_room():
 		_fit.call_deferred()
 		return
 	var spare := maxf(0.0, available - wanted)
 	_card.offset_top = _full_top + spare / 2.0
 	_card.offset_bottom = _full_bottom - spare / 2.0
+
+
+## Words are taller than they'll be until they've been laid out at their real
+## width, two frames on. Only then is it known whether they fit.
+func _settle() -> void:
+	_laid_out = false
+	for frame in 2:
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
+	_laid_out = true
+	_fit()
 
 
 ## Words that don't fit: the choices stand side by side if they're short, then
