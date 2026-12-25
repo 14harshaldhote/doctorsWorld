@@ -168,6 +168,8 @@ func _play(screen: Node) -> void:
 		var theatre := screen as Theatre
 		Autoplay.until(theatre, func() -> bool: return _main.screen != theatre,
 			Autoplay.pick_tones(["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"]), AutoPlayer.new(), 900.0)
+	elif screen is WalkScreen:
+		Autoplay.walk_on(screen as WalkScreen)
 	elif screen is Evening:
 		_evening(screen as Evening)
 	elif screen is EndingScreen:

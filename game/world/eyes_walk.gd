@@ -46,6 +46,8 @@ var stood := 0.0
 var people := {}
 ## The answers on the glass now.
 var choices: Array = []
+## How long they have been up.
+var offered := 0.0
 ## The line on the glass: {"who", "text", "voice", "left", "shown"} or {}.
 var line := {}
 var skipped := false
@@ -71,7 +73,13 @@ var _bob := 0.0
 var _caption: PanelContainer
 var _caption_name: Label
 var _caption_text: Label
-var _pills: VBoxContainer
+var _pills: BoxContainer
+## Whether something was said just before the answers came up: it stays over
+## them, so nobody has to remember the question.
+var _asked := false
+## Where the line stands when nothing is asked.
+var _caption_low := 0.0
+var _caption_wide := 0.0
 var _hint: Label
 var _button_text: Label
 var _button_style: StyleBoxFlat
@@ -240,6 +248,7 @@ func _play(delta: float) -> void:
 	_place(delta)
 	_tick_lines(delta)
 	_press_for += delta
+	offered = 0.0 if choices.is_empty() else offered + delta
 	var goal := brisk if walking() and not held() and not closing else 0.0
 	pace = move_toward(pace, goal, delta * (3.2 if goal > pace else 5.0))
 	if pace > 0.0:
@@ -393,6 +402,7 @@ func _stop_voice() -> void:
 
 
 func _set_line(new_line: Dictionary) -> void:
+	_asked = new_line.is_empty() and not line.is_empty()
 	line = new_line
 	if _caption == null:
 		return
@@ -422,8 +432,35 @@ func _offer(options: Array) -> void:
 		made.name = "Choice%d" % index
 		made.focus_mode = Control.FOCUS_NONE
 		made.pressed.connect(choose.bind(index))
+		made.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UiKit.respond_to_press(made)
 		_pills.add_child(made)
+	_lay_answers()
+
+
+## The answers side by side along the bottom, where they hide nobody; one over
+## the other when the letters are too big for that. The question stays above.
+func _lay_answers() -> void:
+	var gap := UiKit.px(10)
+	var room := glass.size.x - UiKit.px(40) - 2.0 * UiKit.safe_insets().x
+	var widest := 0.0
+	var tall := 0.0
+	for pill: Control in _pills.get_children():
+		var least := pill.get_combined_minimum_size()
+		widest = maxf(widest, least.x)
+		tall = maxf(tall, least.y)
+	var count := _pills.get_child_count()
+	_pills.vertical = widest * count + gap * (count - 1) > room
+	if _pills.vertical:
+		tall = tall * count + gap * (count - 1)
+	# One low line across the screen, so it stays off everybody's face.
+	_caption.visible = _asked
+	if _caption_name.visible:
+		_caption_text.text = "%s: %s" % [_caption_name.text, _caption_text.text]
+		_caption_name.visible = false
+	_caption.offset_right = _caption.offset_left + room
+	_caption.offset_bottom = _caption_low - (tall + gap)
+	_caption.offset_top = _caption.offset_bottom
 
 
 func choose(index: int) -> void:
@@ -440,6 +477,11 @@ func choose(index: int) -> void:
 func _clear_choices() -> void:
 	choices = []
 	_clear_pills()
+	_asked = false
+	_caption.visible = false
+	_caption.offset_right = _caption.offset_left + _caption_wide
+	_caption.offset_bottom = _caption_low
+	_caption.offset_top = _caption_low
 
 
 func _clear_pills() -> void:
@@ -473,18 +515,19 @@ func _build_glass() -> void:
 	glass.add_child(leave_button)
 	_build_caption()
 	_build_walk_button()
-	_pills = UiKit.vbox(10)
+	_pills = BoxContainer.new()
+	_pills.add_theme_constant_override("separation", int(UiKit.px(10)))
 	_pills.name = "Answers"
-	_pills.anchor_left = 1.0
+	_pills.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pills.anchor_left = 0.0
 	_pills.anchor_right = 1.0
 	_pills.anchor_top = 1.0
 	_pills.anchor_bottom = 1.0
 	_pills.offset_right = -UiKit.px(20)
-	_pills.offset_left = -UiKit.px(20) - _answers_wide()
-	_pills.offset_bottom = -UiKit.px(24)
-	_pills.offset_top = -UiKit.px(24)
+	_pills.offset_left = UiKit.px(20)
+	_pills.offset_bottom = -UiKit.px(22)
+	_pills.offset_top = -UiKit.px(22)
 	_pills.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_pills.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	UiKit.keep_off_edges(_pills)
 	glass.add_child(_pills)
 
@@ -494,10 +537,6 @@ func _shadowed(label: Label) -> Label:
 	label.add_theme_constant_override("shadow_offset_y", int(UiKit.px(1.5)))
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
-
-
-func _answers_wide() -> float:
-	return minf(glass.get_viewport_rect().size.x * 0.4, UiKit.px(330) * GameSettings.current.text_scale())
 
 
 func _build_caption() -> void:
@@ -514,6 +553,8 @@ func _build_caption() -> void:
 	_caption.offset_bottom = -UiKit.px(22)
 	_caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	UiKit.keep_off_edges(_caption)
+	_caption_low = _caption.offset_bottom
+	_caption_wide = wide
 	glass.add_child(_caption)
 	var column := UiKit.vbox(2)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE

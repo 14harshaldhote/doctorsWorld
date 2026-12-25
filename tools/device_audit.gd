@@ -1653,6 +1653,18 @@ func _days(last_day: int) -> void:
 					lab.drill_card.start_button.pressed.emit()
 					if await _lab_task(lab):
 						lab.view.done_pressed.emit()
+		elif screen is WalkScreen:
+			var walk := (screen as WalkScreen).walk
+			for piece in 300:
+				if walk.over or _main.screen != screen:
+					break
+				Autoplay.walk_on(screen as WalkScreen, 0.5)
+				await process_frame
+				_audit()
+				if is_instance_valid(walk) and walk.walk_button.visible and not walk.closing:
+					var round_at := walk.walk_button.get_global_rect()
+					if not AutoPlayer.safe_rect(walk.walk_button).encloses(round_at):
+						_note(_where, "the walk button is off the screen's safe part")
 		elif screen is Theatre:
 			var theatre := screen as Theatre
 			await _chunked(theatre, ["Ask Rohit", "Allergies", "Explain", "Be straight", "Hold firm"], 900.0)

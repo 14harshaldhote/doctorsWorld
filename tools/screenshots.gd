@@ -52,6 +52,7 @@ func _initialize() -> void:
 	# asks for it (stage 26's own shots).
 	WardFeelings.hold = true
 	WardTalk.hold = true
+	OwnEyes.hold = true
 	_run.call_deferred()
 
 
@@ -1403,6 +1404,7 @@ func _feelings_shots() -> void:
 		p.radio.time = Songs.line_start("roast", 1) + 0.2
 		p.radio.tick(0.01)
 		p._process(0.0))
+	await _own_eyes_shots()
 	# A goat crossing casualty in the middle of a crash call.
 	var goat := _casualty_ward(12)
 	await _shot("199-goat", goat, func() -> void:
@@ -1589,6 +1591,59 @@ func _life_shots() -> void:
 			w.profile.set_count(Life.NAG + str(day), day - 5)
 		PhoneBook.forget()
 		p.open_chat("mum"))
+
+
+## 1.47.0: what the doctor sees through their own eyes, and people's moods.
+func _own_eyes_shots() -> void:
+	# The washroom mirror, trying a feeling on.
+	var alone := Node3D.new()
+	var mirror := MirrorMoment.new("code_lost", sample_profile_on_ward(12))
+	await _shot("262-mirror", alone, func() -> void:
+		mirror.begin(alone)
+		mirror.settle()
+		mirror.try_on("guilty")
+		for frame in 30:
+			mirror.tick(1.0 / 30.0))
+	# The gate on the first morning: a tea, and a question.
+	var gate := WalkScreen.new(sample_profile(), "gate")
+	await _shot("263-gate", gate, func() -> void: _walk_until(gate.walk, 0))
+	# Three in the morning, and somebody on the bench.
+	var night_doctor := sample_profile_on_ward(6)
+	night_doctor.minutes = 27 * 60 + 4
+	var night := WalkScreen.new(night_doctor, "night")
+	await _shot("264-night-corridor", night, func() -> void: _walk_until(night.walk, 0))
+	# The door with the family behind it.
+	var family := WalkScreen.new(sample_profile_on_ward(12), "family")
+	await _shot("265-family-door", family, func() -> void: _walk_until(family.walk, 0))
+	# Sister Grace is cross, and has done the round alone.
+	var cross_doctor := sample_profile_on_ward(12, ["beds_checked"])
+	cross_doctor.relationships["grace"] = 8
+	var cross := Ward.new(cross_doctor)
+	await _shot("266-cross-card", cross, func() -> void:
+		Autoplay.until(cross, func() -> bool: return cross.mode == "walk" and cross.place == "ward",
+			Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
+		cross._toasts.clear()
+		cross.feelings._show_card("grace_round", null)
+		cross.settle_camera()
+		cross.set_process(false))
+
+
+## Walks on by itself till the walk's n-th question is on the glass.
+func _walk_until(walk: EyesWalk, question: int) -> void:
+	walk.settle()
+	var asked := 0
+	for frame in 9000:
+		if not walk.choices.is_empty():
+			if asked == question:
+				for more in 20:
+					walk.tick(1.0 / 30.0)
+				return
+			asked += 1
+			walk.choose(0)
+		elif not walk.held():
+			walk._keys = true
+		walk.tick(1.0 / 30.0)
+	push_error("the walk never reached its question")
 
 
 ## An old man in casualty, in a cubicle, and the moment open with him.

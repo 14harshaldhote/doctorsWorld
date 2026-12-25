@@ -128,7 +128,9 @@ static func until(room: Node, condition: Callable, how: Variant = null, hand: Va
 	for frame in int(seconds / STEP):
 		if bool(condition.call()):
 			return true
-		if room.story.is_playing():
+		if room is Ward and (room as Ward).eyes != null:
+			look((room as Ward).eyes, frame % 3)
+		elif room.story.is_playing():
 			if not _answer(room, how) and not room.story.is_busy():
 				room.talk_ui.tap()
 		elif room.view != null:
@@ -142,6 +144,40 @@ static func until(room: Node, condition: Callable, how: Variant = null, hand: Va
 			(room as Theatre).go_to((room as Theatre)._places_open()[0])
 		room.update(STEP)
 	return bool(condition.call())
+
+
+## A scene through the doctor's own eyes (OwnEyes), one frame of it: the walk
+## is walked and its questions answered, the mirror gets a feeling and keeps
+## it, each after a moment to be looked at.
+static func look(scene: OwnEyes, pick: int = 0) -> void:
+	if scene.closing or scene.over:
+		return
+	if scene is MirrorMoment:
+		var mirror := scene as MirrorMoment
+		if mirror.clock() < 1.0:
+			return
+		if mirror.trying.is_empty():
+			mirror.try_on(str(Heart.order()[pick % Heart.order().size()]))
+		elif mirror.clock() > 2.0:
+			mirror.keep()
+	elif scene is EyesWalk:
+		var walk := scene as EyesWalk
+		if not walk.choices.is_empty():
+			if walk.offered > 0.8:
+				walk.press(0, Vector2.ZERO, false)
+				walk.choose(pick % walk.choices.size())
+		elif not walk.held():
+			walk.press(0, walk.walk_button.get_global_rect().get_center(), true)
+
+
+## A walk that is a screen by itself (the gate), to its end or for so long.
+static func walk_on(screen: WalkScreen, seconds: float = 240.0) -> bool:
+	for frame in int(seconds / STEP):
+		if screen.walk.over:
+			return true
+		look(screen.walk, frame % 3)
+		screen.walk.tick(STEP)
+	return screen.walk.over
 
 
 ## What a ward waits for between its talks and its tasks.
@@ -171,6 +207,12 @@ static func _evening(evening: Evening, condition: Callable, reply: int, skill: f
 	var reading := evening.ui.auto_advance
 	evening.ui.auto_advance = 0.0
 	while elapsed < seconds:
+		if evening.eyes != null:
+			# The mirror after a talk, over the evening's menu.
+			look(evening.eyes, reply)
+			evening.update(STEP)
+			elapsed += STEP
+			continue
 		if bool(condition.call()):
 			evening.ui.auto_advance = reading
 			return true

@@ -228,6 +228,11 @@ func _words(which: String) -> String:
 	return str(((_entry.get("feel", {}) as Dictionary).get(which, {}) as Dictionary).get("thought", ""))
 
 
+## How long the doctor has been standing here.
+func clock() -> float:
+	return _clock
+
+
 ## Tries a feeling on: the face, and what goes with it.
 func try_on(which: String) -> void:
 	if not kept.is_empty() or not _buttons.has(which):

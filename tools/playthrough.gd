@@ -252,6 +252,8 @@ func _play(screen: Node) -> void:
 		_add_time("theatre_day", frames[0] / 30.0)
 	elif screen is Evening:
 		await _evening(screen as Evening)
+	elif screen is WalkScreen:
+		Autoplay.walk_on(screen as WalkScreen)
 	elif screen is Ward:
 		_ward_day(screen as Ward)
 	elif screen is EndingScreen:
@@ -383,6 +385,11 @@ func _evening_until_menu(evening: Evening) -> void:
 	var reading := evening.ui.auto_advance
 	evening.ui.auto_advance = 0.0
 	for frame in int(900.0 / step):
+		if _main.screen == evening and evening.eyes != null:
+			Autoplay.look(evening.eyes, _option(4))
+			evening.update(step)
+			_add_time("own_eyes", step)
+			continue
 		if _main.screen != evening or evening.phase == "menu" or evening.phase == "done":
 			break
 		if evening.ui.is_choosing():
@@ -422,7 +429,9 @@ func _ward_day(ward: Ward) -> void:
 			if ward.hud._toast.visible and toast != _last_toast and not toast.is_empty():
 				(_today["toasts"] as Array).append(toast)
 			_last_toast = toast if ward.hud._toast.visible else ""
-		if ward.story.is_playing():
+		if ward.eyes != null:
+			Autoplay.look(ward.eyes, _option(4))
+		elif ward.story.is_playing():
 			if ward.talk_ui.is_choosing():
 				ward.story.choose(int(picker.call(ward.story.runner.offered())))
 			elif not ward.story.is_busy():
@@ -596,6 +605,8 @@ func _casualty_card(ward: Ward) -> void:
 
 
 func _category(ward: Ward) -> String:
+	if ward.eyes != null:
+		return "own_eyes"
 	if ward.story.is_playing():
 		return "talk"
 	if ward.view != null:
