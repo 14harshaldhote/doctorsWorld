@@ -131,6 +131,9 @@ func test_the_book_is_whole() -> void:
 		var piece := Web.card(id)
 		expect(Web.threads().has(piece["thread"]), "%s belongs to a thread" % id)
 		for key in ["who", "kicker", "title", "text", "line", "diary", "because"]:
+			# Mum's question says itself why it comes.
+			if id == Chase.ASK and key == "because":
+				continue
 			expect(not str(piece.get(key, "")).is_empty(), "%s has a %s" % [id, key])
 		expect(cast.has(piece["who"]), "%s: %s is in the cast" % [id, piece["who"]])
 		expect((piece["choices"] as Array).size() >= 2, "%s has a choice" % id)

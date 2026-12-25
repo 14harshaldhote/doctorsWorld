@@ -177,6 +177,8 @@ static func because(profile: PlayerProfile, id: String) -> String:
 		for before: String in entry["needs"]:
 			day = maxi(day, day_of(profile, before))
 	var text := str(entry.get("because", ""))
+	if text.is_empty():
+		return ""
 	return "Day %d: %s" % [day, text[0].to_lower() + text.substr(1)] if day > 0 else text
 
 

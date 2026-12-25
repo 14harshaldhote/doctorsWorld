@@ -133,6 +133,9 @@ func test_the_book_is_whole() -> void:
 			if not str(piece["thread"]).begins_with("goal"):
 				continue
 			for key in ["who", "kicker", "title", "text", "diary", "because"]:
+				# Mum's question says itself why it comes.
+				if id == Chase.ASK and key == "because":
+					continue
 				expect(not str(piece.get(key, "")).is_empty() and not str(piece[key]).contains("{"), "%s has a %s" % [id, key])
 			var lines: Array = [piece["line"]]
 			for choice: Dictionary in piece["choices"]:

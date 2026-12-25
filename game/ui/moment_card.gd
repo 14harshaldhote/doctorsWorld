@@ -148,9 +148,33 @@ func _fit() -> void:
 		return
 	var available := size.y + _full_bottom - _full_top
 	var wanted := _card.get_combined_minimum_size().y + _body.get_combined_minimum_size().y
+	if wanted > available and _make_room():
+		_fit.call_deferred()
+		return
 	var spare := maxf(0.0, available - wanted)
 	_card.offset_top = _full_top + spare / 2.0
 	_card.offset_bottom = _full_bottom - spare / 2.0
+
+
+## Words that don't fit: the choices stand side by side if they're short, then
+## the card takes the width that's free. What's left after that scrolls. False
+## when there's nothing more to give.
+func _make_room() -> bool:
+	if _choices.visible and _choices.columns == 1:
+		var half := (_card.size.x - _card.get_theme_stylebox("panel").get_minimum_size().x - UiKit.px(8)) / 2.0
+		var short := _choices.get_child_count() == 2
+		for button: Control in _choices.get_children():
+			short = short and button.get_combined_minimum_size().x <= half
+		if short:
+			_choices.columns = 2
+			return true
+	var free := (size.x - 2.0 * (UiKit.safe_insets().x + UiKit.px(16))) / 2.0
+	var most := minf(free, UiKit.px(400) * GameSettings.current.text_scale())
+	if _card.offset_right >= most - 1.0:
+		return false
+	_card.offset_left = -most
+	_card.offset_right = most
+	return true
 
 
 func _option(option_id: String) -> Dictionary:

@@ -105,9 +105,8 @@
 			"kind": "staff",
 			"who": "priya",
 			"kicker": "The ward phone",
-			"because": "You got the chair",
 			"title": "A short question",
-			"text": "The ward phone's for you. It's your mother. She's heard that you're the Chief now, and she has told the building, the milkman, and a man at a bus stop. She says that she has a short question, and that it isn't about food.",
+			"text": "It's your mother, on the ward phone. She has told the building, the milkman and a man at a bus stop that you're the Chief. She has a short question.",
 			"line": {
 				"say": "mum",
 				"text": "You've got what everybody wanted for you. Very good. Now tell me. What do you want?"
