@@ -1,0 +1,42 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 25 0 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	At least that's honest. The ones who promise straight 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	There's one in every pigeonhole, Doctor. First of the 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	I'm eleventh. I've been eleventh for nine years. It's a
+
+S3 Token -> Mel Inference...
+
+clip ok 1 mum	Don't tell him that I cried. It's the onions. I haven't 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	Dr. Khan answered our questions about you by email. Ea
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rao	I'm told you keep a list of the ones who didn't make it.
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tara	Yours first. No, mine. No. Put them next to each other,
+
+S3 Token -> Mel Inference...
+
+clip ok 1 zoya	'Look at the patient first, and then the chart.' That w
+DONE

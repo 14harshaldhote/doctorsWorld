@@ -1,0 +1,48 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 24 0 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+
+S3 Token -> Mel Inference...
+
+clip ok 2 grace	22:30. Procedure: sleep. Surgeon: you. Let's hope that
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	Welcome to the drawer, Doctor. There's no hurry. Pleas
+
+S3 Token -> Mel Inference...
+
+
+S3 Token -> Mel Inference...
+
+clip ok 2 iyer	One more question. It's free, and it makes them feel ri
+
+S3 Token -> Mel Inference...
+
+clip ok 1 mum	I'm not saying anything. I'm not. I'm only going to sit 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	Mr. D'Souza from theatre was asked about you. He asked
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rao	There are more names on the wall than last time we sat h
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tara	I said 'four'! I said it out loud! I had my eyes shut, 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 veer	Listen. That's Sandeep, going past in twelve. He's stop
+DONE
