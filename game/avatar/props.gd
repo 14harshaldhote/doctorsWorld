@@ -6,7 +6,7 @@ extends RefCounted
 ## prop sits the right way up.
 
 const ITEMS := ["pager", "letter", "certificate", "coffee", "phone", "bat", "baby", "box", "sweets", "file", "mango", "photo", "cup",
-	"snack"]
+	"snack", "glass"]
 ## Carried in both arms against the chest, not in a hand. The "board" is only
 ## the way it is held: HeldBoard is the thing itself.
 const IN_ARMS := ["baby", "box", "sweets", "board"]
@@ -94,6 +94,12 @@ static func make(item: String) -> Node3D:
 			LowPoly.put(prop, steel, Vector3(0, -0.02, 0.018), Vector3(PI / 2, 0, 0))
 			LowPoly.put(steel, LowPoly.cylinder(0.042, 0.036, 0.1, 10, Color("#C3CBD0"), "Cup"), Vector3(0, 0.05, 0))
 			LowPoly.put(steel, LowPoly.cylinder(0.044, 0.044, 0.008, 10, Color("#E9EEF0")), Vector3(0, 0.1, 0))
+		"glass":
+			# Chai, the small roadside kind.
+			var tea := Node3D.new()
+			LowPoly.put(prop, tea, Vector3(0, -0.02, 0.018), Vector3(PI / 2, 0, 0))
+			LowPoly.put(tea, LowPoly.cylinder(0.034, 0.026, 0.09, 8, Color("#C98F5E"), "Glass"), Vector3(0, 0.045, 0))
+			LowPoly.put(tea, LowPoly.cylinder(0.036, 0.035, 0.018, 8, Color("#E9F0F0")), Vector3(0, 0.096, 0))
 		"snack":
 			# Vada pav, in half a newspaper.
 			LowPoly.put(prop, LowPoly.box(Vector3(0.11, 0.1, 0.02), Color("#E9E4D6"), "Snack"), Vector3(0, -0.07, 0.022))

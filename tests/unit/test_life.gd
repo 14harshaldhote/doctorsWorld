@@ -155,6 +155,34 @@ func _with_bed(day: int, bed: int) -> PlayerProfile:
 	return profile
 
 
+func test_the_glass_on_the_counter_helps_for_two_hours_once_a_shift() -> void:
+	var profile := PlayerProfile.new()
+	profile.day = 9
+	profile.minutes = 600
+	expect(not Life.glass_waits(profile), "nobody has slept badly yet, so nobody needs it")
+	Life.go_to_bed(profile, 8, 24 * 60 + 120, true)
+	var shaky := Life.tremor(profile)
+	expect(shaky > 0.6, "a night that ended at three")
+	expect(Life.glass_waits(profile), "the glass is there")
+	var first := Life.drink(profile)
+	expect_near(Life.tremor(profile), shaky * (1.0 - Life.GLASS_EASES), 0.001, "steadier at once")
+	expect(not Life.glass_waits(profile), "one a shift")
+	profile.minutes += 120
+	expect_near(Life.tremor(profile), shaky * (1.0 - Life.GLASS_EASES), 0.001, "for two hours")
+	profile.minutes += 30
+	expect_between(Life.tremor(profile), shaky * 0.5, shaky * 0.9, "then it goes")
+	profile.minutes += 30
+	expect_near(Life.tremor(profile), shaky, 0.001, "and it's gone")
+	var said := [first]
+	for day in range(10, 9 + (Life.rule("glass", []) as Array).size()):
+		profile.day = day
+		var line := Life.drink(profile)
+		expect(not line in said and not line.is_empty(), "a sentence of its own: %s" % line)
+		said.append(line)
+	profile.day += 1
+	expect_equal(Life.drink(profile), str(Life.rule("glass_again", "")), "after that it's only chai")
+
+
 func test_a_tired_hand_shakes_in_theatre_the_same_way_every_time() -> void:
 	var steady := OperationTask.new(5, {})
 	expect_equal(steady.shaken(Vector2(3, 4)), Vector2(3, 4), "after a good night, exactly where aimed")

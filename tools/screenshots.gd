@@ -1406,6 +1406,7 @@ func _feelings_shots() -> void:
 		p._process(0.0))
 	await _own_eyes_shots()
 	await _your_career_shots()
+	await _chai_shots()
 	# A goat crossing casualty in the middle of a crash call.
 	var goat := _casualty_ward(12)
 	await _shot("199-goat", goat, func() -> void:
@@ -1646,6 +1647,33 @@ func _card_shot(shot_name: String, doctor: PlayerProfile, id: String, after: Cal
 ## The career's own part (1.48.0): somebody at the review's door, a piece of
 ## something the doctor began, a kindness, a dare, Mum's question and the page
 ## a goal leaves.
+## A doctor on three hours' sleep, and the glass of chai on the counter:
+## offered, then in the hand.
+func _chai_shots() -> void:
+	for drunk: bool in [false, true]:
+		var doctor := sample_profile_on_ward(12)
+		Life.go_to_bed(doctor, 11, 24 * 60 + 150, false)
+		var ward := Ward.new(doctor)
+		var picture := "274-two-hours" if drunk else "273-chai"
+		await _shot(picture, ward, func() -> void:
+			WardFeelings.hold = true
+			var bot := Autoplay.pick_tones(["Patient first", "Honest", "Calm"])
+			Autoplay.until(ward, func() -> bool: return ward.mode == "walk", bot)
+			ward.player.position = Vector3(Ward.DESK.x - 1.4, 0, Ward.DESK.z + 2.2)
+			if drunk:
+				ward._walk_to_glass()
+				for frame in 200:
+					if not Life.glass_today(doctor):
+						ward.update(1.0 / 30.0)
+				if not Life.glass_today(doctor):
+					push_error("274-two-hours: nobody drank it")
+			for frame in 14:
+				ward.update(1.0 / 30.0)
+			ward.settle_camera()
+			ward.set_process(false)
+			WardFeelings.hold = false)
+
+
 func _your_career_shots() -> void:
 	var review_doctor := sample_profile_on_ward(13)
 	review_doctor.relationships["tom"] = 92

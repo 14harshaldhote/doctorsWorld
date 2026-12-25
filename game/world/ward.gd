@@ -325,6 +325,9 @@ var _code_watcher: AvatarRig
 ## Things a tired doctor knocks over (stage 29): the chai and the files at
 ## the nurses' station, the tray and the files at casualty's triage desk.
 var spills := Spills.new()
+## The glass of chai at the nurses' station. A tired doctor may also drink it.
+var glass: LooseProp
+var _sip := 0.0
 ## The doctor's body in the physics (DoctorBody, physics for your doctor):
 ## walks go through it.
 var body: DoctorBody
@@ -545,6 +548,8 @@ func _build_desk() -> void:
 		prop.position = DESK + (entry[1] as Vector3)
 		add_child(prop)
 		spills.track(prop, "ward")
+		if str(entry[0]) == "chai":
+			glass = prop
 	# A drip stand parked by the end of the counter (physics for your
 	# doctor). Everyone's path goes round its pole, over its spread feet;
 	# cut the corner and it rocks.
@@ -1112,6 +1117,7 @@ func _begin_day() -> void:
 	_start_shift()
 	spills.new_day(profile.day, ShiftDay.hospital_seed(profile))
 	senses.new_day(hash("senses|%d|%d" % [ShiftDay.hospital_seed(profile), profile.day]), Life.tremor(profile))
+	glass.visible = not Life.glass_today(profile)
 	_plan_falls()
 	_reset_hands()
 	for thing in floor_props + casualty.floor_props:
@@ -1761,6 +1767,9 @@ func tap(screen_point: Vector2) -> void:
 		return
 	if not profile.wall.is_empty() and hud.tag_hit("place_wall", screen_point):
 		open_wall()
+		return
+	if _glass_waits() and hud.tag_hit("place_glass", screen_point):
+		_walk_to_glass()
 		return
 	var found := place_at(screen_point)
 	if not found.is_empty():
@@ -3334,6 +3343,10 @@ func _tick_body(delta: float) -> void:
 	if not _routes.has("you"):
 		body.rest(delta)
 	body.weight.tired = Life.tremor(profile)
+	if Life.glass_today(profile):
+		# It wears off.
+		senses.tired = body.weight.tired
+	_tick_sip(delta)
 	body.weight.tick(delta)
 	var below := _in_casualty(player)
 	var bumped := body.people(_everyone(), delta, casualty.walk_area if below else walk_area)
@@ -3362,7 +3375,7 @@ func _id_of(rig: AvatarRig) -> String:
 ## A tired doctor walking past the chai or the files (stage 29): over it
 ## goes, and a nurse has something to say about it.
 func _check_spill() -> void:
-	if place not in ["ward", "casualty"]:
+	if place not in ["ward", "casualty"] or heading == "glass":
 		return
 	var prop := spills.check(Life.tremor(profile), player.global_position, place)
 	if prop == null:
@@ -4524,6 +4537,45 @@ func _walk_to_door() -> void:
 		_arrive_heading()
 
 
+## The chai on the counter: there for a tired doctor who hasn't had it yet
+## and hasn't knocked it over.
+func _glass_waits() -> bool:
+	return place == "ward" and glass != null and glass.visible and not glass.knocked and Life.glass_waits(profile)
+
+
+func _walk_to_glass() -> void:
+	heading = "glass"
+	mode = "walk"
+	_send("you", Vector3(DESK.x - 1.1, 0, DESK.z + 0.8), WALK_SPEED)
+	if not _routes.has("you"):
+		_arrive_heading()
+
+
+## Two swallows, standing up. The ward gets its edges back.
+func drink_chai() -> void:
+	if not _glass_waits():
+		return
+	_face(player, glass.global_position)
+	glass.visible = false
+	player.hold("glass", "R")
+	player.set_gesture("sip")
+	_sip = 2.4
+	Sfx.play(self, "splash", -22.0)
+	var said := Life.drink(profile)
+	senses.tired = Life.tremor(profile)
+	hud.toast(said, LobbyHud.reading_time(said))
+
+
+func _tick_sip(delta: float) -> void:
+	if _sip <= 0.0:
+		return
+	_sip -= delta
+	if _sip <= 0.0 or _routes.has("you"):
+		_sip = 0.0
+		player.drop("R")
+		player.set_gesture("")
+
+
 func _arrive_heading() -> void:
 	if _door_wait == DOOR_OPENED:
 		_door_wait = -1.0
@@ -4539,6 +4591,8 @@ func _arrive_heading() -> void:
 			leave_casualty()
 		"cubicle":
 			_open_panel()
+		"glass":
+			drink_chai()
 
 
 ## Through the door into casualty.
@@ -5135,6 +5189,10 @@ func _update_casualty_tags(walking: bool) -> void:
 	var names := profile.wall.size()
 	hud.set_tag("place_wall", "The wall · %d" % names, _screen_of(WALL_SPOT),
 		walking and place == "ward" and names > 0)
+	# Seen from near the counter, where a tired doctor would smell it.
+	var by_glass := place == "ward" and glass != null \
+		and Vector2(player.position.x - glass.position.x, player.position.z - glass.position.z).length() < 3.2
+	hud.set_tag("place_glass", "Chai", _screen_of(DESK + Vector3(-1.2, 1.35, 0.22)), walking and by_glass and not hud.quiet and _glass_waits())
 	var story_waits := str(beat().get("id", "sign_off")) != "sign_off"
 	# People sit close on the benches: the tags make way for each other, the
 	# door's and the cubicles' first, then the waiting, sickest first.

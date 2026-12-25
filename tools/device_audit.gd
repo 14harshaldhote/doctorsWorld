@@ -104,6 +104,7 @@ func _run() -> void:
 			await _codes()
 		if "eyes" in parts:
 			await _eyes()
+			await _the_glass()
 		if "runs" in parts:
 			for day: int in [12, 30]:
 				await _runs(day)
@@ -516,6 +517,46 @@ func _at_the_mirror(mirror: MirrorMoment, gone: Callable) -> void:
 			return
 		mirror.tick(step)
 	_note(_where, "the mirror never closed")
+
+
+## A doctor on three and a half hours' sleep: the chai's tag shows near the
+## counter, and a finger on it gets the chai drunk.
+func _the_glass() -> void:
+	_where = "chai on the counter"
+	WardFeelings.hold = true
+	var doctor := PlayerProfile.new()
+	doctor.name = "Kiran Rao"
+	doctor.day = 12
+	doctor.created = true
+	doctor.opening_seen = true
+	doctor.total_xp = 800
+	doctor.set_count("hospital_seed", 4254)
+	for flag: String in ["op_rohit_done", "op_rohit_won"]:
+		doctor.set_flag(flag)
+	Life.go_to_bed(doctor, 11, 24 * 60 + 150, false)
+	var ward := Ward.new(doctor)
+	root.add_child(ward)
+	await process_frame
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(TONES[Rank.JUNIOR_RESIDENT]))
+	ward.set_process(false)
+	ward.player.position = Vector3(Ward.DESK.x - 1.6, 0, Ward.DESK.z + 2.0)
+	for frame in 40:
+		ward.update(1.0 / 30.0)
+		if frame % 10 == 9:
+			await _settle()
+	_audit()
+	if not ward.hud.tag_showing("place_glass"):
+		_note(_where, "no tag by the counter")
+	else:
+		await _real_tap(ward.hud.tag_box("place_glass").get_center())
+	for frame in 240:
+		if Life.glass_today(doctor):
+			break
+		ward.update(1.0 / 30.0)
+	if not Life.glass_today(doctor):
+		_note(_where, "a finger on the tag didn't get it drunk")
+	WardFeelings.hold = false
+	await _drop(ward)
 
 
 # --- A trolley run with no porter (stage 30) -----------------------------------------

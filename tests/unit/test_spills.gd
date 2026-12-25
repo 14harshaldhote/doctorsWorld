@@ -147,6 +147,29 @@ func test_on_the_ward_the_chai_goes_over_and_is_back_next_morning() -> void:
 	expect(not chai.knocked and chai.freeze, "back on the counter the next morning")
 
 
+func test_a_tired_doctor_drinks_the_chai_and_then_there_is_none_to_spill() -> void:
+	WardFeelings.hold = true
+	var ward := _ward(12)
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
+	ward._walk_to_glass()
+	Autoplay.until(ward, func() -> bool: return not ward._routes.has("you"), Autoplay.pick_tones(CAREFUL), null, 12.0)
+	expect(ward.glass.visible, "a rested doctor leaves it for somebody else")
+	_tired(ward.profile, 3.0)
+	var shaky := Life.tremor(ward.profile)
+	ward._walk_to_glass()
+	Autoplay.until(ward, func() -> bool: return Life.glass_today(ward.profile), Autoplay.pick_tones(CAREFUL), null, 12.0)
+	expect(Life.glass_today(ward.profile), "walked over and drank it")
+	expect_equal(ward.player.held("R"), "glass", "from a glass in the hand")
+	expect(not ward.glass.visible, "the one off the counter")
+	expect(Life.tremor(ward.profile) < shaky * 0.5, "and the hands are steadier")
+	for frame in 90:
+		ward.update(1.0 / 30.0)
+	expect_equal(ward.player.held("R"), "", "the glass is put down again")
+	for step in 200:
+		var fell := ward.spills.check(1.0, ward.glass.global_position + Vector3(2.0 * float(step % 2), 0, 0), "ward")
+		expect(fell != ward.glass, "nobody knocks over a glass that isn't there")
+
+
 func test_every_spoken_spill_line_has_a_recording() -> void:
 	VoiceBank.reset()
 	var missing := []

@@ -56,7 +56,8 @@ func check(tired: float, at: Vector3, place: String) -> LooseProp:
 		return null
 	for entry in props:
 		var prop: LooseProp = entry["prop"]
-		if str(entry["place"]) != place or not is_instance_valid(prop) or prop.knocked or not prop.is_inside_tree():
+		if str(entry["place"]) != place or not is_instance_valid(prop) or prop.knocked or not prop.visible \
+				or not prop.is_inside_tree():
 			continue
 		var key := prop.get_instance_id()
 		var close := Vector2(prop.global_position.x - at.x, prop.global_position.z - at.z).length() < REACH

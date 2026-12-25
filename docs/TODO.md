@@ -13,9 +13,9 @@ voice is recorded and checked before it ships.
    what you actually did that day ("Day 5. Mrs. Raman died on my shift.
    Nobody blamed me. That was worse."). Over a career you read back your own
    story. Text only, so it needs no new voices.
-   - [ ] Pages built from the day's notable acts (deaths, saves, lies,
-     choices, fights, after-hours nights)
-   - [ ] Diary on the phone, readable any time; never the same page twice
+   - [x] Pages built from the day's notable acts (deaths, saves, lies,
+     choices, fights, after-hours nights) (1.28.0)
+   - [x] Diary on the phone, readable any time; never the same page twice (1.28.0)
 
 2. **Your feelings, picked by you.** At hard moments (bad news, the
    after-hours offer, a death) you pick how you feel: guilty, numb, angry or
@@ -28,7 +28,8 @@ voice is recorded and checked before it ships.
    crash. Chai, food and sleep fix it. The game already makes tiredness hurt
    your surgery; this makes you feel it instead of reading it.
    - [x] Blur, shake and heartbeat tied to sleep, hunger and stress (1.27.0; short nights add up since 1.27.1)
-   - [ ] Chai, food and sleep clear them; always fair and readable
+   - [x] Chai, food and sleep clear them; always fair and readable (food and
+     sleep 1.27.1, the glass of chai on the ward 1.48.0)
 
 4. **More scenes through your own eyes.** Surgery already is first person.
    Add the 3 a.m. corridor, the walk to the family waiting room, and your
@@ -70,7 +71,7 @@ voice is recorded and checked before it ships.
 8. **Consequences come back.** Every big thing you do is noted, and weeks
    later it returns. A family you lied to files a complaint. Riverside
    Confessions posts about your night out.
-   - [ ] A record of what you did that story pieces can call back
+   - [x] A record of what you did that story pieces can call back (1.28.0)
 
 9. **A storyteller that reads you.** The pacing director gets smarter. If
     you're winning too easily, a crisis comes. If you're losing badly, a

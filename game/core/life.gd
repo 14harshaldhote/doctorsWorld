@@ -35,6 +35,14 @@ const ATE := "life_ate"
 ## Sleep owed, in tenths of an hour: after the last night (DEBT), and as it
 ## stood going into that night (DEBT_IN, which today's tiredness reads).
 const DEBT := "life_debt"
+## The glass of chai on the nurses' counter: the day it was last drunk, the
+## minute of that day, and how many so far. It takes this share of the
+## shaking away, and stands there for a doctor this tired.
+const GLASS_DAY := "life_glass_day"
+const GLASS_AT := "life_glass_at"
+const GLASSES := "life_glasses"
+const GLASS_EASES := 0.65
+const GLASS_FROM := 0.2
 const DEBT_IN := "life_debt_in"
 ## The last day the doctor called home, and the day Mum came to the ward.
 const CALLED := "life_called"
@@ -211,7 +219,37 @@ static func tremor(profile: PlayerProfile) -> float:
 		return 0.0
 	var good := float(rule("good_sleep", 6.5))
 	var worst := float(rule("worst_sleep", 4.0))
-	return clampf((good - hours) / maxf(0.1, good - worst), 0.0, 1.0)
+	return clampf((good - hours) / maxf(0.1, good - worst), 0.0, 1.0) * (1.0 - GLASS_EASES * _glass_holds(profile))
+
+
+## The glass on the nurses' counter: one a shift, for a doctor whose hands
+## need it.
+static func glass_waits(profile: PlayerProfile) -> bool:
+	return not glass_today(profile) and tremor(profile) >= GLASS_FROM
+
+
+static func glass_today(profile: PlayerProfile) -> bool:
+	return profile.count(GLASS_DAY) == profile.day and profile.count(GLASSES) > 0
+
+
+## The doctor drinks it. Returns the sentence for it, a new one each time
+## while there are any.
+static func drink(profile: PlayerProfile) -> String:
+	var had := profile.count(GLASSES)
+	profile.set_count(GLASS_DAY, profile.day)
+	profile.set_count(GLASS_AT, profile.minutes)
+	profile.add_count(GLASSES, 1)
+	var lines: Array = rule("glass", [])
+	return str(lines[had]) if had < lines.size() else str(rule("glass_again", ""))
+
+
+## How much of the glass is still working, 1 to 0: all of it for two hours,
+## then it goes over the next one.
+static func _glass_holds(profile: PlayerProfile) -> float:
+	if not glass_today(profile):
+		return 0.0
+	var since := profile.minutes - profile.count(GLASS_AT)
+	return clampf(1.0 - float(since - 120) / 60.0, 0.0, 1.0)
 
 
 ## A line about the night, for the morning. A band may hold several, told

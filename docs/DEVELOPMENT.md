@@ -2415,6 +2415,13 @@ only written, and `tools/playthrough.gd` puts the said ones into each day's
   `Triggered` (its own place in the day), then one of `Storyteller`, `Web`,
   `Moods` and `Firsts`.
 
+- **Cards make room.** When the words don't fit, `MomentCard` puts two short
+  choices side by side, then takes the free width; what's left scrolls.
+- **The glass of chai** on the nurses' counter. A doctor who slept badly
+  (`Life.GLASS_FROM`) sees its tag near the counter, once a shift. It takes
+  most of the shaking away for two hours (`Life.drink`, `GLASS_EASES`), in
+  theatre too.
+
 Checks: `tests/unit/test_spine.gd`, `test_web.gd`, `test_storyteller.gd`,
 `test_chase.gd`, and the line "cards on the ward" at the end of
 `tools/soak.gd`.

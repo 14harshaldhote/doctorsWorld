@@ -77,7 +77,7 @@ jobs:
           # So does a scene that never came to its moment (its picture is black).
           if grep -h "never reached" shots-*.log; then exit 1; fi
           ls -la screenshots
-          test "$(ls screenshots/*.png | wc -l)" -eq 504
+          test "$(ls screenshots/*.png | wc -l)" -eq 508
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v6

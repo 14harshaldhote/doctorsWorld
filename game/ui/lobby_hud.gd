@@ -854,6 +854,12 @@ func tag_hit(id: String, at: Vector2) -> bool:
 	return tag != null and tag.visible and Rect2(tag.position, tag.size).grow(UiKit.px(12)).has_point(at)
 
 
+## Where a tag is on the glass.
+func tag_box(id: String) -> Rect2:
+	var tag: Control = _tags.get(id)
+	return Rect2(tag.position, tag.size) if tag != null else Rect2()
+
+
 func tag_showing(id: String) -> bool:
 	var tag: Control = _tags.get(id)
 	return tag != null and tag.visible
