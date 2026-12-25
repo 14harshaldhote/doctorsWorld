@@ -109,6 +109,7 @@ func _run_suite() -> bool:
 			# Whole days are played without the scenes of the doctor's own (OwnEyes);
 			# the tests that are about those switch them on.
 			OwnEyes.hold = true
+			WardFeelings.hold = false
 			var case: TestCase = script.new()
 			case.tree = self
 			# A test may wait for a frame. Without this wait it would count as

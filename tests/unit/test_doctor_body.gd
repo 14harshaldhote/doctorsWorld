@@ -110,6 +110,8 @@ func test_walks_on_the_ward_go_through_the_body_and_never_get_stuck() -> void:
 	expect(ward.body != null and ward.player.body == ward.body, "the doctor has a body on the ward")
 	var ends: Array[Vector3] = [Vector3(-7.4, 0, -0.9), Vector3(8.4, 0, 1.6), Vector3(0.2, 0, 2.6), Vector3(4.6, 0, 0.3),
 		Vector3(-3.0, 0, 3.0), Vector3(6.9, 0, -1.6)]
+	# Nobody stops them for a word: only the walking counts here.
+	WardFeelings.hold = true
 	for end in ends:
 		ward._send("you", end, Ward.WALK_SPEED)
 		var frames := 0
@@ -119,6 +121,7 @@ func test_walks_on_the_ward_go_through_the_body_and_never_get_stuck() -> void:
 		var goal := ward.walk_area.closest_walkable(Vector2(end.x, end.z))
 		expect(Vector2(ward.player.position.x, ward.player.position.z).distance_to(goal) < 0.7,
 			"walked to %s (ended at %s)" % [end, ward.player.position])
+	WardFeelings.hold = false
 	expect_equal(ward.body.ghosted, 0, "the body never had to be let through anything")
 
 

@@ -26,6 +26,7 @@ func _doctor(day: int) -> PlayerProfile:
 
 ## Day 12 on the ward, two hours' sleep and no dinner, walking.
 func _ward() -> Ward:
+	WardFeelings.hold = true
 	var ward := add_node(Ward.new(_doctor(12))) as Ward
 	Autoplay.until(ward, func() -> bool: return ward.mode == "walk", Autoplay.pick_tones(CAREFUL))
 	ward._toasts.clear()

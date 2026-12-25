@@ -313,6 +313,7 @@ func _says(steps: Array) -> Array:
 # --- In casualty -----------------------------------------------------------------------
 
 func _ward(day: int = 20) -> Ward:
+	WardFeelings.hold = true
 	return add_node(Ward.new(_doctor(day))) as Ward
 
 

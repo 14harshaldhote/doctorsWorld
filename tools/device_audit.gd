@@ -78,7 +78,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var device := str(args[0]) if args.size() > 0 else "mac"
-	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,runs,cricket,faints,table,inside,beds,rounds,days").split(",")
+	var parts := (str(args[1]) if args.size() > 1 else "ops,lab,codes,eyes,runs,cricket,faints,table,inside,beds,rounds,days").split(",")
 	var days := int(args[2]) if args.size() > 2 else 30
 	Speech.enabled = false
 	TouchScroll.watch(self)
@@ -102,6 +102,8 @@ func _run() -> void:
 			await _lab()
 		if "codes" in parts:
 			await _codes()
+		if "eyes" in parts:
+			await _eyes()
 		if "runs" in parts:
 			for day: int in [12, 30]:
 				await _runs(day)
@@ -377,17 +379,143 @@ func _codes() -> void:
 			_note(_where, "the arrest never finished")
 		if ward.view != null:
 			ward.view.done_pressed.emit()
-		for frame in 30:
+		await _after_a_code(ward, step)
+	ward.free()
+	await process_frame
+
+
+## What a hard one leaves behind, till the doctor is free again: the washroom
+## mirror (Heart), the corridor to the family (EyesWalk) and the family.
+func _after_a_code(ward: Ward, step: float) -> void:
+	var after := _where
+	for turn in 6:
+		for frame in 60:
 			ward.update(step)
-		if ward.family_card() != null:
+		if ward.eyes is MirrorMoment:
+			_where = after + ", the mirror"
+			await _at_the_mirror(ward.eyes as MirrorMoment, func() -> bool: return ward.eyes == null)
+		elif ward.eyes is EyesWalk:
+			_where = after + ", the walk"
+			await _walk_by_finger(ward.eyes as EyesWalk)
+		elif ward.family_card() != null:
+			_where = after + ", the family"
 			ward.family_card().choose(str(Fates.TELLINGS[0]))
 			await _settle()
 			_audit()
 			ward.family_card().done_button.pressed.emit()
-		for frame in 30:
-			ward.update(step)
-	ward.free()
-	await process_frame
+		else:
+			break
+	_where = after
+
+
+# --- The doctor's own eyes (1.47.0) --------------------------------------------------
+
+## The three walks and the washroom mirror, by finger: hold to walk, look
+## round, answer, try feelings on and keep one.
+func _eyes() -> void:
+	for id: String in ["gate", "night", "family"]:
+		_where = "the walk " + id
+		var doctor := PlayerProfile.new()
+		doctor.name = "Kiran Rao"
+		doctor.day = 1 if id == "gate" else 12
+		doctor.created = true
+		var screen := WalkScreen.new(doctor, id)
+		root.add_child(screen)
+		screen.set_process(false)
+		await _walk_by_finger(screen.walk)
+		await _drop(screen)
+	_where = "the washroom mirror"
+	var room := Node3D.new()
+	root.add_child(room)
+	var mirror := MirrorMoment.new("code_lost", PlayerProfile.new())
+	mirror.begin(room)
+	await _at_the_mirror(mirror, func() -> bool: return mirror.over)
+	mirror.end()
+	await _drop(room)
+
+
+func _walk_by_finger(walk: EyesWalk) -> void:
+	var step := 1.0 / 30.0
+	var asked := 0
+	var down := false
+	var looked := false
+	var ended := false
+	for frame in int(300.0 / step):
+		ended = not is_instance_valid(walk) or walk.over
+		if ended:
+			break
+		if not walk.choices.is_empty() and walk.offered > 0.8:
+			await _settle()
+			_audit(walk)
+			asked += 1
+			var answer := walk.button("Choice%d" % (asked % walk.choices.size()))
+			await _real_tap(answer.get_global_rect().get_center())
+			if not walk.choices.is_empty():
+				_note(_where, "answer %d didn't take a tap" % asked)
+				walk.choose(0)
+		elif walk.walk_button.visible and not down:
+			await _settle()
+			_audit(walk)
+			if not AutoPlayer.safe_rect(walk.walk_button).encloses(walk.walk_button.get_global_rect()):
+				_note(_where, "the walk button is off the screen's safe part")
+			AutoPlayer.push_mouse(root, walk.walk_button.get_global_rect().get_center(), true)
+			down = true
+			await process_frame
+			if not walk.walking():
+				_note(_where, "holding the button doesn't walk")
+				break
+		elif walk.held() and down:
+			AutoPlayer.push_mouse(root, walk.walk_button.get_global_rect().get_center(), false)
+			down = false
+			await process_frame
+			if not looked:
+				looked = true
+				var before := walk.camera.global_basis
+				var from := walk.glass.size * Vector2(0.4, 0.4)
+				AutoPlayer.push_mouse(root, from, true)
+				var pull := InputEventMouseMotion.new()
+				pull.button_mask = MOUSE_BUTTON_MASK_LEFT
+				pull.relative = Vector2(walk.glass.size.x * 0.2, 0)
+				pull.position = from + pull.relative
+				pull.global_position = pull.position
+				root.push_input(pull, true)
+				for more in 10:
+					walk.tick(step)
+				if before.is_equal_approx(walk.camera.global_basis):
+					_note(_where, "a finger doesn't turn the head")
+				AutoPlayer.push_mouse(root, from + Vector2(walk.glass.size.x * 0.2, 0), false)
+		walk.tick(step)
+		if frame % 30 == 29:
+			await process_frame
+	if down:
+		AutoPlayer.push_mouse(root, Vector2.ONE, false)
+	if not ended:
+		_note(_where, "the walk never got to its end")
+
+
+func _at_the_mirror(mirror: MirrorMoment, gone: Callable) -> void:
+	var step := 1.0 / 30.0
+	for frame in 60:
+		mirror.tick(step)
+	await _settle()
+	_audit(mirror)
+	for which: String in Heart.order():
+		await _real_tap(mirror.button("Feel_" + which).get_global_rect().get_center())
+		if mirror.trying != which:
+			_note(_where, "%s didn't take a tap" % which)
+			mirror.try_on(which)
+		for frame in 15:
+			mirror.tick(step)
+		await _settle()
+		_audit(mirror)
+	for frame in 60:
+		mirror.tick(step)
+	await _real_tap(mirror.keep_button.get_global_rect().get_center())
+	for frame in 300:
+		if bool(gone.call()):
+			return
+		mirror.tick(step)
+	_note(_where, "the mirror never closed")
 
 
 # --- A trolley run with no porter (stage 30) -----------------------------------------
@@ -1525,11 +1653,6 @@ func _back_to_the_career() -> void:
 	await _settle()
 	if _main.screen != title or title.leaving != null:
 		_note(_where, "keeping the career did not close the card")
-	await _press_real(title, "Continue")
-	await _settle()
-	if _main.screen == title:
-		_note(_where, "Continue did nothing")
-		_main.show_hospital()
 	# A career that was begun without a name is asked for one, and one from
 	# an old version is asked about its name and who the doctor is.
 	var unnamed := PlayerProfile.new()
@@ -1547,7 +1670,13 @@ func _back_to_the_career() -> void:
 		root.add_child(asked)
 		await _settle()
 		_audit(asked)
-		_drop(asked)
+		await _drop(asked)
+	_where = "leaving a career"
+	await _press_real(title, "Continue")
+	await _settle()
+	if _main.screen == title:
+		_note(_where, "Continue did nothing")
+		_main.show_hospital()
 
 
 func _days(last_day: int) -> void:
@@ -1656,7 +1785,7 @@ func _days(last_day: int) -> void:
 		elif screen is WalkScreen:
 			var walk := (screen as WalkScreen).walk
 			for piece in 300:
-				if walk.over or _main.screen != screen:
+				if _main.screen != screen or not is_instance_valid(walk) or walk.over:
 					break
 				Autoplay.walk_on(screen as WalkScreen, 0.5)
 				await process_frame
