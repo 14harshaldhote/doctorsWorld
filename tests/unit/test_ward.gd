@@ -59,6 +59,8 @@ func _play_day(ward: Ward, tones: Array, bot: AutoPlayer = null) -> bool:
 
 
 func test_freeing_beds_sends_lakshmi_home_and_she_comes_back() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward()
 	expect(_play_day(ward, ["Agree"] + CAREFUL))
 	expect(ward.profile.has_flag("beds_agreed"))
@@ -142,6 +144,8 @@ func test_the_night_on_call_and_the_rider() -> void:
 
 
 func test_following_policy_at_night_puts_salim_in_intensive_care() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(6, ["beds_checked"])
 	expect(_play_day(ward, ["Policy"] + CAREFUL))
 	expect(ward.profile.has_flag("rider_waited"))

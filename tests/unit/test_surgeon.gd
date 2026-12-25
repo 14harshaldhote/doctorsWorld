@@ -354,6 +354,8 @@ func test_day_twenty_you_stand_beside_dr_rao_when_he_tells_her() -> void:
 
 
 func test_writing_adhesions_is_remembered() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(20, ["jump_19", "op_kurup_struggled", "kurup_told_later"])
 	var before := ward.profile.trust("iyer", 50)
 	expect(_play_day(ward, CARELESS), "the day ends")
@@ -407,6 +409,8 @@ func test_the_interview_makes_a_head_of_department() -> void:
 
 
 func test_the_board_has_read_the_pathology_report() -> void:
+	# What this one decision costs, without a small scene earning it back.
+	WardFeelings.hold = true
 	var ward := _ward(23, ["jump_19", "candour_hidden", "candour_lied"])
 	expect(_play_day(ward, CARELESS), "the day ends")
 	expect(ward.profile.has_flag("hod_blamed"))
