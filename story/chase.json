@@ -120,7 +120,7 @@
 					"after": "There's a pause. She'd like to know how many there are, and who's counting. Then she says that whoever counts them had better check that they've eaten.",
 					"line": {
 						"say": "mum",
-						"text": "The best! Achha. I'll tell the milkman. But sleep also, okay? The best ones sleep."
+						"text": "The best! Good. I'll tell the milkman. But sleep also, okay? The best ones sleep."
 					},
 					"flag": "goal_best"
 				},

@@ -707,6 +707,23 @@
    "Late, I covered. Not for you. For the ward."
   ]
  },
+ "grace\tI was passing. With the register. Open at a page.": {
+  "where": "spine/guests/grace/1",
+  "who": "grace",
+  "lines": [
+   "I was passing. With the register. Open at a page.",
+   "That's every night this doctor stayed after the shift ended. Nobody paid for it. I wrote it down, so that somebody would have to know."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "04494a7742f27dc7",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I was passing, with the register, open at a page.",
+   "That's every night. This doctor stayed after the shift ended. Nobody paid for it. I wrote it down so that somebody would have to know."
+  ]
+ },
  "grace\tI went to the Matron. She said, Grace, he's a good surgeon and you're a pretty girl, and both of those things will pass. Be patient.": {
   "where": "after_hours/ah_e_grace",
   "who": "grace",
@@ -753,6 +770,23 @@
      "extra words: heard 'So, I started a file. Every girl after me, every boy too. Every name, every boy too. Every name, every date. When I came here, I brought it with me.'"
     ]
    }
+  ]
+ },
+ "grace\tI'm not here to speak. I'm here to stand. You can all see me standing.": {
+  "where": "spine/guests/grace/0",
+  "who": "grace",
+  "lines": [
+   "I'm not here to speak. I'm here to stand. You can all see me standing.",
+   "Thirty-one years, and I've stood for two people. The first one was a cook."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "f601c64ab5e2ec49",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I'm not here to speak. I'm here to stand. You can all see me standing.",
+   "Thirty-one years and I've stood for two people, the first one was a cook."
   ]
  },
  "grace\tIn writing! Dr. Rao never put anything in writing.": {
@@ -2078,6 +2112,23 @@
    "I started without you and told everyone you were held up. You were held up by yourself.\""
   ]
  },
+ "iyer\tI'm not on the list, Nirmala. I'm never on the list. It saves a great deal of time.": {
+  "where": "spine/guests/iyer/0",
+  "who": "iyer",
+  "lines": [
+   "I'm not on the list, Nirmala. I'm never on the list. It saves a great deal of time.",
+   "I've trained forty surgeons. I check on thirty-nine of them."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "8d51d8401938955b",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I'm not on the list, Nimala. I'm never on the list. It saves a great deal of time.",
+   "I've trained 40 surgeons, I check on 39 of them."
+  ]
+ },
  "iyer\tI've read this file three times. I don't think anyone could have stopped it. Convince me otherwise.": {
   "where": "review/review/framing/nobody",
   "who": "iyer",
@@ -3041,6 +3092,23 @@
    "Round first, emails later. The emails have never once got better overnight."
   ]
  },
+ "iyer\tYou'll have to manage with one more chair.": {
+  "where": "spine/guests/iyer/1",
+  "who": "iyer",
+  "lines": [
+   "You'll have to manage with one more chair.",
+   "I once stood at this table and asked for a bigger theatre. Today I'm asking for nothing. Look who's sitting there. I've already got it."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "a615b233c5078bd2",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "You'll have to manage with one more chair.",
+   "I once stood at this table and asked for a bigger theatre. Today I'm asking for nothing. Look who's sitting there. I've already got it.\""
+  ]
+ },
  "joseph\tI want to see my granddaughter married in December. If a tube in my nose gets me there, then a tube it is.": {
   "where": "ward/joseph_family/choose0.then",
   "who": "joseph",
@@ -3230,6 +3298,40 @@
    "I put my own cylinder on. Then I put the meter on the wall for company. It nearly cried.",
    "The dial said a hundred percent, the dial's a very confident liar, he's asleep on my cylinder, he's pink, and he snores.",
    "I've told his wife there was a small delay with the wall."
+  ]
+ },
+ "khan\tI'm the one who wakes them up afterwards. So I hear what people say about their doctor before they know who's listening.": {
+  "where": "spine/guests/khan/0",
+  "who": "khan",
+  "lines": [
+   "I'm the one who wakes them up afterwards. So I hear what people say about their doctor before they know who's listening.",
+   "They say, 'the one who told me everything'. I looked it up. There's only one."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "e0d5468fba3ad94b",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I'm the one who wakes them up afterwards, so I hear what people say about their doctor before they know who's listening.",
+   "They say, the one who told me everything, I looked it up, there's only one."
+  ]
+ },
+ "khan\tI've got a patient asleep next door, so I'll be as quick as a person can be.": {
+  "where": "spine/guests/khan/1",
+  "who": "khan",
+  "lines": [
+   "I've got a patient asleep next door, so I'll be as quick as a person can be.",
+   "When the numbers fall, some doctors look at me. This one looks at the patient. That's all. Good morning."
+  ],
+  "style": "plain",
+  "take": 0,
+  "digest": "65fce98effbbeeb4",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I've got a patient to sleep next door, so I'll be as quick as a person can be.",
+   "When the numbers fall, some doctors look at me. This one looks at the patient, that's all. Good morning."
   ]
  },
  "khan\tMy daughter asked what anaesthesia feels like. I said it's the best sleep you'll ever have, without the dreams.": {
@@ -4838,6 +4940,23 @@
    "His name's Salim Sheikh, that was his daughter, his wife's on her way"
   ]
  },
+ "priya\tMe again. I've brought a list. It's long, so I'll only read the end.": {
+  "where": "spine/guests/priya/1",
+  "who": "priya",
+  "lines": [
+   "Me again. I've brought a list. It's long, so I'll only read the end.",
+   "It says, 'still asks me if I've eaten'. That's the whole speech. Bye."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "fd50c064c653c3cd",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Me again. I've brought a list. It's long, so I'll only read the end.",
+   "It says, still asks me if I've eaten, that's the whole speech, bye!"
+  ]
+ },
  "priya\tMotorbike. No helmet. Someone brought him in and left. No wallet, no name.": {
   "where": "ward/rider_arrive",
   "who": "priya",
@@ -4963,6 +5082,23 @@
   "heard": [
    "Sorry to call you in, Doctor. It's Dr. Aurora from Radiology. An auto-driver brought him in. Beaten. Two broken ribs. A cut over the eye. Phone gone. Wallet gone.",
    "He keeps saying he fell, nobody falls on four sides."
+  ]
+ },
+ "priya\tSorry, sir. Nobody called me. I came anyway. I've got four minutes, and a bedpan waiting.": {
+  "where": "spine/guests/priya/0",
+  "who": "priya",
+  "lines": [
+   "Sorry, sir. Nobody called me. I came anyway. I've got four minutes, and a bedpan waiting.",
+   "Thing is, this one says sorry to patients. Out loud. You know how rare that is? I've counted. It's this one."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "a70e959d1d348ea7",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Sorry, sir. Nobody called me. I came anyway. I got four minutes and a bedpan waiting.",
+   "Thing is, this one says sorry to patients, out loud, you know how rare that is, I've counted, it's this one."
   ]
  },
  "priya\tThat's five. Sister Grace is going to hear about this from me, personally.": {
@@ -5762,6 +5898,40 @@
    "Quiz me. Anything. Ask something horrible and pretend I'm not sweating."
   ]
  },
+ "sethi\tFor the record, I was passing. I pass here a lot.": {
+  "where": "spine/guests/sethi/0",
+  "who": "sethi",
+  "lines": [
+   "For the record, I was passing. I pass here a lot.",
+   "I've tried very hard to find something wrong with this one. I've got a folder. It's thin. It's annoying."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "1455c5b244e10797",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "For the record, I was passing. I pass here a lot.",
+   "I've tried very hard to find something wrong with this one. I've got a folder. It's thin. It's annoying"
+  ]
+ },
+ "sethi\tI'm here to object. Give me a minute. I'll think of something.": {
+  "where": "spine/guests/sethi/1",
+  "who": "sethi",
+  "lines": [
+   "I'm here to object. Give me a minute. I'll think of something.",
+   "No. Nothing. It's gone. I'd like it minuted that I tried."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "2267d8203d1ff6c8",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I'm here to object. Give me a minute. I'll think of something.",
+   "No, nothing, it's gone, I'd like it minuteed that I tried."
+  ]
+ },
  "sethi\tI've been awake so long my coffee is drinking me now.": {
   "where": "evenings/ch_sethi_1",
   "who": "sethi",
@@ -6490,6 +6660,30 @@
    "Don't tell her, or do. Honestly, she might be proud."
   ]
  },
+ "tom\tExcuse me. Theatre's empty for ten minutes, so I'm here as a private person.": {
+  "where": "spine/guests/tom/0",
+  "who": "tom",
+  "lines": [
+   "Excuse me. Theatre's empty for ten minutes, so I'm here as a private person.",
+   "I've handed instruments to eleven surgeons. This one looks at the patient's face before the knife. Every time. Nobody asked for that."
+  ],
+  "style": "soft",
+  "take": 1,
+  "digest": "f0677948fbcba8e5",
+  "ok": true,
+  "tried": [
+   {
+    "take": 0,
+    "why": [
+     "extra words: heard \"excuse me, the air does empty for 10 minutes so I'm here as a private person\""
+    ]
+   }
+  ],
+  "heard": [
+   "Excuse me. Theatres empty for ten minutes, so I'm here as a private person.",
+   "I've handed instruments to eleven surgeons. This one looks at the patient's face before the knife, every time. Nobody asked for that."
+  ]
+ },
  "tom\tFestival week. Somebody left four boxes of kaju katli at the desk. Somebody else has eaten three.": {
   "where": "seasons/scenes/festival/lines",
   "who": "tom",
@@ -6539,6 +6733,23 @@
   "heard": [
    "I am going to ask her out to a film a proper film in a hole not on my phone in the changing room",
    "Don't tell Grace. Grace has a rule about romance on Ward 4. The rule is, Grace finds out."
+  ]
+ },
+ "tom\tI've put a tie on. Please notice the tie.": {
+  "where": "spine/guests/tom/1",
+  "who": "tom",
+  "lines": [
+   "I've put a tie on. Please notice the tie.",
+   "I hum when I'm happy. Ask anybody what theatre sounds like when this one operates. That's my evidence."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "20747a2378881f0d",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I've put a tie on. Please notice the tie.",
+   "I hum when I'm happy. Ask anybody what theater sounds like when this one operates. That's my evidence."
   ]
  },
  "tom\tMorning, Doctor. Same as the lab, just faster. He's already asleep in there.": {
@@ -7102,6 +7313,23 @@
    "Bed three goes home tomorrow. She's asleep. Casualty says, Be creative. I don't know what that means at three in the morning."
   ]
  },
+ "zoya\tHi. Sorry. I'm not supposed to be here. That's kind of the point of me.": {
+  "where": "spine/guests/zoya/0",
+  "who": "zoya",
+  "lines": [
+   "Hi. Sorry. I'm not supposed to be here. That's kind of the point of me.",
+   "I've got bad handwriting, no sleep and one good teacher. Guess which one I'm here about."
+  ],
+  "style": "mock",
+  "take": 0,
+  "digest": "e4ea9d881e9f6a20",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "Hi. Sorry, I'm not supposed to be here. That's kind of the point of me.",
+   "I've got bad handwriting, no sleep, and one good teacher. Guess which one I'm here about?"
+  ]
+ },
  "zoya\tI have three alarms. One normal, one loud, and one that's just my mother saying my full name.": {
   "where": "evenings/ch_zoya_2",
   "who": "zoya",
@@ -7117,6 +7345,23 @@
   "heard": [
    "I have three alarms, one normal, one loud, and one that's just my mother saying my full name.",
    "The third one works every time. Trauma is a powerful motivator."
+  ]
+ },
+ "zoya\tI made slides. Dr. Sethi told me not to. There are only two.": {
+  "where": "spine/guests/zoya/1",
+  "who": "zoya",
+  "lines": [
+   "I made slides. Dr. Sethi told me not to. There are only two.",
+   "This is me on my first day. This is me yesterday. I'd like to thank whoever's responsible. Next slide. Oh. That was it."
+  ],
+  "style": "lively",
+  "take": 0,
+  "digest": "e43846737c0b244f",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "I made slides. Dr. Sethi told me not to. There are only two.",
+   "This is me on my first day, this is me yesterday. I'd like to thank whoever's responsible. Next slide. Oh, that was it."
   ]
  },
  "zoya\tI'm here! Tell me what to do. Anything. I'll take over when you tire.": {
