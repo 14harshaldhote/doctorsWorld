@@ -1,0 +1,46 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 11 1 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+passage ok iyer
+
+S3 Token -> Mel Inference...
+
+clip ok 1 dagdu	I've waited for that fan since the summer, Doctor. Now
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	He sat for six minutes. He said that he was tying his 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	Fatima has left her red notebook on your chair. The one
+
+S3 Token -> Mel Inference...
+
+clip ok 1 malhotra	I'd like it minuted that casualty has six new bench
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_warm	You wrote the time on my hand, Doctor. Next time
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rao	Who's that at the door? This is a review, not a railway 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tara	The nineteenth. Both of us, awake, in clothes without p
+
+S3 Token -> Mel Inference...
+
+clip ok 1 veer	We'll eat something hot, while it's hot. I've heard abo
+DONE

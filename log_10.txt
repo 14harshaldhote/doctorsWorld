@@ -1,0 +1,46 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 10 1 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+passage ok iyer
+
+S3 Token -> Mel Inference...
+
+clip ok 1 dagdu	I used to salute him, Doctor. Every morning. He'd say,
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	All these years I've wanted somebody on that bench at 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 hema	Here. Sit. No, I'm not a nurse. Not till July. So I've 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 khan	You drove all night to hold a retractor. Nobody puts th
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_warm	You kept one driver going, Doctor. Here's the re
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	None of us could, Doctor. I've got a degree in it. Car
+
+S3 Token -> Mel Inference...
+
+clip ok 1 sethi	It was Dr. Iyer. She put me first. I told everybody it
+
+S3 Token -> Mel Inference...
+
+clip ok 1 veer	Pen! You've put me in pen. My mother has waited thirty 
+DONE
