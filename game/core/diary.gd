@@ -112,6 +112,7 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 	# What the mirror saw (1.47.0).
 	_add(lines, Heart.diary_line(profile, day))
 	# What somebody did in a mood (1.47.0).
+	_add(lines, Storyteller.diary_line(profile, day))
 	_add(lines, Web.diary_line(profile, day))
 	_add(lines, Moods.diary_line(profile, day))
 	var first := Firsts.diary_line(profile, day)

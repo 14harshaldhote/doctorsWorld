@@ -52,6 +52,9 @@ var pending: Array = []
 ## Lifts and silliness used today, by id.
 var used := {}
 var rng: SeededRandom
+## Which way the storyteller leans today: "down" (it's been going badly, so
+## it's kinder), "up" (it's been going well, so it pushes) or "".
+var side := ""
 
 var _last_trouble := -100000
 var _last_silly := -100000
@@ -64,6 +67,11 @@ var _looked := {}
 
 func _init(seed_value: int = 1) -> void:
 	rng = SeededRandom.new(absi(hash("director|%d" % seed_value)) % 1000003 + 1)
+
+
+## One of the pacing numbers, leaned the way the storyteller leans today.
+func _paced(key: String, fallback: float) -> float:
+	return maxf(0.0, float(Feelings.rule(key, fallback)) + (Storyteller.shift_for(side, key) if not side.is_empty() else 0))
 
 
 ## The day's moment, if today has one: a few days a week, at a time the
@@ -84,7 +92,7 @@ func step(sim: ShiftSim, events: Array[Dictionary], first: int) -> void:
 		_note(sim, events[index])
 	var waiting := sim.waiting().size()
 	tension = maxf(0.0, tension - float(Feelings.rule("decay", 0.35)) / (1.0 + float(Feelings.rule("busy_hold", 0.12)) * waiting))
-	var hard := float(Feelings.rule("hard", 55))
+	var hard := float(_paced("hard", 55))
 	if tension >= hard:
 		_hard = true
 	elif _hard and tension < hard * 0.5:
@@ -131,10 +139,10 @@ func _note(sim: ShiftSim, event: Dictionary) -> void:
 ## while, and the patient nobody could save held back till it's over.
 func _breather(sim: ShiftSim) -> void:
 	_hard = false
-	breather_until = sim.minute + int(Feelings.rule("breather_minutes", 90))
+	breather_until = sim.minute + int(_paced("breather_minutes", 90))
 	if sim.doomed_at >= 0 and sim.doomed_at < breather_until:
 		sim.doomed_at = breather_until + rng.next_int_in(10, 40)
-	if lifts >= int(Feelings.rule("lift_max", 2)):
+	if lifts >= int(_paced("lift_max", 2)):
 		return
 	var id := Feelings.pick_lift(rng, flags, sim.day, used)
 	if id.is_empty():
@@ -164,10 +172,10 @@ func _maybe_silly(sim: ShiftSim, patient: ShiftPatient) -> void:
 
 ## A long quiet stretch brings an ambulance the day's arrivals didn't.
 func _maybe_trouble(sim: ShiftSim, events: Array[Dictionary]) -> void:
-	if sim.day < int(Feelings.rule("trouble_from_day", 6)) or quiet < int(Feelings.rule("quiet_minutes", 85)):
+	if sim.day < int(Feelings.rule("trouble_from_day", 6)) or quiet < int(_paced("quiet_minutes", 85)):
 		return
-	if sim.minute < breather_until or troubles >= int(Feelings.rule("trouble_max", 2)) \
-			or sim.minute - _last_trouble < int(Feelings.rule("trouble_gap", 150)):
+	if sim.minute < breather_until or troubles >= int(_paced("trouble_max", 2)) \
+			or sim.minute - _last_trouble < int(_paced("trouble_gap", 150)):
 		return
 	var options := []
 	for id: String in Conditions.ids():
@@ -180,9 +188,15 @@ func _maybe_trouble(sim: ShiftSim, events: Array[Dictionary]) -> void:
 	troubles += 1
 	quiet = 0
 	_last_trouble = sim.minute
-	var patient := sim.make_aside_from(rng, str(rng.pick(options)))
-	patient.trouble = true
-	sim.add_patient(events, patient)
+	# On a winning run the second one comes with company.
+	for ambulance in 2 if side == "up" and troubles == 2 else 1:
+		var condition_id := str(rng.pick(options))
+		options.erase(condition_id)
+		var patient := sim.make_aside_from(rng, condition_id)
+		patient.trouble = true
+		sim.add_patient(events, patient)
+		if options.is_empty():
+			break
 
 
 ## The day's moment, once it's due and the shift is calm enough, with

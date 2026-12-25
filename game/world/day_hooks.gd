@@ -69,6 +69,7 @@ static func level_weights(day: int) -> Dictionary:
 
 ## The weights for this doctor today: a doctor on a winning run is pushed a
 ## little harder, and one who has just lost a patient gets a gentler case.
+## Then the storyteller leans on it, by how the last few days have gone.
 static func weights_for(profile: PlayerProfile) -> Dictionary:
 	var weights := level_weights(profile.day)
 	if profile.count("op_streak") >= 3:
@@ -85,7 +86,7 @@ static func weights_for(profile: PlayerProfile) -> Dictionary:
 		var from_hard := mini(20, int(weights["hard"]))
 		weights["hard"] = int(weights["hard"]) - from_hard
 		weights["easy"] = int(weights["easy"]) + from_hard
-	return weights
+	return Storyteller.lean_levels(profile, weights)
 
 
 ## One of a case's allowed difficulties, by the day's weights. roll is a

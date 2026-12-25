@@ -10,6 +10,8 @@ const KINDS := ["ShiftSim", "ShiftPatient", "Director", "SeededRandom"]
 ## Left out: shared with the career (joined up again by thaw), or looked up
 ## in the library of illnesses.
 const SHARED := {"ShiftSim": ["names", "said"], "Director": ["flags"], "ShiftPatient": ["condition"]}
+## What a later version added: a shift packed before it goes on without.
+const ADDED := {"Director": ["side"]}
 ## How something packed is pointed at from inside other data.
 const POINTER := "@"
 
@@ -141,7 +143,7 @@ static func _fill(thing: Object, values: Dictionary, made: Array[Object]) -> boo
 		if not (int(property["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE):
 			continue
 		if not values.has(name):
-			if name in SHARED.get(kind, []):
+			if name in SHARED.get(kind, []) or name in ADDED.get(kind, []):
 				continue
 			return false
 		var value: Variant = _unpack(values[name], made)

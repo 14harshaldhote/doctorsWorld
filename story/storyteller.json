@@ -1,0 +1,667 @@
+{
+	"_about": "The storyteller (Storyteller): how the last days have gone, and what the hospital does about it. Kind things when it's going badly, dares when it's going well, and one for when it turns.",
+	"rules": {
+		"from_day": 7,
+		"free_for": 25,
+		"gap_days": 4,
+		"days": 3,
+		"down": -25,
+		"up": 25,
+		"min_seen": 4,
+		"sharp": 0.72,
+		"sharp_weight": 90,
+		"death": -16,
+		"saved": 10,
+		"lost": -10,
+		"grief": -0.35,
+		"weights": [
+			1.0,
+			0.7,
+			0.5
+		]
+	},
+	"director": {
+		"down": {
+			"trouble_max": -1,
+			"quiet_minutes": 45,
+			"trouble_gap": 60,
+			"breather_minutes": 45,
+			"lift_max": 1,
+			"hard": -12
+		},
+		"up": {
+			"trouble_max": 1,
+			"quiet_minutes": -25,
+			"trouble_gap": -40,
+			"breather_minutes": -30,
+			"hard": 8
+		}
+	},
+	"levels": {
+		"down": {
+			"easy": 18,
+			"hard": -10,
+			"extreme": -8
+		},
+		"up": {
+			"easy": -12,
+			"hard": 6,
+			"extreme": 6
+		}
+	},
+	"cards": {
+		"kind_list": {
+			"side": "down",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The desk",
+			"title": "The other list",
+			"text": "Priya has put a sheet of paper under your elbow and gone back to work as if she hadn't. It's a list of names in her writing. They're all people you've sent home well. It goes over the page.",
+			"line": {
+				"say": "priya",
+				"text": "Everybody keeps the other list, Doctor. Nobody keeps this one. So I do."
+			},
+			"diary": "Priya keeps a list of the ones who went home. She keeps it for me. It goes over the page.",
+			"choices": [
+				{
+					"id": "read",
+					"text": "Read it slowly",
+					"after": "You get to the bottom of the second side. You remember about half of them. One had a parrot. You'd forgotten the parrot.",
+					"line": {
+						"say": "priya",
+						"text": "He rang last week. The man, not the parrot. Well. Both of them."
+					},
+					"trust": {
+						"priya": 3
+					},
+					"ease": 10
+				},
+				{
+					"id": "keep",
+					"text": "Fold it and keep it in your pocket",
+					"after": "It stays there all day. Twice you find that your hand's on it. Nobody on the ward mentions it, and the whole ward knows.",
+					"line": {
+						"say": "priya",
+						"text": "I've got a copy. I'm a nurse. I've got a copy of everything."
+					},
+					"trust": {
+						"priya": 3
+					},
+					"ease": 10
+				}
+			]
+		},
+		"kind_stool": {
+			"side": "down",
+			"kind": "staff",
+			"who": "tom",
+			"kicker": "Casualty",
+			"title": "The good stool",
+			"text": "There's a stool in casualty that wasn't there yesterday. It's the good one, from Theatre 2, the only one in the hospital that goes up and down and stays there. It's got your name on it, on a strip of autoclave tape.",
+			"line": {
+				"say": "tom",
+				"text": "It fell off a trolley. In your direction. Sit down when you talk to them. It's better for them, and you look terrible standing."
+			},
+			"diary": "Tom stole me a stool. It goes up and it goes down, and it stays where you put it. I could learn from it.",
+			"choices": [
+				{
+					"id": "sit",
+					"text": "Sit down",
+					"after": "It goes up. It goes down. It stays. For the rest of the shift the patients talk to you at the height of their own faces, and they tell you a good deal more.",
+					"line": {
+						"say": "tom",
+						"text": "See? Same doctor. Forty centimetres lower. You'd be amazed what that fixes."
+					},
+					"trust": {
+						"tom": 4
+					},
+					"ease": 8
+				},
+				{
+					"id": "share",
+					"text": "Put it where everybody can use it",
+					"after": "By evening it's been sat on by two nurses, a grandfather and Dr. Sethi, who asks where one gets such a stool. Nobody tells him.",
+					"line": {
+						"say": "tom",
+						"text": "I steal one stool in twenty years, and you make it public property. Fine. It's a good stool. It'll survive."
+					},
+					"trust": {
+						"tom": 3
+					},
+					"ease": 6
+				}
+			]
+		},
+		"kind_week": {
+			"side": "down",
+			"kind": "staff",
+			"who": "iyer",
+			"kicker": "The doctors' room",
+			"title": "My worst week",
+			"text": "Dr. Iyer closes the door of the doctors' room behind her, which she never does. She sits on the arm of the broken sofa. She's going to tell you something, and she'd like you to look at the kettle while she does it.",
+			"line": {
+				"say": "iyer",
+				"text": "My worst week had eleven days in it. I resigned on the ninth. The letter's still in my drawer. I like to visit it."
+			},
+			"diary": "Dr. Iyer has a resignation letter in her drawer. She visits it. I found that more helpful than any advice.",
+			"choices": [
+				{
+					"id": "ask",
+					"text": "Ask her what she did on the tenth day",
+					"after": "She thinks about it. She came in, she says. It was raining, and she'd left her umbrella here.",
+					"line": {
+						"say": "iyer",
+						"text": "People will tell you it was courage. It was an umbrella. Use whatever you've got."
+					},
+					"trust": {
+						"iyer": 4
+					},
+					"ease": 12
+				},
+				{
+					"id": "quiet",
+					"text": "Look at the kettle",
+					"after": "It boils. She makes two cups, badly. Neither of you says anything else, and it turns out to be exactly enough.",
+					"line": {
+						"say": "iyer",
+						"text": "Good. Most people would've said something. Back to work, Doctor. You're still very good at it."
+					},
+					"trust": {
+						"iyer": 4
+					},
+					"ease": 12
+				}
+			],
+			"from_day": 9
+		},
+		"kind_lift": {
+			"side": "down",
+			"kind": "staff",
+			"who": "khan",
+			"kicker": "The corridor",
+			"title": "Twenty minutes",
+			"text": "Dr. Khan is standing in front of you with her hand out. She wants your phone and your pager. She's already told Priya, casualty and the switchboard. For the next twenty minutes, she's you.",
+			"line": {
+				"say": "khan",
+				"text": "I put people under for a living. You're not going to win this. Give. Chair, window, twenty minutes."
+			},
+			"diary": "Dr. Khan was me for twenty minutes. By all accounts I was very calm, and rude to Dr. Sethi.",
+			"choices": [
+				{
+					"id": "give",
+					"text": "Hand them over",
+					"after": "You sit at the window. There's a kite caught in the neem tree, and a boy down there with a plan. By the time he's got it back, it's been twenty-two minutes.",
+					"line": {
+						"say": "khan",
+						"text": "Three calls. One was a wrong number. One was Dr. Sethi. I told both of them that they'd be fine."
+					},
+					"trust": {
+						"khan": 4
+					},
+					"ease": 10
+				},
+				{
+					"id": "five",
+					"text": "Bargain her down to five",
+					"after": "She gives you the look that she gives to people who say that they aren't sleepy. You sit down. You wake up nineteen minutes later, with a blanket on.",
+					"line": {
+						"say": "khan",
+						"text": "Count backwards from ten, I said. You got to nine. My best ever got to seven."
+					},
+					"trust": {
+						"khan": 4
+					},
+					"ease": 12
+				}
+			],
+			"from_day": 10
+		},
+		"kind_joke": {
+			"side": "down",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The ward",
+			"title": "Nothing wrong with her",
+			"text": "Sister Grace says that the old lady by the window has asked for a doctor, urgently. You go through her chart on the way there. There's nothing wrong with her. There's nothing wrong with her at all.",
+			"line": {
+				"say": "grace",
+				"text": "I know. She's been going home since ten o'clock. She says she isn't leaving until she's told you a joke."
+			},
+			"diary": "Was called to an urgent case today. It was a joke about a donkey. She'd forgotten the end. It was the best consultation of the week.",
+			"choices": [
+				{
+					"id": "hear",
+					"text": "Hear the joke",
+					"after": "It's about a doctor, a donkey and a second opinion. It's four minutes long, and she forgets the end. You haven't laughed like that since you came here.",
+					"line": {
+						"say": "grace",
+						"text": "She told it to me at six. She remembered the end then. I think that she likes yours better."
+					},
+					"trust": {
+						"grace": 4
+					},
+					"ease": 10
+				},
+				{
+					"id": "tell",
+					"text": "Tell her one of yours",
+					"after": "It's a terrible joke. You've had it since school. She doesn't laugh. She pats your hand, and says that you've got other talents.",
+					"line": {
+						"say": "grace",
+						"text": "Thirty beds went quiet, Doctor. I thought that somebody had crashed. It was only the joke."
+					},
+					"trust": {
+						"grace": 4
+					},
+					"ease": 8
+				}
+			]
+		},
+		"kind_roof": {
+			"side": "down",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The lift",
+			"title": "Past your floor",
+			"text": "The lift doesn't stop at your floor. It doesn't stop at the next one, either. Baban's looking straight ahead, with his hand on the lever and a face like a closed file.",
+			"line": {
+				"say": "baban",
+				"text": "It does this sometimes. It's an old lift. It wants to go up to the roof. Who am I to argue with a lift?"
+			},
+			"diary": "The lift wouldn't stop until it had shown me the roof. It's a very old lift. It knows what it's doing.",
+			"choices": [
+				{
+					"id": "out",
+					"text": "Get out and look",
+					"after": "The whole city's there, with its lights coming on one kitchen at a time. Up here you can't hear a single bell. Baban holds the door with his foot, and reads his newspaper.",
+					"line": {
+						"say": "baban",
+						"text": "Every doctor's been up here once. Dr. Iyer, twice. Nobody's ever asked me to stop."
+					},
+					"trust": {
+						"grace": 2
+					},
+					"ease": 12
+				},
+				{
+					"id": "ride",
+					"text": "Stay in, and ride it down again slowly",
+					"after": "He stops at every floor on the way. Nobody gets in. On the second he shows you a photo of his granddaughter, who was born in this building.",
+					"line": {
+						"say": "baban",
+						"text": "Ward 4, that was. Everybody goes on about the ones who go out by the back. I carried that one down myself."
+					},
+					"trust": {
+						"grace": 2
+					},
+					"ease": 12
+				}
+			],
+			"from_day": 12
+		},
+		"kind_page": {
+			"side": "down",
+			"kind": "staff",
+			"who": "zoya",
+			"kicker": "The desk",
+			"title": "Page one",
+			"text": "Zoya has left her notebook open on the desk. She never leaves her notebook open. It's the first page, from her first day. There's one sentence on it, underlined twice, and your name.",
+			"line": {
+				"say": "zoya",
+				"text": "'Look at the patient first, and then the chart.' That was you. I've filled three notebooks since. I still start with that one."
+			},
+			"diary": "I once told Zoya something sensible. She'd kept it. Today she lent it back.",
+			"choices": [
+				{
+					"id": "true",
+					"text": "Tell her you needed that today",
+					"after": "She goes red, and shuts the notebook. Then she opens it again, and writes that down too. With the date.",
+					"line": {
+						"say": "zoya",
+						"text": "Page two hundred and six. 'Even they need it.' That's going in my memoirs."
+					},
+					"trust": {
+						"zoya": 5
+					},
+					"ease": 10
+				},
+				{
+					"id": "again",
+					"text": "Do it. Go and look at a patient",
+					"after": "You go to the nearest bed and you look, for one whole minute, before you touch the chart. There's a photo of a dog on the locker. You ask about the dog.",
+					"line": {
+						"say": "zoya",
+						"text": "He's been here nine days. Nobody knew there was a dog. He's sitting up!"
+					},
+					"trust": {
+						"zoya": 5
+					},
+					"ease": 10
+				}
+			],
+			"from_day": 16
+		},
+		"dare_sethi": {
+			"side": "up",
+			"kind": "staff",
+			"who": "sethi",
+			"kicker": "The noticeboard",
+			"title": "A small bet",
+			"text": "Dr. Sethi has been reading the casualty figures. He's been reading them for some time. There's a sheet of paper on the noticeboard now, with your name on one side of it, his on the other, and a drawing of a samosa.",
+			"line": {
+				"say": "sethi",
+				"text": "One shift. Casualty. Not one wrong call. You can't do it. I've checked, and I can't do it either. One week of samosas!"
+			},
+			"diary": "Dr. Sethi bet me a week of samosas that I'd get one wrong today.",
+			"choices": [
+				{
+					"id": "yes",
+					"text": "Take the bet",
+					"after": "He shakes your hand as if somebody was filming it. By eleven the whole hospital knows. The lift man has put ten rupees on you.",
+					"line": {
+						"say": "sethi",
+						"text": "Excellent. I'll be over there. Not watching. I'm famous for not watching."
+					},
+					"trust": {
+						"sethi": 3
+					},
+					"dare": true
+				},
+				{
+					"id": "no",
+					"text": "Tell him you don't bet on patients",
+					"after": "He thinks about that. He takes the sheet down and folds it. He leaves the drawing of the samosa.",
+					"line": {
+						"say": "sethi",
+						"text": "That's a much better answer. I hate it. I'm going to say that I said it."
+					},
+					"trust": {
+						"sethi": 3,
+						"grace": 2
+					}
+				}
+			],
+			"from_day": 7,
+			"check": {
+				"seen": 5,
+				"right": 1.0
+			},
+			"won": "Not one wrong. I counted twice, and then I asked Priya to count. The samosas are in your locker. I've eaten one. Administrative costs.",
+			"lost": "One wrong! ONE! So close. I'm sending you half a samosa. It's the half with less potato. A bet's a bet."
+		},
+		"dare_grace": {
+			"side": "up",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The desk",
+			"title": "The difficult one",
+			"text": "Sister Grace has your last three days in front of her, in the big register. She turns the pages back, and then forward again. She takes off her glasses. This is usually bad news for somebody.",
+			"line": {
+				"say": "grace",
+				"text": "Three good days. Now let's see if you can do a hard thing. Be in bed by half past ten tonight. I'm serious. I'll know."
+			},
+			"diary": "Grace has booked me in for sleep, at half past ten. She put it in the operating register.",
+			"choices": [
+				{
+					"id": "yes",
+					"text": "Promise",
+					"after": "You promise. She writes it in the register, in the column for operations, with a time next to it.",
+					"line": {
+						"say": "grace",
+						"text": "22:30. Procedure: sleep. Surgeon: you. Let's hope that there aren't complications."
+					},
+					"trust": {
+						"grace": 3
+					},
+					"dare": true
+				},
+				{
+					"id": "no",
+					"text": "Say you can't promise that",
+					"after": "She nods, for a long time. She's heard that sentence from forty doctors. She could tell you where each of them is now.",
+					"line": {
+						"say": "grace",
+						"text": "At least that's honest. The ones who promise straight away are usually still on the phone at two."
+					},
+					"trust": {
+						"grace": 1
+					}
+				}
+			],
+			"from_day": 7,
+			"check": {
+				"bed": 1350
+			},
+			"won": "The register says that you slept. My sources say that you snored. Operation successful. I've signed for it.",
+			"lost": "22:30, it said. I've written 'postponed, surgeon unavailable'. Everybody postpones that one, Doctor. Then one day they can't."
+		},
+		"dare_iyer": {
+			"side": "up",
+			"kind": "staff",
+			"who": "iyer",
+			"kicker": "The doctors' room",
+			"title": "Nine out of ten",
+			"text": "Dr. Iyer has left yesterday's casualty sheet on your chair with a number on it in red. It's a good number. She has drawn a small arrow next to it. It points up.",
+			"line": {
+				"say": "iyer",
+				"text": "Nine right out of every ten, for one whole shift. I did it once. I was younger, and there may have been a mistake in the counting."
+			},
+			"diary": "Dr. Iyer drew an arrow next to my number. It pointed up. I've had worse days than that.",
+			"choices": [
+				{
+					"id": "yes",
+					"text": "Say you'll do it today",
+					"after": "She doesn't smile. She takes off her watch, and lays it on the table next to you. That's as good as a drum roll.",
+					"line": {
+						"say": "iyer",
+						"text": "Don't hurry. People who hurry get eight. Eight's a perfectly good number. For other people."
+					},
+					"trust": {
+						"iyer": 3
+					},
+					"dare": true
+				},
+				{
+					"id": "no",
+					"text": "Ask her how she did it",
+					"after": "She tells you. It takes half a minute. She asked every patient one more question than she needed to, and on the third one, the answer changed.",
+					"line": {
+						"say": "iyer",
+						"text": "One more question. It's free, and it makes them feel rich. There. Now you know everything I know."
+					},
+					"trust": {
+						"iyer": 3
+					}
+				}
+			],
+			"from_day": 9,
+			"check": {
+				"seen": 8,
+				"right": 0.9
+			},
+			"won": "I've been through the sheet. It isn't a mistake in the counting. I looked for one. I looked quite hard. Well done, Doctor. Don't let it go to your hands.",
+			"lost": "Not nine. I've had a look at the ones you missed. Every one of them was tired, and so were you by then. Next time, eat lunch. I'm serious."
+		},
+		"dare_priya": {
+			"side": "up",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The ward",
+			"title": "Nothing on the floor",
+			"text": "Priya has hung a small board by the sink. It says DAYS SINCE THE DOCTOR DROPPED SOMETHING, and there's a nail for a number. She's holding a number. It's a zero.",
+			"line": {
+				"say": "priya",
+				"text": "One day. No spills, no trays, no lying down on my floor. If you manage it, you get a one. In glitter."
+			},
+			"diary": "Priya has a board that counts the days since I dropped something. It's at nought. It's always been at nought.",
+			"choices": [
+				{
+					"id": "yes",
+					"text": "Ask her how much glitter",
+					"after": "She shows you. It's a lot of glitter. It's been in the cupboard since somebody's birthday, and it's been waiting.",
+					"line": {
+						"say": "priya",
+						"text": "It's on! Walk slowly near the kidney dishes. They can smell confidence."
+					},
+					"trust": {
+						"priya": 3
+					},
+					"dare": true
+				},
+				{
+					"id": "no",
+					"text": "Ask who else has a board",
+					"after": "She goes quiet. Then she turns it over. On the back it says DAYS SINCE PRIYA CRIED IN THE SLUICE ROOM. It's at nineteen.",
+					"line": {
+						"say": "priya",
+						"text": "Twenty tomorrow. I'll take the glitter for that one, thanks."
+					},
+					"trust": {
+						"priya": 5
+					}
+				}
+			],
+			"from_day": 8,
+			"check": {
+				"clean": 1
+			},
+			"won": "ONE. In glitter. It's all over the sink, the chart rack and Dr. Sethi. Worth it. Please don't touch anything until tomorrow.",
+			"lost": "I've put the zero back up. I've drawn a small face on it, so that it doesn't feel like a failure. It's a very judgemental face."
+		},
+		"dare_malhotra": {
+			"side": "up",
+			"kind": "staff",
+			"who": "malhotra",
+			"kicker": "The office",
+			"title": "A record",
+			"text": "Mr. Malhotra has a graph. He's brought it to you himself, down four floors, in a plastic folder. There's a line on it that goes up, and he's drawn a dotted one that goes up further. The dotted one is today. It's you.",
+			"line": {
+				"say": "malhotra",
+				"text": "Eight patients in one shift! Properly seen, properly sent. It'd be a record. I'd put it in the lobby."
+			},
+			"diary": "Mr. Malhotra brought me a graph with a dotted line on it. The dotted line was me.",
+			"choices": [
+				{
+					"id": "yes",
+					"text": "Say that you'll try. Properly, though",
+					"after": "He writes 'properly' on the graph, in pencil, and underlines it. It might be the first time that the word's been on a graph.",
+					"line": {
+						"say": "malhotra",
+						"text": "'Properly.' Yes. Good word. We should use it more. I'll have it put on something."
+					},
+					"trust": {
+						"malhotra": 4
+					},
+					"dare": true
+				},
+				{
+					"id": "no",
+					"text": "Ask him to wait with the ninth",
+					"after": "He sits down on the bench next to a woman with a cough. He's there for fifty minutes. When he gets up, he takes the graph with him, and he doesn't put it back in the folder.",
+					"line": {
+						"say": "malhotra",
+						"text": "She told me about her son. All of it. There isn't an axis for that."
+					},
+					"trust": {
+						"malhotra": 4,
+						"grace": 2
+					}
+				}
+			],
+			"from_day": 9,
+			"check": {
+				"seen": 8
+			},
+			"won": "A record! It's in the lobby, next to the fire exit. I've used the word 'properly' in the headline. Two people have asked me what it means.",
+			"lost": "We didn't reach the dotted line. I've looked at it again, and I've decided that it was a decorative line. The day itself was fine. I checked."
+		},
+		"dare_khan": {
+			"side": "up",
+			"kind": "staff",
+			"who": "khan",
+			"kicker": "The corridor",
+			"title": "The brave one",
+			"text": "Dr. Khan falls in next to you in the corridor and walks at your speed, which she never does. She's heard that you've had a good few days. She'd like to know who else has heard.",
+			"line": {
+				"say": "khan",
+				"text": "Here's a dare. Ring home tonight and tell them how it's really going. The good part too. Especially that. Nobody ever dares."
+			},
+			"diary": "Dr. Khan dared me to ring home with good news. She says that nobody's ever brave enough.",
+			"choices": [
+				{
+					"id": "yes",
+					"text": "Say you'll ring",
+					"after": "She puts out her little finger. You're both doctors, in a hospital corridor, in front of a trolley with a man on it. You do it anyway.",
+					"line": {
+						"say": "khan",
+						"text": "The gentleman on the trolley's a witness. He's had a pre-med, but he's a witness."
+					},
+					"trust": {
+						"khan": 3
+					},
+					"dare": true
+				},
+				{
+					"id": "no",
+					"text": "Ask who she rings",
+					"after": "She walks on for a bit. Nobody, she says. Then she takes out her phone, and stands by the window with it, and you leave her to it.",
+					"line": {
+						"say": "khan",
+						"text": "Four rings, and he picked up. He said, 'What's wrong?' I said, 'Nothing.' He didn't know what to do with that."
+					},
+					"trust": {
+						"khan": 5
+					}
+				}
+			],
+			"from_day": 9,
+			"check": {
+				"call": "told"
+			},
+			"won": "You rang! I can tell. You're walking like somebody whose mother has told the whole building. The gentleman from the trolley sends his regards.",
+			"lost": "You didn't ring, na? It's all right. I've known surgeons who'll open a chest before they'll dial that number. The dare doesn't run out."
+		},
+		"turn_up": {
+			"side": "turn",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The ward",
+			"title": "Walking differently",
+			"text": "Sister Grace is watching you come down the ward. She watches you all the way from the door to the desk. She doesn't say good morning. She looks at your shoes, and then at your face.",
+			"line": {
+				"say": "grace",
+				"text": "You're picking your feet up again. I heard it from the sluice room. For a while there, you were only sliding them."
+			},
+			"diary": "Grace says I've been sliding my feet, and that I've stopped. I hadn't noticed either. She'd noticed both.",
+			"choices": [
+				{
+					"id": "thanks",
+					"text": "Thank her for not saying anything before",
+					"after": "She closes the register. It'd have been like telling somebody that it's raining, she says. You were already wet.",
+					"line": {
+						"say": "grace",
+						"text": "I did say something. I said it to Dr. Iyer. And to Baban, and Tom. You've been very well looked after, Doctor. You're welcome."
+					},
+					"trust": {
+						"grace": 5
+					},
+					"ease": 10
+				},
+				{
+					"id": "walk",
+					"text": "Walk to the door and back for her",
+					"after": "You do it properly, like a patient on the second day. She holds out her arm in case. Bed 2 claps.",
+					"line": {
+						"say": "grace",
+						"text": "Steady. Good colour. No stick. I think that we can send this one back to work."
+					},
+					"trust": {
+						"grace": 5
+					},
+					"ease": 10
+				}
+			],
+			"from_day": 8
+		}
+	}
+}

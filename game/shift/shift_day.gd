@@ -73,6 +73,7 @@ static func make(profile: PlayerProfile, day: int, start_minute: int) -> ShiftSi
 		sim.first_arrivals = FIRST_ARRIVALS.duplicate(true)
 	sim.director = Director.new(seed_for(profile, day))
 	sim.director.flags = profile.flags
+	sim.director.side = Storyteller.side(profile)
 	sim.director.seen = Feelings.seen_moments(profile)
 	sim.director.used = Feelings.seen_extras(profile, day)
 	# The doctor's own code: about one day in four, and the first few each a

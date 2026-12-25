@@ -168,14 +168,20 @@ func _tick_triggered(delta: float) -> void:
 	if _trigger_in > 0.0 or _free_time < float(Triggered.rule("free_for", 20)):
 		return
 	_trigger_in = float(Triggered.rule("look_every", 2.0))
+	Storyteller.settle(ward.profile, ward.profile.minutes)
 	var id := Triggered.due(ward.profile, ward.present)
 	if not id.is_empty():
 		Triggered.queued(ward.profile)
 		moments.append({"moment": id, "patient": null})
 		return
-	# Nothing the record set off: perhaps the next piece of something the
-	# doctor started.
+	# Nothing the record set off: perhaps the storyteller, after a run of bad
+	# days or good ones, or the next piece of something the doctor started.
 	if _free_time < float(Web.rule("free_for", 25)):
+		return
+	id = Storyteller.due(ward.profile, ward.present)
+	if not id.is_empty():
+		Storyteller.queued(ward.profile)
+		moments.append({"moment": id, "patient": null})
 		return
 	id = Web.due(ward.profile, ward.present)
 	if not id.is_empty():
@@ -230,6 +236,8 @@ func _on_card_done(choice: String, id: String, patient: ShiftPatient) -> void:
 		Triggered.chosen(ward.profile, id, choice)
 	elif Firsts.is_first(id):
 		Firsts.chosen(ward.profile, id, choice)
+	elif Storyteller.is_card(id):
+		Storyteller.chosen(ward.profile, id, choice)
 	elif Web.is_piece(id):
 		Web.chosen(ward.profile, id, choice)
 	elif Moods.is_act(id):
