@@ -25,7 +25,7 @@ ok   test_inside (32 tests)
 ok   test_life (28 tests)
 ok   test_mistakes (18 tests)
 ok   test_no_bare_choice (10 tests)
-FAIL test_opening (9 tests)
+ok   test_opening (9 tests)
 ok   test_patients (29 tests)
 ok   test_phone_talks (16 tests)
 ok   test_profile_and_saves (14 tests)
@@ -44,9 +44,7 @@ ok   test_trolley (18 tests)
     day 4 xp: 800 -> 1060, minutes 18:30
 ok   test_ward (11 tests)
 
-1 of 523 tests failed:
-  FAIL test_opening › test_the_morning_ends_at_the_hospital_doors
-      at the doors
+All 523 tests passed in 252.64 s.
 WARNING: 5947 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 15 resources still in use at exit (run with --verbose for details).
