@@ -1405,6 +1405,7 @@ func _feelings_shots() -> void:
 		p.radio.tick(0.01)
 		p._process(0.0))
 	await _own_eyes_shots()
+	await _your_career_shots()
 	# A goat crossing casualty in the middle of a crash call.
 	var goat := _casualty_ward(12)
 	await _shot("199-goat", goat, func() -> void:
@@ -1626,6 +1627,52 @@ func _own_eyes_shots() -> void:
 		cross.feelings._show_card("grace_round", null)
 		cross.settle_camera()
 		cross.set_process(false))
+
+
+## A card opened on the ward, as it comes on a given day.
+func _card_shot(shot_name: String, doctor: PlayerProfile, id: String, after: Callable = Callable()) -> void:
+	var ward := Ward.new(doctor)
+	await _shot(shot_name, ward, func() -> void:
+		Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward",
+			Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
+		ward._toasts.clear()
+		ward.feelings._show_card(id, null)
+		if after.is_valid():
+			after.call(ward.feelings.moment_card())
+		ward.settle_camera()
+		ward.set_process(false))
+
+
+## The career's own part (1.48.0): somebody at the review's door, a piece of
+## something the doctor began, a kindness, a dare, Mum's question and the page
+## a goal leaves.
+func _your_career_shots() -> void:
+	var review_doctor := sample_profile_on_ward(13)
+	review_doctor.relationships["tom"] = 92
+	var review := Ward.new(review_doctor)
+	await _shot("267-at-the-door", review, func() -> void:
+		var words := str(Spine.data()["guests"]["tom"][0][1]["text"]).left(24)
+		if not Autoplay.until(review, func() -> bool: return review.talk_ui.is_typing() and review.talk_ui.line_text().begins_with(words),
+				Autoplay.pick_tones(["Patient first", "Honest", "Calm"])):
+			push_error("267-at-the-door: nobody came")
+		review.talk_ui.finish_typing()
+		review.settle_camera()
+		review.set_process(false))
+	var bench := sample_profile_on_ward(14, ["night_sat"])
+	bench.set_count(Web.FROM + "bench", 6)
+	await _card_shot("268-because-you-sat", bench, "bench_1a")
+	await _card_shot("269-the-other-list", sample_profile_on_ward(12), "kind_list")
+	await _card_shot("270-a-small-bet", sample_profile_on_ward(12), "dare_sethi")
+	var chief := sample_profile_on_ward(30, ["ending_chief"])
+	chief.set_count(Web.FROM + "goal", 29)
+	await _card_shot("271-what-do-you-want", chief, Chase.ASK)
+	var there := sample_profile_on_ward(68, ["ending_chief", "goal_home"])
+	var days := {"goal_ask": 30, "home_1": 33, "home_2": 40, "home_3": 48, "home_4": 58}
+	for id: String in days:
+		there.set_count("moment_" + id, int(days[id]))
+	await _card_shot("272-medium", there, "home_5", func(card: MomentCard) -> void:
+		card.choose("road")
+		card.done_button.pressed.emit())
 
 
 ## Walks on by itself till the walk's n-th question is on the glass.
