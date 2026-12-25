@@ -225,6 +225,23 @@
   "tried": [],
   "heard": []
  },
+ "dagdu\tYou've been standing there ten minutes. I was going to call somebody. Then I saw the coat. You are the somebody.": {
+  "where": "walks/walks/gate/beats/steps",
+  "who": "dagdu",
+  "lines": [
+   "You've been standing there ten minutes. I was going to call somebody. Then I saw the coat. You are the somebody.",
+   "Visitors from four o'clock. Side gate. No outside food, no crying in the lift."
+  ],
+  "style": "dry",
+  "take": 0,
+  "digest": "b7f8cc6f09fee118",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "You've been standing there 10 minutes. I was going to call somebody. Then I saw the coat. You are the somebody.",
+   "Visages from four o'clock, side gate, no outside food, no crying in the lift"
+  ]
+ },
  "darzi\tEvery year an order comes under my door. One blouse, sunrise orange. The money's folded inside. Always the same week in October.": {
   "where": "thread_talks/man/sun_tailor",
   "who": "darzi",
@@ -1412,6 +1429,23 @@
   "heard": [
    "Your review is this afternoon I hear. I sit on that panel sometimes. Not today. Today, I'm only being friendly.",
    "I'm writing a paper. It fractures in the elderly. It needs a sharp young name under mine. Come to my office tonight. Nine o'clock."
+  ]
+ },
+ "hema\tYou don't know, do you? No. That's all right. You're the first one who sat.": {
+  "where": "walks/walks/night/beats/steps/choose0.steps",
+  "who": "hema",
+  "lines": [
+   "You don't know, do you? No. That's all right. You're the first one who sat.",
+   "She likes raw mangoes with salt. I don't know why I'm telling you. You looked like you'd write it down."
+  ],
+  "style": "soft",
+  "take": 0,
+  "digest": "6317c3f148af7c32",
+  "ok": true,
+  "tried": [],
+  "heard": [
+   "You don't know, do you? No, that's alright. You're the first one who sat.",
+   "She likes raw mangoes with salt. I don't know why I'm telling you. You looked like you'd write it down."
   ]
  },
  "iyer\tA bleeding artery, and you reached for the transfer form. He nearly died in our lift.": {
