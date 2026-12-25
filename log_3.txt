@@ -1,0 +1,46 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 3 1 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+passage ok tom
+
+S3 Token -> Mel Inference...
+
+clip ok 1 baban	Every doctor's been up here once. Dr. Iyer, twice. Nob
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	No Latin, no 'kindly', no 'do the needful'. Is this ev
+
+S3 Token -> Mel Inference...
+
+clip ok 1 hema	There's a man there who doesn't know where to look. I k
+
+S3 Token -> Mel Inference...
+
+clip ok 1 khan	Three calls. One was a wrong number. One was Dr. Sethi.
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_sharp	It's the first time that anything on my chest h
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	A nurse told me you cried when a stranger woke up. She
+
+S3 Token -> Mel Inference...
+
+clip ok 1 sethi	Excellent. I'll be over there. Not watching. I'm famou
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tom	It's on our side now. So they'll need our permission to 
+DONE
