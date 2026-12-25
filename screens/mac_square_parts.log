@@ -1,5 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 
-== mac_square (1000x900 screen, canvas 1688x1519, insets (0.0, 0.0, 0.0)) in 91 s, 919 real touches, 994 button checks ==
-PASS mac_square
+== mac_square (1000x900 screen, canvas 1688x1519, insets (0.0, 0.0, 0.0)) in 82 s, 677 real touches, 834 button checks ==
+  code blue from the trolley: the CPR screen never opened (mode walk) (x1)
+FAIL mac_square: 1 problems
