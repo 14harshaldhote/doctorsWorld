@@ -1,0 +1,52 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 1 1 passages 8 clips
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/usr/lib/python3.12/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+WARNING:transformers.integrations.sdpa_attention:`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+loaded PerthNet (Implicit) at step 250,000
+
+passage ok priya
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+clip ok 1 anu	He said he hadn't wanted to bother anybody. I found him 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	They say it's a compliment. In their village, big ears
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	I'm on it too. Second Sunday of the month. Somebody ha
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	NINE years? I've been stuck to the back of Dr. Bhatt fo
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_sharp	I only say what's on the internet, Doctor. The 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	They say you go quiet. Witnesses who go quiet are eith
+
+S3 Token -> Mel Inference...
+
+clip ok 1 sarla	You held it upside down the whole time. But you held i
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tom	You were right, Doctor. It doesn't feel like winning. It
+DONE
