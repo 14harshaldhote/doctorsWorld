@@ -18,6 +18,11 @@ WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio/audio_server.cpp:258)
 
 saved shots/iphone-162k-cpr-on-your-floor.png
+SCRIPT ERROR: Invalid access to property or key 'view' on a base object of type 'Nil'.
+          at: <anonymous lambda> (res://tools/screenshots.gd:788)
+          GDScript backtrace (most recent call first):
+              [0] <anonymous lambda> (res://tools/screenshots.gd:788)
+              [1] _shot (res://tools/screenshots.gd:1994)
 saved shots/iphone-162p-across-your-room.png
 saved shots/iphone-162l-the-family-round-your-floor.png
 saved shots/iphone-162m-leaning-in.png
@@ -65,6 +70,14 @@ saved shots/iphone-263-gate.png
 saved shots/iphone-264-night-corridor.png
 saved shots/iphone-265-family-door.png
 saved shots/iphone-266-cross-card.png
+saved shots/iphone-267-at-the-door.png
+saved shots/iphone-268-because-you-sat.png
+saved shots/iphone-269-the-other-list.png
+saved shots/iphone-270-a-small-bet.png
+saved shots/iphone-271-what-do-you-want.png
+saved shots/iphone-272-medium.png
+saved shots/iphone-273-chai.png
+saved shots/iphone-274-two-hours.png
 saved shots/iphone-199-goat.png
 saved shots/iphone-200-evening-canteen.png
 saved shots/iphone-201-evening-chai.png
