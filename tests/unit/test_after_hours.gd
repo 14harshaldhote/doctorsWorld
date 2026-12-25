@@ -393,6 +393,20 @@ func test_one_side_hears_its_own_version_of_a_scene() -> void:
 	expect(not man.contains("\"side\"") and not woman.contains("\"side\""), "no side marks are left in")
 
 
+func test_two_careers_meet_people_in_two_orders() -> void:
+	var orders := {}
+	for seed_value in 6:
+		var profile := _profile("man", 30)
+		profile.set_count("hospital_seed", 100 + seed_value)
+		for flag: String in HISTORIES[1]:
+			profile.set_flag(flag)
+		var names := []
+		for entry: Array in _endless_run(profile, 7).slice(0, 8):
+			names.append(str(entry[1]))
+		orders["|".join(names)] = true
+	expect(orders.size() >= 4, "%d orders in six careers" % orders.size())
+
+
 func test_an_endless_scene_for_two_plays_in_the_canteen_then_the_menu() -> void:
 	var profile := _profile("woman", 61)
 	for raw: Dictionary in AfterHours.endless_episodes():

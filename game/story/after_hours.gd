@@ -182,13 +182,28 @@ static func endless_tonight(profile: PlayerProfile, day: int) -> Dictionary:
 	var endless: Dictionary = rules().get("endless", {})
 	if endless.is_empty() or day < int(endless.get("first_day", 30)) or day < profile.count(NEXT):
 		return {}
+	# Of the scenes this career has earned, the one it's closest to: something
+	# already under way before something new, and otherwise in an order of its
+	# own, so no two careers meet the same people on the same nights.
+	var chosen := {}
+	var best := -1
 	for raw: Dictionary in endless.get("episodes", []):
 		if profile.has_flag(played_flag(str(raw.get("talk", "")))) or not _holds(profile, str(raw.get("if", ""))):
 			continue
 		if not _waited(profile, raw, day) or _away(raw, day):
 			continue
-		return resolve(raw, side(profile))
-	return {}
+		var pull := _pull(profile, raw)
+		if pull > best:
+			best = pull
+			chosen = raw
+	return resolve(chosen, side(profile)) if not chosen.is_empty() else {}
+
+
+## How strongly a scene of the endless days draws this career: the same every
+## time it's asked, so tonight's scene doesn't change while it's tonight.
+static func _pull(profile: PlayerProfile, raw: Dictionary) -> int:
+	var own := absi(("endless|%d|%s" % [ShiftDay.hospital_seed(profile), raw.get("talk", "")]).hash()) % 100
+	return own + (60 if raw.has("after") else 0) + (25 if raw.has("if") else 0)
 
 
 ## True once one of the scenes a scene comes "after" has played, at least its
