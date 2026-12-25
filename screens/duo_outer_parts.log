@@ -1,6 +1,9 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
+  trolley run, day 12: 11.2 s, score 100, quick
+  trolley run, day 30: 13.4 s, score 100, quick
+  cricket, day 12: varun bowling, 10 to win, made 11 off 4, won
+  cricket, day 30: tom bowling, 14 to win, made 14 off 4, won
 
-== duo_outer (2034x1398 screen, canvas 1688x1160, insets (146.8909, 0.0, 49.79351)) in 82 s, 677 real touches, 835 button checks ==
-  code blue from the trolley: the CPR screen never opened (mode walk) (x1)
-FAIL duo_outer: 1 problems
+== duo_outer (2034x1398 screen, canvas 1688x1160, insets (146.8909, 0.0, 49.79351)) in 108 s, 1322 real touches, 2758 button checks ==
+PASS duo_outer
