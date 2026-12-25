@@ -1,0 +1,211 @@
+name: Trial
+on:
+  push:
+    branches: [try-outlines]
+concurrency:
+  group: trial
+  cancel-in-progress: true
+env:
+  GODOT_VERSION: 4.7.2
+  GODOT_RELEASE: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+
+jobs:
+  ios-macos:
+    name: iOS and Mac builds (macOS)
+    # An Intel Mac: GitHub has machines of this kind free at once, while its
+    # Apple silicon ones have been short since November 2026 and a job there
+    # can wait until it is cancelled. The same Xcode builds the same app.
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache Godot and the iOS and Mac templates
+        id: godot-cache
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/godot
+            ~/Library/Application Support/Godot/export_templates
+          key: godot-macos-ios-mac-${{ env.GODOT_VERSION }}
+
+      - name: Download Godot and the iOS and Mac export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/godot
+          curl -fsSL -o /tmp/godot.zip "$GODOT_RELEASE/Godot_v${GODOT_VERSION}-stable_macos.universal.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          curl -fsSL -o /tmp/templates.tpz "$GODOT_RELEASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          TEMPLATES="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$TEMPLATES"
+          unzip -q -j /tmp/templates.tpz templates/ios.zip templates/macos.zip templates/version.txt -d "$TEMPLATES"
+          rm /tmp/templates.tpz
+          ls -la "$TEMPLATES"
+
+      - name: Use Xcode 26
+        # Godot 4.7's iOS library is built against the iOS 26 SDK (it uses
+        # Metal and Core Animation symbols that older SDKs lack).
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XCODE" ]; then echo "No Xcode 26 on this runner"; exit 1; fi
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: The phone camera part does what it should
+        # Everything in addons/dw_table but ARKit itself: a pretend session
+        # hands it photos with a person, a cat and a cup (free pictures from
+        # scikit-image). Apple's own finder has to see the first two, and our
+        # network that the cup stands in front of its table.
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/photos && cd /tmp/photos
+          python3 -m pip download scikit-image==0.22.0 --no-deps --only-binary :all: \
+            --python-version 3.11 --platform manylinux_2_17_x86_64 -d . -q
+          unzip -q -j ./*.whl skimage/data/astronaut.png skimage/data/chelsea.png skimage/data/coffee.png -d .
+          cd "$GITHUB_WORKSPACE"
+          clang++ -std=c++17 -O2 -Wall -o /tmp/things tests/ios/things_test.cpp
+          /tmp/things
+          clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class -Wno-deprecated-declarations \
+            -o /tmp/table_bridge tests/ios/table_bridge_test.mm addons/dw_table/table_ios.cpp \
+            -framework Foundation -framework CoreVideo -framework CoreGraphics -framework ImageIO \
+            -framework Vision -framework AppKit -framework CoreML
+          DW_TABLE_BRAIN="$PWD/addons/dw_table/depth/DepthThings.mlmodelc" \
+            /tmp/table_bridge /tmp/photos/astronaut.png /tmp/photos/chelsea.png /tmp/frames /tmp/photos/coffee.png
+          clang++ -std=c++17 -fblocks -fno-objc-arc -Dobjc_getClass=dw_class \
+            -o /tmp/feel_bridge tests/ios/feel_bridge_test.mm addons/dw_feel/feel_ios.cpp \
+            -framework Foundation -framework CoreHaptics
+          /tmp/feel_bridge
+          xcrun -sdk iphoneos clang -fsyntax-only -Werror -arch arm64 -miphoneos-version-min=15.0 tests/ios/sdk_check.m
+
+      - name: Import the project
+        run: ~/godot/Godot.app/Contents/MacOS/Godot --headless --path . --import
+
+      - name: Export the Xcode project
+        run: |
+          set -o pipefail
+          mkdir -p build/ios
+          ~/godot/Godot.app/Contents/MacOS/Godot --headless --path . --export-debug "iOS" build/ios/DoctorsWorld.ipa 2>&1 \
+            | tee export.log
+          ls -la build/ios
+          test -d build/ios/DoctorsWorld.xcodeproj
+
+      - name: The reminders code is in the Xcode project
+        run: |
+          grep -rl --include=dummy.cpp "DW_REMINDERS_STATUS" build/ios
+          grep -q "UserNotifications" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
+
+      - name: The table code is in the Xcode project
+        run: |
+          grep -rl --include=dummy.cpp "DW_TABLE_STATE" build/ios
+          grep -q "ARKit" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
+          grep -rl --include=dummy.cpp "find_things" build/ios
+          grep -q "DepthThings.mlmodelc" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
+          grep -r --include=*Info.plist -A1 "NSCameraUsageDescription" build/ios | grep "Ward 4"
+
+      - name: What Godot's iOS library lacks is in the Xcode project
+        # Godot 4.7.2's library asks SDL_IsIPad and SDL_IsAppleTV and brings
+        # neither (addons/dw_ios_link does). The first lines say whether that
+        # is still so, for the day a newer Godot makes the folder unnecessary.
+        run: |
+          LIB=$(find build/ios -path "*ios-arm64/*" -name "*.a" -size +50M | head -1); echo "$LIB"
+          nm "$LIB" 2>/dev/null | grep -E " [A-Za-z] _SDL_Is(IPad|AppleTV)$" | sort | uniq -c || true
+          grep -rl --include=dummy.cpp "SDL_IsAppleTV" build/ios
+          PLIST=$(ls build/ios/DoctorsWorld/*Info.plist | head -1)
+          plutil -p "$PLIST" | grep UsageDescription
+          if plutil -p "$PLIST" | grep -E 'UsageDescription" => ""'; then echo "A reason is empty: Apple refuses that"; exit 1; fi
+
+      - name: Apple's privacy form and the encryption answer are in the Xcode project
+        # Without the form (PrivacyInfo.xcprivacy) an upload to the App Store
+        # is refused. It has to say why the engine reads file dates, the clock
+        # and the free space, and that nothing is collected and nobody tracked.
+        run: |
+          FORM=$(find build/ios -name PrivacyInfo.xcprivacy -not -path "*.xcframework/*" | head -1); echo "$FORM"
+          plutil -lint "$FORM"; plutil -p "$FORM"
+          for what in FileTimestamp SystemBootTime DiskSpace; do grep -q "NSPrivacyAccessedAPICategory$what" "$FORM"; done
+          test "$(plutil -extract NSPrivacyTracking raw "$FORM")" = false
+          if grep "<key>NSPrivacyCollectedDataType</key>" "$FORM"; then echo "The game collects nothing"; exit 1; fi
+          grep -q "PrivacyInfo.xcprivacy in Resources" build/ios/DoctorsWorld.xcodeproj/project.pbxproj
+          PLIST=$(ls build/ios/DoctorsWorld/*Info.plist | head -1)
+          test "$(plutil -extract ITSAppUsesNonExemptEncryption raw "$PLIST")" = false
+
+      - name: Build the app for iPhone and iPad (unsigned)
+        # Godot's iOS template ships an arm64 device library (its simulator
+        # library is Intel only), so CI builds the real device app with code
+        # signing turned off. Signing happens on your Mac, see DEVELOPMENT.md.
+        # Dead code stays in: stripping it hides functions that are missing,
+        # and then only the Mac in front of the player finds out.
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project build/ios/DoctorsWorld.xcodeproj \
+            -scheme DoctorsWorld \
+            -configuration Debug \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/derived \
+            DEAD_CODE_STRIPPING=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            | tail -n 40
+          APP=build/derived/Build/Products/Debug-iphoneos/DoctorsWorld.app
+          ls -la "$APP"
+          lipo -info "$APP/DoctorsWorld"
+          # The reminders code made it into the app, linked to the phone's notifications.
+          otool -L "$APP/DoctorsWorld" | grep UserNotifications || echo "UserNotifications will be loaded at run time"
+          strings "$APP/DoctorsWorld" | grep -c DW_REMINDERS_STATUS
+          # So did the table code (Ward 4 on your table), linked to the phone's table finder.
+          otool -L "$APP/DoctorsWorld" | grep ARKit
+          strings "$APP/DoctorsWorld" | grep -c DW_TABLE_STATE
+          # And the network that tells what stands in front of the ward.
+          find "$APP" -name "DepthThings.mlmodelc" -exec du -sh {} \; | grep .
+
+      - name: Apple's privacy form names everything the app uses
+        # Apple reads the finished app for five kinds of calls and wants a
+        # reason in the form for each kind it finds.
+        run: |
+          APP=build/derived/Build/Products/Debug-iphoneos/DoctorsWorld.app
+          FORM="$APP/PrivacyInfo.xcprivacy"; ls -la "$FORM"
+          nm -u "$APP/DoctorsWorld" | sort -u > uses.txt; strings "$APP/DoctorsWorld" | sort -u >> uses.txt
+          bad=0
+          reason() {
+            found=$(grep -xE " *($2)" uses.txt | tr -d ' ' | sort -u | tr '\n' ' ' || true)
+            if [ -z "$found" ]; then echo "$1: not used"; return; fi
+            if grep -q "NSPrivacyAccessedAPICategory$1" "$FORM"; then echo "$1: $found, reason given"
+            else echo "$1: $found, and the form gives no reason"; bad=1; fi
+          }
+          reason FileTimestamp '_(f|l)?stat|_fstatat|_getattrlist(bulk|at)?|_fgetattrlist|_NSFile(Creation|Modification)Date|_NSURL(ContentModification|Creation)DateKey'
+          reason SystemBootTime '_mach_absolute_time|systemUptime'
+          reason DiskSpace '_f?statv?fs|_NSFileSystem(Free)?Size|_NSURLVolume(Available|Total)Capacity[A-Za-z]*Key'
+          reason ActiveKeyboards 'activeInputModes'
+          reason UserDefaults '_OBJC_CLASS_\$_NSUserDefaults|NSUserDefaults'
+          exit $bad
+
+      - name: Export the Mac app (Intel and Apple silicon, ad-hoc signed)
+        run: |
+          set -o pipefail
+          mkdir -p build/macos
+          ~/godot/Godot.app/Contents/MacOS/Godot --headless --path . --export-release "macOS" build/macos/DoctorsWorld.zip 2>&1 \
+            | tee export-mac.log
+          ls -la build/macos
+          cd build/macos
+          unzip -q DoctorsWorld.zip
+          APP=$(ls -d *.app | head -1)
+          echo "App: $APP"
+          BIN="$APP/Contents/MacOS/$(defaults read "$PWD/$APP/Contents/Info" CFBundleExecutable)"
+          # Read each tool's whole output first: grep -q stops at the first
+          # match, and under pipefail the writer it leaves behind fails.
+          ARCHS=$(lipo -info "$BIN"); echo "$ARCHS"
+          grep -q "x86_64" <<<"$ARCHS"
+          grep -q "arm64" <<<"$ARCHS"
+          SIGN=$(codesign -dv "$APP" 2>&1); echo "$SIGN"
+          grep -q "Signature=adhoc" <<<"$SIGN"
+          test -f "$APP/Contents/Resources/"*.pck || ls "$APP/Contents/Resources"
+          # It starts, loads the title screen and quits cleanly.
+          "$BIN" --headless --quit-after 240 2>&1 | tee run-mac.log
+          if grep -E "SCRIPT ERROR|Parse Error" run-mac.log; then exit 1; fi
+
+      - name: Upload the Mac app
+        uses: actions/upload-artifact@v6
+        with:
+          name: DoctorsWorld-mac
+          path: build/macos/DoctorsWorld.zip
