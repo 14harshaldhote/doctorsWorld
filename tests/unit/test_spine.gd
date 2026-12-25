@@ -133,3 +133,34 @@ func test_lines_are_short_enough_and_said_once() -> void:
 		expect(text.split(" ").size() <= 34, "too long: %s" % text)
 		expect(not seen.has(text), "twice: %s" % text)
 		seen[text] = true
+
+
+func test_the_guest_walks_round_the_table_and_goes_again() -> void:
+	var doctor := _doctor(13)
+	_all_known(doctor, 40)
+	doctor.relationships["tom"] = 92
+	var ward := add_node(Ward.new(doctor)) as Ward
+	var tom := ward.rig_for("tom")
+	var said := false
+	var table := ward.seminar.position + SeminarRoom.TABLE
+	var through := false
+	var gone := false
+	for frame in 60 * 600:
+		if ward.place == "seminar" and tom.visible:
+			var from: Vector3 = tom.position - table
+			through = through or (absf(from.x) < 1.5 and absf(from.z) < 0.6)
+			if ward.talk_ui.line_text().begins_with("I've handed instruments"):
+				said = true
+				expect(tom.position.z < table.z - 1.0, "behind the table")
+				expect(tom.global_basis.z.z > 0.3, "and facing us")
+		elif said and ward.place == "seminar":
+			gone = true
+			break
+		elif said:
+			gone = not tom.visible
+			break
+		Autoplay.step(ward, 1.0 / 30.0, Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
+	expect(said, "he said his piece")
+	expect(not through, "not across the table")
+	expect(gone, "and he's out again")
+	cleanup()

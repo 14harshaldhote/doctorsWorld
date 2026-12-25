@@ -13,6 +13,8 @@ const ENDING := "ending"
 ## already noticed.
 const CAME := "spine_came_"
 const SAID := "spine_"
+## The way round the seminar table, from the door to the window.
+const ASIDE := "seminar:side"
 
 
 static func data() -> Dictionary:
@@ -138,8 +140,8 @@ static func at_the_door(profile: PlayerProfile, talk: Dictionary, present: Calla
 		return part + (data()["door"][stage] as Array) + [{"do": "arrive", "who": guest, "at": at}] + lines \
 				+ [{"do": "leave", "who": guest, "wait": false}]
 	return part + [{"do": "put", "who": guest, "at": "seminar:door"}] + (data()["door"][stage] as Array) \
-			+ [{"do": "walk", "who": guest, "to": at}] + lines \
-			+ [{"do": "walk", "who": guest, "to": "seminar:door"}, {"do": "put", "who": guest, "at": "off"}]
+			+ [{"do": "walk", "who": guest, "to": at, "by": [ASIDE]}] + lines \
+			+ [{"do": "walk", "who": guest, "to": "seminar:door", "by": [ASIDE], "off": true, "wait": false}]
 
 
 ## Everybody the doctor has met who could come, warmest first.

@@ -1081,15 +1081,15 @@
 			"thread": "goal_home",
 			"kind": "staff",
 			"who": "grace",
-			"kicker": "The lift",
+			"kicker": "The stairs",
 			"because": "The door opened on a Tuesday",
 			"title": "A building",
-			"text": "There's a letter from the district. The clinic's going so well that they'd like to give it a building. Ten beds. They'd like you to come and run it, all seven days. You read it in the lift, and you go past your floor.",
+			"text": "There's a letter from the district. The clinic's going so well that they'd like to give it a building. Ten beds. They'd like you to come and run it, all seven days. You read it on the stairs, and you go past your floor.",
 			"line": {
 				"say": "grace",
-				"text": "Three times you've gone up and down, Doctor. Baban thinks that you're ill. Show me the letter."
+				"text": "Three times you've gone past this floor, Doctor. Baban thinks that you're ill. Show me the letter."
 			},
-			"diary": "Ten beds, a tin roof and my name on the letter. I went past my floor three times. The lift didn't say anything. It's a good listener.",
+			"diary": "Ten beds, a tin roof and my name on the letter. I went past my floor three times. The stairs didn't say anything. They're good listeners.",
 			"choices": [
 				{
 					"id": "share",

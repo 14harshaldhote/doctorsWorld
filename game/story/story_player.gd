@@ -146,19 +146,23 @@ func skip() -> void:
 				rig.global_position = Vector3(end.x, rig.global_position.y, end.y)
 			rig.moving = 0.0
 			Crowd.make_room(rig, actors.values(), Crowd.area_for(rig, _area()))
-	_walks.clear()
 	_finish(true)
 
 
 ## Sends a character walking (outside any story too): round the furniture
 ## on the stage's floor and round the people on it (see Crowd).
-func walk(id: String, to: Vector3, speed: float = WALK_SPEED) -> void:
+## `by`: places to go past on the way (round a table). `off`: they are gone
+## once they get there.
+func walk(id: String, to: Vector3, speed: float = WALK_SPEED, by: Array = [], off: bool = false) -> void:
 	var rig: AvatarRig = actors.get(id)
 	if rig == null:
 		return
 	rig.sitting = false
-	var path := Crowd.plan(rig, to, actors.values(), _area())
-	_walks[id] = {"to": to, "speed": speed, "path": path}
+	var path := Crowd.plan(rig, by[0] if not by.is_empty() else to, actors.values(), _area())
+	for index in by.size():
+		var next: Vector3 = by[index + 1] if index + 1 < by.size() else to
+		path.append(Vector2(next.x, next.z))
+	_walks[id] = {"to": to, "speed": speed, "path": path, "off": off}
 	rig.moving = 1.0
 
 
@@ -378,6 +382,12 @@ func _finish(skipped: bool) -> void:
 	_playing = false
 	_busy = false
 	_answer = {}
+	for id: String in _walks.keys():
+		if bool(_walks[id].get("off", false)):
+			_off(id)
+			_walks.erase(id)
+		elif skipped:
+			_walks.erase(id)
 	for id: String in _mood_back:
 		var face: AvatarRig = actors.get(id)
 		if face != null and is_instance_valid(face):
@@ -418,7 +428,8 @@ func _perform(step: Dictionary) -> void:
 		"walk":
 			if rig == null:
 				return
-			walk(who, _point(step.get("to"), rig), float(step.get("speed", WALK_SPEED)))
+			var by: Array = (step.get("by", []) as Array).map(func(point: Variant) -> Vector3: return _point(point, rig))
+			walk(who, _point(step.get("to"), rig), float(step.get("speed", WALK_SPEED)), by, bool(step.get("off", false)))
 			if wait:
 				_block(0.0, func() -> bool: return not _walks.has(who))
 		"face":
@@ -535,7 +546,18 @@ func _update_walks(delta: float) -> void:
 		if Crowd.advance(rig, route, delta, actors.values(), _area()):
 			rig.moving = 0.0
 			_walks.erase(id)
-			Crowd.make_room(rig, actors.values(), Crowd.area_for(rig, _area()))
+			if bool(route.get("off", false)):
+				_off(id)
+			else:
+				Crowd.make_room(rig, actors.values(), Crowd.area_for(rig, _area()))
+
+
+## Out of the door, and out of the scene.
+func _off(id: String) -> void:
+	if stage != null and stage.has_method("put"):
+		stage.call("put", id, "off")
+	elif actors.has(id):
+		(actors[id] as AvatarRig).visible = false
 
 
 func _update_turns(delta: float) -> void:

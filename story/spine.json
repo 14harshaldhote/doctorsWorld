@@ -26,7 +26,7 @@
 			"chair": "rao",
 			"year_before": "Eight months ago you spoke up for four beds.",
 			"door_before": "Senior Resident, {called}.",
-			"place": "seminar:middle",
+			"place": "seminar:window",
 			"in_the_room": [
 				"iyer",
 				"rao",
@@ -38,7 +38,7 @@
 			"chair": "rao",
 			"year_before": "The vote, if I may.",
 			"door_before": "Surgeon, {called}. Your own patients.",
-			"place": "seminar:middle",
+			"place": "seminar:window",
 			"in_the_room": [
 				"iyer",
 				"rao",
@@ -51,7 +51,7 @@
 			"chair": "rajan",
 			"year_before": "Practical matters. The nurses' union",
 			"door_before": "We've talked. Dr. Sethi is a fine surgeon.",
-			"place": "seminar:middle",
+			"place": "seminar:window",
 			"in_the_room": [
 				"rao",
 				"rajan",
@@ -64,7 +64,7 @@
 			"chair": "rajan",
 			"year_before": "Last question. Mine. I've been Chief",
 			"door_before": "Thank you both. We voted",
-			"place": "seminar:middle",
+			"place": "seminar:window",
 			"in_the_room": [
 				"dean",
 				"rajan",
@@ -528,7 +528,7 @@
 				"many",
 				{
 					"say": "rajan",
-					"text": "There are new names on the wall downstairs. I read them out loud on the way up. The lift was very quiet.",
+					"text": "There are new names on the wall downstairs. I read them out loud on the way up. The stairs were very quiet.",
 					"mood": "worried"
 				}
 			],

@@ -245,6 +245,12 @@ func mark(mark_name: String) -> Variant:
 			return position + Vector3(ROOM.end.x - 0.5, 0, 2.6)
 		"middle":
 			return position + Vector3(0.6, 0, 1.6)
+		# Behind the table, in the window's light: whoever comes in to say a
+		# word stands facing the room (and us).
+		"window":
+			return position + Vector3(2.55, 0, -2.0)
+		"side":
+			return position + Vector3(3.75, 0, -1.5)
 	return null
 
 

@@ -687,7 +687,7 @@
 			"kicker": "The desk",
 			"because": "You wrote down five nights",
 			"title": "The other floors want one",
-			"text": "Priya's three-night rule has got out. The medical floor wants it. Casualty wants it. The lift man would like to know if it covers lifts. Mr. Malhotra has sent back a note with one word on it. The word is 'cost'.",
+			"text": "Priya's three-night rule has got out. The medical floor wants it. Casualty wants it. The guard at the gate would like to know if it covers gates. Mr. Malhotra has sent back a note with one word on it. The word is 'cost'.",
 			"line": {
 				"say": "priya",
 				"text": "I told them that you once argued with a photocopier and won. Please don't make a liar of me."
@@ -700,7 +700,7 @@
 					"after": "You and Priya go through a year of incident forms. Nights one to three: eleven. Nights four and five: fifty-two. You don't write him a letter. You just send him the two numbers.",
 					"line": {
 						"say": "priya",
-						"text": "Fifty-two. Do you know what this graph looks like? It looks like my face in the lift mirror."
+						"text": "Fifty-two. Do you know what this graph looks like? It looks like my face on night five."
 					},
 					"trust": {
 						"priya": 5
@@ -1199,7 +1199,7 @@
 				{
 					"id": "paper",
 					"text": "Start a petition",
-					"after": "You start it on the back of a blood form. It goes round every ward, the lift and the kitchen, and it comes back longer than the patient list.",
+					"after": "You start it on the back of a blood form. It goes round every ward, the laundry and the kitchen, and it comes back longer than the patient list.",
 					"line": {
 						"say": "grace",
 						"text": "Six hundred and eleven names. Forty of them are thumbprints. One's Dr. Sethi, under a false name, in his own handwriting."
