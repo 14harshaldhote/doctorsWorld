@@ -2,8 +2,8 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
   trolley run, day 12: 11.2 s, score 100, quick
   trolley run, day 30: 13.3 s, score 100, quick
-  cricket, day 12: varun bowling, 10 to win, made 11 off 4, won
+  cricket, day 12: varun bowling, 10 to win, made 10 off 3, won
   cricket, day 30: tom bowling, 14 to win, made 14 off 4, won
 
-== ipad (2048x1536 screen, canvas 1688x1266, insets (0.0, 0.0, 32.96875)) in 108 s, 1322 real touches, 2761 button checks ==
+== ipad (2048x1536 screen, canvas 1688x1266, insets (0.0, 0.0, 32.96875)) in 119 s, 1354 real touches, 2764 button checks ==
 PASS ipad
