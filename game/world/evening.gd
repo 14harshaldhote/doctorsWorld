@@ -93,6 +93,9 @@ var pager: PanelContainer
 var songs: SongPlayer
 var banner: LyricsBanner
 
+## The washroom mirror after a hard talk (Heart), over the evening.
+var eyes: OwnEyes
+
 var _layer: CanvasLayer
 ## Black under the conversation, for a talk nobody should have to see.
 var _dark: ColorRect
@@ -175,6 +178,19 @@ func _ready() -> void:
 		_start_after(waiting)
 
 
+## The doctor goes to look at themselves (Heart), and the evening waits.
+func _look_at_yourself(moment: String) -> void:
+	if moment.is_empty() or WardFeelings.hold:
+		return
+	eyes = MirrorMoment.new(moment, profile)
+	eyes.finished.connect(func() -> void:
+		eyes.end()
+		eyes = null
+		_layer.visible = true)
+	_layer.visible = false
+	eyes.begin(self)
+
+
 ## Closed halfway through this evening: the mark made the last time the
 ## menu was open (Bookmark), else {}.
 func _mark() -> Dictionary:
@@ -215,6 +231,9 @@ func _process(delta: float) -> void:
 ## Moves the evening on by delta seconds (the tests call this directly).
 func update(delta: float) -> void:
 	if phase == "done":
+		return
+	if eyes != null:
+		eyes.tick(delta)
 		return
 	story.update(delta)
 	overlay.tick(delta)
@@ -828,11 +847,13 @@ func _end_after() -> void:
 	for flag: String in more:
 		if profile.has_flag(flag):
 			minutes += int(more[flag])
+	var mirror := Heart.after_talk(profile, str(after.get("talk", "")))
 	after = {}
 	_dark.visible = false
 	if where != "canteen":
 		_go("canteen")
 	show_menu()
+	_look_at_yourself(mirror)
 
 
 ## The party's game, over the scene; the conversation waits for it.

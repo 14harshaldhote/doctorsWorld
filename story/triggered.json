@@ -1164,6 +1164,180 @@
 					}
 				}
 			]
+		},
+		"lean_guilty": {
+			"kind": "staff",
+			"who": "iyer",
+			"when": {
+				"t": "feel",
+				"w": "guilty",
+				"n": 3
+			},
+			"kicker": "The doctors' room",
+			"title": "The list you keep",
+			"text": "Dr. Iyer has found the page at the back of your notebook. It has names on it, and next to each name, what you should have done. She has read all of it, twice.",
+			"line": {
+				"say": "iyer",
+				"text": "Very neat. Also wrong three times. You've blamed yourself for a blood bank, a traffic jam and forty years of smoking."
+			},
+			"choices": [
+				{
+					"id": "cross",
+					"text": "Cross them out with her",
+					"after": "She hands you her red pen, the good one. You cross out three. She stops your hand at the fourth, because the fourth one really was yours.",
+					"line": {
+						"say": "iyer",
+						"text": "Keep that one. That one will make you careful. The rest only make you tired."
+					},
+					"ease": 12,
+					"trust": {
+						"iyer": 4
+					}
+				},
+				{
+					"id": "keep",
+					"text": "Take the notebook back",
+					"after": "You take it back. She lets go a second later than she needs to, and holds out the pen as well.",
+					"line": {
+						"say": "iyer",
+						"text": "Keep the book, then. But write down the ones who went home, too. Same page. Same handwriting."
+					},
+					"ease": 4,
+					"trust": {
+						"iyer": 2
+					}
+				}
+			]
+		},
+		"lean_numb": {
+			"kind": "staff",
+			"who": "khan",
+			"when": {
+				"t": "feel",
+				"w": "numb",
+				"n": 3
+			},
+			"kicker": "Dr. Khan's door",
+			"title": "A chair, and no questions",
+			"text": "Dr. Khan is holding her door open with one foot, as if it might change its mind. Inside there is a chair, a box of tissues, and a plant that has clearly heard worse.",
+			"line": {
+				"say": "khan",
+				"text": "You've been fine for weeks. I've known three people who were fine for weeks. Come and be fine in here for ten minutes."
+			},
+			"choices": [
+				{
+					"id": "sit",
+					"text": "Sit down",
+					"after": "You sit. She does her paperwork. Nobody says anything. After eight minutes you find you are telling the plant everything.",
+					"line": {
+						"say": "khan",
+						"text": "That's it. That's the whole treatment. The plant charges nothing, and it has excellent confidentiality."
+					},
+					"ease": 12,
+					"trust": {
+						"khan": 4
+					}
+				},
+				{
+					"id": "busy",
+					"text": "Say you're busy",
+					"after": "You're busy. She nods, writes on a yellow slip and puts it in your coat pocket herself. It says Thursday, four o'clock. Under that it says: not a question.",
+					"line": {
+						"say": "khan",
+						"text": "Thursday at four. If you don't come, I'm sending the plant."
+					},
+					"trust": {
+						"khan": 1
+					}
+				}
+			]
+		},
+		"lean_angry": {
+			"kind": "staff",
+			"who": "grace",
+			"when": {
+				"t": "feel",
+				"w": "angry",
+				"n": 3
+			},
+			"kicker": "The linen room",
+			"title": "Pillows don't mind",
+			"text": "Sister Grace points you into the linen room and shuts the door behind you both. There are forty clean pillows in there. She picks one up, looks at it, and hands it to you.",
+			"line": {
+				"say": "grace",
+				"text": "Three doors, one drawer, and poor Tom. Hit that instead. It's been washed at ninety degrees. It has seen worse than you."
+			},
+			"choices": [
+				{
+					"id": "hit",
+					"text": "Hit the pillow",
+					"after": "You hit it. It makes a small, sad sound. You hit it again. By the sixth you are laughing, and Grace is holding out the next one with a straight face.",
+					"line": {
+						"say": "grace",
+						"text": "Good. Better. Now you can fold them all again. You made the mess."
+					},
+					"ease": 12,
+					"trust": {
+						"grace": 4
+					}
+				},
+				{
+					"id": "say",
+					"text": "Say what it's about",
+					"after": "You say it. It isn't about the doors, or Tom. It takes four minutes, and at the end you are still holding the pillow.",
+					"line": {
+						"say": "grace",
+						"text": "There it is. I knew it wasn't the drawer. Nobody hates a drawer that much."
+					},
+					"ease": 10,
+					"trust": {
+						"grace": 5
+					}
+				}
+			]
+		},
+		"lean_relieved": {
+			"kind": "staff",
+			"who": "priya",
+			"when": {
+				"t": "feel",
+				"w": "relieved",
+				"n": 3
+			},
+			"kicker": "Behind the nurses' station",
+			"title": "The breath you let out",
+			"text": "Priya is counting gloves and not looking at you, which is how she starts anything that matters.",
+			"line": {
+				"say": "priya",
+				"text": "When it's over, you breathe out. I've seen it. Is that allowed? I do it too. I thought it was only me."
+			},
+			"choices": [
+				{
+					"id": "too",
+					"text": "Tell her you do it too",
+					"after": "You tell her. She stops counting. For a moment neither of you is the good one, and it's the most comfortable you've been all week.",
+					"line": {
+						"say": "priya",
+						"text": "Thank God. I've been apologising to the calendar in the staff room. It has six gods on it, and not one of them replied."
+					},
+					"ease": 12,
+					"trust": {
+						"priya": 5
+					}
+				},
+				{
+					"id": "no",
+					"text": "Say you don't know what she means",
+					"after": "You say you don't know what she means. She looks at you, then at the gloves, and starts the count again from one.",
+					"line": {
+						"say": "priya",
+						"text": "Okay. My mistake. Forty-two. No, I've lost it. One, two."
+					},
+					"trust": {
+						"priya": -2
+					}
+				}
+			]
 		}
 	}
 }

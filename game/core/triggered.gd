@@ -1,6 +1,6 @@
 class_name Triggered
 extends RefCounted
-## Triggered moments (1.29.0): thirty moments that come because of something
+## Triggered moments (1.29.0): moments that come because of something
 ## that just happened to this doctor (story/triggered.json). The first save,
 ## the first name on the wall, a third code in one shift, three nights
 ## without dinner, a month since a death, a week away from the game, a
@@ -161,6 +161,9 @@ static func holds(profile: PlayerProfile, when: Dictionary) -> Variant:
 				return false
 			var nights := Record.days_before(profile, day - 1, n)
 			return nights.size() == n and nights.all(func(entry: Dictionary) -> bool: return int(entry.get("x", 0)) == 0)
+		"feel":
+			# The doctor's own feelings (Heart): the same one, over and over.
+			return Heart.leaning(profile) == str(when.get("w", "")) and profile.count(Heart.FLAG + str(when.get("w", ""))) >= n
 		"no_call":
 			return Life.days_without_home(profile, day) >= n
 		"day":

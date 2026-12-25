@@ -109,6 +109,8 @@ static func compose(profile: PlayerProfile, day: int, summary: Dictionary) -> St
 	var opened := Envelope.diary_line(profile, day)
 	if not opened.is_empty() and not _written(profile, opened):
 		lines.append(_note(profile, opened))
+	# What the mirror saw (1.47.0).
+	_add(lines, Heart.diary_line(profile, day))
 	var first := Firsts.diary_line(profile, day)
 	if not first.is_empty() and not _written(profile, first):
 		lines.append(_note(profile, first))

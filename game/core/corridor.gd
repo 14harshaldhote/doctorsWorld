@@ -20,6 +20,9 @@ const DAY := "corridor_day"
 const COUNT := "corridor_count"
 
 
+static var _callbacks := {}
+
+
 static func data() -> Dictionary:
 	return StoryBook.chapter(BOOK)
 
@@ -33,7 +36,11 @@ static func lines(reason: String) -> Array:
 
 
 static func callbacks() -> Dictionary:
-	return data().get("callbacks", {})
+	if _callbacks.is_empty():
+		_callbacks = (data().get("callbacks", {}) as Dictionary).duplicate()
+		# Whoever saw the doctor's face says so, some days later (Heart).
+		_callbacks.merge(Heart.notices())
+	return _callbacks
 
 
 ## Everyone with a corridor line, in a fixed order.

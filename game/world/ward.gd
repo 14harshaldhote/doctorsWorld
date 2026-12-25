@@ -285,6 +285,13 @@ var _answered_by: ShiftPatient
 var _deaths: Array[Dictionary] = []
 ## The family after a death, while it's open.
 var family: FamilyCard
+## A short scene of the doctor's own over everything else (1.47.0): the
+## washroom mirror (Heart) or a walk through their own eyes. The hospital
+## waits until it closes.
+var eyes: OwnEyes
+## The mirror the doctor is on the way to (a moment of Heart's), or "".
+var mirror_next := ""
+var _under_eyes: Array[Node] = []
 ## The wall of names, while it's open.
 var wall: WallPanel
 ## The director's moments, silliness and breathers, the colleagues who come
@@ -1539,6 +1546,7 @@ func _on_talk_finished(_skipped: bool) -> void:
 		return
 	var current := beat()
 	_after_talk(finished)
+	want_mirror(Heart.after_talk(profile, finished))
 	if finished == str(current.get("talk", "")):
 		_apply_puts(current.get("put_talked", []))
 		_run_tasks()
@@ -2520,6 +2528,14 @@ func update(delta: float) -> void:
 		# Looking for a table to stand on: the hospital waits, the phone doesn't.
 		_place_camera(0.0)
 		return
+	if eyes != null:
+		eyes.tick(delta)
+		return
+	if not mirror_next.is_empty() and _free_for_eyes():
+		var moment := mirror_next
+		mirror_next = ""
+		open_eyes(MirrorMoment.new(moment, profile))
+		return
 	if not _held_steps.is_empty():
 		var steps := _held_steps
 		_held_steps = []
@@ -2951,6 +2967,7 @@ func _on_family_done(telling: String) -> void:
 	profile.add_count("told_" + telling, 1)
 	if family != null and family.patient != null:
 		Record.note(profile, "told", {"n": family.patient.full_name(), "w": telling})
+		want_mirror(Heart.after_family(profile, family.patient.fault))
 	# Telling a family stays with the doctor for a while.
 	senses.shock(SHOCK["family"])
 	if telling == "plain":
@@ -2983,6 +3000,45 @@ func open_wall() -> void:
 		_back_to_walking())
 	_layer.add_child(wall)
 	_layer.move_child(wall, overlay.get_index())
+
+
+# --- The doctor's own ----------------------------------------------------------------
+
+## A hard moment has just passed: the doctor goes to the washroom (Heart).
+func want_mirror(moment: String) -> void:
+	if not moment.is_empty() and not WardFeelings.hold:
+		mirror_next = moment
+
+
+## True when nothing else has the doctor: no task, card, talk or fall, and
+## no patient lying in the player's own room.
+func _free_for_eyes() -> bool:
+	return mode in ["walk", "approach"] and view == null and family == null and wall == null and not story.is_playing() \
+		and fall == null and faint == null and code_patient == null and not hud.phone_open() \
+		and not (bedside != null and bedside.showing()) and not (rounds != null and rounds.showing()) and not tabletop.on()
+
+
+## Opens a scene of the doctor's own over the ward.
+func open_eyes(scene: OwnEyes) -> void:
+	player.moving = 0.0
+	_stop_answer()
+	eyes = scene
+	scene.finished.connect(_close_eyes)
+	for layer: Node in find_children("*", "CanvasLayer", false, false):
+		if (layer as CanvasLayer).visible:
+			(layer as CanvasLayer).visible = false
+			_under_eyes.append(layer)
+	scene.begin(self)
+
+
+func _close_eyes() -> void:
+	for layer in _under_eyes:
+		if is_instance_valid(layer):
+			(layer as CanvasLayer).visible = true
+	_under_eyes.clear()
+	eyes.end()
+	eyes = null
+	save_requested.emit()
 
 
 ## The family scene open now, for tests.
@@ -4142,6 +4198,7 @@ func _end_code() -> void:
 		casualty.sync(shift, 0.0, [player])
 	if not _code_survived:
 		senses.shock(SHOCK["code_lost"])
+	want_mirror(Heart.after_code(profile, _code_survived))
 	Music.cue(_place_music())
 	if patient != null and not patient.special.is_empty() and _code_after(patient, _code_survived):
 		save_requested.emit()

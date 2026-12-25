@@ -15,12 +15,15 @@ extends RefCounted
 ## brush of two shoulders in a corridor. For what the doctor's own body
 ## hears (1.27.0): a heartbeat in the ears and the high ring of a faint
 ## coming on. And four castors over a floor, one of them never oiled
-## (1.40.0). No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
+## (1.40.0). For the scenes of the doctor's own (1.47.0): a tap running, shoes on
+## a hospital floor and on wet gravel, a tube light making up its mind, and a
+## bottle falling in a machine. No sound files to ship or license. Effects play on the Effects bus, so the Sound effects
 ## setting controls them.
 
 const NAMES := ["applause", "knock", "siren", "pager", "tap", "chime", "buzz", "beep", "hiss", "levelup", "ring", "message",
 	"bleat", "ringtone", "tick", "dholak", "clatter", "thud", "splash", "crack", "shock", "charge",
-	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "cloth", "heartbeat", "ringing", "wheels"]
+	"bat", "bin", "alarm", "snap", "gurgle", "rain", "plink", "cloth", "heartbeat", "ringing", "wheels",
+	"water", "step", "gravel", "tube", "bottle"]
 
 ## A node that outlives screen changes (Main), for sounds like button taps
 ## that should keep playing when the screen that made them goes away.
@@ -316,6 +319,59 @@ static func _samples(sound: String) -> PackedFloat32Array:
 				var time := index / rate
 				soft = soft * 0.7 + rng.randf_range(-1.0, 1.0) * 0.3
 				out[index] = soft * 0.5 * sin(PI * time / 0.22) * exp(-time * 6.0)
+		"water":
+			# A tap running into a basin: a steady hush with small drips in it.
+			# Each piece fades in and out, so one can follow another.
+			out.resize(int(rate * 0.6))
+			var hush := 0.0
+			var hollow := 0.0
+			for index in out.size():
+				var time := index / rate
+				var noise := rng.randf_range(-1.0, 1.0)
+				hush = hush * 0.55 + noise * 0.45
+				hollow = hollow * 0.93 + noise * 0.07
+				var drip := exp(-fmod(time * 9.0 + 0.3 * sin(time * 21.0), 1.0) * 9.0)
+				var edge := minf(1.0, minf(time / 0.14, (0.6 - time) / 0.18))
+				out[index] = (hush * 0.34 + hollow * 1.1 + sin(TAU * (560.0 + 240.0 * sin(time * 31.0)) * time) * 0.05 * drip) * edge
+		"step":
+			# A rubber sole on a polished floor: heel, then toe, and a trace of squeak.
+			out.resize(int(rate * 0.2))
+			var sole := 0.0
+			for index in out.size():
+				var time := index / rate
+				sole = sole * 0.8 + rng.randf_range(-1.0, 1.0) * 0.2
+				var toe := time - 0.075
+				out[index] = sole * 1.5 * exp(-time * 60.0) + sin(TAU * 92.0 * time) * 0.5 * exp(-time * 46.0) \
+					+ (sole * 0.9 * exp(-toe * 70.0) if toe > 0.0 else 0.0)
+		"gravel":
+			# A shoe on a wet road: a crunch of small stones.
+			out.resize(int(rate * 0.24))
+			var stone := 0.0
+			for index in out.size():
+				var time := index / rate
+				if rng.randf() < 0.012:
+					stone = rng.randf_range(0.4, 1.0)
+				stone *= 0.988
+				out[index] = rng.randf_range(-1.0, 1.0) * (0.24 + stone * 0.5) * exp(-time * 15.0) * minf(1.0, time / 0.01) \
+					+ sin(TAU * 70.0 * time) * 0.35 * exp(-time * 40.0)
+		"tube":
+			# A tube light waking up: two clicks and a hum that settles.
+			out.resize(int(rate * 0.55))
+			for index in out.size():
+				var time := index / rate
+				var click := exp(-time * 260.0) + (0.7 * exp(-(time - 0.11) * 260.0) if time > 0.11 else 0.0)
+				var hum := (sin(TAU * 100.0 * time) + 0.5 * sin(TAU * 200.0 * time) + 0.3 * sin(TAU * 300.0 * time)) * 0.13
+				out[index] = rng.randf_range(-1.0, 1.0) * 0.55 * click + hum * minf(1.0, time / 0.12) * exp(-time * 5.0)
+		"bottle":
+			# A machine letting go of a bottle: a clunk, a roll, a thump in the tray.
+			out.resize(int(rate * 0.75))
+			var tin := 0.0
+			for index in out.size():
+				var time := index / rate
+				tin = tin * 0.7 + rng.randf_range(-1.0, 1.0) * 0.3
+				var fall := time - 0.42
+				out[index] = tin * 0.7 * exp(-time * 38.0) + tin * 0.13 * (1.0 if time > 0.1 and time < 0.42 else 0.0) \
+					+ ((sin(TAU * 118.0 * fall) * 0.7 + tin * 0.8) * exp(-fall * 24.0) if fall > 0.0 else 0.0)
 		"wheels":
 			# A bed being pushed in: castors rumbling, one of them ticking
 			# round and squeaking, slower towards the end.

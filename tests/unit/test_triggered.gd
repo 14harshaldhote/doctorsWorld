@@ -51,7 +51,7 @@ func _due(doctor: PlayerProfile) -> String:
 
 func test_the_book_hangs_together() -> void:
 	var directions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/voice_direction.json"))["lines"]
-	expect_equal(Triggered.moments().size(), 30, "thirty moments")
+	expect_equal(Triggered.moments().size(), 34, "thirty-four moments")
 	var seen := {}
 	for line: Dictionary in Triggered.every_line():
 		var who := str(line["who"])

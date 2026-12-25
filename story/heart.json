@@ -1,0 +1,907 @@
+{
+	"_about": "Your own feelings (1.47.0, Heart). At a hard moment the doctor stands at a washroom mirror (MirrorMoment) and picks what their own face shows: guilty, numb, angry or relieved. Nothing is right or wrong. 'talk' is the conversation the mirror comes after, 'if' a story flag it needs; told, fault, code_lost and code_won come after a family, a death that was the doctor's own call and a code; 'late' ones come one at a time on hard days once the doctor is Chief. 'thought' is only read, never spoken (the player's doctor is silent). 'notice' is what somebody says about it some days later, walking past ('after': [first, last] days, through Corridor), so no names of the player and no patient names that aren't in the story. 'effect' is what a feeling does to the doctor: grief now, and for numb, grief that turns up later with a morning line.",
+	"rules": {
+		"gap": 1,
+		"late_from": 31,
+		"late_gap": 6,
+		"late_grief": 38,
+		"late_deaths": 2,
+		"lean_from": 3
+	},
+	"order": [
+		"guilty",
+		"numb",
+		"angry",
+		"relieved"
+	],
+	"feelings": {
+		"guilty": {
+			"name": "Guilty",
+			"mood": "worried",
+			"head": "down",
+			"effect": {
+				"grief": 6
+			}
+		},
+		"numb": {
+			"name": "Numb",
+			"mood": "tired",
+			"head": "",
+			"effect": {
+				"grief": 0,
+				"later": 14,
+				"days": 3
+			}
+		},
+		"angry": {
+			"name": "Angry",
+			"mood": "angry",
+			"head": "",
+			"effect": {
+				"grief": -4
+			}
+		},
+		"relieved": {
+			"name": "Relieved",
+			"mood": "happy",
+			"head": "tilt",
+			"effect": {
+				"grief": -9
+			}
+		}
+	},
+	"keep": "That's the one",
+	"hint": "What does your face do? Try one on.",
+	"later_lines": [
+		"It turned up this morning, three days late, somewhere between the toothbrush and the bus. The thing you didn't feel at the mirror. You missed your stop.",
+		"You were fine. Then somebody on the bus peeled an orange, and you weren't. Three days late, like everything the hospital orders.",
+		"The feeling you'd been waiting for came at 4 a.m. and stayed till the alarm. It didn't apologise for the delay.",
+		"You cried at an advertisement for cement. It wasn't about the cement.",
+		"It arrived at last, in the queue for the lift. You let two lifts go. Nobody asked. The lift man nodded."
+	],
+	"moments": {
+		"saroja": {
+			"kicker": "The staff washroom",
+			"title": "Bed six already has clean sheets.",
+			"talk": "saroja_wall",
+			"feel": {
+				"guilty": {
+					"thought": "You go back over her chart in your head. There's nothing there. You look again anyway.",
+					"notice": {
+						"say": "grace",
+						"text": "You took Mrs. Raman's chart out again. Twice. There was nothing in it the first time either, Doctor.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"numb": {
+					"thought": "You wait to feel something. The tap runs. The tap is doing better than you are.",
+					"notice": {
+						"say": "khan",
+						"text": "You've gone quiet since bed six. If it lasts a week, come and be quiet in my room.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"angry": {
+					"thought": "Seventy-eight years, and her heart picks the week you start.",
+					"notice": {
+						"say": "priya",
+						"text": "You shut that drawer like it owes you money. Is this still about bed six?",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"relieved": {
+					"thought": "She isn't in pain any more, and you're relieved. Then you notice how quickly that came.",
+					"notice": {
+						"say": "iyer",
+						"text": "You looked relieved when bed six went. So did I. She was tired. It's allowed. It's just that nobody says so.",
+						"after": [
+							1,
+							4
+						]
+					}
+				}
+			}
+		},
+		"told": {
+			"kicker": "The staff washroom, after the relatives' room",
+			"title": "You said it out loud, to somebody's family.",
+			"feel": {
+				"guilty": {
+					"thought": "You said sorry three times. You aren't sure who the third one was for.",
+					"notice": {
+						"say": "priya",
+						"text": "You said sorry to that family three times. Once is kind. By the third, they start looking after you.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"numb": {
+					"thought": "You remember their shoes. One of them was wearing two different slippers. You don't remember a single face.",
+					"notice": {
+						"say": "iyer",
+						"text": "What do you remember from the relatives' room? Shoes, I bet. It's always the shoes. That doesn't mean you didn't care.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"angry": {
+					"thought": "There's a sign in that room that says PLEASE KEEP YOUR VOICE DOWN. You'd like to meet whoever screwed it on.",
+					"notice": {
+						"say": "tom",
+						"text": "Somebody's unscrewed the sign in the relatives' room. No idea who. I'd like my screwdriver back, though.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"relieved": {
+					"thought": "It's over. That's the first thing you feel. Then you remember that for them it has just started.",
+					"notice": {
+						"say": "grace",
+						"text": "You left that room very fast. They don't mind fast. They mind when nobody comes back. Look in on them next time.",
+						"after": [
+							1,
+							4
+						]
+					}
+				}
+			}
+		},
+		"fault": {
+			"kicker": "The staff washroom",
+			"title": "It was your call. You know exactly which minute.",
+			"feel": {
+				"guilty": {
+					"thought": "The minute has a number now. You'll know it the way you know your own phone number.",
+					"notice": {
+						"say": "iyer",
+						"text": "I know you know the minute. Everybody in this job has one. Mine is eleven fifty-two. We don't get to give them back.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"numb": {
+					"thought": "The face in the mirror looks like a passport photo of a doctor.",
+					"notice": {
+						"say": "grace",
+						"text": "You've been very polite since that day. I don't like it. Rude means you're still in there.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"angry": {
+					"thought": "You're angry with the queue, the form, the fan and the chair. In that order. You haven't got to yourself yet.",
+					"notice": {
+						"say": "khan",
+						"text": "You've shouted at a printer, a curtain and a stool. When you get to yourself, be kind.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"relieved": {
+					"thought": "Nobody has said anything. You're relieved, and you'd rather not look straight at that.",
+					"notice": {
+						"say": "priya",
+						"text": "Nobody said anything about it, so you didn't either. I was there, Doctor. I'd rather we said it.",
+						"after": [
+							1,
+							4
+						]
+					}
+				}
+			}
+		},
+		"code_lost": {
+			"kicker": "The staff washroom, after the code",
+			"title": "Your arms still think they're counting.",
+			"feel": {
+				"guilty": {
+					"thought": "You find one thing you'd do differently. By the time you find the towel, there are six.",
+					"notice": {
+						"say": "tom",
+						"text": "Stop counting what you missed in that code. I was there. I counted too. What you missed was lunch.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"numb": {
+					"thought": "Your hands are shaking. You watch them do it, like somebody else's hands in somebody else's mirror.",
+					"notice": {
+						"say": "khan",
+						"text": "Show me your hands. Steady. Good. Hands forget before the rest of you does. It's annoying, and it's how we operate again.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"angry": {
+					"thought": "There's a calendar by the mirror with a sunset on it. HARD WORK ALWAYS PAYS. You turn it to the wall.",
+					"notice": {
+						"say": "grace",
+						"text": "The sunset calendar in the washroom is facing the wall. It has been for days. I've decided I prefer it.",
+						"after": [
+							2,
+							6
+						]
+					}
+				},
+				"relieved": {
+					"thought": "When Priya said the time out loud, some part of you sat down. Nobody saw. You did.",
+					"notice": {
+						"say": "priya",
+						"text": "I'm the one who says the time out loud. A bit of me is relieved too, every time.",
+						"after": [
+							1,
+							4
+						]
+					}
+				}
+			}
+		},
+		"code_won": {
+			"kicker": "The staff washroom, after the code",
+			"title": "They came back. You did that, with your hands.",
+			"feel": {
+				"guilty": {
+					"thought": "You think of the ones who didn't. They'd like a word with you about your timing.",
+					"notice": {
+						"say": "iyer",
+						"text": "You brought one back, and then went and sat with your list of the others. I know that list. Close it for one evening.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"numb": {
+					"thought": "In films there's music at this point. Here there's a man with a mop, waiting for you to move your feet.",
+					"notice": {
+						"say": "tom",
+						"text": "You brought someone back from the dead, then asked me where the stapler was. I've told everybody. It's a great story.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"angry": {
+					"thought": "Somebody had sent them home with an antacid last week. Somebody with a degree.",
+					"notice": {
+						"say": "khan",
+						"text": "You rang that clinic about the antacid. They rang me to complain about your language. I told them you'd been holding back.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"relieved": {
+					"thought": "You laugh. Out loud, alone, in a washroom. It sounds like a hiccup with a medical degree.",
+					"notice": {
+						"say": "grace",
+						"text": "Someone was laughing alone in the staff washroom. I told the ward boy it was the pipes.",
+						"after": [
+							1,
+							4
+						]
+					}
+				}
+			}
+		},
+		"offer": {
+			"kicker": "The canteen washroom, late",
+			"title": "There's an offer in the air, and your face has to do something about it.",
+			"talk": "ah_ask",
+			"feel": {
+				"guilty": {
+					"thought": "Somebody could get hurt here. You've worked out that it might be you, and you still look interested.",
+					"notice": {
+						"say": "priya",
+						"text": "You've got the face of someone hiding a cake. Whatever it is, eat it or put it down.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"numb": {
+					"thought": "You should feel something. You feel like a form that's been filled in correctly.",
+					"notice": {
+						"say": "khan",
+						"text": "You came down from that terrace with no expression at all. Don't do things just to check whether you still feel them.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"angry": {
+					"thought": "You were looked at tonight like a menu. What annoys you is how long you stood there being read.",
+					"notice": {
+						"say": "grace",
+						"text": "You came in slamming doors. My doors. I don't mind, if it's for a good reason. Is it for a good reason?",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"relieved": {
+					"thought": "For ten minutes nobody asked you about a patient. You'd forgotten you had shoulders.",
+					"notice": {
+						"say": "tom",
+						"text": "You were humming this morning. Doctors don't hum. The nurses have noticed. There's a sweepstake.",
+						"after": [
+							1,
+							4
+						]
+					}
+				}
+			}
+		},
+		"raju": {
+			"kicker": "The staff washroom, after theatre",
+			"title": "Fifty minutes, for somebody's heartburn.",
+			"talk": "raju_after",
+			"if": "mehra_first",
+			"feel": {
+				"guilty": {
+					"thought": "You made a man with a dying bowel wait, because of who her son plays golf with.",
+					"notice": {
+						"say": "iyer",
+						"text": "Raju asked me who kept him waiting. I said the hospital did. That's true, and it's kind. Don't get used to it.",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"numb": {
+					"thought": "You could do the sum again, if you could remember which of the numbers were people.",
+					"notice": {
+						"say": "priya",
+						"text": "You signed Raju's chart without reading it. You always read it. What's going on?",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"angry": {
+					"thought": "Mr. Malhotra said please. That's how it works. It always comes with a please.",
+					"notice": {
+						"say": "grace",
+						"text": "Mr. Malhotra says you've stopped saying good morning to him. Carry on, Doctor.",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"relieved": {
+					"thought": "Raju's alive, and you got away with it. Both are true. You keep looking at the second one.",
+					"notice": {
+						"say": "tom",
+						"text": "Raju's walking about. He waves at you every time, and you look at your shoes. He thinks you're shy.",
+						"after": [
+							1,
+							1
+						]
+					}
+				}
+			}
+		},
+		"grover": {
+			"kicker": "The stairs, one floor down",
+			"title": "The door on the fourth floor has shut behind you.",
+			"talk": "ah_grover_room",
+			"feel": {
+				"guilty": {
+					"thought": "You go over what you wore, what you said, how you sat. You notice that he won't be doing the same.",
+					"notice": {
+						"say": "grace",
+						"text": "Whatever you're blaming yourself for about that fourth floor, stop. He's done it before. It was never about you.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"numb": {
+					"thought": "You wash the knee of your trousers. It isn't dirty.",
+					"notice": {
+						"say": "khan",
+						"text": "You've washed your hands four times since I came in. I'm not asking. I'm just not going anywhere.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"angry": {
+					"thought": "You rehearse eleven things you should have said. Nine of them would get you arrested.",
+					"notice": {
+						"say": "iyer",
+						"text": "You look like someone with a plan. Good. Write it down, with the times. Anger is useful once it has dates on it.",
+						"after": [
+							1,
+							4
+						]
+					}
+				},
+				"relieved": {
+					"thought": "You're out. Your legs found the stairs before you did. Good legs.",
+					"notice": {
+						"say": "priya",
+						"text": "You walked out of that room. I'm not going to say well done, as if it was an exam. I'm just glad.",
+						"after": [
+							1,
+							4
+						]
+					}
+				}
+			}
+		},
+		"truth": {
+			"kicker": "The staff washroom",
+			"title": "A swab the size of a handkerchief. Twenty-two years.",
+			"talk": "kurup_truth",
+			"feel": {
+				"guilty": {
+					"thought": "It wasn't your swab. What you said about it in there, though, is all yours.",
+					"notice": {
+						"say": "iyer",
+						"text": "How did you sleep, after Mrs. Kurup? No, nor did I. And I wasn't even in the room.",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"numb": {
+					"thought": "You can still hear your own voice in that room. Clear, calm, a bit like a railway announcement.",
+					"notice": {
+						"say": "grace",
+						"text": "Mrs. Kurup says you spoke to her like a station announcer. Very clear, she says. She was waiting for the platform number.",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"angry": {
+					"thought": "Twenty-two years of being told it was her husband's cooking. Somebody should have looked.",
+					"notice": {
+						"say": "priya",
+						"text": "You've counted the swabs in the ward cupboard. Twice. They're bandages, Doctor. But I like where your head is.",
+						"after": [
+							1,
+							2
+						]
+					}
+				},
+				"relieved": {
+					"thought": "It's been said. You can feel your jaw again. It had been holding on since morning.",
+					"notice": {
+						"say": "iyer",
+						"text": "You looked lighter coming out of bay two than going in. That's how you know which way to go, next time.",
+						"after": [
+							1,
+							1
+						]
+					}
+				}
+			}
+		},
+		"bus": {
+			"kicker": "The staff washroom, very late",
+			"title": "Twenty-three people came off that bus. You're still counting.",
+			"talk": "crash_evening",
+			"feel": {
+				"guilty": {
+					"thought": "You gave some of them a black tag, and they were still holding your sleeve.",
+					"notice": {
+						"say": "priya",
+						"text": "You asked me what their names were. The black tags. I wrote them down for you. All of them. It's in your pocket.",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"numb": {
+					"thought": "There's glass in your hair. You don't remember being near any glass.",
+					"notice": {
+						"say": "grace",
+						"text": "There was glass on your pillow in the duty room. You slept on it and didn't notice. Tonight you sleep at home.",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"angry": {
+					"thought": "Somebody downstairs is asking which of the surgeons has the better side for a photograph.",
+					"notice": {
+						"say": "iyer",
+						"text": "I heard what you said to the photographer. The whole ground floor heard. He's deleted it. He's thinking about his life.",
+						"after": [
+							1,
+							1
+						]
+					}
+				},
+				"relieved": {
+					"thought": "Your bay held. You're so relieved that you have to hold on to the sink.",
+					"notice": {
+						"say": "iyer",
+						"text": "You held on to that sink for a while. I saw. I've got a favourite sink too. It's the one on the third floor.",
+						"after": [
+							1,
+							1
+						]
+					}
+				}
+			}
+		},
+		"chief": {
+			"kicker": "The top floor washroom",
+			"title": "Chief of Medicine. The tap still drips.",
+			"talk": "board_vote",
+			"feel": {
+				"guilty": {
+					"thought": "You think of who else could have been standing here. It's a longer list than you'd like.",
+					"notice": {
+						"say": "iyer",
+						"text": "You thanked everyone twice, like you'd stolen it. You didn't steal it. I'd have noticed. I'd have rung the police.",
+						"after": [
+							1,
+							3
+						]
+					}
+				},
+				"numb": {
+					"thought": "You wait for it to feel like something. Perhaps it's been sent by post.",
+					"notice": {
+						"say": "grace",
+						"text": "They made you Chief, and you looked like someone being handed a parking ticket. It'll arrive. These things use the stairs.",
+						"after": [
+							1,
+							3
+						]
+					}
+				},
+				"angry": {
+					"thought": "Nineteen years he had this job, and nobody fixed this tap.",
+					"notice": {
+						"say": "tom",
+						"text": "The top floor tap's been fixed. First order of the new Chief. There's a plaque. I made the plaque.",
+						"after": [
+							1,
+							3
+						]
+					}
+				},
+				"relieved": {
+					"thought": "You sit on the edge of the sink and laugh, because somewhere downstairs a projector is still warming up.",
+					"notice": {
+						"say": "priya",
+						"text": "The lift man says you laughed all the way down from the board. On your own. He's asking if it comes with the job.",
+						"after": [
+							1,
+							3
+						]
+					}
+				}
+			}
+		},
+		"late_signed": {
+			"kicker": "The top floor washroom",
+			"title": "You signed eleven things today. Two of them were people.",
+			"late": 1,
+			"feel": {
+				"guilty": {
+					"thought": "You read both files again, standing up. You'd have signed them the same way. That's not the comfort it should be.",
+					"notice": {
+						"say": "iyer",
+						"text": "You read those two files again after you'd signed them. Keep doing that. The day you don't, I'm having your pen.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"numb": {
+					"thought": "Your signature used to have a name in it. Now it's a line with a bump.",
+					"notice": {
+						"say": "grace",
+						"text": "Your signature's turned into a line with a bump. I can still read it. I'm not sure you can.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"angry": {
+					"thought": "Every form has a box for a reason. None of the boxes is big enough for the reason.",
+					"notice": {
+						"say": "priya",
+						"text": "You wrote outside the box on that form. And up the side. And on the back. Records have framed it.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"relieved": {
+					"thought": "They were the right decisions. It takes you a moment to feel it, like hot water in an old building.",
+					"notice": {
+						"say": "khan",
+						"text": "You decided something hard this week, and you were right, and you slept. All three. I'd like that in writing.",
+						"after": [
+							1,
+							5
+						]
+					}
+				}
+			}
+		},
+		"late_stairs": {
+			"kicker": "The back stairs washroom",
+			"title": "An intern was crying on the stairs. You walked past.",
+			"late": 2,
+			"feel": {
+				"guilty": {
+					"thought": "You had a meeting. You had a reason. You had both of those once, on that same step, when somebody walked past you.",
+					"notice": {
+						"say": "grace",
+						"text": "You went back to those stairs, and the child had gone. She's in my kitchen, eating a biscuit. Go and say something. Anything.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"numb": {
+					"thought": "You noticed the crying the way you notice a fan. It took you two floors to turn round.",
+					"notice": {
+						"say": "khan",
+						"text": "Two floors before you turned round, she says. But you turned round. Some people here have reached the car park.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"angry": {
+					"thought": "Somebody taught her to do that on the stairs, where it doesn't trouble anyone. Somebody taught you.",
+					"notice": {
+						"say": "tom",
+						"text": "There's a chair on the back stairs now. And tissues. And a note that says take your time. That's your handwriting.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"relieved": {
+					"thought": "She wasn't one of your patients. You're ashamed of how good that felt, for a second.",
+					"notice": {
+						"say": "priya",
+						"text": "I told that crying intern the Chief used to cry in the linen room too. Sorry. It worked, though.",
+						"after": [
+							1,
+							5
+						]
+					}
+				}
+			}
+		},
+		"late_name": {
+			"kicker": "The top floor washroom",
+			"title": "You couldn't remember a patient's name today. You remembered the bed.",
+			"late": 3,
+			"feel": {
+				"guilty": {
+					"thought": "You used to know all their names, and what their children were studying.",
+					"notice": {
+						"say": "grace",
+						"text": "You've written the names on your hand. All six beds. The ink's come off on the board papers. The board is very confused.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"numb": {
+					"thought": "Bed three. Bed three was a person with a favourite cricketer. You had that, this morning.",
+					"notice": {
+						"say": "iyer",
+						"text": "You called him bed three, to his face. He said, present. He wasn't offended. I was, a little.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"angry": {
+					"thought": "There's an app for the names now. The app calls everyone Valued Customer.",
+					"notice": {
+						"say": "tom",
+						"text": "Someone's changed the app. It says Mr. and Mrs. again. Malhotra is looking for the hacker. I've told him to try the top floor.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"relieved": {
+					"thought": "He laughed about it. You were let off by a man with a drain in his side.",
+					"notice": {
+						"say": "priya",
+						"text": "He's telling everyone the Chief forgot his name. He's thrilled. He says now you're even, he's been calling you Rakesh.",
+						"after": [
+							1,
+							5
+						]
+					}
+				}
+			}
+		},
+		"late_home": {
+			"kicker": "The top floor washroom",
+			"title": "Three missed calls from home. You finished the meeting first.",
+			"late": 4,
+			"feel": {
+				"guilty": {
+					"thought": "It was nothing. It was a question about a pressure cooker. It didn't have to be nothing.",
+					"notice": {
+						"say": "khan",
+						"text": "Your mother rang the ward when you didn't pick up. We talked for half an hour. I now know about the pressure cooker.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"numb": {
+					"thought": "You put the phone face down on the sink. It has a very reasonable face.",
+					"notice": {
+						"say": "priya",
+						"text": "Your phone was ringing in the washroom, on the sink, on its own. I answered it. I'm invited for lunch.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"angry": {
+					"thought": "The meeting was about whether to have more meetings.",
+					"notice": {
+						"say": "grace",
+						"text": "New rule on the boardroom door: if it says Home, you take it. I've signed it for you.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"relieved": {
+					"thought": "Everyone's fine. You breathe out for the first time since the second item on the agenda.",
+					"notice": {
+						"say": "iyer",
+						"text": "I missed three calls from home once, for a meeting. I couldn't tell you what the meeting was about. Ring them tonight.",
+						"after": [
+							1,
+							5
+						]
+					}
+				}
+			}
+		},
+		"late_grey": {
+			"kicker": "The staff washroom on Ward 4",
+			"title": "The same mirror. It's you who's been replaced.",
+			"late": 5,
+			"feel": {
+				"guilty": {
+					"thought": "You came here to stop people being frightened. Today two of them stood up when you walked in.",
+					"notice": {
+						"say": "tom",
+						"text": "People stand up when you come in now. I've told them it's only you. They want it in writing.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"numb": {
+					"thought": "There's a grey hair. You look at it the way you'd look at a mild finding on a scan.",
+					"notice": {
+						"say": "khan",
+						"text": "You look at that grey hair in every window. It's one hair, Chief. It's not a finding.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"angry": {
+					"thought": "Somebody has written CHIEF WAS HERE on the wall, in pen. The handwriting's better than yours.",
+					"notice": {
+						"say": "priya",
+						"text": "We've left the writing on the washroom wall. The cleaner wanted to scrub it. I said it's heritage.",
+						"after": [
+							1,
+							5
+						]
+					}
+				},
+				"relieved": {
+					"thought": "You know this face. It got through all of it, and it still needs a haircut.",
+					"notice": {
+						"say": "grace",
+						"text": "You came down to use our washroom today, when you've got your own upstairs with a carpet. I've put your mug back out.",
+						"after": [
+							1,
+							5
+						]
+					}
+				}
+			}
+		}
+	},
+	"diary": {
+		"guilty": [
+			"Looked in the washroom mirror and found the person responsible. They looked tired. I didn't let them off.",
+			"Did the whole thing again in the mirror, correctly this time. It's very easy the second time. That's what's wrong with it.",
+			"Said sorry to a mirror. It took it better than I would have.",
+			"Everybody says it wasn't my fault. Nobody says that when it obviously isn't.",
+			"Kept the guilt. It's the only thing from today I'm sure belongs to me."
+		],
+		"numb": [
+			"Stood at the mirror waiting to feel something. Washed my hands twice. Nothing came, but they're very clean.",
+			"Felt nothing today. Writing it down so that somebody knows.",
+			"My face went home before I did. I finished the shift without it.",
+			"They ask if I'm fine. I say fine. It keeps being true. That's the bit I don't like.",
+			"It'll come later, I expect. Like a courier: when I'm in the bath."
+		],
+		"angry": [
+			"Was properly angry today. The paper towel holder has been informed.",
+			"Shouted at a mirror without making a sound. We're both still cross, and nothing has been fixed.",
+			"Not angry with the patient, or with God, or with the lift. I'd like it noted that I checked.",
+			"Walked fast all evening so that nobody could ask. It works. They think there's an emergency.",
+			"Somebody's written on the washroom wall that anger is only care with nowhere to sit. I'd like to meet them, and shout."
+		],
+		"relieved": [
+			"The first thing I felt was relief. The second was shame about the first. The third was hunger. Writing them down in order.",
+			"I was glad. I looked round to see if anybody had noticed.",
+			"Breathed out in the washroom. I think I'd been holding that one since breakfast.",
+			"Smiled at a mirror in a hospital toilet. It smiled back. We've agreed not to discuss it.",
+			"Relief wants to be told to somebody. I told the tap."
+		]
+	}
+}
