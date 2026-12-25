@@ -1,0 +1,46 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 13 1 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+passage ok sethi
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	Priya has cleaned your stethoscope. She says it was a 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	I've signed six of these in my life. Four are matrons.
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	Zoya wrote you a speech and lost her nerve. It's in you
+
+S3 Token -> Mel Inference...
+
+clip ok 1 malhotra	'Properly.' Yes. Good word. We should use it more. 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_warm	Nobody who has pushed on a chest pays in this au
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rao	Somebody's breathing behind that door. Come in. I can he
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tara	We'll eat something hot, while it's hot. I've heard abo
+
+S3 Token -> Mel Inference...
+
+clip ok 1 veer	You didn't look at your phone. Eleven minutes. I timed 
+DONE

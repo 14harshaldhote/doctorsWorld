@@ -1,0 +1,46 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 12 1 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+passage ok sethi
+
+S3 Token -> Mel Inference...
+
+clip ok 1 dagdu	I've written it in the register. Two fans gone, one ba
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	There's no 'hard-working' in here, and no 'sincere'. G
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	Kabir has put a get well card on your desk. Nobody's il
+
+S3 Token -> Mel Inference...
+
+clip ok 1 malhotra	Eight patients in one shift! Properly seen, properl
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pm_mid_warm	The painter charges by the letter, Doctor. So te
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rao	The door again. It's always the good ones who have visit
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tara	Pen! You've put me in pen. My mother has waited thirty 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 veer	I wasn't waiting. I was parked. It's just that it's the
+DONE
