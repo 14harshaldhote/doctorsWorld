@@ -1513,6 +1513,8 @@ func _talk(key: String, partner: String) -> void:
 			steps = StoryBook.conversation(chapter, key)
 	# Consent before a walk-in's operation, the lump after it (Bedside).
 	steps = Bedside.wrap(profile, key, steps)
+	# The big days: what is this career's own (Spine).
+	steps = Spine.wrap(profile, key, steps, _is_here)
 	# A door an old answer closed (Doors): its scene instead of this one.
 	var door := Doors.swap(profile, key)
 	if not door.is_empty():
@@ -1536,6 +1538,11 @@ func _talk(key: String, partner: String) -> void:
 		return
 	_held_steps = []
 	story.play(steps)
+
+
+## Whether somebody is standing on the ward (Spine asks before a walk-in).
+func _is_here(who: String) -> bool:
+	return present(who) and rig_for(who) != null
 
 
 func _on_talk_finished(_skipped: bool) -> void:

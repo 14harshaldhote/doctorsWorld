@@ -1,0 +1,661 @@
+{
+	"about": "The career's own part in the big days (1.48.0, game/core/spine.gd). The five meetings and the last evening are the same for everybody; what goes in between isn't. year: one thing the chair has noticed about how it has gone (the first that holds). door: somebody who trusts the doctor comes in without being asked (guests: their first visit, their second), or nobody does (nobody). cold: what whoever trusts the doctor least sent instead. did: something particular the doctor did. ending: who left what on the last evening. talks: where in the meeting each part goes (before the line that starts like this).",
+	"rules": {
+		"warm": 56,
+		"cold": 30,
+		"home_days": 5,
+		"many": 3,
+		"codes": 3
+	},
+	"talks": {
+		"review": {
+			"stage": "day8",
+			"chair": "rao",
+			"year_before": "You told Mr. Malhotra the truth, right in front of me.",
+			"door_before": "From Monday, Junior Resident.",
+			"place": "desk:far",
+			"ward": true,
+			"in_the_room": [
+				"iyer",
+				"sethi",
+				"rao"
+			]
+		},
+		"review_senior": {
+			"stage": "day13",
+			"chair": "rao",
+			"year_before": "Eight months ago you spoke up for four beds.",
+			"door_before": "Senior Resident, {called}.",
+			"place": "seminar:middle",
+			"in_the_room": [
+				"iyer",
+				"rao",
+				"malhotra"
+			]
+		},
+		"review_surgeon": {
+			"stage": "day18",
+			"chair": "rao",
+			"year_before": "The vote, if I may.",
+			"door_before": "Surgeon, {called}. Your own patients.",
+			"place": "seminar:middle",
+			"in_the_room": [
+				"iyer",
+				"rao",
+				"malhotra",
+				"bhatt"
+			]
+		},
+		"review_hod": {
+			"stage": "day23",
+			"chair": "rajan",
+			"year_before": "Practical matters. The nurses' union",
+			"door_before": "We've talked. Dr. Sethi is a fine surgeon.",
+			"place": "seminar:middle",
+			"in_the_room": [
+				"rao",
+				"rajan",
+				"malhotra",
+				"sethi"
+			]
+		},
+		"board_vote": {
+			"stage": "day27",
+			"chair": "rajan",
+			"year_before": "Last question. Mine. I've been Chief",
+			"door_before": "Thank you both. We voted",
+			"place": "seminar:middle",
+			"in_the_room": [
+				"dean",
+				"rajan",
+				"malhotra",
+				"kapoor"
+			]
+		}
+	},
+	"door": {
+		"day8": [
+			{
+				"say": "rao",
+				"text": "Who's that at the door? This is a review, not a railway platform. Fine. One minute.",
+				"mood": "calm"
+			}
+		],
+		"day13": [
+			{
+				"say": "rao",
+				"text": "The door again. It's always the good ones who have visitors. Come in, quickly.",
+				"mood": "calm"
+			}
+		],
+		"day18": [
+			{
+				"say": "rao",
+				"text": "Somebody's breathing behind that door. Come in. I can hear you rehearsing.",
+				"mood": "calm"
+			}
+		],
+		"day23": [
+			{
+				"say": "rajan",
+				"text": "There's a person outside who says they're not on the list. I like people who aren't on lists. Send them in.",
+				"mood": "calm"
+			}
+		],
+		"day27": [
+			{
+				"say": "rajan",
+				"text": "Before you hear the vote. The guard says somebody has been standing in the corridor for an hour. Let them in.",
+				"mood": "calm"
+			}
+		]
+	},
+	"nobody": {
+		"day8": [
+			{
+				"say": "rao",
+				"text": "I asked if anybody wanted to say a word for you. People were suddenly very busy.",
+				"mood": "worried"
+			}
+		],
+		"day13": [
+			{
+				"say": "rao",
+				"text": "The door's open, in case anybody wants to come and speak for you. We'll give it a moment. No.",
+				"mood": "worried"
+			}
+		],
+		"day18": [
+			{
+				"say": "rao",
+				"text": "I left that chair empty for anybody who'd speak for you. It's a comfortable chair. Think about why it's empty.",
+				"mood": "worried"
+			}
+		],
+		"day23": [
+			{
+				"say": "rajan",
+				"text": "I asked your colleagues for a word about you. I got one. The word was 'competent'.",
+				"mood": "calm"
+			}
+		],
+		"day27": [
+			{
+				"say": "rajan",
+				"text": "There's usually somebody at the door on a day like this. I've looked twice. It's only the guard.",
+				"mood": "worried"
+			}
+		]
+	},
+	"guests": {
+		"priya": [
+			[
+				{
+					"say": "priya",
+					"text": "Sorry, sir. Nobody called me. I came anyway. I've got four minutes, and a bedpan waiting.",
+					"mood": "worried"
+				},
+				{
+					"say": "priya",
+					"text": "Thing is, this one says sorry to patients. Out loud. You know how rare that is? I've counted. It's this one.",
+					"mood": "happy"
+				}
+			],
+			[
+				{
+					"say": "priya",
+					"text": "Me again. I've brought a list. It's long, so I'll only read the end.",
+					"mood": "happy"
+				},
+				{
+					"say": "priya",
+					"text": "It says, 'still asks me if I've eaten'. That's the whole speech. Bye.",
+					"mood": "happy"
+				}
+			]
+		],
+		"tom": [
+			[
+				{
+					"say": "tom",
+					"text": "Excuse me. Theatre's empty for ten minutes, so I'm here as a private person.",
+					"mood": "calm"
+				},
+				{
+					"say": "tom",
+					"text": "I've handed instruments to eleven surgeons. This one looks at the patient's face before the knife. Every time. Nobody asked for that.",
+					"mood": "calm"
+				}
+			],
+			[
+				{
+					"say": "tom",
+					"text": "I've put a tie on. Please notice the tie.",
+					"mood": "happy"
+				},
+				{
+					"say": "tom",
+					"text": "I hum when I'm happy. Ask anybody what theatre sounds like when this one operates. That's my evidence.",
+					"mood": "happy"
+				}
+			]
+		],
+		"khan": [
+			[
+				{
+					"say": "khan",
+					"text": "I'm the one who wakes them up afterwards. So I hear what people say about their doctor before they know who's listening.",
+					"mood": "calm"
+				},
+				{
+					"say": "khan",
+					"text": "They say, 'the one who told me everything'. I looked it up. There's only one.",
+					"mood": "happy"
+				}
+			],
+			[
+				{
+					"say": "khan",
+					"text": "I've got a patient asleep next door, so I'll be as quick as a person can be.",
+					"mood": "calm"
+				},
+				{
+					"say": "khan",
+					"text": "When the numbers fall, some doctors look at me. This one looks at the patient. That's all. Good morning.",
+					"mood": "calm"
+				}
+			]
+		],
+		"grace": [
+			[
+				{
+					"say": "grace",
+					"text": "I'm not here to speak. I'm here to stand. You can all see me standing.",
+					"mood": "calm"
+				},
+				{
+					"say": "grace",
+					"text": "Thirty-one years, and I've stood for two people. The first one was a cook.",
+					"mood": "happy"
+				}
+			],
+			[
+				{
+					"say": "grace",
+					"text": "I was passing. With the register. Open at a page.",
+					"mood": "calm"
+				},
+				{
+					"say": "grace",
+					"text": "That's every night this doctor stayed after the shift ended. Nobody paid for it. I wrote it down, so that somebody would have to know.",
+					"mood": "calm"
+				}
+			]
+		],
+		"zoya": [
+			[
+				{
+					"say": "zoya",
+					"text": "Hi. Sorry. I'm not supposed to be here. That's kind of the point of me.",
+					"mood": "worried"
+				},
+				{
+					"say": "zoya",
+					"text": "I've got bad handwriting, no sleep and one good teacher. Guess which one I'm here about.",
+					"mood": "happy"
+				}
+			],
+			[
+				{
+					"say": "zoya",
+					"text": "I made slides. Dr. Sethi told me not to. There are only two.",
+					"mood": "calm"
+				},
+				{
+					"say": "zoya",
+					"text": "This is me on my first day. This is me yesterday. I'd like to thank whoever's responsible. Next slide. Oh. That was it.",
+					"mood": "happy"
+				}
+			]
+		],
+		"iyer": [
+			[
+				{
+					"say": "iyer",
+					"text": "I'm not on the list, Nirmala. I'm never on the list. It saves a great deal of time.",
+					"mood": "calm"
+				},
+				{
+					"say": "iyer",
+					"text": "I've trained forty surgeons. I check on thirty-nine of them.",
+					"mood": "calm"
+				}
+			],
+			[
+				{
+					"say": "iyer",
+					"text": "You'll have to manage with one more chair.",
+					"mood": "calm"
+				},
+				{
+					"say": "iyer",
+					"text": "I once stood at this table and asked for a bigger theatre. Today I'm asking for nothing. Look who's sitting there. I've already got it.",
+					"mood": "calm"
+				}
+			]
+		],
+		"sethi": [
+			[
+				{
+					"say": "sethi",
+					"text": "For the record, I was passing. I pass here a lot.",
+					"mood": "calm"
+				},
+				{
+					"say": "sethi",
+					"text": "I've tried very hard to find something wrong with this one. I've got a folder. It's thin. It's annoying.",
+					"mood": "calm"
+				}
+			],
+			[
+				{
+					"say": "sethi",
+					"text": "I'm here to object. Give me a minute. I'll think of something.",
+					"mood": "calm"
+				},
+				{
+					"say": "sethi",
+					"text": "No. Nothing. It's gone. I'd like it minuted that I tried.",
+					"mood": "calm"
+				}
+			]
+		]
+	},
+	"cold": {
+		"rao": {
+			"priya": {
+				"say": "rao",
+				"text": "Nurse Nambiar was asked about you. She said, 'No comment, sir.' With that face. You know the face.",
+				"mood": "worried"
+			},
+			"tom": {
+				"say": "rao",
+				"text": "I asked Tom D'Souza how you are in theatre. He said the instruments are fine.",
+				"mood": "worried"
+			},
+			"khan": {
+				"say": "rao",
+				"text": "Dr. Khan was asked to come. She sent a note instead. It says she's washing her hands. It doesn't say of what.",
+				"mood": "worried"
+			},
+			"grace": {
+				"say": "rao",
+				"text": "Sister Grace was invited to speak, and she declined. She has never declined to speak in her life. Fix that first.",
+				"mood": "worried"
+			},
+			"sethi": {
+				"say": "rao",
+				"text": "Dr. Sethi had a great deal to say about you. I stopped him at page three.",
+				"mood": "tired"
+			},
+			"zoya": {
+				"say": "rao",
+				"text": "Your intern was asked what she's learned from you. She said, 'To ask somebody else.' She's young. She's also not wrong.",
+				"mood": "worried"
+			}
+		},
+		"rajan": {
+			"priya": {
+				"say": "rajan",
+				"text": "The nurse you work with most gave us one sentence. 'I do my job.' I've heard shorter, but only from the accused.",
+				"mood": "worried"
+			},
+			"tom": {
+				"say": "rajan",
+				"text": "Mr. D'Souza from theatre was asked about you. He asked if he was under oath.",
+				"mood": "worried"
+			},
+			"khan": {
+				"say": "rajan",
+				"text": "Dr. Khan answered our questions about you by email. Each answer was a number.",
+				"mood": "worried"
+			},
+			"grace": {
+				"say": "rajan",
+				"text": "Sister Mathew hasn't said a word about you. Twenty years a judge, and that's the loudest witness I've ever had.",
+				"mood": "worried"
+			},
+			"sethi": {
+				"say": "rajan",
+				"text": "Dr. Sethi's letter about you is very polite. I've read enough polite letters to be worried.",
+				"mood": "worried"
+			},
+			"zoya": {
+				"say": "rajan",
+				"text": "Your own intern was asked about you. She looked at the door first. Think about that, Doctor.",
+				"mood": "worried"
+			},
+			"iyer": {
+				"say": "rajan",
+				"text": "Dr. Iyer trained you. She was asked about you, and she talked about the weather. It was nice weather.",
+				"mood": "worried"
+			}
+		}
+	},
+	"year": {
+		"rao": [
+			[
+				"home",
+				{
+					"say": "rao",
+					"text": "Your mother rang my office. She got the number from the brochure. Ring her, please, before she rings the minister.",
+					"mood": "calm"
+				}
+			],
+			[
+				"many",
+				{
+					"say": "rao",
+					"text": "There are more names on the wall than last time we sat here. I read them this morning. I'd like to know that you have, too.",
+					"mood": "worried"
+				}
+			],
+			[
+				"guilty",
+				{
+					"say": "rao",
+					"text": "I'm told you keep a list of the ones who didn't make it. So do I. Mine's in the third drawer.",
+					"mood": "calm"
+				}
+			],
+			[
+				"numb",
+				{
+					"say": "rao",
+					"text": "You go very quiet after a bad night. I was the same at your age. It isn't a compliment.",
+					"mood": "worried"
+				}
+			],
+			[
+				"angry",
+				{
+					"say": "rao",
+					"text": "You get angry. Good. Get angry at the right door. It's usually mine.",
+					"mood": "calm"
+				}
+			],
+			[
+				"relieved",
+				{
+					"say": "rao",
+					"text": "You breathe out when it goes right. Don't hide it. Half my department has forgotten how.",
+					"mood": "happy"
+				}
+			],
+			[
+				"codes",
+				{
+					"say": "rao",
+					"text": "Somebody has counted your crash calls. More of them walked out than didn't. Do you know how rare that is? I do. I've counted mine.",
+					"mood": "happy"
+				}
+			],
+			[
+				"clean",
+				{
+					"say": "rao",
+					"text": "No new name on the wall since we last sat here. I checked twice. I don't believe in luck. I'm starting to believe in you.",
+					"mood": "happy"
+				}
+			]
+		],
+		"rajan": [
+			[
+				"home",
+				{
+					"say": "rajan",
+					"text": "Your mother has written to the board. Two pages. One of them is about your weight.",
+					"mood": "calm"
+				}
+			],
+			[
+				"many",
+				{
+					"say": "rajan",
+					"text": "There are new names on the wall downstairs. I read them out loud on the way up. The lift was very quiet.",
+					"mood": "worried"
+				}
+			],
+			[
+				"guilty",
+				{
+					"say": "rajan",
+					"text": "There's a page in your file that you filled in yourself. Every mistake, with its date. In twenty years as a judge I saw that twice.",
+					"mood": "calm"
+				}
+			],
+			[
+				"numb",
+				{
+					"say": "rajan",
+					"text": "They say you go quiet. Witnesses who go quiet are either lying or tired. Take a week off, Doctor.",
+					"mood": "worried"
+				}
+			],
+			[
+				"angry",
+				{
+					"say": "rajan",
+					"text": "I'm told you shout at this hospital a great deal. At the hospital, not at the patients. Keep it that way round.",
+					"mood": "calm"
+				}
+			],
+			[
+				"relieved",
+				{
+					"say": "rajan",
+					"text": "A nurse told me you cried when a stranger woke up. She thought it was a complaint. I've filed it under references.",
+					"mood": "happy"
+				}
+			],
+			[
+				"codes",
+				{
+					"say": "rajan",
+					"text": "I asked for one number about you. They gave me the people who died for four minutes and then went home. It's a good number.",
+					"mood": "happy"
+				}
+			],
+			[
+				"clean",
+				{
+					"say": "rajan",
+					"text": "The wall downstairs hasn't had a new name in a while. I asked who was to blame. They gave me yours.",
+					"mood": "happy"
+				}
+			]
+		]
+	},
+	"did": [
+		{
+			"talk": "review_hod",
+			"if": "mood_priya_written",
+			"line": {
+				"say": "rajan",
+				"text": "There's an incident form in here with a nurse's five nights on it, in capitals. Your capitals. That's a better answer than any you'll give me today.",
+				"mood": "happy"
+			}
+		},
+		{
+			"talk": "review_hod",
+			"if": "mood_priya_hidden",
+			"line": {
+				"say": "rajan",
+				"text": "Ward 4's count is short by one ampoule. A whole one. Nobody wrote it down. I only mention it because you've stopped breathing.",
+				"mood": "worried"
+			}
+		},
+		{
+			"talk": "board_vote",
+			"if": "mood_malhotra_queue",
+			"line": {
+				"say": "malhotra",
+				"text": "I'd like it minuted that casualty has six new benches. And that I have sat on every one of them. For research.",
+				"mood": "calm"
+			}
+		}
+	],
+	"ending": {
+		"before": "From intern to Chief of Medicine",
+		"close": {
+			"priya": {
+				"say": "grace",
+				"text": "Priya has cleaned your stethoscope. She says it was a danger to public health. She cried on it a bit. So clean it again.",
+				"mood": "calm"
+			},
+			"tom": {
+				"say": "grace",
+				"text": "Tom has rubbed out his whiteboard. It just says 'the doctor' now. Under it there's a drawing of a tie.",
+				"mood": "happy"
+			},
+			"khan": {
+				"say": "iyer",
+				"text": "Fatima has left her red notebook on your chair. The one nobody's allowed to read. She says it's your turn to look after it.",
+				"mood": "calm"
+			},
+			"sethi": {
+				"say": "iyer",
+				"text": "Kabir has put a get well card on your desk. Nobody's ill. I think it was the only card he could bring himself to buy.",
+				"mood": "happy"
+			},
+			"zoya": {
+				"say": "iyer",
+				"text": "Zoya wrote you a speech and lost her nerve. It's in your coat pocket. Read it in the auto, where nobody can see your face.",
+				"mood": "calm"
+			},
+			"malhotra": {
+				"say": "grace",
+				"text": "Mr. Malhotra has painted your name on a parking space. He's spelled it right. That took him three meetings.",
+				"mood": "calm"
+			},
+			"iyer": {
+				"say": "grace",
+				"text": "Dr. Iyer's been standing at this box for an hour. She says she likes the light. It wasn't even switched on.",
+				"mood": "calm"
+			},
+			"grace": {
+				"say": "iyer",
+				"text": "Grace has written your name in the old register. Not under 'doctors'. Under 'family of Ward 4'. She thinks nobody has seen it.",
+				"mood": "calm"
+			}
+		},
+		"back": [
+			{
+				"if": "gate_chai|gate_later",
+				"line": {
+					"say": "grace",
+					"text": "Rafiq Chacha sent this up from the gate. It's your bill. Eleven hundred chais. At the bottom he's written 'settled'.",
+					"mood": "happy"
+				}
+			},
+			{
+				"if": "night_sat",
+				"line": {
+					"say": "grace",
+					"text": "A basket of raw mangoes came for you, with a twist of salt. No name. The card just says, 'you sat down'.",
+					"mood": "calm"
+				}
+			},
+			{
+				"if": "night_walked",
+				"line": {
+					"say": "grace",
+					"text": "Somebody on the night bench asked for you last week. I said you'd be passing. She said, 'Yes. They always are.'",
+					"mood": "worried"
+				}
+			}
+		],
+		"lean": {
+			"guilty": {
+				"say": "iyer",
+				"text": "You still keep the list, don't you? The ones who didn't go home. Keep it. But put the others next to it. It's a longer list.",
+				"mood": "calm"
+			},
+			"numb": {
+				"say": "iyer",
+				"text": "You went quiet somewhere in the second year. I was watching. I'm glad you came back. Some people only pretend to.",
+				"mood": "calm"
+			},
+			"angry": {
+				"say": "iyer",
+				"text": "You've shouted at every door in this building. Some of them are open now. I don't think that's a coincidence.",
+				"mood": "happy"
+			},
+			"relieved": {
+				"say": "iyer",
+				"text": "You still breathe out when somebody wakes up. I listen for it. Don't ever get too important for that.",
+				"mood": "happy"
+			}
+		}
+	}
+}

@@ -59,7 +59,7 @@ jobs:
         # the preset's include filter names them.
         run: |
           ~/godot/godot --headless --path . --export-pack "iOS" /tmp/game.pck
-          for chapter in cast opening day1 banter training theatre cases ward junior letters crises crisis_lines mysteries conditions phone patients mistakes feelings songs lives arcs life evenings after_hours nights table inside threads thread_talks files return heart walks moods; do
+          for chapter in cast opening day1 banter training theatre cases ward junior letters crises crisis_lines mysteries conditions phone patients mistakes feelings songs lives arcs life evenings after_hours nights table inside threads thread_talks files return heart walks moods spine; do
             grep -a -q "story/$chapter.json" /tmp/game.pck || { echo "story/$chapter.json is missing from the export"; exit 1; }
           done
 
