@@ -1,0 +1,42 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 19 0 passages 8 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	Somebody on the night bench asked for you last week. I
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	'Would they have liked to help somebody see?' That's a
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	My worst week had eleven days in it. I resigned on the 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 malhotra	I'm not a sentimental man, Doctor. But I've had one
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	There's a person outside who says they're not on the l
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rao	Dr. Khan was asked to come. She sent a note instead. It 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tara	If they can cough, let them cough. Look at us. Sitting.
+
+S3 Token -> Mel Inference...
+
+clip ok 1 veer	Two rings means I'm fine. The radio's dead, not me. I h
+DONE
