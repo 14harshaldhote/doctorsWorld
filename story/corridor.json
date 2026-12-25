@@ -606,6 +606,14 @@
 		"lv_sethi_cheer": "helped_sethi"
 	},
 	"callbacks": {
+		"gate_chai": {"after": [3, 8], "say": "tom", "text": "Chacha at the gate says you've had nine chais and paid for one. He isn't asking. He's written it on the wall, very neatly."},
+		"gate_later": {"after": [3, 7], "say": "priya", "text": "The tea man at the gate asked if you ever stopped being late. I said I'd ask. I already know, na."},
+		"gate_letter": {"after": [4, 8], "say": "grace", "text": "Dagdu at the gate says your letter had a very good stamp. He judges people by the stamp. He's usually right."},
+		"gate_said": {"after": [4, 8], "say": "tom", "text": "Dagdu still counts the ceiling fans when you go home. Don't take it badly. He counts them for Malhotra also."},
+		"night_sat": {"after": [2, 4], "say": "priya", "text": "Hema's sister went home today. She left you a raw mango, with salt in a twist of paper. She said you'd know."},
+		"night_walked": {"after": [2, 4], "say": "grace", "text": "The girl on the night bench? Her sister went home this morning. I told her you'd asked. You can thank me later."},
+		"door_breath": {"after": [2, 6], "say": "iyer", "text": "You stop at that door and take one breath. I've watched you do it. Never get quicker at it."},
+		"door_phone": {"after": [2, 6], "say": "grace", "text": "You switched your phone off before you went in to that family. Nobody told you to. I noticed."},
 		"honest_with_iyer": {
 			"after": [
 				4,

@@ -50,6 +50,8 @@ var returning := {}
 ## what they are meant to.
 static var hold := false
 
+## People's faces and how they stand (Moods).
+var bodies: WardMoods
 var songs: SongPlayer
 var banner: LyricsBanner
 var goat: Goat
@@ -74,6 +76,7 @@ func setup() -> void:
 	songs.called = ward.profile.called()
 	songs.finished.connect(_on_song_finished)
 	ward.add_child(songs)
+	bodies = WardMoods.new(ward)
 
 
 ## A new shift: nothing carried over.
@@ -81,6 +84,8 @@ func reset() -> void:
 	moments.clear()
 	_close_card()
 	stop_song()
+	if bodies != null:
+		bodies.clear()
 	if goat != null and is_instance_valid(goat):
 		goat.queue_free()
 	goat = null
@@ -105,6 +110,8 @@ func tick(delta: float) -> void:
 			goat.queue_free()
 			goat = null
 		_stare_at_goat()
+	if bodies != null and not hold:
+		bodies.tick(delta)
 	_tick_side(delta)
 	_tick_returning()
 	_open_moment()
@@ -166,8 +173,17 @@ func _tick_triggered(delta: float) -> void:
 		Triggered.queued(ward.profile)
 		moments.append({"moment": id, "patient": null})
 		return
-	# Nothing the record set off: perhaps something that has never happened
-	# before, once the doctor has had a little longer on the floor.
+	# Nothing the record set off: perhaps somebody whose mood has got the
+	# better of them.
+	if _free_time < float(Moods.rule("free_for", 30)):
+		return
+	id = Moods.due(ward.profile, ward.present)
+	if not id.is_empty():
+		Moods.queued(ward.profile, id)
+		moments.append({"moment": id, "patient": null})
+		return
+	# Or something that has never happened before, once the doctor has had a
+	# little longer on the floor.
 	if _free_time < float(Firsts.rule("free_for", 40)):
 		return
 	id = Firsts.due(ward.profile, ward.present, {"place": ward.place, "rain": ward.monsoon != null})
@@ -190,6 +206,8 @@ func _show_card(id: String, patient: ShiftPatient) -> void:
 	ward.mode = "family"
 	ward.player.moving = 0.0
 	ward.hud.set_talking(true)
+	if bodies != null:
+		bodies.clear()
 	card = MomentCard.new(id, patient)
 	card.finished.connect(_on_card_done.bind(id, patient))
 	ward._layer.add_child(card)
@@ -202,6 +220,8 @@ func _on_card_done(choice: String, id: String, patient: ShiftPatient) -> void:
 		Triggered.chosen(ward.profile, id, choice)
 	elif Firsts.is_first(id):
 		Firsts.chosen(ward.profile, id, choice)
+	elif Moods.is_act(id):
+		Moods.chosen(ward.profile, id, choice)
 	_close_card()
 	ward._back_to_walking()
 	ward.save_requested.emit()

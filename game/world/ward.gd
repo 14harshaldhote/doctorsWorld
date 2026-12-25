@@ -1518,6 +1518,8 @@ func _talk(key: String, partner: String) -> void:
 	if not door.is_empty():
 		steps = Doors.steps(door)
 		Doors.closed(profile, door)
+	if feelings != null and feelings.bodies != null:
+		feelings.bodies.clear()
 	mode = "story"
 	conversation = key
 	talking_with = partner

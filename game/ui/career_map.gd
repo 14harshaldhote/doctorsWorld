@@ -28,6 +28,9 @@ var reader: ReaderPanel
 var _done := false
 
 
+## The Team page's colours for people's moods (Moods).
+const MOOD_COLOURS := {"glad": UiKit.MINT, "tired": UiKit.TEXT_KICKER, "cross": UiKit.CORAL, "low": UiKit.TEXT_LABEL,
+	"restless": UiKit.AMBER}
 ## While the phone's date is earlier than one the career has seen.
 const TIME_TRAVEL := "Your phone's date has gone back in time. Today's case and the mystery wait for the real date " \
 	+ "to catch up. Time travel is not a medical skill."
@@ -656,6 +659,13 @@ func _team_card(entry: Dictionary) -> Control:
 	number.name = "Value"
 	row.add_child(number)
 	column.add_child(_wrapped(str(entry["line"]), 12, UiKit.TEXT, "Line"))
+	# Their mood today (1.47.0), and what gave it away.
+	if not str(entry["mood"]).is_empty():
+		var mood := UiKit.label(("Today: " + Moods.word(str(entry["mood"]))).to_upper(), 11,
+				MOOD_COLOURS.get(str(entry["mood"]), UiKit.TEXT_SOFT), UiKit.heavy_font())
+		mood.name = "Mood"
+		column.add_child(mood)
+		column.add_child(_wrapped(str(entry["today"]), 12, UiKit.TEXT_SOFT, "Today"))
 	return card
 
 

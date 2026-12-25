@@ -23,7 +23,8 @@ static func met(profile: PlayerProfile) -> Array[Dictionary]:
 			continue
 		var value := trust(profile, runner, id)
 		found.append({"id": id, "name": runner.display_name(id), "role": runner.role(id), "trust": value,
-			"line": str((entry["lines"] as Array)[band(value)])})
+			"line": str((entry["lines"] as Array)[band(value)]),
+			"mood": Moods.of(profile, id) if Moods.has(id) else "", "today": Moods.line(profile, id) if Moods.has(id) else ""})
 	return found
 
 

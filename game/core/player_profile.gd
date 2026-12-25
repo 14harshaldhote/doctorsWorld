@@ -179,6 +179,7 @@ func trust(id: String, start: int = 50) -> int:
 func change_trust(id: String, delta: int, start: int = 50) -> int:
 	var value := clampi(trust(id, start) + delta, 0, 100)
 	relationships[id] = value
+	Moods.felt(self, id, delta)
 	return value
 
 

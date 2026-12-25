@@ -1,0 +1,1362 @@
+{
+	"about": "People's moods (1.47.0, game/core/moods.gd). Every colleague has a mood of their own each day, from how far they trust the doctor, what they need just now (arcs.json), what the doctor said to them lately, and who died yesterday. It shows in their face and how they stand on the ward, and on the Team page. acts: what they do about it, without being asked. An act takes the day's 'first' (story/firsts.json), so there are never more cards in a day. mood: the moods it comes from; min, max: how far they trust the doctor; when: {yesterday: death}. Read on a page or a card; only the lines are spoken.",
+	"rules": {
+		"from_day": 5,
+		"free_for": 30,
+		"gap_days": 2,
+		"same_person_days": 5,
+		"hurt_days": 2,
+		"threshold": 28,
+		"drift": 24,
+		"every": [
+			5.0,
+			9.0
+		],
+		"for": [
+			3.0,
+			5.5
+		]
+	},
+	"words": {
+		"glad": "In a good mood",
+		"fine": "All right",
+		"tired": "Tired",
+		"cross": "Cross",
+		"low": "Low",
+		"restless": "Restless"
+	},
+	"fine": [
+		"Nothing to report. That's a report.",
+		"Same as yesterday. It suits them."
+	],
+	"nature": {
+		"priya": {
+			"tired": 4,
+			"glad": 10
+		},
+		"grace": {
+			"tired": -14,
+			"glad": 0,
+			"cross": 6
+		},
+		"tom": {
+			"glad": 8,
+			"restless": 4
+		},
+		"khan": {
+			"tired": 6
+		},
+		"iyer": {
+			"cross": 6,
+			"glad": -6
+		},
+		"sethi": {
+			"restless": 8,
+			"glad": -4
+		},
+		"zoya": {
+			"tired": 2,
+			"glad": 6
+		},
+		"malhotra": {
+			"restless": 14,
+			"glad": -8
+		}
+	},
+	"lines": {
+		"priya": {
+			"glad": [
+				"Singing at the drug trolley. The trolley squeaks in tune.",
+				"Has told the whole ward about you. Some of it's true."
+			],
+			"tired": [
+				"Put salt in her tea, and finished it.",
+				"Slept on the bus, past her stop, and past the next one."
+			],
+			"cross": [
+				"Answers in one word. The word is 'noted'.",
+				"Says 'Doctor' to you with a full stop after it."
+			],
+			"low": [
+				"Went round twice last night, just to count who's still here.",
+				"Quiet. With Priya, that's a symptom."
+			],
+			"restless": [
+				"Has eleven tabs open. They're all courses.",
+				"Looks at the gate, then at the clock, then at you."
+			]
+		},
+		"grace": {
+			"glad": [
+				"Smiled at seven this morning. Two people saw it.",
+				"Watered the tulsi and the cactus. The cactus is in shock."
+			],
+			"tired": [
+				"Sat down once. People are worried.",
+				"Her knees announce her before she does."
+			],
+			"cross": [
+				"Straightening sheets that are already straight.",
+				"Said 'interesting' to you. It wasn't."
+			],
+			"low": [
+				"Has the old register open, at a page she knows by heart.",
+				"Lit the lamp before the shift. And again after."
+			],
+			"restless": [
+				"Counting the linen again. It was right the first time.",
+				"Moving the furniture. When Grace moves furniture, somebody gets a talk."
+			]
+		},
+		"tom": {
+			"glad": [
+				"Humming in two languages.",
+				"Wiped the canteen chair for you. Twice."
+			],
+			"tired": [
+				"Put the teabag in the steriliser. The tea was very safe.",
+				"Counted swabs in his sleep. He got eleven."
+			],
+			"cross": [
+				"Hands you the scissors very, very correctly.",
+				"Not humming. That's the loud version."
+			],
+			"low": [
+				"The radio in theatre is facing the wall.",
+				"Scrubbed for ten minutes, with nobody on the table."
+			],
+			"restless": [
+				"Doing sums on a glove box. The sums aren't going well.",
+				"Reading the jobs page behind the fire drill."
+			]
+		},
+		"khan": {
+			"glad": [
+				"Told the one about the anaesthetist who woke up. Twice.",
+				"There's a ribbon on her drip stand."
+			],
+			"tired": [
+				"Yawned at a patient. The patient was out first.",
+				"On her fourth coffee. It's medicinal, she says."
+			],
+			"cross": [
+				"Tells you the numbers, and nothing but the numbers.",
+				"Has turned the monitor slightly away from you."
+			],
+			"low": [
+				"Checked the machine three times. It was never the machine.",
+				"Sitting in the recovery room, with nobody in it."
+			],
+			"restless": [
+				"Her phone's buzzing. It's her aunt. It's always her aunt.",
+				"Walking up and down the corridor with a stopwatch."
+			]
+		},
+		"iyer": {
+			"glad": [
+				"Said 'hm' on the round. It was the warm one.",
+				"Laughed at something in a journal. Nobody dares to ask."
+			],
+			"tired": [
+				"Took the lift. For one floor.",
+				"Has put her glasses on top of her glasses."
+			],
+			"cross": [
+				"Reading your notes with a red pen. The cap's off.",
+				"Calls you by your full name."
+			],
+			"low": [
+				"Going through old files. She isn't looking for anything.",
+				"Operated in silence, start to finish."
+			],
+			"restless": [
+				"Her mother has rung four times. It isn't ten yet.",
+				"Changed the whole teaching board. Then changed it back."
+			]
+		},
+		"sethi": {
+			"glad": [
+				"Whistling. Has told three people he isn't in a good mood.",
+				"Held a door for you. He's blaming the door."
+			],
+			"tired": [
+				"Fell asleep in the scan room. There's a picture.",
+				"His hair has given up. It's the first sign."
+			],
+			"cross": [
+				"Calls your cases 'cute'.",
+				"Walked past you, with great effort."
+			],
+			"low": [
+				"Hasn't mentioned himself since morning.",
+				"Sat in his car for half an hour before coming in."
+			],
+			"restless": [
+				"Practising an acceptance speech in the lift mirror.",
+				"Has asked three people what they've heard about him."
+			]
+		},
+		"zoya": {
+			"glad": [
+				"Skipped down the ward. Then remembered she's a doctor.",
+				"Gave the canteen dal a six. A personal best."
+			],
+			"tired": [
+				"Wearing two different shoes. Both are hers, at least.",
+				"Says she's running on vibes. The vibes are low."
+			],
+			"cross": [
+				"Left you on two blue ticks.",
+				"Says 'it's fine'. It has never been less fine."
+			],
+			"low": [
+				"Cried in the lift, and gave the liftman five stars.",
+				"Didn't take a photo of her lunch. Didn't take lunch."
+			],
+			"restless": [
+				"Has a five year plan. It changed at lunch.",
+				"Refreshing the results page. The results come in March."
+			]
+		},
+		"malhotra": {
+			"glad": [
+				"Approved something. Finance is taking his temperature.",
+				"Shook hands with a patient. Voluntarily."
+			],
+			"tired": [
+				"Fell asleep in a budget meeting, during his own speech.",
+				"He's wearing a tie, but only just."
+			],
+			"cross": [
+				"Has sent out a circular addressed to 'some of you'.",
+				"Walking round with a calculator. Near you."
+			],
+			"low": [
+				"Stood at the wall of names for a minute, without his phone.",
+				"Cancelled lunch. He has never cancelled lunch."
+			],
+			"restless": [
+				"Has had an idea. Everybody's been warned.",
+				"Measuring the lobby. Nobody knows what for."
+			]
+		}
+	},
+	"acts": {
+		"tom_seat": {
+			"kind": "staff",
+			"who": "tom",
+			"mood": [
+				"restless",
+				"cross"
+			],
+			"from_day": 16,
+			"max": 62,
+			"kicker": "The notice board",
+			"title": "Two names for one seat",
+			"text": "The theatre committee has one seat for this floor. It has been yours, because nobody else ever wanted it. This morning there's a second name under yours on the list. It's Tom's. He's standing next to it, reading the fire drill with great interest.",
+			"line": {
+				"say": "tom",
+				"text": "Somebody on that committee should know what theatre smells like at four on a Friday. Nothing personal. Slightly personal."
+			},
+			"diary": "Tom wants my seat on the theatre committee. I've never seen anybody want it before. It made me look at the chair again.",
+			"choices": [
+				{
+					"id": "give",
+					"text": "Give him the seat",
+					"after": "You cross out your own name and hand him the pen. He looks at the paper for a while, as if it might change its mind.",
+					"line": {
+						"say": "tom",
+						"text": "Arre. I had a whole speech ready. Now I have to actually read the minutes?"
+					},
+					"trust": {
+						"tom": 8
+					},
+					"flag": "mood_tom_seat",
+					"payoff": {
+						"from": "tom",
+						"days": [
+							3,
+							5
+						],
+						"text": "First committee meeting. Three hours. We have approved a clock. I now understand why you gave me the seat so quickly."
+					}
+				},
+				{
+					"id": "vote",
+					"text": "Let them vote",
+					"after": "You shake on it. He wipes his hand first, then wipes yours. The vote is on Thursday, and Tom has already told the canteen.",
+					"line": {
+						"say": "tom",
+						"text": "Good. I've promised free samosas. What are you promising? Patient safety? Ha. Good luck."
+					},
+					"trust": {
+						"tom": 4
+					},
+					"flag": "mood_tom_vote",
+					"payoff": {
+						"from": "tom",
+						"days": [
+							3,
+							5
+						],
+						"text": "You lost by two votes. One was mine. The other was also mine, and I'm told that isn't allowed. We're voting again."
+					}
+				}
+			]
+		},
+		"priya_ampoule": {
+			"kind": "staff",
+			"who": "priya",
+			"mood": [
+				"tired"
+			],
+			"from_day": 12,
+			"kicker": "The drug trolley",
+			"title": "The whole ampoule",
+			"text": "Priya has done five nights in a row, and stayed on this morning because somebody had to. She's holding an empty ampoule and the chart for bed 9. The chart says half. The lady in bed 9 is asleep, and fine, and snoring. Priya isn't any of those.",
+			"line": {
+				"say": "priya",
+				"text": "I gave the full ampoule. The chart says half. I've checked her six times. She's fine. I'm not. Do I write it down?"
+			},
+			"diary": "Priya gave a whole ampoule where the chart said half. The patient's fine. Five nights in a row did it, and five nights don't sign anything.",
+			"choices": [
+				{
+					"id": "write",
+					"text": "Write it down, together",
+					"after": "You pull up a chair and fill in the form with her, minute by minute. You put the five nights on it too, in capitals. Then you put her in an auto.",
+					"line": {
+						"say": "priya",
+						"text": "You wrote the roster in it. Nobody ever writes the roster in it. Achha. Maybe I can sleep now."
+					},
+					"trust": {
+						"priya": 6
+					},
+					"flag": "mood_priya_written",
+					"payoff": {
+						"from": "priya",
+						"days": [
+							3,
+							5
+						],
+						"text": "New rule. Nobody does more than three nights in a row. It came with your form stapled to it. Grace has framed it. It's in the staff toilet, but it's framed."
+					}
+				},
+				{
+					"id": "hide",
+					"text": "It stays between you two",
+					"after": "You put the ampoule in your own pocket. Bed 9 snores on. Priya says thank you four times, and each one is smaller than the last.",
+					"line": {
+						"say": "priya",
+						"text": "Okay. Nobody has to know. So why does it feel like the whole ward is looking at me?"
+					},
+					"trust": {
+						"priya": 4
+					},
+					"flag": "mood_priya_hidden",
+					"payoff": {
+						"from": "priya",
+						"days": [
+							4,
+							6
+						],
+						"text": "Same ampoule. Same mistake. Another nurse, on the other floor, on her fifth night. He went to ICU. He's okay now. I keep thinking: we knew."
+					}
+				}
+			]
+		},
+		"priya_printer": {
+			"kind": "staff",
+			"who": "priya",
+			"mood": [
+				"cross"
+			],
+			"from_day": 10,
+			"max": 42,
+			"kicker": "The printer tray",
+			"title": "Reason for transfer",
+			"text": "The ward printer has been blinking since morning. What it wants to give you is a transfer form, staff nurse, from Ward 4 to the eye department. It's Priya's. Under 'reason' she has typed your name, and then deleted it badly.",
+			"line": {
+				"say": "priya",
+				"text": "Eyes are peaceful. Nobody dies of eyes. And the doctors there say please. I've heard about it. People who say please."
+			},
+			"diary": "The printer had Priya's transfer form in it. She'd typed my name under 'reason' and taken it out again. Not all of it.",
+			"choices": [
+				{
+					"id": "sorry",
+					"text": "Say sorry, and say for what",
+					"after": "You say sorry for one thing, and you say what the thing was. The printer stops blinking, as if that was all it ever wanted.",
+					"line": {
+						"say": "priya",
+						"text": "That was the right one. There was a list, but that was the top. I'll keep the form. In a drawer."
+					},
+					"trust": {
+						"priya": 10
+					},
+					"flag": "mood_priya_stayed"
+				},
+				{
+					"id": "sign",
+					"text": "Sign it. It's her life",
+					"after": "You sign it on top of somebody's chart. She watches the pen the whole way. Then she takes the form, and doesn't move towards any door.",
+					"line": {
+						"say": "priya",
+						"text": "You were supposed to argue. Now I have to think about it properly. That's so rude."
+					},
+					"trust": {
+						"priya": 3
+					},
+					"flag": "mood_priya_signed",
+					"payoff": {
+						"from": "priya",
+						"days": [
+							3,
+							5
+						],
+						"text": "Went to see the eye department. It's very quiet. Somebody was watering a plant. I lasted forty minutes. I'm staying on Ward 4. Don't make it weird."
+					}
+				}
+			]
+		},
+		"priya_good_one": {
+			"kind": "staff",
+			"who": "priya",
+			"mood": [
+				"glad"
+			],
+			"from_day": 10,
+			"min": 58,
+			"kicker": "The ward desk",
+			"title": "Ask for the good one",
+			"text": "There are eleven people at the ward desk, and none of them is ill. Each of them has been told to ask for 'the good one'. Each of them has been told by Priya.",
+			"line": {
+				"say": "priya",
+				"text": "I only told one aunty. One! She has a family group, how was I to know?"
+			},
+			"diary": "Eleven people came to see 'the good one' today. They meant me. Priya has a big mouth and, it turns out, a point.",
+			"choices": [
+				{
+					"id": "see",
+					"text": "See all eleven",
+					"after": "It takes until lunch. Nine wanted tea and somebody to agree with them. One wanted a job. One had a sugar of four hundred, and no idea.",
+					"line": {
+						"say": "priya",
+						"text": "Four hundred! So my gossip saves lives. Put that in a journal."
+					},
+					"trust": {
+						"priya": 5
+					}
+				},
+				{
+					"id": "sethi",
+					"text": "Point them at Dr. Sethi",
+					"after": "You tell them the good one is the tall one with the hair. Dr. Sethi has the best morning of his life, and then the longest.",
+					"line": {
+						"say": "priya",
+						"text": "He's posing. He asked me if I think he's 'the good one'. What have you done?"
+					},
+					"trust": {
+						"priya": 4,
+						"sethi": 4
+					}
+				}
+			]
+		},
+		"priya_board": {
+			"kind": "staff",
+			"who": "priya",
+			"mood": [
+				"low"
+			],
+			"from_day": 6,
+			"when": {
+				"yesterday": "death"
+			},
+			"kicker": "The ward board",
+			"title": "It's only marker",
+			"text": "Yesterday's name is still on the ward board. The bed has been made, and somebody new is in it. Priya has the cloth in her hand. She has been standing there for some time.",
+			"line": {
+				"say": "priya",
+				"text": "The bed, fine. The file, fine. It's the board I can't do. It's only marker, na. It comes off."
+			},
+			"diary": "There was a name on the board that shouldn't have been there any more. Neither of us was in a hurry.",
+			"choices": [
+				{
+					"id": "wipe",
+					"text": "Wipe it with her",
+					"after": "You take one end of the cloth and she keeps the other, which is a silly way to wipe a board. It comes off. You both look at the white place.",
+					"line": {
+						"say": "priya",
+						"text": "The family spelled it for me. I'd written it wrong the first day. Okay. Next name."
+					},
+					"trust": {
+						"priya": 7
+					},
+					"ease": 6
+				},
+				{
+					"id": "leave",
+					"text": "Leave it up till evening",
+					"after": "You tell her it can stay until evening. People walk past and read it. One of them stops. That's what a name is for.",
+					"line": {
+						"say": "priya",
+						"text": "Till evening. I like that. One more day on the ward, and no injections."
+					},
+					"trust": {
+						"priya": 7
+					},
+					"ease": 8
+				}
+			]
+		},
+		"grace_round": {
+			"kind": "staff",
+			"who": "grace",
+			"mood": [
+				"cross"
+			],
+			"from_day": 6,
+			"max": 44,
+			"kicker": "The charts",
+			"title": "Doctor informed",
+			"text": "It's early, and the round is over. Every bed is turned, washed and fed. Every chart is signed by Sister Grace. Under 'doctor informed' she has written 'yes', with a time. It's the first you've heard of any of it.",
+			"line": {
+				"say": "grace",
+				"text": "I informed you. You weren't there. That isn't my part of the form."
+			},
+			"diary": "Grace did the round without me and wrote that she'd told me. In a way she had.",
+			"choices": [
+				{
+					"id": "again",
+					"text": "Go round again, with her",
+					"after": "You start at the first bed and ask her what she saw. By the fifth she's telling you things that aren't on any chart.",
+					"line": {
+						"say": "grace",
+						"text": "Bed three hides his tablets in the tulsi. You'd have known last week, if you'd asked last week."
+					},
+					"trust": {
+						"grace": 8
+					}
+				},
+				{
+					"id": "read",
+					"text": "Read the charts, all of them",
+					"after": "You read every one, standing up. They're better than yours. The handwriting alone is an insult.",
+					"line": {
+						"say": "grace",
+						"text": "You can read. That's a start. Tomorrow we'll try listening."
+					},
+					"trust": {
+						"grace": 4
+					}
+				}
+			]
+		},
+		"grace_chair": {
+			"kind": "staff",
+			"who": "grace",
+			"mood": [
+				"glad"
+			],
+			"from_day": 8,
+			"min": 62,
+			"kicker": "The nurses' desk",
+			"title": "The good chair",
+			"text": "There are two chairs at the nurses' desk. One squeaks. The other has been Sister Grace's since before you could read. This morning she's sitting in the one that squeaks, writing, and the good one has been pulled out.",
+			"line": {
+				"say": "grace",
+				"text": "Sit. Don't say anything. If you say something, I'll remember that it's mine."
+			},
+			"diary": "I was offered the good chair at the desk. In this building that's a medal.",
+			"choices": [
+				{
+					"id": "sit",
+					"text": "Sit down, say nothing",
+					"after": "You sit. It's a very good chair. Somebody stitched the cushion by hand. From here you can see every single bed.",
+					"line": {
+						"say": "grace",
+						"text": "There. Now you know how I know everything. It was the chair all along."
+					},
+					"trust": {
+						"grace": 4
+					},
+					"ease": 8
+				},
+				{
+					"id": "squeak",
+					"text": "Take the one that squeaks",
+					"after": "You hold the good one for her until she gives up and moves. The other one squeaks under you for the whole round.",
+					"line": {
+						"say": "grace",
+						"text": "Stubborn. Your mother warned me on the phone. We talk, yes. Don't look so frightened."
+					},
+					"trust": {
+						"grace": 6
+					}
+				}
+			]
+		},
+		"grace_asleep": {
+			"kind": "staff",
+			"who": "grace",
+			"mood": [
+				"tired"
+			],
+			"from_day": 14,
+			"kicker": "The nurses' desk",
+			"title": "Eyes closed",
+			"text": "Sister Grace is asleep at the desk. Chin on her hand, pen still in it. Nobody has ever seen this. Bed 2 has stopped coughing, out of respect. The whole ward is looking at you, because you're the one with the bleep.",
+			"line": {
+				"say": "grace",
+				"text": "Not the blue sheet. The other blue sheet."
+			},
+			"diary": "Grace fell asleep at the desk and gave orders the whole time. All of them were correct.",
+			"choices": [
+				{
+					"id": "bells",
+					"text": "Answer her bells for an hour",
+					"after": "You do it in your socks. Two bedpans, one lost pair of glasses, one long story about Kolhapur. When she wakes, the ward pretends very badly.",
+					"line": {
+						"say": "grace",
+						"text": "Who did bed four's pillow? It's upside down. So it was you. Thank you."
+					},
+					"trust": {
+						"grace": 7
+					}
+				},
+				{
+					"id": "tea",
+					"text": "Wake her. She'd want it",
+					"after": "You put a cup of tea down, loudly. She opens her eyes in the middle of a sentence and finishes it. Nobody saw anything. All eleven of them.",
+					"line": {
+						"say": "grace",
+						"text": "I was resting my eyes. They've been open for thirty-one years. Ask them."
+					},
+					"trust": {
+						"grace": 5
+					}
+				}
+			]
+		},
+		"tom_quiet": {
+			"kind": "staff",
+			"who": "tom",
+			"mood": [
+				"low"
+			],
+			"from_day": 9,
+			"kicker": "Theatre list",
+			"title": "No song",
+			"text": "Tom has come up with the theatre list. Usually you hear him first, an old song, slightly flat. Today he just stands there and reads the list. Then he reads it again.",
+			"line": {
+				"say": "tom",
+				"text": "Yesterday I washed the instruments twice. They were already clean. You know how it is."
+			},
+			"diary": "Tom wasn't humming. I hadn't known how much of theatre was held up by that.",
+			"choices": [
+				{
+					"id": "stand",
+					"text": "Read it with him",
+					"after": "You read the list with him. It has eleven names. Afterwards neither of you could say what was on it.",
+					"line": {
+						"say": "tom",
+						"text": "Okay. Bas. Eleven today. Let's give all eleven back."
+					},
+					"trust": {
+						"tom": 6
+					},
+					"ease": 6
+				},
+				{
+					"id": "hum",
+					"text": "Hum something, badly",
+					"after": "You hum. It's the wrong song in the wrong key. A patient asks if something's leaking. Tom puts a hand over his eyes.",
+					"line": {
+						"say": "tom",
+						"text": "Stop. Stop! That's a crime. It goes like this, na."
+					},
+					"trust": {
+						"tom": 6
+					},
+					"ease": 4
+				}
+			]
+		},
+		"tom_oops": {
+			"kind": "staff",
+			"who": "tom",
+			"mood": [
+				"glad"
+			],
+			"from_day": 12,
+			"min": 55,
+			"kicker": "The whiteboard",
+			"title": "Days since",
+			"text": "There's a new line on the whiteboard, in Tom's capitals: DAYS SINCE THE DOCTOR SAID OOPS. The number is 9. Three porters are taking bets.",
+			"line": {
+				"say": "tom",
+				"text": "It was at four once. We had cake at seven. Don't look at me. The public demands data."
+			},
+			"diary": "There's a scoreboard about me. The whole floor has money on it. I said oops on purpose and made a porter very happy.",
+			"choices": [
+				{
+					"id": "oops",
+					"text": "Say it. Clearly",
+					"after": "You say it to the whole corridor. One porter groans, one dances, and Tom rubs out the nine with his sleeve.",
+					"line": {
+						"say": "tom",
+						"text": "Zero! From the top, everybody! I've lost two hundred rupees and I've never been prouder."
+					},
+					"trust": {
+						"tom": 6
+					}
+				},
+				{
+					"id": "best",
+					"text": "Ask who holds the record",
+					"after": "Tom points at the top corner of the board. It says 31 and next to it, very small, are Dr. Iyer's initials.",
+					"line": {
+						"say": "tom",
+						"text": "Thirty-one days. Then she dropped a spoon in the canteen. It counted. I was very brave that day."
+					},
+					"trust": {
+						"tom": 4
+					}
+				}
+			]
+		},
+		"khan_two_lists": {
+			"kind": "staff",
+			"who": "khan",
+			"mood": [
+				"tired"
+			],
+			"from_day": 10,
+			"kicker": "The corridor",
+			"title": "I'm monitoring",
+			"text": "Dr. Khan has done two lists back to back, because the other anaesthetist has dengue. She's leaning on a drip stand with her eyes closed. The drip stand isn't attached to anybody.",
+			"line": {
+				"say": "khan",
+				"text": "I'm not asleep. I'm monitoring. Ask me anything. Not that. Ask me something easy."
+			},
+			"diary": "Khan fell asleep standing up, holding a drip stand that was holding nobody. She said she was monitoring. In a way.",
+			"choices": [
+				{
+					"id": "cancel",
+					"text": "Move her last case",
+					"after": "You make the call yourself and move a hernia to the morning. The surgeon has opinions. You hold the phone away from your ear until they're finished.",
+					"line": {
+						"say": "khan",
+						"text": "You moved a hernia for me. People have given me jewellery that meant less."
+					},
+					"trust": {
+						"khan": 8
+					},
+					"flag": "mood_khan_rested"
+				},
+				{
+					"id": "coffee",
+					"text": "Coffee, and sit in with her",
+					"after": "You bring coffee and a stool. For forty minutes you're the second pair of eyes on her monitor, and you say every number out loud.",
+					"line": {
+						"say": "khan",
+						"text": "You read numbers beautifully. Like a railway station. I'm wide awake and I want to catch a train."
+					},
+					"trust": {
+						"khan": 6
+					}
+				}
+			]
+		},
+		"khan_weather": {
+			"kind": "staff",
+			"who": "khan",
+			"mood": [
+				"cross"
+			],
+			"from_day": 11,
+			"max": 44,
+			"kicker": "The theatre rota",
+			"title": "Reason: weather",
+			"text": "The new rota is pinned up. Wherever your name is, Dr. Khan's isn't. She has swapped four mornings, and in the box for 'reason' she has written 'weather'.",
+			"line": {
+				"say": "khan",
+				"text": "I can put people to sleep anywhere. I'd like to do it where somebody tells me the plan first."
+			},
+			"diary": "Khan has moved herself off my lists. She put 'weather' as the reason. It hasn't rained in a week.",
+			"choices": [
+				{
+					"id": "plan",
+					"text": "Tell her the plan. All of it",
+					"after": "You take her through the next list, case by case, with the parts you aren't sure of. That's where she starts nodding.",
+					"line": {
+						"say": "khan",
+						"text": "The parts you aren't sure of. Those are the only parts I need. Look at that, the weather's clearing."
+					},
+					"trust": {
+						"khan": 9
+					}
+				},
+				{
+					"id": "who",
+					"text": "Ask who she swapped with",
+					"after": "She tells you. It's the bone theatre. They sing devotional songs in there, in time with the drill. You both think about that for a moment.",
+					"line": {
+						"say": "khan",
+						"text": "Two mornings of that drill and I'll be back. Don't enjoy it."
+					},
+					"trust": {
+						"khan": 4
+					}
+				}
+			]
+		},
+		"khan_notebook": {
+			"kind": "staff",
+			"who": "khan",
+			"mood": [
+				"glad"
+			],
+			"from_day": 13,
+			"min": 60,
+			"kicker": "The red notebook",
+			"title": "The last thing they say",
+			"text": "Dr. Khan keeps a small red notebook. For years she has written down the last thing people say before they fall asleep on her table. Nobody has ever been allowed to read it. She puts it in your hand.",
+			"line": {
+				"say": "khan",
+				"text": "Page thirty. 'Tell my wife the locker key is in the rice.' He was fine. The wife was not."
+			},
+			"diary": "Khan let me read the red notebook. If I'm ever on that table, I'm going to say something about the gas.",
+			"choices": [
+				{
+					"id": "read",
+					"text": "Read it all",
+					"after": "You read it standing up. Some of it's funny. Some of it you read twice, and then you look out of the window for a while.",
+					"line": {
+						"say": "khan",
+						"text": "It's never the big speech. It's the gas, the milk, the dog. That's what people love. The dog."
+					},
+					"trust": {
+						"khan": 6
+					},
+					"ease": 7
+				},
+				{
+					"id": "line",
+					"text": "Write your own",
+					"after": "You think about it, write one line, and close the book before she can see it. She sees it.",
+					"line": {
+						"say": "khan",
+						"text": "Hm. That's a good one. I hope I never get to use it."
+					},
+					"trust": {
+						"khan": 7
+					}
+				}
+			]
+		},
+		"iyer_page_four": {
+			"kind": "staff",
+			"who": "iyer",
+			"mood": [
+				"low"
+			],
+			"from_day": 9,
+			"when": {
+				"yesterday": "death"
+			},
+			"kicker": "The seminar room",
+			"title": "Page four",
+			"text": "The lights are off in the seminar room and the projector is on. Dr. Iyer is in the third row with yesterday's notes up on the screen, going through them page by page. There's nobody else there.",
+			"line": {
+				"say": "iyer",
+				"text": "Page four. I would've done the same thing on page four. That's what annoys me."
+			},
+			"diary": "Dr. Iyer went through yesterday page by page, in the dark. We were looking for the mistake. There wasn't one to find.",
+			"choices": [
+				{
+					"id": "sit",
+					"text": "Sit down and read it with her",
+					"after": "You sit in the third row. She goes back to page one. It takes an hour and nobody finds a mistake, which is worse than finding one.",
+					"line": {
+						"say": "iyer",
+						"text": "Sometimes there's no mistake. Nobody teaches that lecture. You've just attended it."
+					},
+					"trust": {
+						"iyer": 7
+					},
+					"ease": 8
+				},
+				{
+					"id": "lights",
+					"text": "Lights on. Chai",
+					"after": "You put the lights on. She blinks at you like an owl with a degree. The chai is terrible, and she finishes it.",
+					"line": {
+						"say": "iyer",
+						"text": "Everybody in this department is afraid of me, and you just touched the switch. Good."
+					},
+					"trust": {
+						"iyer": 5
+					},
+					"ease": 4
+				}
+			]
+		},
+		"iyer_question": {
+			"kind": "staff",
+			"who": "iyer",
+			"mood": [
+				"cross"
+			],
+			"from_day": 10,
+			"max": 44,
+			"kicker": "The teaching board",
+			"title": "A question mark",
+			"text": "On the teaching board every doctor has a topic. Next to your name Dr. Iyer hasn't written a topic. She has written a question mark, and gone over it twice.",
+			"line": {
+				"say": "iyer",
+				"text": "I ran out of things I'm sure you know. Would you like to help me, or shall I leave it?"
+			},
+			"diary": "My topic on the teaching board was a question mark. She'd gone over it twice, so it wasn't a slip.",
+			"choices": [
+				{
+					"id": "worst",
+					"text": "Pick the one you're worst at",
+					"after": "You write it in yourself, the thing you've been avoiding since college. She reads it, and puts the cap back on the red pen.",
+					"line": {
+						"say": "iyer",
+						"text": "Good. Thursday, eight o'clock. Bring the parts you skipped."
+					},
+					"trust": {
+						"iyer": 9
+					}
+				},
+				{
+					"id": "rub",
+					"text": "Rub it out",
+					"after": "You rub it out. It leaves a grey ghost on the board. So does the look.",
+					"line": {
+						"say": "iyer",
+						"text": "That's an answer too. I've marked it."
+					},
+					"trust": {
+						"iyer": -2
+					}
+				}
+			]
+		},
+		"iyer_argues": {
+			"kind": "staff",
+			"who": "iyer",
+			"mood": [
+				"glad"
+			],
+			"from_day": 15,
+			"min": 62,
+			"kicker": "The round",
+			"title": "This one argues",
+			"text": "A visiting professor is being walked round, with a tie and a cold. Dr. Iyer takes him past the whole department without stopping. She stops at you.",
+			"line": {
+				"say": "iyer",
+				"text": "This one argues. Speak slowly, and have your reasons ready."
+			},
+			"diary": "Dr. Iyer introduced me to a professor as somebody who argues. I think it was the nicest thing she's ever said.",
+			"choices": [
+				{
+					"id": "argue",
+					"text": "Argue",
+					"after": "You disagree with his second sentence. He's delighted. They go at it over your head for twenty minutes, and you win by not talking.",
+					"line": {
+						"say": "iyer",
+						"text": "He asked if you're available. I told him you're not. Don't smile, you'll frighten the patients."
+					},
+					"trust": {
+						"iyer": 5
+					}
+				},
+				{
+					"id": "behave",
+					"text": "Behave",
+					"after": "You say good morning, and nothing else. He moves on, disappointed. Dr. Iyer looks at you the way people look at a broken kettle.",
+					"line": {
+						"say": "iyer",
+						"text": "Twenty years I've waited for a party trick, and it says good morning."
+					},
+					"trust": {
+						"iyer": 2
+					}
+				}
+			]
+		},
+		"sethi_slides": {
+			"kind": "staff",
+			"who": "sethi",
+			"mood": [
+				"restless",
+				"cross"
+			],
+			"from_day": 11,
+			"max": 66,
+			"kicker": "The morning meeting",
+			"title": "A new font",
+			"text": "At the morning meeting Dr. Sethi presents an interesting case. It is interesting. It's yours. He has changed the font.",
+			"line": {
+				"say": "sethi",
+				"text": "As I always say, trust the hand, not the scan. A small insight of mine."
+			},
+			"diary": "Sethi presented my case as his. The font was new. The patient was still mine.",
+			"choices": [
+				{
+					"id": "side",
+					"text": "Ask which side the scar was on",
+					"after": "You put your hand up and ask. The room waits. Dr. Sethi looks at his slides, and his slides look back.",
+					"line": {
+						"say": "sethi",
+						"text": "The side. Yes. Excellent question. I'd like to thank my colleague, who may remember."
+					},
+					"trust": {
+						"sethi": -2
+					},
+					"flag": "mood_sethi_caught"
+				},
+				{
+					"id": "let",
+					"text": "Let him have it",
+					"after": "He gets a small round of applause. Afterwards he hovers near you with two coffees, and one of them seems to be for you.",
+					"line": {
+						"say": "sethi",
+						"text": "The font took me an hour, okay? Also, thank you. If you tell anyone I said that, I'll deny it."
+					},
+					"trust": {
+						"sethi": 7
+					},
+					"flag": "mood_sethi_let",
+					"payoff": {
+						"from": "sethi",
+						"days": [
+							4,
+							7
+						],
+						"text": "They want your case at the state conference. I've put your name first. In the smaller font, but first. We're even. Don't reply."
+					}
+				}
+			]
+		},
+		"sethi_scissors": {
+			"kind": "staff",
+			"who": "sethi",
+			"mood": [
+				"glad"
+			],
+			"from_day": 12,
+			"min": 58,
+			"kicker": "The dressing list",
+			"title": "Somebody has been here",
+			"text": "Your whole dressing list is done. Six dressings, neat, dated, the tape cut with scissors. Only one person in this hospital cuts tape with scissors. He's walking away quite fast.",
+			"line": {
+				"say": "sethi",
+				"text": "What dressings? I was passing. With scissors. It's a free country."
+			},
+			"diary": "Somebody did all six of my dressings and ran. The tape was cut with scissors. I know who you are.",
+			"choices": [
+				{
+					"id": "thank",
+					"text": "Thank him, loudly",
+					"after": "You thank him in front of two nurses and a patient. He goes the colour of antiseptic.",
+					"line": {
+						"say": "sethi",
+						"text": "Lower your voice! I have a reputation. It took years to build, and a lot of people."
+					},
+					"trust": {
+						"sethi": 5
+					}
+				},
+				{
+					"id": "samosa",
+					"text": "Leave a samosa on his desk",
+					"after": "You leave it in a napkin, with no note. An hour later the napkin is back on your desk, folded, with a tick on it.",
+					"line": {
+						"say": "sethi",
+						"text": "A samosa was admitted to my desk today. I regret to inform you we couldn't save it."
+					},
+					"trust": {
+						"sethi": 7
+					}
+				}
+			]
+		},
+		"sethi_banana": {
+			"kind": "staff",
+			"who": "sethi",
+			"mood": [
+				"low"
+			],
+			"from_day": 10,
+			"kicker": "The treatment room",
+			"title": "Forty knots",
+			"text": "Dr. Sethi is in the treatment room with a needle holder and a banana. He has put forty stitches in it. It's a very safe banana. He hasn't looked up since you came in.",
+			"line": {
+				"say": "sethi",
+				"text": "Stable at six. I signed it. 'Stable.' It's still there. It's quite a nice signature, actually."
+			},
+			"diary": "Sethi lost somebody he'd signed off as stable. He was sewing up a banana. I've never liked him more.",
+			"choices": [
+				{
+					"id": "tie",
+					"text": "Sit down and tie the next one",
+					"after": "You take the other end. You don't say anything useful, and neither does he. At fifty, the banana gives up.",
+					"line": {
+						"say": "sethi",
+						"text": "Time of death, four twelve. That's the first joke I've made today. It was bad. Thanks."
+					},
+					"trust": {
+						"sethi": 9
+					},
+					"ease": 6
+				},
+				{
+					"id": "signed",
+					"text": "Tell him you'd have signed it too",
+					"after": "You tell him what the chart said at six. You'd have signed it. He ties one more, slowly, and puts the needle holder down.",
+					"line": {
+						"say": "sethi",
+						"text": "You'd have signed it. Okay. I'm going to go away and believe that for a while."
+					},
+					"trust": {
+						"sethi": 8
+					},
+					"flag": "mood_sethi_signed"
+				}
+			]
+		},
+		"malhotra_biscuits": {
+			"kind": "staff",
+			"who": "malhotra",
+			"mood": [
+				"restless",
+				"cross"
+			],
+			"from_day": 9,
+			"kicker": "A circular",
+			"title": "As recommended by our doctors",
+			"text": "A circular has gone up. The night staff's biscuits are cancelled, 'as recommended by our doctors'. One doctor is named. The night nurses have underlined it for you.",
+			"line": {
+				"say": "malhotra",
+				"text": "You weren't asked because you were busy healing. It saves nine hundred rupees. A month!"
+			},
+			"diary": "According to a circular, I recommended cancelling the night shift's biscuits. I've been called many things. Never that.",
+			"choices": [
+				{
+					"id": "cross",
+					"text": "Cross out your name",
+					"after": "You cross it out, in pen, in front of him. He watches the way people watch a car being scratched.",
+					"line": {
+						"say": "malhotra",
+						"text": "That was laminated. Do you know what laminating costs? Nine hundred rupees, that's what."
+					},
+					"trust": {
+						"malhotra": -3,
+						"grace": 4,
+						"priya": 4
+					}
+				},
+				{
+					"id": "tin",
+					"text": "Buy the biscuits yourself",
+					"after": "You put a tin on the desk. By midnight the tin is empty, and the circular is a very good paper boat.",
+					"line": {
+						"say": "malhotra",
+						"text": "So they have biscuits, and I've saved the money. Doctor, have you considered administration?"
+					},
+					"trust": {
+						"malhotra": 5,
+						"priya": 4
+					}
+				}
+			]
+		},
+		"malhotra_token": {
+			"kind": "staff",
+			"who": "malhotra",
+			"mood": [
+				"low",
+				"tired"
+			],
+			"from_day": 13,
+			"kicker": "The casualty queue",
+			"title": "Token 214",
+			"text": "There's a man in the casualty queue without his tie, holding a token and a grudge. It's Mr. Malhotra. He came in like any patient, at seven, to see for himself. It's past nine.",
+			"line": {
+				"say": "malhotra",
+				"text": "Two hours and ten minutes! For a token! Who runs this place?"
+			},
+			"diary": "Malhotra stood in our queue for two hours to see what it's like. He now knows who runs this place.",
+			"choices": [
+				{
+					"id": "silence",
+					"text": "Let the question stand there",
+					"after": "Nobody answers. The whole queue turns and looks at him. One old woman offers him half a guava.",
+					"line": {
+						"say": "malhotra",
+						"text": "I see. Yes. That's me. Don't write that down."
+					},
+					"trust": {
+						"malhotra": 4
+					},
+					"flag": "mood_malhotra_queue",
+					"payoff": {
+						"from": "malhotra",
+						"days": [
+							3,
+							5
+						],
+						"text": "Casualty gets six new benches and a second counter. Please inform the lady with the guava that it was her idea."
+					}
+				},
+				{
+					"id": "call",
+					"text": "Call number 214",
+					"after": "He comes up to the counter, sits down, and finds that he has forgotten what was wrong with him.",
+					"line": {
+						"say": "malhotra",
+						"text": "I had a complaint. It was about the fans. Now it's about everything."
+					},
+					"trust": {
+						"malhotra": 6
+					},
+					"flag": "mood_malhotra_queue"
+				}
+			]
+		},
+		"zoya_bench": {
+			"kind": "staff",
+			"who": "zoya",
+			"mood": [
+				"low",
+				"tired"
+			],
+			"from_day": 15,
+			"kicker": "The relatives' bench",
+			"title": "The badge the wrong way round",
+			"text": "Zoya's on the bench for relatives, with her bag on her lap and her badge turned round. Nobody has asked her for anything in ten minutes. That seems to be the idea.",
+			"line": {
+				"say": "zoya",
+				"text": "If my badge is the wrong way, I'm a visitor. Nobody needs a visitor. It's genius."
+			},
+			"diary": "Zoya turned her badge round to be nobody for ten minutes. It works. I recommend it.",
+			"choices": [
+				{
+					"id": "badge",
+					"text": "Turn your badge round too",
+					"after": "You sit down next to her. For ten minutes two people with no names watch the ward go by. A real relative asks if you've been waiting long.",
+					"line": {
+						"say": "zoya",
+						"text": "Since medical school, uncle. Okay. Badges on. That was ten."
+					},
+					"trust": {
+						"zoya": 7
+					},
+					"ease": 6
+				},
+				{
+					"id": "day",
+					"text": "Give her the day off",
+					"after": "You tell the desk that she's on an errand. It's true. The errand is sleep. She walks to the bus stop like somebody who's allowed.",
+					"line": {
+						"say": "zoya",
+						"text": "What am I fetching? Actually, don't tell me. I'll know when I'm asleep."
+					},
+					"trust": {
+						"zoya": 7
+					},
+					"flag": "mood_zoya_day"
+				}
+			]
+		},
+		"zoya_students": {
+			"kind": "staff",
+			"who": "zoya",
+			"mood": [
+				"glad"
+			],
+			"from_day": 17,
+			"min": 56,
+			"kicker": "The practice arm",
+			"title": "I have students",
+			"text": "Zoya's teaching two new nurses to put in a cannula. She has a rubber arm, a very serious voice and, you realise slowly, your exact way of standing.",
+			"line": {
+				"say": "zoya",
+				"text": "First say sorry. Then do it. Then say sorry again. That's the whole technique. I learned from the best."
+			},
+			"diary": "Zoya teaches cannulas now. She does it standing exactly like me. I need to stand better.",
+			"choices": [
+				{
+					"id": "door",
+					"text": "Watch from the door",
+					"after": "She does your pause, and your cough. Then one of the nurses gets it first time, and Zoya makes a noise only dogs can hear.",
+					"line": {
+						"say": "zoya",
+						"text": "You saw that? You saw my students? I have students! I'm basically Dr. Iyer."
+					},
+					"trust": {
+						"zoya": 6
+					}
+				},
+				{
+					"id": "arm",
+					"text": "Be the arm",
+					"after": "You roll up your sleeve and take the rubber one's place. The first nurse goes pale. The second gets it in one, and says sorry twice.",
+					"line": {
+						"say": "zoya",
+						"text": "Real arm, real vein, real scream. That's education. You're my favourite prop."
+					},
+					"trust": {
+						"zoya": 6
+					}
+				}
+			]
+		},
+		"zoya_muted": {
+			"kind": "staff",
+			"who": "zoya",
+			"mood": [
+				"cross"
+			],
+			"from_day": 15,
+			"max": 44,
+			"kicker": "The ward group",
+			"title": "A formal notice",
+			"text": "Zoya has something to tell you. She's standing up very straight to do it, which is how you know it's serious.",
+			"line": {
+				"say": "zoya",
+				"text": "I've muted you. In the group. I wanted to say it to your face, because I was raised well."
+			},
+			"diary": "My intern has muted me. She told me in person, with excellent posture. I'd probably mute me too.",
+			"choices": [
+				{
+					"id": "long",
+					"text": "Ask for how long",
+					"after": "She has thought about it. Eight hours, a week, always. Those are the choices the phone gives you. She hasn't picked 'always'.",
+					"line": {
+						"say": "zoya",
+						"text": "A week. But if you say 'good work' once, like a human, I'll make it eight hours."
+					},
+					"trust": {
+						"zoya": 7
+					}
+				},
+				{
+					"id": "right",
+					"text": "Tell her she's right",
+					"after": "She had four more sentences ready, and now she has nowhere to put them.",
+					"line": {
+						"say": "zoya",
+						"text": "Oh. Okay. I'd rehearsed the part where you argue. It was so good."
+					},
+					"trust": {
+						"zoya": 8
+					}
+				}
+			]
+		}
+	}
+}
