@@ -140,7 +140,7 @@ static func at_the_door(profile: PlayerProfile, talk: Dictionary, present: Calla
 		return part + (data()["door"][stage] as Array) + [{"do": "arrive", "who": guest, "at": at}] + lines \
 				+ [{"do": "leave", "who": guest, "wait": false}]
 	return part + [{"do": "put", "who": guest, "at": "seminar:door"}] + (data()["door"][stage] as Array) \
-			+ [{"do": "walk", "who": guest, "to": at, "by": [ASIDE]}] + lines \
+			+ [{"do": "walk", "who": guest, "to": at, "by": [ASIDE]}, {"do": "face", "who": guest, "at": "seminar:head"}] + lines \
 			+ [{"do": "walk", "who": guest, "to": "seminar:door", "by": [ASIDE], "off": true, "wait": false}]
 
 

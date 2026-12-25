@@ -104,11 +104,11 @@ func _dared(id: String, fields: Dictionary, call: String = "") -> PlayerProfile:
 
 func test_a_dare_is_settled_the_next_day() -> void:
 	var cases := [
-		["dare_sethi", {"s": 7, "r": 7}, "", true], ["dare_sethi", {"s": 7, "r": 6}, "", false], ["dare_sethi", {"s": 3, "r": 3}, "", false],
+		["dare_sethi", {"s": 5, "r": 5}, "", true], ["dare_sethi", {"s": 7, "r": 6}, "", false], ["dare_sethi", {"s": 3, "r": 3}, "", false],
 		["dare_iyer", {"s": 10, "r": 9}, "", true], ["dare_iyer", {"s": 10, "r": 8}, "", false],
 		["dare_grace", {"b": 22 * 60 + 20}, "", true], ["dare_grace", {"b": 23 * 60}, "", false], ["dare_grace", {"b": 40}, "", false],
 		["dare_priya", {"m": 0, "g": 0}, "", true], ["dare_priya", {"m": 1, "g": 0}, "", false],
-		["dare_malhotra", {"s": 8, "r": 4}, "", true], ["dare_malhotra", {"s": 7, "r": 7}, "", false],
+		["dare_malhotra", {"s": 8, "r": 4}, "", true], ["dare_malhotra", {"s": 5, "r": 5}, "", false],
 		["dare_khan", {"s": 4}, "told", true], ["dare_khan", {"s": 4}, "deflected", false], ["dare_khan", {"s": 4}, "", false]]
 	for entry: Array in cases:
 		var profile := _dared(entry[0], entry[1], entry[2])

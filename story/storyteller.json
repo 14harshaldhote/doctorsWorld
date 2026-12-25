@@ -384,11 +384,11 @@
 			],
 			"from_day": 7,
 			"check": {
-				"seen": 5,
+				"seen": 4,
 				"right": 1.0
 			},
 			"won": "Not one wrong. I counted twice, and then I asked Priya to count. The samosas are in your locker. I've eaten one. Administrative costs.",
-			"lost": "One wrong! ONE! So close. I'm sending you half a samosa. It's the half with less potato. A bet's a bet."
+			"lost": "Not this time! I've gone down your sheet with a ruler, out of love. I'm sending you half a samosa. It's the half with less potato. A bet's a bet."
 		},
 		"dare_grace": {
 			"side": "up",
@@ -477,11 +477,11 @@
 			],
 			"from_day": 9,
 			"check": {
-				"seen": 8,
-				"right": 0.9
+				"seen": 5,
+				"right": 0.85
 			},
 			"won": "I've been through the sheet. It isn't a mistake in the counting. I looked for one. I looked quite hard. Well done, Doctor. Don't let it go to your hands.",
-			"lost": "Not nine. I've had a look at the ones you missed. Every one of them was tired, and so were you by then. Next time, eat lunch. I'm serious."
+			"lost": "Not nine, not today. I've been through the sheet. By four o'clock even your handwriting was hungry. Next time, eat lunch. I'm serious."
 		},
 		"dare_priya": {
 			"side": "up",
@@ -538,7 +538,7 @@
 			"text": "Mr. Malhotra has a graph. He's brought it to you himself, down four floors, in a plastic folder. There's a line on it that goes up, and he's drawn a dotted one that goes up further. The dotted one is today. It's you.",
 			"line": {
 				"say": "malhotra",
-				"text": "Eight patients in one shift! Properly seen, properly sent. It'd be a record. I'd put it in the lobby."
+				"text": "Six patients in one shift! Properly seen, properly sent. It'd be a record. I'd put it in the lobby."
 			},
 			"diary": "Mr. Malhotra brought me a graph with a dotted line on it. The dotted line was me.",
 			"choices": [
@@ -571,7 +571,7 @@
 			],
 			"from_day": 9,
 			"check": {
-				"seen": 8
+				"seen": 6
 			},
 			"won": "A record! It's in the lobby, next to the fire exit. I've used the word 'properly' in the headline. Two people have asked me what it means.",
 			"lost": "We didn't reach the dotted line. I've looked at it again, and I've decided that it was a decorative line. The day itself was fine. I checked."

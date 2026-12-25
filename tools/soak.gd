@@ -398,6 +398,7 @@ func _report() -> void:
 	if not errors.is_empty():
 		_problems.append("%d errors, the first: %s" % [errors.size(), errors[0]])
 	print("%d days in %.1f minutes (%d evenings: %s)" % [_rows.size(), _elapsed(), _evenings, _done])
+	print("cards on the ward: %s" % _cards())
 	# The doctor's body (physics for your doctor): shoulders that touched,
 	# and walks the stuck guard had to let through (there should be none:
 	# every path the path finder picks is clear of the room's solids).
@@ -416,3 +417,15 @@ func _clear() -> void:
 	DirAccess.make_dir_recursive_absolute(DIR)
 	for file in DirAccess.get_files_at(DIR):
 		DirAccess.remove_absolute(DIR + file)
+
+
+## How many of each kind of card this career has met, of how many.
+func _cards() -> String:
+	var books := {"events": Triggered.moments().keys(), "firsts": Firsts.all().keys(), "chains": Web.pieces().keys(),
+		"storyteller": Storyteller.cards().keys(), "moods": Moods.acts().keys()}
+	var parts: Array[String] = []
+	for book: String in books:
+		var ids: Array = books[book]
+		var met := ids.filter(func(id: Variant) -> bool: return _main.profile.count("moment_" + str(id)) > 0).size()
+		parts.append("%s %d of %d" % [book, met, ids.size()])
+	return ", ".join(parts)
