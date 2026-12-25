@@ -22,7 +22,7 @@ ok   test_game_flow (26 tests)
 ok   test_hands (9 tests)
 ok   test_hod (32 tests)
 ok   test_inside (32 tests)
-ok   test_life (28 tests)
+ok   test_life (29 tests)
 ok   test_mistakes (18 tests)
 ok   test_no_bare_choice (10 tests)
 ok   test_opening (9 tests)
@@ -44,7 +44,7 @@ ok   test_training (22 tests)
 ok   test_walk_area (7 tests)
 ok   test_web (8 tests)
 
-All 519 tests passed in 292.29 s.
+All 520 tests passed in 318.52 s.
 WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
