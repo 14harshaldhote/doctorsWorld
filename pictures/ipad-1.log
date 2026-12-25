@@ -56,3 +56,30 @@ saved shots/ipad-88-cut-the-band.png
 saved shots/ipad-89-the-2004-notes.png
 saved shots/ipad-90-dr-rao.png
 saved shots/ipad-91-side-by-side.png
+saved shots/ipad-92-rao-retires.png
+saved shots/ipad-93-triage.png
+saved shots/ipad-94-triage-checks.png
+saved shots/ipad-95-after-the-crash.png
+saved shots/ipad-96-interview.png
+saved shots/ipad-97-head-of-department.png
+saved shots/ipad-98-six-months.png
+saved shots/ipad-99-strike-vote.png
+saved shots/ipad-100-dr-kapoor.png
+saved shots/ipad-101-day-case.png
+saved shots/ipad-102-find-the-leak.png
+saved shots/ipad-103-where-is-it-leaking.png
+saved shots/ipad-104-stop-the-leak.png
+saved shots/ipad-105-dr-sethi-asks.png
+saved shots/ipad-106-the-whole-sentence.png
+saved shots/ipad-107-strike-cover.png
+saved shots/ipad-108-who-takes-them.png
+saved shots/ipad-109-agency-nurses.png
+saved shots/ipad-110-picket-line.png
+saved shots/ipad-111-board-vote.png
+saved shots/ipad-112-chief-of-medicine.png
+WARNING: 40 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 4 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 4 RID allocations of type 'N17RendererSceneCull6CameraE' were leaked at exit.
