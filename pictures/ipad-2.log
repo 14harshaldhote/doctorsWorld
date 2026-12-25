@@ -77,3 +77,9 @@ saved shots/ipad-162g-your-room.png
 saved shots/ipad-162h-outdoors.png
 saved shots/ipad-162i-at-the-bedside.png
 saved shots/ipad-162j-bed-on-your-floor.png
+WARNING: 40 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 4 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
+ERROR: 4 RID allocations of type 'N17RendererSceneCull6CameraE' were leaked at exit.
