@@ -20,8 +20,8 @@ voice is recorded and checked before it ships.
 2. **Your feelings, picked by you.** At hard moments (bad news, the
    after-hours offer, a death) you pick how you feel: guilty, numb, angry or
    relieved. People notice later ("You've gone quiet since the Raman case").
-   - [ ] Feeling choices at the big moments, kept in your save
-   - [ ] Later lines that react to them (written and voiced)
+   - [x] Feeling choices at the big moments, kept in your save (1.47.0)
+   - [x] Later lines that react to them (1.47.0)
 
 3. **A body you feel.** After a 30-hour shift the screen edges blur, your
    hands shake in theatre, taps feel heavy, a heartbeat rises during a
@@ -33,7 +33,7 @@ voice is recorded and checked before it ships.
 4. **More scenes through your own eyes.** Surgery already is first person.
    Add the 3 a.m. corridor, the walk to the family waiting room, and your
    first day at the gate.
-   - [ ] Three first-person walks, working on every screen size
+   - [x] Three first-person walks, working on every screen size (1.47.0)
 
 ## A story that changes with each career
 
@@ -61,8 +61,8 @@ voice is recorded and checked before it ships.
    hiding, and acts on it without you. Tom applies for your job. Your
    after-hours flirt moves on if you keep ignoring them. The nurse you
    shouted at asks for a transfer.
-   - [ ] Trust, mood, wants and secrets for each main character
-   - [ ] Things they do on their own because of them
+   - [x] Trust and mood for each main character, shown on the ward (1.47.0)
+   - [x] Things they do on their own because of them (1.47.0)
 
 8. **Consequences come back.** Every big thing you do is noted, and weeks
    later it returns. A family you lied to files a complaint. Riverside

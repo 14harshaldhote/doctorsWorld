@@ -2381,6 +2381,27 @@ only written, and `tools/playthrough.gd` puts the said ones into each day's
   most of all. `RoomLid` folds its walls down while the camera looks on from
   above and stands them up as it comes down to the people.
 
+## Inside the doctor (1.47.0)
+
+- **Pick what you feel.** After a hard moment (a first name on the wall, a
+  code, a mistake) the doctor stands at the washroom mirror and picks a face:
+  guilty, numb, angry or relieved (`Heart`, `story/heart.json`,
+  `MirrorMoment`). What is picked again and again is noticed (`Triggered`,
+  `Heart.leaning`).
+- **Three walks through the doctor's own eyes.** The gate on the first
+  morning, the corridor at three on the first night, and the walk to a family's
+  door (`EyesWalk`, `GateWalk`, `NightWalk`, `FamilyWalk`, `story/walks.json`).
+  The first two have rooms of their own (`WalkScreen`). Hold the button or the
+  up arrow to walk, drag to look; answers are 1 to 3. A walk stops and waits by
+  itself, and nothing in it can be missed for good.
+- **Moods.** Eight colleagues have one each day (`Moods`, `story/moods.json`):
+  glad, tired, cross, low or restless (or just fine), from the hospital's seed,
+  what the doctor did to them lately and who they are. `WardMoods` shows it in faces and stances on the
+  ward, the Team page has a line for it, and now and then somebody acts on it
+  without being asked (24 acts, on a `MomentCard`).
+- **For the test players and the picture tool.** `OwnEyes.hold` keeps mirrors
+  and walks away; `Autoplay.look` and `Autoplay.walk_on` play them.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.
