@@ -1,0 +1,38 @@
+/tmp/env/lib/python3.12/site-packages/perth/perth_net/__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+
+check of a known clip: True
+worker 31 0 passages 7 clips
+
+/tmp/env/lib/python3.12/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	People keep a call like that for thirty years. The sec
+
+S3 Token -> Mel Inference...
+
+clip ok 1 grace	It's crooked, Doctor. Leave it. That's how you can tel
+
+S3 Token -> Mel Inference...
+
+clip ok 1 iyer	One ahead of me! Good. I was getting very tired of the 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 pf_old_firm	That's how it was done for me. Somebody stepped 
+
+S3 Token -> Mel Inference...
+
+clip ok 1 rajan	There are new names on the wall downstairs. I read the
+
+S3 Token -> Mel Inference...
+
+clip ok 1 sarla	Nineteen nights, Doctor. In a row. I don't give inject
+
+S3 Token -> Mel Inference...
+
+clip ok 1 tom	So we had two parades today. Ours had oxygen in it.
+DONE
