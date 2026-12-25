@@ -1,5 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 
-== duo_outer (2034x1398 screen, canvas 1688x1160, insets (146.8909, 0.0, 49.79351)) in 83 s, 882 real touches, 974 button checks ==
-PASS duo_outer
+== duo_outer (2034x1398 screen, canvas 1688x1160, insets (146.8909, 0.0, 49.79351)) in 82 s, 677 real touches, 835 button checks ==
+  code blue from the trolley: the CPR screen never opened (mode walk) (x1)
+FAIL duo_outer: 1 problems
