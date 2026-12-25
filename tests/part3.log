@@ -12,7 +12,7 @@ ok   test_doctor_weight (11 tests)
 ok   test_doors (3 tests)
 ok   test_endings (8 tests)
 ok   test_faint (14 tests)
-ok   test_firsts (5 tests)
+ok   test_firsts (8 tests)
 ok   test_goals (6 tests)
 ok   test_head_shell (5 tests)
 ok   test_honest_results (5 tests)
@@ -37,4 +37,4 @@ ok   test_things_in_front (7 tests)
 ok   test_training (22 tests)
 ok   test_walk_area (7 tests)
 
-All 449 tests passed in 208.74 s.
+All 452 tests passed in 153.22 s.
