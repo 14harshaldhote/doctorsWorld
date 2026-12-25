@@ -1,41 +1,37 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-ok   test_after_hours (16 tests)
+ok   test_after_hours (17 tests)
 ok   test_avatar_rig (16 tests)
 ok   test_callouts (3 tests)
 ok   test_casualty (21 tests)
-ok   test_code_blue (13 tests)
-ok   test_cpr (9 tests)
-ok   test_crowd (10 tests)
-ok   test_daily_reward (8 tests)
-ok   test_doctor_fall (10 tests)
-ok   test_door_crowd (10 tests)
-ok   test_echoes (6 tests)
-ok   test_exam (11 tests)
-ok   test_feelings (27 tests)
-    head of department months: 19330 XP, level 18, Chief of Medicine
-    junior year: 4750 XP, level 7, Senior Resident
-    senior year: 8030 XP, level 10, Surgeon
-    surgeon months: 13290 XP, level 14, Head of Department
-    career: 2203 XP, level 4, Junior Resident, day 9 07:00
-ok   test_game_flow (26 tests)
-ok   test_hands (9 tests)
-FAIL test_hod (32 tests)
-ok   test_inside (32 tests)
-ok   test_life (28 tests)
-ok   test_mistakes (18 tests)
-ok   test_no_bare_choice (10 tests)
-ok   test_opening (9 tests)
-ok   test_patients (29 tests)
-ok   test_phone_talks (16 tests)
-ok   test_profile_and_saves (14 tests)
-ok   test_real_things (14 tests)
-ok   test_review (6 tests)
-ok   test_room_zero (5 tests)
-ok   test_screen_fit (4 tests)
-ok   test_senses (12 tests)
-ok   test_speech (13 tests)
-ok   test_spoken_names (9 tests)
+ok   test_clock_guard (5 tests)
+ok   test_corridor (12 tests)
+ok   test_crises (28 tests)
+ok   test_daily (34 tests)
+ok   test_doctor_body (14 tests)
+ok   test_donor_quiet (11 tests)
+ok   test_drills (12 tests)
+ok   test_envelope (5 tests)
+ok   test_feel (14 tests)
+ok   test_frame_budget (3 tests)
+ok   test_ground_shadow (3 tests)
+ok   test_heart (8 tests)
+ok   test_in_front (4 tests)
+ok   test_lessons (9 tests)
+ok   test_marks (6 tests)
+ok   test_moods (7 tests)
+ok   test_no_repeat (9 tests)
+ok   test_own_desk (16 tests)
+ok   test_phone (29 tests)
+ok   test_popups (6 tests)
+ok   test_real_room (28 tests)
+ok   test_reminders (13 tests)
+ok   test_room_lid (3 tests)
+ok   test_save_seal (12 tests)
+ok   test_senior (25 tests)
+ok   test_skills_lab (17 tests)
+ok   test_spills (5 tests)
+ok   test_stakes (16 tests)
 ok   test_surgeon (29 tests)
 ok   test_task_voices (7 tests)
 ok   test_theatre_taps (5 tests)
@@ -44,10 +40,10 @@ ok   test_trolley (18 tests)
     day 4 xp: 800 -> 1060, minutes 18:30
 ok   test_ward (11 tests)
 
-1 of 523 tests failed:
-  FAIL test_hod › test_telling_the_nurses_to_stop_is_remembered
-      Grace trusts you less
-WARNING: 5947 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+All 488 tests passed in 111.87 s.
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
+WARNING: 5939 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 15 resources still in use at exit (run with --verbose for details).
+ERROR: 12 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
