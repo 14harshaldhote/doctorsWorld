@@ -13,7 +13,7 @@ ok   test_donor_quiet (11 tests)
 ok   test_drills (12 tests)
 ok   test_envelope (5 tests)
 ok   test_feel (14 tests)
-ok   test_frame_budget (3 tests)
+FAIL test_frame_budget (3 tests)
 ok   test_ground_shadow (3 tests)
 ok   test_heart (8 tests)
 ok   test_in_front (4 tests)
@@ -38,7 +38,9 @@ ok   test_threads (12 tests)
 ok   test_triggered (9 tests)
 ok   test_walks (8 tests)
 
-All 447 tests passed in 139.45 s.
+1 of 447 tests failed:
+  FAIL test_frame_budget › test_the_hospital_clock_waits_while_the_game_is_away
+      and it runs again once back
 WARNING: 1 RID of type "CanvasItem" was leaked.
    at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
 WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
