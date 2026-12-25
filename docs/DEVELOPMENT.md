@@ -2402,6 +2402,11 @@ only written, and `tools/playthrough.gd` puts the said ones into each day's
 - **For the test players and the picture tool.** `OwnEyes.hold` keeps mirrors
   and walks away; `Autoplay.look` and `Autoplay.walk_on` play them.
 
+Checks: `tests/unit/test_heart.gd`, `test_walks.gd` and `test_moods.gd`, and
+the `eyes` part of `tools/device_audit.gd` (every walk walked and every
+feeling tried on by finger, on every device shape). Its `codes` part follows
+the doctor from a lost code blue to the mirror and on to the family.
+
 ## Performance
 
 Everything is built from small meshes, and each costs a draw call.
