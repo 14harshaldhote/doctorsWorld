@@ -42,8 +42,9 @@ shift ends, technically, and your mother wants to know if you've eaten.
   doctor's phone, and every one happened in some hospital, or something very
   like it did. A few of them will happen to you first.
 - **It doesn't run out.** Fifty-seven real illnesses, new strangers every day,
-  and a story that never tells you the same thing twice. Your career won't look like
-  your friend's. Compare notes. Judge each other.
+  and a story that never tells you the same thing twice. What you did last week
+  walks back in this week. Your career won't look like your friend's. Compare
+  notes. Judge each other.
 - **It leaves you alone.** No ads, no account, no internet needed, and nothing
   about you is collected. The nosiest thing in it is your mother.
 
