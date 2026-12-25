@@ -1,0 +1,6165 @@
+{
+"scenes": [
+[
+"spine/guests/priya/0",
+"priya",
+[
+[
+"Sorry, sir. Nobody called me. I came anyway. I've got four minutes, and a bedpan waiting.",
+"worried"
+],
+[
+"Thing is, this one says sorry to patients. Out loud. You know how rare that is? I've counted. It's this one.",
+"happy"
+]
+],
+0
+],
+[
+"spine/guests/priya/1",
+"priya",
+[
+[
+"Me again. I've brought a list. It's long, so I'll only read the end.",
+"happy"
+],
+[
+"It says, 'still asks me if I've eaten'. That's the whole speech. Bye.",
+"happy"
+]
+],
+0
+],
+[
+"spine/guests/tom/0",
+"tom",
+[
+[
+"Excuse me. Theatre's empty for ten minutes, so I'm here as a private person.",
+"calm"
+],
+[
+"I've handed instruments to eleven surgeons. This one looks at the patient's face before the knife. Every time. Nobody asked for that.",
+"calm"
+]
+],
+0
+],
+[
+"spine/guests/tom/1",
+"tom",
+[
+[
+"I've put a tie on. Please notice the tie.",
+"happy"
+],
+[
+"I hum when I'm happy. Ask anybody what theatre sounds like when this one operates. That's my evidence.",
+"happy"
+]
+],
+0
+],
+[
+"spine/guests/khan/0",
+"khan",
+[
+[
+"I'm the one who wakes them up afterwards. So I hear what people say about their doctor before they know who's listening.",
+"calm"
+],
+[
+"They say, 'the one who told me everything'. I looked it up. There's only one.",
+"happy"
+]
+],
+0
+],
+[
+"spine/guests/khan/1",
+"khan",
+[
+[
+"I've got a patient asleep next door, so I'll be as quick as a person can be.",
+"calm"
+],
+[
+"When the numbers fall, some doctors look at me. This one looks at the patient. That's all. Good morning.",
+"calm"
+]
+],
+0
+],
+[
+"spine/guests/grace/0",
+"grace",
+[
+[
+"I'm not here to speak. I'm here to stand. You can all see me standing.",
+"calm"
+],
+[
+"Thirty-one years, and I've stood for two people. The first one was a cook.",
+"happy"
+]
+],
+0
+],
+[
+"spine/guests/grace/1",
+"grace",
+[
+[
+"I was passing. With the register. Open at a page.",
+"calm"
+],
+[
+"That's every night this doctor stayed after the shift ended. Nobody paid for it. I wrote it down, so that somebody would have to know.",
+"calm"
+]
+],
+0
+],
+[
+"spine/guests/zoya/0",
+"zoya",
+[
+[
+"Hi. Sorry. I'm not supposed to be here. That's kind of the point of me.",
+"worried"
+],
+[
+"I've got bad handwriting, no sleep and one good teacher. Guess which one I'm here about.",
+"happy"
+]
+],
+0
+],
+[
+"spine/guests/zoya/1",
+"zoya",
+[
+[
+"I made slides. Dr. Sethi told me not to. There are only two.",
+"calm"
+],
+[
+"This is me on my first day. This is me yesterday. I'd like to thank whoever's responsible. Next slide. Oh. That was it.",
+"happy"
+]
+],
+0
+],
+[
+"spine/guests/iyer/0",
+"iyer",
+[
+[
+"I'm not on the list, Nirmala. I'm never on the list. It saves a great deal of time.",
+"calm"
+],
+[
+"I've trained forty surgeons. I check on thirty-nine of them.",
+"calm"
+]
+],
+0
+],
+[
+"spine/guests/iyer/1",
+"iyer",
+[
+[
+"You'll have to manage with one more chair.",
+"calm"
+],
+[
+"I once stood at this table and asked for a bigger theatre. Today I'm asking for nothing. Look who's sitting there. I've already got it.",
+"calm"
+]
+],
+0
+],
+[
+"spine/guests/sethi/0",
+"sethi",
+[
+[
+"For the record, I was passing. I pass here a lot.",
+"calm"
+],
+[
+"I've tried very hard to find something wrong with this one. I've got a folder. It's thin. It's annoying.",
+"calm"
+]
+],
+0
+],
+[
+"spine/guests/sethi/1",
+"sethi",
+[
+[
+"I'm here to object. Give me a minute. I'll think of something.",
+"calm"
+],
+[
+"No. Nothing. It's gone. I'd like it minuted that I tried.",
+"calm"
+]
+],
+0
+]
+],
+"clips": [
+{
+"spec": [
+"",
+"anu",
+"A hundred and sixty! I ran out of numbers. The last forty have got playing cards.",
+1.0,
+".",
+""
+],
+"name": "anu/2612e7b65c49.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "anu",
+"text": "A hundred and sixty! I ran out of numbers. The last forty have got playing cards.",
+"say": "A hundred and sixty! I ran out of numbers. The last forty have got playing cards.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"anu",
+"He said he hadn't wanted to bother anybody. I found him with three questions. I think I know what I want to be.",
+1.0,
+".",
+""
+],
+"name": "anu/af9ca2013389.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "anu",
+"text": "He said he hadn't wanted to bother anybody. I found him with three questions. I think I know what I want to be.",
+"say": "He said he hadn't wanted to bother anybody. I found him with three questions. I think I know what I want to be.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"baban",
+"It does this sometimes. It's an old lift. It wants to go up to the roof. Who am I to argue with a lift?",
+1.0,
+".",
+""
+],
+"name": "baban/328aecad5421.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "baban",
+"text": "It does this sometimes. It's an old lift. It wants to go up to the roof. Who am I to argue with a lift?",
+"say": "It does this sometimes. It's an old lift. It wants to go up to the roof. Who am I to argue with a lift?",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"baban",
+"Every doctor's been up here once. Dr. Iyer, twice. Nobody's ever asked me to stop.",
+1.0,
+".",
+""
+],
+"name": "baban/b0b235af866d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "baban",
+"text": "Every doctor's been up here once. Dr. Iyer, twice. Nobody's ever asked me to stop.",
+"say": "Every doctor's been up here once. Dr. Iyer, twice. Nobody's ever asked me to stop.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"baban",
+"Ward 4, that was. Everybody goes on about the ones who go out by the back. I carried that one down myself.",
+1.0,
+".",
+""
+],
+"name": "baban/1c1c795f94df.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "baban",
+"text": "Ward 4, that was. Everybody goes on about the ones who go out by the back. I carried that one down myself.",
+"say": "Ward 4, that was. Everybody goes on about the ones who go out by the back. I carried that one down myself.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dad",
+"Nineteen hundred a month. With a fan! I'm not saying anything. I'm only saying that there's a fan.",
+1.0,
+".",
+""
+],
+"name": "dad/317702a16bd8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dad",
+"text": "Nineteen hundred a month. With a fan! I'm not saying anything. I'm only saying that there's a fan.",
+"say": "Nineteen hundred a month. With a fan! I'm not saying anything. I'm only saying that there's a fan.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dad",
+"I've paid for three. I paid on Monday. I was only ringing to find out if I'd been right.",
+1.0,
+".",
+""
+],
+"name": "dad/98139fa05999.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dad",
+"text": "I've paid for three. I paid on Monday. I was only ringing to find out if I'd been right.",
+"say": "I've paid for three. I paid on Monday. I was only ringing to find out if I'd been right.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dad",
+"I'm not a doctor. I'm a father with a key. That's what I've got. A key, and a fan.",
+1.0,
+".",
+""
+],
+"name": "dad/7f06fdd2de0b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dad",
+"text": "I'm not a doctor. I'm a father with a key. That's what I've got. A key, and a fan.",
+"say": "I'm not a doctor. I'm a father with a key. That's what I've got. A key, and a fan.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dad",
+"I asked for medium! The painter's a friend. He said, for a doctor from here, this IS medium.",
+1.0,
+".",
+""
+],
+"name": "dad/ac0165fde1e1.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dad",
+"text": "I asked for medium! The painter's a friend. He said, for a doctor from here, this IS medium.",
+"say": "I asked for medium! The painter's a friend. He said, for a doctor from here, this IS medium.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dad",
+"Did you see? They got DOWN. All my life, people only ever got on that bus to be made better.",
+1.0,
+".",
+""
+],
+"name": "dad/58de7e7a24dc.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dad",
+"text": "Did you see? They got DOWN. All my life, people only ever got on that bus to be made better.",
+"say": "Did you see? They got DOWN. All my life, people only ever got on that bus to be made better.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dagdu",
+"I used to salute him, Doctor. Every morning. He'd say, 'At ease.' At ease!",
+1.0,
+".",
+""
+],
+"name": "dagdu/72971b7abf8f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dagdu",
+"text": "I used to salute him, Doctor. Every morning. He'd say, 'At ease.' At ease!",
+"say": "I used to salute him, Doctor. Every morning. He'd say, 'At ease.' At ease!",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dagdu",
+"I've waited for that fan since the summer, Doctor. Now I've got it, and I don't know where to look.",
+1.0,
+".",
+""
+],
+"name": "dagdu/50f4bed90ac9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dagdu",
+"text": "I've waited for that fan since the summer, Doctor. Now I've got it, and I don't know where to look.",
+"say": "I've waited for that fan since the summer, Doctor. Now I've got it, and I don't know where to look.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"dagdu",
+"I've written it in the register. Two fans gone, one back, one lent. Closed.",
+1.0,
+".",
+""
+],
+"name": "dagdu/e006c62e2522.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "dagdu",
+"text": "I've written it in the register. Two fans gone, one back, one lent. Closed.",
+"say": "I've written it in the register. Two fans gone, one back, one lent. Closed.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Priya has cleaned your stethoscope. She says it was a danger to public health. She cried on it a bit. So clean it again.",
+1.0,
+".",
+"calm"
+],
+"name": "grace/5f46733a33de.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Priya has cleaned your stethoscope. She says it was a danger to public health. She cried on it a bit. So clean it again.",
+"say": "Priya has cleaned your stethoscope. She says it was a danger to public health. She cried on it a bit. So clean it again.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Tom has rubbed out his whiteboard. It just says 'the doctor' now. Under it there's a drawing of a tie.",
+1.0,
+".",
+"happy"
+],
+"name": "grace/04bb3dc65739.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Tom has rubbed out his whiteboard. It just says 'the doctor' now. Under it there's a drawing of a tie.",
+"say": "Tom has rubbed out his whiteboard. It just says 'the doctor' now. Under it there's a drawing of a tie.",
+"style": "dry",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Mr. Malhotra has painted your name on a parking space. He's spelled it right. That took him three meetings.",
+1.0,
+".",
+"calm"
+],
+"name": "grace/a87d457eeacf.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Mr. Malhotra has painted your name on a parking space. He's spelled it right. That took him three meetings.",
+"say": "Mr. Malhotra has painted your name on a parking space. He's spelled it right. That took him three meetings.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Dr. Iyer's been standing at this box for an hour. She says she likes the light. It wasn't even switched on.",
+1.0,
+".",
+"calm"
+],
+"name": "grace/f0dddd927673.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Dr. Iyer's been standing at this box for an hour. She says she likes the light. It wasn't even switched on.",
+"say": "Dr. Iyer's been standing at this box for an hour. She says she likes the light. It wasn't even switched on.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Rafiq Chacha sent this up from the gate. It's your bill. Eleven hundred chais. At the bottom he's written 'settled'.",
+1.0,
+".",
+"happy"
+],
+"name": "grace/129628ceac56.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Rafiq Chacha sent this up from the gate. It's your bill. Eleven hundred chais. At the bottom he's written 'settled'.",
+"say": "Rafiq Chacha sent this up from the gate. It's your bill. Eleven hundred chais. At the bottom he's written 'settled'.",
+"style": "soft",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"A basket of raw mangoes came for you, with a twist of salt. No name. The card just says, 'you sat down'.",
+1.0,
+".",
+"calm"
+],
+"name": "grace/07dee31d1d60.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "A basket of raw mangoes came for you, with a twist of salt. No name. The card just says, 'you sat down'.",
+"say": "A basket of raw mangoes came for you, with a twist of salt. No name. The card just says, 'you sat down'.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Somebody on the night bench asked for you last week. I said you'd be passing. She said, 'Yes. They always are.'",
+1.0,
+".",
+"worried"
+],
+"name": "grace/2127ae1546a8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Somebody on the night bench asked for you last week. I said you'd be passing. She said, 'Yes. They always are.'",
+"say": "Somebody on the night bench asked for you last week. I said you'd be passing. She said, 'Yes. They always are.'",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"I know. She's been going home since ten o'clock. She says she isn't leaving until she's told you a joke.",
+1.0,
+".",
+""
+],
+"name": "grace/914e3e95d99b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "I know. She's been going home since ten o'clock. She says she isn't leaving until she's told you a joke.",
+"say": "I know. She's been going home since ten o'clock. She says she isn't leaving until she's told you a joke.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"She told it to me at six. She remembered the end then. I think that she likes yours better.",
+1.0,
+".",
+""
+],
+"name": "grace/62fa1c62569b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "She told it to me at six. She remembered the end then. I think that she likes yours better.",
+"say": "She told it to me at six. She remembered the end then. I think that she likes yours better.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Thirty beds went quiet, Doctor. I thought that somebody had crashed. It was only the joke.",
+1.0,
+".",
+""
+],
+"name": "grace/8ecf08fca08c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Thirty beds went quiet, Doctor. I thought that somebody had crashed. It was only the joke.",
+"say": "Thirty beds went quiet, Doctor. I thought that somebody had crashed. It was only the joke.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Three good days. Now let's see if you can do a hard thing. Be in bed by half past ten tonight. I'm serious. I'll know.",
+1.0,
+".",
+""
+],
+"name": "grace/10ec79974906.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Three good days. Now let's see if you can do a hard thing. Be in bed by half past ten tonight. I'm serious. I'll know.",
+"say": "Three good days. Now let's see if you can do a hard thing. Be in bed by half past ten tonight. I'm serious. I'll know.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"22:30. Procedure: sleep. Surgeon: you. Let's hope that there aren't complications.",
+1.0,
+".",
+""
+],
+"name": "grace/2cf6087926db.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "22:30. Procedure: sleep. Surgeon: you. Let's hope that there aren't complications.",
+"say": "22:30. Procedure: sleep. Surgeon: you. Let's hope that there aren't complications.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"At least that's honest. The ones who promise straight away are usually still on the phone at two.",
+1.0,
+".",
+""
+],
+"name": "grace/0c9147552390.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "At least that's honest. The ones who promise straight away are usually still on the phone at two.",
+"say": "At least that's honest. The ones who promise straight away are usually still on the phone at two.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"You're picking your feet up again. I heard it from the sluice room. For a while there, you were only sliding them.",
+1.0,
+".",
+""
+],
+"name": "grace/fa93d1822fa3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "You're picking your feet up again. I heard it from the sluice room. For a while there, you were only sliding them.",
+"say": "You're picking your feet up again. I heard it from the sluice room. For a while there, you were only sliding them.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"I did say something. I said it to Dr. Iyer. And to Baban, and Tom. You've been very well looked after, Doctor. You're welcome.",
+1.0,
+".",
+""
+],
+"name": "grace/60b85c16e98e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "I did say something. I said it to Dr. Iyer. And to Baban, and Tom. You've been very well looked after, Doctor. You're welcome.",
+"say": "I did say something. I said it to Dr. Iyer. And to Baban, and Tom. You've been very well looked after, Doctor. You're welcome.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Steady. Good colour. No stick. I think that we can send this one back to work.",
+1.0,
+".",
+""
+],
+"name": "grace/938295ca3a96.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Steady. Good colour. No stick. I think that we can send this one back to work.",
+"say": "Steady. Good colour. No stick. I think that we can send this one back to work.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"All those health talks I've given. And the best one has a film star on it, and no brakes.",
+1.0,
+".",
+""
+],
+"name": "grace/e9297289ee13.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "All those health talks I've given. And the best one has a film star on it, and no brakes.",
+"say": "All those health talks I've given. And the best one has a film star on it, and no brakes.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"They'd packed a bag for him, Doctor. For jail. They'd put in his toothbrush.",
+1.0,
+".",
+""
+],
+"name": "grace/0ccee01b04cf.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "They'd packed a bag for him, Doctor. For jail. They'd put in his toothbrush.",
+"say": "They'd packed a bag for him, Doctor. For jail. They'd put in his toothbrush.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"People keep a call like that for thirty years. The second one, I mean. Not the first.",
+1.0,
+".",
+""
+],
+"name": "grace/51d62e018844.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "People keep a call like that for thirty years. The second one, I mean. Not the first.",
+"say": "People keep a call like that for thirty years. The second one, I mean. Not the first.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"'Positive' is bad, and 'negative' is good. I've been explaining that one since nineteen ninety-five. Thank you.",
+1.0,
+".",
+""
+],
+"name": "grace/468142a0132a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "'Positive' is bad, and 'negative' is good. I've been explaining that one since nineteen ninety-five. Thank you.",
+"say": "'Positive' is bad, and 'negative' is good. I've been explaining that one since nineteen ninety-five. Thank you.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"They say it's a compliment. In their village, big ears are for people who listen. I'd take it, Doctor.",
+1.0,
+".",
+""
+],
+"name": "grace/3bc33a3286f6.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "They say it's a compliment. In their village, big ears are for people who listen. I'd take it, Doctor.",
+"say": "They say it's a compliment. In their village, big ears are for people who listen. I'd take it, Doctor.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"One of the students asked me which nerve that was. I said, the rarest one.",
+1.0,
+".",
+""
+],
+"name": "grace/01a8889b8f27.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "One of the students asked me which nerve that was. I said, the rarest one.",
+"say": "One of the students asked me which nerve that was. I said, the rarest one.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"No Latin, no 'kindly', no 'do the needful'. Is this even a hospital letter? Good. Post it.",
+1.0,
+".",
+""
+],
+"name": "grace/7402504193e3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "No Latin, no 'kindly', no 'do the needful'. Is this even a hospital letter? Good. Post it.",
+"say": "No Latin, no 'kindly', no 'do the needful'. Is this even a hospital letter? Good. Post it.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"It's one line. I've signed worse. But I look at your face, and I think, maybe I'll wait.",
+1.0,
+".",
+""
+],
+"name": "grace/d2d613d71597.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "It's one line. I've signed worse. But I look at your face, and I think, maybe I'll wait.",
+"say": "It's one line. I've signed worse. But I look at your face, and I think, maybe I'll wait.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"So we knew. This ward knew. Sit down. We'll write it properly, and then you'll read it out.",
+1.0,
+".",
+""
+],
+"name": "grace/6d1ba5936e6a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "So we knew. This ward knew. Sit down. We'll write it properly, and then you'll read it out.",
+"say": "So we knew. This ward knew. Sit down. We'll write it properly, and then you'll read it out.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Thank you, Doctor. Go and eat something. You've gone the same colour as the form.",
+1.0,
+".",
+""
+],
+"name": "grace/e6ad47a1cf2f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Thank you, Doctor. Go and eat something. You've gone the same colour as the form.",
+"say": "Thank you, Doctor. Go and eat something. You've gone the same colour as the form.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"I've trained forty of them. You can hear a good one by the way she closes a door. That was a good one.",
+1.0,
+".",
+""
+],
+"name": "grace/33ef18b4be3a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "I've trained forty of them. You can hear a good one by the way she closes a door. That was a good one.",
+"say": "I've trained forty of them. You can hear a good one by the way she closes a door. That was a good one.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"You were late. You came. I'll remember both, Doctor. In that order.",
+1.0,
+".",
+""
+],
+"name": "grace/be16ce350a9f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "You were late. You came. I'll remember both, Doctor. In that order.",
+"say": "You were late. You came. I'll remember both, Doctor. In that order.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"That's somebody else's time that you've got pinned on there. I won't ask. I'll just stand here.",
+1.0,
+".",
+""
+],
+"name": "grace/8baeb71d1626.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "That's somebody else's time that you've got pinned on there. I won't ask. I'll just stand here.",
+"say": "That's somebody else's time that you've got pinned on there. I won't ask. I'll just stand here.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"All these years I've wanted somebody on that bench at night. I put in four requests. I should have put in a flask.",
+1.0,
+".",
+""
+],
+"name": "grace/e11f349dc3db.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "All these years I've wanted somebody on that bench at night. I put in four requests. I should have put in a flask.",
+"say": "All these years I've wanted somebody on that bench at night. I put in four requests. I should have put in a flask.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"He sat for six minutes. He said that he was tying his laces. He wears slip-ons, Doctor.",
+1.0,
+".",
+""
+],
+"name": "grace/4b289fbebd56.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "He sat for six minutes. He said that he was tying his laces. He wears slip-ons, Doctor.",
+"say": "He sat for six minutes. He said that he was tying his laces. He wears slip-ons, Doctor.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"There's no 'hard-working' in here, and no 'sincere'. Good. Those are for people nobody has watched.",
+1.0,
+".",
+""
+],
+"name": "grace/1b00fd86b260.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "There's no 'hard-working' in here, and no 'sincere'. Good. Those are for people nobody has watched.",
+"say": "There's no 'hard-working' in here, and no 'sincere'. Good. Those are for people nobody has watched.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"I've signed six of these in my life. Four are matrons. One's in parliament. We don't talk about her.",
+1.0,
+".",
+""
+],
+"name": "grace/54cc6e6eda39.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "I've signed six of these in my life. Four are matrons. One's in parliament. We don't talk about her.",
+"say": "I've signed six of these in my life. Four are matrons. One's in parliament. We don't talk about her.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"She walks too loudly. We'll fix that in a year. The rest of her, we won't touch.",
+1.0,
+".",
+""
+],
+"name": "grace/95740d7b2aef.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "She walks too loudly. We'll fix that in a year. The rest of her, we won't touch.",
+"say": "She walks too loudly. We'll fix that in a year. The rest of her, we won't touch.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Six hundred and eleven names. Forty of them are thumbprints. One's Dr. Sethi, under a false name, in his own handwriting.",
+1.0,
+".",
+""
+],
+"name": "grace/a5e63d4552f2.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Six hundred and eleven names. Forty of them are thumbprints. One's Dr. Sethi, under a false name, in his own handwriting.",
+"say": "Six hundred and eleven names. Forty of them are thumbprints. One's Dr. Sethi, under a false name, in his own handwriting.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"I've been going there since my first shift. He says that I still owe him for the second one.",
+1.0,
+".",
+""
+],
+"name": "grace/eba3007a7969.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "I've been going there since my first shift. He says that I still owe him for the second one.",
+"say": "I've been going there since my first shift. He says that I still owe him for the second one.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Two. From one yes. I've got eleven cards like that in a drawer. I take them out when the food's bad.",
+1.0,
+".",
+""
+],
+"name": "grace/1186461cf02f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Two. From one yes. I've got eleven cards like that in a drawer. I take them out when the food's bad.",
+"say": "Two. From one yes. I've got eleven cards like that in a drawer. I take them out when the food's bad.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"You asked first. Some of them don't want it. Then you say thank you, and you mean it, and you put the phone down.",
+1.0,
+".",
+""
+],
+"name": "grace/4aaa0e3a0b1f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "You asked first. Some of them don't want it. Then you say thank you, and you mean it, and you put the phone down.",
+"say": "You asked first. Some of them don't want it. Then you say thank you, and you mean it, and you put the phone down.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"'Would they have liked to help somebody see?' That's all. Then close your mouth, Doctor. That's the hard part.",
+1.0,
+".",
+""
+],
+"name": "grace/54a2630b475a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "'Would they have liked to help somebody see?' That's all. Then close your mouth, Doctor. That's the hard part.",
+"say": "'Would they have liked to help somebody see?' That's all. Then close your mouth, Doctor. That's the hard part.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"'The first thing I saw was the surgeon's moustache. I'd like to say it was beautiful. I looked at it for an hour.'",
+1.0,
+".",
+""
+],
+"name": "grace/c4d8c25fe827.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "'The first thing I saw was the surgeon's moustache. I'd like to say it was beautiful. I looked at it for an hour.'",
+"say": "'The first thing I saw was the surgeon's moustache. I'd like to say it was beautiful. I looked at it for an hour.'",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"They were laughing, Doctor. I could hear it down the phone. That house hasn't laughed for a while.",
+1.0,
+".",
+""
+],
+"name": "grace/e41ef7c4e5bd.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "They were laughing, Doctor. I could hear it down the phone. That house hasn't laughed for a while.",
+"say": "They were laughing, Doctor. I could hear it down the phone. That house hasn't laughed for a while.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"So you're keeping a list of the good ones too. Achha. I was wondering when you'd start that one.",
+1.0,
+".",
+""
+],
+"name": "grace/1fb65e1b5690.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "So you're keeping a list of the good ones too. Achha. I was wondering when you'd start that one.",
+"say": "So you're keeping a list of the good ones too. Achha. I was wondering when you'd start that one.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"'Look.' That's all it says. What cheek! I like this person very much.",
+1.0,
+".",
+""
+],
+"name": "grace/afc708e27d80.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "'Look.' That's all it says. What cheek! I like this person very much.",
+"say": "'Look.' That's all it says. What cheek! I like this person very much.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Welcome to the drawer, Doctor. There's no hurry. Please. No hurry at all.",
+1.0,
+".",
+""
+],
+"name": "grace/02126787a648.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Welcome to the drawer, Doctor. There's no hurry. Please. No hurry at all.",
+"say": "Welcome to the drawer, Doctor. There's no hurry. Please. No hurry at all.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"There's one in every pigeonhole, Doctor. First of the month. Most people think of it as the weather.",
+1.0,
+".",
+""
+],
+"name": "grace/eec830993530.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "There's one in every pigeonhole, Doctor. First of the month. Most people think of it as the weather.",
+"say": "There's one in every pigeonhole, Doctor. First of the month. Most people think of it as the weather.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Call it 'evidence', I told him. He had to sit down. He's got one at home.",
+1.0,
+".",
+""
+],
+"name": "grace/e32ad56282bb.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Call it 'evidence', I told him. He had to sit down. He's got one at home.",
+"say": "Call it 'evidence', I told him. He had to sit down. He's got one at home.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"You went in there in your coat? The whole tea stall's talking about it. Rafiq says you've got a stool for life.",
+1.0,
+".",
+""
+],
+"name": "grace/a71200f9116b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "You went in there in your coat? The whole tea stall's talking about it. Rafiq says you've got a stool for life.",
+"say": "You went in there in your coat? The whole tea stall's talking about it. Rafiq says you've got a stool for life.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"First of the month today, Doctor. I looked in the pigeonholes. There was a wedding card in one. And a spider.",
+1.0,
+".",
+""
+],
+"name": "grace/18b48d71e2e5.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "First of the month today, Doctor. I looked in the pigeonholes. There was a wedding card in one. And a spider.",
+"say": "First of the month today, Doctor. I looked in the pigeonholes. There was a wedding card in one. And a spider.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"All my life I've said, 'ask at the counter'. Today a patient told ME the price. And he was right.",
+1.0,
+".",
+""
+],
+"name": "grace/fce910c0ffd8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "All my life I've said, 'ask at the counter'. Today a patient told ME the price. And he was right.",
+"say": "All my life I've said, 'ask at the counter'. Today a patient told ME the price. And he was right.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Don't try to guess whose writing it is. I know. I trained two of them. Put it with the good things.",
+1.0,
+".",
+""
+],
+"name": "grace/7943ce2e3a77.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Don't try to guess whose writing it is. I know. I trained two of them. Put it with the good things.",
+"say": "Don't try to guess whose writing it is. I know. I trained two of them. Put it with the good things.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"It's crooked, Doctor. Leave it. That's how you can tell that somebody lives there.",
+1.0,
+".",
+""
+],
+"name": "grace/1a4a0d8e8224.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "It's crooked, Doctor. Leave it. That's how you can tell that somebody lives there.",
+"say": "It's crooked, Doctor. Leave it. That's how you can tell that somebody lives there.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Three times you've gone past this floor, Doctor. Baban thinks that you're ill. Show me the letter.",
+1.0,
+".",
+""
+],
+"name": "grace/78bf6db26959.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Three times you've gone past this floor, Doctor. Baban thinks that you're ill. Show me the letter.",
+"say": "Three times you've gone past this floor, Doctor. Baban thinks that you're ill. Show me the letter.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"I'm on it too. Second Sunday of the month. Somebody has to teach that girl to fold a sheet.",
+1.0,
+".",
+""
+],
+"name": "grace/e6ff7755944e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "I'm on it too. Second Sunday of the month. Somebody has to teach that girl to fold a sheet.",
+"say": "I'm on it too. Second Sunday of the month. Somebody has to teach that girl to fold a sheet.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"grace",
+"Seven? I'd have said six. But you've always been generous about Dr. Sethi.",
+1.0,
+".",
+""
+],
+"name": "grace/a5e9bdc22890.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "grace",
+"text": "Seven? I'd have said six. But you've always been generous about Dr. Sethi.",
+"say": "Seven? I'd have said six. But you've always been generous about Dr. Sethi.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"There's a man there who doesn't know where to look. I know where to look, Doctor. It's the third tile from the left.",
+1.0,
+".",
+""
+],
+"name": "hema/d7916bef3073.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "There's a man there who doesn't know where to look. I know where to look, Doctor. It's the third tile from the left.",
+"say": "There's a man there who doesn't know where to look. I know where to look, Doctor. It's the third tile from the left.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"If somebody cries, sit. That's the whole job? I didn't know that you could just be given that job.",
+1.0,
+".",
+""
+],
+"name": "hema/cef881acc9a7.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "If somebody cries, sit. That's the whole job? I didn't know that you could just be given that job.",
+"say": "If somebody cries, sit. That's the whole job? I didn't know that you could just be given that job.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"You're the one who was passing. It's all right. Forty-one people passed. I've got a list of what they looked at instead.",
+1.0,
+".",
+""
+],
+"name": "hema/afadd0abf36c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "You're the one who was passing. It's all right. Forty-one people passed. I've got a list of what they looked at instead.",
+"say": "You're the one who was passing. It's all right. Forty-one people passed. I've got a list of what they looked at instead.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"You sat. It's late, and it's nine in the morning. But you're the first name on the other list.",
+1.0,
+".",
+""
+],
+"name": "hema/b76b47b4fa65.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "You sat. It's late, and it's nine in the morning. But you're the first name on the other list.",
+"say": "You sat. It's late, and it's nine in the morning. But you're the first name on the other list.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"Mine has a pin. A real one! My mother has shown it to the milkman.",
+1.0,
+".",
+""
+],
+"name": "hema/c43bd135f278.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "Mine has a pin. A real one! My mother has shown it to the milkman.",
+"say": "Mine has a pin. A real one! My mother has shown it to the milkman.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"It says 'relevant experience'. I've put 'bench'. Is that wrong? I can make it 'furniture'.",
+1.0,
+".",
+""
+],
+"name": "hema/fd7fa5c2d731.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "It says 'relevant experience'. I've put 'bench'. Is that wrong? I can make it 'furniture'.",
+"say": "It says 'relevant experience'. I've put 'bench'. Is that wrong? I can make it 'furniture'.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"They're one size too big. The man in the shop said I'd grow into them. I'm twenty-six, Doctor. He meant the job.",
+1.0,
+".",
+""
+],
+"name": "hema/3ce447fb68ab.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "They're one size too big. The man in the shop said I'd grow into them. I'm twenty-six, Doctor. He meant the job.",
+"say": "They're one size too big. The man in the shop said I'd grow into them. I'm twenty-six, Doctor. He meant the job.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"hema",
+"Here. Sit. No, I'm not a nurse. Not till July. So I've got plenty of time.",
+1.0,
+".",
+""
+],
+"name": "hema/fa4026ab911d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "hema",
+"text": "Here. Sit. No, I'm not a nurse. Not till July. So I've got plenty of time.",
+"say": "Here. Sit. No, I'm not a nurse. Not till July. So I've got plenty of time.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Fatima has left her red notebook on your chair. The one nobody's allowed to read. She says it's your turn to look after it.",
+1.0,
+".",
+"calm"
+],
+"name": "iyer/6310188da1f1.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Fatima has left her red notebook on your chair. The one nobody's allowed to read. She says it's your turn to look after it.",
+"say": "Fatima has left her red notebook on your chair. The one nobody's allowed to read. She says it's your turn to look after it.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Kabir has put a get well card on your desk. Nobody's ill. I think it was the only card he could bring himself to buy.",
+1.0,
+".",
+"happy"
+],
+"name": "iyer/2a2fa35f19e8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Kabir has put a get well card on your desk. Nobody's ill. I think it was the only card he could bring himself to buy.",
+"say": "Kabir has put a get well card on your desk. Nobody's ill. I think it was the only card he could bring himself to buy.",
+"style": "dry",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Zoya wrote you a speech and lost her nerve. It's in your coat pocket. Read it in the auto, where nobody can see your face.",
+1.0,
+".",
+"calm"
+],
+"name": "iyer/240d51c9c744.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Zoya wrote you a speech and lost her nerve. It's in your coat pocket. Read it in the auto, where nobody can see your face.",
+"say": "Zoya wrote you a speech and lost her nerve. It's in your coat pocket. Read it in the auto, where nobody can see your face.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Grace has written your name in the old register. Not under 'doctors'. Under 'family of Ward 4'. She thinks nobody has seen it.",
+1.0,
+".",
+"calm"
+],
+"name": "iyer/784bae0e9ad9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Grace has written your name in the old register. Not under 'doctors'. Under 'family of Ward 4'. She thinks nobody has seen it.",
+"say": "Grace has written your name in the old register. Not under 'doctors'. Under 'family of Ward 4'. She thinks nobody has seen it.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"You still keep the list, don't you? The ones who didn't go home. Keep it. But put the others next to it. It's a longer list.",
+1.0,
+".",
+"calm"
+],
+"name": "iyer/a1d5881c6d0e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "You still keep the list, don't you? The ones who didn't go home. Keep it. But put the others next to it. It's a longer list.",
+"say": "You still keep the list, don't you? The ones who didn't go home. Keep it. But put the others next to it. It's a longer list.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"You went quiet somewhere in the second year. I was watching. I'm glad you came back. Some people only pretend to.",
+1.0,
+".",
+"calm"
+],
+"name": "iyer/5e5792772cfd.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "You went quiet somewhere in the second year. I was watching. I'm glad you came back. Some people only pretend to.",
+"say": "You went quiet somewhere in the second year. I was watching. I'm glad you came back. Some people only pretend to.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"You've shouted at every door in this building. Some of them are open now. I don't think that's a coincidence.",
+1.0,
+".",
+"happy"
+],
+"name": "iyer/7b69312a8d77.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "You've shouted at every door in this building. Some of them are open now. I don't think that's a coincidence.",
+"say": "You've shouted at every door in this building. Some of them are open now. I don't think that's a coincidence.",
+"style": "dry",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"You still breathe out when somebody wakes up. I listen for it. Don't ever get too important for that.",
+1.0,
+".",
+"happy"
+],
+"name": "iyer/6e8d7434604d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "You still breathe out when somebody wakes up. I listen for it. Don't ever get too important for that.",
+"say": "You still breathe out when somebody wakes up. I listen for it. Don't ever get too important for that.",
+"style": "soft",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"My worst week had eleven days in it. I resigned on the ninth. The letter's still in my drawer. I like to visit it.",
+1.0,
+".",
+""
+],
+"name": "iyer/0c72c93dd19c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "My worst week had eleven days in it. I resigned on the ninth. The letter's still in my drawer. I like to visit it.",
+"say": "My worst week had eleven days in it. I resigned on the ninth. The letter's still in my drawer. I like to visit it.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"People will tell you it was courage. It was an umbrella. Use whatever you've got.",
+1.0,
+".",
+""
+],
+"name": "iyer/3a555451daa9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "People will tell you it was courage. It was an umbrella. Use whatever you've got.",
+"say": "People will tell you it was courage. It was an umbrella. Use whatever you've got.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Good. Most people would've said something. Back to work, Doctor. You're still very good at it.",
+1.0,
+".",
+""
+],
+"name": "iyer/ffc038fb1292.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Good. Most people would've said something. Back to work, Doctor. You're still very good at it.",
+"say": "Good. Most people would've said something. Back to work, Doctor. You're still very good at it.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Nine right out of every ten, for one whole shift. I did it once. I was younger, and there may have been a mistake in the counting.",
+1.0,
+".",
+""
+],
+"name": "iyer/3435a8f3e81c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Nine right out of every ten, for one whole shift. I did it once. I was younger, and there may have been a mistake in the counting.",
+"say": "Nine right out of every ten, for one whole shift. I did it once. I was younger, and there may have been a mistake in the counting.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Don't hurry. People who hurry get eight. Eight's a perfectly good number. For other people.",
+1.0,
+".",
+""
+],
+"name": "iyer/e6a96a3da0e1.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Don't hurry. People who hurry get eight. Eight's a perfectly good number. For other people.",
+"say": "Don't hurry. People who hurry get eight. Eight's a perfectly good number. For other people.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"One more question. It's free, and it makes them feel rich. There. Now you know everything I know.",
+1.0,
+".",
+""
+],
+"name": "iyer/1c7228ccc3cb.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "One more question. It's free, and it makes them feel rich. There. Now you know everything I know.",
+"say": "One more question. It's free, and it makes them feel rich. There. Now you know everything I know.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"I'm eleventh. I've been eleventh for nine years. It's a very stable condition.",
+1.0,
+".",
+""
+],
+"name": "iyer/286b7734a543.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "I'm eleventh. I've been eleventh for nine years. It's a very stable condition.",
+"say": "I'm eleventh. I've been eleventh for nine years. It's a very stable condition.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Don't operate for the clipboard. Everybody does. He can smell it.",
+1.0,
+".",
+""
+],
+"name": "iyer/69fd7ff746c9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Don't operate for the clipboard. Everybody does. He can smell it.",
+"say": "Don't operate for the clipboard. Everybody does. He can smell it.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"You wrote to her? Nobody writes to her! They write about her. What on earth did you say?",
+1.0,
+".",
+""
+],
+"name": "iyer/151d0662cfb4.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "You wrote to her? Nobody writes to her! They write about her. What on earth did you say?",
+"say": "You wrote to her? Nobody writes to her! They write about her. What on earth did you say?",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Twelfth. That's right behind me. I've never had anybody behind me before that I'd turn round for.",
+1.0,
+".",
+""
+],
+"name": "iyer/473448586dbe.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Twelfth. That's right behind me. I've never had anybody behind me before that I'd turn round for.",
+"say": "Twelfth. That's right behind me. I've never had anybody behind me before that I'd turn round for.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"That's the only list worth being on, Doctor. The people who ring you afterwards.",
+1.0,
+".",
+""
+],
+"name": "iyer/697ca97b7db9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "That's the only list worth being on, Doctor. The people who ring you afterwards.",
+"say": "That's the only list worth being on, Doctor. The people who ring you afterwards.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"He's got a petrol pump now. He sends me a calendar. Eleventh's a very good number, Doctor. So's twelfth.",
+1.0,
+".",
+""
+],
+"name": "iyer/fd9d03227081.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "He's got a petrol pump now. He sends me a calendar. Eleventh's a very good number, Doctor. So's twelfth.",
+"say": "He's got a petrol pump now. He sends me a calendar. Eleventh's a very good number, Doctor. So's twelfth.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"One ahead of me! Good. I was getting very tired of the view.",
+1.0,
+".",
+""
+],
+"name": "iyer/3872171bbe04.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "One ahead of me! Good. I was getting very tired of the view.",
+"say": "One ahead of me! Good. I was getting very tired of the view.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"Enjoy it until Thursday. On Thursday there's a hernia who hasn't heard about it.",
+1.0,
+".",
+""
+],
+"name": "iyer/c14d36f4a19e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "Enjoy it until Thursday. On Thursday there's a hernia who hasn't heard about it.",
+"say": "Enjoy it until Thursday. On Thursday there's a hernia who hasn't heard about it.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"iyer",
+"NINE years? I've been stuck to the back of Dr. Bhatt for NINE YEARS?",
+1.0,
+".",
+""
+],
+"name": "iyer/c103e2334633.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "iyer",
+"text": "NINE years? I've been stuck to the back of Dr. Bhatt for NINE YEARS?",
+"say": "NINE years? I've been stuck to the back of Dr. Bhatt for NINE YEARS?",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"I put people under for a living. You're not going to win this. Give. Chair, window, twenty minutes.",
+1.0,
+".",
+""
+],
+"name": "khan/e131c32f90ea.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "I put people under for a living. You're not going to win this. Give. Chair, window, twenty minutes.",
+"say": "I put people under for a living. You're not going to win this. Give. Chair, window, twenty minutes.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"Three calls. One was a wrong number. One was Dr. Sethi. I told both of them that they'd be fine.",
+1.0,
+".",
+""
+],
+"name": "khan/9feba6f0be9c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "Three calls. One was a wrong number. One was Dr. Sethi. I told both of them that they'd be fine.",
+"say": "Three calls. One was a wrong number. One was Dr. Sethi. I told both of them that they'd be fine.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"Count backwards from ten, I said. You got to nine. My best ever got to seven.",
+1.0,
+".",
+""
+],
+"name": "khan/3b420c623f4c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "Count backwards from ten, I said. You got to nine. My best ever got to seven.",
+"say": "Count backwards from ten, I said. You got to nine. My best ever got to seven.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"Here's a dare. Ring home tonight and tell them how it's really going. The good part too. Especially that. Nobody ever dares.",
+1.0,
+".",
+""
+],
+"name": "khan/b56060e55757.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "Here's a dare. Ring home tonight and tell them how it's really going. The good part too. Especially that. Nobody ever dares.",
+"say": "Here's a dare. Ring home tonight and tell them how it's really going. The good part too. Especially that. Nobody ever dares.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"The gentleman on the trolley's a witness. He's had a pre-med, but he's a witness.",
+1.0,
+".",
+""
+],
+"name": "khan/00fe4dc1d4bd.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "The gentleman on the trolley's a witness. He's had a pre-med, but he's a witness.",
+"say": "The gentleman on the trolley's a witness. He's had a pre-med, but he's a witness.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"Four rings, and he picked up. He said, 'What's wrong?' I said, 'Nothing.' He didn't know what to do with that.",
+1.0,
+".",
+""
+],
+"name": "khan/77bc68d2d2cf.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "Four rings, and he picked up. He said, 'What's wrong?' I said, 'Nothing.' He didn't know what to do with that.",
+"say": "Four rings, and he picked up. He said, 'What's wrong?' I said, 'Nothing.' He didn't know what to do with that.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"I can put him to sleep. I can probably wake him up. The bit in the middle's yours. So's the number.",
+1.0,
+".",
+""
+],
+"name": "khan/f8889123ff87.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "I can put him to sleep. I can probably wake him up. The bit in the middle's yours. So's the number.",
+"say": "I can put him to sleep. I can probably wake him up. The bit in the middle's yours. So's the number.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"He asked me your name before he went under. He wanted to know who had said yes.",
+1.0,
+".",
+""
+],
+"name": "khan/36c0fde1d9ae.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "He asked me your name before he went under. He wanted to know who had said yes.",
+"say": "He asked me your name before he went under. He wanted to know who had said yes.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"khan",
+"You drove all night to hold a retractor. Nobody puts that on a list. I think that they should.",
+1.0,
+".",
+""
+],
+"name": "khan/87f980f4405a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "khan",
+"text": "You drove all night to hold a retractor. Nobody puts that on a list. I think that they should.",
+"say": "You drove all night to hold a retractor. Nobody puts that on a list. I think that they should.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"I'd like it minuted that casualty has six new benches. And that I have sat on every one of them. For research.",
+1.0,
+".",
+"calm"
+],
+"name": "malhotra/6a626d7ff6e9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "I'd like it minuted that casualty has six new benches. And that I have sat on every one of them. For research.",
+"say": "I'd like it minuted that casualty has six new benches. And that I have sat on every one of them. For research.",
+"style": "lively",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"Eight patients in one shift! Properly seen, properly sent. It'd be a record. I'd put it in the lobby.",
+1.0,
+".",
+""
+],
+"name": "malhotra/bbc5e8ac30ae.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "Eight patients in one shift! Properly seen, properly sent. It'd be a record. I'd put it in the lobby.",
+"say": "Eight patients in one shift! Properly seen, properly sent. It'd be a record. I'd put it in the lobby.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"'Properly.' Yes. Good word. We should use it more. I'll have it put on something.",
+1.0,
+".",
+""
+],
+"name": "malhotra/2fedb023f04e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "'Properly.' Yes. Good word. We should use it more. I'll have it put on something.",
+"say": "'Properly.' Yes. Good word. We should use it more. I'll have it put on something.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"She told me about her son. All of it. There isn't an axis for that.",
+1.0,
+".",
+""
+],
+"name": "malhotra/e600748c71f7.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "She told me about her son. All of it. There isn't an axis for that.",
+"say": "She told me about her son. All of it. There isn't an axis for that.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"My wife has asked for one for the house. She'd like to know what 'soon' means.",
+1.0,
+".",
+""
+],
+"name": "malhotra/babaa401b1ae.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "My wife has asked for one for the house. She'd like to know what 'soon' means.",
+"say": "My wife has asked for one for the house. She'd like to know what 'soon' means.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"I signed it. I'm fairly sure that I signed it. What did I sign?",
+1.0,
+".",
+""
+],
+"name": "malhotra/e2f8fb515aca.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "I signed it. I'm fairly sure that I signed it. What did I sign?",
+"say": "I signed it. I'm fairly sure that I signed it. What did I sign?",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"There's a flask policy. There's a bench policy. There isn't a policy for both of them together.",
+1.0,
+".",
+""
+],
+"name": "malhotra/76fc756eddd3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "There's a flask policy. There's a bench policy. There isn't a policy for both of them together.",
+"say": "There's a flask policy. There's a bench policy. There isn't a policy for both of them together.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"I'm withdrawing the word 'unauthorised'. I'm keeping 'sitting'. The notice has to say something.",
+1.0,
+".",
+""
+],
+"name": "malhotra/6d67436e9684.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "I'm withdrawing the word 'unauthorised'. I'm keeping 'sitting'. The notice has to say something.",
+"say": "I'm withdrawing the word 'unauthorised'. I'm keeping 'sitting'. The notice has to say something.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"I'm not a sentimental man, Doctor. But I've had one of the sofas taken away, to see how it feels.",
+1.0,
+".",
+""
+],
+"name": "malhotra/5ff8f15a7510.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "I'm not a sentimental man, Doctor. But I've had one of the sofas taken away, to see how it feels.",
+"say": "I'm not a sentimental man, Doctor. But I've had one of the sofas taken away, to see how it feels.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"malhotra",
+"Ten rupees. For that! What do we charge upstairs? No, don't tell me. I set it.",
+1.0,
+".",
+""
+],
+"name": "malhotra/35704dd2a89f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "malhotra",
+"text": "Ten rupees. For that! What do we charge upstairs? No, don't tell me. I set it.",
+"say": "Ten rupees. For that! What do we charge upstairs? No, don't tell me. I set it.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"mum",
+"You've got what everybody wanted for you. Very good. Now tell me. What do you want?",
+1.0,
+".",
+""
+],
+"name": "mum/ece3006721f7.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "mum",
+"text": "You've got what everybody wanted for you. Very good. Now tell me. What do you want?",
+"say": "You've got what everybody wanted for you. Very good. Now tell me. What do you want?",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"mum",
+"The best! Achha. I'll tell the milkman. But sleep also, okay? The best ones sleep.",
+1.0,
+".",
+""
+],
+"name": "mum/9d4b1dcd41af.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "mum",
+"text": "The best! Achha. I'll tell the milkman. But sleep also, okay? The best ones sleep.",
+"say": "The best! Achha. I'll tell the milkman. But sleep also, okay? The best ones sleep.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"mum",
+"Start with the small envelopes. The big ones hide behind them. And tell nobody until you've counted.",
+1.0,
+".",
+""
+],
+"name": "mum/98a50a24ab0f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "mum",
+"text": "Start with the small envelopes. The big ones hide behind them. And tell nobody until you've counted.",
+"say": "Start with the small envelopes. The big ones hide behind them. And tell nobody until you've counted.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"mum",
+"I'm not saying anything. I'm not. I'm only going to sit down for a minute. With the phone.",
+1.0,
+".",
+""
+],
+"name": "mum/6fd04e42f334.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "mum",
+"text": "I'm not saying anything. I'm not. I'm only going to sit down for a minute. With the phone.",
+"say": "I'm not saying anything. I'm not. I'm only going to sit down for a minute. With the phone.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"mum",
+"Don't tell him that I cried. It's the onions. I haven't cut them yet, but it's the onions.",
+1.0,
+".",
+""
+],
+"name": "mum/6b18338c34f5.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "mum",
+"text": "Don't tell him that I cried. It's the onions. I haven't cut them yet, but it's the onions.",
+"say": "Don't tell him that I cried. It's the onions. I haven't cut them yet, but it's the onions.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"mum",
+"Eat. No, sit, and then eat. A hundred and sixty people, and you didn't ask one of them to hurry. I was watching.",
+1.0,
+".",
+""
+],
+"name": "mum/dc45c0ea4c93.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "mum",
+"text": "Eat. No, sit, and then eat. A hundred and sixty people, and you didn't ask one of them to hurry. I was watching.",
+"say": "Eat. No, sit, and then eat. A hundred and sixty people, and you didn't ask one of them to hurry. I was watching.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"mum",
+"I'm number one! I've waited years for this appointment. Look at my knee, and don't tell me to lose weight.",
+1.0,
+".",
+""
+],
+"name": "mum/2f7819db6944.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "mum",
+"text": "I'm number one! I've waited years for this appointment. Look at my knee, and don't tell me to lose weight.",
+"say": "I'm number one! I've waited years for this appointment. Look at my knee, and don't tell me to lose weight.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pf_mid_sharp",
+"He told me, tomorrow. I said, today. Then I took the key.",
+1.0,
+".",
+""
+],
+"name": "pf_mid_sharp/dc3850c856b5.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pf_mid_sharp",
+"text": "He told me, tomorrow. I said, today. Then I took the key.",
+"say": "He told me, tomorrow. I said, today. Then I took the key.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pf_old_firm",
+"Eleven years I've been first. Do you know what's up there? A parking space. Show me your hands.",
+1.0,
+".",
+""
+],
+"name": "pf_old_firm/ddae593cda34.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pf_old_firm",
+"text": "Eleven years I've been first. Do you know what's up there? A parking space. Show me your hands.",
+"say": "Eleven years I've been first. Do you know what's up there? A parking space. Show me your hands.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pf_old_firm",
+"I can't put you on the list. I'm only on it. But if it's ever me on that table, Doctor, I'll ask for you.",
+1.0,
+".",
+""
+],
+"name": "pf_old_firm/06c89f8ab7df.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pf_old_firm",
+"text": "I can't put you on the list. I'm only on it. But if it's ever me on that table, Doctor, I'll ask for you.",
+"say": "I can't put you on the list. I'm only on it. But if it's ever me on that table, Doctor, I'll ask for you.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pf_old_firm",
+"That's how it was done for me. Somebody stepped back. Don't forget to step back, Doctor. That's all there is at the top.",
+1.0,
+".",
+""
+],
+"name": "pf_old_firm/e1ed59b3e89b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pf_old_firm",
+"text": "That's how it was done for me. Somebody stepped back. Don't forget to step back, Doctor. That's all there is at the top.",
+"say": "That's how it was done for me. Somebody stepped back. Don't forget to step back, Doctor. That's all there is at the top.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pf_old_soft",
+"He's told me, Doctor. Last night, all of it. I said, so you're the one who fixed page four.",
+1.0,
+".",
+""
+],
+"name": "pf_old_soft/5af6f7144de8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pf_old_soft",
+"text": "He's told me, Doctor. Last night, all of it. I said, so you're the one who fixed page four.",
+"say": "He's told me, Doctor. Last night, all of it. I said, so you're the one who fixed page four.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_sharp",
+"I only say what's on the internet, Doctor. The good pages.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_sharp/82bb220745ca.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_sharp",
+"text": "I only say what's on the internet, Doctor. The good pages.",
+"say": "I only say what's on the internet, Doctor. The good pages.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_sharp",
+"I told my mother that I passed. She tells everybody. I only come here so that it's a little bit true.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_sharp/c5537459432e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_sharp",
+"text": "I told my mother that I passed. She tells everybody. I only come here so that it's a little bit true.",
+"say": "I told my mother that I passed. She tells everybody. I only come here so that it's a little bit true.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_sharp",
+"It's the first time that anything on my chest has been true.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_sharp/6c45d992ce77.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_sharp",
+"text": "It's the first time that anything on my chest has been true.",
+"say": "It's the first time that anything on my chest has been true.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_sharp",
+"A lady asked me about her sugar tablets. I said, 'Madam, I'm furniture. Ask a nurse.' I was so proud.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_sharp/e835431d3a07.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_sharp",
+"text": "A lady asked me about her sugar tablets. I said, 'Madam, I'm furniture. Ask a nurse.' I was so proud.",
+"say": "A lady asked me about her sugar tablets. I said, 'Madam, I'm furniture. Ask a nurse.' I was so proud.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_sharp",
+"Nobody's threatening anybody, Doctor. I'm only saying that it's a dangerous city. Have a laddoo.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_sharp/9e55046cc4eb.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_sharp",
+"text": "Nobody's threatening anybody, Doctor. I'm only saying that it's a dangerous city. Have a laddoo.",
+"say": "Nobody's threatening anybody, Doctor. I'm only saying that it's a dangerous city. Have a laddoo.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"I broke four signals, Doctor. I only want to know if it was worth the fine.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/7eadff195d31.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "I broke four signals, Doctor. I only want to know if it was worth the fine.",
+"say": "I broke four signals, Doctor. I only want to know if it was worth the fine.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"You didn't tell me anything, Doctor. Thank you very much for not telling me.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/8ceb42dee1e8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "You didn't tell me anything, Doctor. Thank you very much for not telling me.",
+"say": "You didn't tell me anything, Doctor. Thank you very much for not telling me.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"It's the vada pav, Doctor. I had one at eleven. It keeps coming back, like a relative.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/404224ad6642.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "It's the vada pav, Doctor. I had one at eleven. It keeps coming back, like a relative.",
+"say": "It's the vada pav, Doctor. I had one at eleven. It keeps coming back, like a relative.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"Tomorrow, pakka! My meter never lies, Doctor. Except after ten at night.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/441f5dd945f2.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "Tomorrow, pakka! My meter never lies, Doctor. Except after ten at night.",
+"say": "Tomorrow, pakka! My meter never lies, Doctor. Except after ten at night.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"You kept one driver going, Doctor. Here's the rest of us. Where's this oxygen, and how heavy is it?",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/d974980e8a0e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "You kept one driver going, Doctor. Here's the rest of us. Where's this oxygen, and how heavy is it?",
+"say": "You kept one driver going, Doctor. Here's the rest of us. Where's this oxygen, and how heavy is it?",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"You wrote the time on my hand, Doctor. Next time, write it on my wife.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/a8adaecb4267.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "You wrote the time on my hand, Doctor. Next time, write it on my wife.",
+"say": "You wrote the time on my hand, Doctor. Next time, write it on my wife.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"The painter charges by the letter, Doctor. So tell me quickly if the spelling is right.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/9063dbfd6b92.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "The painter charges by the letter, Doctor. So tell me quickly if the spelling is right.",
+"say": "The painter charges by the letter, Doctor. So tell me quickly if the spelling is right.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"pm_mid_warm",
+"Nobody who has pushed on a chest pays in this auto. That's the rule. I made it. I'm the union.",
+1.0,
+".",
+""
+],
+"name": "pm_mid_warm/1266dba4bd6b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "pm_mid_warm",
+"text": "Nobody who has pushed on a chest pays in this auto. That's the rule. I made it. I'm the union.",
+"say": "Nobody who has pushed on a chest pays in this auto. That's the rule. I made it. I'm the union.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Everybody keeps the other list, Doctor. Nobody keeps this one. So I do.",
+1.0,
+".",
+""
+],
+"name": "priya/d54d3f7d690f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Everybody keeps the other list, Doctor. Nobody keeps this one. So I do.",
+"say": "Everybody keeps the other list, Doctor. Nobody keeps this one. So I do.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"He rang last week. The man, not the parrot. Well. Both of them.",
+1.0,
+".",
+""
+],
+"name": "priya/1ad8ce81b90a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "He rang last week. The man, not the parrot. Well. Both of them.",
+"say": "He rang last week. The man, not the parrot. Well. Both of them.",
+"style": "mock",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"I've got a copy. I'm a nurse. I've got a copy of everything.",
+1.0,
+".",
+""
+],
+"name": "priya/a243ee292f6b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "I've got a copy. I'm a nurse. I've got a copy of everything.",
+"say": "I've got a copy. I'm a nurse. I've got a copy of everything.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"One day. No spills, no trays, no lying down on my floor. If you manage it, you get a one. In glitter.",
+1.0,
+".",
+""
+],
+"name": "priya/9fcdd35f476f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "One day. No spills, no trays, no lying down on my floor. If you manage it, you get a one. In glitter.",
+"say": "One day. No spills, no trays, no lying down on my floor. If you manage it, you get a one. In glitter.",
+"style": "mock",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"It's on! Walk slowly near the kidney dishes. They can smell confidence.",
+1.0,
+".",
+""
+],
+"name": "priya/28fb823d283f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "It's on! Walk slowly near the kidney dishes. They can smell confidence.",
+"say": "It's on! Walk slowly near the kidney dishes. They can smell confidence.",
+"style": "lively",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Twenty tomorrow. I'll take the glitter for that one, thanks.",
+1.0,
+".",
+""
+],
+"name": "priya/9859f705c05a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Twenty tomorrow. I'll take the glitter for that one, thanks.",
+"say": "Twenty tomorrow. I'll take the glitter for that one, thanks.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"You asked before you told. Grace saw. She didn't say anything, which is her version of a medal.",
+1.0,
+".",
+""
+],
+"name": "priya/228e52511569.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "You asked before you told. Grace saw. She didn't say anything, which is her version of a medal.",
+"say": "You asked before you told. Grace saw. She didn't say anything, which is her version of a medal.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"He was parked under the heart attack poster. He was leaning on it. I'm having that poster moved to his auto.",
+1.0,
+".",
+""
+],
+"name": "priya/45f94b6945a5.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "He was parked under the heart attack poster. He was leaning on it. I'm having that poster moved to his auto.",
+"say": "He was parked under the heart attack poster. He was leaning on it. I'm having that poster moved to his auto.",
+"style": "dry",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Eleven people sat down. Nine had gas. Two didn't. I'd call that a very good chair.",
+1.0,
+".",
+""
+],
+"name": "priya/82d88764a0dc.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Eleven people sat down. Nine had gas. Two didn't. I'd call that a very good chair.",
+"say": "Eleven people sat down. Nine had gas. Two didn't. I'd call that a very good chair.",
+"style": "lively",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"'We'll keep an eye' means 'we don't know yet'. 'We'll see' means 'no'. I only wrote what's true.",
+1.0,
+".",
+""
+],
+"name": "priya/f39ec06ee9f9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "'We'll keep an eye' means 'we don't know yet'. 'We'll see' means 'no'. I only wrote what's true.",
+"say": "'We'll keep an eye' means 'we don't know yet'. 'We'll see' means 'no'. I only wrote what's true.",
+"style": "mock",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"I'm printing that one in bold. It'll save marriages.",
+1.0,
+".",
+""
+],
+"name": "priya/70bd3512351c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "I'm printing that one in bold. It'll save marriages.",
+"say": "I'm printing that one in bold. It'll save marriages.",
+"style": "lively",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"I thought they'd throw me out. They asked who wrote the roster. Then everybody looked at the roster. Nobody looked at me.",
+1.0,
+".",
+""
+],
+"name": "priya/881bc2aa83a8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "I thought they'd throw me out. They asked who wrote the roster. Then everybody looked at the roster. Nobody looked at me.",
+"say": "I thought they'd throw me out. They asked who wrote the roster. Then everybody looked at the roster. Nobody looked at me.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"It's been in there since the morning. I was saving it for after they sacked me.",
+1.0,
+".",
+""
+],
+"name": "priya/afafaf31d48a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "It's been in there since the morning. I was saving it for after they sacked me.",
+"say": "It's been in there since the morning. I was saving it for after they sacked me.",
+"style": "mock",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Anybody! It really says 'anybody'. I'm going to say no to something, just to see it work.",
+1.0,
+".",
+""
+],
+"name": "priya/6adbe30100bd.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Anybody! It really says 'anybody'. I'm going to say no to something, just to see it work.",
+"say": "Anybody! It really says 'anybody'. I'm going to say no to something, just to see it work.",
+"style": "lively",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"She signed because somebody above her said, sign. I keep thinking, who does that sound like?",
+1.0,
+".",
+""
+],
+"name": "priya/f16aa323adf5.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "She signed because somebody above her said, sign. I keep thinking, who does that sound like?",
+"say": "She signed because somebody above her said, sign. I keep thinking, who does that sound like?",
+"style": "tired",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"You got a warning letter. I got a warning letter. Sneha got her job back. Best day I've had all month.",
+1.0,
+".",
+""
+],
+"name": "priya/618238e0cbcd.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "You got a warning letter. I got a warning letter. Sneha got her job back. Best day I've had all month.",
+"say": "You got a warning letter. I got a warning letter. Sneha got her job back. Best day I've had all month.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Nothing isn't an answer, Doctor. I've tried it too. It doesn't stay quiet.",
+1.0,
+".",
+""
+],
+"name": "priya/8b9fd5306efd.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Nothing isn't an answer, Doctor. I've tried it too. It doesn't stay quiet.",
+"say": "Nothing isn't an answer, Doctor. I've tried it too. It doesn't stay quiet.",
+"style": "tired",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Nobody ordered that column. It's been filled in every single night since Monday. In pencil, but still.",
+1.0,
+".",
+""
+],
+"name": "priya/ca51f69ab3fa.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Nobody ordered that column. It's been filled in every single night since Monday. In pencil, but still.",
+"say": "Nobody ordered that column. It's been filled in every single night since Monday. In pencil, but still.",
+"style": "plain",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"She's nineteen, and she has slept. I'd forgotten that they came like that.",
+1.0,
+".",
+""
+],
+"name": "priya/5a3f5fdf8531.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "She's nineteen, and she has slept. I'd forgotten that they came like that.",
+"say": "She's nineteen, and she has slept. I'd forgotten that they came like that.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"I don't know anything about it. I'm only the one with the pencil.",
+1.0,
+".",
+""
+],
+"name": "priya/d21b6d1ea13e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "I don't know anything about it. I'm only the one with the pencil.",
+"say": "I don't know anything about it. I'm only the one with the pencil.",
+"style": "mock",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"I told them that you once argued with a photocopier and won. Please don't make a liar of me.",
+1.0,
+".",
+""
+],
+"name": "priya/e4fff4df50c6.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "I told them that you once argued with a photocopier and won. Please don't make a liar of me.",
+"say": "I told them that you once argued with a photocopier and won. Please don't make a liar of me.",
+"style": "mock",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Fifty-two. Do you know what this graph looks like? It looks like my face on night five.",
+1.0,
+".",
+""
+],
+"name": "priya/3faec3e9643c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Fifty-two. Do you know what this graph looks like? It looks like my face on night five.",
+"say": "Fifty-two. Do you know what this graph looks like? It looks like my face on night five.",
+"style": "tired",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Somebody's mother asked me what it was. I told her. She asked me where you sign.",
+1.0,
+".",
+""
+],
+"name": "priya/f7f6da65d16f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Somebody's mother asked me what it was. I told her. She asked me where you sign.",
+"say": "Somebody's mother asked me what it was. I told her. She asked me where you sign.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"It doesn't rattle, Doctor. It's too full to rattle! One of them's got a note on it. It says, 'Sorry. Since 2019.'",
+1.0,
+".",
+""
+],
+"name": "priya/6869a03c6c6f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "It doesn't rattle, Doctor. It's too full to rattle! One of them's got a note on it. It says, 'Sorry. Since 2019.'",
+"say": "It doesn't rattle, Doctor. It's too full to rattle! One of them's got a note on it. It says, 'Sorry. Since 2019.'",
+"style": "lively",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"The scanner said thank you. It didn't really. It said 'warming up'. But I nearly cried.",
+1.0,
+".",
+""
+],
+"name": "priya/c8161504248e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "The scanner said thank you. It didn't really. It said 'warming up'. But I nearly cried.",
+"say": "The scanner said thank you. It didn't really. It said 'warming up'. But I nearly cried.",
+"style": "mock",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"Everybody's being very nice to everybody. It's like the morning after a party that nobody wants to talk about.",
+1.0,
+".",
+""
+],
+"name": "priya/f5d6be1eaa73.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "Everybody's being very nice to everybody. It's like the morning after a party that nobody wants to talk about.",
+"say": "Everybody's being very nice to everybody. It's like the morning after a party that nobody wants to talk about.",
+"style": "dry",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"priya",
+"They don't know, Doctor. They really don't. Sit down. No? Then stand. I'll stand as well.",
+1.0,
+".",
+""
+],
+"name": "priya/dc66fbdcc0c3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "priya",
+"text": "They don't know, Doctor. They really don't. Sit down. No? Then stand. I'll stand as well.",
+"say": "They don't know, Doctor. They really don't. Sit down. No? Then stand. I'll stand as well.",
+"style": "soft",
+"mood": "",
+"piece": false,
+"model": "full"
+}
+},
+{
+"spec": [
+"",
+"rafiq",
+"Thirty-four years on this spot. I've worn out nine kettles. Now I'm told I'm in the way of a tree.",
+1.0,
+".",
+""
+],
+"name": "rafiq/b040d9c6180d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rafiq",
+"text": "Thirty-four years on this spot. I've worn out nine kettles. Now I'm told I'm in the way of a tree.",
+"say": "Thirty-four years on this spot. I've worn out nine kettles. Now I'm told I'm in the way of a tree.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rafiq",
+"Don't lie down in front of anything, Doctor. They need you inside. Have your tea. It's the last one, so I've made it properly.",
+1.0,
+".",
+""
+],
+"name": "rafiq/4b3dc033a596.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rafiq",
+"text": "Don't lie down in front of anything, Doctor. They need you inside. Have your tea. It's the last one, so I've made it properly.",
+"say": "Don't lie down in front of anything, Doctor. They need you inside. Have your tea. It's the last one, so I've made it properly.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rafiq",
+"The truck driver's in the queue too. He takes three sugars. He says he'll come back when he's less thirsty.",
+1.0,
+".",
+""
+],
+"name": "rafiq/de797aa420c0.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rafiq",
+"text": "The truck driver's in the queue too. He takes three sugars. He says he'll come back when he's less thirsty.",
+"say": "The truck driver's in the queue too. He takes three sugars. He says he'll come back when he's less thirsty.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rafiq",
+"I've got a signboard, Doctor! Come and see how they've spelled me.",
+1.0,
+".",
+""
+],
+"name": "rafiq/fe61ce856beb.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rafiq",
+"text": "I've got a signboard, Doctor! Come and see how they've spelled me.",
+"say": "I've got a signboard, Doctor! Come and see how they've spelled me.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rafiq",
+"Sister's got next year, and Doctor Iyer the one after. I'm booked until I'm ninety-one.",
+1.0,
+".",
+""
+],
+"name": "rafiq/1b5b8b5ee1cc.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rafiq",
+"text": "Sister's got next year, and Doctor Iyer the one after. I'm booked until I'm ninety-one.",
+"say": "Sister's got next year, and Doctor Iyer the one after. I'm booked until I'm ninety-one.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"There's a person outside who says they're not on the list. I like people who aren't on lists. Send them in.",
+1.0,
+".",
+"calm"
+],
+"name": "rajan/02a6c80b9098.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "There's a person outside who says they're not on the list. I like people who aren't on lists. Send them in.",
+"say": "There's a person outside who says they're not on the list. I like people who aren't on lists. Send them in.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Before you hear the vote. The guard says somebody has been standing in the corridor for an hour. Let them in.",
+1.0,
+".",
+"calm"
+],
+"name": "rajan/9dbe99a23dc8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Before you hear the vote. The guard says somebody has been standing in the corridor for an hour. Let them in.",
+"say": "Before you hear the vote. The guard says somebody has been standing in the corridor for an hour. Let them in.",
+"style": "plain",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"I asked your colleagues for a word about you. I got one. The word was 'competent'.",
+1.0,
+".",
+"calm"
+],
+"name": "rajan/5c66da1af97e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "I asked your colleagues for a word about you. I got one. The word was 'competent'.",
+"say": "I asked your colleagues for a word about you. I got one. The word was 'competent'.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"There's usually somebody at the door on a day like this. I've looked twice. It's only the guard.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/5dd65a1458a4.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "There's usually somebody at the door on a day like this. I've looked twice. It's only the guard.",
+"say": "There's usually somebody at the door on a day like this. I've looked twice. It's only the guard.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"The nurse you work with most gave us one sentence. 'I do my job.' I've heard shorter, but only from the accused.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/907296baedd2.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "The nurse you work with most gave us one sentence. 'I do my job.' I've heard shorter, but only from the accused.",
+"say": "The nurse you work with most gave us one sentence. 'I do my job.' I've heard shorter, but only from the accused.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Mr. D'Souza from theatre was asked about you. He asked if he was under oath.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/c6bc0762c020.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Mr. D'Souza from theatre was asked about you. He asked if he was under oath.",
+"say": "Mr. D'Souza from theatre was asked about you. He asked if he was under oath.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Dr. Khan answered our questions about you by email. Each answer was a number.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/33742884f043.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Dr. Khan answered our questions about you by email. Each answer was a number.",
+"say": "Dr. Khan answered our questions about you by email. Each answer was a number.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Sister Mathew hasn't said a word about you. Twenty years a judge, and that's the loudest witness I've ever had.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/726ba6e1a77c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Sister Mathew hasn't said a word about you. Twenty years a judge, and that's the loudest witness I've ever had.",
+"say": "Sister Mathew hasn't said a word about you. Twenty years a judge, and that's the loudest witness I've ever had.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Dr. Sethi's letter about you is very polite. I've read enough polite letters to be worried.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/535f2c410ed9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Dr. Sethi's letter about you is very polite. I've read enough polite letters to be worried.",
+"say": "Dr. Sethi's letter about you is very polite. I've read enough polite letters to be worried.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Your own intern was asked about you. She looked at the door first. Think about that, Doctor.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/e44517192b46.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Your own intern was asked about you. She looked at the door first. Think about that, Doctor.",
+"say": "Your own intern was asked about you. She looked at the door first. Think about that, Doctor.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Dr. Iyer trained you. She was asked about you, and she talked about the weather. It was nice weather.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/25a7671da3e2.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Dr. Iyer trained you. She was asked about you, and she talked about the weather. It was nice weather.",
+"say": "Dr. Iyer trained you. She was asked about you, and she talked about the weather. It was nice weather.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Your mother has written to the board. Two pages. One of them is about your weight.",
+1.0,
+".",
+"calm"
+],
+"name": "rajan/c5261656459d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Your mother has written to the board. Two pages. One of them is about your weight.",
+"say": "Your mother has written to the board. Two pages. One of them is about your weight.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"There are new names on the wall downstairs. I read them out loud on the way up. The stairs were very quiet.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/501473772536.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "There are new names on the wall downstairs. I read them out loud on the way up. The stairs were very quiet.",
+"say": "There are new names on the wall downstairs. I read them out loud on the way up. The stairs were very quiet.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"There's a page in your file that you filled in yourself. Every mistake, with its date. In twenty years as a judge I saw that twice.",
+1.0,
+".",
+"calm"
+],
+"name": "rajan/189295173b9c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "There's a page in your file that you filled in yourself. Every mistake, with its date. In twenty years as a judge I saw that twice.",
+"say": "There's a page in your file that you filled in yourself. Every mistake, with its date. In twenty years as a judge I saw that twice.",
+"style": "plain",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"They say you go quiet. Witnesses who go quiet are either lying or tired. Take a week off, Doctor.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/378f47d9930e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "They say you go quiet. Witnesses who go quiet are either lying or tired. Take a week off, Doctor.",
+"say": "They say you go quiet. Witnesses who go quiet are either lying or tired. Take a week off, Doctor.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"I'm told you shout at this hospital a great deal. At the hospital, not at the patients. Keep it that way round.",
+1.0,
+".",
+"calm"
+],
+"name": "rajan/d11f7a9fa173.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "I'm told you shout at this hospital a great deal. At the hospital, not at the patients. Keep it that way round.",
+"say": "I'm told you shout at this hospital a great deal. At the hospital, not at the patients. Keep it that way round.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"A nurse told me you cried when a stranger woke up. She thought it was a complaint. I've filed it under references.",
+1.0,
+".",
+"happy"
+],
+"name": "rajan/4bb2d1daab59.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "A nurse told me you cried when a stranger woke up. She thought it was a complaint. I've filed it under references.",
+"say": "A nurse told me you cried when a stranger woke up. She thought it was a complaint. I've filed it under references.",
+"style": "dry",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"I asked for one number about you. They gave me the people who died for four minutes and then went home. It's a good number.",
+1.0,
+".",
+"happy"
+],
+"name": "rajan/b9b882e5b3ce.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "I asked for one number about you. They gave me the people who died for four minutes and then went home. It's a good number.",
+"say": "I asked for one number about you. They gave me the people who died for four minutes and then went home. It's a good number.",
+"style": "plain",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"The wall downstairs hasn't had a new name in a while. I asked who was to blame. They gave me yours.",
+1.0,
+".",
+"happy"
+],
+"name": "rajan/a1ff1c475e43.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "The wall downstairs hasn't had a new name in a while. I asked who was to blame. They gave me yours.",
+"say": "The wall downstairs hasn't had a new name in a while. I asked who was to blame. They gave me yours.",
+"style": "dry",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"There's an incident form in here with a nurse's five nights on it, in capitals. Your capitals. That's a better answer than any you'll give me today.",
+1.0,
+".",
+"happy"
+],
+"name": "rajan/260503492e94.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "There's an incident form in here with a nurse's five nights on it, in capitals. Your capitals. That's a better answer than any you'll give me today.",
+"say": "There's an incident form in here with a nurse's five nights on it, in capitals. Your capitals. That's a better answer than any you'll give me today.",
+"style": "plain",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Ward 4's count is short by one ampoule. A whole one. Nobody wrote it down. I only mention it because you've stopped breathing.",
+1.0,
+".",
+"worried"
+],
+"name": "rajan/9b209822535a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Ward 4's count is short by one ampoule. A whole one. Nobody wrote it down. I only mention it because you've stopped breathing.",
+"say": "Ward 4's count is short by one ampoule. A whole one. Nobody wrote it down. I only mention it because you've stopped breathing.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"I'm telling you before you find out, Doctor. He's a very boring cousin. I've never liked him as much as he thinks.",
+1.0,
+".",
+""
+],
+"name": "rajan/24baf682e4d6.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "I'm telling you before you find out, Doctor. He's a very boring cousin. I've never liked him as much as he thinks.",
+"say": "I'm telling you before you find out, Doctor. He's a very boring cousin. I've never liked him as much as he thinks.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"Carried. My cousin won't be coming for Diwali. That's two good things out of one vote.",
+1.0,
+".",
+""
+],
+"name": "rajan/fb1cc76287ed.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "Carried. My cousin won't be coming for Diwali. That's two good things out of one vote.",
+"say": "Carried. My cousin won't be coming for Diwali. That's two good things out of one vote.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rajan",
+"None of us could, Doctor. I've got a degree in it. Carried. And she's getting an apology, in writing, for line seven.",
+1.0,
+".",
+""
+],
+"name": "rajan/eeeb2335f57b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rajan",
+"text": "None of us could, Doctor. I've got a degree in it. Carried. And she's getting an apology, in writing, for line seven.",
+"say": "None of us could, Doctor. I've got a degree in it. Carried. And she's getting an apology, in writing, for line seven.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Who's that at the door? This is a review, not a railway platform. Fine. One minute.",
+1.0,
+".",
+"calm"
+],
+"name": "rao/5663a328973d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Who's that at the door? This is a review, not a railway platform. Fine. One minute.",
+"say": "Who's that at the door? This is a review, not a railway platform. Fine. One minute.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"The door again. It's always the good ones who have visitors. Come in, quickly.",
+1.0,
+".",
+"calm"
+],
+"name": "rao/6bd070548a65.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "The door again. It's always the good ones who have visitors. Come in, quickly.",
+"say": "The door again. It's always the good ones who have visitors. Come in, quickly.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Somebody's breathing behind that door. Come in. I can hear you rehearsing.",
+1.0,
+".",
+"calm"
+],
+"name": "rao/3a902c2a705b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Somebody's breathing behind that door. Come in. I can hear you rehearsing.",
+"say": "Somebody's breathing behind that door. Come in. I can hear you rehearsing.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"I asked if anybody wanted to say a word for you. People were suddenly very busy.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/1cfa6ec3a5c7.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "I asked if anybody wanted to say a word for you. People were suddenly very busy.",
+"say": "I asked if anybody wanted to say a word for you. People were suddenly very busy.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"The door's open, in case anybody wants to come and speak for you. We'll give it a moment. No.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/44dc0a9eb518.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "The door's open, in case anybody wants to come and speak for you. We'll give it a moment. No.",
+"say": "The door's open, in case anybody wants to come and speak for you. We'll give it a moment. No.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"I left that chair empty for anybody who'd speak for you. It's a comfortable chair. Think about why it's empty.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/fd3ec35cd46b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "I left that chair empty for anybody who'd speak for you. It's a comfortable chair. Think about why it's empty.",
+"say": "I left that chair empty for anybody who'd speak for you. It's a comfortable chair. Think about why it's empty.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Nurse Nambiar was asked about you. She said, 'No comment, sir.' With that face. You know the face.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/03d458c425af.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Nurse Nambiar was asked about you. She said, 'No comment, sir.' With that face. You know the face.",
+"say": "Nurse Nambiar was asked about you. She said, 'No comment, sir.' With that face. You know the face.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"I asked Tom D'Souza how you are in theatre. He said the instruments are fine.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/05b0083d5fe0.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "I asked Tom D'Souza how you are in theatre. He said the instruments are fine.",
+"say": "I asked Tom D'Souza how you are in theatre. He said the instruments are fine.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Dr. Khan was asked to come. She sent a note instead. It says she's washing her hands. It doesn't say of what.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/4349dc9ffa12.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Dr. Khan was asked to come. She sent a note instead. It says she's washing her hands. It doesn't say of what.",
+"say": "Dr. Khan was asked to come. She sent a note instead. It says she's washing her hands. It doesn't say of what.",
+"style": "dry",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Sister Grace was invited to speak, and she declined. She has never declined to speak in her life. Fix that first.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/d3ab0713db03.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Sister Grace was invited to speak, and she declined. She has never declined to speak in her life. Fix that first.",
+"say": "Sister Grace was invited to speak, and she declined. She has never declined to speak in her life. Fix that first.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Dr. Sethi had a great deal to say about you. I stopped him at page three.",
+1.0,
+".",
+"tired"
+],
+"name": "rao/7c0d0e4f3a87.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Dr. Sethi had a great deal to say about you. I stopped him at page three.",
+"say": "Dr. Sethi had a great deal to say about you. I stopped him at page three.",
+"style": "dry",
+"mood": "tired",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Your intern was asked what she's learned from you. She said, 'To ask somebody else.' She's young. She's also not wrong.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/5633270b564a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Your intern was asked what she's learned from you. She said, 'To ask somebody else.' She's young. She's also not wrong.",
+"say": "Your intern was asked what she's learned from you. She said, 'To ask somebody else.' She's young. She's also not wrong.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Your mother rang my office. She got the number from the brochure. Ring her, please, before she rings the minister.",
+1.0,
+".",
+"calm"
+],
+"name": "rao/85cfd17fc5ed.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Your mother rang my office. She got the number from the brochure. Ring her, please, before she rings the minister.",
+"say": "Your mother rang my office. She got the number from the brochure. Ring her, please, before she rings the minister.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"There are more names on the wall than last time we sat here. I read them this morning. I'd like to know that you have, too.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/10bc863ea1ae.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "There are more names on the wall than last time we sat here. I read them this morning. I'd like to know that you have, too.",
+"say": "There are more names on the wall than last time we sat here. I read them this morning. I'd like to know that you have, too.",
+"style": "plain",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"I'm told you keep a list of the ones who didn't make it. So do I. Mine's in the third drawer.",
+1.0,
+".",
+"calm"
+],
+"name": "rao/971fdf4ac058.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "I'm told you keep a list of the ones who didn't make it. So do I. Mine's in the third drawer.",
+"say": "I'm told you keep a list of the ones who didn't make it. So do I. Mine's in the third drawer.",
+"style": "soft",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"You go very quiet after a bad night. I was the same at your age. It isn't a compliment.",
+1.0,
+".",
+"worried"
+],
+"name": "rao/5da49bdc1d35.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "You go very quiet after a bad night. I was the same at your age. It isn't a compliment.",
+"say": "You go very quiet after a bad night. I was the same at your age. It isn't a compliment.",
+"style": "soft",
+"mood": "worried",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"You get angry. Good. Get angry at the right door. It's usually mine.",
+1.0,
+".",
+"calm"
+],
+"name": "rao/10b2fa73fcc6.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "You get angry. Good. Get angry at the right door. It's usually mine.",
+"say": "You get angry. Good. Get angry at the right door. It's usually mine.",
+"style": "dry",
+"mood": "calm",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"You breathe out when it goes right. Don't hide it. Half my department has forgotten how.",
+1.0,
+".",
+"happy"
+],
+"name": "rao/c336c1493d95.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "You breathe out when it goes right. Don't hide it. Half my department has forgotten how.",
+"say": "You breathe out when it goes right. Don't hide it. Half my department has forgotten how.",
+"style": "soft",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"Somebody has counted your crash calls. More of them walked out than didn't. Do you know how rare that is? I do. I've counted mine.",
+1.0,
+".",
+"happy"
+],
+"name": "rao/76ac7b76a88c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "Somebody has counted your crash calls. More of them walked out than didn't. Do you know how rare that is? I do. I've counted mine.",
+"say": "Somebody has counted your crash calls. More of them walked out than didn't. Do you know how rare that is? I do. I've counted mine.",
+"style": "plain",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"rao",
+"No new name on the wall since we last sat here. I checked twice. I don't believe in luck. I'm starting to believe in you.",
+1.0,
+".",
+"happy"
+],
+"name": "rao/94d20a40e523.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "rao",
+"text": "No new name on the wall since we last sat here. I checked twice. I don't believe in luck. I'm starting to believe in you.",
+"say": "No new name on the wall since we last sat here. I checked twice. I don't believe in luck. I'm starting to believe in you.",
+"style": "plain",
+"mood": "happy",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sarla",
+"Nineteen nights, Doctor. In a row. I don't give injections, so nobody has counted.",
+1.0,
+".",
+""
+],
+"name": "sarla/c5dfbfb1185b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sarla",
+"text": "Nineteen nights, Doctor. In a row. I don't give injections, so nobody has counted.",
+"say": "Nineteen nights, Doctor. In a row. I don't give injections, so nobody has counted.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sarla",
+"'Everybody else.' I've been called many things in this building. That's the first one with a day off in it.",
+1.0,
+".",
+""
+],
+"name": "sarla/8c2a96dda589.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sarla",
+"text": "'Everybody else.' I've been called many things in this building. That's the first one with a day off in it.",
+"say": "'Everybody else.' I've been called many things in this building. That's the first one with a day off in it.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sarla",
+"You held it upside down the whole time. But you held it. The union noticed.",
+1.0,
+".",
+""
+],
+"name": "sarla/89c832a51fc3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sarla",
+"text": "You held it upside down the whole time. But you held it. The union noticed.",
+"say": "You held it upside down the whole time. But you held it. The union noticed.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"One shift. Casualty. Not one wrong call. You can't do it. I've checked, and I can't do it either. One week of samosas!",
+1.0,
+".",
+""
+],
+"name": "sethi/d418e9a6c2e4.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "One shift. Casualty. Not one wrong call. You can't do it. I've checked, and I can't do it either. One week of samosas!",
+"say": "One shift. Casualty. Not one wrong call. You can't do it. I've checked, and I can't do it either. One week of samosas!",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"Excellent. I'll be over there. Not watching. I'm famous for not watching.",
+1.0,
+".",
+""
+],
+"name": "sethi/861bbe44a1b2.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "Excellent. I'll be over there. Not watching. I'm famous for not watching.",
+"say": "Excellent. I'll be over there. Not watching. I'm famous for not watching.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"That's a much better answer. I hate it. I'm going to say that I said it.",
+1.0,
+".",
+""
+],
+"name": "sethi/d5715624a148.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "That's a much better answer. I hate it. I'm going to say that I said it.",
+"say": "That's a much better answer. I hate it. I'm going to say that I said it.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"'As we always say.' We! Did you hear it? I've been practising that word since Sunday. It's surprisingly short.",
+1.0,
+".",
+""
+],
+"name": "sethi/aad7f1a4d9a7.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "'As we always say.' We! Did you hear it? I've been practising that word since Sunday. It's surprisingly short.",
+"say": "'As we always say.' We! Did you hear it? I've been practising that word since Sunday. It's surprisingly short.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"They clapped longer for you. I timed it. Four seconds. I'll be fine about it by about March.",
+1.0,
+".",
+""
+],
+"name": "sethi/6bca1fabb324.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "They clapped longer for you. I timed it. Four seconds. I'll be fine about it by about March.",
+"say": "They clapped longer for you. I timed it. Four seconds. I'll be fine about it by about March.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"I read it out! I thought it was a finding! They loved it!",
+1.0,
+".",
+""
+],
+"name": "sethi/678859b0b5e0.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "I read it out! I thought it was a finding! They loved it!",
+"say": "I read it out! I thought it was a finding! They loved it!",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"First prize went to a man with a video. Nobody can beat a video. Next year, we'll have a video.",
+1.0,
+".",
+""
+],
+"name": "sethi/aa311b08e418.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "First prize went to a man with a video. Nobody can beat a video. Next year, we'll have a video.",
+"say": "First prize went to a man with a video. Nobody can beat a video. Next year, we'll have a video.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"It's a strong part! It's small, but it's strong! Fine. Three lines.",
+1.0,
+".",
+""
+],
+"name": "sethi/61b0a30c7ac9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "It's a strong part! It's small, but it's strong! Fine. Three lines.",
+"say": "It's a strong part! It's small, but it's strong! Fine. Three lines.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"sethi",
+"It was Dr. Iyer. She put me first. I told everybody it was my idea. Arre yaar. I've been doing it ever since.",
+1.0,
+".",
+""
+],
+"name": "sethi/dbf9537ce625.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "sethi",
+"text": "It was Dr. Iyer. She put me first. I told everybody it was my idea. Arre yaar. I've been doing it ever since.",
+"say": "It was Dr. Iyer. She put me first. I told everybody it was my idea. Arre yaar. I've been doing it ever since.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"The nineteenth. Both of us, awake, in clothes without pockets. I've told Sandeep, if he rings, somebody had better be dead.",
+1.0,
+".",
+""
+],
+"name": "tara/39a9fe25f208.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "The nineteenth. Both of us, awake, in clothes without pockets. I've told Sandeep, if he rings, somebody had better be dead.",
+"say": "The nineteenth. Both of us, awake, in clothes without pockets. I've told Sandeep, if he rings, somebody had better be dead.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"Pen! You've put me in pen. My mother has waited thirty years for somebody to put me in pen.",
+1.0,
+".",
+""
+],
+"name": "tara/fdfd56f21996.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "Pen! You've put me in pen. My mother has waited thirty years for somebody to put me in pen.",
+"say": "Pen! You've put me in pen. My mother has waited thirty years for somebody to put me in pen.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"We'll eat something hot, while it's hot. I've heard about people who do that.",
+1.0,
+".",
+""
+],
+"name": "tara/bb5f6be2e8ff.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "We'll eat something hot, while it's hot. I've heard about people who do that.",
+"say": "We'll eat something hot, while it's hot. I've heard about people who do that.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"I wasn't waiting. I was parked. It's just that it's the half with the chutney.",
+1.0,
+".",
+""
+],
+"name": "tara/6d2429a7c000.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "I wasn't waiting. I was parked. It's just that it's the half with the chutney.",
+"say": "I wasn't waiting. I was parked. It's just that it's the half with the chutney.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"You didn't look at your phone. Eleven minutes. I timed it. I time everything.",
+1.0,
+".",
+""
+],
+"name": "tara/13c7c5485da8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "You didn't look at your phone. Eleven minutes. I timed it. I time everything.",
+"say": "You didn't look at your phone. Eleven minutes. I timed it. I time everything.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"I kept that half every night, you know. Sandeep ate them. He's put on four kilos because of you.",
+1.0,
+".",
+""
+],
+"name": "tara/992828b169f2.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "I kept that half every night, you know. Sandeep ate them. He's put on four kilos because of you.",
+"say": "I kept that half every night, you know. Sandeep ate them. He's put on four kilos because of you.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"Don't say it. I know. You take the back. I'll take the plates.",
+1.0,
+".",
+""
+],
+"name": "tara/74a2da518c6b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "Don't say it. I know. You take the back. I'll take the plates.",
+"say": "Don't say it. I know. You take the back. I'll take the plates.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"Four on the back, and then you squeezed, and you counted out loud! I'd marry you for the counting alone.",
+1.0,
+".",
+""
+],
+"name": "tara/69d9a50426d3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "Four on the back, and then you squeezed, and you counted out loud! I'd marry you for the counting alone.",
+"say": "Four on the back, and then you squeezed, and you counted out loud! I'd marry you for the counting alone.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"If they can cough, let them cough. Look at us. Sitting. It's practically a holiday.",
+1.0,
+".",
+""
+],
+"name": "tara/a970d321c9dd.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "If they can cough, let them cough. Look at us. Sitting. It's practically a holiday.",
+"say": "If they can cough, let them cough. Look at us. Sitting. It's practically a holiday.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"It was only the radio. I stopped at every signal on the way. I thought, somebody up there's counting.",
+1.0,
+".",
+""
+],
+"name": "tara/9d8eba0209c1.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "It was only the radio. I stopped at every signal on the way. I thought, somebody up there's counting.",
+"say": "It was only the radio. I stopped at every signal on the way. I thought, somebody up there's counting.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"Two rings means I'm fine. The radio's dead, not me. I had one hand free. So I rang you.",
+1.0,
+".",
+""
+],
+"name": "tara/8f8e6f798c3b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "Two rings means I'm fine. The radio's dead, not me. I had one hand free. So I rang you.",
+"say": "Two rings means I'm fine. The radio's dead, not me. I had one hand free. So I rang you.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"I carry people out of burning cars. It's a box with a button. It's only a box with a button.",
+1.0,
+".",
+""
+],
+"name": "tara/80cf9c50dc3d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "I carry people out of burning cars. It's a box with a button. It's only a box with a button.",
+"say": "I carry people out of burning cars. It's a box with a button. It's only a box with a button.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"You didn't say one clever thing. Not on any of the landings. That's when I knew.",
+1.0,
+".",
+""
+],
+"name": "tara/2b3aba9fde1b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "You didn't say one clever thing. Not on any of the landings. That's when I knew.",
+"say": "You didn't say one clever thing. Not on any of the landings. That's when I knew.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"I said 'four'! I said it out loud! I had my eyes shut, and you were counting. Don't ever stop doing that.",
+1.0,
+".",
+""
+],
+"name": "tara/eb6d019abdd3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "I said 'four'! I said it out loud! I had my eyes shut, and you were counting. Don't ever stop doing that.",
+"say": "I said 'four'! I said it out loud! I had my eyes shut, and you were counting. Don't ever stop doing that.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"Yours first. No, mine. No. Put them next to each other, and let the postman work it out.",
+1.0,
+".",
+""
+],
+"name": "tara/c55fbb7ff3b1.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "Yours first. No, mine. No. Put them next to each other, and let the postman work it out.",
+"say": "Yours first. No, mine. No. Put them next to each other, and let the postman work it out.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tara",
+"Listen. That's Sandeep, going past in twelve. He's stopped at the signal. I taught him that.",
+1.0,
+".",
+""
+],
+"name": "tara/44653c5c37fe.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tara",
+"text": "Listen. That's Sandeep, going past in twelve. He's stopped at the signal. I taught him that.",
+"say": "Listen. That's Sandeep, going past in twelve. He's stopped at the signal. I taught him that.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"It fell off a trolley. In your direction. Sit down when you talk to them. It's better for them, and you look terrible standing.",
+1.0,
+".",
+""
+],
+"name": "tom/e2bda9b31590.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "It fell off a trolley. In your direction. Sit down when you talk to them. It's better for them, and you look terrible standing.",
+"say": "It fell off a trolley. In your direction. Sit down when you talk to them. It's better for them, and you look terrible standing.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"See? Same doctor. Forty centimetres lower. You'd be amazed what that fixes.",
+1.0,
+".",
+""
+],
+"name": "tom/29a39475cef7.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "See? Same doctor. Forty centimetres lower. You'd be amazed what that fixes.",
+"say": "See? Same doctor. Forty centimetres lower. You'd be amazed what that fixes.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"I steal one stool in twenty years, and you make it public property. Fine. It's a good stool. It'll survive.",
+1.0,
+".",
+""
+],
+"name": "tom/891e6e658dd8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "I steal one stool in twenty years, and you make it public property. Fine. It's a good stool. It'll survive.",
+"say": "I steal one stool in twenty years, and you make it public property. Fine. It's a good stool. It'll survive.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"Eighty cylinders and not one cigarette. I've worked with surgeons who couldn't manage that.",
+1.0,
+".",
+""
+],
+"name": "tom/e27b30befc94.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "Eighty cylinders and not one cigarette. I've worked with surgeons who couldn't manage that.",
+"say": "Eighty cylinders and not one cigarette. I've worked with surgeons who couldn't manage that.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"So we had two parades today. Ours had oxygen in it.",
+1.0,
+".",
+""
+],
+"name": "tom/4a5c5dfc13e9.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "So we had two parades today. Ours had oxygen in it.",
+"say": "So we had two parades today. Ours had oxygen in it.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"I asked Dagdu to come up and look. He took one look at the coat and said, 'Two ceiling fans.' Then he had to sit down.",
+1.0,
+".",
+""
+],
+"name": "tom/239867c46b5a.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "I asked Dagdu to come up and look. He took one look at the coat and said, 'Two ceiling fans.' Then he had to sit down.",
+"say": "I asked Dagdu to come up and look. He took one look at the coat and said, 'Two ceiling fans.' Then he had to sit down.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"You were right, Doctor. It doesn't feel like winning. It feels like a Tuesday. But you were right.",
+1.0,
+".",
+""
+],
+"name": "tom/0089600a588c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "You were right, Doctor. It doesn't feel like winning. It feels like a Tuesday. But you were right.",
+"say": "You were right, Doctor. It doesn't feel like winning. It feels like a Tuesday. But you were right.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"He'll get a fine and a lecture. And a first aid course, if he wants it. With a certificate. A real one.",
+1.0,
+".",
+""
+],
+"name": "tom/dfb3d2ce2ced.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "He'll get a fine and a lecture. And a first aid course, if he wants it. With a certificate. A real one.",
+"say": "He'll get a fine and a lecture. And a first aid course, if he wants it. With a certificate. A real one.",
+"style": "plain",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"It's on our side now. So they'll need our permission to move it. And we're very, very slow with permissions.",
+1.0,
+".",
+""
+],
+"name": "tom/4a7624a1581b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "It's on our side now. So they'll need our permission to move it. And we're very, very slow with permissions.",
+"say": "It's on our side now. So they'll need our permission to move it. And we're very, very slow with permissions.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"Easy one's at two. Next one's sugar is all over the place. He goes home at one, Doctor. I'm only mentioning it.",
+1.0,
+".",
+""
+],
+"name": "tom/5ff4adc45ac4.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "Easy one's at two. Next one's sugar is all over the place. He goes home at one, Doctor. I'm only mentioning it.",
+"say": "Easy one's at two. Next one's sugar is all over the place. He goes home at one, Doctor. I'm only mentioning it.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"'Tidy.' I've been called that. It was about my locker.",
+1.0,
+".",
+""
+],
+"name": "tom/d66672ff7149.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "'Tidy.' I've been called that. It was about my locker.",
+"say": "'Tidy.' I've been called that. It was about my locker.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"He wrote on the back, Doctor. In all my years, I've never seen him turn it over.",
+1.0,
+".",
+""
+],
+"name": "tom/96a0927f942b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "He wrote on the back, Doctor. In all my years, I've never seen him turn it over.",
+"say": "He wrote on the back, Doctor. In all my years, I've never seen him turn it over.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"I've got it all down. With the laddoo. 'Offered: one laddoo, motichoor.' It's a very complete statement.",
+1.0,
+".",
+""
+],
+"name": "tom/0256434553e8.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "I've got it all down. With the laddoo. 'Offered: one laddoo, motichoor.' It's a very complete statement.",
+"say": "I've got it all down. With the laddoo. 'Offered: one laddoo, motichoor.' It's a very complete statement.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"tom",
+"One old lady asked him if he was the scan man. She'd brought her bill. He's still out there, Doctor. He's still explaining.",
+1.0,
+".",
+""
+],
+"name": "tom/6f75afcf2f9b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "tom",
+"text": "One old lady asked him if he was the scan man. She'd brought her bill. He's still out there, Doctor. He's still explaining.",
+"say": "One old lady asked him if he was the scan man. She'd brought her bill. He's still out there, Doctor. He's still explaining.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"The nineteenth. Both of us, awake, in clothes without pockets. I've told Sandeep, if he rings, somebody had better be dead.",
+1.0,
+".",
+""
+],
+"name": "veer/860303fbf773.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "The nineteenth. Both of us, awake, in clothes without pockets. I've told Sandeep, if he rings, somebody had better be dead.",
+"say": "The nineteenth. Both of us, awake, in clothes without pockets. I've told Sandeep, if he rings, somebody had better be dead.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"Pen! You've put me in pen. My mother has waited thirty years for somebody to put me in pen.",
+1.0,
+".",
+""
+],
+"name": "veer/983763c8c32c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "Pen! You've put me in pen. My mother has waited thirty years for somebody to put me in pen.",
+"say": "Pen! You've put me in pen. My mother has waited thirty years for somebody to put me in pen.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"We'll eat something hot, while it's hot. I've heard about people who do that.",
+1.0,
+".",
+""
+],
+"name": "veer/2932601d1992.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "We'll eat something hot, while it's hot. I've heard about people who do that.",
+"say": "We'll eat something hot, while it's hot. I've heard about people who do that.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"I wasn't waiting. I was parked. It's just that it's the half with the chutney.",
+1.0,
+".",
+""
+],
+"name": "veer/bf4c52b6ea28.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "I wasn't waiting. I was parked. It's just that it's the half with the chutney.",
+"say": "I wasn't waiting. I was parked. It's just that it's the half with the chutney.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"You didn't look at your phone. Eleven minutes. I timed it. I time everything.",
+1.0,
+".",
+""
+],
+"name": "veer/55abd7dc2d33.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "You didn't look at your phone. Eleven minutes. I timed it. I time everything.",
+"say": "You didn't look at your phone. Eleven minutes. I timed it. I time everything.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"I kept that half every night, you know. Sandeep ate them. He's put on four kilos because of you.",
+1.0,
+".",
+""
+],
+"name": "veer/f84963f3c70c.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "I kept that half every night, you know. Sandeep ate them. He's put on four kilos because of you.",
+"say": "I kept that half every night, you know. Sandeep ate them. He's put on four kilos because of you.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"Don't say it. I know. You take the back. I'll take the plates.",
+1.0,
+".",
+""
+],
+"name": "veer/d31481301e1f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "Don't say it. I know. You take the back. I'll take the plates.",
+"say": "Don't say it. I know. You take the back. I'll take the plates.",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"Four on the back, and then you squeezed, and you counted out loud! I'd marry you for the counting alone.",
+1.0,
+".",
+""
+],
+"name": "veer/3b692d099f61.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "Four on the back, and then you squeezed, and you counted out loud! I'd marry you for the counting alone.",
+"say": "Four on the back, and then you squeezed, and you counted out loud! I'd marry you for the counting alone.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"If they can cough, let them cough. Look at us. Sitting. It's practically a holiday.",
+1.0,
+".",
+""
+],
+"name": "veer/92fadf2c0ad6.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "If they can cough, let them cough. Look at us. Sitting. It's practically a holiday.",
+"say": "If they can cough, let them cough. Look at us. Sitting. It's practically a holiday.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"It was only the radio. I stopped at every signal on the way. I thought, somebody up there's counting.",
+1.0,
+".",
+""
+],
+"name": "veer/3e68ceea5a0d.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "It was only the radio. I stopped at every signal on the way. I thought, somebody up there's counting.",
+"say": "It was only the radio. I stopped at every signal on the way. I thought, somebody up there's counting.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"Two rings means I'm fine. The radio's dead, not me. I had one hand free. So I rang you.",
+1.0,
+".",
+""
+],
+"name": "veer/c559139fcdeb.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "Two rings means I'm fine. The radio's dead, not me. I had one hand free. So I rang you.",
+"say": "Two rings means I'm fine. The radio's dead, not me. I had one hand free. So I rang you.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"I carry people out of burning cars. It's a box with a button. It's only a box with a button.",
+1.0,
+".",
+""
+],
+"name": "veer/1941e8009978.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "I carry people out of burning cars. It's a box with a button. It's only a box with a button.",
+"say": "I carry people out of burning cars. It's a box with a button. It's only a box with a button.",
+"style": "tired",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"You didn't say one clever thing. Not on any of the landings. That's when I knew.",
+1.0,
+".",
+""
+],
+"name": "veer/47e30bf9ecdf.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "You didn't say one clever thing. Not on any of the landings. That's when I knew.",
+"say": "You didn't say one clever thing. Not on any of the landings. That's when I knew.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"I said 'four'! I said it out loud! I had my eyes shut, and you were counting. Don't ever stop doing that.",
+1.0,
+".",
+""
+],
+"name": "veer/95195e3b783e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "I said 'four'! I said it out loud! I had my eyes shut, and you were counting. Don't ever stop doing that.",
+"say": "I said 'four'! I said it out loud! I had my eyes shut, and you were counting. Don't ever stop doing that.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"Yours first. No, mine. No. Put them next to each other, and let the postman work it out.",
+1.0,
+".",
+""
+],
+"name": "veer/92c661b3e782.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "Yours first. No, mine. No. Put them next to each other, and let the postman work it out.",
+"say": "Yours first. No, mine. No. Put them next to each other, and let the postman work it out.",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"veer",
+"Listen. That's Sandeep, going past in twelve. He's stopped at the signal. I taught him that.",
+1.0,
+".",
+""
+],
+"name": "veer/2af4e5d1fb6b.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "veer",
+"text": "Listen. That's Sandeep, going past in twelve. He's stopped at the signal. I taught him that.",
+"say": "Listen. That's Sandeep, going past in twelve. He's stopped at the signal. I taught him that.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"zoya",
+"'Look at the patient first, and then the chart.' That was you. I've filled three notebooks since. I still start with that one.",
+1.0,
+".",
+""
+],
+"name": "zoya/d1c0b0c19628.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "zoya",
+"text": "'Look at the patient first, and then the chart.' That was you. I've filled three notebooks since. I still start with that one.",
+"say": "'Look at the patient first, and then the chart.' That was you. I've filled three notebooks since. I still start with that one.",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"zoya",
+"Page two hundred and six. 'Even they need it.' That's going in my memoirs.",
+1.0,
+".",
+""
+],
+"name": "zoya/c902a7919e7f.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "zoya",
+"text": "Page two hundred and six. 'Even they need it.' That's going in my memoirs.",
+"say": "Page two hundred and six. 'Even they need it.' That's going in my memoirs.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"zoya",
+"He's been here nine days. Nobody knew there was a dog. He's sitting up!",
+1.0,
+".",
+""
+],
+"name": "zoya/fb303c2a68b3.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "zoya",
+"text": "He's been here nine days. Nobody knew there was a dog. He's sitting up!",
+"say": "He's been here nine days. Nobody knew there was a dog. He's sitting up!",
+"style": "soft",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"zoya",
+"I've seen it. It's a very sad board. Do you need somebody for Tuesdays?",
+1.0,
+".",
+""
+],
+"name": "zoya/1107a20e940e.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "zoya",
+"text": "I've seen it. It's a very sad board. Do you need somebody for Tuesdays?",
+"say": "I've seen it. It's a very sad board. Do you need somebody for Tuesdays?",
+"style": "dry",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"zoya",
+"I delivered a BABY! In the room with the FAN! They've called her Mangala, because it's Tuesday!",
+1.0,
+".",
+""
+],
+"name": "zoya/7fa51f7e5931.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "zoya",
+"text": "I delivered a BABY! In the room with the FAN! They've called her Mangala, because it's Tuesday!",
+"say": "I delivered a BABY! In the room with the FAN! They've called her Mangala, because it's Tuesday!",
+"style": "lively",
+"mood": "",
+"piece": false
+}
+},
+{
+"spec": [
+"",
+"zoya",
+"I went on Tuesday, to help. She sent me to wash my hands. Twice! I like her so much.",
+1.0,
+".",
+""
+],
+"name": "zoya/670a203882f5.ogg",
+"take": 0,
+"file": 0,
+"job": {
+"who": "zoya",
+"text": "I went on Tuesday, to help. She sent me to wash my hands. Twice! I like her so much.",
+"say": "I went on Tuesday, to help. She sent me to wash my hands. Twice! I like her so much.",
+"style": "mock",
+"mood": "",
+"piece": false
+}
+}
+]
+}
