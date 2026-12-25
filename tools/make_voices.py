@@ -222,6 +222,11 @@ VOICES = {
     # people's registers.
     "sarla": {"mix": {"hf_beta": 0.6, "bf_isabella": 0.2, "af_aoede": 0.2}, "speed": 0.99, "shape": (0.95, 170)},
     "sulabha": {"mix": {"hf_alpha": 0.5, "af_jessica": 0.3, "bf_lily": 0.2}, "speed": 1.03},
+    # The gate (1.47.0): Rafiq Chacha has poured tea there for forty years,
+    # Dagdu keeps a list. Hema has been on the night bench since evening.
+    "rafiq": {"mix": {"hm_omega": 0.55, "am_santa": 0.25, "bm_fable": 0.2}, "speed": 0.93, "shape": (0.98, 122)},
+    "dagdu": {"mix": {"hm_psi": 0.45, "am_onyx": 0.3, "bm_george": 0.25}, "speed": 0.99, "shape": (0.95, 114)},
+    "hema": {"mix": {"hf_beta": 0.45, "af_heart": 0.35, "af_river": 0.2}, "speed": 0.93, "shape": (0.99, 196)},
     # The people casualty makes up (PatientVoices, story/patients.json): a
     # young, a middle-aged and an old voice for men and for women, a warmer
     # and a sharper one where there's room, so a temper sounds like itself.
