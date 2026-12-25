@@ -40,7 +40,7 @@ ok   test_trolley (18 tests)
     day 4 xp: 800 -> 1060, minutes 18:30
 ok   test_ward (11 tests)
 
-All 489 tests passed in 127.36 s.
+All 489 tests passed in 124.35 s.
 WARNING: 1 RID of type "CanvasItem" was leaked.
    at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
 WARNING: 5939 ObjectDB instances were leaked at exit (run with `--verbose` for details).
