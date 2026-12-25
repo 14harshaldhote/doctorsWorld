@@ -1,0 +1,92 @@
+name: Trial
+on:
+  push:
+    branches: [try-outlines]
+concurrency:
+  group: trial-screens
+  cancel-in-progress: true
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v5
+        with:
+          path: ~/godot
+          key: godot-linux-4.7.2
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! test -x ~/godot/godot; then
+            mkdir -p ~/godot
+            curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+            unzip -q /tmp/godot.zip -d ~/godot
+            mv ~/godot/Godot_v4.7.2-stable_linux.x86_64 ~/godot/godot
+          fi
+          mkdir -p /tmp/out
+          ~/godot/godot --headless --path . --import > /tmp/import.log 2>&1 || tail -20 /tmp/import.log
+      - run: ~/godot/godot --headless --path . -s res://tests/run_tests.gd -- --part=${{ matrix.part }}/3 > /tmp/out/part${{ matrix.part }}.log 2>&1
+      - name: Hand over
+        if: always()
+        run: |
+          for try in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf /tmp/box
+            git clone -q --depth 1 --branch ci-try "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/box
+            mkdir -p /tmp/box/tests && cp -r /tmp/out/. /tmp/box/tests/
+            (cd /tmp/box && git add -A && git commit -qm "tests" && git push -q origin HEAD:ci-try) && exit 0
+            sleep $((RANDOM % 15 + 3))
+          done
+          exit 1
+
+  screens:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [se, promax, ipad, iphone, duo_outer, duo_inner, ipad13, mac, mac_small, mac_square]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v5
+        with:
+          path: ~/godot
+          key: godot-linux-4.7.2
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! test -x ~/godot/godot; then
+            mkdir -p ~/godot
+            curl -fsSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip"
+            unzip -q /tmp/godot.zip -d ~/godot
+            mv ~/godot/Godot_v4.7.2-stable_linux.x86_64 ~/godot/godot
+          fi
+          mkdir -p /tmp/out
+          ~/godot/godot --headless --path . --import > /tmp/import.log 2>&1 || tail -20 /tmp/import.log
+      - run: |
+          d=${{ matrix.device }}
+          mkdir -p /tmp/x1 /tmp/x2
+          (XDG_DATA_HOME=/tmp/x1 timeout 2700 ~/godot/godot --headless --path . -s res://tools/device_audit.gd -- $d table,inside,beds,rounds,lab,codes > /tmp/out/${d}_parts.log 2>&1) &
+          (XDG_DATA_HOME=/tmp/x2 timeout 2700 ~/godot/godot --headless --path . -s res://tools/device_audit.gd -- $d days 4 > /tmp/out/${d}_days.log 2>&1) &
+          wait
+          grep -hE "^(PASS|FAIL)" /tmp/out/*.log
+      - name: Hand over
+        if: always()
+        run: |
+          for try in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf /tmp/box
+            git clone -q --depth 1 --branch ci-try "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/box
+            mkdir -p /tmp/box/screens && cp -r /tmp/out/. /tmp/box/screens/
+            (cd /tmp/box && git add -A && git commit -qm "screens" && git push -q origin HEAD:ci-try) && exit 0
+            sleep $((RANDOM % 15 + 3))
+          done
+          exit 1
+
