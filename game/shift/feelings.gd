@@ -32,13 +32,16 @@ static func moments() -> Dictionary:
 
 
 static func moment(id: String) -> Dictionary:
-	# The moments the record sets off (Triggered), the firsts (Firsts) and
-	# what people do in a mood (Moods) play on the same card.
+	# The moments the record sets off (Triggered), the firsts (Firsts), what
+	# grows out of a choice (Web) and what people do in a mood (Moods) play
+	# on the same card.
 	var found: Dictionary = moments().get(id, {})
 	if found.is_empty():
 		found = Triggered.card(id)
 	if found.is_empty():
 		found = Firsts.card(id)
+	if found.is_empty():
+		found = Web.card(id)
 	return found if not found.is_empty() else Moods.card(id)
 
 

@@ -21,6 +21,8 @@ var _full_top := 0.0
 var _full_bottom := 0.0
 var _rng: SeededRandom
 var _line := 0
+## What it goes back to ("Day 9: you sat down on the night bench"), or "".
+var because := ""
 ## The recorded voice each kind of speaker uses here, picked once.
 var _voices := {}
 
@@ -69,6 +71,10 @@ func _ready() -> void:
 	title.name = "Title"
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(title)
+	if not because.is_empty():
+		var why := _wrapped(because, 13, UiKit.MINT)
+		why.name = "Because"
+		column.add_child(why)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -155,6 +161,8 @@ func choose(option_id: String) -> void:
 ## Who's speaking, for the line under the words: "Priya", "Mr. Patil",
 ## "His son".
 func speaker_name(line: Dictionary) -> String:
+	if line.has("name"):
+		return str(line["name"])
 	var who := str(line.get("say", ""))
 	match who:
 		"patient", "kid":

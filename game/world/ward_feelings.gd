@@ -173,8 +173,16 @@ func _tick_triggered(delta: float) -> void:
 		Triggered.queued(ward.profile)
 		moments.append({"moment": id, "patient": null})
 		return
-	# Nothing the record set off: perhaps somebody whose mood has got the
-	# better of them.
+	# Nothing the record set off: perhaps the next piece of something the
+	# doctor started.
+	if _free_time < float(Web.rule("free_for", 25)):
+		return
+	id = Web.due(ward.profile, ward.present)
+	if not id.is_empty():
+		Web.queued(ward.profile)
+		moments.append({"moment": id, "patient": null})
+		return
+	# Or somebody whose mood has got the better of them.
 	if _free_time < float(Moods.rule("free_for", 30)):
 		return
 	id = Moods.due(ward.profile, ward.present)
@@ -209,6 +217,8 @@ func _show_card(id: String, patient: ShiftPatient) -> void:
 	if bodies != null:
 		bodies.clear()
 	card = MomentCard.new(id, patient)
+	if Web.is_piece(id):
+		card.because = Web.because(ward.profile, id)
 	card.finished.connect(_on_card_done.bind(id, patient))
 	ward._layer.add_child(card)
 	ward._layer.move_child(card, ward.overlay.get_index())
@@ -220,6 +230,8 @@ func _on_card_done(choice: String, id: String, patient: ShiftPatient) -> void:
 		Triggered.chosen(ward.profile, id, choice)
 	elif Firsts.is_first(id):
 		Firsts.chosen(ward.profile, id, choice)
+	elif Web.is_piece(id):
+		Web.chosen(ward.profile, id, choice)
 	elif Moods.is_act(id):
 		Moods.chosen(ward.profile, id, choice)
 	_close_card()
