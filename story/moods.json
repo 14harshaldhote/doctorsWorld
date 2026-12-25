@@ -2,7 +2,7 @@
 	"about": "People's moods (1.47.0, game/core/moods.gd). Every colleague has a mood of their own each day, from how far they trust the doctor, what they need just now (arcs.json), what the doctor said to them lately, and who died yesterday. It shows in their face and how they stand on the ward, and on the Team page. acts: what they do about it, without being asked. An act takes the day's 'first' (story/firsts.json), so there are never more cards in a day. mood: the moods it comes from; min, max: how far they trust the doctor; when: {yesterday: death}. Read on a page or a card; only the lines are spoken.",
 	"rules": {
 		"from_day": 5,
-		"free_for": 30,
+		"free_for": 40,
 		"gap_days": 2,
 		"same_person_days": 5,
 		"hurt_days": 2,

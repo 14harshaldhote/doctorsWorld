@@ -284,14 +284,14 @@ func _play(delta: float) -> void:
 
 ## On a keyboard: 1 to 4 try a feeling on, Enter keeps it.
 func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if key == null or not key.pressed or key.echo:
+	if event.is_echo():
 		return
-	var number := key.keycode - KEY_1
-	if number >= 0 and number < Heart.order().size():
-		try_on(str(Heart.order()[number]))
-		get_viewport().set_input_as_handled()
-	elif key.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE] and not trying.is_empty():
+	for index in Heart.order().size():
+		if event.is_action_pressed(StringName("reply_%d" % (index + 1))):
+			try_on(str(Heart.order()[index]))
+			get_viewport().set_input_as_handled()
+			return
+	if event.is_action_pressed(&"ui_accept") and not trying.is_empty():
 		keep()
 		get_viewport().set_input_as_handled()
 

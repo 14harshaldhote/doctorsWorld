@@ -665,20 +665,20 @@ func drag(finger: int, by: Vector2) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	var key := event as InputEventKey
-	if key == null or key.echo:
+	if event.is_echo():
 		return
-	match key.keycode:
-		KEY_W, KEY_UP:
-			_keys = key.pressed
-		KEY_SPACE, KEY_ENTER, KEY_KP_ENTER:
-			if key.pressed:
-				hurry()
-		KEY_1, KEY_2, KEY_3:
-			if key.pressed:
-				choose(key.keycode - KEY_1)
-		_:
+	if event.is_action(&"loft"):
+		_keys = event.is_pressed()
+	elif event.is_action_pressed(&"ui_accept"):
+		hurry()
+	else:
+		var picked := -1
+		for index in choices.size():
+			if event.is_action_pressed(StringName("reply_%d" % (index + 1))):
+				picked = index
+		if picked < 0:
 			return
+		choose(picked)
 	get_viewport().set_input_as_handled()
 
 
