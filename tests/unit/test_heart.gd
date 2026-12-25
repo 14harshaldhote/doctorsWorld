@@ -161,10 +161,11 @@ func test_the_ward_waits_for_the_mirror() -> void:
 	add_node(ward)
 	ward.update(0.1)
 	WardFeelings.hold = true
+	OwnEyes.hold = false
 	ward.want_mirror("told")
 	expect_equal(ward.mirror_next, "", "the picture tool isn't sent to the washroom")
 	WardFeelings.hold = false
-	ward.mirror_next = "told"
+	ward.want_mirror("told")
 	ward.mode = "walk"
 	var clock := ward.profile.minutes
 	ward.update(0.1)

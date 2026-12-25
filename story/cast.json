@@ -101,5 +101,8 @@
 	"sonu": {"name": "Sonu", "role": "Welder · Railings and gates", "voice": 1.06, "trust": 40, "gender": "male", "pace": 1.04},
 	"baban": {"name": "Baban", "role": "Lift man", "voice": 0.9, "trust": 45, "gender": "male", "pace": 0.95},
 	"darzi": {"name": "Yusuf Master", "role": "Ladies' tailor · Station Road", "voice": 0.92, "trust": 40, "gender": "male", "pace": 0.94},
-	"shinde": {"name": "Mr. Shinde", "role": "First on the list", "voice": 1.0, "gender": "male"}
+	"shinde": {"name": "Mr. Shinde", "role": "First on the list", "voice": 1.0, "gender": "male"},
+	"rafiq": {"name": "Rafiq Chacha", "role": "Tea stall · The gate", "voice": 0.88, "gender": "male", "pace": 0.95},
+	"dagdu": {"name": "Dagdu", "role": "Security · The gate", "voice": 0.9, "gender": "male"},
+	"hema": {"name": "Hema", "role": "Waiting since evening", "voice": 1.04, "gender": "female", "pace": 0.95}
 }

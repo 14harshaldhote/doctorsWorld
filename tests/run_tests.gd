@@ -106,6 +106,9 @@ func _run_suite() -> bool:
 			# word with whoever is still up, which would walk into other tests.
 			Triggered.hour_override = 12
 			GameSettings.current.explained = {}
+			# Whole days are played without the scenes of the doctor's own (OwnEyes);
+			# the tests that are about those switch them on.
+			OwnEyes.hold = true
 			var case: TestCase = script.new()
 			case.tree = self
 			# A test may wait for a frame. Without this wait it would count as

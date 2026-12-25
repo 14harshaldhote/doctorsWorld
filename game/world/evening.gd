@@ -180,7 +180,7 @@ func _ready() -> void:
 
 ## The doctor goes to look at themselves (Heart), and the evening waits.
 func _look_at_yourself(moment: String) -> void:
-	if moment.is_empty() or WardFeelings.hold:
+	if moment.is_empty() or WardFeelings.hold or OwnEyes.hold:
 		return
 	eyes = MirrorMoment.new(moment, profile)
 	eyes.finished.connect(func() -> void:

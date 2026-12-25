@@ -71,7 +71,6 @@
 		{"do": "look", "who": "you", "at": "sign", "height": 0},
 		{"say": "you", "text": "Okay. Breathe. You studied for this. Years and years of it.", "mood": "worried", "head": "up"},
 		{"do": "look", "who": "you"},
-		{"do": "walk", "who": "you", "to": "doors"},
-		{"do": "fade", "to": "white", "time": 0.9}
+		{"do": "fade", "to": "black", "time": 0.7}
 	]
 }

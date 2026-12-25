@@ -224,11 +224,18 @@ const LOOKS := {
 		"glasses": 1, "brows": 4, "scrubs": 7, "coat": false, "stethoscope": false}, AvatarConfig.Mood.WORRIED, "kurta"],
 	"shinde": [{"skin": 6, "face": 2, "body": 1, "height": 2, "hair_style": 0, "hair_colour": 0, "facial_hair": 1,
 		"brows": 3, "coat": false, "stethoscope": false}, AvatarConfig.Mood.CALM, "patient"],
+	# The first walks (EyesWalk, 1.47.0).
+	"rafiq": [{"skin": 5, "face": 4, "body": 1, "height": 2, "hair_style": 1, "hair_colour": 6, "facial_hair": 5,
+		"brows": 4, "scrubs": 7, "coat": false, "stethoscope": false}, AvatarConfig.Mood.HAPPY, "kurta"],
+	"dagdu": [{"skin": 7, "face": 2, "body": 2, "height": 3, "hair_style": 0, "hair_colour": 0, "facial_hair": 2,
+		"brows": 3, "scrubs": 5, "coat": false, "stethoscope": false, "watch": true}, AvatarConfig.Mood.CALM, "casual"],
+	"hema": [{"skin": 6, "face": 1, "body": 1, "height": 1, "hair_style": 7, "hair_colour": 0, "brows": 1,
+		"scrubs": 4, "coat": false, "stethoscope": false}, AvatarConfig.Mood.WORRIED, "kurta"],
 }
 ## Children and a teenager are smaller.
 const SCALES := {"aarav": 0.64, "dev": 0.9, "kaveri": 0.95}
 ## People who never set foot on Ward 4.
-const OFF_THE_WARD := ["varun", "mani"]
+const OFF_THE_WARD := ["varun", "mani", "rafiq", "dagdu", "hema"]
 
 
 ## People of the long stories (Threads): built only on their own days.

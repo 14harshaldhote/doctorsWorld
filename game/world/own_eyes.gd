@@ -10,6 +10,10 @@ extends Node3D
 
 signal finished
 
+## True for the picture tool and for tests that play whole days: nobody is
+## sent to a mirror or down a corridor.
+static var hold := false
+
 ## Far under every other room.
 const FAR := Vector3(0, -260, 0)
 ## Fading in and out, in seconds.

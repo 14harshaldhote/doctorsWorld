@@ -1,0 +1,118 @@
+{
+	"_about": "Three walks through the doctor's own eyes (EyesWalk, 1.47.0): the gate on the first Monday, the corridor at three in the morning on the first night, and the way to the first family. Each beat comes when the walk has got that far (at, in metres); stop holds the doctor there until everything in it is said. Steps: think is written on the glass and never spoken (the doctor has no voice); say is spoken; do is something in the place; choose offers two answers, each with its own flag and steps. A step with if waits for its word: waited, the chai (chai) or their opposites with a ! in front.",
+	"rules": {
+		"waited": 12,
+		"hint": "Hold to walk. Drag to look.",
+		"hint_keys": "Hold W to walk. Drag to look."
+	},
+	"walks": {
+		"gate": {
+			"kicker": "Monday · 06:52",
+			"title": "The gate",
+			"beats": [
+				{"at": 0.3, "steps": [
+					{"think": "You're eight minutes early. You have been eight minutes early for everything since nursery school."}
+				]},
+				{"at": 2.5, "stop": true, "steps": [
+					{"say": "rafiq", "text": "New doctor? I can always tell. The coat still has the shop's folds in it."},
+					{"choose": [
+						{"id": "chai", "text": "Take the chai he's holding out", "flag": "gate_chai", "steps": [
+							{"do": "chai"},
+							{"say": "rafiq", "text": "First one's free, Doctor. The second one you pay for. After the third, everybody stops counting."}
+						]},
+						{"id": "later", "text": "Later, you say. You'll be late", "flag": "gate_later", "steps": [
+							{"say": "rafiq", "text": "Late for what? That building has been running late since before you were born."}
+						]}
+					]}
+				]},
+				{"at": 4.6, "steps": [
+					{"do": "ambulance"},
+					{"think": "Somebody in there is having a worse Monday than you."}
+				]},
+				{"at": 7.4, "stop": true, "steps": [
+					{"if": "waited", "say": "dagdu", "text": "You've been standing there ten minutes. I was going to call somebody. Then I saw the coat. You are the somebody."},
+					{"if": "!waited", "say": "dagdu", "text": "Visitors from four o'clock. Side gate. No outside food, no crying in the lift."},
+					{"choose": [
+						{"id": "letter", "text": "Show him the letter", "flag": "gate_letter", "steps": [
+							{"say": "dagdu", "text": "Arre, Doctor! Sorry, sorry. Last month a man came in wearing a coat, and he took two ceiling fans."}
+						]},
+						{"id": "say", "text": "Say you're the new doctor", "flag": "gate_said", "steps": [
+							{"say": "dagdu", "text": "They all say that. One of them took two ceiling fans. Go, go. You look too frightened to steal a fan."}
+						]}
+					]}
+				]},
+				{"at": 11.0, "stop": true, "steps": [
+					{"do": "glass"},
+					{"think": "There's a doctor in the glass, walking towards you. It takes you a second."}
+				]}
+			]
+		},
+		"night": {
+			"kicker": "{clock}",
+			"title": "The long corridor",
+			"beats": [
+				{"at": 0.3, "steps": [
+					{"think": "Priya puts a warm tube in your hand. The porter is asleep. The lift is asleep. The lab is awake, she says. Probably."}
+				]},
+				{"at": 5.0, "steps": [
+					{"think": "A man is sleeping with his shoes lined up under the bench, very neatly, as if it's a hotel."}
+				]},
+				{"at": 9.6, "stop": true, "steps": [
+					{"say": "hema", "text": "Doctor? You're a doctor, na? My sister's in there. Is she okay?"},
+					{"choose": [
+						{"id": "sit", "text": "You don't know. Sit down with her", "flag": "night_sat", "steps": [
+							{"do": "sit"},
+							{"say": "hema", "text": "You don't know, do you? No. That's all right. You're the first one who sat."},
+							{"say": "hema", "text": "She likes raw mangoes with salt. I don't know why I'm telling you. You looked like you'd write it down."},
+							{"think": "You write it down. Then you find out which bed, and you write that down too."},
+							{"do": "stand"}
+						]},
+						{"id": "walk", "text": "Say you're only passing", "flag": "night_walked", "steps": [
+							{"say": "hema", "text": "Yes. Of course. Everybody's only passing."},
+							{"think": "It's true. It's the worst true thing you've said tonight."}
+						]}
+					]}
+				]},
+				{"at": 14.2, "steps": [
+					{"do": "bottle"},
+					{"think": "The machine drops a bottle for nobody. You stand and look at each other."}
+				]},
+				{"at": 18.0, "steps": [
+					{"think": "It's gone three in the morning. Nobody you know is awake. Everybody you've met tonight is."}
+				]},
+				{"at": 21.8, "stop": true, "steps": [
+					{"do": "hand"},
+					{"think": "A hand comes out of the window and takes the tube. It has ink on it, and a wedding ring. It gives you a thumbs up, and goes back in."}
+				]}
+			]
+		},
+		"family": {
+			"kicker": "The way to the relatives' room",
+			"title": "Eleven steps",
+			"beats": [
+				{"at": 0.1, "steps": [
+					{"think": "Eleven steps to the relatives' room. You count them."}
+				]},
+				{"at": 2.0, "steps": [
+					{"think": "Behind the glass, somebody is telling a story about {them}. The others are laughing."}
+				]},
+				{"at": 3.9, "steps": [
+					{"think": "For five more steps, nobody in that room has lost anybody."}
+				]},
+				{"at": 6.9, "stop": true, "steps": [
+					{"do": "door"},
+					{"choose": [
+						{"id": "breath", "text": "Take one breath first", "flag": "door_breath", "steps": [
+							{"think": "One breath. The door says PUSH. You have walked past it for days and never read it."}
+						]},
+						{"id": "phone", "text": "Switch your phone off first", "flag": "door_phone", "steps": [
+							{"think": "You switch it off. Whatever it wants to tell you can wait. This can't be interrupted by a man selling plots."}
+						]}
+					]},
+					{"do": "open"},
+					{"think": "They look up. All of them, at the same time, at your face."}
+				]}
+			]
+		}
+	}
+}

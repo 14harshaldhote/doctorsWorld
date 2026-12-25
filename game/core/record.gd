@@ -30,7 +30,7 @@ const DAY_COUNTS := {"s": "casualty_seen", "r": "casualty_right", "t": "casualty
 ## Flags the game keeps for itself (days played, badges, operations, the
 ## Chief's rounds): a day's record keeps only the story's answers.
 const SKIP_FLAGS := ["played_", "ever_", "badge_", "ward_day", "op_", "cb_", "chief_", "rounds_", "trained",
-	"event_", "jump", "report", "walkin", "crisis_", "board_", "moment_", "drill", "casualty_", "seen_", "day1_done", "env_p_"]
+	"event_", "jump", "report", "walkin", "crisis_", "board_", "moment_", "drill", "casualty_", "seen_", "day1_done", "env_p_", "walk_"]
 
 
 ## Notes something as it happens, on the career's current day.

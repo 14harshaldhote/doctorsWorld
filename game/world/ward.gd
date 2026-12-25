@@ -159,6 +159,7 @@ const DAYS := {
 		{"id": "rider", "row": "Emergency in admissions", "go": "trolley", "talk": "rider_arrive", "with": "rider",
 			"tasks": [["exam", "rider_exam"]], "after": "rider_after", "coach": "priya", "music": "emergency",
 			"page": "Priya: ADMISSIONS. NOW. He's bleeding."},
+		{"id": "three_am", "walk": "night", "at": NIGHT_LATE + 54, "minutes": 12},
 	],
 	7: [
 		{"id": "morning", "talk": "day7_morning", "with": "iyer"},
@@ -292,6 +293,7 @@ var eyes: OwnEyes
 ## The mirror the doctor is on the way to (a moment of Heart's), or "".
 var mirror_next := ""
 var _under_eyes: Array[Node] = []
+var _after_eyes := Callable()
 ## The wall of names, while it's open.
 var wall: WallPanel
 ## The director's moments, silliness and breathers, the colleagues who come
@@ -1352,6 +1354,9 @@ func _next_beat() -> void:
 		_clear_in = 2.2
 		_beat_in = 2.8
 		_refresh_hud()
+		return
+	if current.has("walk"):
+		walk_then(str(current["walk"]), {}, _finish_beat)
 		return
 	if current.has("go"):
 		_paged_at = int(back["paged"]) if on_the_way else profile.minutes
@@ -2957,6 +2962,15 @@ func _open_family() -> void:
 	mode = "family"
 	player.moving = 0.0
 	hud.set_talking(true)
+	if bedside != null and bedside.showing():
+		# In the player's own room there is no corridor to walk down.
+		_show_family(next)
+		return
+	var patient: ShiftPatient = next["patient"]
+	walk_then("family", {"them": "him" if patient.sex() == "m" else "her"}, _show_family.bind(next), patient)
+
+
+func _show_family(next: Dictionary) -> void:
 	family = FamilyCard.new(next["patient"], str(next["text"]))
 	family.finished.connect(_on_family_done)
 	_layer.add_child(family)
@@ -3006,7 +3020,7 @@ func open_wall() -> void:
 
 ## A hard moment has just passed: the doctor goes to the washroom (Heart).
 func want_mirror(moment: String) -> void:
-	if not moment.is_empty() and not WardFeelings.hold:
+	if not moment.is_empty() and not WardFeelings.hold and not OwnEyes.hold:
 		mirror_next = moment
 
 
@@ -3018,11 +3032,24 @@ func _free_for_eyes() -> bool:
 		and not (bedside != null and bedside.showing()) and not (rounds != null and rounds.showing()) and not tabletop.on()
 
 
+## A walk through the doctor's own eyes (EyesWalk), once a career, and then
+## whatever comes after it. Straight on to that when the walk's been walked.
+func walk_then(walk_id: String, words: Dictionary, then: Callable, patient: ShiftPatient = null) -> void:
+	if OwnEyes.hold or EyesWalk.done(profile, walk_id):
+		then.call()
+		return
+	var walk := EyesWalk.make(walk_id, profile, words)
+	if walk is FamilyWalk and patient != null:
+		(walk as FamilyWalk).who = FamilyCard.family_for(patient)
+	open_eyes(walk, then)
+
+
 ## Opens a scene of the doctor's own over the ward.
-func open_eyes(scene: OwnEyes) -> void:
+func open_eyes(scene: OwnEyes, then: Callable = Callable()) -> void:
 	player.moving = 0.0
 	_stop_answer()
 	eyes = scene
+	_after_eyes = then
 	scene.finished.connect(_close_eyes)
 	for layer: Node in find_children("*", "CanvasLayer", false, false):
 		if (layer as CanvasLayer).visible:
@@ -3038,6 +3065,10 @@ func _close_eyes() -> void:
 	_under_eyes.clear()
 	eyes.end()
 	eyes = null
+	var then := _after_eyes
+	_after_eyes = Callable()
+	if then.is_valid():
+		then.call()
 	save_requested.emit()
 
 

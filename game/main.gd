@@ -3,6 +3,9 @@ extends Node
 ## Runs the game: loads the save, then moves between the title screen, the
 ## new-career steps (name, look), the opening story and the hospital.
 
+## Set between the opening and the doors: the walk from the gate is next.
+const GATE_DUE := "seen_gate_due"
+
 var store := SaveStore.new()
 var settings_path := GameSettings.DEFAULT_PATH
 var profile: PlayerProfile
@@ -215,8 +218,21 @@ func show_opening() -> void:
 
 func _on_opening_finished(_skipped: bool) -> void:
 	profile.opening_seen = true
+	if not OwnEyes.hold:
+		profile.set_flag(GATE_DUE)
 	_save()
 	show_hospital()
+
+
+## The first Monday through the doctor's own eyes, from the tea stall to the
+## doors (EyesWalk), before the hall.
+func show_gate() -> void:
+	var gate := WalkScreen.new(profile, "gate")
+	gate.finished.connect(func() -> void:
+		profile.set_flag(GATE_DUE, false)
+		_save()
+		show_hospital())
+	_swap(gate)
 
 
 ## The hospital. A career that has not seen the opening plays it first, and
@@ -233,6 +249,9 @@ func show_hospital() -> void:
 		return
 	if not profile.opening_seen:
 		show_opening()
+		return
+	if profile.has_flag(GATE_DUE) and profile.day == 1:
+		show_gate()
 		return
 	# The first open of a new real-world day pays a little XP, on a card
 	# over the day's screen (claimed before the screen takes its morning

@@ -32,9 +32,18 @@ func _init(for_patient: ShiftPatient = null, text: String = "") -> void:
 	patient = for_patient
 	died_text = text
 	if patient != null:
-		_rng = SeededRandom.new(absi(patient.look_seed) % 1000003 + 7)
+		_rng = _rng_for(patient)
 		relative = family_of(patient, _rng)
 		voice = PatientVoices.pick(_rng, str(relative["sex"]), int(relative["age"]), ["warm", "soft"])
+
+
+static func _rng_for(who: ShiftPatient) -> SeededRandom:
+	return SeededRandom.new(absi(who.look_seed) % 1000003 + 7)
+
+
+## The same person before the card is there (FamilyWalk).
+static func family_for(who: ShiftPatient) -> Dictionary:
+	return family_of(who, _rng_for(who))
 
 
 ## Who comes to the relatives' room: whoever came in with them, or the
