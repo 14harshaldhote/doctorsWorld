@@ -97,7 +97,7 @@ func test_the_familys_question_changes_their_trust() -> void:
 	expect_equal(profile.trust("family", 60), 66)
 
 
-func test_the_morning_ends_at_the_hospital_doors() -> void:
+func test_the_morning_ends_in_front_of_the_hospital() -> void:
 	var opening := _opening()
 	var ended := [false, false]
 	opening.finished.connect(func(skipped: bool) -> void:
@@ -116,7 +116,7 @@ func test_the_morning_ends_at_the_hospital_doors() -> void:
 	expect(reached, "the opening finishes by itself")
 	expect(ended[0] and not ended[1], "finished, not skipped")
 	var player: AvatarRig = opening.current_set.actors["you"]
-	expect(player.global_position.distance_to(opening.mark("doors") as Vector3) < 0.2, "at the doors")
+	expect(player.global_position.distance_to(opening.mark("doors") as Vector3) > 0.5, "the last steps are the player's own (GateWalk)")
 	expect_equal(player.outfit, "doctor", "dressed for the first day")
 
 
