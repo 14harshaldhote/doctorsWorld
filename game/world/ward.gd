@@ -1382,6 +1382,8 @@ func _finish_beat() -> void:
 	if current.has("thread"):
 		Threads.mark_played(profile, str(current["thread"]), profile.day)
 	profile.pass_minutes(int(current.get("minutes", 25)))
+	if feelings != null:
+		feelings.breathe(WardFeelings.BEAT)
 	WardPlace.keep(self, true)
 	save_requested.emit()
 	_next_beat()
@@ -4719,6 +4721,8 @@ func _on_panel(kind: String, value: String) -> void:
 				return
 			casualty.held = seeing.id
 			var xp := ShiftDay.record(profile, result, seeing)
+			if feelings != null:
+				feelings.breathe(WardFeelings.SEEN)
 			_note_call(bool(result["right"]))
 			casualty_xp += xp
 			hud.refresh_profile()

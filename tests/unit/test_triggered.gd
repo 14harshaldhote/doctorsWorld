@@ -228,6 +228,7 @@ func test_the_card_on_the_ward() -> void:
 	if who.is_empty():
 		return
 	var feelings := ward.feelings
+	feelings._breath = 0.0
 	feelings._tick_triggered(1.0)
 	expect(feelings.moments.is_empty(), "nothing due, nothing comes")
 	(setups[who][1] as Callable).call()

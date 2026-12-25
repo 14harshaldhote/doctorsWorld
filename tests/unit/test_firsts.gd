@@ -141,6 +141,7 @@ func test_a_first_comes_on_the_ward() -> void:
 	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
 	WardFeelings.hold = false
 	var feelings := ward.feelings
+	feelings._breath = 0.0
 	feelings._tick_triggered(1.0)
 	expect(feelings.moments.is_empty(), "not the moment the doctor is free")
 	feelings._tick_triggered(25.0)
@@ -164,3 +165,73 @@ func test_a_first_comes_on_the_ward() -> void:
 	expect_equal(Record.of_day(ward.profile, 14, Firsts.KIND).size(), 1, "the record keeps it")
 	feelings._tick_triggered(60.0)
 	expect(feelings.moments.is_empty(), "one a day")
+
+
+## Somebody who goes straight from one thing to the next has a few free
+## seconds in a whole day, and still meets people.
+func test_a_player_in_a_hurry_meets_somebody_too() -> void:
+	var doctor := _doctor(16)
+	doctor.total_xp = 1200
+	doctor.set_count("hospital_seed", 5)
+	var ward := add_node(Ward.new(doctor)) as Ward
+	var how := Autoplay.pick_tones(CAREFUL)
+	expect(Autoplay.until(ward, func() -> bool: return ward.feelings.moment_card() != null, how), "a card, without a minute's rest")
+	var card := ward.feelings.moment_card()
+	if card == null:
+		return
+	expect(Firsts.is_first(card.id) or Triggered.is_triggered(card.id) or Moods.is_act(card.id), "one of the small ones: %s" % card.id)
+	expect(ward.feelings._breath < 1.0, "the next one waits its turn")
+	var going := ward.feelings._on_the_way
+	card.choose(str((card.entry["choices"] as Array)[0]["id"]))
+	card._on_done()
+	if going:
+		expect_equal(ward.mode, "approach", "stopped on the way, the doctor walks on")
+
+
+func test_nobody_stops_a_doctor_on_the_way_or_in_shock() -> void:
+	var doctor := _doctor(14)
+	doctor.total_xp = 900
+	var ward := add_node(Ward.new(doctor)) as Ward
+	WardFeelings.hold = true
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
+	WardFeelings.hold = false
+	ward.heading = "cubicle"
+	ward.feelings._tick_triggered(90.0)
+	expect(ward.feelings.moments.is_empty(), "not now")
+	ward.heading = ""
+	ward.senses.shock(0.9)
+	ward.feelings._tick_triggered(2.0)
+	expect(ward.feelings.moments.is_empty(), "nor straight after something terrible")
+	ward.senses.stress = 0.0
+	ward.feelings._tick_triggered(2.0)
+	expect_equal(ward.feelings.moments.size(), 1, "but as soon as they're free")
+
+
+func test_a_stroll_goes_on_after_a_card() -> void:
+	var doctor := _doctor(14)
+	doctor.total_xp = 900
+	var ward := add_node(Ward.new(doctor)) as Ward
+	WardFeelings.hold = true
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(CAREFUL))
+	WardFeelings.hold = false
+	ward.feelings._breath = 60.0
+	var end := Vector3(-7.4, 0, -0.9) if ward.player.position.x > 0.0 else Vector3(8.4, 0, 1.6)
+	ward._send("you", end, Ward.WALK_SPEED)
+	var card: MomentCard = null
+	for frame in 300:
+		ward.update(1.0 / 30.0)
+		card = ward.feelings.moment_card()
+		if card != null:
+			break
+	expect(card != null, "somebody stops them")
+	if card == null:
+		return
+	expect(not ward.is_walking("you"), "they stand still for it")
+	card.choose(str((card.entry["choices"] as Array)[0]["id"]))
+	card._on_done()
+	expect(ward.is_walking("you"), "and walk on")
+	for frame in 900:
+		if not ward.is_walking("you"):
+			break
+		ward.update(1.0 / 30.0)
+	expect(ward.player.position.distance_to(end) < 1.2, "to where they were going")

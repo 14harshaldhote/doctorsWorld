@@ -35,6 +35,16 @@ const DAL_UNTIL := 14 * 60 + 30
 const DAL_EVERY := 3
 ## The most moments waiting for the doctor at once.
 const MOMENTS_QUEUE := 2
+## What a card needs: the doctor free for this long, in the pause after
+## something is finished, and enough of the day behind them. A part of the
+## story and a patient seen count for this many seconds of it. A doctor more
+## shaken than SHAKEN (Senses) is left alone.
+const PAUSE := 1.2
+## The same for a doctor on the move, who is stopped and then walks on.
+const STROLL := 3.5
+const SHAKEN := 0.2
+const BEAT := 20.0
+const SEEN := 10.0
 
 var ward: Ward
 ## Moments waiting to be shown: [{"moment", "patient"}].
@@ -61,7 +71,16 @@ var _rng := SeededRandom.new(26)
 ## Seconds until the next look for a triggered moment, and how long the
 ## doctor has been free for one.
 var _trigger_in := 0.0
+## How long the doctor has been free just now, and how much of the day they
+## have had since the last card: free seconds, and BEAT or SEEN for what they
+## finished. Somebody who goes straight from one thing to the next has hardly
+## a free second in a day, and shouldn't miss everybody for it.
 var _free_time := 0.0
+var _breath := 0.0
+## The doctor was on the way somewhere when a card came: to the story's next
+## place, or along a way of their own.
+var _on_the_way := false
+var _way: Variant = null
 
 
 func _init(for_ward: Ward = null) -> void:
@@ -77,6 +96,9 @@ func setup() -> void:
 	songs.finished.connect(_on_song_finished)
 	ward.add_child(songs)
 	bodies = WardMoods.new(ward)
+	# Every other day somebody comes after the first thing, else after the
+	# second: nobody should be able to set a watch by it.
+	_breath = BEAT if (ward.profile.day + ward.profile.count("hospital_seed")) % 2 == 0 else 0.0
 
 
 ## A new shift: nothing carried over.
@@ -162,10 +184,15 @@ func _open_moment() -> void:
 func _tick_triggered(delta: float) -> void:
 	if hold or card != null or not moments.is_empty() or not _free_for_card() or (ward.hud != null and ward.hud.phone_open()):
 		_free_time = 0.0
+		_trigger_in = 0.0
 		return
 	_free_time += delta
+	_breath += delta
 	_trigger_in -= delta
-	if _trigger_in > 0.0 or _free_time < float(Triggered.rule("free_for", 20)):
+	# On the way to a patient or a door nobody stops the doctor.
+	var strolling := ward.mode == "walk" and ward.player.moving > 0.05
+	if _trigger_in > 0.0 or _free_time < (STROLL if strolling else PAUSE) or not ward.heading.is_empty() \
+			or _breath < float(Triggered.rule("free_for", 20)) or _red_waiting():
 		return
 	_trigger_in = float(Triggered.rule("look_every", 2.0))
 	var id := Triggered.due(ward.profile, ward.present)
@@ -173,9 +200,12 @@ func _tick_triggered(delta: float) -> void:
 		Triggered.queued(ward.profile)
 		moments.append({"moment": id, "patient": null})
 		return
+	# Nothing small straight after something terrible.
+	if ward.senses.stress > SHAKEN:
+		return
 	# Nothing the record set off: perhaps somebody whose mood has got the
 	# better of them.
-	if _free_time < float(Moods.rule("free_for", 30)):
+	if _breath < float(Moods.rule("free_for", 30)):
 		return
 	id = Moods.due(ward.profile, ward.present)
 	if not id.is_empty():
@@ -184,13 +214,25 @@ func _tick_triggered(delta: float) -> void:
 		return
 	# Or something that has never happened before, once the doctor has had a
 	# little longer on the floor.
-	if _free_time < float(Firsts.rule("free_for", 40)):
+	if _breath < float(Firsts.rule("free_for", 40)):
 		return
 	id = Firsts.due(ward.profile, ward.present, {"place": ward.place, "rain": ward.monsoon != null})
 	if id.is_empty():
 		return
 	Firsts.queued(ward.profile)
 	moments.append({"moment": id, "patient": null})
+
+
+## Nobody comes with a small thing while somebody red is waiting downstairs
+## and the doctor is standing there.
+func _red_waiting() -> bool:
+	return ward.place == "casualty" and ward.shift != null and ward.shift.patients.any(func(one: ShiftPatient) -> bool:
+		return one.is_here() and not one.decided() and one.triage() == "red")
+
+
+## Something is finished: a part of the day's story, or a patient seen.
+func breathe(worth: float) -> void:
+	_breath += worth
 
 
 func _free_for_card() -> bool:
@@ -200,6 +242,9 @@ func _free_for_card() -> bool:
 
 func _show_card(id: String, patient: ShiftPatient) -> void:
 	stop_song()
+	_breath = 0.0
+	_on_the_way = ward.mode == "approach"
+	_way = ward._routes.get("you") if ward.mode == "walk" and ward.heading.is_empty() else null
 	ward._stop_answer()
 	ward._routes.erase("you")
 	ward.heading = ""
@@ -225,6 +270,13 @@ func _on_card_done(choice: String, id: String, patient: ShiftPatient) -> void:
 	_close_card()
 	ward._back_to_walking()
 	ward.save_requested.emit()
+	# Stopped on the way to where the story wants them: they walk on.
+	if _on_the_way and moments.is_empty() and ward.mode == "walk" and not ward._go_place().is_empty():
+		ward.go_to(ward._go_place())
+	elif _way != null and moments.is_empty() and ward.mode == "walk":
+		ward._routes["you"] = _way
+	_on_the_way = false
+	_way = null
 
 
 func _close_card() -> void:

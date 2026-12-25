@@ -18,6 +18,8 @@ func _ward(day: int = 4) -> Ward:
 	doctor.set_count("hospital_seed", 4242)
 	for flag: String in ["op_rohit_done", "op_rohit_won"]:
 		doctor.set_flag(flag)
+	# Casualty and its clock by themselves: nobody comes by for a word.
+	WardFeelings.hold = true
 	return add_node(Ward.new(doctor)) as Ward
 
 
