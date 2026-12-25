@@ -43,7 +43,8 @@ voice is recorded and checked before it ships.
    next to you, who turned on you, which patient comes back. The committee
    scene plays differently if you covered for Priya than if you reported
    her.
-   - [ ] Pick the spine moments; give each versions that read your career
+   - [x] The five meetings and the last evening read your career: who comes to
+     the door for you, or that nobody does (1.48.0)
 
 6. **The web makes each career different.** Instead of a script for each
    day, a big deck of small story pieces, each with a trigger. "Priya has
@@ -52,9 +53,11 @@ voice is recorded and checked before it ships.
    wife brings sweets, and later he drives you home the night your scooter
    dies." Every day the game picks the pieces that fit your career right
    now. Each piece plays only once.
-   - [ ] Story pieces with triggers, picked each day
-   - [ ] Turn the 32 endless scenes into triggered pieces
-   - [ ] About 150 new pieces, written and voiced
+   - [x] Story pieces with triggers, picked each day (1.48.0)
+   - [x] The 32 late evenings follow what you did, in an order of each
+     career's own (1.48.0)
+   - [x] About 130 new pieces, written and voiced (1.37.0 to 1.48.0); more can
+     be added to `story/web.json` at any time
 
 7. **People remember, and they have moods.** Every character tracks how
    you've treated them, how tired they are, what they want and what they're
@@ -73,13 +76,13 @@ voice is recorded and checked before it ships.
     you're winning too easily, a crisis comes. If you're losing badly, a
     warm, quiet evening. Then the pressure climbs again before the next big
     moment.
-    - [ ] Tension that rises and falls with how you're doing
+    - [x] Tension that rises and falls with how you're doing (1.48.0)
 
 10. **Your own goal.** After Day 28 you choose what you're chasing: best
     surgeon in the state, cleaning up the hospital, love, or going home to
     open a clinic. The web feeds you pieces toward it, and the threads you
     ignore keep moving without you.
-    - [ ] Goal choice after Day 28, pieces for each goal
+    - [x] Goal choice after Day 28, pieces for each goal (1.48.0)
 
 ## And one more: the game senses you
 

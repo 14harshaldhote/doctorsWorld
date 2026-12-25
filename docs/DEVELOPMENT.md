@@ -2381,6 +2381,44 @@ only written, and `tools/playthrough.gd` puts the said ones into each day's
   most of all. `RoomLid` folds its walls down while the camera looks on from
   above and stands them up as it comes down to the people.
 
+## A career of your own (1.48.0)
+
+- **The big meetings read the career.** Days 8, 13, 18, 23, 27 and the last
+  evening keep their main lines. `Spine.wrap` puts a part in between
+  (`Spine`, `story/spine.json`): one thing the chair has noticed about how it
+  has gone (`noticed`), what whoever trusts the doctor least sent instead of
+  coming, and who walks in without being asked. The warmest colleague who
+  isn't in the room comes, never more than twice in a career, or nobody does.
+- **Stories set off by what you did.** Nine chains (`Web`, `story/web.json`)
+  start with something the doctor did (sat down on the night bench, wrote a
+  mistake down, shouted at a door), and each piece opens the next, days later.
+  The mint line on the card says what it goes back to (`Web.because`). A piece
+  has `needs`, `days`, `if` and `from_day`; `4a` and `4b` are two ways on.
+- **A storyteller.** `Storyteller` (`story/storyteller.json`) adds up the last
+  three days (`lean`). After bad ones somebody is kind, fewer hard patients
+  come and the director leaves longer gaps (`Director.side`). After good ones
+  there are more of them, and somebody makes a dare, settled the next day by
+  what the record says (`kept`). A shift brings 8 to 12 people, so a dare
+  never asks for more than six.
+- **What do you want?** From Day 29 a Chief is asked by their mother (`Chase`,
+  `story/chase.json`): the best surgeon in the state, a clean hospital, love,
+  or a clinic back home. Each is a chain of five that `Web` plays, with two
+  ways through it, and the last card turns into a page of the whole way
+  (`MomentCard.page_for`). The three ways not taken go on without the doctor,
+  one message each (`Chase.let_go`).
+- **The late evenings** (`nights.json`, "endless") come in an order of each
+  career's own: what's under way first (`AfterHours._pull`).
+- **When a card comes.** In the pause after something is finished
+  (`WardFeelings.PAUSE`), once enough of the day has gone by: free seconds
+  count, and so do a part of the story (`BEAT`) and a patient seen (`SEEN`).
+  Never on the way to a patient or while somebody red waits. The order:
+  `Triggered` (its own place in the day), then one of `Storyteller`, `Web`,
+  `Moods` and `Firsts`.
+
+Checks: `tests/unit/test_spine.gd`, `test_web.gd`, `test_storyteller.gd`,
+`test_chase.gd`, and the line "cards on the ward" at the end of
+`tools/soak.gd`.
+
 ## Inside the doctor (1.47.0)
 
 - **Pick what you feel.** After a hard moment (a first name on the wall, a
