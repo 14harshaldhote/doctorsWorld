@@ -120,7 +120,7 @@ def runs():
 
     for name in sorted(os.listdir(os.path.join(ROOT, "story"))):
         if name.endswith(".json") and name not in ("cast.json", "cases.json", "patients.json", "mistakes.json"):
-            if name == "thread_talks.json":
+            if name in ("thread_talks.json", "chase.json"):
                 # Written with stand-ins: each side of the story has its own people.
                 for side in ("man", "woman"):
                     walk_any(make_voices.for_side(name, side), name[:-5] + "/" + side)

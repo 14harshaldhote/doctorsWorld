@@ -169,6 +169,7 @@ func _tick_triggered(delta: float) -> void:
 		return
 	_trigger_in = float(Triggered.rule("look_every", 2.0))
 	Storyteller.settle(ward.profile, ward.profile.minutes)
+	Chase.let_go(ward.profile, ward.profile.minutes)
 	var id := Triggered.due(ward.profile, ward.present)
 	if not id.is_empty():
 		Triggered.queued(ward.profile)
@@ -225,9 +226,18 @@ func _show_card(id: String, patient: ShiftPatient) -> void:
 	card = MomentCard.new(id, patient)
 	if Web.is_piece(id):
 		card.because = Web.because(ward.profile, id)
+		card.page_for = _page_after.bind(id)
 	card.finished.connect(_on_card_done.bind(id, patient))
 	ward._layer.add_child(card)
 	ward._layer.move_child(card, ward.overlay.get_index())
+
+
+## The page the end of a goal leaves (Chase), or {}.
+func _page_after(choice: String, id: String) -> Dictionary:
+	if not Chase.ends(id, choice):
+		return {}
+	return {"kicker": "What you wanted", "title": str(Chase.path(Chase.picked(ward.profile))["title"]),
+		"lines": Chase.page(ward.profile, id)}
 
 
 func _on_card_done(choice: String, id: String, patient: ShiftPatient) -> void:

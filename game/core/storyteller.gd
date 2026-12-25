@@ -137,7 +137,7 @@ static func _pick(profile: PlayerProfile, which: String, present: Callable) -> S
 	for id: String in cards():
 		var entry := card(id)
 		if str(entry["side"]) != which or seen(profile, id) or profile.day < int(entry.get("from_day", 0)) \
-				or not present.call(str(entry["who"])):
+				or not WardStory.holds(profile, str(entry.get("if", ""))) or not present.call(str(entry["who"])):
 			continue
 		var roll := absi(("teller|%d|%s" % [profile.count("hospital_seed"), id]).hash()) % 1000
 		if roll > most:

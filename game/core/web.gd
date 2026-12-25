@@ -14,6 +14,12 @@ const KIND := "web"
 ## The day a thread's cause was first noticed, and the last piece's day.
 const FROM := "web_from_"
 const LAST := "web_day"
+## How often something had been done when the piece before came ("grown").
+const MARK := "web_mark_"
+
+static var _side := "man"
+static var _pieces := {}
+static var _threads := {}
 
 
 static func data() -> Dictionary:
@@ -25,11 +31,33 @@ static func rule(key: String, fallback: Variant = 0) -> Variant:
 
 
 static func threads() -> Dictionary:
-	return data().get("threads", {})
+	_gather()
+	return _threads
 
 
 static func pieces() -> Dictionary:
-	return data().get("pieces", {})
+	_gather()
+	return _pieces
+
+
+## Whose career the pieces are told for ("man" or "woman": some have a
+## stand-in for whoever the doctor could fall for, AfterHours). The ward sets
+## it with the doctor.
+static func tell_for(profile: PlayerProfile) -> void:
+	var now := AfterHours.side(profile)
+	if now != _side:
+		_side = now
+		_pieces = {}
+		_threads = {}
+
+
+## This book and the goals' (Chase), put together once.
+static func _gather() -> void:
+	if not _pieces.is_empty():
+		return
+	for book: Dictionary in [data(), AfterHours.resolve(Chase.data(), _side)]:
+		_pieces.merge(book.get("pieces", {}))
+		_threads.merge(book.get("threads", {}))
 
 
 static func is_piece(id: String) -> bool:
@@ -88,19 +116,36 @@ static func ripe_from(profile: PlayerProfile, id: String) -> int:
 		var last := 0
 		for before: String in entry["needs"]:
 			last = maxi(last, day_of(profile, before))
-		return last + int(entry.get("days", 3)) if last > 0 else 0
+		if last == 0:
+			return 0
+		if entry.has("grown") and not _grown(profile, id) and profile.day < last + int(entry.get("or_days", 20)):
+			return 0
+		return last + int(entry.get("days", 3))
 	var began := profile.count(FROM + str(entry["thread"]))
 	return maxi(began + int(thread.get("wait", 3)), int(thread.get("from_day", 0))) if began > 0 else 0
 
 
+## Whether the doctor has done enough of something since the piece before
+## ("grown": {"ops_won": 2}).
+static func _grown(profile: PlayerProfile, id: String) -> bool:
+	var grown: Dictionary = card(id)["grown"]
+	return grown.keys().all(func(counter: String) -> bool:
+		return profile.count(counter) - profile.count(MARK + id + "_" + counter) >= int(grown[counter]))
+
+
 ## The piece due now, or "": whichever has been waiting longest, with its
-## colleague on the floor. Not two days running.
+## colleague on the floor. Not two days running, unless it comes "first".
 static func due(profile: PlayerProfile, present: Callable) -> String:
 	if profile.day < int(rule("from_day", 5)):
 		return ""
+	tell_for(profile)
 	notice(profile)
 	if profile.count(Firsts.DAY) == profile.day:
 		return ""
+	for id: String in pieces():
+		if bool(card(id).get("first", false)) and ripe_from(profile, id) > 0 and ripe_from(profile, id) <= profile.day \
+				and present.call(str(card(id)["who"])):
+			return id
 	var last := profile.count(LAST)
 	if last > 0 and profile.day - last < int(rule("gap_days", 2)):
 		return ""
@@ -141,6 +186,10 @@ static func chosen(profile: PlayerProfile, id: String, choice_id: String) -> voi
 	for choice: Dictionary in card(id).get("choices", []):
 		if str(choice.get("id", "")) == choice_id and choice.has("ease"):
 			Life.grieve(profile, -int(choice["ease"]))
+	for next: String in pieces():
+		if id in card(next).get("needs", []):
+			for counter: String in card(next).get("grown", {}):
+				profile.set_count(MARK + next + "_" + counter, profile.count(counter))
 	Record.note(profile, KIND, {"w": id, "c": choice_id})
 
 

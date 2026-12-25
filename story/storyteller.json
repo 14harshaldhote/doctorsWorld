@@ -297,7 +297,8 @@
 					"ease": 12
 				}
 			],
-			"from_day": 12
+			"from_day": 30,
+			"if": "lift_her|lift_both"
 		},
 		"kind_page": {
 			"side": "down",

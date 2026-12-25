@@ -27,7 +27,8 @@ const PLAYED_ON := "ah_day_"
 ## Keys whose value is a cast id (or a list of [id, mark] for "put").
 const ID_KEYS := ["say", "about", "with", "who", "to", "from", "chat", "also"]
 ## Keys whose value is text that can hold tokens.
-const TEXT_KEYS := ["text", "title", "sub", "page", "row", "reply", "card", "slide", "question", "notes", "end"]
+const TEXT_KEYS := ["text", "title", "sub", "page", "row", "reply", "card", "slide", "question", "notes", "end", "after", "diary",
+	"kicker"]
 
 
 static func rules() -> Dictionary:

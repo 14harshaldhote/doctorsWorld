@@ -15,7 +15,7 @@ var entry := {}
 var choice := ""
 var done_button: Button
 var _body: VBoxContainer
-var _choices: VBoxContainer
+var _choices: GridContainer
 var _card: PanelContainer
 var _full_top := 0.0
 var _full_bottom := 0.0
@@ -23,6 +23,10 @@ var _rng: SeededRandom
 var _line := 0
 ## What it goes back to ("Day 9: you sat down on the night bench"), or "".
 var because := ""
+## What a card at the end of something turns into when it's done: (choice)
+## -> {"kicker", "title", "lines"}, or {} for an ordinary one.
+var page_for := Callable()
+var _page := false
 ## The recorded voice each kind of speaker uses here, picked once.
 var _voices := {}
 
@@ -84,7 +88,10 @@ func _ready() -> void:
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.minimum_size_changed.connect(_fit)
 	scroll.add_child(_body)
-	_choices = UiKit.vbox(8)
+	_choices = GridContainer.new()
+	_choices.columns = 1
+	_choices.add_theme_constant_override("h_separation", roundi(UiKit.px(8)))
+	_choices.add_theme_constant_override("v_separation", roundi(UiKit.px(8)))
 	_choices.name = "Choices"
 	column.add_child(_choices)
 	done_button = UiKit.primary_button("Done", 44, 16)
@@ -108,10 +115,14 @@ func _fill() -> void:
 	if choice.is_empty():
 		_body.add_child(_wrapped(Feelings.fill(str(entry.get("text", "")), patient), 15, UiKit.TEXT_SOFT))
 		_body.add_child(_spoken(entry.get("line", {})))
+		# Four of them stand two by two, or they'd take the whole card.
+		if (entry.get("choices", []) as Array).size() > 3:
+			_choices.columns = 2
 		for option: Dictionary in entry.get("choices", []):
 			var button := UiKit.ghost_button(Feelings.fill(str(option.get("text", "")), patient), 44, 16)
 			button.name = "Choose_" + str(option.get("id", ""))
 			button.focus_mode = Control.FOCUS_NONE
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			button.pressed.connect(choose.bind(str(option.get("id", ""))))
 			UiKit.respond_to_press(button)
 			_choices.add_child(button)
@@ -213,7 +224,30 @@ func _stop() -> void:
 
 func _on_done() -> void:
 	_stop()
+	if page_for.is_valid() and not _page:
+		_page = true
+		var page: Dictionary = page_for.call(choice)
+		if not page.is_empty():
+			_show_page(page)
+			return
 	finished.emit(choice)
+
+
+## The card turns into a page: a heading and its lines, and one way on.
+func _show_page(page: Dictionary) -> void:
+	(find_child("Kicker", true, false) as Label).text = str(page["kicker"]).to_upper()
+	(find_child("Title", true, false) as Label).text = str(page["title"])
+	var why := find_child("Because", true, false) as Control
+	if why != null:
+		why.visible = false
+	for child in _body.get_children():
+		_body.remove_child(child)
+		child.queue_free()
+	for text: String in page["lines"]:
+		_body.add_child(_wrapped(text, 15, UiKit.TEXT))
+	done_button.text = "Back to work"
+	(_body.get_parent() as ScrollContainer).scroll_vertical = 0
+	_fit.call_deferred()
 
 
 func _exit_tree() -> void:

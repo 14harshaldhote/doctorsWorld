@@ -170,6 +170,9 @@ static func goal_line(profile: PlayerProfile) -> String:
 		var goal := Goals.line(profile)
 		if not goal.is_empty():
 			parts.append(goal)
+		var after := Chase.line(profile)
+		if not after.is_empty():
+			parts.append(after)
 	var progress := LevelCurve.progress(profile.total_xp)
 	if int(progress["needed"]) > 0:
 		parts.append("%d XP to level %d" % [int(progress["needed"]) - int(progress["into"]), int(progress["level"]) + 1])

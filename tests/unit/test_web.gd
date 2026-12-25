@@ -91,7 +91,8 @@ func test_every_piece_can_come_and_none_twice() -> void:
 			once[id] = true
 			met[id] = true
 	for id: String in Web.pieces():
-		expect(met.has(id), "%s is never reached" % id)
+		# The goals have their own way in (test_chase).
+		expect(met.has(id) or str(Web.card(id)["thread"]).begins_with("goal"), "%s is never reached" % id)
 
 
 func test_nobody_who_died_brings_the_auto_driver_back() -> void:

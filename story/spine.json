@@ -115,35 +115,40 @@
 			{
 				"say": "rao",
 				"text": "I asked if anybody wanted to say a word for you. People were suddenly very busy.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			}
 		],
 		"day13": [
 			{
 				"say": "rao",
 				"text": "The door's open, in case anybody wants to come and speak for you. We'll give it a moment. No.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			}
 		],
 		"day18": [
 			{
 				"say": "rao",
 				"text": "I left that chair empty for anybody who'd speak for you. It's a comfortable chair. Think about why it's empty.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			}
 		],
 		"day23": [
 			{
 				"say": "rajan",
 				"text": "I asked your colleagues for a word about you. I got one. The word was 'competent'.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			}
 		],
 		"day27": [
 			{
 				"say": "rajan",
 				"text": "There's usually somebody at the door on a day like this. I've looked twice. It's only the guard.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			}
 		]
 	},
@@ -153,24 +158,28 @@
 				{
 					"say": "priya",
 					"text": "Sorry, sir. Nobody called me. I came anyway. I've got four minutes, and a bedpan waiting.",
-					"mood": "worried"
+					"mood": "worried",
+					"aloud": true
 				},
 				{
 					"say": "priya",
 					"text": "Thing is, this one says sorry to patients. Out loud. You know how rare that is? I've counted. It's this one.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			],
 			[
 				{
 					"say": "priya",
 					"text": "Me again. I've brought a list. It's long, so I'll only read the end.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				},
 				{
 					"say": "priya",
 					"text": "It says, 'still asks me if I've eaten'. That's the whole speech. Bye.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			]
 		],
@@ -179,24 +188,28 @@
 				{
 					"say": "tom",
 					"text": "Excuse me. Theatre's empty for ten minutes, so I'm here as a private person.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "tom",
 					"text": "I've handed instruments to eleven surgeons. This one looks at the patient's face before the knife. Every time. Nobody asked for that.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			],
 			[
 				{
 					"say": "tom",
 					"text": "I've put a tie on. Please notice the tie.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				},
 				{
 					"say": "tom",
 					"text": "I hum when I'm happy. Ask anybody what theatre sounds like when this one operates. That's my evidence.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			]
 		],
@@ -205,24 +218,28 @@
 				{
 					"say": "khan",
 					"text": "I'm the one who wakes them up afterwards. So I hear what people say about their doctor before they know who's listening.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "khan",
 					"text": "They say, 'the one who told me everything'. I looked it up. There's only one.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			],
 			[
 				{
 					"say": "khan",
 					"text": "I've got a patient asleep next door, so I'll be as quick as a person can be.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "khan",
 					"text": "When the numbers fall, some doctors look at me. This one looks at the patient. That's all. Good morning.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			]
 		],
@@ -231,24 +248,28 @@
 				{
 					"say": "grace",
 					"text": "I'm not here to speak. I'm here to stand. You can all see me standing.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "grace",
 					"text": "Thirty-one years, and I've stood for two people. The first one was a cook.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			],
 			[
 				{
 					"say": "grace",
 					"text": "I was passing. With the register. Open at a page.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "grace",
 					"text": "That's every night this doctor stayed after the shift ended. Nobody paid for it. I wrote it down, so that somebody would have to know.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			]
 		],
@@ -257,24 +278,28 @@
 				{
 					"say": "zoya",
 					"text": "Hi. Sorry. I'm not supposed to be here. That's kind of the point of me.",
-					"mood": "worried"
+					"mood": "worried",
+					"aloud": true
 				},
 				{
 					"say": "zoya",
 					"text": "I've got bad handwriting, no sleep and one good teacher. Guess which one I'm here about.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			],
 			[
 				{
 					"say": "zoya",
 					"text": "I made slides. Dr. Sethi told me not to. There are only two.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "zoya",
 					"text": "This is me on my first day. This is me yesterday. I'd like to thank whoever's responsible. Next slide. Oh. That was it.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			]
 		],
@@ -283,24 +308,28 @@
 				{
 					"say": "iyer",
 					"text": "I'm not on the list, Nirmala. I'm never on the list. It saves a great deal of time.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "iyer",
 					"text": "I've trained forty surgeons. I check on thirty-nine of them.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			],
 			[
 				{
 					"say": "iyer",
 					"text": "You'll have to manage with one more chair.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "iyer",
 					"text": "I once stood at this table and asked for a bigger theatre. Today I'm asking for nothing. Look who's sitting there. I've already got it.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			]
 		],
@@ -309,24 +338,28 @@
 				{
 					"say": "sethi",
 					"text": "For the record, I was passing. I pass here a lot.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "sethi",
 					"text": "I've tried very hard to find something wrong with this one. I've got a folder. It's thin. It's annoying.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			],
 			[
 				{
 					"say": "sethi",
 					"text": "I'm here to object. Give me a minute. I'll think of something.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				},
 				{
 					"say": "sethi",
 					"text": "No. Nothing. It's gone. I'd like it minuted that I tried.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			]
 		]
@@ -336,69 +369,82 @@
 			"priya": {
 				"say": "rao",
 				"text": "Nurse Nambiar was asked about you. She said, 'No comment, sir.' With that face. You know the face.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"tom": {
 				"say": "rao",
 				"text": "I asked Tom D'Souza how you are in theatre. He said the instruments are fine.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"khan": {
 				"say": "rao",
 				"text": "Dr. Khan was asked to come. She sent a note instead. It says she's washing her hands. It doesn't say of what.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"grace": {
 				"say": "rao",
 				"text": "Sister Grace was invited to speak, and she declined. She has never declined to speak in her life. Fix that first.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"sethi": {
 				"say": "rao",
 				"text": "Dr. Sethi had a great deal to say about you. I stopped him at page three.",
-				"mood": "tired"
+				"mood": "tired",
+				"aloud": true
 			},
 			"zoya": {
 				"say": "rao",
 				"text": "Your intern was asked what she's learned from you. She said, 'To ask somebody else.' She's young. She's also not wrong.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			}
 		},
 		"rajan": {
 			"priya": {
 				"say": "rajan",
 				"text": "The nurse you work with most gave us one sentence. 'I do my job.' I've heard shorter, but only from the accused.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"tom": {
 				"say": "rajan",
 				"text": "Mr. D'Souza from theatre was asked about you. He asked if he was under oath.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"khan": {
 				"say": "rajan",
 				"text": "Dr. Khan answered our questions about you by email. Each answer was a number.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"grace": {
 				"say": "rajan",
 				"text": "Sister Mathew hasn't said a word about you. Twenty years a judge, and that's the loudest witness I've ever had.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"sethi": {
 				"say": "rajan",
 				"text": "Dr. Sethi's letter about you is very polite. I've read enough polite letters to be worried.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"zoya": {
 				"say": "rajan",
 				"text": "Your own intern was asked about you. She looked at the door first. Think about that, Doctor.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			},
 			"iyer": {
 				"say": "rajan",
 				"text": "Dr. Iyer trained you. She was asked about you, and she talked about the weather. It was nice weather.",
-				"mood": "worried"
+				"mood": "worried",
+				"aloud": true
 			}
 		}
 	},
@@ -571,42 +617,50 @@
 			"priya": {
 				"say": "grace",
 				"text": "Priya has cleaned your stethoscope. She says it was a danger to public health. She cried on it a bit. So clean it again.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			},
 			"tom": {
 				"say": "grace",
 				"text": "Tom has rubbed out his whiteboard. It just says 'the doctor' now. Under it there's a drawing of a tie.",
-				"mood": "happy"
+				"mood": "happy",
+				"aloud": true
 			},
 			"khan": {
 				"say": "iyer",
 				"text": "Fatima has left her red notebook on your chair. The one nobody's allowed to read. She says it's your turn to look after it.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			},
 			"sethi": {
 				"say": "iyer",
 				"text": "Kabir has put a get well card on your desk. Nobody's ill. I think it was the only card he could bring himself to buy.",
-				"mood": "happy"
+				"mood": "happy",
+				"aloud": true
 			},
 			"zoya": {
 				"say": "iyer",
 				"text": "Zoya wrote you a speech and lost her nerve. It's in your coat pocket. Read it in the auto, where nobody can see your face.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			},
 			"malhotra": {
 				"say": "grace",
 				"text": "Mr. Malhotra has painted your name on a parking space. He's spelled it right. That took him three meetings.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			},
 			"iyer": {
 				"say": "grace",
 				"text": "Dr. Iyer's been standing at this box for an hour. She says she likes the light. It wasn't even switched on.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			},
 			"grace": {
 				"say": "iyer",
 				"text": "Grace has written your name in the old register. Not under 'doctors'. Under 'family of Ward 4'. She thinks nobody has seen it.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			}
 		},
 		"back": [
@@ -615,7 +669,8 @@
 				"line": {
 					"say": "grace",
 					"text": "Rafiq Chacha sent this up from the gate. It's your bill. Eleven hundred chais. At the bottom he's written 'settled'.",
-					"mood": "happy"
+					"mood": "happy",
+					"aloud": true
 				}
 			},
 			{
@@ -623,7 +678,8 @@
 				"line": {
 					"say": "grace",
 					"text": "A basket of raw mangoes came for you, with a twist of salt. No name. The card just says, 'you sat down'.",
-					"mood": "calm"
+					"mood": "calm",
+					"aloud": true
 				}
 			},
 			{
@@ -631,7 +687,8 @@
 				"line": {
 					"say": "grace",
 					"text": "Somebody on the night bench asked for you last week. I said you'd be passing. She said, 'Yes. They always are.'",
-					"mood": "worried"
+					"mood": "worried",
+					"aloud": true
 				}
 			}
 		],
@@ -639,22 +696,26 @@
 			"guilty": {
 				"say": "iyer",
 				"text": "You still keep the list, don't you? The ones who didn't go home. Keep it. But put the others next to it. It's a longer list.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			},
 			"numb": {
 				"say": "iyer",
 				"text": "You went quiet somewhere in the second year. I was watching. I'm glad you came back. Some people only pretend to.",
-				"mood": "calm"
+				"mood": "calm",
+				"aloud": true
 			},
 			"angry": {
 				"say": "iyer",
 				"text": "You've shouted at every door in this building. Some of them are open now. I don't think that's a coincidence.",
-				"mood": "happy"
+				"mood": "happy",
+				"aloud": true
 			},
 			"relieved": {
 				"say": "iyer",
 				"text": "You still breathe out when somebody wakes up. I listen for it. Don't ever get too important for that.",
-				"mood": "happy"
+				"mood": "happy",
+				"aloud": true
 			}
 		}
 	}

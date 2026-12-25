@@ -409,7 +409,7 @@ AFTER_HOURS_TEXT = ("text", "title", "sub", "page", "row", "reply", "card", "sli
 
 
 # Stories with stand-ins for whoever the player's doctor could fall for.
-TWO_SIDED = ("after_hours.json", "thread_talks.json")
+TWO_SIDED = ("after_hours.json", "thread_talks.json", "chase.json")
 
 
 def for_side(name, side):

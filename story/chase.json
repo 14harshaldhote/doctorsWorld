@@ -1,0 +1,1171 @@
+{
+	"_about": "What the doctor is after once they have the chair (Chase): Mum asks on the ward phone, and the answer opens one of four chains (played by Web). The three that weren't picked go on without the doctor, one message each.",
+	"rules": {
+		"from_day": 29,
+		"gone_days": [
+			16,
+			27,
+			38
+		]
+	},
+	"paths": {
+		"best": {
+			"title": "The best surgeon you know",
+			"wanted": "to be the best surgeon in the state",
+			"line": "What you're after: the best surgeon in the state",
+			"page": [
+				"The list still hangs in the capital. There are ten names on it. You know what most of them are like at three in the morning, and you know whose number you'd ring.",
+				"Tom says that you hum now, in theatre. Nobody's told you. They're all afraid that you'll stop."
+			],
+			"gone": {
+				"from": "iyer",
+				"text": "The new surgeons' list is out. Somebody from Nashik is tenth. Thirty-four years old. I've sent flowers, and a polite question about the figures."
+			}
+		},
+		"clean": {
+			"title": "For everybody",
+			"wanted": "to clean this hospital up",
+			"line": "What you're after: a clean hospital",
+			"page": [
+				"It isn't clean. It's a hospital. But the dirt's on the floor now, where Sarla can get at it.",
+				"People still come and stand in front of the wall by the door. Some of them aren't even ill. They say that they only wanted to see it."
+			],
+			"gone": {
+				"from": "grace",
+				"text": "First of the month, Doctor. The envelopes are in the pigeonholes again. They've gone up by five hundred. I sent yours back. I said that you were out."
+			}
+		},
+		"love": {
+			"title": "Two rings",
+			"wanted": "somebody to come home to",
+			"line": "What you're after: somebody to come home to",
+			"page": [
+				"There's a crooked nameplate on the fourth floor, eleven minutes from the hospital. Ambulance twelve has started stopping at red signals.",
+				"Some nights your phone rings twice, and stops. Everybody on Ward 4 knows what it means. Nobody says a word, and Priya smiles at the drug chart."
+			],
+			"gone": {
+				"from": "amb",
+				"text": "Drove past your window tonight. The light was on. The light's always on. I ate the half with the chutney. It was getting cold."
+			}
+		},
+		"home": {
+			"title": "Medium",
+			"wanted": "a clinic back home",
+			"line": "What you're after: a clinic back home",
+			"page": [
+				"The board by the bus stand is still bigger than the door. The fan has been mended twice. There's a cauliflower on the table most Sundays, and nobody ever says who left it.",
+				"On the bus, the conductor calls out the stop by a new name. He calls it 'Doctor'."
+			],
+			"gone": {
+				"from": "dad",
+				"text": "The room by the bus stand has gone. It's a mobile shop now. They're nice boys. They've kept the fan."
+			}
+		}
+	},
+	"threads": {
+		"goal": {
+			"start": {
+				"if": "ending_chief"
+			},
+			"from_day": 29,
+			"wait": 1
+		},
+		"goal_best": {
+			"start": {
+				"if": "goal_best"
+			},
+			"from_day": 29,
+			"wait": 3
+		},
+		"goal_clean": {
+			"start": {
+				"if": "goal_clean"
+			},
+			"from_day": 29,
+			"wait": 3
+		},
+		"goal_love": {
+			"start": {
+				"if": "goal_love"
+			},
+			"from_day": 29,
+			"wait": 3
+		},
+		"goal_home": {
+			"start": {
+				"if": "goal_home"
+			},
+			"from_day": 29,
+			"wait": 3
+		}
+	},
+	"pieces": {
+		"goal_ask": {
+			"thread": "goal",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The ward phone",
+			"because": "You got the chair",
+			"title": "A short question",
+			"text": "The ward phone's for you. It's your mother. She's heard that you're the Chief now, and she has told the building, the milkman, and a man at a bus stop. She says that she has a short question, and that it isn't about food.",
+			"line": {
+				"say": "mum",
+				"text": "You've got what everybody wanted for you. Very good. Now tell me. What do you want?"
+			},
+			"diary": "Mum asked what I wanted. Nobody has asked me that since I was eleven. That time it was a bicycle.",
+			"choices": [
+				{
+					"id": "best",
+					"text": "To be the best surgeon in the state",
+					"after": "There's a pause. She'd like to know how many there are, and who's counting. Then she says that whoever counts them had better check that they've eaten.",
+					"line": {
+						"say": "mum",
+						"text": "The best! Achha. I'll tell the milkman. But sleep also, okay? The best ones sleep."
+					},
+					"flag": "goal_best"
+				},
+				{
+					"id": "clean",
+					"text": "To clean up this hospital",
+					"after": "She thinks that you mean the floors. You explain. There's a longer pause. She kept the books for a milk cooperative once, she says. She knows exactly what you mean.",
+					"line": {
+						"say": "mum",
+						"text": "Start with the small envelopes. The big ones hide behind them. And tell nobody until you've counted."
+					},
+					"flag": "goal_clean"
+				},
+				{
+					"id": "love",
+					"text": "Somebody to come home to",
+					"after": "It's the longest pause that there's ever been on this phone. When she speaks again it's very quietly, as if something might fly away. She doesn't ask who. She asks if they eat.",
+					"line": {
+						"say": "mum",
+						"text": "I'm not saying anything. I'm not. I'm only going to sit down for a minute. With the phone."
+					},
+					"flag": "goal_love"
+				},
+				{
+					"id": "home",
+					"text": "To open a clinic back home",
+					"after": "You hear her put down the phone, and walk away, and shout for your father. When he comes on he's out of breath, and he wants to know if you're serious.",
+					"line": {
+						"say": "mum",
+						"text": "Don't tell him that I cried. It's the onions. I haven't cut them yet, but it's the onions."
+					},
+					"flag": "goal_home"
+				}
+			],
+			"first": true
+		},
+		"best_1": {
+			"thread": "goal_best",
+			"kind": "staff",
+			"who": "iyer",
+			"kicker": "The doctors' room",
+			"because": "You told your mother that you wanted to be the best",
+			"title": "The list",
+			"text": "There's a list. It hangs in the state surgical society, and in the heads of about four hundred people. The ten best surgeons in the state. Dr. Iyer has brought you a copy, folded very small.",
+			"line": {
+				"say": "iyer",
+				"text": "I'm eleventh. I've been eleventh for nine years. It's a very stable condition."
+			},
+			"diary": "There are ten names on a list in the capital. Dr. Iyer's eleventh. I've seen her hands. I'd like to meet the ten.",
+			"choices": [
+				{
+					"id": "how",
+					"text": "Ask how one gets on it",
+					"after": "Two hundred operations on paper, and one with a man from the society standing behind you. He has a clipboard. He's never been known to say a word.",
+					"line": {
+						"say": "iyer",
+						"text": "Don't operate for the clipboard. Everybody does. He can smell it."
+					},
+					"trust": {
+						"iyer": 4
+					},
+					"flag": "best_asked"
+				},
+				{
+					"id": "first",
+					"text": "Ask who's first",
+					"after": "Dr. Nalini Deshmukh. Seventy-four years old, first for eleven years. You write to her that evening, on paper, and you tear up three of them before one's good enough.",
+					"line": {
+						"say": "iyer",
+						"text": "You wrote to her? Nobody writes to her! They write about her. What on earth did you say?"
+					},
+					"trust": {
+						"iyer": 4
+					},
+					"flag": "best_wrote"
+				}
+			]
+		},
+		"best_2": {
+			"thread": "goal_best",
+			"kind": "staff",
+			"who": "tom",
+			"kicker": "Theatre",
+			"because": "You asked about the list",
+			"title": "The man with the clipboard",
+			"text": "He's here. He's in the corner of the theatre, in a gown that's too long for him, with his clipboard in a sterile bag. There are two cases on the board. One's easy. The other one's next.",
+			"line": {
+				"say": "tom",
+				"text": "Easy one's at two. Next one's sugar is all over the place. He goes home at one, Doctor. I'm only mentioning it."
+			},
+			"diary": "A man with a clipboard watched me operate today. He said nothing for two hours. It was like being watched by a wardrobe.",
+			"choices": [
+				{
+					"id": "easy",
+					"text": "Ask him to stay for the easy one",
+					"after": "He stays. It takes eleven minutes, and it's perfect, and he writes down one word. Tom reads it upside down. The word is 'tidy'.",
+					"line": {
+						"say": "tom",
+						"text": "'Tidy.' I've been called that. It was about my locker."
+					},
+					"trust": {
+						"tom": 2
+					},
+					"flag": "best_tidy"
+				},
+				{
+					"id": "next",
+					"text": "Whoever's next is next",
+					"after": "It goes wrong twice. You put it right twice. By the end there's something on your shoe, and she's going to see her granddaughter's wedding. He fills the page, and then he turns it over.",
+					"line": {
+						"say": "tom",
+						"text": "He wrote on the back, Doctor. In all my years, I've never seen him turn it over."
+					},
+					"trust": {
+						"tom": 6
+					},
+					"flag": "best_next"
+				}
+			],
+			"needs": [
+				"best_1"
+			],
+			"days": 4,
+			"grown": {
+				"ops_won": 2
+			},
+			"or_days": 16
+		},
+		"best_3": {
+			"thread": "goal_best",
+			"kind": "staff",
+			"who": "khan",
+			"kicker": "The doctors' room",
+			"because": "The clipboard went home",
+			"title": "Three hospitals said no",
+			"text": "He's seventy-one, and three hospitals have sent him away. It can be done. It'll probably go badly, and the society counts the ones that go badly. Dr. Khan has put his file on your desk. She hasn't said what she thinks.",
+			"line": {
+				"say": "khan",
+				"text": "I can put him to sleep. I can probably wake him up. The bit in the middle's yours. So's the number."
+			},
+			"diary": "Three hospitals had looked at him and seen a number. I'd like to say that I didn't see it. I saw it. Then I read his name.",
+			"choices": [
+				{
+					"id": "take",
+					"text": "Take him",
+					"after": "Five hours. He wakes up. His kidneys don't. He dies on the ninth day, with his daughter there, and his own pillow. He'd said that he'd rather somebody tried.",
+					"line": {
+						"say": "khan",
+						"text": "He asked me your name before he went under. He wanted to know who had said yes."
+					},
+					"trust": {
+						"khan": 6
+					},
+					"flag": "best_took"
+				},
+				{
+					"id": "send",
+					"text": "Ring Dr. Deshmukh, and take him to her yourself",
+					"after": "She listens to all of it. 'Bring him tonight,' she says, 'and stay. I'll need somebody who knows his name.' You hold the retractor for five hours. He's asking for tea by the weekend.",
+					"line": {
+						"say": "khan",
+						"text": "You drove all night to hold a retractor. Nobody puts that on a list. I think that they should."
+					},
+					"trust": {
+						"khan": 6
+					},
+					"flag": "best_sent"
+				}
+			],
+			"needs": [
+				"best_2"
+			],
+			"days": 6,
+			"grown": {
+				"ops_won": 1
+			},
+			"or_days": 16
+		},
+		"best_4a": {
+			"thread": "goal_best",
+			"kind": "staff",
+			"who": "iyer",
+			"kicker": "The doctors' room",
+			"because": "You said yes to him",
+			"title": "Twelfth",
+			"text": "The new list's out. You're twelfth. You'd have been ninth, but there's a column for the ones that go badly, and he's in it. The society is sorry. It has used its best envelope.",
+			"line": {
+				"say": "iyer",
+				"text": "Twelfth. That's right behind me. I've never had anybody behind me before that I'd turn round for."
+			},
+			"diary": "I'm the twelfth best surgeon in the state. I know exactly which three places he cost me. I've looked, and I don't want them back.",
+			"choices": [
+				{
+					"id": "file",
+					"text": "Put the envelope in his file",
+					"after": "You put it behind the page that he'd signed. It isn't a bad place for it. His daughter rings that week. She'd like to know if you're eating.",
+					"line": {
+						"say": "iyer",
+						"text": "That's the only list worth being on, Doctor. The people who ring you afterwards."
+					},
+					"trust": {
+						"iyer": 5
+					},
+					"ease": 8
+				},
+				{
+					"id": "nine",
+					"text": "Ask what happened to her, nine years ago",
+					"after": "She'd been tenth, she says. Then she took a man that three hospitals had refused. She tells you this while she looks for her glasses, which are on her head.",
+					"line": {
+						"say": "iyer",
+						"text": "He's got a petrol pump now. He sends me a calendar. Eleventh's a very good number, Doctor. So's twelfth."
+					},
+					"trust": {
+						"iyer": 6
+					},
+					"ease": 8
+				}
+			],
+			"needs": [
+				"best_3"
+			],
+			"days": 7,
+			"if": "best_took"
+		},
+		"best_4b": {
+			"thread": "goal_best",
+			"kind": "staff",
+			"who": "iyer",
+			"kicker": "The doctors' room",
+			"because": "You held the retractor",
+			"title": "Tenth",
+			"text": "The new list's out. You're tenth. They've spelled your name wrong, but it's tenth. Dr. Iyer has carried the envelope up herself, two stairs at a time. She's still eleventh.",
+			"line": {
+				"say": "iyer",
+				"text": "One ahead of me! Good. I was getting very tired of the view."
+			},
+			"diary": "Tenth. There's a certificate, and my name's wrong on it. It turns out that I still know who I am.",
+			"choices": [
+				{
+					"id": "board",
+					"text": "Put it on the noticeboard",
+					"after": "Dr. Sethi has his picture taken with it. Somebody's mother asks Priya what it's for. Priya says that it's like the cricket, and she nods.",
+					"line": {
+						"say": "iyer",
+						"text": "Enjoy it until Thursday. On Thursday there's a hernia who hasn't heard about it."
+					},
+					"trust": {
+						"iyer": 3
+					}
+				},
+				{
+					"id": "give",
+					"text": "Ring the society, and tell them who taught you",
+					"after": "There's a silence, and then a drawer. They'd had her file the whole time. It was stuck to the back of somebody else's.",
+					"line": {
+						"say": "iyer",
+						"text": "NINE years? I've been stuck to the back of Dr. Bhatt for NINE YEARS?"
+					},
+					"trust": {
+						"iyer": 9
+					},
+					"flag": "best_gave"
+				}
+			],
+			"needs": [
+				"best_3"
+			],
+			"days": 7,
+			"if": "best_sent"
+		},
+		"best_5": {
+			"thread": "goal_best",
+			"kind": "staff",
+			"who": "tom",
+			"kicker": "The theatre corridor",
+			"because": "The list came out",
+			"title": "First",
+			"text": "There's an old woman in the theatre corridor, in a gown, in her own clogs. She came on the night train. Nobody told her which theatre it was. She followed the humming. It's Dr. Nalini Deshmukh, and she'd like to watch.",
+			"line": {
+				"say": "pf_old_firm",
+				"name": "Dr. Nalini Deshmukh",
+				"text": "Eleven years I've been first. Do you know what's up there? A parking space. Show me your hands."
+			},
+			"diary": "The best surgeon in the state came to look at my hands. She counted my stitches under her breath. So did I. We got the same number.",
+			"choices": [
+				{
+					"id": "watch",
+					"text": "Operate, and let her watch",
+					"after": "She doesn't say a word for two hours. When you close, she's standing so near that you can hear her counting the stitches. She takes the name sticker off her own gown, and presses it on to yours.",
+					"line": {
+						"say": "pf_old_firm",
+						"name": "Dr. Nalini Deshmukh",
+						"text": "I can't put you on the list. I'm only on it. But if it's ever me on that table, Doctor, I'll ask for you."
+					},
+					"trust": {
+						"tom": 4
+					},
+					"flag": "goal_done",
+					"ease": 12
+				},
+				{
+					"id": "assist",
+					"text": "Hand her the knife, and assist",
+					"after": "Her hands shake until the knife's in them, and then they don't. Halfway through she stops, and holds it out to you. 'Go on,' she says. 'I've got a train.'",
+					"line": {
+						"say": "pf_old_firm",
+						"name": "Dr. Nalini Deshmukh",
+						"text": "That's how it was done for me. Somebody stepped back. Don't forget to step back, Doctor. That's all there is at the top."
+					},
+					"trust": {
+						"tom": 4
+					},
+					"flag": "goal_done",
+					"ease": 12
+				}
+			],
+			"needs": [
+				"best_4a",
+				"best_4b"
+			],
+			"days": 7
+		},
+		"clean_1": {
+			"thread": "goal_clean",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The pigeonholes",
+			"because": "You told your mother that you'd clean this place up",
+			"title": "An envelope for you",
+			"text": "There's an envelope in your pigeonhole, with your name typed on it. Four thousand two hundred rupees, in new notes, and a printed list. They're the patients that you've sent across the road for scans this month. You'd thought you were only sending them for scans.",
+			"line": {
+				"say": "grace",
+				"text": "There's one in every pigeonhole, Doctor. First of the month. Most people think of it as the weather."
+			},
+			"diary": "My own name, typed, on an envelope. I hadn't known that I was for sale. I hadn't known that I was so cheap, either.",
+			"choices": [
+				{
+					"id": "write",
+					"text": "Count it in front of her, and write it down",
+					"after": "The date, the amount, the numbers on the notes. She signs as your witness. You take it down to the hospital's safe, and the man there asks what he's meant to call it.",
+					"line": {
+						"say": "grace",
+						"text": "Call it 'evidence', I told him. He had to sit down. He's got one at home."
+					},
+					"trust": {
+						"grace": 5
+					},
+					"flag": "clean_wrote"
+				},
+				{
+					"id": "back",
+					"text": "Take it back across the road",
+					"after": "They're very polite. They bring you a cold drink. It isn't a bribe, they say, it's a thank you. You ask which of the patients on the list had wanted to thank you.",
+					"line": {
+						"say": "grace",
+						"text": "You went in there in your coat? The whole tea stall's talking about it. Rafiq says you've got a stool for life."
+					},
+					"trust": {
+						"grace": 5
+					},
+					"flag": "clean_back"
+				}
+			]
+		},
+		"clean_2": {
+			"thread": "goal_clean",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The doctors' room",
+			"because": "You wouldn't keep the envelope",
+			"title": "The box",
+			"text": "You've put a box in the doctors' room, with a slot in the lid. ENVELOPES, it says. NO QUESTIONS. It's been there for a week, and nobody's said one word about it. This morning Priya picked it up and shook it.",
+			"line": {
+				"say": "priya",
+				"text": "It doesn't rattle, Doctor. It's too full to rattle! One of them's got a note on it. It says, 'Sorry. Since 2019.'"
+			},
+			"diary": "Put a box out for the envelopes. No questions. It filled up in a week. There's more conscience in this building than I'd thought. It only needed a slot.",
+			"choices": [
+				{
+					"id": "scanner",
+					"text": "Mend our own scanner with it",
+					"after": "It's been waiting four years for a part. It turns out that the part costs exactly eleven envelopes. By Friday nobody has to cross the road.",
+					"line": {
+						"say": "priya",
+						"text": "The scanner said thank you. It didn't really. It said 'warming up'. But I nearly cried."
+					},
+					"trust": {
+						"priya": 5
+					},
+					"flag": "clean_scan"
+				},
+				{
+					"id": "total",
+					"text": "Put the total on the noticeboard",
+					"after": "One lakh eighteen thousand. There aren't any names. People stand in front of that number for a long time. Later, somebody adds two words under it: 'This month.'",
+					"line": {
+						"say": "priya",
+						"text": "Everybody's being very nice to everybody. It's like the morning after a party that nobody wants to talk about."
+					},
+					"trust": {
+						"priya": 4
+					},
+					"flag": "clean_total"
+				}
+			],
+			"needs": [
+				"clean_1"
+			],
+			"days": 6
+		},
+		"clean_3": {
+			"thread": "goal_clean",
+			"kind": "staff",
+			"who": "tom",
+			"kicker": "Your office",
+			"because": "The box filled up",
+			"title": "A visitor",
+			"text": "Mr. Chawla from across the road has come to see you. He's brought a box of sweets, and a lawyer. The sweets are very good. He has friends on the board, he says. He's heard that you walk home by the canal.",
+			"line": {
+				"say": "pm_mid_sharp",
+				"name": "Mr. Chawla, scans",
+				"text": "Nobody's threatening anybody, Doctor. I'm only saying that it's a dangerous city. Have a laddoo."
+			},
+			"diary": "A man offered me a laddoo and a warning. The laddoo was better made.",
+			"choices": [
+				{
+					"id": "tom",
+					"text": "Ask him to say that again, for Tom",
+					"after": "Tom comes in with a pen, sits down, and asks him how he spells 'dangerous'. The lawyer closes his file. He thinks that they'll be going.",
+					"line": {
+						"say": "tom",
+						"text": "I've got it all down. With the laddoo. 'Offered: one laddoo, motichoor.' It's a very complete statement."
+					},
+					"trust": {
+						"tom": 6
+					},
+					"flag": "clean_tom"
+				},
+				{
+					"id": "door",
+					"text": "Open the door, and leave it open",
+					"after": "It's visiting hour. Forty people in the corridor stop talking. Mr. Chawla looks at the forty people. Eleven of them have paid his bills.",
+					"line": {
+						"say": "tom",
+						"text": "One old lady asked him if he was the scan man. She'd brought her bill. He's still out there, Doctor. He's still explaining."
+					},
+					"trust": {
+						"tom": 5
+					},
+					"flag": "clean_door"
+				}
+			],
+			"needs": [
+				"clean_2"
+			],
+			"days": 6
+		},
+		"clean_4": {
+			"thread": "goal_clean",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The boardroom",
+			"because": "You didn't take the laddoo",
+			"title": "Line seven",
+			"text": "The board's voting on a rule: every price on the wall, and every cut that anybody gets. Mrs. Rajan has the last vote, and a cousin with a laboratory. She's told you about the cousin herself.",
+			"line": {
+				"say": "rajan",
+				"text": "I'm telling you before you find out, Doctor. He's a very boring cousin. I've never liked him as much as he thinks."
+			},
+			"diary": "Eleven important people couldn't explain line seven. The woman who'd paid it had been wondering for two years.",
+			"choices": [
+				{
+					"id": "read",
+					"text": "Read them one bill",
+					"after": "You don't say 'corruption'. You read out one bill: a woman of sixty, one knee, nine lines. You say what each line was for. Then you get to line seven, and you stop, because it wasn't for anything.",
+					"line": {
+						"say": "rajan",
+						"text": "Carried. My cousin won't be coming for Diwali. That's two good things out of one vote."
+					},
+					"trust": {
+						"grace": 4
+					},
+					"flag": "clean_rule"
+				},
+				{
+					"id": "woman",
+					"text": "Bring the woman with the bill",
+					"after": "She's never been above the ground floor. She holds it up, and asks which of them can explain line seven to her. Eleven people look at line seven.",
+					"line": {
+						"say": "rajan",
+						"text": "None of us could, Doctor. I've got a degree in it. Carried. And she's getting an apology, in writing, for line seven."
+					},
+					"trust": {
+						"grace": 5
+					},
+					"flag": "clean_rule"
+				}
+			],
+			"needs": [
+				"clean_3"
+			],
+			"days": 7
+		},
+		"clean_5": {
+			"thread": "goal_clean",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The front door",
+			"because": "Line seven came off the bill",
+			"title": "Every price",
+			"text": "There's a new wall by the front door. It's got every price on it, in four languages, in letters that an old man can read without his glasses. There's a crowd in front of it. A small boy's reading it out to his grandfather, like a story.",
+			"line": {
+				"say": "grace",
+				"text": "First of the month today, Doctor. I looked in the pigeonholes. There was a wedding card in one. And a spider."
+			},
+			"diary": "Every price in the building's on a wall by the door now. A boy read it to his grandfather like a story. It's got a happy ending. It says 'for everybody'.",
+			"choices": [
+				{
+					"id": "listen",
+					"text": "Stand in the crowd and listen",
+					"after": "'Two hundred and forty,' reads the boy. 'For everybody.' His grandfather asks him to read the last part again. He reads it again.",
+					"line": {
+						"say": "grace",
+						"text": "All my life I've said, 'ask at the counter'. Today a patient told ME the price. And he was right."
+					},
+					"trust": {
+						"grace": 6
+					},
+					"flag": "goal_done",
+					"ease": 12
+				},
+				{
+					"id": "own",
+					"text": "Look in your own pigeonhole",
+					"after": "There's an envelope. There's no money in it. There's one sheet, with four lines on it, in four different handwritings. 'I've stopped.' 'Me too.' 'Also.' 'It was never the weather.'",
+					"line": {
+						"say": "grace",
+						"text": "Don't try to guess whose writing it is. I know. I trained two of them. Put it with the good things."
+					},
+					"trust": {
+						"grace": 6
+					},
+					"flag": "goal_done",
+					"ease": 12
+				}
+			],
+			"needs": [
+				"clean_4"
+			],
+			"days": 8
+		},
+		"love_1a": {
+			"thread": "goal_love",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The ambulance bay",
+			"because": "You told your mother that you wanted somebody to come home to",
+			"title": "The nineteenth",
+			"text": "Ambulance twelve's in the bay with its engine off. {amb} Rane has a calendar open on the bonnet, a paper one. In the next six weeks there's exactly one evening when neither of you is on duty. It's got a ring round it.",
+			"line": {
+				"say": "amb",
+				"text": "The nineteenth. Both of us, awake, in clothes without pockets. I've told Sandeep, if he rings, somebody had better be dead."
+			},
+			"diary": "We have found one evening. It's in pen. The whole hospital's being very careful not to say anything about it, very loudly.",
+			"choices": [
+				{
+					"id": "pen",
+					"text": "Write it in pen",
+					"after": "You write it on the back of the duty roster, in pen, where a hundred people will see it. By evening somebody has drawn a small ambulance next to it.",
+					"line": {
+						"say": "amb",
+						"text": "Pen! You've put me in pen. My mother has waited thirty years for somebody to put me in pen."
+					},
+					"trust": {
+						"amb": 6
+					},
+					"ease": 4
+				},
+				{
+					"id": "what",
+					"text": "Ask what people do, on an evening off",
+					"after": "Neither of you knows. {amb} thinks that people go to places. You think that they sit down. You agree to try both.",
+					"line": {
+						"say": "amb",
+						"text": "We'll eat something hot, while it's hot. I've heard about people who do that."
+					},
+					"trust": {
+						"amb": 5
+					},
+					"ease": 4
+				}
+			],
+			"if": "amb_love|amb_this"
+		},
+		"love_1b": {
+			"thread": "goal_love",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The ambulance bay",
+			"because": "You told your mother that you wanted somebody to come home to",
+			"title": "The half with the chutney",
+			"text": "There's a vada pav on the bonnet of ambulance twelve, in two halves, on a clean glove packet. {amb} Rane has eaten {amb_her} half. The other one has been sitting there for twenty minutes, going cold on purpose.",
+			"line": {
+				"say": "amb",
+				"text": "I wasn't waiting. I was parked. It's just that it's the half with the chutney."
+			},
+			"diary": "I ate half a cold vada pav in the ambulance bay. I'd been walking past it for weeks. I'm supposed to be good at noticing things.",
+			"choices": [
+				{
+					"id": "eat",
+					"text": "Sit down and eat it",
+					"after": "It's cold. It's the best thing that you've eaten all month. You don't talk. Somewhere in the middle of not talking, your shoulders stop being polite to each other.",
+					"line": {
+						"say": "amb",
+						"text": "You didn't look at your phone. Eleven minutes. I timed it. I time everything."
+					},
+					"trust": {
+						"amb": 8
+					},
+					"ease": 4
+				},
+				{
+					"id": "sorry",
+					"text": "Say that you've been very bad at this",
+					"after": "{amb} thinks about it, and says yes. Then {amb} moves up, and there's room on the step for two.",
+					"line": {
+						"say": "amb",
+						"text": "I kept that half every night, you know. Sandeep ate them. He's put on four kilos because of you."
+					},
+					"trust": {
+						"amb": 8
+					},
+					"ease": 4
+				}
+			],
+			"if": "!amb_love&!amb_this"
+		},
+		"love_2": {
+			"thread": "goal_love",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "A restaurant. A real one",
+			"because": "There was one evening in the calendar",
+			"title": "Something hot",
+			"text": "There are two plates on the table, and both of them are hot. {amb} has just picked up a spoon. At the next table an uncle has gone a very bad colour, with his hand at his throat. You look at him. You look at each other.",
+			"line": {
+				"say": "amb",
+				"text": "Don't say it. I know. You take the back. I'll take the plates."
+			},
+			"diary": "Had dinner. It was hot when it came. There was an incident with some paneer. We've agreed to call it a success.",
+			"choices": [
+				{
+					"id": "go",
+					"text": "Get up, both of you",
+					"after": "It was a piece of paneer. It's on the wall now. He's buying ice cream for the whole restaurant, and your dal has a skin on it.",
+					"line": {
+						"say": "amb",
+						"text": "Four on the back, and then you squeezed, and you counted out loud! I'd marry you for the counting alone."
+					},
+					"trust": {
+						"amb": 7
+					},
+					"ease": 4
+				},
+				{
+					"id": "wait",
+					"text": "Ask him one thing first: 'Can you cough?'",
+					"after": "He can. It flies. He goes back to his paneer as if nothing had happened, and you both sit down again. It took the two of you eleven years to learn how to not get up.",
+					"line": {
+						"say": "amb",
+						"text": "If they can cough, let them cough. Look at us. Sitting. It's practically a holiday."
+					},
+					"trust": {
+						"amb": 7
+					},
+					"ease": 5
+				}
+			],
+			"needs": [
+				"love_1a",
+				"love_1b"
+			],
+			"days": 6
+		},
+		"love_3": {
+			"thread": "goal_love",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The desk",
+			"because": "You had a dinner that was nearly hot",
+			"title": "Twelve isn't answering",
+			"text": "It's ten past seven. You've been listening for ambulance twelve since half past six, without noticing that you were. The control room says that there's been something on the flyover. They say 'something' in the voice that you use yourself.",
+			"line": {
+				"say": "priya",
+				"text": "They don't know, Doctor. They really don't. Sit down. No? Then stand. I'll stand as well."
+			},
+			"diary": "Nineteen minutes. I tell families to wait for longer than that every day, and I say it so nicely.",
+			"choices": [
+				{
+					"id": "bay",
+					"text": "Go down to the bay, and wait",
+					"after": "You stand there for nineteen minutes. Then twelve comes in, on three good tyres, at the speed of a wedding. {amb} gets down, and stops, and sees your face.",
+					"line": {
+						"say": "amb",
+						"text": "It was only the radio. I stopped at every signal on the way. I thought, somebody up there's counting."
+					},
+					"trust": {
+						"amb": 8,
+						"priya": 3
+					},
+					"ease": 4
+				},
+				{
+					"id": "ring",
+					"text": "Ring, and let it ring",
+					"after": "It rings out. You try to read a chart, and it isn't in any language that you know. Then your phone lights up. It rings twice, and stops.",
+					"line": {
+						"say": "amb",
+						"text": "Two rings means I'm fine. The radio's dead, not me. I had one hand free. So I rang you."
+					},
+					"trust": {
+						"amb": 8,
+						"priya": 3
+					},
+					"ease": 4
+				}
+			],
+			"needs": [
+				"love_2"
+			],
+			"days": 7
+		},
+		"love_4": {
+			"thread": "goal_love",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "Eleven minutes from here",
+			"because": "Twelve came home",
+			"title": "A box with a button",
+			"text": "There's a flat on the fourth floor, eleven minutes from the hospital. There's a lift. {amb} is standing in front of it with one hand flat on the wall, breathing like somebody who's teaching somebody else to breathe.",
+			"line": {
+				"say": "amb",
+				"text": "I carry people out of burning cars. It's a box with a button. It's only a box with a button."
+			},
+			"diary": "Four floors, a plant, and somebody who's afraid of exactly one thing in the world. I'm not telling anybody which.",
+			"choices": [
+				{
+					"id": "stairs",
+					"text": "Take the stairs, all four floors",
+					"after": "A bag of groceries each. On the third landing there's a plant that belongs to nobody. By the fourth floor, it belongs to you.",
+					"line": {
+						"say": "amb",
+						"text": "You didn't say one clever thing. Not on any of the landings. That's when I knew."
+					},
+					"trust": {
+						"amb": 8
+					},
+					"ease": 5
+				},
+				{
+					"id": "stand",
+					"text": "Stand in it together, with the doors open",
+					"after": "Nobody presses anything. Ten minutes. A small girl gets in, looks at the two of you, and asks which floor. {amb} thinks about it for a long time.",
+					"line": {
+						"say": "amb",
+						"text": "I said 'four'! I said it out loud! I had my eyes shut, and you were counting. Don't ever stop doing that."
+					},
+					"trust": {
+						"amb": 8
+					},
+					"ease": 5
+				}
+			],
+			"needs": [
+				"love_3"
+			],
+			"days": 7
+		},
+		"love_5": {
+			"thread": "goal_love",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The fourth floor",
+			"because": "You climbed four floors",
+			"title": "Both names",
+			"text": "The nameplate has come, for the door on the fourth floor. It's got two names on it. Half of Ward 4 is on the landing. Sister Grace has brought a pressure cooker. Dr. Iyer has brought an umbrella, and won't say why.",
+			"line": {
+				"say": "amb",
+				"text": "Yours first. No, mine. No. Put them next to each other, and let the postman work it out."
+			},
+			"diary": "There's a door with two names on it, and one of them's mine. It's crooked. I put it up myself. I've never been so proud of such bad work.",
+			"choices": [
+				{
+					"id": "screw",
+					"text": "Screw it on yourself",
+					"after": "You've put pins in hips. This takes you four goes, and it isn't straight. Everybody on the landing has an opinion about it. Nobody's allowed to touch it.",
+					"line": {
+						"say": "grace",
+						"text": "It's crooked, Doctor. Leave it. That's how you can tell that somebody lives there."
+					},
+					"trust": {
+						"amb": 10,
+						"grace": 3
+					},
+					"flag": "goal_done",
+					"ease": 12
+				},
+				{
+					"id": "dal",
+					"text": "Ask what's on the stove",
+					"after": "Dal, on a low flame, since six. When they've all gone home, the two of you sit down. It's hot. You eat it while it's hot, and nobody anywhere near you is choking.",
+					"line": {
+						"say": "amb",
+						"text": "Listen. That's Sandeep, going past in twelve. He's stopped at the signal. I taught him that."
+					},
+					"trust": {
+						"amb": 10
+					},
+					"flag": "goal_done",
+					"ease": 12
+				}
+			],
+			"needs": [
+				"love_4"
+			],
+			"days": 8
+		},
+		"home_1": {
+			"thread": "goal_home",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The ward phone",
+			"because": "You told your mother about a clinic",
+			"title": "A room by the bus stand",
+			"text": "Your father's on the ward phone. He never rings the ward phone. The old dispensary by the bus stand's been shut for three years, he says, and he knows the landlord from the bank. He isn't suggesting anything. He's only reading you the rent.",
+			"line": {
+				"say": "dad",
+				"text": "Nineteen hundred a month. With a fan! I'm not saying anything. I'm only saying that there's a fan."
+			},
+			"diary": "Dad has rented a room by the bus stand. He's told me about the fan four times. I think that he's bought the fan.",
+			"choices": [
+				{
+					"id": "hold",
+					"text": "Ask him to hold it for a month",
+					"after": "There's a noise like a man putting his hand over a phone and shouting to a kitchen. Then he's back, and very calm. He says that he'll see what he can do.",
+					"line": {
+						"say": "dad",
+						"text": "I've paid for three. I paid on Monday. I was only ringing to find out if I'd been right."
+					},
+					"flag": "home_held",
+					"ease": 3
+				},
+				{
+					"id": "who",
+					"text": "Ask where people go now",
+					"after": "They take the bus, he says. Two hours, if it comes. Old Mrs. Phadke didn't take it, because of the fare, and then it was late. He reads you the rent again.",
+					"line": {
+						"say": "dad",
+						"text": "I'm not a doctor. I'm a father with a key. That's what I've got. A key, and a fan."
+					},
+					"flag": "home_key",
+					"ease": 3
+				}
+			]
+		},
+		"home_2": {
+			"thread": "goal_home",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "Home. A Sunday",
+			"because": "Your father rented a room",
+			"title": "Number one hundred and sixty",
+			"text": "It's your first Sunday off in two months, and you've spent it in a room with one table and one fan. You'd told your father ten people, to try it out. He'd told the bus conductor.",
+			"line": {
+				"say": "anu",
+				"text": "A hundred and sixty! I ran out of numbers. The last forty have got playing cards."
+			},
+			"diary": "A hundred and sixty people came to see if it was true. One of them was the king of hearts.",
+			"choices": [
+				{
+					"id": "all",
+					"text": "See every one of them",
+					"after": "You finish at twenty to eleven at night. The last one's the king of hearts. He's got a cough, and he's brought you a cauliflower.",
+					"line": {
+						"say": "mum",
+						"text": "Eat. No, sit, and then eat. A hundred and sixty people, and you didn't ask one of them to hurry. I was watching."
+					},
+					"flag": "home_all",
+					"ease": 6
+				},
+				{
+					"id": "sort",
+					"text": "Teach Anu three questions, and let her sort them",
+					"after": "She's got it in five minutes. By four o'clock she's found a heart attack under the neem tree, being polite. He's on his way to Riverside before he can apologise.",
+					"line": {
+						"say": "anu",
+						"text": "He said he hadn't wanted to bother anybody. I found him with three questions. I think I know what I want to be."
+					},
+					"flag": "home_anu",
+					"ease": 6
+				}
+			],
+			"needs": [
+				"home_1"
+			],
+			"days": 6
+		},
+		"home_3": {
+			"thread": "goal_home",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "The desk",
+			"because": "A hundred and sixty people came",
+			"title": "The other six days",
+			"text": "It's a good clinic. It's open for one day in seven. For the other six there's a board on the door with your number on it, and your phone's full of people who are ill on a Tuesday. Zoya has heard about the board.",
+			"line": {
+				"say": "zoya",
+				"text": "I've seen it. It's a very sad board. Do you need somebody for Tuesdays?"
+			},
+			"diary": "People are ill on Tuesdays as well. I hadn't thought of that. I'd thought about the paint.",
+			"choices": [
+				{
+					"id": "tuesday",
+					"text": "Tuesdays, and a proper salary",
+					"after": "She asks for one thing, a cupboard that locks. On the first Tuesday she rings you four times. On the second one, once.",
+					"line": {
+						"say": "zoya",
+						"text": "I delivered a BABY! In the room with the FAN! They've called her Mangala, because it's Tuesday!"
+					},
+					"trust": {
+						"zoya": 7
+					},
+					"flag": "home_zoya",
+					"ease": 4
+				},
+				{
+					"id": "shobha",
+					"text": "Train somebody who lives there",
+					"after": "Shobha's the postman's daughter. She's nineteen, and she knows which house has which cough. You teach her blood pressure, sugar, fever, and when to shout. She's very good at when to shout.",
+					"line": {
+						"say": "zoya",
+						"text": "I went on Tuesday, to help. She sent me to wash my hands. Twice! I like her so much."
+					},
+					"trust": {
+						"zoya": 5
+					},
+					"flag": "home_shobha",
+					"ease": 4
+				}
+			],
+			"needs": [
+				"home_2"
+			],
+			"days": 7
+		},
+		"home_4": {
+			"thread": "goal_home",
+			"kind": "staff",
+			"who": "grace",
+			"kicker": "The lift",
+			"because": "The door opened on a Tuesday",
+			"title": "A building",
+			"text": "There's a letter from the district. The clinic's going so well that they'd like to give it a building. Ten beds. They'd like you to come and run it, all seven days. You read it in the lift, and you go past your floor.",
+			"line": {
+				"say": "grace",
+				"text": "Three times you've gone up and down, Doctor. Baban thinks that you're ill. Show me the letter."
+			},
+			"diary": "Ten beds, a tin roof and my name on the letter. I went past my floor three times. The lift didn't say anything. It's a good listener.",
+			"choices": [
+				{
+					"id": "share",
+					"text": "Stay here, and share it out",
+					"after": "Three days there, four days here, and a list of eleven people who'll take turns. Nobody that you asked has said no. Dr. Bhatt wanted to know if there was parking.",
+					"line": {
+						"say": "grace",
+						"text": "I'm on it too. Second Sunday of the month. Somebody has to teach that girl to fold a sheet."
+					},
+					"trust": {
+						"grace": 6
+					},
+					"flag": "home_share",
+					"ease": 4
+				},
+				{
+					"id": "day",
+					"text": "Say yes, one day. Not yet",
+					"after": "You write that you'll come when there are ten doctors here who don't need you any more. You count them on the way home. You get as far as seven.",
+					"line": {
+						"say": "grace",
+						"text": "Seven? I'd have said six. But you've always been generous about Dr. Sethi."
+					},
+					"trust": {
+						"grace": 5
+					},
+					"flag": "home_later",
+					"ease": 4
+				}
+			],
+			"needs": [
+				"home_3"
+			],
+			"days": 7
+		},
+		"home_5": {
+			"thread": "goal_home",
+			"kind": "staff",
+			"who": "priya",
+			"kicker": "Home. The bus stand",
+			"because": "They offered you a building",
+			"title": "Medium",
+			"text": "There's a new board over the door by the bus stand. It's got your name on it, in letters bigger than the door. Your father has been standing across the road since the morning, in case anybody would like it explained.",
+			"line": {
+				"say": "dad",
+				"text": "I asked for medium! The painter's a friend. He said, for a doctor from here, this IS medium."
+			},
+			"diary": "Eleven people got down from the bus today. Dad counted them twice. He's going to tell the milkman, the bank, and probably the bus.",
+			"choices": [
+				{
+					"id": "road",
+					"text": "Stand across the road with him",
+					"after": "The bus stops. Nobody gets on. Eleven people get down, and they walk across the road, and they go in under the board.",
+					"line": {
+						"say": "dad",
+						"text": "Did you see? They got DOWN. All my life, people only ever got on that bus to be made better."
+					},
+					"flag": "goal_done",
+					"ease": 14
+				},
+				{
+					"id": "ribbon",
+					"text": "Ask your mother to cut the ribbon",
+					"after": "She doesn't want to. She's got flour on her hands. She cuts it with the kitchen scissors, in two goes. Then she walks in, sits down on the bench, and says that she's got a knee.",
+					"line": {
+						"say": "mum",
+						"text": "I'm number one! I've waited years for this appointment. Look at my knee, and don't tell me to lose weight."
+					},
+					"flag": "goal_done",
+					"ease": 14
+				}
+			],
+			"needs": [
+				"home_4"
+			],
+			"days": 8
+		}
+	}
+}
