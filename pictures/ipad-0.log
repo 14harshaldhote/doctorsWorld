@@ -70,16 +70,3 @@ saved shots/ipad-45-night.png
 saved shots/ipad-46-trauma.png
 saved shots/ipad-47-pooja.png
 saved shots/ipad-48-family.png
-saved shots/ipad-49-rao.png
-saved shots/ipad-50-review.png
-saved shots/ipad-51-promoted.png
-saved shots/ipad-52-settings.png
-saved shots/ipad-53b-pause-menu.png
-saved shots/ipad-53-settings-paused.png
-saved shots/ipad-54-larger-text.png
-WARNING: 40 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 10 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
-ERROR: 4 RID allocations of type 'N26RendererEnvironmentStorage11EnvironmentE' were leaked at exit.
-ERROR: 4 RID allocations of type 'N17RendererSceneCull6CameraE' were leaked at exit.
