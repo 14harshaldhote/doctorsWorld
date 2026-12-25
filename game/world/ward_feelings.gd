@@ -215,12 +215,12 @@ func _tick_triggered(delta: float) -> void:
 	# days or good ones, or the next piece of something the doctor started.
 	if _breath < float(Web.rule("free_for", 25)):
 		return
-	id = Storyteller.due(ward.profile, ward.present)
+	id = Storyteller.due(ward.profile, ward.about)
 	if not id.is_empty():
 		Storyteller.queued(ward.profile)
 		moments.append({"moment": id, "patient": null})
 		return
-	id = Web.due(ward.profile, ward.present)
+	id = Web.due(ward.profile, ward.about)
 	if not id.is_empty():
 		Web.queued(ward.profile)
 		moments.append({"moment": id, "patient": null})
@@ -228,7 +228,7 @@ func _tick_triggered(delta: float) -> void:
 	# Or somebody whose mood has got the better of them.
 	if _breath < float(Moods.rule("free_for", 30)):
 		return
-	id = Moods.due(ward.profile, ward.present)
+	id = Moods.due(ward.profile, ward.about)
 	if not id.is_empty():
 		Moods.queued(ward.profile, id)
 		moments.append({"moment": id, "patient": null})

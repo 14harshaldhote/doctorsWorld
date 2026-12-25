@@ -2411,7 +2411,10 @@ only written, and `tools/playthrough.gd` puts the said ones into each day's
 - **When a card comes.** In the pause after something is finished
   (`WardFeelings.PAUSE`), once enough of the day has gone by: free seconds
   count, and so do a part of the story (`BEAT`) and a patient seen (`SEEN`).
-  Never on the way to a patient or while somebody red waits. The order:
+  Never on the way to a patient or while somebody red waits. Who a card is
+  about has to be at work that day (`Ward.about`), not on the ward: Tom hardly
+  ever is, and his stories used to wait for him. The long play fails if a
+  piece of a chain waits more than 45 days (`tools/soak.gd`). The order:
   `Triggered` (its own place in the day), then one of `Storyteller`, `Web`,
   `Moods` and `Firsts`.
 

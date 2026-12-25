@@ -176,7 +176,7 @@ static func _death_yesterday(profile: PlayerProfile) -> bool:
 	return profile.wall.any(func(entry: Dictionary) -> bool: return int(entry.get("day", 0)) == profile.day - 1)
 
 
-## The act due now, or "": somebody on the floor whose mood has got the better
+## The act due now, or "": somebody at work whose mood has got the better
 ## of them. The strongest mood goes first.
 static func due(profile: PlayerProfile, present: Callable) -> String:
 	if profile.day < int(rule("from_day", 5)) or profile.count(Firsts.DAY) == profile.day:

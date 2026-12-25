@@ -717,6 +717,13 @@ func present(id: String) -> bool:
 	return rig != null and rig.visible
 
 
+## Whether somebody is at work today, on the ward or anywhere else in the
+## building. Enough for a card that takes place at the gate or in the
+## doctors' room.
+func about(id: String) -> bool:
+	return present(id) or (StoryBook.cast().has(id) and not Threads.away(id, profile.day))
+
+
 func _hide(id: String) -> void:
 	var rig := rig_for(id)
 	if rig == null:

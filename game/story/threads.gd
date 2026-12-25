@@ -94,11 +94,16 @@ static func is_open(profile: PlayerProfile, part: Dictionary, day: int) -> bool:
 ## True when somebody in a part isn't at Riverside that day ("away":
 ## Sister Grace has her operation, Tom is a patient himself).
 static func _is_away(part: Dictionary, day: int) -> bool:
-	var away: Dictionary = book().get("away", {})
 	for id: String in _names_in(part):
-		if away.has(id) and day >= int((away[id] as Array)[0]) and day <= int((away[id] as Array)[1]):
+		if away(id, day):
 			return true
 	return false
+
+
+## True on the days somebody isn't at work.
+static func away(id: String, day: int) -> bool:
+	var days: Dictionary = book().get("away", {})
+	return days.has(id) and day >= int((days[id] as Array)[0]) and day <= int((days[id] as Array)[1])
 
 
 ## Everybody a part needs, by id.

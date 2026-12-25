@@ -154,3 +154,33 @@ func test_the_book_is_whole() -> void:
 		said[text] = true
 		expect(text.split(" ").size() <= 27, "too long: %s" % text)
 		expect(cast.has(line["who"]) or str(line["who"]).begins_with("p"), "%s has a voice" % line["who"])
+
+
+## Tom works in theatre and is hardly ever on the ward. What happens at the
+## gate or in the doctors' room mustn't wait for him to walk in.
+func test_a_piece_waits_for_nobody_who_is_only_somewhere_else_in_the_building() -> void:
+	var doctor := PlayerProfile.new()
+	doctor.name = "Asha Verma"
+	doctor.day = 14
+	doctor.created = true
+	doctor.opening_seen = true
+	doctor.total_xp = 900
+	doctor.set_count("hospital_seed", 4242)
+	doctor.set_flag("gate_said")
+	doctor.set_count(Web.FROM + "coat", 5)
+	for id: String in Triggered.moments():
+		doctor.set_count("moment_" + id, 1)
+	var ward := add_node(Ward.new(doctor)) as Ward
+	WardFeelings.hold = true
+	Autoplay.until(ward, func() -> bool: return ward.mode == "walk" and ward.place == "ward", Autoplay.pick_tones(["Patient first", "Honest", "Calm"]))
+	WardFeelings.hold = false
+	ward._hide("tom")
+	expect(not ward.present("tom") and ward.about("tom"), "at work, only not here")
+	ward.feelings._tick_triggered(90.0)
+	expect_equal(str(ward.feelings.moments[0]["moment"]) if not ward.feelings.moments.is_empty() else "", "coat_1", "the man in the white coat")
+	expect(not ward.about("nobody"), "somebody who doesn't exist isn't at work")
+	doctor.day = 31
+	expect(not ward.about("tom"), "the days Tom is a patient himself")
+	doctor.day = 36
+	ward._hide("grace")
+	expect(not ward.about("grace"), "and Grace after her operation")

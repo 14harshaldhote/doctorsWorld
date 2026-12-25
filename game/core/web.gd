@@ -134,7 +134,7 @@ static func _grown(profile: PlayerProfile, id: String) -> bool:
 
 
 ## The piece due now, or "": whichever has been waiting longest, with its
-## colleague on the floor. Not two days running, unless it comes "first".
+## colleague at work today. Not two days running, unless it comes "first".
 static func due(profile: PlayerProfile, present: Callable) -> String:
 	if profile.day < int(rule("from_day", 5)):
 		return ""

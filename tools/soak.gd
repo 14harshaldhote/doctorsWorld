@@ -21,6 +21,8 @@ const DIR := "user://soak/"
 ## Days played before the counts are taken as the baseline (the first days
 ## load the voices, the phone and the story for the first time).
 const WARM_DAYS := 6
+## Days a piece of a chain may wait for its turn before it counts as stuck.
+const STUCK_AFTER := 45
 ## How far objects and nodes may drift above the baseline before it counts
 ## as a leak, and how much memory.
 const DRIFT := 0.08
@@ -399,6 +401,7 @@ func _report() -> void:
 		_problems.append("%d errors, the first: %s" % [errors.size(), errors[0]])
 	print("%d days in %.1f minutes (%d evenings: %s)" % [_rows.size(), _elapsed(), _evenings, _done])
 	print("cards on the ward: %s" % _cards())
+	print("chains: %s" % _chains())
 	# The doctor's body (physics for your doctor): shoulders that touched,
 	# and walks the stuck guard had to let through (there should be none:
 	# every path the path finder picks is clear of the room's solids).
@@ -417,6 +420,20 @@ func _clear() -> void:
 	DirAccess.make_dir_recursive_absolute(DIR)
 	for file in DirAccess.get_files_at(DIR):
 		DirAccess.remove_absolute(DIR + file)
+
+
+## The chains this career has met, piece by piece with the day, and what has
+## been due for too long: a piece nobody can bring stops its whole story.
+func _chains() -> String:
+	var profile := _main.profile
+	var met: Array[String] = []
+	for id: String in Web.pieces():
+		if Web.seen(profile, id):
+			met.append("%s@%d" % [id, Web.day_of(profile, id)])
+		var from := Web.ripe_from(profile, id)
+		if from > 0 and profile.day - from > STUCK_AFTER:
+			_problems.append("%s has been due since day %d and never came" % [id, from])
+	return ", ".join(met)
 
 
 ## How many of each kind of card this career has met, of how many.
