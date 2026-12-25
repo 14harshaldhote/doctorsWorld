@@ -35,6 +35,9 @@ shift ends, technically, and your mother wants to know if you've eaten.
 - **It fits your day.** A 60-second case while the kettle boils, or a whole
   shift when you should be asleep. Close it halfway through and it keeps your
   place. The queue keeps its place too, sadly.
+- **You'll meet yourself.** After a bad one there's a washroom, a tap that
+  won't stop, and your own face. How you feel about it is up to you. People
+  notice.
 - **You'll look over your shoulder.** There are 150 short mysteries on your
   doctor's phone, and every one happened in some hospital, or something very
   like it did. A few of them will happen to you first.
