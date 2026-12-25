@@ -5,9 +5,5 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
   cricket, day 12: varun bowling, 10 to win, made 11 off 4, won
   cricket, day 30: tom bowling, 14 to win, made 14 off 4, won
 
-== mac_square (1000x900 screen, canvas 1688x1519, insets (0.0, 0.0, 0.0)) in 103 s, 1317 real touches, 2754 button checks ==
-  at a ward bed, drawn: nobody is asked who is next (x1)
-  at a ward bed, outside: nobody is asked who is next (x1)
-  the model on a real table: two fingers at (0.5, 0.5) did nothing (1.00) (x10)
-  the model on the drawn desk: nobody thought anything (x1)
-FAIL mac_square: 4 problems
+== mac_square (1000x900 screen, canvas 1688x1519, insets (0.0, 0.0, 0.0)) in 109 s, 1357 real touches, 2777 button checks ==
+PASS mac_square
