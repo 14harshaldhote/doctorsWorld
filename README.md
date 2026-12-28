@@ -6,9 +6,10 @@
 just let a goat into casualty.**
 
 Doctors World is a funny, dark, slightly unwell 3D hospital game for iPhone,
-iPad and Mac. Make your own doctor, walk the corridors, talk to people who
-talk back, and try to get everybody home alive. Yourself included. Then the
-shift ends, technically, and your mother wants to know if you've eaten.
+iPad, Android and Mac. Make your own doctor, walk the corridors, talk to
+people who talk back, and try to get everybody home alive. Yourself included.
+Then the shift ends, technically, and your mother wants to know if you've
+eaten.
 
 | | |
 | :---: | :---: |
@@ -112,6 +113,10 @@ scroll down and download **DoctorsWorld-mac** (sign in to GitHub first). Unzip
 it, unzip what comes out, and open **Doctors World**. The first time, macOS will
 say it doesn't know the developer. Go to **System Settings > Privacy &
 Security** and click **Open Anyway**.
+
+**On an Android phone.** It installs from one file, an APK. How to make one is
+[here](docs/DEVELOPMENT.md#run-it-on-an-android-phone). The camera scenes come
+with their own drawn rooms, so your floor can stay messy.
 
 **On an iPhone or iPad.** For now it goes on from a Mac with Xcode and a free
 Apple ID. The steps are [here](docs/DEVELOPMENT.md#run-it-on-your-iphone-or-ipad).

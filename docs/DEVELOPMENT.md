@@ -54,8 +54,8 @@ The earlier SwiftUI and SpriteKit prototype is kept on the git branch
 Controls on a computer: click the floor to walk and click a person to talk
 (in the lobby and the skills lab WASD and the arrow keys walk too). In a
 conversation, Space or Return does what a click does and 1 to 9 pick a reply.
-P brings the phone up and puts it away; Esc puts it away, or pauses. On a
-phone or tablet: tap, and swipe up from the bottom of the screen for the
+P brings the phone up and puts it away; Esc puts it away, closes the
+settings or the career map, or pauses. On a phone or tablet: tap, and swipe up from the bottom of the screen for the
 phone.
 
 ## Run it on a Mac
@@ -126,11 +126,47 @@ saver (phones before the iPhone 11 start on it) and watch for warmth and
 battery drain during a full ward day; the engine can't read the phone's
 heat, so that check is done by hand.
 
+## Run it on an Android phone
+
+The "Android" export makes one APK for every phone with Android 7 or later
+(64-bit and old 32-bit ones). It is about half a gigabyte, nearly all voices.
+
+1. In Godot, **Editor > Manage Export Templates**, download the templates for
+   4.7.2. In **Editor > Editor Settings > Export > Android**, set the paths of
+   Java 17 or later and of the Android SDK (Android Studio installs both).
+2. Make a signing key once, keep it outside this folder and keep a copy.
+   Android only updates an app that is signed with the same key; a build with
+   another key has to be uninstalled first, and the save goes with it.
+
+   ```sh
+   keytool -genkeypair -keystore ~/doctorsworld.keystore -alias doctorsworld \
+     -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Doctors World"
+   ```
+3. Build, with the key in the environment and never in the project:
+
+   ```sh
+   export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=~/doctorsworld.keystore
+   export GODOT_ANDROID_KEYSTORE_RELEASE_USER=doctorsworld
+   export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=...
+   mkdir -p build/android
+   godot --headless --path . --export-release "Android" build/android/DoctorsWorld.apk
+   ```
+
+It is the same game with three differences: the camera scenes stand in drawn
+rooms (ARKit is Apple's), there are no reminders, and what you feel comes from
+the phone's plain motor (`Feel.motor`). The back button closes what is open,
+goes one screen back or pauses, and only leaves the game from the first screen
+(`Main.go_back`). A phone with less than about 6 GB of memory starts on
+Battery saver. The only thing the app asks the phone for is vibration.
+
+Raise `version/code` with every build that testers get, together with the
+iOS and Mac build numbers (`tests/unit/test_about.gd` checks they agree).
+
 ## Project layout
 
 ```
 project.godot           Project settings (landscape, 1688x780 canvas, Compatibility renderer)
-export_presets.cfg      iOS export (Xcode project only, so CI needs no signing)
+export_presets.cfg      iOS (Xcode project only, so CI needs no signing), Mac and Android
 game/main.gd            Screen flow: title, name, look, opening, Day 1 lobby, Day 2 skills lab,
                         Day 3 theatre, the ward from Day 4; loading and saving
 game/core/              Rules with no visuals: profile (best training scores, the rank
