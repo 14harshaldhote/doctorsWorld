@@ -111,6 +111,11 @@ final class Sight {
 	}
 
 	void obey(final String order) {
+		// A "no" from the last time may be a yes by now, and the game reads
+		// the state right after this.
+		if (state.equals("denied") && !order.equals("DW1 off") && mayAsk()) {
+			state = "off";
+		}
 		hand.post(() -> carryOut(order));
 	}
 
@@ -210,6 +215,12 @@ final class Sight {
 		hand.removeCallbacks(round);
 		hand.postDelayed(putAway, KEEP_FOR);
 		state = "off";
+	}
+
+	/** True with leave to use the camera, or before anybody has been asked. */
+	private boolean mayAsk() {
+		return context().checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+				|| !kept().getBoolean("asked", false);
 	}
 
 	private SharedPreferences kept() {
