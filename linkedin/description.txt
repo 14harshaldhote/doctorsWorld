@@ -1,0 +1,31 @@
+DESCRIPTION FOR THE POST
+
+It's your first day as a doctor. The coffee is bad, the lift is slow, and somebody has just let a goat into casualty.
+
+That's Doctors World, the 3D hospital game I've been building.
+
+You make your own doctor and start as an intern at Riverside City Hospital. You walk the wards, talk to patients, and learn when to call for help. What you say to people comes back days later. Sometimes with sweets.
+
+What's inside:
+• A whole career, from intern to Chief of Medicine, and it keeps going after that
+• Operations where the whole team is watching your hands
+• 57 real illnesses, with new patients every day
+• Around 14,000 spoken lines
+• 150 short mysteries on your doctor's phone
+• AR on iPhone and iPad: put the ward on your table, or a patient's bed on your floor
+• Chai, cricket, Diwali on the roof, and a mother who wants to know if you've eaten
+
+It's a game, not medical training. But you'll come away knowing how hard you really push in CPR.
+
+Built in Godot for iPhone, iPad and Mac. Android is on the way.
+
+What would you try first: the operating theatre or the goat?
+
+#GameDev #IndieGame #GodotEngine #MobileGames #AR
+
+
+FOR THE MEDIA SECTION
+
+Title: Doctors World, a 3D hospital story game
+
+Description: Make your own doctor, look after patients who remember what you said, operate with the whole team watching, and put a hospital ward on your table in AR. For iPhone, iPad and Mac.
