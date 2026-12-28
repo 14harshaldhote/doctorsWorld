@@ -1,23 +1,23 @@
-  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.143 fontWeightAdjustment=0}
-12-28 05:50:36.289   548   548 I configuration_changed: 536894968
-12-28 05:50:36.292   548   548 I configuration_changed: 8
-12-28 05:50:40.996   548   548 I configuration_changed: 512
-12-28 05:50:41.196   548   548 I configuration_changed: 268435456
-12-28 05:50:43.046   548   563 I configuration_changed: 536871936
-12-28 05:50:43.182   548   977 I configuration_changed: 1024
-12-28 05:50:43.360   548   566 I configuration_changed: -2147483648
-12-28 05:50:43.365   548   566 I wm_relaunch_resume_activity: [0,9104614,5,com.android.settings/.FallbackHome,80000000]
-12-28 05:50:43.800   548   823 I configuration_changed: 3
-12-28 05:50:48.935   548  1309 I configuration_changed: 536871936
-12-28 05:50:49.560   548   566 I configuration_changed: -2147483648
-12-28 05:50:49.601   548   566 I wm_relaunch_resume_activity: [0,156331718,7,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,80000000]
-12-28 05:50:49.661   548   569 I configuration_changed: 536871936
+  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.145 fontWeightAdjustment=0}
+12-28 06:02:10.566   550   550 I configuration_changed: 536894968
+12-28 06:02:10.569   550   550 I configuration_changed: 8
+12-28 06:02:15.356   550   550 I configuration_changed: 512
+12-28 06:02:15.546   550   550 I configuration_changed: 268435456
+12-28 06:02:17.600   550   976 I configuration_changed: 536871936
+12-28 06:02:17.722   550  1179 I configuration_changed: 1024
+12-28 06:02:17.922   550   567 I configuration_changed: -2147483648
+12-28 06:02:17.927   550   567 I wm_relaunch_resume_activity: [0,57154088,5,com.android.settings/.FallbackHome,80000000]
+12-28 06:02:18.473   550  1488 I configuration_changed: 3
+12-28 06:02:24.307   550   890 I configuration_changed: 536871936
+12-28 06:02:25.317   550   567 I configuration_changed: -2147483648
+12-28 06:02:25.379   550   567 I wm_relaunch_resume_activity: [0,92483737,7,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,80000000]
+12-28 06:02:25.755   550   570 I configuration_changed: 536871936
 --- the game starts
-12-28 05:52:22.550   548  2431 I configuration_changed: 536872064
-12-28 05:55:32.722   548   620 I am_proc_died: [0,5932,com.harshaldhote.doctorsworld,0,2]
-12-28 05:55:33.210   548   999 I configuration_changed: 536872064
-12-28 05:56:25.689   548  2116 I configuration_changed: 536872064
-12-28 05:56:33.562   548   999 I am_kill : [0,6540,com.harshaldhote.doctorsworld,0,stop com.harshaldhote.doctorsworld due to from pid 6649]
-12-28 05:56:34.292   548  2020 I configuration_changed: 536872064
-12-28 05:56:37.440   548  2442 I configuration_changed: 536872064
-  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w862dp h363dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(136, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.3 s.465 fontWeightAdjustment=0}
+12-28 06:03:58.414   550  1935 I configuration_changed: 536872064
+12-28 06:07:15.018   550  2190 I am_proc_died: [0,5971,com.harshaldhote.doctorsworld,0,2]
+12-28 06:07:15.453   550  2497 I configuration_changed: 536872064
+12-28 06:08:08.295   550  1798 I configuration_changed: 536872064
+12-28 06:08:16.291   550  1935 I am_kill : [0,6543,com.harshaldhote.doctorsworld,0,stop com.harshaldhote.doctorsworld due to from pid 6765]
+12-28 06:08:17.441   550  1823 I configuration_changed: 536872064
+12-28 06:08:20.215   550  1310 I configuration_changed: 536872064
+  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w862dp h363dp 420dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2400, 1080) mAppBounds=Rect(136, 0 - 2400, 1017) mMaxBounds=Rect(0, 0 - 2400, 1080) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.3 s.472 fontWeightAdjustment=0}
