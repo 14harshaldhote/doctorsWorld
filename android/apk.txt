@@ -1,8 +1,8 @@
 total 465256
-drwxr-xr-x 2 runner runner      4096 Dec 28 04:48 .
-drwxr-xr-x 3 runner runner      4096 Dec 28 04:47 ..
--rw-r--r-- 1 runner runner 472676742 Dec 28 04:48 DoctorsWorld.apk
--rw-r--r-- 1 runner runner   3732835 Dec 28 04:48 DoctorsWorld.apk.idsig
+drwxr-xr-x 2 runner runner      4096 Dec 28 05:04 .
+drwxr-xr-x 3 runner runner      4096 Dec 28 05:03 ..
+-rw-r--r-- 1 runner runner 472676742 Dec 28 05:04 DoctorsWorld.apk
+-rw-r--r-- 1 runner runner   3732834 Dec 28 05:04 DoctorsWorld.apk.idsig
 package: name='com.harshaldhote.doctorsworld' versionCode='68' versionName='1.48.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 install-location:'auto'
 sdkVersion:'24'
@@ -37,17 +37,17 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 V3.0 Signer: certificate DN: CN=Today
-V3.0 Signer: certificate SHA-256 digest: 395ddd6d93ebc717a66462ca66a77dedef723455191358dd9b0ea32a7217e5f7
-V3.0 Signer: certificate SHA-1 digest: ddf3cc45971f99de69557ce289262a8b3630e428
-V3.0 Signer: certificate MD5 digest: 782d3ed3462460f1675d77c9ddf14959
+V3.0 Signer: certificate SHA-256 digest: 836d327d3d8e270dbf5abbfbbfdda14b25f3c6d914e68d02be4fa42de83d5de1
+V3.0 Signer: certificate SHA-1 digest: dd97fe30e8302e8a9920ab8859396db1f5dca3dc
+V3.0 Signer: certificate MD5 digest: d34b1d9bc6c1111869e06d00c73cb2a0
 V3.0 Signer: key algorithm: RSA
 V3.0 Signer: key size (bits): 2048
-V3.0 Signer: public key SHA-256 digest: 9e078bf01e44ed171750f01bf41aa3dd28f663ba6962e8ae67e7d8a1400a46be
-V3.0 Signer: public key SHA-1 digest: 82ac3b0dc0e883b51a86341616891a2eb6b35b5d
-V3.0 Signer: public key MD5 digest: a851ba364fa18220cc9b24eda02c9b6f
+V3.0 Signer: public key SHA-256 digest: 38122d11822ba9ba9f5372074fb0f856c9fdd7ac6ecfb9dfcb120ef020f5debf
+V3.0 Signer: public key SHA-1 digest: 122da51e9bf3b7440f01b5e3ba3018fba3d912b6
+V3.0 Signer: public key MD5 digest: 503e62ea468015938f7ca8c4b3613573
 Verification successful
-623079002                     32540 files
-  1374336  2026-12-28 04:48   lib/arm64-v8a/libc++_shared.so
- 71114944  2026-12-28 04:48   lib/arm64-v8a/libgodot_android.so
-   963028  2026-12-28 04:48   lib/armeabi-v7a/libc++_shared.so
- 74938344  2026-12-28 04:48   lib/armeabi-v7a/libgodot_android.so
+623079000                     32540 files
+  1374336  2026-12-28 05:04   lib/arm64-v8a/libc++_shared.so
+ 71114944  2026-12-28 05:04   lib/arm64-v8a/libgodot_android.so
+   963028  2026-12-28 05:04   lib/armeabi-v7a/libc++_shared.so
+ 74938344  2026-12-28 05:04   lib/armeabi-v7a/libgodot_android.so

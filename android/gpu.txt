@@ -1,0 +1,37 @@
+
+  Use -gpu <mode> to override the mode of GPU emulation indicated by the
+  AVD's hardware-qemu.inifile.
+
+     auto (default)       -> Auto-select the renderer, recommended.
+     host                 -> Use the host system's GPU drivers.
+     software             -> Use default software renderer.
+     lavapipe             -> Use Lavapipe software renderer for Vulkan and
+                             auto-select software backend for GLES.
+     swiftshader          -> Use SwiftShader software renderer for GLES
+                             and Vulkan.
+     swangle              -> Use ANGLE with Swiftshader backend for GLES and
+                             Swiftshader for Vulkan.
+
+
+/usr/local/lib/android/sdk/emulator/resources:
+Toren1BD.mtl
+Toren1BD.obj
+Toren1BD.posters
+Toren1BD_Decor.png
+Toren1BD_Main.png
+default.jpg
+default.mp4
+default360.jpg
+default360.mp4
+macroPreviews
+macros
+poster.png
+skins
+
+/usr/local/lib/android/sdk/emulator/resources/macros:
+Reset_position
+Track_horizontal_plane
+Track_vertical_plane
+Walk_to_image_room
+GLES: Google (Google Inc. (Google)), Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947))
+drawn by swangle_indirect
