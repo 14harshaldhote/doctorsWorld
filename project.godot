@@ -41,8 +41,8 @@ import/use_multiple_threads=false
 
 ; Adds the reminders code, the table code and what Godot's own iOS library
 ; lacks to the iOS build (see addons/dw_reminders, dw_table, dw_feel and
-; dw_ios_link).
-enabled=PackedStringArray("res://addons/dw_reminders/plugin.cfg", "res://addons/dw_table/plugin.cfg", "res://addons/dw_feel/plugin.cfg", "res://addons/dw_ios_link/plugin.cfg")
+; dw_ios_link), and all of that to the Android build (dw_android).
+enabled=PackedStringArray("res://addons/dw_reminders/plugin.cfg", "res://addons/dw_table/plugin.cfg", "res://addons/dw_feel/plugin.cfg", "res://addons/dw_ios_link/plugin.cfg", "res://addons/dw_android/plugin.cfg")
 
 [input]
 

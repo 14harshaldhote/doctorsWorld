@@ -137,7 +137,7 @@ var _marks: ImageTexture
 
 
 func supported() -> bool:
-	return OS.get_name() == "iOS" and _env(STATE) != "unsupported"
+	return PhoneSide.here() and _env(STATE) != "unsupported"
 
 
 func state() -> String:
@@ -380,9 +380,9 @@ func _send(order: String) -> void:
 	if order == _order:
 		return
 	_order = order
-	if OS.get_name() == "iOS":
-		OS.set_environment(ORDER, order)
+	if PhoneSide.here():
+		PhoneSide.tell(ORDER, order)
 
 
 func _env(name: String) -> String:
-	return OS.get_environment(name)
+	return PhoneSide.told(name)

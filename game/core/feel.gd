@@ -9,8 +9,8 @@ extends RefCounted
 ## a heart are dull. A touch is light, a decision firmer, danger hard. Many
 ## go along with a sound effect of the same name and are felt with the sound
 ## off as well. An iPad and a Mac have nothing to move; they play the same
-## game without it. An Android phone has a plain motor, which gets the same
-## beats, only without the crispness. Settings > Comfort turns it off.
+## game without it. An Android phone turns the same beats into what its own
+## motor can do (Buzz.java). Settings > Comfort turns it off.
 
 ## What each moment is made of: beats of [when, for how long (both in
 ## milliseconds, 0 for a single knock), how hard, how crisp (both 0 to 1)].
@@ -72,21 +72,14 @@ const APART := 45
 const TOLD_AGAIN := 40
 ## With Reduce motion on, everything is this much softer.
 const SOFTER := 0.65
-## The haptic engine's code gets its orders here (see feel_ios.cpp), the
-## newest few of them, and says there how it is.
+## The phone's own code gets its orders here (see feel_ios.cpp and
+## Buzz.java), the newest few of them, and says there how it is.
 const ORDERS := "DW_FEEL"
 const STATE := "DW_FEEL_STATE"
 const KEPT := 6
-## An Android phone's motor needs this long to be felt at all: a single knock
-## (milliseconds), and the least of a beat that lasts.
-const MOTOR_KNOCK := 22
-const MOTOR_LEAST := 45
 
 ## For tests: called with the moment and how hard, instead of a phone.
 static var hand := Callable()
-## An Android phone's motor, called with how long (milliseconds) and how hard
-## (0 to 1). Not valid anywhere else.
-static var motor := Input.vibrate_handheld if OS.get_name() == "Android" else Callable()
 static var _last := -1000
 static var _last_strength := 0.0
 static var _held_at := -1000
@@ -98,8 +91,8 @@ static var _longer := {}
 
 ## True when there is something in the hand that can move.
 static func here() -> bool:
-	var state := OS.get_environment(STATE)
-	return hand.is_valid() or motor.is_valid() or not state.is_empty() and state != "none"
+	var state := PhoneSide.told(STATE)
+	return hand.is_valid() or not state.is_empty() and state != "none"
 
 
 ## Goes with a sound effect: quieter ones are softer.
@@ -127,10 +120,6 @@ static func play(moment: String, share: float = 1.0) -> void:
 	if hand.is_valid():
 		hand.call(moment, strength * _softer())
 		return
-	if motor.is_valid():
-		for beat: Array in beats:
-			_knock(int(beat[0]), maxi(int(beat[1]), MOTOR_KNOCK), float(beat[2]) * share)
-		return
 	var told := PackedStringArray()
 	for beat: Array in beats:
 		told.append("%d,%d,%d,%d" % [int(beat[0]), int(beat[1]), roundi(100.0 * float(beat[2]) * share), roundi(100.0 * float(beat[3]))])
@@ -151,8 +140,6 @@ static func hold(strength: float, crisp: float) -> void:
 	strength = clampf(strength, 0.0, 1.0) * _softer()
 	if hand.is_valid():
 		hand.call("hold", strength)
-	elif motor.is_valid():
-		_knock(0, MOTOR_LEAST, strength)
 	else:
 		_tell("hold %d %d" % [roundi(100.0 * strength), roundi(100.0 * clampf(crisp, 0.0, 1.0))])
 
@@ -163,7 +150,7 @@ static func let_go() -> void:
 	_holding = false
 	if hand.is_valid():
 		hand.call("rest", 0.0)
-	elif not motor.is_valid():
+	else:
 		_tell("rest")
 
 
@@ -174,7 +161,7 @@ static func turned(on: bool) -> void:
 		play("confirm")
 	else:
 		_holding = false
-		if here() and not hand.is_valid() and not motor.is_valid():
+		if here() and not hand.is_valid():
 			_tell("sleep")
 
 
@@ -210,21 +197,9 @@ static func _softer() -> float:
 	return SOFTER if GameSettings.current.reduce_motion else 1.0
 
 
-## One beat of an Android phone's motor, now or in a moment.
-static func _knock(at: int, how_long: int, strength: float) -> void:
-	if at <= 0:
-		motor.call(how_long, clampf(strength, 0.0, 1.0))
-		return
-	var tree := Engine.get_main_loop() as SceneTree
-	if tree != null:
-		tree.create_timer(at / 1000.0).timeout.connect(func() -> void:
-			if motor.is_valid() and _wanted():
-				motor.call(how_long, clampf(strength, 0.0, 1.0)))
-
-
 static func _tell(order: String) -> void:
 	_number += 1
 	_orders.append("%d %s" % [_number, order])
 	if _orders.size() > KEPT:
 		_orders.remove_at(0)
-	OS.set_environment(ORDERS, "DW1 " + ";".join(_orders))
+	PhoneSide.tell(ORDERS, "DW1 " + ";".join(_orders))

@@ -7,6 +7,9 @@ export_credentials.cfg
 build/
 shots/
 
+# Godot's Android build template, copied in by the editor
+/android/
+
 # macOS
 .DS_Store
 __pycache__/
