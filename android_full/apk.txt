@@ -1,0 +1,117 @@
+total 563692
+drwxr-xr-x 2 runner runner      4096 Dec 28 05:06 .
+drwxr-xr-x 3 runner runner      4096 Dec 28 05:04 ..
+-rw-r--r-- 1 runner runner 577209896 Dec 28 05:06 DoctorsWorld.apk
+package: name='com.harshaldhote.doctorsworld' versionCode='69' versionName='1.49.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+install-location:'auto'
+sdkVersion:'24'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.CAMERA'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Doctors World'
+application-label-af:'Doctors World'
+application-label-am:'Doctors World'
+application-label-ar:'Doctors World'
+application-label-ar-EG:'Doctors World'
+application-label-ar-SA:'Doctors World'
+application-label-as:'Doctors World'
+application-label-az:'Doctors World'
+application-label-be:'Doctors World'
+application-label-bg:'Doctors World'
+application-label-bn:'Doctors World'
+application-label-bs:'Doctors World'
+application-label-ca:'Doctors World'
+application-label-cs:'Doctors World'
+application-label-da:'Doctors World'
+application-label-de:'Doctors World'
+application-label-de-AT:'Doctors World'
+application-label-de-CH:'Doctors World'
+application-label-el:'Doctors World'
+application-label-en:'Doctors World'
+application-label-en-AU:'Doctors World'
+application-label-en-CA:'Doctors World'
+application-label-en-GB:'Doctors World'
+application-label-en-IE:'Doctors World'
+application-label-en-IN:'Doctors World'
+application-label-en-SG:'Doctors World'
+application-label-en-XC:'Doctors World'
+application-label-en-ZA:'Doctors World'
+application-label-es:'Doctors World'
+application-label-es-419:'Doctors World'
+application-label-es-AR:'Doctors World'
+application-label-es-BO:'Doctors World'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Today
+Signer #1 certificate SHA-256 digest: 903d7d3a420e1532a7c746c3a9ef84708ad1690b569e05868b4baa0a0dedc3fa
+Signer #1 certificate SHA-1 digest: a9bc566aac7c2370d91d33d5fadd7a61c04a4d23
+Signer #1 certificate MD5 digest: c4af9dfe33f0ea77ccc5d989e35de50f
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+    67952  1981-01-01 01:01   lib/arm64-v8a/libarcore_sdk_c.so
+   100816  1981-01-01 01:01   lib/arm64-v8a/libarcore_sdk_jni.so
+  1374336  1981-01-01 01:01   lib/arm64-v8a/libc++_shared.so
+ 71114944  1981-01-01 01:01   lib/arm64-v8a/libgodot_android.so
+  4320472  1981-01-01 01:01   lib/arm64-v8a/libtensorflowlite_jni.so
+    46696  1981-01-01 01:01   lib/armeabi-v7a/libarcore_sdk_c.so
+    67220  1981-01-01 01:01   lib/armeabi-v7a/libarcore_sdk_jni.so
+   963028  1981-01-01 01:01   lib/armeabi-v7a/libc++_shared.so
+ 74938344  1981-01-01 01:01   lib/armeabi-v7a/libgodot_android.so
+  2867528  1981-01-01 01:01   lib/armeabi-v7a/libtensorflowlite_jni.so
+  4563519  1981-01-01 01:01   assets/addons/dw_android/people.tflite
+  3319596  1981-01-01 01:01   assets/assets.sparsepck
+aligned to 16 KB
+      A: android:required(0x0101028e)=(type 0x12)0xffffffff
+      A: android:name(0x01010003)="android.permission.CAMERA" (Raw: "android.permission.CAMERA")
+      A: android:name(0x01010003)="android.permission.POST_NOTIFICATIONS" (Raw: "android.permission.POST_NOTIFICATIONS")
+      A: android:name(0x01010003)="android.permission.RECEIVE_BOOT_COMPLETED" (Raw: "android.permission.RECEIVE_BOOT_COMPLETED")
+      A: android:name(0x01010003)="android.permission.VIBRATE" (Raw: "android.permission.VIBRATE")
+      A: android:name(0x01010003)="android.hardware.camera" (Raw: "android.hardware.camera")
+      A: android:required(0x0101028e)=(type 0x12)0x0
+      A: android:name(0x01010003)="android.hardware.camera.autofocus" (Raw: "android.hardware.camera.autofocus")
+      A: android:required(0x0101028e)=(type 0x12)0x0
+      A: android:name(0x01010003)="android.hardware.camera.ar" (Raw: "android.hardware.camera.ar")
+      A: android:required(0x0101028e)=(type 0x12)0x0
+        A: android:name(0x01010003)="com.google.ar.core" (Raw: "com.google.ar.core")
+        A: android:name(0x01010003)="com.android.vending" (Raw: "com.android.vending")
+          A: android:name(0x01010003)="com.google.android.play.core.install.BIND_INSTALL_SERVICE" (Raw: "com.google.android.play.core.install.BIND_INSTALL_SERVICE")
+        A: android:name(0x01010003)="org.godotengine.rendering.method" (Raw: "org.godotengine.rendering.method")
+        A: android:value(0x01010024)="gl_compatibility" (Raw: "gl_compatibility")
+        A: android:name(0x01010003)="org.godotengine.editor.version" (Raw: "org.godotengine.editor.version")
+        A: android:value(0x01010024)="4.7.2.stable" (Raw: "4.7.2.stable")
+        A: android:name(0x01010003)="com.google.ar.core" (Raw: "com.google.ar.core")
+        A: android:value(0x01010024)="optional" (Raw: "optional")
+        A: android:name(0x01010003)="org.godotengine.plugin.v2.DoctorsWorldPhone" (Raw: "org.godotengine.plugin.v2.DoctorsWorldPhone")
+        A: android:value(0x01010024)="doctorsworld.phone.PhonePlugin" (Raw: "doctorsworld.phone.PhonePlugin")
+        A: android:name(0x01010003)="doctorsworld.phone.Reminder" (Raw: "doctorsworld.phone.Reminder")
+            A: android:name(0x01010003)="android.intent.action.BOOT_COMPLETED" (Raw: "android.intent.action.BOOT_COMPLETED")
+            A: android:name(0x01010003)="android.intent.action.MY_PACKAGE_REPLACED" (Raw: "android.intent.action.MY_PACKAGE_REPLACED")
+        A: android:name(0x01010003)="com.godot.game.GodotApp" (Raw: "com.godot.game.GodotApp")
+        A: android:name(0x01010003)="com.godot.game.GodotAppLauncher" (Raw: "com.godot.game.GodotAppLauncher")
+            A: android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+            A: android:name(0x01010003)="android.intent.category.DEFAULT" (Raw: "android.intent.category.DEFAULT")
+            A: android:name(0x01010003)="android.intent.category.LAUNCHER" (Raw: "android.intent.category.LAUNCHER")
+        A: android:name(0x01010003)="org.godotengine.library.version" (Raw: "org.godotengine.library.version")
+        A: android:value(0x01010024)="4.7.2.stable" (Raw: "4.7.2.stable")
+        A: android:name(0x01010003)="org.godotengine.godot.utils.ProcessPhoenix" (Raw: "org.godotengine.godot.utils.ProcessPhoenix")
+        A: android:name(0x01010003)="androidx.core.content.FileProvider" (Raw: "androidx.core.content.FileProvider")
+          A: android:name(0x01010003)="android.support.FILE_PROVIDER_PATHS" (Raw: "android.support.FILE_PROVIDER_PATHS")
+        A: android:name(0x01010003)="com.google.ar.core.min_apk_version" (Raw: "com.google.ar.core.min_apk_version")
+        A: android:value(0x01010024)=(type 0x10)0xf0006e0
+        A: android:name(0x01010003)="com.google.ar.core.InstallActivity" (Raw: "com.google.ar.core.InstallActivity")
+        A: android:name(0x01010003)="androidx.startup.InitializationProvider" (Raw: "androidx.startup.InitializationProvider")
+          A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallerInitializer" (Raw: "androidx.profileinstaller.ProfileInstallerInitializer")
+          A: android:value(0x01010024)="androidx.startup" (Raw: "androidx.startup")
+        A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallReceiver" (Raw: "androidx.profileinstaller.ProfileInstallReceiver")
+            A: android:name(0x01010003)="androidx.profileinstaller.action.INSTALL_PROFILE" (Raw: "androidx.profileinstaller.action.INSTALL_PROFILE")
+            A: android:name(0x01010003)="androidx.profileinstaller.action.SKIP_FILE" (Raw: "androidx.profileinstaller.action.SKIP_FILE")
+            A: android:name(0x01010003)="androidx.profileinstaller.action.SAVE_PROFILE" (Raw: "androidx.profileinstaller.action.SAVE_PROFILE")
+            A: android:name(0x01010003)="androidx.profileinstaller.action.BENCHMARK_OPERATION" (Raw: "androidx.profileinstaller.action.BENCHMARK_OPERATION")

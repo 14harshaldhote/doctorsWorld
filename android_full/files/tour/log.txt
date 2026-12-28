@@ -1,0 +1,1 @@
+   0.0  start     Android, sdk_gphone64_x86_64, Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)), screen (2400, 1080), debug true
