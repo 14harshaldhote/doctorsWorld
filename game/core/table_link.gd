@@ -1,15 +1,16 @@
 class_name TableLink
 extends RefCounted
 ## The phone's camera and its place in the room, for "Ward 4 on your table"
-## (1.34.0). On an iPhone or iPad a small piece of native code
-## (addons/dw_table, added to the Xcode project on export) runs the phone's
-## own table finder (ARKit) and hands over, for every camera picture: the
-## picture, where the phone was when it was taken, and the spot on the table
-## the middle of the screen points at. It all stays on the device: the
-## picture is read, drawn and written over by the next one.
+## (1.34.0). A small piece of the phone's own code (addons/dw_table on an
+## iPhone or iPad, Sight.java and Page.java in addons/dw_android on an
+## Android phone) runs the phone's table finder (ARKit or ARCore) and hands
+## over, for every camera picture: the picture, where the phone was when it
+## was taken, and the spot on the table the middle of the screen points at.
+## It all stays on the device: the picture is read, drawn and written over
+## by the next one.
 ##
-## The two sides share three environment variables and one file in the
-## game's own temporary folder, so no engine headers are needed. A picture and
+## The two sides share three words of PhoneSide's and one file in the
+## game's own temporary folder, the same on both kinds of phone. A picture and
 ## its place are always from the same moment, or the ward would slide about on
 ## the table. The phone copies each picture on a thread of its own, into the
 ## half of the file the game isn't reading.
@@ -36,7 +37,8 @@ const WHOLE := 1
 const HALF := 2
 const EASY := 3
 
-## The file's first bytes: see Header and Room in addons/dw_table/table_ios.cpp.
+## The file's first bytes: see Header and Room in addons/dw_table/table_ios.cpp
+## (Page.java writes the same).
 const MAGIC := 0x31545744
 const HEADER := 256
 const ROOM := 10336

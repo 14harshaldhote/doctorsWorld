@@ -253,6 +253,8 @@ func _say_hint() -> void:
 	elif hint in ["placed", "drawn"]:
 		# How to hold it, for a few seconds.
 		bar.say(str(TableView.data()["hints"][hint]), 6.0)
+	elif hint == "asking" and PhoneSide.android():
+		bar.say(AboutTexts.ARCORE)
 	elif not hint.is_empty():
 		bar.say(str(TableView.data()["hints"][hint]))
 

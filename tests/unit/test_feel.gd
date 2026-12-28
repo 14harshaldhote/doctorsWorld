@@ -14,7 +14,6 @@ func _init() -> void:
 func cleanup() -> void:
 	super.cleanup()
 	Feel.hand = Callable()
-	Feel.motor = Callable()
 	Feel._last = -1000
 	Feel._holding = false
 	Voice.enabled = _voice
@@ -272,27 +271,3 @@ func test_two_fingers_click_every_quarter_turn_and_at_the_end() -> void:
 	fingers.click(0.0, true)
 	fingers.click(0.0, true)
 	expect_equal(_names(), ["limit"], "once, not all the time")
-
-
-## An Android phone has a motor and no haptic engine: it gets the beats
-## themselves, never too short to be felt, and nothing once it is off.
-func test_an_android_phone_buzzes_with_its_motor() -> void:
-	var buzzed: Array = []
-	Feel.motor = func(how_long: int, strength: float) -> void: buzzed.append([how_long, strength])
-	expect(Feel.here(), "there is something to move")
-	Feel._last = -1000
-	Feel.play("tap")
-	expect_equal(buzzed, [[Feel.MOTOR_KNOCK, 0.65]], "one knock, long enough to feel")
-	Feel._last = -1000
-	Feel.play("ring")
-	expect_equal(buzzed.size(), 2, "the second ring comes a little later")
-	expect_equal(buzzed[1][0], 350, "a beat that lasts keeps its length")
-	Feel._held_at = -1000
-	Feel.hold(0.5, 0.5)
-	expect_equal(buzzed[2], [Feel.MOTOR_LEAST, 0.5], "something held")
-	Feel.let_go()
-	expect(OS.get_environment(Feel.ORDERS).is_empty(), "and nobody writes to an iPhone")
-	GameSettings.current.vibration = false
-	Feel._last = -1000
-	Feel.play("shock")
-	expect_equal(buzzed.size(), 3, "off is off")

@@ -115,7 +115,10 @@ func says(path: Array) -> Variant:
 ## Outdoors there is more to look at first, so that asks once more.
 func ask_where() -> void:
 	var where: Dictionary = says(["where"])
-	ask(str(where["title"]), where["lines"], [["inside", where["inside"]], ["sitting", where["sitting"]],
+	var lines: Array = where["lines"]
+	if PhoneSide.android():
+		lines = lines + [AboutTexts.ARCORE]
+	ask(str(where["title"]), lines, [["inside", where["inside"]], ["sitting", where["sitting"]],
 		["outside", where["outside"]], ["drawn", says(["drawn"])]], 0.55)
 
 

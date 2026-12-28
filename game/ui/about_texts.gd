@@ -11,7 +11,7 @@ const SAFETY_TITLE := "Safety"
 ## [heading, [paragraphs]]
 const SAFETY := [
 	["The hospital in your own room", [
-		"On an iPhone or iPad you can walk round an operation in your own room, or round Ward 4 on your own table. " \
+		"With the camera on you can walk round an operation in your own room, or round Ward 4 on your own table. " \
 			+ "The patients are made up. Your furniture isn't.",
 		"Clear two steps of floor each way: wires, toys, bags, pets and small cousins. Stay away from stairs, " \
 			+ "balconies, windows, kitchens, water and roads. Put the lights on, and don't do it in socks on tiles.",
@@ -54,6 +54,11 @@ const SAFETY := [
 const CLOSE_TO_HOME := "If that was close to home, you can talk to somebody. In India, Tele-MANAS is free, day and night: 14416. " \
 	+ "More numbers are in Settings, under Safety."
 
+## Google asks every game that uses its room finder to say this where the
+## player sees it: here, and before the camera opens on an Android phone.
+const ARCORE := "This game runs on Google Play Services for AR (ARCore), which is provided by Google LLC and governed by the " \
+	+ "Google Privacy Policy."
+
 const PRIVACY_TITLE := "Privacy policy"
 const PRIVACY_UPDATED := "Last updated 28 December 2026. This policy covers Doctors World on iPhone, iPad and Android."
 const CONTACT := "github.com/14harshaldhote/doctorsWorld/issues"
@@ -70,21 +75,21 @@ const PRIVACY := [
 	["Voices, microphone and camera", [
 		"Every voice you hear was recorded for the game and comes inside it. A line that has no recording is " \
 			+ "only shown. The game never uses the microphone, your contacts, your photos or your location.",
-		"On an Android phone the game never uses the camera and never asks for it: the ward, the theatre and the " \
-			+ "beds are drawn. The rest of this part is about iPhone and iPad.",
 		"The camera is used for three things, and only when you ask for them: putting Ward 4 on your own table, " \
 			+ "standing the operating theatre on your own floor, and bringing a patient's bed there. Your device asks " \
 			+ "you first. If you say no, the ward stands on a drawn desk, and the theatre and the beds bring their own " \
-			+ "walls instead.",
-		"While any of them is out, your device's own table and floor finder (Apple's ARKit) works out where the table or " \
-			+ "the floor is and how you're holding your device, and the game draws over the camera's picture. The " \
-			+ "theatre and the beds also use that, how bright the room is, and your device's own finder of people, cats and dogs " \
-			+ "(Apple's Vision), to stop you before you walk into something and to keep sharp things away from real " \
+			+ "walls instead. An Android phone that can't follow a room is never asked and has those from the start.",
+		"While any of them is out, your device's own table and floor finder (Apple's ARKit, or Google's ARCore on Android) " \
+			+ "works out where the table or the floor is and how you're holding your device, and the game draws over the camera's picture. The " \
+			+ "theatre and the beds also use that, how bright the room is, and a finder of people, cats and dogs (Apple's Vision, or " \
+			+ "on Android a small program inside the game), to stop you before you walk into something and to keep sharp things away from real " \
 			+ "people. It only learns that somebody is there and where in the picture, not who. A small " \
 			+ "program inside the game works out how far away the things on your table are, so that your mug can stand " \
 			+ "in front of the ward. Each " \
 			+ "picture is written over the last one in a temporary file, which is deleted when you put the ward away " \
-			+ "or step out. No picture is ever kept, and none leaves your device."]],
+			+ "or step out. No picture is ever kept, and none leaves your device.",
+		"On Android: " + ARCORE + " It's a part of your phone, or comes from the Play Store the first time you use " \
+			+ "the camera. The game uses none of its online parts. Google's policy is at policies.google.com/privacy."]],
 	["Reminders", [
 		"Reminders are off until you say yes. If you turn them on, the game works out what to say from your " \
 			+ "progress (for example, which patient is waiting) and asks your device to show it later. Your device's " \
@@ -122,6 +127,9 @@ const THANKS := [
 		"What tells your real mug from the table behind it is Depth Anything V2 (Small), an open model by Lihe Yang, " \
 			+ "Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng and Hengshuang Zhao, in the version Apple " \
 			+ "made for iPhones (both Apache License 2.0).",
+		"On Android phones the ward finds your table with ARCore, by Google, and notices people, cats and dogs with " \
+			+ "EfficientDet-Lite0, an open model by Mingxing Tan, Ruoming Pang and Quoc V. Le at Google, run with LiteRT " \
+			+ "(both Apache License 2.0).",
 		"The fonts are Fredoka, copyright 2016 The Fredoka Project Authors, and Nunito, copyright 2014 The Nunito " \
 			+ "Project Authors, both under the SIL Open Font License 1.1 (on the licence page).",
 		"The music, sound effects, characters, rooms and story were made for Doctors World."]],

@@ -23,6 +23,11 @@ static func here() -> bool:
 	return _plugin != null or OS.get_name() == "iOS"
 
 
+## True on an Android phone.
+static func android() -> bool:
+	return _plugin != null
+
+
 static func tell(what: String, order: String) -> void:
 	if _plugin != null:
 		_plugin.call("tell", what, order)

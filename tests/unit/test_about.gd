@@ -89,7 +89,7 @@ func test_the_acknowledgements_credit_everything_the_game_is_made_with() -> void
 	var thanks := AboutTexts.thanks_page(0)
 	for credit: String in ["Godot Engine", "Juan Linietsky", "Chatterbox", "Resemble AI", "Kokoro", "hexgrad", "kokoro-onnx",
 			"Fredoka", "Nunito",
-			"SIL Open Font License", "night shift", "not medical advice", "Permission is hereby granted"]:
+			"ARCore", "EfficientDet-Lite0", "LiteRT", "SIL Open Font License", "night shift", "not medical advice", "Permission is hereby granted"]:
 		expect(thanks.contains(credit), "the thanks page mentions %s" % credit)
 	var parts := AboutTexts.godot_parts()
 	for component: Dictionary in Engine.get_copyright_info():
@@ -173,7 +173,9 @@ func test_the_android_build_is_the_same_game() -> void:
 	for which: String in ["foreground", "background", "monochrome"]:
 		var path := str(preset.get_value("preset.2.options", "launcher_icons/adaptive_%s_432x432" % which))
 		expect(FileAccess.file_exists(path), path)
+	var asks: Array = []
 	for asked: String in preset.get_section_keys("preset.2.options"):
 		if asked.begins_with("permissions/"):
-			expect_equal(asked, "permissions/vibrate", "it asks the phone for nothing else")
+			asks.append(asked.get_file())
+	expect_equal(asks, ["vibrate", "camera", "post_notifications", "receive_boot_completed"], "it asks the phone for nothing else")
 	expect(not ProjectSettings.get_setting("application/config/quit_on_go_back"), "back never throws the game away")
