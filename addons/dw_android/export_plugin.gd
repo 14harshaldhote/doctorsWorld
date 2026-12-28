@@ -16,6 +16,13 @@ const NETWORK := "res://addons/dw_android/people.tflite"
 const PLACES := ["res://android/build/src/main/java", "res://android/build/src"]
 const NEEDS := ["com.google.ar:core:1.51.0", "com.google.ai.edge.litert:litert:1.4.0"]
 
+## Android starts an app all over again when something about the phone changes
+## that the app never said it can live with, and Godot can't be started twice:
+## the game would close by itself. So it lives with all of these: a SIM that
+## wakes up, another letter size, new colours after another wallpaper.
+const LIVES_WITH := ["mcc", "mnc", "touchscreen", "fontScale", "fontWeightAdjustment", "colorMode", "grammaticalGender", "assetsPaths"]
+const LETTER := ["res://android/build/src/main/AndroidManifest.xml", "res://android/build/AndroidManifest.xml"]
+
 const FEATURES := """
 	<uses-feature android:name="android.hardware.camera" android:required="false" />
 	<uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
@@ -68,4 +75,33 @@ func _export_begin(features: PackedStringArray, _is_debug: bool, _path: String, 
 	for file: String in DirAccess.get_files_at(SOURCE):
 		if file.ends_with(".java"):
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(SOURCE.path_join(file)), ProjectSettings.globalize_path(to.path_join(file)))
+	_live_with_changes()
 	add_file(NETWORK, FileAccess.get_file_as_bytes(NETWORK), false)
+
+
+## Adds LIVES_WITH to what the template's own activity says it handles.
+func _live_with_changes() -> void:
+	for path: String in LETTER:
+		if FileAccess.file_exists(path):
+			var text := FileAccess.get_file_as_string(path)
+			var better := living_with(text)
+			if better != text:
+				var file := FileAccess.open(path, FileAccess.WRITE)
+				file.store_string(better)
+			if better.contains("fontScale"):
+				return
+	push_error("Doctors World on Android: the template's AndroidManifest.xml has no configChanges any more, so changing the wallpaper closes the game.")
+
+
+static func living_with(text: String) -> String:
+	const KEY := "android:configChanges=\""
+	var from := text.find(KEY)
+	if from < 0:
+		return text
+	from += KEY.length()
+	var to := text.find("\"", from)
+	var words := text.substr(from, to - from).split("|")
+	for word: String in LIVES_WITH:
+		if not words.has(word):
+			words.append(word)
+	return text.substr(0, from) + "|".join(words) + text.substr(to)

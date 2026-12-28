@@ -114,3 +114,15 @@ func test_the_android_build_has_all_its_parts() -> void:
 	var preset := ConfigFile.new()
 	expect_equal(preset.load("res://export_presets.cfg"), OK)
 	expect(preset.get_value("preset.2.options", "gradle_build/use_gradle_build"), "a build that can take them")
+
+
+func test_android_need_not_start_the_game_again_for_a_new_wallpaper() -> void:
+	var plugin: GDScript = load("res://addons/dw_android/export_plugin.gd")
+	var before := "<activity android:name=\".GodotApp\" android:configChanges=\"orientation|screenSize|uiMode\" android:exported=\"false\" />"
+	var after: String = plugin.living_with(before)
+	expect(after.contains("\"orientation|screenSize|uiMode|mcc|mnc|"), "Godot's own words must stay in front: " + after)
+	for word: String in ["fontScale", "assetsPaths", "colorMode"]:
+		expect_equal(after.count(word), 1, word + " must be there once")
+	expect_equal(plugin.living_with(after), after, "a second export must not add them again")
+	expect(after.ends_with("\" android:exported=\"false\" />"), "the rest must stay as it was")
+	expect_equal(plugin.living_with("<activity />"), "<activity />", "nothing to add to")
