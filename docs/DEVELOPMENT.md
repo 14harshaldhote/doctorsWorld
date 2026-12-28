@@ -149,15 +149,38 @@ The "Android" export makes one APK for every phone with Android 7 or later
    export GODOT_ANDROID_KEYSTORE_RELEASE_USER=doctorsworld
    export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=...
    mkdir -p build/android
-   godot --headless --path . --export-release "Android" build/android/DoctorsWorld.apk
+   godot --headless --path . --install-android-build-template \
+     --export-release "Android" build/android/DoctorsWorld.apk
    ```
 
-It is the same game with three differences: the camera scenes stand in drawn
-rooms (ARKit is Apple's), there are no reminders, and what you feel comes from
-the phone's plain motor (`Feel.motor`). The back button closes what is open,
-goes one screen back or pauses, and only leaves the game from the first screen
-(`Main.go_back`). A phone with less than about 6 GB of memory starts on
-Battery saver. The only thing the app asks the phone for is vibration.
+   Godot copies its own Android project into `android/` (never in git) and
+   builds it with Gradle, which fetches what it needs the first time.
+
+It is the same game as on an iPhone. What only the phone itself can do is in
+`addons/dw_android`, in plain Java, added to the build by its export step:
+
+- `Sight.java` and `Page.java` run Google's room finder (ARCore) and write
+  every camera picture, the phone's place, the room and the light into the
+  same file as `table_ios.cpp`, byte for byte (`TableLink` reads both).
+- `Things.java` finds what stands in front of the ward. It is `things.cpp`
+  over again; `tests/android` compares the two.
+- `Finder.java` notices people, cats and dogs (`people.tflite`, run with
+  LiteRT), as Vision does on an iPhone.
+- `Reminders.java` and `Reminder.java` are the reminders, also after the
+  phone was switched off.
+- `Buzz.java` is what the hand feels: clicks where the phone has them, its
+  plain motor everywhere else.
+
+The game's side of all this is `PhoneSide`: the same words go to an iPhone
+through environment variables and to an Android phone through a plugin. Phones
+that ARCore doesn't know, and those that say no to the camera, get the drawn
+rooms. The back button closes what is open, goes one screen back or pauses,
+and only leaves the game from the first screen (`Main.go_back`). A phone with
+less than about 6 GB of memory starts on Battery saver.
+
+`tests/ios/phone_tour.gd` (below) plays the camera scenes on an Android phone
+as well, or on Android's pretend phone with its pretend room
+(`-camera-back virtualscene`, and Google's ARCore for the emulator).
 
 Raise `version/code` with every build that testers get, together with the
 iOS and Mac build numbers (`tests/unit/test_about.gd` checks they agree).

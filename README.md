@@ -115,8 +115,9 @@ say it doesn't know the developer. Go to **System Settings > Privacy &
 Security** and click **Open Anyway**.
 
 **On an Android phone.** It installs from one file, an APK. How to make one is
-[here](docs/DEVELOPMENT.md#run-it-on-an-android-phone). The camera scenes come
-with their own drawn rooms, so your floor can stay messy.
+[here](docs/DEVELOPMENT.md#run-it-on-an-android-phone). The operation on your
+own floor wants a phone that knows Google's ARCore, and most do. The others get
+a drawn room, so the floor can stay messy.
 
 **On an iPhone or iPad.** For now it goes on from a Mac with Xcode and a free
 Apple ID. The steps are [here](docs/DEVELOPMENT.md#run-it-on-your-iphone-or-ipad).
