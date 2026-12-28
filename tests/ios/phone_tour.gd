@@ -27,6 +27,11 @@ var _spent: PackedFloat32Array = []
 var _clock := 0.0
 var _since := 0.0
 var _saving := -1
+var _shooting := false
+## A pretend phone (Android's emulator) draws with its processor, and Google's
+## room finder starves beside it. So it draws only now and then until the
+## finder has its feet, and waits longer for it.
+var _pretend := OS.get_model_name().contains("sdk_gphone")
 
 
 func _ready() -> void:
@@ -88,6 +93,11 @@ func _find(kind: Script) -> Node:
 func _process(delta: float) -> void:
 	_clock += delta
 	_since += delta
+	if _pretend and _link.is_valid():
+		var link := _link.call() as TableLink
+		RenderingServer.render_loop_enabled = _shooting or (link.there and Time.get_ticks_msec() % 1500 < 700) or Time.get_ticks_msec() % 9000 < 300
+	elif _pretend:
+		RenderingServer.render_loop_enabled = true
 	_spent.append(delta)
 	if _since < 1.0:
 		return
@@ -126,7 +136,13 @@ static func _heights(link: TableLink) -> String:
 
 func _shot(shot_name: String) -> void:
 	_panel.visible = false
+	_shooting = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
 	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	_shooting = false
 	var picture := get_viewport().get_texture().get_image()
 	_wait_for_pictures()
 	_saving = WorkerThreadPool.add_task(func() -> void: picture.save_jpg("user://tour/%s.jpg" % shot_name, 0.85))
@@ -157,6 +173,8 @@ func _ask(part: String, words: String, seconds: float) -> void:
 
 ## One scene for a while, with its pictures.
 func _hold(part: String) -> void:
+	if _pretend:
+		_note("waited: there %s" % await _until(func() -> bool: return (_link.call() as TableLink).there, 90.0 if part.begins_with("1") else 45.0))
 	var from := _clock
 	for index in PICTURES_AT.size():
 		await _until(func() -> bool: return _clock - from >= float(PICTURES_AT[index]), 20.0)
