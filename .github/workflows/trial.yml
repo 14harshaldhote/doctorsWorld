@@ -1,0 +1,140 @@
+name: Trial
+on:
+  push:
+    branches: [try-outlines]
+concurrency:
+  group: trial-android-full
+  cancel-in-progress: true
+jobs:
+  android:
+    name: The full Android build on a pretend phone
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Room on the disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          mkdir -p /tmp/out
+      - uses: actions/cache@v5
+        id: kit
+        with:
+          path: |
+            ~/godot-android
+            ~/.local/share/godot/export_templates
+          key: godot-android-gradle-4.7.2
+      - name: Godot and its Android kit
+        if: steps.kit.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          R=https://github.com/godotengine/godot/releases/download/4.7.2-stable
+          mkdir -p ~/godot-android ~/.local/share/godot/export_templates/4.7.2.stable
+          curl -fsSL -o /tmp/godot.zip "$R/Godot_v4.7.2-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot-android
+          mv ~/godot-android/Godot_v4.7.2-stable_linux.x86_64 ~/godot-android/godot
+          curl -fsSL -o /tmp/t.tpz "$R/Godot_v4.7.2-stable_export_templates.tpz"
+          unzip -q -j /tmp/t.tpz templates/android_debug.apk templates/android_release.apk templates/android_source.zip templates/version.txt -d ~/.local/share/godot/export_templates/4.7.2.stable
+          rm /tmp/t.tpz
+      - name: The pretend phone's parts, meanwhile
+        run: |
+          S=$ANDROID_HOME/cmdline-tools/latest/bin
+          IMG="system-images;android-34;google_apis;x86_64"
+          nohup bash -c "(yes || true) | $S/sdkmanager --install emulator platform-tools '$IMG'; touch /tmp/sdk.done" > /tmp/sdk.log 2>&1 &
+          curl -fsSL https://api.github.com/repos/google-ar/arcore-android-sdk/releases/tags/v1.51.0 | grep -o '"browser_download_url": *"[^"]*"' | cut -d'"' -f4 | tee /tmp/out/arcore-files.txt
+          U=$(grep -i emulator /tmp/out/arcore-files.txt | head -1); curl -fsSL -o /tmp/arcore.apk "$U"; ls -la /tmp/arcore.apk; unzip -l /tmp/arcore.apk | grep -o "lib/[^/]*/" | sort | uniq -c
+      - name: Import
+        run: |
+          ~/godot-android/godot --headless --path . --import > /tmp/import.log 2>&1 || tail -20 /tmp/import.log
+      - name: The testers' APK, signed with a key for today only
+        run: |
+          set -uo pipefail
+          keytool -genkeypair -keystore /tmp/today.keystore -storepass today123 -keypass today123 -alias today -keyalg RSA -keysize 2048 -validity 3 -dname "CN=Today" 2>/dev/null
+          mkdir -p ~/.config/godot build/android
+          cat > ~/.config/godot/editor_settings-4.7.tres <<E
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME_17_X64"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          E
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/tmp/today.keystore GODOT_ANDROID_KEYSTORE_RELEASE_USER=today GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=today123
+          export GODOT_ANDROID_KEYSTORE_DEBUG_PATH=/tmp/today.keystore GODOT_ANDROID_KEYSTORE_DEBUG_USER=today GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=today123
+          env | grep GODOT_ANDROID >> $GITHUB_ENV
+          time ~/godot-android/godot --headless --path . --install-android-build-template --export-release "Android" build/android/DoctorsWorld.apk > /tmp/out/export.log 2>&1; echo "export $?"
+          B=$(ls -d $ANDROID_HOME/build-tools/3[56]* | tail -1)
+          { ls -la build/android; $B/aapt dump badging build/android/DoctorsWorld.apk | head -40; $B/apksigner verify --print-certs -v build/android/DoctorsWorld.apk | head -14
+            unzip -l build/android/DoctorsWorld.apk | grep -E "\.so$|tflite|sparse"; $B/zipalign -c -P 16 4 build/android/DoctorsWorld.apk && echo "aligned to 16 KB"
+            $B/aapt dump xmltree build/android/DoctorsWorld.apk AndroidManifest.xml | grep -E "android:name|android:value|required" | cut -c1-170; } > /tmp/out/apk.txt 2>&1
+          ls android/build; ls -R android/build/src/main/java | head -30
+          test -s build/android/DoctorsWorld.apk
+      - name: The one for the pretend phone, which plays by itself
+        run: |
+          set -uo pipefail
+          mv build/android/DoctorsWorld.apk /tmp/testers.apk
+          cp tests/ios/phone_tour.gd tools/autoplay.gd tools/auto_player.gd game/
+          for f in game/phone_tour.gd game/autoplay.gd game/auto_player.gd; do sed -i 's#res://tools/auto#res://game/auto#g' $f; done
+          rm tools/autoplay.gd tools/auto_player.gd tests/ios/phone_tour.gd
+          grep -q "^\[autoload\]" project.godot && sed -i 's#^\[autoload\]#[autoload]\n\nTour="*res://game/phone_tour.gd"#' project.godot || printf '\n[autoload]\n\nTour="*res://game/phone_tour.gd"\n' >> project.godot
+          sed -i 's#^architectures/arm.*=true#&#;s#^architectures/armeabi-v7a=true#architectures/armeabi-v7a=false#;s#^architectures/arm64-v8a=true#architectures/arm64-v8a=false#;s#^architectures/x86_64=false#architectures/x86_64=true#' export_presets.cfg
+          grep -n "^architectures" export_presets.cfg | tail -4
+          time ~/godot-android/godot --headless --path . --export-debug "Android" build/android/pretend.apk > /tmp/out/export2.log 2>&1; echo "export $?"; grep -E "ERROR|rror:" /tmp/out/export2.log | head
+          test -s build/android/pretend.apk
+      - name: A pretend phone
+        run: |
+          set -x
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          for i in $(seq 60); do [ -f /tmp/sdk.done ] && break; sleep 5; done
+          S=$ANDROID_HOME/cmdline-tools/latest/bin
+          echo no | $S/avdmanager create avd -n phone -k "system-images;android-34;google_apis;x86_64" -d pixel_5 --force > /dev/null
+          C=$ANDROID_AVD_HOME/phone.avd/config.ini
+          sed -i '/hw.lcd/d;/hw.ramSize/d;/disk.dataPartition.size/d;/hw.keyboard/d;/hw.camera/d' $C
+          printf 'hw.lcd.width=1080\nhw.lcd.height=2400\nhw.lcd.density=420\nhw.ramSize=6144\ndisk.dataPartition.size=8G\nhw.keyboard=yes\nhw.camera.back=virtualscene\nhw.camera.front=none\n' >> $C
+          ls $ANDROID_HOME/emulator/resources/macros $ANDROID_HOME/emulator/resources | head -60
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -cores 4 -camera-back virtualscene > /tmp/out/emulator.log 2>&1 &
+          timeout 300 $ANDROID_HOME/platform-tools/adb wait-for-device
+          for i in $(seq 60); do [ "$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 5; done
+          sleep 15
+      - name: Install and play
+        run: |
+          set +e
+          A=$ANDROID_HOME/platform-tools/adb; P=com.harshaldhote.doctorsworld; O=/tmp/out; M=$ANDROID_HOME/emulator/resources/macros
+          shot() { $A exec-out screencap -p > $O/$1.png; }
+          $A install /tmp/arcore.apk 2>&1 | tee $O/steps.txt
+          $A install -g build/android/pretend.apk 2>&1 | tee -a $O/steps.txt
+          $A shell settings put secure immersive_mode_confirmations confirmed
+          $A emu help automation > $O/automation.txt 2>&1; $A emu automation list-macros >> $O/automation.txt 2>&1
+          $A logcat -c
+          $A shell monkey -p $P -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+          for i in $(seq -w 1 60); do
+            $A emu automation play $M/Track_horizontal_plane_macro >> $O/automation.txt 2>&1
+            sleep 8; shot $i
+            $A logcat -d | grep -q "TOUR.*DONE" && break
+            [ -z "$($A shell pidof $P)" ] && { echo "gone at $i" | tee -a $O/steps.txt; break; }
+          done
+          $A shell dumpsys alarm | grep -B2 -A6 "doctorsworld.phone" | head -30 > $O/alarm.txt
+          $A shell dumpsys vibrator_manager | grep -i doctorsworld | tail -12 > $O/vibrator.txt
+          $A shell dumpsys meminfo $P | head -40 > $O/memory.txt
+          $A shell input keyevent KEYCODE_HOME; sleep 95
+          $A shell dumpsys notification --noredact | grep -E "android.title|android.text=|pkg=$P" | head > $O/notes.txt
+          $A shell cmd statusbar expand-notifications; sleep 4; shot 90-reminder
+          $A exec-out run-as $P tar c files/tour > /tmp/tour.tar; tar x -C $O -f /tmp/tour.tar || true
+          $A logcat -d > /tmp/log.txt; grep -iE "godot|doctorsworld|AndroidRuntime|FATAL|DEBUG  |arcore|TOUR|dw_" /tmp/log.txt | grep -v "TOUR" | head -700 > $O/log.txt; grep -E "TOUR" /tmp/log.txt | cut -c1-400 > $O/tour.txt
+          cat $O/steps.txt $O/notes.txt
+      - name: Hand over
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd /tmp/out && for f in *.png; do [ -f "$f" ] && convert "$f" -resize 50% -quality 80 "${f%.png}.jpg" && rm "$f"; done; cd -
+          for try in 1 2 3 4 5 6; do
+            rm -rf /tmp/box
+            git clone -q --depth 1 --branch ci-try "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/box
+            rm -rf /tmp/box/android_full; mkdir -p /tmp/box/android_full && cp -r /tmp/out/. /tmp/box/android_full/
+            (cd /tmp/box && git add -A && git commit -qm "android full" && git push -q origin HEAD:ci-try) && exit 0
+            sleep $((RANDOM % 15 + 3))
+          done
+          exit 1
