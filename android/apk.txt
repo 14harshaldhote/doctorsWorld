@@ -1,0 +1,53 @@
+total 465256
+drwxr-xr-x 2 runner runner      4096 Dec 28 04:27 .
+drwxr-xr-x 3 runner runner      4096 Dec 28 04:26 ..
+-rw-r--r-- 1 runner runner 472676742 Dec 28 04:27 DoctorsWorld.apk
+-rw-r--r-- 1 runner runner   3732835 Dec 28 04:27 DoctorsWorld.apk.idsig
+package: name='com.harshaldhote.doctorsworld' versionCode='68' versionName='1.48.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+install-location:'auto'
+sdkVersion:'24'
+targetSdkVersion:'36'
+application-label:'Doctors World'
+application-icon-160:'res/mipmap-anydpi-v26/icon.xml'
+application-icon-240:'res/mipmap-anydpi-v26/icon.xml'
+application-icon-320:'res/mipmap-anydpi-v26/icon.xml'
+application-icon-480:'res/mipmap-anydpi-v26/icon.xml'
+application-icon-640:'res/mipmap-anydpi-v26/icon.xml'
+application-icon-65534:'res/mipmap-anydpi-v26/icon.xml'
+application: label='Doctors World' icon='res/mipmap-anydpi-v26/icon.xml'
+application-isGame
+uses-permission: name='android.permission.VIBRATE'
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+other-activities
+other-receivers
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+densities: '160' '240' '320' '480' '640' '65534'
+native-code: 'arm64-v8a' 'armeabi-v7a'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=Today
+V3.0 Signer: certificate SHA-256 digest: 0227a4fff5e533f25cbbf56b6aa0833f708a8e8294fb104a1fb05a0c1de619cb
+V3.0 Signer: certificate SHA-1 digest: e86888f4a7946dbd2a0b1c4078d32f6c0208bc5f
+V3.0 Signer: certificate MD5 digest: 55264563e30fc09e10ed89e1166ff949
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 2048
+V3.0 Signer: public key SHA-256 digest: 70973bc7453d557276e5a715edb0faa01edf9d9751b37a04ff580982663924e9
+V3.0 Signer: public key SHA-1 digest: ef046f9ebf23cc376174ece108c864dd5aac876e
+V3.0 Signer: public key MD5 digest: 814911946bcf56885aefb6640505006c
+Verification successful
+623079002                     32540 files
+  1374336  2026-12-28 04:27   lib/arm64-v8a/libc++_shared.so
+ 71114944  2026-12-28 04:27   lib/arm64-v8a/libgodot_android.so
+   963028  2026-12-28 04:27   lib/armeabi-v7a/libc++_shared.so
+ 74938344  2026-12-28 04:27   lib/armeabi-v7a/libgodot_android.so
