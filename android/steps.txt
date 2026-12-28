@@ -1,11 +1,11 @@
 Performing Streamed Install
 Success
-title: pid 
-settings-closed: pid 
-opening: pid 
-lobby: pid 
-back-in-lobby: pid 
+title: pid 5900
+settings-closed: pid 5900
+opening: pid 5900
+lobby: pid 5900
+back-in-lobby: pid 5900
 menu: pid 
-came-back: pid 6458
-second-start: pid 6639
+came-back: pid 6387
+second-start: pid 6617
 left (should be empty): pid 

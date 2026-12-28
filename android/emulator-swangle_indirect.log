@@ -24,7 +24,7 @@ INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `phone` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2922
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2282
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -43,15 +43,15 @@ INFO         | SharedLibrary::open for [libX11.so.6]
 INFO         | SharedLibrary::open for [libX11-xcb]
 WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
 INFO         | SharedLibrary::open for [libX11-xcb.so.1]
-INFO         | queryConfigs: Host EGL config 0x55f6efe91af0 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efeae1c0 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efeae020 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efe91e30 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efe91bc0 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efeae290 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efeae0f0 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efe91f00 was not added
-INFO         | queryConfigs: Host EGL config 0x55f6efe91d60 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa514aba20 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa513640f0 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa514abf00 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa514abd60 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa514abaf0 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa513641c0 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa51364020 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa514abe30 was not added
+INFO         | queryConfigs: Host EGL config 0x55fa514abc90 was not added
 INFO         | Initializing VkEmulation features:
 INFO         |     glInteropSupported: false
 INFO         |     useDeferredCommands: true
@@ -73,7 +73,7 @@ INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
 ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
 INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
-INFO         | Sending adb public key [QAAAACsfGDt9WIaeyKbsBA7EN4btmT1tKFeO9TwFHo2e8Um3vnj+6OYxW0HXB19KmXY1MR9TK53X1UCZsA7wM+xoJIQQz0aD0AD6+yDg8slr0SBS2iz837HyWtzHGEqJuXI8kOgFk+AQWjteFMbW4oKFuT10gRPduPf8JXyi76xp/Cl/QHVWHDZUBtDhLEiHawItMikFQIrqtGOdXLII29F2+CK1Gjcnt1/C9hjrCi/WAmCa6wPUKOeEv/J7PeMzAlAXU9R+fginN5aapEVDWGmFsVo8gqoDhUdtcMWCLaTSSvDf8iDxIu2fHA+XLRQA60JrTb0CMMB8TPbplT6KcDDot3uMJ23BK46IeUXe30Ji5c6TVeF5O6c4sMnIeAjh26rGmwQq/N7EBa+yeYMmvnb3z3INJs8O2uUmOqdDxRjt9qhLCETIu6AKbB+K4/cKBkyvWqJFMEOcedKtOUyiNYg2Ct8aamKVgC+lkHwqGrTJXjCVYhecLkXfNgQ+rqv70ut63SnCON/annMlqyU1iS7F0ynNS6QZsYm8G0RONtr3GgvPwRSnnLy8YxmTotk7aiFYh8x6Bqx1C15FMI5Vj596CtE1kpfdmRgnENX/x+ba7YfYMPZXwCKl3lDIbUuM0UQHi+p1VtZyrN3I6X64EpS5lIR6Bdbgxk0dDMtDEfetGQ4lXXdEKAEAAQA= runner@unknown]
+INFO         | Sending adb public key [QAAAAJ2Jpb5Lu3eqOCQEKozpKX7IfHVzEGGAdC3N0Y7LyRLvHaWTMNiiIRXGCBM5K5BToW75SokAWCPh2ZoEe7dYRjz6ltiA+AE/gTTDiGHIxpPL/T1SzFqRA65yJ51FD695/UVUVsC6tJSUwC5dAzzJFKpIXF/0Akb/STwdrDpHFPLmacVut1sKphppuvWJVv3hujrGyZdtSBOJt6zbmNP7UrKgcp3P8vcnfGHNJ7Hk22uzXuV6Hi0nxJCmgEV4nzp6CPpzKAlPqhGxECtF04RJwBkP/9S6/nWomQ/n5p1EHoKSwlBBh3RThOhGoyhoSKwcCyCtimY79QiLgTMo+EXjTcyReHqjibgUoi6VVxex+EUCF0ARIDwB+Sm3aLS1cuF/+M8P1kedEUFRBI7ycn4A3JvNuwJeG9yEBbsgBrZRntbTo6iWkb1exMGV/7IhBifBUdka9Q+d9Ci72IGw/rqMaDqpMH3Spb/VtyEldeXGq54Cl3D5SFVRXalFw0ljwUqjQYGAeC4tH7XoF27svSCQ1W7/UJN5Zd6owvvzzLKQT2GfXYiNBhqkPIuKKI8LK4uEyLEo4uRK16n3DjSRvlSyzWrCP/udJCunb0xGgYYZKmzHlDUsw5QKEWT4A3w4OB5HBlaHH/N/v6MQapjT2GIAZjSG9UDODsSEE+8BCaVK6ysGAo9hfAEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
 INFO         |   androidboot.dalvik.vm.heapsize=576m
@@ -85,7 +85,7 @@ INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196609
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAACsfGDt9WIaeyKbsBA7EN4btmT1tKFeO9TwFHo2e8Um3vnj+6OYxW0HXB19KmXY1MR9TK53X1UCZsA7wM+xoJIQQz0aD0AD6+yDg8slr0SBS2iz837HyWtzHGEqJuXI8kOgFk+AQWjteFMbW4oKFuT10gRPduPf8JXyi76xp/Cl/QHVWHDZUBtDhLEiHawItMikFQIrqtGOdXLII29F2+CK1Gjcnt1/C9hjrCi/WAmCa6wPUKOeEv/J7PeMzAlAXU9R+fginN5aapEVDWGmFsVo8gqoDhUdtcMWCLaTSSvDf8iDxIu2fHA+XLRQA60JrTb0CMMB8TPbplT6KcDDot3uMJ23BK46IeUXe30Ji5c6TVeF5O6c4sMnIeAjh26rGmwQq/N7EBa+yeYMmvnb3z3INJs8O2uUmOqdDxRjt9qhLCETIu6AKbB+K4/cKBkyvWqJFMEOcedKtOUyiNYg2Ct8aamKVgC+lkHwqGrTJXjCVYhecLkXfNgQ+rqv70ut63SnCON/annMlqyU1iS7F0ynNS6QZsYm8G0RONtr3GgvPwRSnnLy8YxmTotk7aiFYh8x6Bqx1C15FMI5Vj596CtE1kpfdmRgnENX/x+ba7YfYMPZXwCKl3lDIbUuM0UQHi+p1VtZyrN3I6X64EpS5lIR6Bdbgxk0dDMtDEfetGQ4lXXdEKAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAJ2Jpb5Lu3eqOCQEKozpKX7IfHVzEGGAdC3N0Y7LyRLvHaWTMNiiIRXGCBM5K5BToW75SokAWCPh2ZoEe7dYRjz6ltiA+AE/gTTDiGHIxpPL/T1SzFqRA65yJ51FD695/UVUVsC6tJSUwC5dAzzJFKpIXF/0Akb/STwdrDpHFPLmacVut1sKphppuvWJVv3hujrGyZdtSBOJt6zbmNP7UrKgcp3P8vcnfGHNJ7Hk22uzXuV6Hi0nxJCmgEV4nzp6CPpzKAlPqhGxECtF04RJwBkP/9S6/nWomQ/n5p1EHoKSwlBBh3RThOhGoyhoSKwcCyCtimY79QiLgTMo+EXjTcyReHqjibgUoi6VVxex+EUCF0ARIDwB+Sm3aLS1cuF/+M8P1kedEUFRBI7ycn4A3JvNuwJeG9yEBbsgBrZRntbTo6iWkb1exMGV/7IhBifBUdka9Q+d9Ci72IGw/rqMaDqpMH3Spb/VtyEldeXGq54Cl3D5SFVRXalFw0ljwUqjQYGAeC4tH7XoF27svSCQ1W7/UJN5Zd6owvvzzLKQT2GfXYiNBhqkPIuKKI8LK4uEyLEo4uRK16n3DjSRvlSyzWrCP/udJCunb0xGgYYZKmzHlDUsw5QKEWT4A3w4OB5HBlaHH/N/v6MQapjT2GIAZjSG9UDODsSEE+8BCaVK6ysGAo9hfAEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=phone
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -104,17 +104,17 @@ INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2b
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fe98c801000 as it is in the protected range from 0x7fe80c800000 to 0x7fe98ca00000
+WARNING: cannnot unmap ptr 0x7f7e62a01000 as it is in the protected range from 0x7f7ce2a00000 to 0x7f7e62c00000
 pc_memory_init: above 4g size: c0000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2922/jwks/0a66c64f-2ebb-4725-bd05-df2a49be5013/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2922/jwks/0a66c64f-2ebb-4725-bd05-df2a49be5013 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2282/jwks/819b3539-bb8e-4d0c-8d9b-62e50fdec459/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2282/jwks/819b3539-bb8e-4d0c-8d9b-62e50fdec459 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2922.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2282.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 WARNING      | getEnvironmentConfig: No environment config is provided
@@ -124,5 +124,5 @@ INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 34529 ms
+INFO         | Boot completed in 30440 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
