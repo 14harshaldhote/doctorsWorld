@@ -1,0 +1,14 @@
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 12836 ms
+title: pid 4671
+settings-closed: pid 4671
+opening: pid 4671
+lobby: pid 4671
+back-in-lobby: pid 4671
+menu: pid 
+came-back: pid 6711
+second-start: pid 6844
+left (should be empty): pid 
