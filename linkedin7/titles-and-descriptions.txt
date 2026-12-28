@@ -1,0 +1,43 @@
+DOCTORS WORLD: 7 PICTURES FOR LINKEDIN
+Post them in this order. Each has a title and a description to paste.
+
+1. 01-ward-on-your-table.png
+Title: Your meeting table is now a hospital
+Description: Ward 4 in augmented reality. Point an iPhone or iPad at a table and the whole ward stands on it: nurses, patients, beds and one very busy desk. Walk round it, lean in, and your next patient is waiting. (Game screen, shown over a photo of a room.)
+
+2. 02-operate-at-home.png
+Title: Operate in your living room. Legally.
+Description: The operating theatre at life size, in your own room. Your mentor stands across the table, the monitor beeps beside you, and you fetch the instruments yourself. (Game screen, shown over a photo of a room.)
+
+3. 03-the-family.png
+Title: The patient is in your room. So is his family.
+Description: Medicine is mostly people. In AR the bed stands on your floor, and his worried daughter wants an answer from you. Talk to them, examine him, or simply sit down.
+
+4. 04-eight-instruments.png
+Title: Eight instruments. One of them is right.
+Description: Operations in Doctors World follow real steps, made simple. The surgeon tells you what has to happen. You decide what to ask for, and the scrub nurse hands you exactly that.
+
+5. 05-coin-or-battery.png
+Title: Coin or battery?
+Description: A child has swallowed something round. A coin can wait until morning. A button battery can't. The game gives you the X-ray, two views and the decision. There are 57 illnesses to learn like this, by doing.
+
+6. 06-the-goat.png
+Title: There is a goat in casualty
+Description: It ate Mrs. Momin's token. Technically, the goat is next. Five patients waiting, a pager that never stops, and a hospital with a sense of humour.
+
+7. 07-the-long-corridor.png
+Title: 3:04 AM. What do you tell her?
+Description: Not every emergency is medical. Somebody is waiting in the night corridor, and you choose what to say. There is no perfect answer, and people remember the one you gave.
+
+THE POST ITSELF
+I've been building a hospital.
+
+Doctors World is a 3D story game where you play a new doctor on your first day at Riverside City Hospital. You take histories, read X-rays, operate step by step, answer the pager at 3 AM, and find out that the medicine is the easy part. The people are the hard part.
+
+And in AR, the hospital comes to you: the ward on your table, the operating theatre in your living room.
+
+Around 14,000 spoken lines, darkly funny, and it has a goat.
+
+Which one would you try first: the operation, or the goat?
+
+#gamedev #indiegame #augmentedreality #godot #healthcare #medicaleducation
