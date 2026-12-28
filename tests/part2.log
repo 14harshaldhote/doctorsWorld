@@ -35,14 +35,3 @@ ok   test_spoken_names (9 tests)
 ok   test_storyteller (8 tests)
 ok   test_table (24 tests)
 ok   test_theatre (8 tests)
-ok   test_threads (12 tests)
-ok   test_triggered (9 tests)
-ok   test_walks (8 tests)
-
-All 463 tests passed in 144.96 s.
-WARNING: 1 RID of type "CanvasItem" was leaked.
-   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2733)
-WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 1 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
