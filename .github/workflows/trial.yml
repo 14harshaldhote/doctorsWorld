@@ -1,0 +1,38 @@
+name: Trial
+on:
+  push:
+    branches: [try-outlines]
+concurrency:
+  group: trial-javac
+  cancel-in-progress: true
+jobs:
+  javac:
+    name: The Android parts, compiled
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            addons/dw_android
+            tests/android
+      - name: What they stand on
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/lib /tmp/cls && cd /tmp/lib
+          G=https://dl.google.com/dl/android/maven2
+          curl -fsSL $G/com/google/ar/core/maven-metadata.xml | grep -E "latest|<version>" | tail -6
+          curl -fsSL $G/com/google/ai/edge/litert/litert/maven-metadata.xml | grep -E "latest|<version>" | tail -8
+          curl -fsSL -o ar.aar $G/com/google/ar/core/1.51.0/core-1.51.0.aar || echo no 1.51
+          curl -fsSL -o litert.aar $G/com/google/ai/edge/litert/litert/1.4.0/litert-1.4.0.aar || echo no litert 1.4.0
+          curl -fsSL -o litert-api.aar $G/com/google/ai/edge/litert/litert-api/1.4.0/litert-api-1.4.0.aar || echo no api
+          curl -fsSL $G/com/google/ai/edge/litert/litert/1.4.0/litert-1.4.0.pom | grep -A3 "<dependency>"
+          curl -fsSL -o godot.aar https://repo1.maven.org/maven2/org/godotengine/godot/4.7.2.stable/godot-4.7.2.stable.aar || echo no godot
+          for a in ar litert litert-api godot; do unzip -o -q $a.aar classes.jar -d $a; unzip -p $a.aar AndroidManifest.xml | head -60 > $a.xml; ls $a; done
+          cat ar.xml
+          unzip -l litert.aar | grep "\.so"; unzip -l ar.aar | grep "\.so"
+      - name: Compile
+        run: |
+          J=$(ls -d $ANDROID_HOME/platforms/android-3[56]* | tail -1)/android.jar
+          $JAVA_HOME_17_X64/bin/javac -Xlint:all -Xmaxerrs 60 --release 17 -cp "$J:/tmp/lib/ar/classes.jar:/tmp/lib/litert/classes.jar:/tmp/lib/litert-api/classes.jar:/tmp/lib/godot/classes.jar" -d /tmp/cls addons/dw_android/src/doctorsworld/phone/*.java 2>&1 | grep -v "Cannot find annotation\|reason: class file" | tail -80
+          ls /tmp/cls/doctorsworld/phone | head -40
