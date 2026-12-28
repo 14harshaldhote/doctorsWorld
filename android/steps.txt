@@ -1,11 +1,11 @@
 Performing Streamed Install
 Success
-title: pid 5925
-settings-closed: pid 5925
-opening: pid 5925
-lobby: pid 5925
-back-in-lobby: pid 5925
-menu: pid 5925
-came-back: pid 5925
-second-start: pid 6845
-left (should be empty): pid 6845
+title: pid 5932
+settings-closed: pid 5932
+opening: pid 5932
+lobby: pid 5932
+back-in-lobby: pid 5932
+menu: pid 
+came-back: pid 6540
+second-start: pid 6714
+left (should be empty): pid 6714
