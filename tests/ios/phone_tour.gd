@@ -214,13 +214,13 @@ func _play() -> void:
 	await _put_away(_find(TitleScreen))
 	_tell("Two minutes, four scenes. Hold the phone as if you were playing.\nPoint it at your bed or your desk.")
 	await _wait(5.0)
+	if PhoneSide.android():
+		_remind()
 	await _feel()
 	await _table()
 	await _theatre()
 	await _casualty()
 	await _bed()
-	if PhoneSide.android():
-		_remind()
 	_part = "free"
 	_note("DONE")
 	_tell("That was the test, thank you.\nNow play as you like.")
@@ -266,7 +266,7 @@ func _theatre() -> void:
 	var view := (theatre.view as OperationView).inside.view
 	_link = func() -> TableLink: return view.link
 	_place = func() -> String: return _about_bed(view)
-	await _until(func() -> bool: return view.link.luma != null, 60.0)
+	await _until(func() -> bool: return view.link.luma != null or view.link.state() == "unsupported", 60.0)
 	_note("lens %s, crop %s" % [view.link.lens, view.link.crop])
 	await _hold("2-operation")
 	await _ask("2-stretch", "Two fingers: make the patient bigger.", 8.0)
@@ -326,7 +326,7 @@ func _bedside(there: Callable, part: String) -> void:
 	_tell("Point at your bed or desk.")
 	_link = func() -> TableLink: return inside.view.link
 	_place = func() -> String: return _about_bed(inside.view)
-	await _until(func() -> bool: return inside.view.link.luma != null, 20.0)
+	await _until(func() -> bool: return inside.view.link.luma != null or inside.view.link.state() == "unsupported", 20.0)
 	await _hold(part)
 
 

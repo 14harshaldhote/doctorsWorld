@@ -23,7 +23,10 @@ const NEEDS := ["com.google.ar:core:1.51.0", "com.google.ai.edge.litert:litert:1
 const LIVES_WITH := ["mcc", "mnc", "touchscreen", "fontScale", "fontWeightAdjustment", "colorMode", "grammaticalGender", "assetsPaths"]
 const LETTER := ["res://android/build/src/main/AndroidManifest.xml", "res://android/build/AndroidManifest.xml"]
 
+## The room finder reads the phone's own sense of movement faster than Android
+## 12 hands it out without a word in the manifest. Nobody is asked anything.
 const FEATURES := """
+	<uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
 	<uses-feature android:name="android.hardware.camera" android:required="false" />
 	<uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 	<uses-feature android:name="android.hardware.camera.ar" android:required="false" />
