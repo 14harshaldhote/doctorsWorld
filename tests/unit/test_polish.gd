@@ -79,6 +79,8 @@ func test_older_devices_start_on_battery_saver() -> void:
 	expect_equal(GameSettings.default_graphics("iPad7,5"), "saver", "iPad 6th generation")
 	expect_equal(GameSettings.default_graphics("iPad13,1"), "smooth")
 	expect_equal(GameSettings.default_graphics("GenericDevice"), "smooth")
+	expect_equal(GameSettings.default_graphics("Redmi", 3_900_000_000), "saver", "an Android phone with 4 GB")
+	expect_equal(GameSettings.default_graphics("Pixel", 7_700_000_000), "smooth", "and one with 8")
 
 
 func test_volumes_set_the_audio_buses_and_zero_mutes() -> void:

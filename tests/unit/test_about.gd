@@ -154,3 +154,26 @@ func test_apple_is_told_what_the_app_does_with_secrets() -> void:
 	var more := str(preset.get_value("preset.0.options", "application/additional_plist_content", ""))
 	expect(more.contains("ITSAppUsesNonExemptEncryption") and more.contains("<false/>"),
 			"saves are signed, not encrypted, so there is nothing to declare")
+
+
+## The three builds are the same game: one version, one name, and the
+## phones that cut their own icons get pictures to cut.
+func test_the_android_build_is_the_same_game() -> void:
+	var preset := ConfigFile.new()
+	expect_equal(preset.load("res://export_presets.cfg"), OK)
+	expect_equal(preset.get_value("preset.2", "platform"), "Android")
+	var version := str(ProjectSettings.get_setting("application/config/version"))
+	expect_equal(preset.get_value("preset.0.options", "application/short_version"), version)
+	expect_equal(preset.get_value("preset.1.options", "application/short_version"), version)
+	expect_equal(preset.get_value("preset.2.options", "version/name"), version)
+	expect_equal(int(preset.get_value("preset.2.options", "version/code")),
+			int(float(preset.get_value("preset.0.options", "application/version"))), "and one build number")
+	expect_equal(preset.get_value("preset.2", "include_filter"), preset.get_value("preset.0", "include_filter"))
+	expect_equal(preset.get_value("preset.2", "exclude_filter"), preset.get_value("preset.0", "exclude_filter"))
+	for which: String in ["foreground", "background", "monochrome"]:
+		var path := str(preset.get_value("preset.2.options", "launcher_icons/adaptive_%s_432x432" % which))
+		expect(FileAccess.file_exists(path), path)
+	for asked: String in preset.get_section_keys("preset.2.options"):
+		if asked.begins_with("permissions/"):
+			expect_equal(asked, "permissions/vibrate", "it asks the phone for nothing else")
+	expect(not ProjectSettings.get_setting("application/config/quit_on_go_back"), "back never throws the game away")

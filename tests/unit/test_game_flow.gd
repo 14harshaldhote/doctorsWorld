@@ -841,3 +841,38 @@ func test_a_head_of_department_s_months_end_as_chief_of_medicine() -> void:
 	expect_equal(saved.rank(), Rank.CHIEF, "the promotion is saved")
 	print("    head of department months: %d XP, level %d, %s" % [profile.total_xp, profile.level(), Rank.title(profile.rank())])
 	_clear()
+
+
+## An Android phone's back button goes one step back and only leaves the
+## game from its first screen.
+func test_the_back_button_goes_one_step_back() -> void:
+	var main := _main()
+	expect(not main.go_back(), "from the first screen there is nowhere to go")
+	var title := main.screen as TitleScreen
+	title.open_settings()
+	expect(main.go_back(), "it closes the settings first")
+	expect(title.settings == null)
+	title.new_career_pressed.emit()
+	expect(main.screen is NameScreen)
+	expect(main.go_back())
+	expect(main.screen is TitleScreen, "from the name to the first screen")
+
+
+func test_the_back_button_pauses_and_closes_in_the_hospital() -> void:
+	var hud := LobbyHud.new(PlayerProfile.new())
+	add_node(hud)
+	var back := InputEventAction.new()
+	back.action = &"ui_cancel"
+	back.pressed = true
+	hud._unhandled_input(back)
+	expect(hud.menu_open(), "it pauses")
+	hud._on_menu_choice("settings")
+	expect(hud.settings_panel() != null)
+	hud._unhandled_input(back)
+	expect(hud.settings_panel() == null, "it closes the settings")
+	expect(hud.menu_open(), "back to the menu")
+	hud._unhandled_input(back)
+	expect(not hud.menu_open(), "and the game goes on")
+	hud.open_career()
+	hud._unhandled_input(back)
+	expect(not hud.menu_open(), "and the career map")

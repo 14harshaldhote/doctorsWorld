@@ -1296,8 +1296,9 @@ func _on_call_ended(_call_id: String) -> void:
 	refresh_phone_badge()
 
 
-## P brings the phone up or puts it away, T the model of the ward; Esc puts
-## the phone away, or pauses.
+## P brings the phone up or puts it away, T the model of the ward; Esc (or
+## an Android phone's back button) puts the phone away, closes the settings
+## or the career map, or pauses.
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
@@ -1311,9 +1312,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		if phone_open():
 			if ringing.is_empty():
 				close_phone()
+		elif _settings != null:
+			_settings.close()
+		elif _career != null:
+			_career.close()
 		elif _menu.visible:
 			_on_menu_choice("resume")
-		elif _settings == null and _career == null and not _talking:
+		elif not _talking:
 			_menu.visible = true
 		else:
 			return

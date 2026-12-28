@@ -7,6 +7,8 @@ extends RefCounted
 ## so a new career keeps them. Kept in their own small JSON file, written
 ## safely the same way as the save.
 
+## An Android phone sold with 6 GB of memory or more says a bit under 6.
+const ANDROID_ROOMY := 5_300_000_000
 const DEFAULT_PATH := "user://settings.json"
 ## How much bigger text gets at each text size.
 const TEXT_SCALES := [1.0, 1.12, 1.25]
@@ -128,8 +130,12 @@ static func from_dict(data: Variant) -> GameSettings:
 
 ## The graphics mode a device starts with. Older iPhones (before the iPhone
 ## 11) and iPads (before the 8th generation) start on Battery saver. model
-## is OS.get_model_name(), such as "iPhone12,1".
-static func default_graphics(model: String) -> String:
+## is OS.get_model_name(), such as "iPhone12,1". Android phones have too many
+## names to know, so those go by their memory (bytes; 0 when not told): the
+## small ones are the slow ones. It is only where the setting starts.
+static func default_graphics(model: String, memory: int = 0) -> String:
+	if memory > 0 and memory < ANDROID_ROOMY:
+		return "saver"
 	for family: String in ["iPhone", "iPad"]:
 		if model.begins_with(family):
 			var major := model.trim_prefix(family).get_slice(",", 0)
@@ -143,7 +149,8 @@ static func default_graphics(model: String) -> String:
 static func load_from(path: String = DEFAULT_PATH) -> GameSettings:
 	if not FileAccess.file_exists(path):
 		var fresh := GameSettings.new()
-		fresh.graphics = default_graphics(OS.get_model_name())
+		fresh.graphics = default_graphics(OS.get_model_name(),
+				int(OS.get_memory_info().get("physical", 0)) if OS.get_name() == "Android" else 0)
 		return fresh
 	var json := JSON.new()
 	if json.parse(FileAccess.get_file_as_string(path)) != OK:

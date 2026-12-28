@@ -157,6 +157,18 @@ func _on_new_pressed() -> void:
 	add_child(leaving)
 
 
+## Closes the card or the settings in front of the first screen, if one is
+## open (Main.go_back).
+func step_back() -> bool:
+	if settings != null:
+		settings.close()
+		return true
+	if leaving != null:
+		leaving.stay_button.pressed.emit()
+		return true
+	return false
+
+
 func open_settings() -> SettingsPanel:
 	if settings == null:
 		settings = SettingsPanel.new()

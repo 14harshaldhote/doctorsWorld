@@ -91,6 +91,29 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_APPLICATION_RESUMED:
 		FrameBudget.set_away(false)
 		_note_play()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if not go_back():
+			get_tree().quit()
+
+
+## An Android phone's back button, or its swipe from the edge. It closes
+## what is open, goes one screen back, or pauses, and never throws a day
+## away. False when there is nothing left to go back from: the first screen.
+func go_back() -> bool:
+	if screen is TitleScreen:
+		return (screen as TitleScreen).step_back()
+	if screen is NameScreen:
+		(screen as NameScreen).back_pressed.emit()
+	elif screen is AvatarCreator:
+		(screen as AvatarCreator).back_pressed.emit()
+	else:
+		# In the hospital it is a keyboard's Esc (LobbyHud).
+		for down: bool in [true, false]:
+			var key := InputEventAction.new()
+			key.action = &"ui_cancel"
+			key.pressed = down
+			Input.parse_input_event(key)
+	return true
 
 
 ## Remembers when the player plays (for the reminders' hour) and writes a

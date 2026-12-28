@@ -11,6 +11,14 @@ extends SceneTree
 ## assets/icon_dark.png  for a dark Home Screen
 ## assets/icon_grey.png  for a tinted one (iOS colours it)
 ## assets/icon_mac.png   for the Mac
+##
+## An Android phone cuts its own shape (a circle, a drop, a square) out of
+## the middle of a wider picture, so it has two more, drawn alone with
+## "-- android":
+##
+## assets/android/icon_front.png  the same doctor with more round the edges
+## assets/android/icon_back.png   the evening behind, for when the icon moves
+## assets/android/icon_plain.png  the heartbeat alone, which the phone colours
 
 const SIZE := 1024
 ## Drawn this many times bigger, for clean edges.
@@ -28,6 +36,10 @@ const BEAT := [Vector2(-0.098, 0), Vector2(-0.042, 0), Vector2(-0.024, 0.026), V
 	Vector2(0.021, 0.05), Vector2(0.04, 0), Vector2(0.098, 0)]
 const BEAT_AT := 0.072
 
+## Of an Android icon the phone shows about the middle two thirds.
+const ANDROID_SIZE := 432
+const ANDROID_WIDER := 1.5
+
 var _view: SubViewport
 
 
@@ -37,6 +49,11 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await process_frame
+	if "android" in OS.get_cmdline_user_args():
+		await _for_android()
+		print("ICONS DONE")
+		quit()
+		return
 	var day := await _picture(DAY)
 	day.save_png("res://assets/icon.png")
 	_for_the_mac(day).save_png("res://assets/icon_mac.png")
@@ -48,7 +65,39 @@ func _run() -> void:
 	quit()
 
 
-func _picture(behind: Array) -> Image:
+func _for_android() -> void:
+	DirAccess.make_dir_recursive_absolute("res://assets/android")
+	var front := await _picture(DAY, ANDROID_WIDER)
+	front.resize(ANDROID_SIZE, ANDROID_SIZE, Image.INTERPOLATE_LANCZOS)
+	front.save_png("res://assets/android/icon_front.png")
+	var back := Image.create(ANDROID_SIZE, ANDROID_SIZE, false, Image.FORMAT_RGB8)
+	for y in ANDROID_SIZE:
+		for x in ANDROID_SIZE:
+			back.set_pixel(x, y, (DAY[0] as Color).lerp(DAY[1], (x * 0.4 + y) / (ANDROID_SIZE * 1.4)))
+	back.save_png("res://assets/android/icon_back.png")
+	var view := SubViewport.new()
+	view.size = Vector2i(ANDROID_SIZE, ANDROID_SIZE) * FINER
+	view.transparent_bg = true
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(view)
+	var line := Line2D.new()
+	line.width = 44.0
+	line.joint_mode = Line2D.LINE_JOINT_ROUND
+	line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	line.default_color = Color.WHITE
+	for at: Vector2 in BEAT:
+		line.add_point(Vector2(view.size) / 2.0 + Vector2(at.x, 0.007 - at.y) * 2250.0)
+	view.add_child(line)
+	for frame in 3:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var plain := view.get_texture().get_image()
+	plain.resize(ANDROID_SIZE, ANDROID_SIZE, Image.INTERPOLATE_LANCZOS)
+	plain.save_png("res://assets/android/icon_plain.png")
+
+
+func _picture(behind: Array, wider: float = 1.0) -> Image:
 	if _view != null:
 		_view.queue_free()
 	_view = SubViewport.new()
@@ -63,7 +112,7 @@ func _picture(behind: Array) -> Image:
 	doctor.rotation.y = -0.2
 	var camera := Camera3D.new()
 	_view.add_child(camera)
-	camera.fov = 22.5
+	camera.fov = rad_to_deg(2.0 * atan(tan(deg_to_rad(22.5) / 2.0) * wider))
 	camera.look_at_from_position(head + Vector3(0, 0.12, 1.25), head + Vector3(0, 0.098, 0))
 	camera.current = true
 	for frame in 4:

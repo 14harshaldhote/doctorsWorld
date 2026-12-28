@@ -55,7 +55,7 @@ const CLOSE_TO_HOME := "If that was close to home, you can talk to somebody. In 
 	+ "More numbers are in Settings, under Safety."
 
 const PRIVACY_TITLE := "Privacy policy"
-const PRIVACY_UPDATED := "Last updated 24 December 2026. This policy covers Doctors World on iPhone and iPad."
+const PRIVACY_UPDATED := "Last updated 28 December 2026. This policy covers Doctors World on iPhone, iPad and Android."
 const CONTACT := "github.com/14harshaldhote/doctorsWorld/issues"
 ## [heading, [paragraphs]]
 const PRIVACY := [
@@ -70,6 +70,8 @@ const PRIVACY := [
 	["Voices, microphone and camera", [
 		"Every voice you hear was recorded for the game and comes inside it. A line that has no recording is " \
 			+ "only shown. The game never uses the microphone, your contacts, your photos or your location.",
+		"On an Android phone the game never uses the camera and never asks for it: the ward, the theatre and the " \
+			+ "beds are drawn. The rest of this part is about iPhone and iPad.",
 		"The camera is used for three things, and only when you ask for them: putting Ward 4 on your own table, " \
 			+ "standing the operating theatre on your own floor, and bringing a patient's bed there. Your device asks " \
 			+ "you first. If you say no, the ward stands on a drawn desk, and the theatre and the beds bring their own " \
