@@ -12,6 +12,8 @@ run/main_scene="res://game/main.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://assets/icon.png"
 config/quit_on_go_back=false
+boot_splash/bg_color=Color(0.05882353, 0.16862746, 0.19215687, 1)
+boot_splash/image="res://assets/start.png"
 
 [audio]
 
