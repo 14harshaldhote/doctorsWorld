@@ -1,0 +1,43 @@
+01-doctors-world
+Title: Doctors World: a 3D hospital story game
+Description: Riverside City Hospital at dusk. It's your first day as a doctor, and casualty is open 24 hours.
+
+02-the-goat
+Title: There is a goat in casualty
+Description: Some days on the ward make no sense. This goat ate a patient's token, so technically it's next in the queue.
+
+03-operate
+Title: Operating in first person
+Description: You see your own gloved hands, and your mentor watching from across the table. Call for the right instrument and keep steady.
+
+04-the-corridor
+Title: Conversations that matter
+Description: It's night, and a woman asks if her sister is okay. You can sit down with her or keep walking. What you choose comes back later.
+
+05-on-your-table
+Title: A hospital ward in AR
+Description: Point an iPhone or iPad at your table and the whole ward stands there. Walk round it, lean in, and carry on playing.
+
+06-say-the-right-thing
+Title: Every choice gets a reaction
+Description: Mum arrives with lunch in front of the whole ward. The surgeon needs a clamp now. You decide what to say and what to ask for.
+
+07-dance-off
+Title: Life after the shift
+Description: Doctors have evenings too. There's chai in the canteen, cricket in the car park and a dance-off at a wedding.
+
+08-diwali
+Title: Diwali on the hospital roof
+Description: Lamps, rangoli and the whole team together, until your pager goes off.
+
+09-everybody
+Title: Meet the team
+Description: Mentors, nurses, a nervous intern and one goat. 57 real illnesses, 150 short mysteries and around 14,000 spoken lines.
+
+wide-1-hospital
+Title: Doctors World
+Description: A 3D hospital story game for iPhone, iPad and Mac. You're the new doctor. Android is on the way.
+
+wide-2-everybody
+Title: The people of Doctors World
+Description: The team you'll work with, argue with and learn from, from your first day as an intern to Chief of Medicine.
