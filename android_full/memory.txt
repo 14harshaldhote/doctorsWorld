@@ -1,1 +1,40 @@
-No process found for: com.harshaldhote.doctorsworld
+Applications Memory Usage (in Kilobytes):
+Uptime: 658430 Realtime: 658430
+
+** MEMINFO in pid 5643 [com.harshaldhote.doctorsworld] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   471082   471032        0        0   474280   660696   527333   127526
+  Dalvik Heap     1745     1632        0        0     9632     6452     3242     3210
+ Dalvik Other     1741     1676        0        0     2412                           
+        Stack     1324     1324        0        0     1332                           
+       Ashmem       20        0        0        0      568                           
+    Other dev       17        0       16        0      332                           
+     .so mmap    16541     1476     6192        0    62520                           
+    .jar mmap     2289        0      140        0    38420                           
+    .apk mmap    65972     1800    60200        0    71556                           
+    .ttf mmap       27        0        0        0      192                           
+    .dex mmap     2151        4       24        0     5024                           
+    .oat mmap       22        0        0        0     1744                           
+    .art mmap     6121     5800        0        0    27072                           
+   Other mmap       15        8        0        0      856                           
+      Unknown     9444     9440        0        0    10016                           
+        TOTAL   578511   494192    66572        0   705956   667148   530575   130736
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:     7432                          36704
+         Native Heap:   471032                         474280
+                Code:    69836                         179584
+               Stack:     1324                           1332
+            Graphics:        0                              0
+       Private Other:    11140
+              System:    17747
+             Unknown:                                   14056
+ 
+           TOTAL PSS:   578511            TOTAL RSS:   705956      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:        8         ViewRootImpl:        1

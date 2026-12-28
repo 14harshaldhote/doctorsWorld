@@ -1,7 +1,7 @@
-total 563692
-drwxr-xr-x 2 runner runner      4096 Dec 28 05:06 .
-drwxr-xr-x 3 runner runner      4096 Dec 28 05:04 ..
--rw-r--r-- 1 runner runner 577209896 Dec 28 05:06 DoctorsWorld.apk
+total 563744
+drwxr-xr-x 2 runner runner      4096 Dec 28 05:25 .
+drwxr-xr-x 3 runner runner      4096 Dec 28 05:23 ..
+-rw-r--r-- 1 runner runner 577264949 Dec 28 05:25 DoctorsWorld.apk
 package: name='com.harshaldhote.doctorsworld' versionCode='69' versionName='1.49.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 install-location:'auto'
 sdkVersion:'24'
@@ -51,9 +51,9 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: CN=Today
-Signer #1 certificate SHA-256 digest: 903d7d3a420e1532a7c746c3a9ef84708ad1690b569e05868b4baa0a0dedc3fa
-Signer #1 certificate SHA-1 digest: a9bc566aac7c2370d91d33d5fadd7a61c04a4d23
-Signer #1 certificate MD5 digest: c4af9dfe33f0ea77ccc5d989e35de50f
+Signer #1 certificate SHA-256 digest: dfe7e82d42a241236e690bb62302abb42bd4b606022dec94529a76f5a9043538
+Signer #1 certificate SHA-1 digest: 728f902cf419a5aa13bf9a40ff12098a2e84a234
+Signer #1 certificate MD5 digest: 83794b4c0cab50bc831124ce5b0f2c9f
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
     67952  1981-01-01 01:01   lib/arm64-v8a/libarcore_sdk_c.so
@@ -67,7 +67,7 @@ Signer #1 key size (bits): 2048
  74938344  1981-01-01 01:01   lib/armeabi-v7a/libgodot_android.so
   2867528  1981-01-01 01:01   lib/armeabi-v7a/libtensorflowlite_jni.so
   4563519  1981-01-01 01:01   assets/addons/dw_android/people.tflite
-  3319596  1981-01-01 01:01   assets/assets.sparsepck
+  3319820  1981-01-01 01:01   assets/assets.sparsepck
 aligned to 16 KB
       A: android:required(0x0101028e)=(type 0x12)0xffffffff
       A: android:name(0x01010003)="android.permission.CAMERA" (Raw: "android.permission.CAMERA")
@@ -95,6 +95,7 @@ aligned to 16 KB
             A: android:name(0x01010003)="android.intent.action.BOOT_COMPLETED" (Raw: "android.intent.action.BOOT_COMPLETED")
             A: android:name(0x01010003)="android.intent.action.MY_PACKAGE_REPLACED" (Raw: "android.intent.action.MY_PACKAGE_REPLACED")
         A: android:name(0x01010003)="com.godot.game.GodotApp" (Raw: "com.godot.game.GodotApp")
+        A: android:configChanges(0x0101001f)=(type 0x11)0xd000ffff
         A: android:name(0x01010003)="com.godot.game.GodotAppLauncher" (Raw: "com.godot.game.GodotAppLauncher")
             A: android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
             A: android:name(0x01010003)="android.intent.category.DEFAULT" (Raw: "android.intent.category.DEFAULT")
@@ -107,6 +108,7 @@ aligned to 16 KB
         A: android:name(0x01010003)="com.google.ar.core.min_apk_version" (Raw: "com.google.ar.core.min_apk_version")
         A: android:value(0x01010024)=(type 0x10)0xf0006e0
         A: android:name(0x01010003)="com.google.ar.core.InstallActivity" (Raw: "com.google.ar.core.InstallActivity")
+        A: android:configChanges(0x0101001f)=(type 0x11)0x4a0
         A: android:name(0x01010003)="androidx.startup.InitializationProvider" (Raw: "androidx.startup.InitializationProvider")
           A: android:name(0x01010003)="androidx.profileinstaller.ProfileInstallerInitializer" (Raw: "androidx.profileinstaller.ProfileInstallerInitializer")
           A: android:value(0x01010024)="androidx.startup" (Raw: "androidx.startup")
