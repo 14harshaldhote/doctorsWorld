@@ -6,6 +6,8 @@ import android.content.IntentFilter;
 import android.media.Image;
 import android.os.BatteryManager;
 import android.os.Build;
+import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.util.Log;
@@ -113,15 +115,21 @@ final class Page {
 	private final float[] seenCrop = new float[6];
 	private int looked;
 
-	// What stands in front.
+	// What stands in front: worked out on a thread of its own. "things"
+	// belongs to that thread, the rest to whoever holds "lock".
+	private final Handler thinker;
 	private Things things = new Things();
-	private double nextThought;
+	private boolean thinking;
+	private double lastThought;
 	private double lastTook;
 	private final float[] thoughtView = new float[16];
 
 	Page(Context context) {
 		this.context = context;
 		finder = new Finder(context);
+		HandlerThread thread = new HandlerThread("dw_thinker", android.os.Process.THREAD_PRIORITY_DEFAULT);
+		thread.start();
+		thinker = new Handler(thread.getLooper());
 	}
 
 	private static double seconds() {
@@ -209,11 +217,11 @@ final class Page {
 	}
 
 	void start() {
-		things = new Things();
+		thinker.post(() -> things = new Things());
 		sinceRoom = 0;
 		sincePhone = 0;
 		nextLook = 0.0;
-		nextThought = 0.0;
+		lastThought = 0.0;
 		corner = new float[0];
 		corners = new int[0];
 		upright = new boolean[0];
@@ -697,62 +705,87 @@ final class Page {
 
 	/** Reads the phone's own depth picture, a few times a second, and marks the things that stand in front of the ward. */
 	private void think(Frame frame, Camera camera, Anchor held, boolean easy, boolean flipped) {
-		double now = seconds();
-		if (heat >= 3 || now < nextThought) {
-			return;
+		final double now = seconds();
+		final int mine;
+		synchronized (lock) {
+			if (thinking || heat >= 3 || now < lastThought + pauseAfter(easy)) {
+				return;
+			}
+			mine = round;
 		}
+		final Things.Ask ask = new Things.Ask();
 		try (Image depth = frame.acquireDepthImage16Bits()) {
-			Things.Ask ask = new Things.Ask();
 			int wide = depth.getWidth();
 			int high = depth.getHeight();
 			int step = Math.max(1, (wide + SHEET - 1) / SHEET);
 			int times = wide * 2 <= SHEET ? 2 : 1;
 			ask.width = wide / step * times;
-			ask.height = Math.min(SHEET, high / step * times);
+			ask.height = high / step * times;
+			if (ask.height > SHEET) {
+				return;
+			}
 			ask.near = nearness(depth, step, times, ask.width, ask.height, flipped);
-			CameraIntrinsics whole = camera.getTextureIntrinsics();
-			int[] size = whole.getImageDimensions();
-			float across = (float) ask.width / size[0];
-			float down = (float) ask.height / size[1];
-			ask.lens[0] = whole.getFocalLength()[0] * across;
-			ask.lens[1] = whole.getFocalLength()[1] * down;
-			ask.lens[2] = whole.getPrincipalPoint()[0] * across;
-			ask.lens[3] = whole.getPrincipalPoint()[1] * down;
-			if (flipped) {
-				ask.lens[2] = ask.width - ask.lens[2];
-				ask.lens[3] = ask.height - ask.lens[3];
-			}
-			System.arraycopy(view, 0, ask.view, 0, 16);
-			ask.point = loose;
-			ask.corner = corner;
-			ask.corners = corners;
-			ask.upright = upright;
-			held.getPose().getTranslation(ask.spot, 0);
-			ask.spot[1] = heightKnown ? heightThere : ask.spot[1];
-			byte[] marks = new byte[ask.width * ask.height * 2];
-			int found = things.find(ask, marks);
-			if (found >= 0) {
-				ByteBuffer front = ByteBuffer.allocate(FRONT + marks.length).order(ByteOrder.LITTLE_ENDIAN);
-				front.putInt(4, ask.width);
-				front.putInt(8, ask.height);
-				front.putInt(12, found);
-				for (int index = 0; index < 4; index++) {
-					front.putFloat(16 + index * 4, ask.lens[index]);
-				}
-				for (int index = 0; index < 16; index++) {
-					front.putFloat(32 + index * 4, ask.view[index]);
-				}
-				System.arraycopy(marks, 0, front.array(), FRONT, marks.length);
-				synchronized (lock) {
-					readyFront = front.array();
-				}
-			}
 		} catch (NotYetAvailableException error) {
 			return; // It needs the phone to move a little first.
 		}
-		lastTook = seconds() - now;
-		nextThought = seconds() + pauseAfter(easy);
+		CameraIntrinsics whole = camera.getTextureIntrinsics();
+		int[] size = whole.getImageDimensions();
+		float across = (float) ask.width / size[0];
+		float down = (float) ask.height / size[1];
+		ask.lens[0] = whole.getFocalLength()[0] * across;
+		ask.lens[1] = whole.getFocalLength()[1] * down;
+		ask.lens[2] = whole.getPrincipalPoint()[0] * across;
+		ask.lens[3] = whole.getPrincipalPoint()[1] * down;
+		if (flipped) {
+			ask.lens[2] = ask.width - ask.lens[2];
+			ask.lens[3] = ask.height - ask.lens[3];
+		}
+		System.arraycopy(view, 0, ask.view, 0, 16);
+		ask.point = loose;
+		ask.corner = corner;
+		ask.corners = corners;
+		ask.upright = upright;
+		held.getPose().getTranslation(ask.spot, 0);
+		ask.spot[1] = heightKnown ? heightThere : ask.spot[1];
+		thinking = true;
 		System.arraycopy(view, 0, thoughtView, 0, 16);
+		thinker.post(() -> {
+			byte[] front = null;
+			try {
+				front = marked(ask);
+			} catch (RuntimeException error) {
+				Log.w(TAG, "nothing can be said about this picture", error);
+			}
+			synchronized (lock) {
+				if (front != null && mine == round) {
+					readyFront = front;
+				}
+				thinking = false;
+				lastThought = seconds();
+				lastTook = lastThought - now;
+			}
+		});
+	}
+
+	/** The marks with what goes before them in the file ("Front"), or null when there is no telling. */
+	private byte[] marked(Things.Ask ask) {
+		byte[] marks = new byte[ask.width * ask.height * 2];
+		int found = things.find(ask, marks);
+		if (found < 0) {
+			return null;
+		}
+		ByteBuffer front = ByteBuffer.allocate(FRONT + marks.length).order(ByteOrder.LITTLE_ENDIAN);
+		front.putInt(4, ask.width);
+		front.putInt(8, ask.height);
+		front.putInt(12, found);
+		for (int index = 0; index < 4; index++) {
+			front.putFloat(16 + index * 4, ask.lens[index]);
+		}
+		for (int index = 0; index < 16; index++) {
+			front.putFloat(32 + index * 4, ask.view[index]);
+		}
+		System.arraycopy(marks, 0, front.array(), FRONT, marks.length);
+		return front.array();
 	}
 
 	/** Often while the phone is moved about, now and then while it is held still, seldom when it is hot. */
