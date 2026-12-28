@@ -1,7 +1,8 @@
 INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 INFO         | Graphics backend: gfxstream
-INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64/
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-30/google_apis/x86_64/
 INFO         | Saving last run QEMU version for the AVD to 2
+WARNING      | Please update the emulator to one that supports the feature(s): Vulkan
 ##############################################################################
 ##                        WARNING - ACTION REQUIRED                         ##
 ##  Consider using the '-metrics-collection' flag to help improve the       ##
@@ -24,7 +25,8 @@ INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `phone` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2184
+WARNING      | FeatureControl is requesting a non existing feature.
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2161
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -43,15 +45,15 @@ INFO         | SharedLibrary::open for [libX11.so.6]
 INFO         | SharedLibrary::open for [libX11-xcb]
 WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
 INFO         | SharedLibrary::open for [libX11-xcb.so.1]
-INFO         | queryConfigs: Host EGL config 0x55fe5e875a20 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e7a00f0 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e875f00 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e875d60 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e875af0 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e7a01c0 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e7a0020 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e875e30 was not added
-INFO         | queryConfigs: Host EGL config 0x55fe5e875c90 was not added
+INFO         | queryConfigs: Host EGL config 0x562577017470 was not added
+INFO         | queryConfigs: Host EGL config 0x562577017af0 was not added
+INFO         | queryConfigs: Host EGL config 0x562577017950 was not added
+INFO         | queryConfigs: Host EGL config 0x5625770177b0 was not added
+INFO         | queryConfigs: Host EGL config 0x562577017540 was not added
+INFO         | queryConfigs: Host EGL config 0x562577017bc0 was not added
+INFO         | queryConfigs: Host EGL config 0x562577017a20 was not added
+INFO         | queryConfigs: Host EGL config 0x562577017880 was not added
+INFO         | queryConfigs: Host EGL config 0x5625770176e0 was not added
 INFO         | Initializing VkEmulation features:
 INFO         |     glInteropSupported: false
 INFO         |     useDeferredCommands: true
@@ -73,50 +75,46 @@ INFO         | Graphics Device Extensions N/A
 INFO         | Disabling sparse binding feature support
 ERROR        | Setting read-only feature 'GLAsyncSwap' to '0'
 INFO         | Feature 'GLAsyncSwap' (50) is overridden to 'disabled'
-INFO         | Sending adb public key [QAAAAKV32rnTZ9xlLaqCTPBU2FXF9ur+ckbNxVOeiotC4GMH7Yf3UgFY0dVQXZKu28+g/yArulCDdJzEoLrBQfCQOqrLot4wcjC3PLaVovN7LcTa+z2kD31OVy3sRiLTkkdDCaQvr9DGn4R9yjQQMhKylWERsRN2ZE1EeaGBNDKbCSfLcmbT9eA5jWoKpQ6H7QIMCheOzHgvz4DsjY+9/Bjc60HGuhxW3uU72ztPMq0x3z45IfCzc5ioQ4ixH+MdFITM3Hh8FT/VLBtj0nJ/WrgzY3pBZuMAPtzvMUNKMQlgyquK33tHojxSbjHvEA79cwqxncQuLAcN26O/WN87mLjT7oqocCrnpOMI6hazU+XebgdQrIPFhqUZIP5UXaETF1/OICBgiq1XIvEwnbq0d0wRPvKFy+YyiRQfZYFUUv9yeKRUT+4zJgDq1oDl3JJyvQkwgQ4LkgATJPsKBm++I+P1R/Z5MAxkEkt+oInkGmYG/q8NccYyEuU+9wjAttKwODaAjkgr0DA55GJ9HkY2bRzNiyiwJjI3VBpEW5g3zkvRnvS6t/ul67qL2a3QRBCX6XdMUjesNE+3nQi6bFQD53pp+ZAlnMLiguN9G5EH3s9Nei4FypxnTEnpkFDtI9s2yNVoKW74B85lFoZ0GlavsM5Cts+adfbjIjCKuvwTyY7p13k0QczaeAEAAQA= runner@unknown]
 INFO         | Userspace boot properties:
+INFO         |   android.bootanim=0
+INFO         |   android.qemud=1
 INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
-INFO         |   androidboot.dalvik.vm.heapsize=576m
-INFO         |   androidboot.debug.hwui.renderer=skiagl
-INFO         |   androidboot.debug.sf.nobootanimation=1
 INFO         |   androidboot.hardware=ranchu
-INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
-INFO         |   androidboot.logcat=*:V
-INFO         |   androidboot.opengles.version=196609
-INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAKV32rnTZ9xlLaqCTPBU2FXF9ur+ckbNxVOeiotC4GMH7Yf3UgFY0dVQXZKu28+g/yArulCDdJzEoLrBQfCQOqrLot4wcjC3PLaVovN7LcTa+z2kD31OVy3sRiLTkkdDCaQvr9DGn4R9yjQQMhKylWERsRN2ZE1EeaGBNDKbCSfLcmbT9eA5jWoKpQ6H7QIMCheOzHgvz4DsjY+9/Bjc60HGuhxW3uU72ztPMq0x3z45IfCzc5ioQ4ixH+MdFITM3Hh8FT/VLBtj0nJ/WrgzY3pBZuMAPtzvMUNKMQlgyquK33tHojxSbjHvEA79cwqxncQuLAcN26O/WN87mLjT7oqocCrnpOMI6hazU+XebgdQrIPFhqUZIP5UXaETF1/OICBgiq1XIvEwnbq0d0wRPvKFy+YyiRQfZYFUUv9yeKRUT+4zJgDq1oDl3JJyvQkwgQ4LkgATJPsKBm++I+P1R/Z5MAxkEkt+oInkGmYG/q8NccYyEuU+9wjAttKwODaAjkgr0DA55GJ9HkY2bRzNiyiwJjI3VBpEW5g3zkvRnvS6t/ul67qL2a3QRBCX6XdMUjesNE+3nQi6bFQD53pp+ZAlnMLiguN9G5EH3s9Nei4FypxnTEnpkFDtI9s2yNVoKW74B85lFoZ0GlavsM5Cts+adfbjIjCKuvwTyY7p13k0QczaeAEAAQA= runner@unknown
-INFO         |   androidboot.qemu.avd_name=phone
-INFO         |   androidboot.qemu.camera_hq_edge_processing=0
-INFO         |   androidboot.qemu.camera_protocol_ver=1
-INFO         |   androidboot.qemu.cpuvulkan.version=4206592
-INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
-INFO         |   androidboot.qemu.gltransport.name=pipe
-INFO         |   androidboot.qemu.hwcodec.avcdec=2
-INFO         |   androidboot.qemu.hwcodec.hevcdec=2
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
-INFO         |   androidboot.qemu.skin=1080x2400
-INFO         |   androidboot.qemu.virtiowifi=1
-INFO         |   androidboot.qemu.vsync=60
 INFO         |   androidboot.serialno=EMULATOR37X3X10X0
-INFO         |   androidboot.vbmeta.digest=451e57ed688ff746d2c636d52169ade253e2bc5bb30a5c3ff23679ca15d3bcd3
+INFO         |   androidboot.vbmeta.digest=fe75c2a5d8acc56679b9ff248d9bbb4830bcd72c5bca68461d9e9de20914a4e1
 INFO         |   androidboot.vbmeta.hash_alg=sha256
-INFO         |   androidboot.vbmeta.size=6656
-INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f6458a01000 as it is in the protected range from 0x7f62d8a00000 to 0x7f6458c00000
+INFO         |   androidboot.vbmeta.size=6144
+INFO         |   qemu=1
+INFO         |   qemu.avd_name=phone
+INFO         |   qemu.camera_hq_edge_processing=0
+INFO         |   qemu.camera_protocol_ver=1
+INFO         |   qemu.dalvik.vm.heapsize=576m
+INFO         |   qemu.encrypt=1
+INFO         |   qemu.gles=1
+INFO         |   qemu.gltransport=pipe
+INFO         |   qemu.gltransport.drawFlushInterval=800
+INFO         |   qemu.hwcodec.avcdec=2
+INFO         |   qemu.hwcodec.hevcdec=2
+INFO         |   qemu.hwcodec.vpxdec=2
+INFO         |   qemu.opengles.version=196609
+INFO         |   qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   qemu.skin=540x1200
+INFO         |   qemu.uirenderer=skiagl
+INFO         |   qemu.virtiowifi=1
+INFO         |   qemu.vsync=60
+WARNING: cannnot unmap ptr 0x7f723f201000 as it is in the protected range from 0x7f70bf200000 to 0x7f723f400000
 pc_memory_init: above 4g size: c0000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2184/jwks/aaa50bed-f1c9-4b05-bedd-2ad02142cd52/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/2184/jwks/aaa50bed-f1c9-4b05-bedd-2ad02142cd52 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/2161/jwks/184b98c3-7ed0-4d0f-9959-7dc5e6d11c35/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/2161/jwks/184b98c3-7ed0-4d0f-9959-7dc5e6d11c35 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_2184.ini
-INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2161.ini
 INFO         | Successfully initialized netsim WiFi
-INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
-INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | Setting display: 0 configuration to: 540x1200, dpi: 210x210 
+INFO         | setDisplayActiveConfig: id:0, 540x1200
 WARNING      | getEnvironmentConfig: No environment config is provided
 INFO         | getEnvironmentConfig: Using default virtual scene mode for the environment.
 INFO         | getEnvironmentConfig: Using default configuration for mode mesh3d for the environment.
@@ -124,7 +122,26 @@ INFO         | Initializing a scene with mode: mesh3d, argument: Toren1BD.obj
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 28869 ms
+INFO         | Boot completed in 27400 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 175
-ERROR        | Failed to bind to texture: invalid color buffer.
+INFO         | Initialized camera with name: environment
+ERROR        | createVkColorBufferLocked: Cannot create color buffer(268) with size '0 x 0' and format 'R8G8B8A8_UNORM', driver limits: '8192 x 8192'
+ERROR        | Failed to create ColorBufferVk:268
+INFO         | VER: Using Vulkan device: llvmpipe (LLVM 21.1.8, 256 bits), driver name: llvmpipe, driver version: 109056099
+INFO         | createView
+INFO         | removeView: view=0x5625b6e0d6b0
+INFO         | Initialized camera with name: environment
+ERROR        | createVkColorBufferLocked: Cannot create color buffer(323) with size '0 x 0' and format 'R8G8B8A8_UNORM', driver limits: '8192 x 8192'
+ERROR        | Failed to create ColorBufferVk:323
+INFO         | createView
+INFO         | removeView: view=0x5625b6e0da20
+INFO         | Initialized camera with name: environment
+ERROR        | createVkColorBufferLocked: Cannot create color buffer(374) with size '0 x 0' and format 'R8G8B8A8_UNORM', driver limits: '8192 x 8192'
+ERROR        | Failed to create ColorBufferVk:374
+INFO         | createView
+INFO         | removeView: view=0x5625b6e0cfd0
+ERROR        | createVkColorBufferLocked: Cannot create color buffer(424) with size '0 x 0' and format 'R8G8B8A8_UNORM', driver limits: '8192 x 8192'
+ERROR        | Failed to create ColorBufferVk:424
+INFO         | Initialized camera with name: environment
+INFO         | createView
+INFO         | removeView: view=0x56258c3fadc0

@@ -1,18 +1,24 @@
-  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.144 fontWeightAdjustment=0}
-12-28 05:51:26.958   547   547 I configuration_changed: 536894968
-12-28 05:51:26.961   547   547 I configuration_changed: 8
-12-28 05:51:31.745   547   547 I configuration_changed: 512
-12-28 05:51:31.906   547   547 I configuration_changed: 268435456
-12-28 05:51:33.788   547   819 I configuration_changed: 536871936
-12-28 05:51:33.857   547   998 I configuration_changed: 1024
-12-28 05:51:34.072   547   564 I configuration_changed: -2147483648
-12-28 05:51:34.081   547   564 I wm_relaunch_resume_activity: [0,199068209,5,com.android.settings/.FallbackHome,80000000]
-12-28 05:51:34.492   547  1005 I configuration_changed: 3
-12-28 05:51:39.699   547   996 I configuration_changed: 536871936
-12-28 05:51:40.648   547   564 I configuration_changed: -2147483648
-12-28 05:51:40.771   547   564 I wm_relaunch_resume_activity: [0,143942858,7,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,80000000]
-12-28 05:51:40.939   547   567 I configuration_changed: 536871936
+  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h755dp 210dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 136 - 540, 1137) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.25}
+12-28 05:59:48.214   526   526 I configuration_changed: 536894968
+12-28 05:59:48.220   526   526 I configuration_changed: 8
+12-28 05:59:49.241   526   526 I configuration_changed: 512
+12-28 05:59:51.328   526   834 I configuration_changed: 3
+12-28 06:00:01.589   526   526 I configuration_changed: 536871936
 --- the game starts
-12-28 05:53:20.139   547   996 I configuration_changed: 536872064
-12-28 05:59:35.453   547  1792 I configuration_changed: 536872064
-  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.258 fontWeightAdjustment=0}
+12-28 06:01:26.957   526   566 I configuration_changed: 536872064
+12-28 06:01:30.560   526   560 I am_kill : [0,4688,com.google.android.projection.gearhead:car,985,empty #17]
+12-28 06:01:30.560   526   560 I am_kill : [0,4649,com.google.android.projection.gearhead:shared,985,empty #18]
+12-28 06:01:30.560   526   560 I am_kill : [0,5182,com.google.android.apps.pixelmigrate,995,empty #19]
+12-28 06:01:30.576   526  3550 I am_proc_died: [0,4688,com.google.android.projection.gearhead:car,985,19]
+12-28 06:01:30.578   526   680 I am_proc_died: [0,5182,com.google.android.apps.pixelmigrate,995,19]
+12-28 06:01:30.586   526  2249 I am_proc_died: [0,4649,com.google.android.projection.gearhead:shared,985,19]
+12-28 06:01:47.594   526  1860 I am_kill : [0,5216,com.google.android.apps.restore,975,empty #17]
+12-28 06:01:47.608   526  1306 I am_proc_died: [0,5216,com.google.android.apps.restore,975,19]
+12-28 06:01:50.589   526  2285 I am_kill : [0,3689,com.google.android.calendar,985,empty #17]
+12-28 06:01:50.616   526  1930 I am_proc_died: [0,3689,com.google.android.calendar,985,19]
+12-28 06:01:57.637   526  1306 I am_kill : [0,5256,com.google.android.configupdater,975,empty #17]
+12-28 06:01:57.641   526   836 I am_proc_died: [0,5256,com.google.android.configupdater,975,19]
+12-28 06:03:07.973   526  1890 I am_kill : [0,5537,com.google.android.apps.docs,975,empty #17]
+12-28 06:03:08.018   526  2612 I am_proc_died: [0,5537,com.google.android.apps.docs,975,19]
+12-28 06:04:45.810   526   566 I configuration_changed: 536872064
+  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h755dp 210dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 136 - 540, 1137) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.118}
