@@ -126,3 +126,24 @@ func test_android_need_not_start_the_game_again_for_a_new_wallpaper() -> void:
 	expect_equal(plugin.living_with(after), after, "a second export must not add them again")
 	expect(after.ends_with("\" android:exported=\"false\" />"), "the rest must stay as it was")
 	expect_equal(plugin.living_with("<activity />"), "<activity />", "nothing to add to")
+
+
+func test_a_phones_keyboard_leaves_the_name_in_sight() -> void:
+	var page := add_node(NameScreen.new(PlayerProfile.new())) as NameScreen
+	await tree.process_frame
+	await tree.process_frame
+	var rest := page.name_field.get_global_rect()
+	for part: float in [0.45, 0.6, 0.68]:
+		NameScreen.keyboard_override = page.size.y * part
+		page.name_field.grab_focus()
+		for frame in 90:
+			page._process(1.0 / 60.0)
+		var now := page.name_field.get_global_rect()
+		expect(now.end.y <= page.size.y * (1.0 - part), "a keyboard over %d%% of the screen hides the name" % int(part * 100.0))
+		expect(now.position.y >= 0.0, "the name must not leave at the top (%d%%)" % int(part * 100.0))
+		expect(now.position.y <= rest.position.y + 0.5, "the card never goes down")
+	NameScreen.keyboard_override = 0.0
+	for frame in 90:
+		page._process(1.0 / 60.0)
+	expect_near(page.name_field.get_global_rect().position.y, rest.position.y, 1.0, "back where it was")
+	NameScreen.keyboard_override = -1.0

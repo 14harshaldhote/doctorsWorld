@@ -12,6 +12,10 @@ var profile: PlayerProfile
 ## True when changing the name of a career already under way.
 var editing := false
 
+## For the tests: how high the phone's keyboard stands, in the screen's own
+## units, or -1 to ask the phone.
+static var keyboard_override := -1.0
+
 var name_field: LineEdit
 var next_button: Button
 var _form_chips: Array[Button] = []
@@ -23,6 +27,9 @@ var _badge_name: Label
 ## True once the player has tapped first or last name, so the pick shows
 ## even before a name is typed.
 var _form_tapped := false
+var _card: Control
+## How far the card has gone up to keep the name over the keyboard.
+var _lift := 0.0
 
 
 func _init(for_profile: PlayerProfile = null, for_editing: bool = false) -> void:
@@ -52,6 +59,7 @@ func _ready() -> void:
 	card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	card.custom_minimum_size = Vector2(UiKit.px(560), 0)
 	add_child(card)
+	_card = card
 	var row := UiKit.hbox(24)
 	card.add_child(row)
 
@@ -178,6 +186,25 @@ func _ready() -> void:
 	back.visible = unnamed or not (editing and profile.needs_gender())
 	badge_column.add_child(back)
 	_refresh()
+
+
+## A phone's own keyboard covers the lower half of the screen, and the name
+## with it. The card goes up just far enough for the name to be seen.
+func _process(delta: float) -> void:
+	var keyboard := keyboard_override
+	if keyboard < 0.0:
+		if not DisplayServer.has_feature(DisplayServer.FEATURE_VIRTUAL_KEYBOARD):
+			return
+		keyboard = DisplayServer.virtual_keyboard_get_height() * size.y / maxf(get_window().size.y, 1.0)
+	var needed := 0.0
+	if keyboard > 1.0 and name_field.has_focus():
+		var foot := name_field.get_global_rect().end.y + _lift
+		needed = maxf(foot + UiKit.px(12) - (size.y - keyboard), 0.0)
+	if is_equal_approx(needed, _lift):
+		return
+	_lift = lerpf(_lift, needed, 1.0 - exp(-delta * 14.0)) if absf(needed - _lift) > 1.0 else needed
+	_card.offset_top = -_lift
+	_card.offset_bottom = -_lift
 
 
 func _on_name_changed(_text: String) -> void:
