@@ -1,6 +1,6 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-ok   test_about (10 tests)
+ok   test_about (11 tests)
 ok   test_asides (4 tests)
 ok   test_bookmark (9 tests)
 ok   test_case_files (9 tests)
@@ -39,4 +39,4 @@ ok   test_threads (12 tests)
 ok   test_triggered (9 tests)
 ok   test_walks (8 tests)
 
-All 448 tests passed in 147.57 s.
+All 449 tests passed in 180.93 s.
