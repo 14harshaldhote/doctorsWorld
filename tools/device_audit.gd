@@ -83,6 +83,9 @@ func _run() -> void:
 	Speech.enabled = false
 	TouchScroll.watch(self)
 	WardFeelings.hold = false
+	# At four in the morning a card comes that asks why nobody is in bed: the
+	# check is the same at any hour.
+	Triggered.hour_override = 12
 	_errors = Runner.ErrorCatcher.new()
 	OS.add_logger(_errors)
 	var names: Array = DEVICES.keys() if device == "all" else [device]
