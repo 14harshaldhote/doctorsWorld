@@ -1,7 +1,7 @@
 total 563744
-drwxr-xr-x 2 runner runner      4096 Dec 28 05:25 .
-drwxr-xr-x 3 runner runner      4096 Dec 28 05:23 ..
--rw-r--r-- 1 runner runner 577264949 Dec 28 05:25 DoctorsWorld.apk
+drwxr-xr-x 2 runner runner      4096 Dec 28 05:47 .
+drwxr-xr-x 3 runner runner      4096 Dec 28 05:44 ..
+-rw-r--r-- 1 runner runner 577264997 Dec 28 05:47 DoctorsWorld.apk
 package: name='com.harshaldhote.doctorsworld' versionCode='69' versionName='1.49.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 install-location:'auto'
 sdkVersion:'24'
@@ -10,6 +10,7 @@ uses-permission: name='android.permission.CAMERA'
 uses-permission: name='android.permission.POST_NOTIFICATIONS'
 uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'
 uses-permission: name='android.permission.VIBRATE'
+uses-permission: name='android.permission.HIGH_SAMPLING_RATE_SENSORS'
 application-label:'Doctors World'
 application-label-af:'Doctors World'
 application-label-am:'Doctors World'
@@ -41,7 +42,6 @@ application-label-en-ZA:'Doctors World'
 application-label-es:'Doctors World'
 application-label-es-419:'Doctors World'
 application-label-es-AR:'Doctors World'
-application-label-es-BO:'Doctors World'
 Verifies
 Verified using v1 scheme (JAR signing): false
 Verified using v2 scheme (APK Signature Scheme v2): true
@@ -51,9 +51,9 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: CN=Today
-Signer #1 certificate SHA-256 digest: dfe7e82d42a241236e690bb62302abb42bd4b606022dec94529a76f5a9043538
-Signer #1 certificate SHA-1 digest: 728f902cf419a5aa13bf9a40ff12098a2e84a234
-Signer #1 certificate MD5 digest: 83794b4c0cab50bc831124ce5b0f2c9f
+Signer #1 certificate SHA-256 digest: bdf4620eaaf1ad84207c68e84f3abd1ee9f78363a68afc1455255c8613de89e3
+Signer #1 certificate SHA-1 digest: fa55079af17ad6cb1db28cc9825ca4d7dc64fb84
+Signer #1 certificate MD5 digest: a4ce816b8e65955b786a8823339d46b3
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
     67952  1981-01-01 01:01   lib/arm64-v8a/libarcore_sdk_c.so
@@ -74,6 +74,7 @@ aligned to 16 KB
       A: android:name(0x01010003)="android.permission.POST_NOTIFICATIONS" (Raw: "android.permission.POST_NOTIFICATIONS")
       A: android:name(0x01010003)="android.permission.RECEIVE_BOOT_COMPLETED" (Raw: "android.permission.RECEIVE_BOOT_COMPLETED")
       A: android:name(0x01010003)="android.permission.VIBRATE" (Raw: "android.permission.VIBRATE")
+      A: android:name(0x01010003)="android.permission.HIGH_SAMPLING_RATE_SENSORS" (Raw: "android.permission.HIGH_SAMPLING_RATE_SENSORS")
       A: android:name(0x01010003)="android.hardware.camera" (Raw: "android.hardware.camera")
       A: android:required(0x0101028e)=(type 0x12)0x0
       A: android:name(0x01010003)="android.hardware.camera.autofocus" (Raw: "android.hardware.camera.autofocus")

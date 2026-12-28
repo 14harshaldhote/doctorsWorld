@@ -1,289 +1,286 @@
-12-28 05:47:40.952  5902  5902 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-28 05:47:40.957  5902  5902 I AndroidRuntime: Using default boot image
-12-28 05:47:40.957  5902  5902 I AndroidRuntime: Leaving lock profiling enabled
-12-28 05:47:41.080  5902  5902 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
-12-28 05:47:41.081  5902  5902 W Monkey  : args: [-p, com.harshaldhote.doctorsworld, -c, android.intent.category.LAUNCHER, 1]
-12-28 05:47:41.081  5902  5902 W Monkey  :  arg: "com.harshaldhote.doctorsworld"
-12-28 05:47:41.082  5902  5902 W Monkey  : data="com.harshaldhote.doctorsworld"
-12-28 05:47:41.116   548   892 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher} with LAUNCH_SINGLE_INSTANCE_PER_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-28 05:47:41.119   906   954 V WindowManagerShell: Transition requested: android.os.BinderProxy@4deefbb TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} topActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} origActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} numActivities=1 lastActiveTime=141112 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@5993cd8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{9d8e831 com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-28 05:47:41.132  5902  5902 I AndroidRuntime: VM exiting with result code 0.
-12-28 05:47:41.167   548   576 I ActivityManager: Start proc 5918:com.harshaldhote.doctorsworld/u0a193 for next-top-activity {com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher}
-12-28 05:47:41.172  5918  5918 I te.doctorsworld: Late-enabling -Xcheck:jni
-12-28 05:47:41.184   548   993 D CoreBackPreview: Window{507bb9d u0 Splash Screen com.harshaldhote.doctorsworld}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@913c155, mPriority=0, mIsAnimationCallback=false}
-12-28 05:47:41.204  5918  5918 I te.doctorsworld: Using CollectorTypeCC GC.
-12-28 05:47:41.205  5918  5918 W te.doctorsworld: Unexpected CPU variant for x86: x86_64.
-12-28 05:47:41.205  5918  5918 W te.doctorsworld: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
-12-28 05:47:41.316  5918  5918 W ziparchive: Unable to open '/data/app/~~SdlYkU453VVMgHpjeEfc9A==/com.harshaldhote.doctorsworld-TWc-OxvTw6rtsRe8tHrZ4A==/base.dm': No such file or directory
-12-28 05:47:41.316  5918  5918 W ziparchive: Unable to open '/data/app/~~SdlYkU453VVMgHpjeEfc9A==/com.harshaldhote.doctorsworld-TWc-OxvTw6rtsRe8tHrZ4A==/base.dm': No such file or directory
-12-28 05:47:41.480   548   565 V WindowManager: Sent Transition #7 createdAt=12-28 05:47:41.109 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} topActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} origActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} numActivities=1 lastActiveTime=141112 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{83e8e88 Task{2a92262 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{7405021 com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-28 05:47:41.481   548   565 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{83e8e88 Task{2a92262 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x74a0d6e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 endFixedRotation=1},{WCT{RemoteToken{9525c46 Task{3bfbf8c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf89f1bd sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
-12-28 05:47:41.503  5918  5918 D nativeloader: Configuring clns-6 for other apk /data/app/~~SdlYkU453VVMgHpjeEfc9A==/com.harshaldhote.doctorsworld-TWc-OxvTw6rtsRe8tHrZ4A==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~SdlYkU453VVMgHpjeEfc9A==/com.harshaldhote.doctorsworld-TWc-OxvTw6rtsRe8tHrZ4A==/lib/x86_64:/data/app/~~SdlYkU453VVMgHpjeEfc9A==/com.harshaldhote.doctorsworld-TWc-OxvTw6rtsRe8tHrZ4A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.harshaldhote.doctorsworld
-12-28 05:47:41.541  5918  5918 V GraphicsEnvironment: ANGLE GameManagerService for com.harshaldhote.doctorsworld: false
-12-28 05:47:41.541  5918  5918 V GraphicsEnvironment: com.harshaldhote.doctorsworld is not listed in per-application setting
-12-28 05:47:41.777  5918  5918 D GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
-12-28 05:47:41.784  5918  5918 D GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher } with parameters []
-12-28 05:47:41.828  5918  5918 V GodotActivity: Creating new Godot fragment instance.
-12-28 05:47:41.923  5918  5918 V Godot   : Initializing Godot plugin registry
-12-28 05:47:41.954  5918  5918 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
-12-28 05:47:41.954  5918  5918 I GodotPluginRegistry: Initializing Godot plugin DoctorsWorldPhone
-12-28 05:47:41.955  5918  5918 I GodotPluginRegistry: Completed initialization for Godot plugin DoctorsWorldPhone
-12-28 05:47:41.955  5918  5918 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
-12-28 05:47:41.972   548   565 V WindowManager:     info={id=8 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{83e8e88 Task{2a92262 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} m=CHANGE f=NONE p=WCT{RemoteToken{a843e3d DefaultTaskDisplayArea@265564445}} leash=Surface(name=Task=8)/@0x74a0d6e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{a843e3d DefaultTaskDisplayArea@265564445}} m=CHANGE f=NONE p=WCT{RemoteToken{5734632 Display{#0 state=ON size=2400x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x6618514 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{5734632 Display{#0 state=ON size=2400x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x1f2eae8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:3}]}
-12-28 05:47:42.085  5918  5918 V Godot   : Godot native layer initialization completed: true
-12-28 05:47:42.085  5918  5918 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
-12-28 05:47:42.561  5918  5918 V Godot   : Godot native layer setup completed
-12-28 05:47:42.562  5918  5918 V Godot   : OnInitRenderView: GodotFragment{6f4547d} (4f0a2e68-95a0-4dc4-8f8a-3f6d09bf8d0f id=0x7f07002f)
-12-28 05:47:42.664  5918  5918 D Godot   : Render view should be transparent: false
-12-28 05:47:42.665  5918  5918 D Godot   : renderingDevice: opengl3 (ProjectSettings)
-12-28 05:47:42.665  5918  5918 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
-12-28 05:47:42.758  5918  5918 V Godot   : OnStart: GodotFragment{6f4547d} (4f0a2e68-95a0-4dc4-8f8a-3f6d09bf8d0f id=0x7f07002f)
-12-28 05:47:42.766  5918  5918 V Godot   : OnResume: GodotFragment{6f4547d} (4f0a2e68-95a0-4dc4-8f8a-3f6d09bf8d0f id=0x7f07002f)
-12-28 05:47:42.810   548  2493 D CoreBackPreview: Window{63b3fcf u0 com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9d7493a, mPriority=0, mIsAnimationCallback=false}
-12-28 05:47:42.872   548   576 I ActivityManager: Start proc 5966:com.google.ar.core/u0a192 for content provider {com.google.ar.core/com.google.ar.core.services.ArCoreContentProvider}
-12-28 05:47:43.381  5966  5966 W ARCore.Analytics: Log Source: PJgQUl1CRhj8-rGlwtloKA==
-12-28 05:47:43.727  5918  5959 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-12-28 05:47:43.948  5918  5967 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[GodotAppLauncher]#1) as ready
-12-28 05:47:43.948  5918  5967 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[GodotAppLauncher]#2) as ready
-12-28 05:47:43.949  5918  5967 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher]#0) as ready
-12-28 05:47:43.959   548   565 W ziparchive: Unable to open '/data/app/~~SdlYkU453VVMgHpjeEfc9A==/com.harshaldhote.doctorsworld-TWc-OxvTw6rtsRe8tHrZ4A==/base.dm': No such file or directory
-12-28 05:47:43.983   548   565 I ActivityTaskManager: Displayed com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher for user 0: +2s851ms
-12-28 05:47:44.248   548  1976 I ImeTracker: com.harshaldhote.doctorsworld:e1a655fc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-28 05:47:44.248   548  1976 I ImeTracker: com.harshaldhote.doctorsworld:e1a655fc: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-28 05:47:44.290  1661  1661 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.harshaldhote.doctorsworld fieldId=0 fieldName=null extras=null}, false)
-12-28 05:47:45.719   548  1976 D CoreBackPreview: Window{507bb9d u0 Splash Screen com.harshaldhote.doctorsworld EXITING}: Setting back callback null
-12-28 05:47:45.720   548  1976 W InputManager-JNI: Input channel object '507bb9d Splash Screen com.harshaldhote.doctorsworld (client)' was disposed without first being removed with the input manager!
-12-28 05:47:47.093  5918  5959 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
-12-28 05:47:47.096  5918  5959 D te.doctorsworld: PlayerBase::PlayerBase()
-12-28 05:47:47.098  5918  5959 D te.doctorsworld: TrackPlayerBase::TrackPlayerBase()
-12-28 05:47:47.108  5918  5959 I godot   : 
-12-28 05:47:48.001  5918  6029 D ProfileInstaller: Installing profile for com.harshaldhote.doctorsworld
-12-28 05:47:51.517  5918  5959 V Godot   : OnGodotSetupCompleted
-12-28 05:47:52.618  5918  5959 V Godot   : OnGodotMainLoopStarted
-12-28 05:47:57.534   548   599 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{2797b12 com.google.android.contacts/10154} BLOCKED
-12-28 05:48:08.211   548   599 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{201db4f com.google.android.contacts/10154} BLOCKED
-12-28 05:48:36.202  5918  5961 I third_party/arcore/ar/core/android/sdk/session_create.cc: Entering ArSession_createWithFeaturesAndTrace
-12-28 05:48:36.202  5918  5961 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: SDK build name: 1.51
-12-28 05:48:36.213  5918  5961 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: APK version code: 263130293
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{dcb12dd com.android.cts.priv.ctsshim/10174} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{b29a966 com.google.android.youtube/10139} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{3248e52 com.android.internal.display.cutout.emulation.corner/10024} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{f59c523 com.android.internal.display.cutout.emulation.double/10045} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{601e59c com.google.android.googlequicksearchbox/10132} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{f5bca20 com.google.android.onetimeinitializer/10126} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{66affd9 com.google.android.ext.shared/10101} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{593d9e com.android.internal.systemui.navbar.gestural_wide_back/10004} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{cf9907f com.android.virtualmachine.res/10172} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{183684c com.google.android.federatedcompute/10190} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{582c095 com.android.managedprovisioning.auto_generated_rro_product__/10025} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{79795aa com.android.carrierconfig.auto_generated_rro_vendor__/10075} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{6a0b59b com.android.systemui.emulation.pixel_3_xl/10041} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{aa4bd38 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{b1bd111 com.android.systemui.emulation.pixel_fold/10006} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{8b16276 com.android.simappdialog.auto_generated_rro_product__/10029} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{ccb1077 com.android.htmlviewer/10115} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{48474e4 com.google.android.health.connect.backuprestore/10184} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{45b6d4d com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{e9624ab com.google.android.apps.messaging/10131} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{cc93002 com.google.android.soundpicker/10137} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1d63d13 com.google.android.marvin.talkbackoverlay/10078} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{e85fb50 com.google.android.configupdater/10129} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{17e9149 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{a9e4a4e com.android.internal.emulation.pixel_6_pro/10017} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{65d976f com.android.internal.emulation.pixel_7_pro/10011} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{8d77c7c com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{f95f905 com.android.internal.emulation.pixel_3a/10053} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{398bd5a com.android.internal.emulation.pixel_4a/10008} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{f563b8b com.android.internal.emulation.pixel_6a/10022} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{65de468 com.android.internal.emulation.pixel_7a/10033} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{2022081 com.google.android.overlay.googlewebview/10049} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{5955526 com.google.android.hotspot2.osulogin/10179} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1eb0567 com.android.simappdialog/10112} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{160df14 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{7af43bd com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{d719db2 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1189103 com.android.camera2/10144} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{ef6d880 com.android.systemui.auto_generated_rro_vendor__/10077} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{8115eb9 com.google.android.deskclock/10153} BLOCKED
-12-28 05:48:36.222   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{657e2fe com.android.internal.systemui.navbar.twobutton/10019} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c5be708 com.google.android.as/10125} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{9093a5f com.google.android.gm/10142} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{d30fcac com.android.internal.systemui.navbar.gestural_extra_wide_back/10048} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{3e02d75 com.android.systemui.emulation.pixel_3/10014} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1cb310a com.android.systemui.emulation.pixel_4/10036} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{4311d7b com.android.systemui.emulation.pixel_5/10071} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{8073798 com.android.systemui.emulation.pixel_6/10074} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{5932bf1 com.android.systemui.emulation.pixel_7/10072} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{47353d6 com.android.systemui.emulation.pixel_8/10067} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{62a1657 com.android.nfc.auto_generated_rro_product__/10028} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1043544 com.android.printspooler/10102} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{d9d962d com.android.emergency.auto_generated_rro_product__/10038} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{3a8d762 com.google.android.connectivity.resources.goldfish.overlay/10080} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{84fc0f3 com.android.dreams.basic/10105} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{5b161b0 com.google.android.networkstack.tethering.emulator/10023} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{66a6829 com.android.providers.settings.auto_generated_rro_product__/10001} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{fc107ae com.google.android.as.oss/10121} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{41b794f com.android.traceur.auto_generated_rro_product__/10009} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c2e8dc com.google.android.devicelockcontroller/10173} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c185de5 com.google.android.dialer/10128} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{719f0ba com.android.internal.emulation.pixel_3/10046} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{7405b6b com.android.internal.emulation.pixel_4/10060} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{203b6c8 com.android.internal.emulation.pixel_5/10010} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{3f5f361 com.android.internal.emulation.pixel_6/10039} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{de65e86 com.android.internal.emulation.pixel_7/10070} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{d874347 com.android.internal.emulation.pixel_8/10037} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{9017774 com.google.android.captiveportallogin/10113} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{fbd649d com.android.musicfx/10088} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{6b9dd12 com.google.android.apps.docs/10155} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{a37c00b com.google.android.apps.maps/10152} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c6acce3 com.google.android.modulemetadata/10147} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{e7896e0 com.google.android.markup/10135} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{890ad99 com.android.providers.settings.auto_generated_rro_vendor__/10079} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{7d4b85e com.google.android.webview/10133} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c73543f com.google.android.rkpdapp/10180} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{201db4f com.google.android.contacts/10154} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{880410c com.android.server.telecom.auto_generated_rro_product__/10030} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{db58a55 com.google.android.overlay.googleconfig/10055} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{92ffc6a com.android.chrome/10149} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c52f55b com.android.bips.auto_generated_rro_product__/10034} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{57661f8 com.google.android.apps.customization.pixel/10143} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{31176d1 com.google.android.tag/10083} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{7497536 com.google.android.overlay.permissioncontroller/10002} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{9c18c37 com.google.android.partnersetup/10124} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{9aba5a4 com.google.android.apps.wallpaper.nexus/10141} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{b65af0d com.google.android.apps.nexuslauncher/10169} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{6afaec2 com.google.android.nearby.halfsheet/10182} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c18b4d3 com.android.theme.font.notoserifsource/10066} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{bcf7810 com.google.android.safetycenter.resources/10185} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{a4b2f09 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{44df50e com.android.internal.systemui.navbar.transparent/10032} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{cafcb2f com.google.android.connectivity.resources/10181} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c1c053c com.android.providers.contacts.auto_generated_rro_product__/10020} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{9eeb2c5 com.google.android.feedback/10162} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{e78541a com.google.android.printservice.recommendation/10110} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{8f7eb4b com.google.android.apps.photos/10140} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{e97d3ef com.google.android.calendar/10146} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{2423928 com.google.android.documentsui/10098} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{8cb641 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{2b797e6 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{a57f127 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{e15bfd4 com.android.systemui.emulation.pixel_8_pro/10000} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1ad757d com.google.mainline.telemetry/10151} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c554c72 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{fc878c3 com.android.providers.partnerbookmarks/10100} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{6f90540 com.android.wallpaper.livepicker/10090} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{720ec79 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{fa7bdbe com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{52fde1f com.google.mainline.adservices/10136} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{609356c com.android.imsserviceentitlement/10117} BLOCKED
-12-28 05:48:36.223   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{dbad735 com.google.android.healthconnect.controller/10183} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{e1df7ca com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{47e3d3b com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{70a3c58 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1ceb1b1 com.android.internal.emulation.pixel_fold/10015} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{f0bc696 com.android.bookmarkprovider/10114} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c897217 com.google.android.overlay.pixelconfigcommon/10013} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c12c604 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{76bb7ed com.android.systemui.emulation.pixel_3a/10012} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{935b622 com.android.systemui.emulation.pixel_4a/10003} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{9a918b3 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{ff83e70 com.android.systemui.emulation.pixel_7a/10018} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{81ae61c com.google.android.settings.intelligence/10118} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{cd5a62e com.google.android.projection.gearhead/10123} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{a58e5e9 com.google.android.uwb.resources/10187} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{52df5cf com.android.cts.ctsshim/10175} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{91d126e com.google.android.wifi.resources/10177} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{c128d0f com.google.android.wifi.dialog/10178} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{37ad19c com.google.android.apps.wallpaper/10161} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1d0f7a5 com.google.android.odad/10122} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{be77a com.android.settings.auto_generated_rro_product__/10026} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{7f4eb2b com.android.internal.systemui.navbar.gestural/10051} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{1316b88 com.google.android.apps.youtube.music/10156} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{3fe6921 com.android.bluetoothmidiservice/10108} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{7e10146 com.android.storagemanager.auto_generated_rro_product__/10027} BLOCKED
-12-28 05:48:36.224   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{b550f07 com.google.android.cellbroadcastreceiver/10176} BLOCKED
-12-28 05:48:36.230   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{435b834 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
-12-28 05:48:36.230   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{537765d android.auto_generated_rro_product__/10069} BLOCKED
-12-28 05:48:36.230   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{79bebd2 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
-12-28 05:48:36.230   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{5a994a3 com.google.android.inputmethod.latin/10145} BLOCKED
-12-28 05:48:36.230   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{d9023a0 android.auto_generated_rro_vendor__/10076} BLOCKED
-12-28 05:48:36.230   548   562 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{efa1b59 com.google.android.apps.restore/10119} BLOCKED
-12-28 05:48:36.231  5918  5961 I third_party/arcore/ar/core/android/sdk/session_create.cc: Dynamite load ok.
-12-28 05:48:36.231  5918  5961 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Attempting to load native library arcore_c from package com.google.ar.core
-12-28 05:48:36.419  5918  5961 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Dynamite::LoadNativeRemoteLibrary handle=-724165136540310057
-12-28 05:48:36.421  5918  5961 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore SDK: dynamite number_of_symbols_loaded=317
-12-28 05:48:36.422  5918  5961 I native  : I0000 00:00:1798436916.421401    5961 session_create_implementation.cc:273] Entering createImplementationWithFeaturesAndSettings. ARCore SDK version: [1.51.251660000].
-12-28 05:48:36.467  5966  6048 W ARCore-ContentProvider: No usable local profile
-12-28 05:48:36.550  5918  5961 I native  : I0000 00:00:1798436916.550664    5961 session_create_implementation_shared.cc:2709] ARCore Feature Additional Cameras and FOV enabled
-12-28 05:48:36.581  5918  5961 I native  : I0000 00:00:1798436916.580989    5961 online_calibration_manager.cc:96] OnlineCalibrationManager: Could not open /data/user/0/com.harshaldhote.doctorsworld/cache/arcore-online-recalibration for reading.
-12-28 05:48:36.611  5918  5961 W ARCore-ContextUtils: The API key for use with the Google AR service could not be obtained!
-12-28 05:48:36.762  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
-12-28 05:48:36.762  5918  5961 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
-12-28 05:48:36.762  5918  5961 E native  : third_party/arcore/ar/infrastructure/android/jni_util.cc:115
-12-28 05:48:36.762  5918  5961 E native  : third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
-12-28 05:48:36.762  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636
-12-28 05:48:36.762  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
-12-28 05:48:36.762  5918  5961 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
-12-28 05:48:36.762  5918  5961 E native  : third_party/arcore/ar/infrastructure/android/jni_util.cc:115
-12-28 05:48:36.762  5918  5961 E native  : third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
-12-28 05:48:36.762  5918  5961 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
-12-28 05:48:36.799  5918  5961 I te.doctorsworld: Waiting for a blocking GC ClassLinker
-12-28 05:48:36.808  5918  5927 I te.doctorsworld: Background young concurrent copying GC freed 40376(2621KB) AllocSpace objects, 3(304KB) LOS objects, 45% free, 3789KB/6962KB, paused 8.862ms,11us total 93.789ms
-12-28 05:48:36.809  5918  5961 I te.doctorsworld: WaitForGcToComplete blocked ClassLinker on Background for 9.951ms
-12-28 05:48:36.824  5918  5961 E native  : ################ ARCore Native Error ##################
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc?g=0&l=84
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=1475
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=1636
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3013	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=3013
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3466	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=3466
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:447	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation.cc?g=0&l=447
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:579	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation.cc?g=0&l=579
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:447
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3466
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3013
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
-12-28 05:48:36.824  5918  5961 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
-12-28 05:48:36.824  5918  5961 E native  : third_party/arcore/ar/infrastructure/android/jni_util.cc:115
-12-28 05:48:36.824  5918  5961 E native  : third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
-12-28 05:48:36.824  5918  5961 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
-12-28 05:48:36.824  5918  5961 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636
-12-28 05:48:36.824  5918  5961 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3013
-12-28 05:48:36.824  5918  5961 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3466
-12-28 05:48:36.824  5918  5961 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:447
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: the camera didn't start
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: com.google.ar.core.exceptions.FatalException
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at com.google.ar.core.Session.throwExceptionFromArStatus(Session.java:15)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at com.google.ar.core.Session.nativeCreateSessionAndWrapperWithFeatures(Native Method)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at com.google.ar.core.Session.<init>(Session.java:11)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at com.google.ar.core.Session.<init>(Session.java:4)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at doctorsworld.phone.Sight.start(Sight.java:321)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at doctorsworld.phone.Sight.begin(Sight.java:254)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at doctorsworld.phone.Sight.carryOut(Sight.java:202)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at doctorsworld.phone.Sight.lambda$obey$1(Sight.java:119)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at doctorsworld.phone.Sight.$r8$lambda$Q99EtXISVLaD-pTcTneknHTz328(Unknown Source:0)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at doctorsworld.phone.Sight$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at android.os.Handler.handleCallback(Handler.java:958)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at android.os.Looper.loopOnce(Looper.java:205)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at android.os.Looper.loop(Looper.java:294)
-12-28 05:48:36.832  5918  5961 W DoctorsWorld: 	at android.os.HandlerThread.run(HandlerThread.java:67)
-12-28 05:48:48.039   548   599 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{5e92864 com.google.android.contacts/10154} BLOCKED
-12-28 05:48:58.321   548   599 I AppsFilter: interaction: PackageSetting{660ba9d com.harshaldhote.doctorsworld/10193} -> PackageSetting{d69c706 com.google.android.contacts/10154} BLOCKED
-12-28 05:53:01.650  5918  5959 E godot   : WARNING: Failed to load cached shader, recompiling.
-12-28 05:53:01.650  5918  5959 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:615)
-12-28 05:54:55.336  5918  6433 W te.doctorsworld: Cleared Reference was only reachable from finalizer (only reported once)
-12-28 05:54:55.337  5918  6433 I te.doctorsworld: Explicit concurrent copying GC freed 10621(471KB) AllocSpace objects, 2(332KB) LOS objects, 49% free, 3246KB/6493KB, paused 28us,12us total 28ms
-12-28 05:54:55.526  5918  5918 V Godot   : OnPause: GodotFragment{6f4547d} (4f0a2e68-95a0-4dc4-8f8a-3f6d09bf8d0f id=0x7f07002f)
-12-28 05:54:57.486   548   565 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{9525c46 Task{3bfbf8c #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xf89f1bd sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) d=0 endFixedRotation=0},{WCT{RemoteToken{83e8e88 Task{2a92262 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x74a0d6e sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{311d132 token=android.os.Binder@2761ae7})/@0x217ef8 - rotation-leash)/@0xb87d958 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 1080, 2400) d=0 r=1->0:-1}]}
-12-28 05:54:58.089  5918  5959 D te.doctorsworld: PlayerBase::pause() from IPlayer
-12-28 05:54:58.096  5918  5959 E godot   : SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
-12-28 05:54:58.096  5918  5959 E godot   :    at: Main._keep_place (res://game/main.gd:474)
-12-28 05:54:58.096  5918  5959 E godot   :    GDScript backtrace (most recent call first):
-12-28 05:54:58.096  5918  5959 E godot   :        [0] _keep_place (res://game/main.gd:474)
-12-28 05:54:58.096  5918  5959 E godot   :        [1] _notification (res://game/main.gd:88)
-12-28 05:54:58.521  1661  1661 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.harshaldhote.doctorsworld fieldId=0 fieldName=null extras=null}, true)
-12-28 05:55:00.624  5918  5959 E BufferQueueProducer: [SurfaceView[com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher]#1(BLAST Consumer)1](id:171e00000001,api:0,p:-1,c:5918) dequeueBuffer: BufferQueue has been abandoned
-12-28 05:55:00.628  5918  5918 V Godot   : OnStop: GodotFragment{6f4547d} (4f0a2e68-95a0-4dc4-8f8a-3f6d09bf8d0f id=0x7f07002f)
+12-28 05:53:19.342  6021  6021 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 05:53:19.345  6021  6021 I AndroidRuntime: Using default boot image
+12-28 05:53:19.345  6021  6021 I AndroidRuntime: Leaving lock profiling enabled
+12-28 05:53:19.420  6021  6021 D AndroidRuntime: Calling main entry com.android.commands.monkey.Monkey
+12-28 05:53:19.420  6021  6021 W Monkey  : args: [-p, com.harshaldhote.doctorsworld, -c, android.intent.category.LAUNCHER, 1]
+12-28 05:53:19.420  6021  6021 W Monkey  :  arg: "com.harshaldhote.doctorsworld"
+12-28 05:53:19.421  6021  6021 W Monkey  : data="com.harshaldhote.doctorsworld"
+12-28 05:53:19.446   904   947 V WindowManagerShell: Transition requested: android.os.BinderProxy@7aa0b87 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} topActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} origActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} numActivities=1 lastActiveTime=129734 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@4543ab4} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{cf806dd com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 05:53:19.449   547  2458 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher} with LAUNCH_SINGLE_INSTANCE_PER_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-28 05:53:19.470  6021  6021 I AndroidRuntime: VM exiting with result code 0.
+12-28 05:53:19.481   547   577 I ActivityManager: Start proc 6037:com.harshaldhote.doctorsworld/u0a193 for next-top-activity {com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher}
+12-28 05:53:19.498   547  1793 D CoreBackPreview: Window{ac8181a u0 Splash Screen com.harshaldhote.doctorsworld}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7a0e940, mPriority=0, mIsAnimationCallback=false}
+12-28 05:53:19.529  6037  6037 I te.doctorsworld: Late-enabling -Xcheck:jni
+12-28 05:53:19.566  6037  6037 I te.doctorsworld: Using CollectorTypeCC GC.
+12-28 05:53:19.567  6037  6037 W te.doctorsworld: Unexpected CPU variant for x86: x86_64.
+12-28 05:53:19.567  6037  6037 W te.doctorsworld: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 05:53:19.655  6037  6037 W ziparchive: Unable to open '/data/app/~~-eTBAERvM8tT56RNdSvgSg==/com.harshaldhote.doctorsworld-gdvLaeccQAtVnNGPSQZjoQ==/base.dm': No such file or directory
+12-28 05:53:19.655  6037  6037 W ziparchive: Unable to open '/data/app/~~-eTBAERvM8tT56RNdSvgSg==/com.harshaldhote.doctorsworld-gdvLaeccQAtVnNGPSQZjoQ==/base.dm': No such file or directory
+12-28 05:53:19.735   547   564 V WindowManager: Sent Transition #7 createdAt=12-28 05:53:19.437 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} topActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} origActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{com.harshaldhote.doctorsworld/com.godot.game.GodotApp} numActivities=1 lastActiveTime=129734 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{4802617 Task{7b4c5f8 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{2f56a04 com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 05:53:19.735   547   564 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{4802617 Task{7b4c5f8 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x8b145b1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 endFixedRotation=1},{WCT{RemoteToken{be38bed Task{c8d35ee #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xeeec40 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-28 05:53:19.804  6037  6037 D nativeloader: Configuring clns-6 for other apk /data/app/~~-eTBAERvM8tT56RNdSvgSg==/com.harshaldhote.doctorsworld-gdvLaeccQAtVnNGPSQZjoQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~-eTBAERvM8tT56RNdSvgSg==/com.harshaldhote.doctorsworld-gdvLaeccQAtVnNGPSQZjoQ==/lib/x86_64:/data/app/~~-eTBAERvM8tT56RNdSvgSg==/com.harshaldhote.doctorsworld-gdvLaeccQAtVnNGPSQZjoQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.harshaldhote.doctorsworld
+12-28 05:53:19.840  6037  6037 V GraphicsEnvironment: ANGLE GameManagerService for com.harshaldhote.doctorsworld: false
+12-28 05:53:19.840  6037  6037 V GraphicsEnvironment: com.harshaldhote.doctorsworld is not listed in per-application setting
+12-28 05:53:20.019  6037  6037 D GodotActivity: Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-28 05:53:20.019  6037  6037 D GodotActivity: Launch intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher } with parameters []
+12-28 05:53:20.038  6037  6037 V GodotActivity: Creating new Godot fragment instance.
+12-28 05:53:20.057  6037  6037 V Godot   : Initializing Godot plugin registry
+12-28 05:53:20.068  6037  6037 I GodotPluginRegistry: Registering runtime plugin AndroidRuntime
+12-28 05:53:20.068  6037  6037 I GodotPluginRegistry: Initializing Godot plugin DoctorsWorldPhone
+12-28 05:53:20.069  6037  6037 I GodotPluginRegistry: Completed initialization for Godot plugin DoctorsWorldPhone
+12-28 05:53:20.069  6037  6037 V Godot   : InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-28 05:53:20.099  6037  6037 V Godot   : Godot native layer initialization completed: true
+12-28 05:53:20.099  6037  6037 V Godot   : Setting up native layer with params: [--xr-mode, off, --fullscreen]
+12-28 05:53:20.193   547   564 V WindowManager:     info={id=8 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{4802617 Task{7b4c5f8 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} m=CHANGE f=NONE p=WCT{RemoteToken{9bc88a3 DefaultTaskDisplayArea@96034711}} leash=Surface(name=Task=8)/@0x8b145b1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{9bc88a3 DefaultTaskDisplayArea@96034711}} m=CHANGE f=NONE p=WCT{RemoteToken{7fa07a0 Display{#0 state=ON size=2400x1080 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x7d99bc3 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:-1},{WCT{RemoteToken{7fa07a0 Display{#0 state=ON size=2400x1080 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xa0537ea sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 2400, 1080) d=0 r=0->1:3}]}
+12-28 05:53:20.502  6037  6037 V Godot   : Godot native layer setup completed
+12-28 05:53:20.503  6037  6037 V Godot   : OnInitRenderView: GodotFragment{8d133f6} (b87f2a27-31c4-4a85-a2d4-ed4862e68fe5 id=0x7f07002f)
+12-28 05:53:20.524  6037  6037 D Godot   : Render view should be transparent: false
+12-28 05:53:20.525  6037  6037 D Godot   : renderingDevice: opengl3 (ProjectSettings)
+12-28 05:53:20.525  6037  6037 D Godot   : 			renderer: gl_compatibility (ProjectSettings)
+12-28 05:53:20.567  6037  6037 V Godot   : OnStart: GodotFragment{8d133f6} (b87f2a27-31c4-4a85-a2d4-ed4862e68fe5 id=0x7f07002f)
+12-28 05:53:20.574  6037  6037 V Godot   : OnResume: GodotFragment{8d133f6} (b87f2a27-31c4-4a85-a2d4-ed4862e68fe5 id=0x7f07002f)
+12-28 05:53:20.625   547   577 I ActivityManager: Start proc 6073:com.google.ar.core/u0a192 for content provider {com.google.ar.core/com.google.ar.core.services.ArCoreContentProvider}
+12-28 05:53:20.633   547  1794 D CoreBackPreview: Window{fec71fc u0 com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a7c4e39, mPriority=0, mIsAnimationCallback=false}
+12-28 05:53:21.052  6073  6073 W ARCore.Analytics: Log Source: PJgQUl1CRhj8-rGlwtloKA==
+12-28 05:53:21.472  6037  6067 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-28 05:53:21.773   547   564 W ziparchive: Unable to open '/data/app/~~-eTBAERvM8tT56RNdSvgSg==/com.harshaldhote.doctorsworld-gdvLaeccQAtVnNGPSQZjoQ==/base.dm': No such file or directory
+12-28 05:53:21.831  6037  6088 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[GodotAppLauncher]#1) as ready
+12-28 05:53:21.831  6037  6088 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[GodotAppLauncher]#2) as ready
+12-28 05:53:21.839  6037  6088 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(SurfaceView[com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher]#0) as ready
+12-28 05:53:21.851   547   564 I ActivityTaskManager: Displayed com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher for user 0: +2s340ms
+12-28 05:53:22.502   547  2456 I ImeTracker: com.harshaldhote.doctorsworld:23f6e6d6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-28 05:53:22.502   547  2456 I ImeTracker: com.harshaldhote.doctorsworld:23f6e6d6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 05:53:22.518  1663  1663 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.harshaldhote.doctorsworld fieldId=0 fieldName=null extras=null}, false)
+12-28 05:53:23.096   547  2462 D CoreBackPreview: Window{ac8181a u0 Splash Screen com.harshaldhote.doctorsworld EXITING}: Setting back callback null
+12-28 05:53:23.096   547  2462 W InputManager-JNI: Input channel object 'ac8181a Splash Screen com.harshaldhote.doctorsworld (client)' was disposed without first being removed with the input manager!
+12-28 05:53:23.914  6037  6067 I godot   : OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-28 05:53:23.915  6037  6067 D te.doctorsworld: PlayerBase::PlayerBase()
+12-28 05:53:23.915  6037  6067 D te.doctorsworld: TrackPlayerBase::TrackPlayerBase()
+12-28 05:53:23.922  6037  6067 I godot   : 
+12-28 05:53:26.452  6037  6203 D ProfileInstaller: Installing profile for com.harshaldhote.doctorsworld
+12-28 05:53:27.408  6037  6067 V Godot   : OnGodotSetupCompleted
+12-28 05:53:28.247  6037  6067 V Godot   : OnGodotMainLoopStarted
+12-28 05:53:28.534   547   600 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{4c72180 com.google.android.contacts/10155} BLOCKED
+12-28 05:53:38.548   547   600 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ce9c36 com.google.android.contacts/10155} BLOCKED
+12-28 05:54:05.746  6037  6068 I third_party/arcore/ar/core/android/sdk/session_create.cc: Entering ArSession_createWithFeaturesAndTrace
+12-28 05:54:05.746  6037  6068 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: SDK build name: 1.51
+12-28 05:54:05.749  6037  6068 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore Version: APK version code: 263130293
+12-28 05:54:05.755   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{5e0f238 com.android.cts.priv.ctsshim/10172} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{68dc4bd com.google.android.youtube/10139} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9e46211 com.android.internal.display.cutout.emulation.corner/10032} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6451f76 com.android.internal.display.cutout.emulation.double/10045} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{a534706 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6488977 com.google.android.onetimeinitializer/10125} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{fcef9e4 com.google.android.ext.shared/10100} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{59c0e4d com.android.internal.systemui.navbar.gestural_wide_back/10005} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{c5bbd02 com.android.virtualmachine.res/10178} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{8324613 com.google.android.federatedcompute/10189} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{473d050 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ca84249 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{54ca74e com.android.systemui.emulation.pixel_3_xl/10033} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{f1306f com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{84da17c com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{229ba05 com.android.simappdialog.auto_generated_rro_product__/10027} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{74fea5a com.android.htmlviewer/10115} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{20a648b com.google.android.health.connect.backuprestore/10171} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{7915968 com.android.systemui.auto_generated_rro_product__/10028} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{a82cbd3 com.google.android.apps.messaging/10131} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{90f181 com.google.android.soundpicker/10137} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{2125226 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{638be67 com.google.android.configupdater/10130} BLOCKED
+12-28 05:54:05.756   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ad6a414 com.android.internal.emulation.pixel_3a_xl/10041} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{eda24bd com.android.internal.emulation.pixel_6_pro/10016} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{1416ab2 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{f08da03 com.android.internal.emulation.pixel_8_pro/10055} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{a83ed80 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{d894fb9 com.android.internal.emulation.pixel_4a/10010} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{bd77ffe com.android.internal.emulation.pixel_6a/10020} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{35135f com.android.internal.emulation.pixel_7a/10031} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{cfa61ac com.google.android.overlay.googlewebview/10046} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{7662e75 com.google.android.hotspot2.osulogin/10185} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{c279e0a com.android.simappdialog/10112} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{4c1867b com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b81ec98 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{1f83cf1 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ca990d6 com.android.camera2/10144} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9d80f57 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9f53a44 com.google.android.deskclock/10153} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9c2b72d com.android.internal.systemui.navbar.twobutton/10017} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{bfd4310 com.google.android.as/10127} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{5d52fe5 com.google.android.gm/10141} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{585e462 com.android.internal.systemui.navbar.gestural_extra_wide_back/10048} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b6449f3 com.android.systemui.emulation.pixel_3/10014} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{d2db6b0 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6409929 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6e1e4ae com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{e6f924f com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{c2f8ddc com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{1a09ee5 com.android.nfc.auto_generated_rro_product__/10024} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{beb9dba com.android.printspooler/10104} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{53d046b com.android.emergency.auto_generated_rro_product__/10044} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{815abc8 com.google.android.connectivity.resources.goldfish.overlay/10080} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{414461 com.android.dreams.basic/10103} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{2a5db86 com.google.android.networkstack.tethering.emulator/10019} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9257c47 com.android.providers.settings.auto_generated_rro_product__/10001} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6bdbc74 com.google.android.as.oss/10122} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{3ecc59d com.android.traceur.auto_generated_rro_product__/10007} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{4742a12 com.google.android.devicelockcontroller/10186} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{63395e3 com.google.android.dialer/10129} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{c342be0 com.android.internal.emulation.pixel_3/10049} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6d51e99 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b66d55e com.android.internal.emulation.pixel_5/10011} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{47fad3f com.android.internal.emulation.pixel_6/10036} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ee0260c com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{a500b55 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{46e96a com.google.android.captiveportallogin/10113} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b4bde5b com.android.musicfx/10088} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{26f96f8 com.google.android.apps.docs/10154} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{548812e com.google.android.apps.maps/10152} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{55307d1 com.google.android.modulemetadata/10146} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{d623236 com.google.android.markup/10135} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9e00537 com.android.providers.settings.auto_generated_rro_vendor__/10081} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{5832aa4 com.google.android.webview/10133} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{eaf500d com.google.android.rkpdapp/10191} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ce9c36 com.google.android.contacts/10155} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{2173bc2 com.android.server.telecom.auto_generated_rro_product__/10029} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{225bdd3 com.google.android.overlay.googleconfig/10052} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{e1a4d10 com.android.chrome/10150} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{f0de009 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{321520e com.google.android.apps.customization.pixel/10143} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{104642f com.google.android.tag/10084} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{bf2a3c com.google.android.overlay.permissioncontroller/10002} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6ab73c5 com.google.android.partnersetup/10124} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{3a4811a com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{7d144b com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{e72ae28 com.google.android.nearby.halfsheet/10175} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{2d48741 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{2f994e6 com.google.android.safetycenter.resources/10187} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{f86aa27 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{55884d4 com.android.internal.systemui.navbar.transparent/10026} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{f21567d com.google.android.connectivity.resources/10174} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b3a1972 com.android.providers.contacts.auto_generated_rro_product__/10034} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ba9c1c3 com.google.android.feedback/10162} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{231a40 com.google.android.printservice.recommendation/10110} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{e71dd79 com.google.android.apps.photos/10140} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{aa3b8e2 com.google.android.calendar/10145} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{c8c5abe com.google.android.documentsui/10098} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{85cb71f com.android.systemui.emulation.pixel_3a_xl/10018} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{3f9a6c com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{7a9d835 com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{12f64ca com.android.systemui.emulation.pixel_8_pro/10003} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{1fa63b com.google.mainline.telemetry/10151} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ec1f158 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{22cc2b1 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6470396 com.android.wallpaper.livepicker/10090} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b586b17 com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{10cb04 com.android.phone.auto_generated_rro_vendor__/10079} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{e19d8ed com.google.mainline.adservices/10136} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{567c322 com.android.imsserviceentitlement/10117} BLOCKED
+12-28 05:54:05.757   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{8eea1b3 com.google.android.healthconnect.controller/10170} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6519370 com.android.internal.emulation.pixel_2_xl/10015} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{44816e9 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{ae2ef6e com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{4a7a60f com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{e94769c com.android.bookmarkprovider/10114} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{a0238a5 com.google.android.overlay.pixelconfigcommon/10030} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{4d2947a com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{742942b com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{4c06088 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{482ba21 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{6e57e46 com.android.systemui.emulation.pixel_7a/10022} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{7de7a6e com.google.android.settings.intelligence/10118} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{af2e68d com.google.android.projection.gearhead/10123} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{c544807 com.google.android.uwb.resources/10177} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9b95042 com.android.cts.ctsshim/10173} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{a3efd34 com.google.android.wifi.resources/10183} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{82fd75d com.google.android.wifi.dialog/10184} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{eeb38d2 com.google.android.apps.wallpaper/10161} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{9e35da3 com.google.android.odad/10121} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b68b8a0 com.android.settings.auto_generated_rro_product__/10025} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{f978c59 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{620101e com.google.android.apps.youtube.music/10156} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{5c430ff com.android.bluetoothmidiservice/10107} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{fb0becc com.android.storagemanager.auto_generated_rro_product__/10023} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{62b9515 com.google.android.cellbroadcastreceiver/10179} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{b39102a com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{4b4de1b android.auto_generated_rro_product__/10069} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{90fbb8 com.android.internal.systemui.navbar.gestural_narrow_back/10058} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{2bd6d91 com.google.android.inputmethod.latin/10147} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{13004f6 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-28 05:54:05.758   547  1778 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{f3940f7 com.google.android.apps.restore/10120} BLOCKED
+12-28 05:54:05.760  6037  6068 I third_party/arcore/ar/core/android/sdk/session_create.cc: Dynamite load ok.
+12-28 05:54:05.760  6037  6068 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Attempting to load native library arcore_c from package com.google.ar.core
+12-28 05:54:05.844  6037  6068 I third_party/arcore/java/com/google/vr/dynamite/client/native/dynamite_client.cc: Dynamite::LoadNativeRemoteLibrary handle=-2388139888706910149
+12-28 05:54:05.845  6037  6068 I third_party/arcore/ar/core/android/sdk/session_create.cc: ARCore SDK: dynamite number_of_symbols_loaded=317
+12-28 05:54:05.845  6037  6068 I native  : I0000 00:00:1798437245.845900    6068 session_create_implementation.cc:273] Entering createImplementationWithFeaturesAndSettings. ARCore SDK version: [1.51.251660000].
+12-28 05:54:05.906  6073  6086 W ARCore-ContentProvider: No usable local profile
+12-28 05:54:05.942  6037  6068 I native  : I0000 00:00:1798437245.942336    6068 session_create_implementation_shared.cc:2709] ARCore Feature Additional Cameras and FOV enabled
+12-28 05:54:05.969  6037  6068 I native  : I0000 00:00:1798437245.969007    6068 online_calibration_manager.cc:96] OnlineCalibrationManager: Could not open /data/user/0/com.harshaldhote.doctorsworld/cache/arcore-online-recalibration for reading.
+12-28 05:54:05.985  6037  6068 W ARCore-ContextUtils: The API key for use with the Google AR service could not be obtained!
+12-28 05:54:06.047  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
+12-28 05:54:06.047  6037  6068 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
+12-28 05:54:06.047  6037  6068 E native  : third_party/arcore/ar/infrastructure/android/jni_util.cc:115
+12-28 05:54:06.047  6037  6068 E native  : third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
+12-28 05:54:06.047  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636
+12-28 05:54:06.047  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
+12-28 05:54:06.047  6037  6068 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
+12-28 05:54:06.047  6037  6068 E native  : third_party/arcore/ar/infrastructure/android/jni_util.cc:115
+12-28 05:54:06.047  6037  6068 E native  : third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
+12-28 05:54:06.047  6037  6068 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
+12-28 05:54:06.053  6037  6068 E native  : ################ ARCore Native Error ##################
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc?g=0&l=84
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=1475
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=1636
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3013	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=3013
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3466	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc?g=0&l=3466
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:447	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation.cc?g=0&l=447
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:579	https://cs.corp.google.com/piper///depot/google3/third_party/arcore/ar/core/android/implementation/session_create_implementation.cc?g=0&l=579
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:447
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3466
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3013
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
+12-28 05:54:06.053  6037  6068 E native  : ARCoreError: third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
+12-28 05:54:06.053  6037  6068 E native  : third_party/arcore/ar/infrastructure/android/jni_util.cc:115
+12-28 05:54:06.053  6037  6068 E native  : third_party/arcore/ar/infrastructure/android/java_data_source_utils.cc:84
+12-28 05:54:06.053  6037  6068 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1475
+12-28 05:54:06.053  6037  6068 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:1636
+12-28 05:54:06.053  6037  6068 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3013
+12-28 05:54:06.053  6037  6068 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation_shared.cc:3466
+12-28 05:54:06.053  6037  6068 E native  : third_party/arcore/ar/core/android/implementation/session_create_implementation.cc:447
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: the camera didn't start
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: com.google.ar.core.exceptions.FatalException
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at com.google.ar.core.Session.throwExceptionFromArStatus(Session.java:15)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at com.google.ar.core.Session.nativeCreateSessionAndWrapperWithFeatures(Native Method)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at com.google.ar.core.Session.<init>(Session.java:11)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at com.google.ar.core.Session.<init>(Session.java:4)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at doctorsworld.phone.Sight.start(Sight.java:321)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at doctorsworld.phone.Sight.begin(Sight.java:254)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at doctorsworld.phone.Sight.carryOut(Sight.java:202)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at doctorsworld.phone.Sight.lambda$obey$1(Sight.java:119)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at doctorsworld.phone.Sight.$r8$lambda$Q99EtXISVLaD-pTcTneknHTz328(Unknown Source:0)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at doctorsworld.phone.Sight$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at android.os.Looper.loop(Looper.java:294)
+12-28 05:54:06.055  6037  6068 W DoctorsWorld: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-28 05:54:23.461   547   600 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{23531ef com.google.android.contacts/10155} BLOCKED
+12-28 05:54:33.461   547   600 I AppsFilter: interaction: PackageSetting{485e03 com.harshaldhote.doctorsworld/10193} -> PackageSetting{3e9a81d com.google.android.contacts/10155} BLOCKED
+12-28 05:58:02.875  6037  6067 E godot   : WARNING: Failed to load cached shader, recompiling.
+12-28 05:58:02.875  6037  6067 E godot   :    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:615)
+12-28 05:59:31.801  6037  6054 W te.doctorsworld: Cleared Reference was only reachable from finalizer (only reported once)
+12-28 05:59:31.802  6037  6054 I te.doctorsworld: Explicit concurrent copying GC freed 5740(326KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 3245KB/6490KB, paused 44us,13us total 22.823ms
+12-28 05:59:31.947  6037  6037 V Godot   : OnPause: GodotFragment{8d133f6} (b87f2a27-31c4-4a85-a2d4-ed4862e68fe5 id=0x7f07002f)
+12-28 05:59:33.431   547   564 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{be38bed Task{c8d35ee #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xeeec40 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) d=0 endFixedRotation=0},{WCT{RemoteToken{4802617 Task{7b4c5f8 #8 type=standard A=10193:com.harshaldhote.doctorsworld}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x8b145b1 sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 2400, 1080) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{f192419 token=android.os.Binder@996d760})/@0xa0c8d50 - rotation-leash)/@0x44d158b sb=Rect(0, 0 - 2400, 1080) eb=Rect(0, 0 - 1080, 2400) d=0 r=1->0:-1}]}
+12-28 05:59:33.477  6037  6067 D te.doctorsworld: PlayerBase::pause() from IPlayer
+12-28 05:59:33.478  6037  6067 E godot   : SCRIPT ERROR: Left operand of 'is' is a previously freed instance.
+12-28 05:59:33.480  6037  6067 E godot   :    at: Main._keep_place (res://game/main.gd:474)
+12-28 05:59:33.480  6037  6067 E godot   :    GDScript backtrace (most recent call first):
+12-28 05:59:33.480  6037  6067 E godot   :        [0] _keep_place (res://game/main.gd:474)
+12-28 05:59:33.480  6037  6067 E godot   :        [1] _notification (res://game/main.gd:88)
+12-28 05:59:35.682  6037  6067 E BufferQueueProducer: [SurfaceView[com.harshaldhote.doctorsworld/com.godot.game.GodotAppLauncher]#1(BLAST Consumer)1](id:179500000001,api:0,p:-1,c:6037) dequeueBuffer: BufferQueue has been abandoned
+12-28 05:59:35.696  1663  1663 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.harshaldhote.doctorsworld fieldId=0 fieldName=null extras=null}, true)
+12-28 05:59:36.918  6037  6037 V Godot   : OnStop: GodotFragment{8d133f6} (b87f2a27-31c4-4a85-a2d4-ed4862e68fe5 id=0x7f07002f)

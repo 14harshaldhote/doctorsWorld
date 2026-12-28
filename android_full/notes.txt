@@ -1,3 +1,7 @@
+    NotificationRecord(0x0c5ec70f: pkg=com.harshaldhote.doctorsworld user=UserHandle{0} id=1 tag=tour importance=3 key=0|com.harshaldhote.doctorsworld|1|tour|10193: Notification(channel=reminders shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 color=0xff12868c vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=com.harshaldhote.doctorsworld id=0x7f0a0003)
+                android.title=String (Ward 4 misses you)
+                android.text=String (Bed two has asked for you by name. Twice.)
                 android.title=String (Serial console enabled)
                 android.text=String (Performance is impacted. To disable, check bootloader.)
                 android.title=String (Configure physical keyboards)

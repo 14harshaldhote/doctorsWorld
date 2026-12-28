@@ -56,8 +56,3 @@ OK
 KO: Already started
 OK
 KO: Already started
-OK
-KO: Already started
-OK
-KO: Already started
-OK

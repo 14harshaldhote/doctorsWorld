@@ -1,92 +1,18 @@
-  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.146 fontWeightAdjustment=0}
-12-28 05:45:40.929   548   548 I configuration_changed: 536894968
-12-28 05:45:40.938   548   548 I configuration_changed: 8
-12-28 05:45:47.605   548   548 I configuration_changed: 512
-12-28 05:45:47.826   548   548 I configuration_changed: 268435456
-12-28 05:45:50.454   548  1296 I configuration_changed: 536871936
-12-28 05:45:50.543   548  1296 I configuration_changed: 1024
-12-28 05:45:50.871   548   565 I configuration_changed: -2147483648
-12-28 05:45:50.886   548   565 I wm_relaunch_resume_activity: [0,126041187,5,com.android.settings/.FallbackHome,80000000]
-12-28 05:45:51.629   548   975 I configuration_changed: 3
-12-28 05:45:57.951   548  2114 I configuration_changed: 536871936
-12-28 05:45:58.276   548   565 I configuration_changed: -2147483648
-12-28 05:45:58.383   548   565 I wm_relaunch_resume_activity: [0,15472216,7,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,80000000]
-12-28 05:45:58.606   548   568 I configuration_changed: 536871936
+  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.144 fontWeightAdjustment=0}
+12-28 05:51:26.958   547   547 I configuration_changed: 536894968
+12-28 05:51:26.961   547   547 I configuration_changed: 8
+12-28 05:51:31.745   547   547 I configuration_changed: 512
+12-28 05:51:31.906   547   547 I configuration_changed: 268435456
+12-28 05:51:33.788   547   819 I configuration_changed: 536871936
+12-28 05:51:33.857   547   998 I configuration_changed: 1024
+12-28 05:51:34.072   547   564 I configuration_changed: -2147483648
+12-28 05:51:34.081   547   564 I wm_relaunch_resume_activity: [0,199068209,5,com.android.settings/.FallbackHome,80000000]
+12-28 05:51:34.492   547  1005 I configuration_changed: 3
+12-28 05:51:39.699   547   996 I configuration_changed: 536871936
+12-28 05:51:40.648   547   564 I configuration_changed: -2147483648
+12-28 05:51:40.771   547   564 I wm_relaunch_resume_activity: [0,143942858,7,com.google.android.apps.nexuslauncher/.NexusLauncherActivity,80000000]
+12-28 05:51:40.939   547   567 I configuration_changed: 536871936
 --- the game starts
-12-28 05:47:41.842   548   562 I configuration_changed: 536872064
-12-28 05:54:55.420   548  1082 I am_proc_died: [0,3105,com.google.android.dialer,905,19]
-12-28 05:54:55.442   548  2113 I am_proc_died: [0,1679,com.google.android.apps.wellbeing,985,19]
-12-28 05:54:58.450   548  1082 I configuration_changed: 536872064
-12-28 05:55:56.579   548  2112 I am_kill : [0,5966,com.google.ar.core,915,empty #17]
-12-28 05:55:56.579   548  2112 I am_kill : [0,1833,com.google.android.apps.youtube.music,985,empty #18]
-12-28 05:55:56.580   548  2112 I am_kill : [0,2706,com.google.android.tts,985,empty #19]
-12-28 05:55:56.580   548  2112 I am_kill : [0,2176,com.google.process.gapps,995,empty #20]
-12-28 05:55:56.580   548  2112 I am_kill : [0,2146,com.google.android.as.oss,995,empty #21]
-12-28 05:55:56.580   548  2112 I am_kill : [0,2157,android.process.media,999,empty #22]
-12-28 05:55:56.580   548  2112 I am_kill : [0,3232,com.google.android.apps.wallpaper,999,empty #23]
-12-28 05:55:56.581   548  2112 I am_kill : [0,3898,com.google.android.configupdater,999,empty #24]
-12-28 05:55:56.581   548  2112 I am_kill : [0,4489,com.google.android.marvin.talkback,999,empty #25]
-12-28 05:55:56.581   548  2112 I am_kill : [0,2069,com.google.android.partnersetup,999,empty #26]
-12-28 05:55:56.581   548  2112 I am_kill : [0,1142,com.android.settings,999,empty #27]
-12-28 05:55:56.581   548  2112 I am_kill : [0,5048,com.google.android.webview,999,empty #28]
-12-28 05:55:56.581   548  2112 I am_kill : [0,3996,com.google.android.packageinstaller,999,empty #29]
-12-28 05:55:56.581   548  2112 I am_kill : [0,4470,com.google.android.healthconnect.controller,999,empty #30]
-12-28 05:55:56.581   548  2112 I am_kill : [0,1382,com.google.android.cellbroadcastreceiver,999,empty #31]
-12-28 05:55:56.581   548  2112 I am_kill : [0,3539,com.android.traceur,999,empty #32]
-12-28 05:55:56.581   548  2112 I am_kill : [0,4421,com.android.emergency,999,empty #33]
-12-28 05:55:56.581   548  2112 I am_kill : [0,1979,com.android.providers.calendar,999,empty #34]
-12-28 05:55:56.582   548  2112 I am_kill : [0,2997,com.android.externalstorage,999,empty #35]
-12-28 05:55:56.582   548  2112 I am_kill : [0,2895,com.google.android.devicelockcontroller,999,empty #36]
-12-28 05:55:56.582   548  2112 I am_kill : [0,2687,com.android.imsserviceentitlement,999,empty #37]
-12-28 05:55:56.582   548  2112 I am_kill : [0,3838,com.android.shell,999,empty #38]
-12-28 05:55:56.582   548  2112 I am_kill : [0,3780,com.android.dynsystem:dynsystem,999,empty #39]
-12-28 05:55:56.582   548  2112 I am_kill : [0,1832,com.android.managedprovisioning,999,empty #40]
-12-28 05:55:56.582   548  2112 I am_kill : [0,3741,com.android.dynsystem,999,empty #41]
-12-28 05:55:56.582   548  2112 I am_kill : [0,3686,com.android.camera2,999,empty #42]
-12-28 05:55:56.582   548  2112 I am_kill : [0,3599,com.google.android.onetimeinitializer,999,empty #43]
-12-28 05:55:56.582   548  2112 I am_kill : [0,3402,com.google.android.webview:webview_service,999,empty #44]
-12-28 05:55:56.582   548  2112 I am_kill : [0,2267,com.android.carrierdefaultapp,999,empty #45]
-12-28 05:55:56.582   548  2112 I am_kill : [0,1901,com.google.android.googlesdksetup,999,empty #46]
-12-28 05:55:56.583   548  2112 I am_kill : [0,1914,com.android.printspooler,999,empty #47]
-12-28 05:55:56.583   548  2112 I am_kill : [0,2423,com.android.localtransport,999,empty #48]
-12-28 05:55:56.583   548  2112 I am_kill : [0,2127,com.android.keychain,999,empty #49]
-12-28 05:55:56.583   548  2112 I am_kill : [0,1547,com.android.carrierconfig,999,empty #50]
-12-28 05:55:56.583   548  2112 I am_kill : [0,1230,com.android.bluetooth,999,empty #51]
-12-28 05:55:56.583   548  2112 I am_kill : [0,1427,com.android.cellbroadcastreceiver,999,empty #52]
-12-28 05:55:56.597   548  2120 I am_proc_died: [0,1833,com.google.android.apps.youtube.music,985,19]
-12-28 05:55:56.600   548  2492 I am_proc_died: [0,2176,com.google.process.gapps,995,19]
-12-28 05:55:56.603   548  2112 I am_proc_died: [0,5966,com.google.ar.core,915,19]
-12-28 05:55:56.607   548  2116 I am_proc_died: [0,2706,com.google.android.tts,985,19]
-12-28 05:55:56.610   548  2116 I am_proc_died: [0,3898,com.google.android.configupdater,999,19]
-12-28 05:55:56.619   548   561 I am_proc_died: [0,3232,com.google.android.apps.wallpaper,999,19]
-12-28 05:55:56.620   548  2116 I am_proc_died: [0,2157,android.process.media,999,19]
-12-28 05:55:56.622   548  2116 I am_proc_died: [0,2069,com.google.android.partnersetup,999,19]
-12-28 05:55:56.624   548  2116 I am_proc_died: [0,4489,com.google.android.marvin.talkback,999,19]
-12-28 05:55:56.625   548  2112 I am_proc_died: [0,2146,com.google.android.as.oss,995,19]
-12-28 05:55:56.633   548  2116 I am_proc_died: [0,1142,com.android.settings,999,19]
-12-28 05:55:56.634   548  2492 I am_proc_died: [0,2997,com.android.externalstorage,999,19]
-12-28 05:55:56.635   548  2492 I am_proc_died: [0,5048,com.google.android.webview,999,19]
-12-28 05:55:56.638   548  2115 I am_proc_died: [0,3996,com.google.android.packageinstaller,999,19]
-12-28 05:55:56.643   548  2115 I am_proc_died: [0,1382,com.google.android.cellbroadcastreceiver,999,19]
-12-28 05:55:56.643   548  2492 I am_proc_died: [0,2687,com.android.imsserviceentitlement,999,19]
-12-28 05:55:56.657   548   892 I am_proc_died: [0,1979,com.android.providers.calendar,999,19]
-12-28 05:55:56.658   548  2126 I am_proc_died: [0,1832,com.android.managedprovisioning,999,19]
-12-28 05:55:56.659   548  2112 I am_proc_died: [0,3539,com.android.traceur,999,19]
-12-28 05:55:56.660   548  1296 I am_proc_died: [0,4470,com.google.android.healthconnect.controller,999,19]
-12-28 05:55:56.661   548  2492 I am_proc_died: [0,3780,com.android.dynsystem:dynsystem,999,19]
-12-28 05:55:56.661   548  1976 I am_proc_died: [0,3741,com.android.dynsystem,999,19]
-12-28 05:55:56.664   548   892 I am_proc_died: [0,2895,com.google.android.devicelockcontroller,999,19]
-12-28 05:55:56.667   548   892 I am_proc_died: [0,3402,com.google.android.webview:webview_service,999,19]
-12-28 05:55:56.670   548  2126 I am_proc_died: [0,2267,com.android.carrierdefaultapp,999,19]
-12-28 05:55:56.670   548  1900 I am_proc_died: [0,3838,com.android.shell,999,19]
-12-28 05:55:56.672   548  1973 I am_proc_died: [0,3686,com.android.camera2,999,19]
-12-28 05:55:56.674   548   997 I am_proc_died: [0,2423,com.android.localtransport,999,19]
-12-28 05:55:56.675   548   892 I am_proc_died: [0,1914,com.android.printspooler,999,19]
-12-28 05:55:56.676   548  2054 I am_proc_died: [0,1901,com.google.android.googlesdksetup,999,19]
-12-28 05:55:56.677   548   618 I am_proc_died: [0,1427,com.android.cellbroadcastreceiver,999,19]
-12-28 05:55:56.678   548   618 I am_proc_died: [0,3599,com.google.android.onetimeinitializer,999,19]
-12-28 05:55:56.679   548  2118 I am_proc_died: [0,4421,com.android.emergency,999,19]
-12-28 05:55:56.679   548  1271 I am_proc_died: [0,2127,com.android.keychain,999,19]
-12-28 05:55:56.682   548  1271 I am_proc_died: [0,1547,com.android.carrierconfig,999,19]
-12-28 05:55:56.682   548  1900 I am_proc_died: [0,1230,com.android.bluetooth,999,19]
-  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.259 fontWeightAdjustment=0}
+12-28 05:53:20.139   547   996 I configuration_changed: 536872064
+12-28 05:59:35.453   547  1792 I configuration_changed: 536872064
+  mGlobalConfiguration={1.0 310mcc260mnc [en_US] ldltr sw411dp w411dp h838dp 420dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1080, 2400) mAppBounds=Rect(0, 136 - 1080, 2337) mMaxBounds=Rect(0, 0 - 1080, 2400) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.3 s.258 fontWeightAdjustment=0}
