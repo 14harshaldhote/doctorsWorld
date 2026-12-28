@@ -1,7 +1,7 @@
-total 563744
-drwxr-xr-x 2 runner runner      4096 Dec 28 05:47 .
-drwxr-xr-x 3 runner runner      4096 Dec 28 05:44 ..
--rw-r--r-- 1 runner runner 577264997 Dec 28 05:47 DoctorsWorld.apk
+total 563748
+drwxr-xr-x 2 runner runner      4096 Dec 28 06:12 .
+drwxr-xr-x 3 runner runner      4096 Dec 28 06:10 ..
+-rw-r--r-- 1 runner runner 577265797 Dec 28 06:12 DoctorsWorld.apk
 package: name='com.harshaldhote.doctorsworld' versionCode='69' versionName='1.49.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 install-location:'auto'
 sdkVersion:'24'
@@ -51,9 +51,9 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: CN=Today
-Signer #1 certificate SHA-256 digest: bdf4620eaaf1ad84207c68e84f3abd1ee9f78363a68afc1455255c8613de89e3
-Signer #1 certificate SHA-1 digest: fa55079af17ad6cb1db28cc9825ca4d7dc64fb84
-Signer #1 certificate MD5 digest: a4ce816b8e65955b786a8823339d46b3
+Signer #1 certificate SHA-256 digest: e268126be52cbae97968881058481fad0827445c7d11b65aa1a174108e2be730
+Signer #1 certificate SHA-1 digest: 3dab1c0961165b9651ec7b0d5b97903db5e5a7dd
+Signer #1 certificate MD5 digest: 0b1024d13e5cd7e4d953a9d9e59679a5
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
     67952  1981-01-01 01:01   lib/arm64-v8a/libarcore_sdk_c.so
