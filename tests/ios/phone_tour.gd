@@ -1,5 +1,5 @@
 extends Node
-## Two minutes on a real iPhone with its real camera (1.38.1): the ward on
+## Two minutes on a real phone with its real camera (1.38.1): the ward on
 ## the table, the operation, a patient in casualty and a bed of Ward 4, one
 ## after the other, while somebody holds the phone the way they would, walks
 ## round what stands there and makes it larger with two fingers. Every
@@ -10,7 +10,9 @@ extends Node
 ##
 ## Only a build made for trying things has this in it: copy it into game/ and
 ## add it to [autoload] in that copy's project.godot. See "Trying it on a
-## real iPhone" in docs/DEVELOPMENT.md.
+## real iPhone" in docs/DEVELOPMENT.md. On an Android phone it also sets a
+## reminder for a minute later, and everything it writes goes to the phone's
+## log as well.
 
 const EACH := 13.0
 const PICTURES_AT := [2.5, 7.0, 12.0]
@@ -51,6 +53,8 @@ func _ready() -> void:
 func _note(words: String) -> void:
 	_log.store_line("%6.1f  %-9s %s" % [_clock, _part, words])
 	_log.flush()
+	if PhoneSide.android():
+		print("TOUR %6.1f  %-9s %s" % [_clock, _part, words])
 
 
 func _tell(words: String) -> void:
@@ -102,7 +106,7 @@ func _process(delta: float) -> void:
 		var down := rad_to_deg(asin(clampf(link.pose.basis.z.y, -1.0, 1.0)))
 		said += ", heat %d, battery %.2f, %s, there %s sure %s, phone %.2f %.2f %.2f looking %d down, flats %s, sight %.2f/%.2f" % [link.heat,
 			link.battery, link.state(), link.there, link.steady, at.x, at.y, at.z, int(down), _heights(link), link.sight, link.spread]
-	said += ", feel %s" % OS.get_environment(Feel.STATE)
+	said += ", feel %s" % PhoneSide.told(Feel.STATE)
 	if _place.is_valid():
 		said += ", " + str(_place.call())
 	_note(said)
@@ -215,6 +219,8 @@ func _play() -> void:
 	await _theatre()
 	await _casualty()
 	await _bed()
+	if PhoneSide.android():
+		_remind()
 	_part = "free"
 	_note("DONE")
 	_tell("That was the test, thank you.\nNow play as you like.")
@@ -225,7 +231,7 @@ func _play() -> void:
 ## Each thing a hand can feel, by name, twice.
 func _feel() -> void:
 	_part = "feel"
-	_note("feel: %s" % OS.get_environment(Feel.STATE))
+	_note("feel: %s" % PhoneSide.told(Feel.STATE))
 	for one: Array in [["tap", "a button"], ["snap", "a stitch"], ["heartbeat", "a heart"], ["push", "pushing on a chest"], ["shock", "the shock"],
 			["pager", "the pager"], ["place", "a bed put down"]]:
 		_tell("Feel it in your hand: %s" % one[1])
@@ -237,7 +243,15 @@ func _feel() -> void:
 		Feel.hold(0.25 + 0.2 * step / 60.0, 0.35)
 		await _wait(0.03)
 	Feel.let_go()
-	_note("feel: %s" % OS.get_environment(Feel.STATE))
+	_note("feel: %s" % PhoneSide.told(Feel.STATE))
+
+
+## One reminder, for the pretend phone to look out for.
+func _remind() -> void:
+	_part = "reminder"
+	var backend := ReminderBackend.new()
+	_note("status %s" % backend.status())
+	backend.send("DW1\nR\ttour\t%d\tWard 4 misses you\tBed two has asked for you by name. Twice." % (int(Time.get_unix_time_from_system()) + 75))
 
 
 func _theatre() -> void:
